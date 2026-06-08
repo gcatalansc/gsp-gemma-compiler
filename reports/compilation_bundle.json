@@ -29,7 +29,7 @@
         ]
       },
       "resolution_status": "local_only",
-      "timestamp": "2026-06-08T15:31:38Z",
+      "timestamp": "2026-06-08T15:36:34Z",
       "type_id": "local_entity"
     },
     {
@@ -57,7 +57,7 @@
         ]
       },
       "resolution_status": "local_only",
-      "timestamp": "2026-06-08T15:31:38Z",
+      "timestamp": "2026-06-08T15:36:34Z",
       "type_id": "requirement_target"
     },
     {
@@ -85,7 +85,7 @@
         ]
       },
       "resolution_status": "local_only",
-      "timestamp": "2026-06-08T15:31:38Z",
+      "timestamp": "2026-06-08T15:36:34Z",
       "type_id": "local_entity"
     },
     {
@@ -113,7 +113,7 @@
         ]
       },
       "resolution_status": "local_only",
-      "timestamp": "2026-06-08T15:31:38Z",
+      "timestamp": "2026-06-08T15:36:34Z",
       "type_id": "requirement_target"
     }
   ],
@@ -155,7 +155,7 @@
         "surface_text": "Contract validation must pass before benchmark execution"
       },
       "temporal": {
-        "asserted_at": "2026-06-08T15:31:38Z"
+        "asserted_at": "2026-06-08T15:36:34Z"
       },
       "validation_state": {
         "contradiction_status": "none",
@@ -201,7 +201,7 @@
         "surface_text": "Benchmark execution must not proceed when fixture replay fails"
       },
       "temporal": {
-        "asserted_at": "2026-06-08T15:31:38Z"
+        "asserted_at": "2026-06-08T15:36:34Z"
       },
       "validation_state": {
         "contradiction_status": "none",
@@ -284,10 +284,10 @@
   "relations": [],
   "request_id": "c4ff7c3a-9f2c-514c-942d-42af0d71c709",
   "schema_version": "gsp-core",
-  "timestamp": "2026-06-08T15:31:38Z",
+  "timestamp": "2026-06-08T15:36:34Z",
   "uncertainty_map": {
     "compilation_bundle_ref": "bundle://compilation/c4ff7c3a-9f2c-514c-942d-42af0d71c709",
-    "generated_at": "2026-06-08T15:31:38Z",
+    "generated_at": "2026-06-08T15:36:34Z",
     "items": [],
     "request_id": "c4ff7c3a-9f2c-514c-942d-42af0d71c709",
     "summary": {

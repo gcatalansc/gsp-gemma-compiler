@@ -1,126 +1,167 @@
 # GSP-Gemma Compiler
 
-A job-focused implementation slice derived from the Plataforma/GSP canon.
+Executable portfolio slice derived from the canonical GSP contracts.
 
-**Goal:** demonstrate that small Gemma-class models answer more faithfully when noisy retrieved context is transformed into validated, provenance-rich semantic packets before generation.
+The goal is to demonstrate that a small Gemma-class model, or the CI-safe mock provider in this repository, can answer more traceably when raw context is first converted into validated semantic packets.
 
-This is not a generic RAG chatbot. It is a deterministic semantic compilation pipeline for small LLM augmentation.
+This is not the full Plataforma and not a generic RAG chatbot. It is a deterministic semantic-compilation slice with upstream schema validation, fixture replay, reports, tests, and a benchmark comparing `raw`, `rag`, and `compiled` modes.
 
-## Thesis
-
-Small language models fail more often when they must retrieve, clean, deduplicate, normalize, verify, and synthesize noisy evidence in one pass.
-
-GSP-Gemma externalizes those steps:
+## Pipeline
 
 ```text
 raw documents
+  -> ingestion
   -> retrieval
   -> EvidenceBundle
-  -> deterministic semantic compilation
-  -> CompilationBundle + ValidationReport + UncertaintyMap
+  -> deterministic candidate extraction
+  -> canonical compilation
+  -> ValidationReport + UncertaintyMap
   -> TaskProjectionBundle
-  -> Gemma answer
+  -> Gemma/mock answer
   -> benchmark report
 ```
 
-## Canon preservation
+## Canon Preservation
 
-The authoritative GSP module is preserved here:
+The canonical GSP source is preserved byte-for-byte under:
 
 ```text
 upstream_gsp_exact/core/gsp/
 ```
 
-Hash proof:
+The slice does not copy or reduce public schemas. It reads upstream schemas and fixtures directly, verifies the upstream hash manifest, and validates emitted GSP artifacts against the exact upstream contracts.
+
+Operational scope is controlled by:
 
 ```text
-upstream_gsp_exact/HASH_MANIFEST.csv
-upstream_gsp_exact/HASH_MANIFEST.md
+AGENTS.md
+CODEX_HANDOFF.md
+docs/10_OPERATIONAL_PRECEDENCE.md
+docs/00_GSP_NON_DEGRADATION_CONTRACT.md
+skills/gsp-gemma/SKILL.md
+harnesses/HARNESS_CONTRACT.md
 ```
 
-The local slice is allowed to be smaller operationally, but it is not allowed to be smaller semantically. Any implementation artifact must validate against the exact upstream schemas and fixtures.
+The preserved files under `upstream_gsp_exact/AGENTS.md` and `upstream_gsp_exact/CODEX_HANDOFF.md` are upstream reference only. They are not the active implementation plan for this portfolio slice.
 
-## Operational precedence
+## Scope
 
-This package separates two authority planes:
+Implemented:
 
-1. **Semantic/contractual authority:** `upstream_gsp_exact/core/gsp/**`.
-2. **Slice operational authority:** root `AGENTS.md`, root `CODEX_HANDOFF.md`, `docs/10_OPERATIONAL_PRECEDENCE.md`, `skills/gsp-gemma/SKILL.md`, and `harnesses/HARNESS_CONTRACT.md`.
+- upstream hash verification;
+- schema registry validation;
+- contract fixture replay;
+- Markdown/TXT ingestion;
+- deterministic lexical retrieval;
+- upstream-valid `EvidenceBundle`;
+- deterministic candidate extraction for modal requirements;
+- upstream-valid `CandidateBundle`, `CompilationBundle`, `ValidationReport`, and `UncertaintyMap`;
+- provenance and basic contradiction guards;
+- upstream-valid `TaskProjectionBundle`;
+- CI-safe mock answer provider;
+- benchmark reports for `raw`, `rag`, and `compiled`;
+- pytest and ruff gates.
 
-The upstream root handoff files are retained only to preserve upstream equivalence. They are not the active implementation plan for this portfolio slice.
+Out of scope:
 
-## Revision-reference policy
-
-Internal package documentation must avoid package-revision labels. Traceability is handled by the external ZIP filename and external audit artifacts, not by mutable labels inside normative docs.
-
-This prevents stale internal references from reappearing during future corrections.
-
-See:
-
-```text
-docs/REFERENCE_POLICY.md
-```
-
-## GSP + harnesses + skills + MCP/tools
-
-GSP-Gemma is designed to coexist with modern agent infrastructure:
-
-- **Harnesses** validate bundles, fixtures, determinism, reports and benchmarks.
-- **Skills** instruct Codex/Qwen/agents how to operate the workflow safely.
-- **MCP/tools** may later expose `retrieve`, `compile`, `validate`, `project` and `benchmark` as typed capabilities.
-
-These layers are complementary. They must not replace the deterministic semantic compiler.
-
-## Portfolio scope
-
-This repository intentionally implements only the minimum viable slice needed for a strong GitHub portfolio:
-
-- contract validation from the exact GSP canon;
-- document ingestion for Markdown/TXT first;
-- hybrid retrieval baseline;
-- deterministic evidence-to-claims compiler preserving the exact upstream `CandidateBundle`, `CompilationBundle`, `ValidationReport` and `UncertaintyMap` contracts;
-- validation and contradiction scan;
-- compact reasoning packet for Gemma;
-- benchmark comparing raw context, plain RAG, and compiled context;
-- CLI, tests, reports, and README-ready metrics.
-
-Excluded from the MVP:
-
-- full agent vertical;
-- MT5 trading vertical;
+- full Plataforma runtime;
+- MT5 or trading vertical;
 - external connectors;
 - long-term memory;
+- auth;
+- UI;
 - distributed runtime;
-- full UI.
+- MCP server implementation.
 
-## Required demo commands
+## Setup
+
+Use `uv` as the primary bootstrap:
 
 ```bash
-python -m gspgemma validate-contracts
-python -m gspgemma ingest examples/corpus
-python -m gspgemma retrieve --query "What safety requirements govern execution?"
-python -m gspgemma compile --query "What safety requirements govern execution?"
-python -m gspgemma answer --mode compiled --model gemma
-python -m gspgemma benchmark --dataset examples/qa_gold.json
+uv sync
 ```
 
-## Expected outputs
+All commands below also work as `python -m gspgemma ...` when the virtual environment is active.
+
+## Demo Commands
+
+Run the contract gates first:
+
+```bash
+uv run python -m gspgemma --help
+uv run python -m gspgemma verify-upstream-hashes
+uv run python -m gspgemma validate-contracts --schema-root upstream_gsp_exact/core/gsp/schemas
+uv run python -m gspgemma fixture-replay --fixtures upstream_gsp_exact/core/gsp/fixtures/contracts
+```
+
+Run the executable pipeline on the example corpus:
+
+```bash
+uv run python -m gspgemma ingest examples/corpus
+uv run python -m gspgemma retrieve --query "What must pass before benchmark execution?"
+uv run python -m gspgemma compile --query "What must pass before benchmark execution?"
+uv run python -m gspgemma project --query "What must pass before benchmark execution?"
+uv run python -m gspgemma answer --mode raw --provider mock --query "What must pass before benchmark execution?"
+uv run python -m gspgemma answer --mode rag --provider mock --query "What must pass before benchmark execution?"
+uv run python -m gspgemma answer --mode compiled --provider mock --query "What must pass before benchmark execution?"
+uv run python -m gspgemma benchmark --dataset examples/qa_gold.json --provider mock
+```
+
+Run local verification:
+
+```bash
+uv run pytest -q
+uv run ruff check .
+```
+
+## Reports
+
+Major commands write reports under `reports/`:
 
 ```text
-reports/
-  evidence_bundle.json
-  candidate_bundle.json
-  compilation_bundle.json
-  validation_report.json
-  uncertainty_map.json
-  task_projection_bundle.json
-  answers_raw.json
-  answers_rag.json
-  answers_compiled.json
-  benchmark.md
-  metrics.json
+reports/upstream_hashes.json
+reports/contracts_validation.json
+reports/fixture_replay.json
+reports/corpus_index.json
+reports/evidence_bundle.json
+reports/candidate_bundle.json
+reports/compilation_bundle.json
+reports/validation_report.json
+reports/uncertainty_map.json
+reports/task_projection_bundle.json
+reports/answers_raw.json
+reports/answers_rag.json
+reports/answers_compiled.json
+reports/metrics.json
+reports/comparison.csv
+reports/benchmark.md
 ```
 
-## Success criterion
+Current benchmark behavior with the tiny example corpus:
 
-The project is successful when the benchmark shows whether compiled semantic packets improve small-model factuality, citation validity, unsupported-claim rate, and context efficiency against raw-context and plain-RAG baselines.
+- `raw` answers without structured citations.
+- `rag` answers with retrieved evidence citations.
+- `compiled` answers from `TaskProjectionBundle` mandatory citations.
+- `context_compression_ratio` is equal in the bundled fixture because the sample corpus is intentionally minimal.
+
+## Non-Degradation Rules
+
+The compiler is allowed to be small, but emitted GSP artifacts must stay contractually complete:
+
+```text
+EvidenceBundle
+CandidateBundle
+CompilationBundle
+ValidationReport
+UncertaintyMap
+TaskProjectionBundle
+```
+
+The implementation must not:
+
+- modify `upstream_gsp_exact/**`;
+- create reduced local public schemas that shadow upstream schemas;
+- remove required fields from GSP artifacts;
+- manually synthesize canonical bundles in documentation or skills;
+- use an unconstrained LLM as the primary canonical compiler;
+- run benchmark when contract validation or fixture replay has failed.

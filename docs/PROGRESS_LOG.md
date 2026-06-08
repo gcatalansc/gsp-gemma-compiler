@@ -8,11 +8,12 @@ Persistent external memory for this project. Update this file whenever project s
 
 - Repository initialized at `gsp_gemma_portfolio_slice`.
 - Current branch: `master`.
-- Latest commit: `454aafc feat: bootstrap gsp gemma contract gates`.
-- Working tree was clean before this log file was created.
+- Latest completed commit before Phase 6 work: `5cedf67 feat: add benchmark reports`.
+- Working tree was clean before Phase 6 documentation/hardening work.
 - This file is now the persistent external memory for project progress and must be updated before context compaction or handoff.
 - Phase 0/1 is implemented: Python package scaffold, CLI, upstream hash verification, schema validation, contract fixture replay, non-degradation guards, tests, sample examples, and generated reports.
-- Retrieval, compilation, projection, answer, and benchmark commands are present as Phase 0/1 stubs and intentionally exit with code `2`.
+- Phases 2-5 are implemented: ingestion, retrieval, deterministic compilation, projection, mock answers, and benchmark reports.
+- All required CLI commands are executable locally with `uv run python -m gspgemma ...`.
 
 ### Verified Gates
 
@@ -20,7 +21,7 @@ Persistent external memory for this project. Update this file whenever project s
 - `uv run python -m gspgemma verify-upstream-hashes`: pass.
 - `uv run python -m gspgemma validate-contracts`: pass.
 - `uv run python -m gspgemma fixture-replay`: pass.
-- `uv run pytest -q`: pass, 11 tests.
+- `uv run pytest -q`: pass, 23 tests.
 - `uv run ruff check .`: pass.
 
 ### Generated Reports
@@ -39,8 +40,8 @@ Persistent external memory for this project. Update this file whenever project s
 
 ### Next Work
 
-- Phase 6: README/portfolio polish and final MVP hardening.
-- Document the current executable flow end-to-end: contracts, fixtures, ingest, retrieve, compile, project, answer, and benchmark.
+- Optional next hardening: expand `examples/qa_gold.json` and `examples/corpus/` so the benchmark can show context compression and contradiction behavior across a richer corpus.
+- Optional next hardening: add a README smoke test that executes the extracted command list in a temporary report directory if report path injection is introduced.
 - Keep future MCP/skills material as workflow documentation only; do not let it substitute compiler-produced bundles.
 
 ### Phase 2 Update
@@ -95,3 +96,26 @@ Persistent external memory for this project. Update this file whenever project s
 - The mock provider now keeps `raw` free of structured citations while `rag` and `compiled` preserve evidence citations, so the traceability metric distinguishes the modes.
 - Current fixture note: `context_compression_ratio` is equal across modes because the sample corpus is intentionally tiny; this is an example-data limitation, not a compiler shortcut.
 - Verification after Phase 5: upstream hashes pass, contract validation passes, fixture replay passes, benchmark pass, `pytest -q` passes with 21 tests, and `ruff check .` passes.
+
+### Phase 6 Update
+
+- README was rewritten as an executable MVP runbook matching the implemented CLI.
+- README now documents:
+  - upstream canon preservation;
+  - active operational authority files;
+  - exact `uv run python -m gspgemma ...` demo commands;
+  - mock-provider answer modes;
+  - generated reports;
+  - non-degradation rules and explicit non-goals.
+- Added `tests/test_readme.py` to prevent stale documented CLI flags such as `--model gemma` from reappearing and to preserve scope/canon statements.
+- Executed the full documented CLI chain:
+  - upstream hash verification;
+  - contract validation;
+  - fixture replay;
+  - ingest;
+  - retrieve;
+  - compile;
+  - project;
+  - answer for `raw`, `rag`, and `compiled`;
+  - benchmark with provider `mock`.
+- Verification after Phase 6: full documented CLI chain passes, `pytest -q` passes with 23 tests, and `ruff check .` passes.

@@ -1,0 +1,19 @@
+from __future__ import annotations
+
+from pathlib import Path
+
+PACKAGE_ROOT = Path(__file__).resolve().parent
+PROJECT_ROOT = PACKAGE_ROOT.parents[1]
+UPSTREAM_ROOT = PROJECT_ROOT / "upstream_gsp_exact"
+GSP_ROOT = UPSTREAM_ROOT / "core" / "gsp"
+SCHEMA_ROOT = GSP_ROOT / "schemas"
+FIXTURE_ROOT = GSP_ROOT / "fixtures" / "contracts"
+REPORTS_ROOT = PROJECT_ROOT / "reports"
+HASH_MANIFEST = UPSTREAM_ROOT / "HASH_MANIFEST.csv"
+
+
+def resolve_project_path(path: Path | str) -> Path:
+    candidate = Path(path)
+    if candidate.is_absolute():
+        return candidate
+    return PROJECT_ROOT / candidate

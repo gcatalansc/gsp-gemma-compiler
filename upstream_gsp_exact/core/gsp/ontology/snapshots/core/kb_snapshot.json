@@ -1,0 +1,31 @@
+{
+  "id_convention": "canonical_curie",
+  "entities": [
+    {
+      "kb_id": "kb:atlas",
+      "canonical_name": "Proyecto Atlas",
+      "type_id": "gsp:Project",
+      "contract_aliases": [
+        "project"
+      ]
+    },
+    {
+      "kb_id": "kb:oauth_gmail",
+      "canonical_name": "OAuth Gmail",
+      "type_id": "gsp:Requirement",
+      "contract_aliases": [
+        "requirement"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "predicate_id": "gsp:decisionAdopted",
+      "contract_aliases": [
+        "decision.adopted"
+      ],
+      "subject_type": "gsp:DecisionFrame",
+      "object_type": "gsp:Project"
+    }
+  ]
+}

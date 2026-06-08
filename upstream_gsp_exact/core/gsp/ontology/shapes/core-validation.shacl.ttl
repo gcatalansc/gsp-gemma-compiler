@@ -1,0 +1,88 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix gsp: <https://plataforma.local/gsp#> .
+
+gsp:FrameShape a sh:NodeShape ;
+  sh:targetClass gsp:Frame ;
+  sh:property [
+    sh:path gsp:predicateId ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:datatype xsd:string
+  ] ;
+  sh:property [
+    sh:path gsp:frameType ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:in ("event" "state" "claim" "measurement" "requirement" "decision" "relation")
+  ] ;
+  sh:property [
+    sh:path gsp:epistemicStatus ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:in ("observed" "inferred" "reported" "user_stated" "hypothesis" "negated" "conflicted" "retracted")
+  ] ;
+  sh:property [
+    sh:path gsp:finalStatus ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:in ("accepted" "flagged" "rejected")
+  ] ;
+  sh:sparql [
+    sh:message "Frame accepted MUST also be structurally and ontologically valid." ;
+    sh:select """
+      SELECT $this WHERE {
+        $this gsp:finalStatus "accepted" .
+        FILTER NOT EXISTS { $this gsp:structuralValid true . }
+        UNION
+        FILTER NOT EXISTS { $this gsp:ontologyValid true . }
+      }
+    """
+  ] .
+
+gsp:FrameToFrameRelationShape a sh:NodeShape ;
+  sh:targetSubjectsOf gsp:supports, gsp:contradicts, gsp:dependsOn, gsp:blocks, gsp:causes, gsp:precedes ;
+  sh:class gsp:Frame ;
+  sh:property [ sh:path gsp:supports ; sh:class gsp:Frame ] ;
+  sh:property [ sh:path gsp:contradicts ; sh:class gsp:Frame ] ;
+  sh:property [ sh:path gsp:dependsOn ; sh:class gsp:Frame ] ;
+  sh:property [ sh:path gsp:blocks ; sh:class gsp:Frame ] ;
+  sh:property [ sh:path gsp:causes ; sh:class gsp:Frame ] ;
+  sh:property [ sh:path gsp:precedes ; sh:class gsp:Frame ] ;
+  sh:sparql [
+    sh:message "Frame relations MUST NOT self-reference or create direct temporal cycles." ;
+    sh:select """
+      SELECT $this WHERE {
+        { $this gsp:supports $this . }
+        UNION { $this gsp:contradicts $this . }
+        UNION { $this gsp:dependsOn $this . }
+        UNION { $this gsp:blocks $this . }
+        UNION { $this gsp:causes $this . }
+        UNION { $this gsp:precedes $this . }
+        UNION { $this gsp:precedes ?other . ?other gsp:precedes $this . FILTER(?other != $this) }
+      }
+    """
+  ] .
+
+gsp:EntityIdentityRelationShape a sh:NodeShape ;
+  sh:targetSubjectsOf gsp:corefersWith, gsp:sameAs ;
+  sh:class gsp:Entity ;
+  sh:property [ sh:path gsp:corefersWith ; sh:class gsp:Entity ] ;
+  sh:property [ sh:path gsp:sameAs ; sh:class gsp:Entity ] ;
+  sh:sparql [
+    sh:message "sameAs and corefersWith MUST preserve entity typing across both ends." ;
+    sh:select """
+      SELECT $this WHERE {
+        { $this gsp:sameAs ?other . FILTER NOT EXISTS { ?other a gsp:Entity . } }
+        UNION
+        { $this gsp:corefersWith ?other . FILTER NOT EXISTS { ?other a gsp:Entity . } }
+      }
+    """
+  ] .
+
+
+gsp:RequirementFramePredicateShape a sh:NodeShape ;
+  sh:targetSubjectsOf gsp:requires ;
+  sh:class gsp:RequirementFrame ;
+  sh:property [ sh:path gsp:requires ; sh:class gsp:SemanticNode ] .

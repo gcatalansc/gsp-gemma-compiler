@@ -1,0 +1,6 @@
+@prefix gsp: <https://plataforma.local/gsp#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+gsp:CompilationBundleGraph a gsp:NamedGraphProfile ;
+  gsp:usesNamedGraph gsp:assertionsGraph , gsp:provenanceGraph , gsp:validationGraph ;
+  gsp:provenanceModel prov:Entity .

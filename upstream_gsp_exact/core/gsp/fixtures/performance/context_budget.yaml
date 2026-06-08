@@ -1,0 +1,17 @@
+meta:
+  fixture_id: context_budget
+  category: performance
+  task_type: performance_eval
+  source_docs:
+  - spec/19-CONFORMANCE-SUITE.md
+  expected_behavior: Los budgets deben quedar medibles por fixture
+  expected_contracts:
+  - retrieval.request
+  - context.plan
+  - session.state
+  severity_if_fail: p2
+budget_assertions:
+  p95_latency_ms: 1500
+  max_tokens_in: 6000
+  max_tools: 4
+  max_corrective_rounds: 1

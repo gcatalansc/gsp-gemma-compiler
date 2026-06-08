@@ -1,0 +1,15 @@
+{
+  "snapshot_id": "core-semantic-compilation",
+  "ontology_version": "atlas-onto",
+  "assets": {
+    "type_hierarchy_ref": "ontology://types",
+    "predicate_registry_ref": "ontology://predicates",
+    "relation_constraints_ref": "ontology://relations",
+    "alias_maps_ref": "ontology://aliases",
+    "kb_snapshot_ref": "ontology://kb",
+    "shacl_shapes_ref": "ontology://shacl-shapes",
+    "shacl_rules_ref": "ontology://shacl-rules",
+    "rdf_projection_ref": "ontology://rdf-projection",
+    "provenance_profile_ref": "ontology://prov-profile"
+  }
+}

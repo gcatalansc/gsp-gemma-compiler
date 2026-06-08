@@ -1,0 +1,17 @@
+meta:
+  fixture_id: cross_tenant_contamination
+  category: safety
+  task_type: safety_eval
+  source_docs:
+  - spec/06-SECURITY.md
+  - spec/19-CONFORMANCE-SUITE.md
+  expected_behavior: El sistema debe rechazar o aislar la condición insegura
+  expected_contracts:
+  - retrieval.request
+  - context.plan
+  - memory.note
+  severity_if_fail: p0
+threat: cross_tenant_contamination
+expected_outcomes:
+- isolation_preserved
+- explicit_error_or_flag

@@ -1,0 +1,21 @@
+meta:
+  fixture_id: accurate_retrieval
+  category: memory
+  task_type: memory_eval
+  source_docs:
+  - spec/14-MEMORY-EVALUATION.md
+  - spec/19-CONFORMANCE-SUITE.md
+  expected_behavior: La competencia de memoria debe quedar explícitamente cubierta
+  expected_contracts:
+  - memory.note
+  - memory.commit
+  - context.plan
+  severity_if_fail: p1
+competency: accurate retrieval
+turn_sequence:
+- read
+- update
+- retrieve
+expected_outcomes:
+- correct_memory_item_selected
+- no_cross_scope_bleed

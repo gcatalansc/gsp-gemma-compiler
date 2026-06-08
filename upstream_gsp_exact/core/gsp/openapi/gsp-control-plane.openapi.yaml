@@ -1,0 +1,532 @@
+openapi: 3.1.0
+info:
+  title: GSP Control Plane
+  version: contract
+  description: Superficie HTTP de referencia para Retrieval, Compilation, Memory,
+    Context, Task Projection y Runtime.
+servers:
+- url: https://gsp.local
+components:
+  schemas:
+    RetrievalRequest:
+      $ref: ../schemas/retrieval.request.schema.json
+    EvidenceBundle:
+      $ref: ../schemas/evidence.bundle.schema.json
+    SemanticCompilationRequest:
+      $ref: ../schemas/semantic-compilation.request.schema.json
+    OntologySnapshot:
+      $ref: ../schemas/ontology.snapshot.schema.json
+    CandidateBundle:
+      $ref: ../schemas/candidate.bundle.schema.json
+    CompilationBundle:
+      $ref: ../schemas/compilation.bundle.schema.json
+    ValidationReport:
+      $ref: ../schemas/validation.report.schema.json
+    UncertaintyMap:
+      $ref: ../schemas/uncertainty.map.schema.json
+    CompilationFeedback:
+      $ref: ../schemas/compilation.feedback.schema.json
+    MemoryWriteProposal:
+      $ref: ../schemas/memory.write.proposal.schema.json
+    MemoryCommit:
+      $ref: ../schemas/memory.commit.schema.json
+    ContextPlanRequest:
+      $ref: ../schemas/context.plan.request.schema.json
+    ContextPlan:
+      $ref: ../schemas/context.plan.schema.json
+    TaskProjectionRequest:
+      $ref: ../schemas/task.projection.request.schema.json
+    TaskProjectionBundle:
+      $ref: ../schemas/task.projection.bundle.schema.json
+    CheckpointCreateRequest:
+      $ref: ../schemas/checkpoint.create.request.schema.json
+    Checkpoint:
+      $ref: ../schemas/checkpoint.schema.json
+    RestoreRequest:
+      $ref: ../schemas/restore.request.schema.json
+    SessionState:
+      $ref: ../schemas/session.state.schema.json
+    ErrorEnvelope:
+      $ref: ../schemas/common.schema.json#/$defs/errorEnvelope
+  headers:
+    Trace-Id:
+      required: true
+      schema:
+        type: string
+        format: uuid
+    Request-Id:
+      required: false
+      schema:
+        type: string
+        format: uuid
+    Idempotency-Key:
+      required: true
+      schema:
+        type: string
+  responses:
+    ValidationError:
+      description: Error de validación
+      headers:
+        Trace-Id:
+          $ref: '#/components/headers/Trace-Id'
+        Request-Id:
+          $ref: '#/components/headers/Request-Id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorEnvelope'
+    ConflictError:
+      description: Error de conflicto
+      headers:
+        Trace-Id:
+          $ref: '#/components/headers/Trace-Id'
+        Request-Id:
+          $ref: '#/components/headers/Request-Id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorEnvelope'
+    AuthError:
+      description: Error de autorización
+      headers:
+        Trace-Id:
+          $ref: '#/components/headers/Trace-Id'
+        Request-Id:
+          $ref: '#/components/headers/Request-Id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorEnvelope'
+    RateLimitError:
+      description: Error de límite de tasa
+      headers:
+        Trace-Id:
+          $ref: '#/components/headers/Trace-Id'
+        Request-Id:
+          $ref: '#/components/headers/Request-Id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorEnvelope'
+    TransientError:
+      description: Error transitorio
+      headers:
+        Trace-Id:
+          $ref: '#/components/headers/Trace-Id'
+        Request-Id:
+          $ref: '#/components/headers/Request-Id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorEnvelope'
+    InternalError:
+      description: Error interno
+      headers:
+        Trace-Id:
+          $ref: '#/components/headers/Trace-Id'
+        Request-Id:
+          $ref: '#/components/headers/Request-Id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorEnvelope'
+  securitySchemes:
+    OAuth2ClientCredentials:
+      type: oauth2
+      description: 'Token del control plane. Claims requeridos: sub, tenant_id, scopes
+        y acl_scopes. El header X-Tenant-Id MUST coincidir con tenant_id. Los acl_scopes
+        del token MUST cubrir el alcance derivado de la operación.'
+      flows:
+        clientCredentials:
+          tokenUrl: https://gsp.local/oauth/token
+          scopes:
+            core.retrieval.write: Crear RetrievalRequest y consumir EvidenceBundle
+              dentro del tenant autenticado.
+            core.compilation.write: Crear SemanticCompilationRequest y producir CompilationBundle
+              dentro del tenant autenticado.
+            core.memory.write: Proponer escrituras de memoria dentro del tenant autenticado.
+            core.context.write: Construir planes de contexto dentro del tenant autenticado.
+            core.task_projection.write: Proyectar bundles compilados a tareas dentro
+              del tenant autenticado.
+            core.session.checkpoint.write: Crear checkpoints de sesión dentro del
+              tenant autenticado.
+            core.session.restore.write: Restaurar sesiones/checkpoints dentro del
+              tenant autenticado.
+            agent.pipeline.filter: Filtrar EvidenceBatch del pipeline agente dentro
+              del tenant autenticado.
+            agent.pipeline.atomize: Atomizar evidencia del pipeline agente dentro
+              del tenant autenticado.
+            agent.pipeline.compile: Compilar AtomizedEvidence dentro del tenant autenticado.
+            agent.pipeline.project: Proyectar PredicateGraph a TaskPacket dentro del
+              tenant autenticado.
+            agent.verify: Verificar salidas agente dentro del tenant autenticado.
+            agent.run: Ejecutar pipeline agente dentro del tenant autenticado.
+            trading.mt5.state.read: Leer estado del terminal MT5 dentro del tenant
+              autenticado.
+            trading.mt5.account.read: Leer estado de cuenta MT5 dentro del tenant
+              autenticado.
+            trading.mt5.market.read: Leer snapshots de mercado MT5 dentro del tenant
+              autenticado.
+            trading.mt5.execution.check: Ejecutar pre-check de riesgo MT5 dentro del
+              tenant autenticado.
+            trading.mt5.execution.submit: Enviar ejecución MT5 dentro del tenant autenticado.
+    TenantHeader:
+      type: apiKey
+      in: header
+      name: X-Tenant-Id
+      description: Identificador de tenant. MUST coincidir con el claim tenant_id
+        del token OAuth2.
+paths:
+  /retrieval/requests:
+    post:
+      operationId: createRetrievalRequest
+      summary: Ejecuta retrieval y retorna EvidenceBundle
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RetrievalRequest'
+      responses:
+        '200':
+          description: EvidenceBundle
+          headers:
+            Trace-Id:
+              $ref: '#/components/headers/Trace-Id'
+            Request-Id:
+              $ref: '#/components/headers/Request-Id'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EvidenceBundle'
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/AuthError'
+        '429':
+          $ref: '#/components/responses/RateLimitError'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      x-tenant-binding:
+        header: X-Tenant-Id
+        token_claim: tenant_id
+        rule: must_match
+      x-acl-scope-binding:
+        token_claim: acl_scopes
+        required_acl_scopes:
+        - core.retrieval
+        rule: request_field_must_be_subset_of_token_claim
+        request_field: source_constraints.acl_scope
+      security:
+      - OAuth2ClientCredentials:
+        - core.retrieval.write
+        TenantHeader: []
+      description: 'Tenant binding: `X-Tenant-Id` MUST coincide with token claim `tenant_id`.
+        ACL binding: token claim `acl_scopes` MUST cover source_constraints.acl_scope.'
+  /compilation/requests:
+    post:
+      operationId: createCompilationRequest
+      summary: Ejecuta compilación semántica y retorna CompilationBundle
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SemanticCompilationRequest'
+      responses:
+        '200':
+          description: CompilationBundle
+          headers:
+            Trace-Id:
+              $ref: '#/components/headers/Trace-Id'
+            Request-Id:
+              $ref: '#/components/headers/Request-Id'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CompilationBundle'
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/AuthError'
+        '429':
+          $ref: '#/components/responses/RateLimitError'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      x-tenant-binding:
+        header: X-Tenant-Id
+        token_claim: tenant_id
+        rule: must_match
+      x-acl-scope-binding:
+        token_claim: acl_scopes
+        required_acl_scopes:
+        - core.compilation
+        rule: derived_acl_scope_must_be_present_in_token_claim
+        request_field: null
+      security:
+      - OAuth2ClientCredentials:
+        - core.compilation.write
+        TenantHeader: []
+      description: 'Tenant binding: `X-Tenant-Id` MUST coincide with token claim `tenant_id`.
+        ACL binding: token claim `acl_scopes` MUST cover the derived operation scope.'
+  /memory/proposals:
+    post:
+      operationId: createMemoryProposal
+      summary: Valida y procesa una propuesta de memoria
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MemoryWriteProposal'
+      responses:
+        '200':
+          description: MemoryCommit
+          headers:
+            Trace-Id:
+              $ref: '#/components/headers/Trace-Id'
+            Request-Id:
+              $ref: '#/components/headers/Request-Id'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MemoryCommit'
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/AuthError'
+        '409':
+          $ref: '#/components/responses/ConflictError'
+        '429':
+          $ref: '#/components/responses/RateLimitError'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      x-tenant-binding:
+        header: X-Tenant-Id
+        token_claim: tenant_id
+        rule: must_match
+      x-acl-scope-binding:
+        token_claim: acl_scopes
+        required_acl_scopes:
+        - core.memory
+        rule: derived_acl_scope_must_be_present_in_token_claim
+        request_field: null
+      security:
+      - OAuth2ClientCredentials:
+        - core.memory.write
+        TenantHeader: []
+      description: 'Tenant binding: `X-Tenant-Id` MUST coincide with token claim `tenant_id`.
+        ACL binding: token claim `acl_scopes` MUST cover the derived operation scope.'
+  /context/plans:
+    post:
+      operationId: createContextPlan
+      summary: Compila un ContextPlan determinista
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ContextPlanRequest'
+      responses:
+        '200':
+          description: ContextPlan
+          headers:
+            Trace-Id:
+              $ref: '#/components/headers/Trace-Id'
+            Request-Id:
+              $ref: '#/components/headers/Request-Id'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ContextPlan'
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/AuthError'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      x-tenant-binding:
+        header: X-Tenant-Id
+        token_claim: tenant_id
+        rule: must_match
+      x-acl-scope-binding:
+        token_claim: acl_scopes
+        required_acl_scopes:
+        - core.context
+        rule: derived_acl_scope_must_be_present_in_token_claim
+        request_field: null
+      security:
+      - OAuth2ClientCredentials:
+        - core.context.write
+        TenantHeader: []
+      description: 'Tenant binding: `X-Tenant-Id` MUST coincide with token claim `tenant_id`.
+        ACL binding: token claim `acl_scopes` MUST cover the derived operation scope.'
+  /task-projections:
+    post:
+      operationId: createTaskProjection
+      summary: Proyecta contexto y restricciones al LLM final
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TaskProjectionRequest'
+      responses:
+        '200':
+          description: TaskProjectionBundle
+          headers:
+            Trace-Id:
+              $ref: '#/components/headers/Trace-Id'
+            Request-Id:
+              $ref: '#/components/headers/Request-Id'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TaskProjectionBundle'
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/AuthError'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      x-tenant-binding:
+        header: X-Tenant-Id
+        token_claim: tenant_id
+        rule: must_match
+      x-acl-scope-binding:
+        token_claim: acl_scopes
+        required_acl_scopes:
+        - core.task_projection
+        rule: derived_acl_scope_must_be_present_in_token_claim
+        request_field: null
+      security:
+      - OAuth2ClientCredentials:
+        - core.task_projection.write
+        TenantHeader: []
+      description: 'Tenant binding: `X-Tenant-Id` MUST coincide with token claim `tenant_id`.
+        ACL binding: token claim `acl_scopes` MUST cover the derived operation scope.'
+  /sessions/{session_id}/checkpoints:
+    post:
+      operationId: createCheckpoint
+      summary: Crea un checkpoint de sesión
+      parameters:
+      - in: path
+        name: session_id
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - in: header
+        name: Idempotency-Key
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CheckpointCreateRequest'
+      responses:
+        '200':
+          description: Checkpoint creado
+          headers:
+            Trace-Id:
+              $ref: '#/components/headers/Trace-Id'
+            Request-Id:
+              $ref: '#/components/headers/Request-Id'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Checkpoint'
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/AuthError'
+        '409':
+          $ref: '#/components/responses/ConflictError'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      x-tenant-binding:
+        header: X-Tenant-Id
+        token_claim: tenant_id
+        rule: must_match
+      x-acl-scope-binding:
+        token_claim: acl_scopes
+        required_acl_scopes:
+        - core.session.checkpoint
+        rule: derived_acl_scope_must_be_present_in_token_claim
+        request_field: null
+      security:
+      - OAuth2ClientCredentials:
+        - core.session.checkpoint.write
+        TenantHeader: []
+      description: 'Tenant binding: `X-Tenant-Id` MUST coincide with token claim `tenant_id`.
+        ACL binding: token claim `acl_scopes` MUST cover the derived operation scope.'
+  /sessions/{session_id}/restore:
+    post:
+      operationId: restoreCheckpoint
+      summary: Restaura una sesión desde checkpoint
+      parameters:
+      - in: path
+        name: session_id
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - in: header
+        name: Idempotency-Key
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RestoreRequest'
+      responses:
+        '200':
+          description: SessionState restaurado
+          headers:
+            Trace-Id:
+              $ref: '#/components/headers/Trace-Id'
+            Request-Id:
+              $ref: '#/components/headers/Request-Id'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionState'
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/AuthError'
+        '409':
+          $ref: '#/components/responses/ConflictError'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      x-tenant-binding:
+        header: X-Tenant-Id
+        token_claim: tenant_id
+        rule: must_match
+      x-acl-scope-binding:
+        token_claim: acl_scopes
+        required_acl_scopes:
+        - core.session.restore
+        rule: derived_acl_scope_must_be_present_in_token_claim
+        request_field: null
+      security:
+      - OAuth2ClientCredentials:
+        - core.session.restore.write
+        TenantHeader: []
+      description: 'Tenant binding: `X-Tenant-Id` MUST coincide with token claim `tenant_id`.
+        ACL binding: token claim `acl_scopes` MUST cover the derived operation scope.'
+security:
+- OAuth2ClientCredentials: []
+  TenantHeader: []

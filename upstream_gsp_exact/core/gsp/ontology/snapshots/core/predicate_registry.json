@@ -1,0 +1,77 @@
+{
+  "id_convention": "contract_id_to_curie",
+  "frame_predicates": [
+    {
+      "contract_id": "decision.adopted",
+      "canonical_id": "gsp:decisionAdopted",
+      "iri": "https://plataforma.local/gsp#decisionAdopted",
+      "domain": "gsp:DecisionFrame",
+      "range": "gsp:Project"
+    },
+    {
+      "contract_id": "requires",
+      "canonical_id": "gsp:requires",
+      "iri": "https://plataforma.local/gsp#requires",
+      "domain": "gsp:RequirementFrame",
+      "range": "gsp:SemanticNode"
+    }
+  ],
+  "relation_predicates": [
+    {
+      "contract_id": "supports",
+      "canonical_id": "gsp:supports",
+      "iri": "https://plataforma.local/gsp#supports",
+      "domain": "gsp:Frame",
+      "range": "gsp:Frame"
+    },
+    {
+      "contract_id": "contradicts",
+      "canonical_id": "gsp:contradicts",
+      "iri": "https://plataforma.local/gsp#contradicts",
+      "domain": "gsp:Frame",
+      "range": "gsp:Frame"
+    },
+    {
+      "contract_id": "depends_on",
+      "canonical_id": "gsp:dependsOn",
+      "iri": "https://plataforma.local/gsp#dependsOn",
+      "domain": "gsp:Frame",
+      "range": "gsp:Frame"
+    },
+    {
+      "contract_id": "blocks",
+      "canonical_id": "gsp:blocks",
+      "iri": "https://plataforma.local/gsp#blocks",
+      "domain": "gsp:Frame",
+      "range": "gsp:Frame"
+    },
+    {
+      "contract_id": "causes",
+      "canonical_id": "gsp:causes",
+      "iri": "https://plataforma.local/gsp#causes",
+      "domain": "gsp:Frame",
+      "range": "gsp:Frame"
+    },
+    {
+      "contract_id": "precedes",
+      "canonical_id": "gsp:precedes",
+      "iri": "https://plataforma.local/gsp#precedes",
+      "domain": "gsp:Frame",
+      "range": "gsp:Frame"
+    },
+    {
+      "contract_id": "corefers_with",
+      "canonical_id": "gsp:corefersWith",
+      "iri": "https://plataforma.local/gsp#corefersWith",
+      "domain": "gsp:Entity",
+      "range": "gsp:Entity"
+    },
+    {
+      "contract_id": "same_as",
+      "canonical_id": "gsp:sameAs",
+      "iri": "https://plataforma.local/gsp#sameAs",
+      "domain": "gsp:Entity",
+      "range": "gsp:Entity"
+    }
+  ]
+}

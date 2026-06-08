@@ -1,0 +1,32 @@
+description: Mutaciones locales controladas para bootstrap y generación derivada por
+  slice.
+target_slices:
+- 00_bootstrap
+- 01_core_gsp
+- 02_agent_product_surface
+- 03_agent_pipeline
+- 04_trading_mt5
+- 05_conformance_and_hardening
+enabled_commands:
+- bootstrap
+- codegen
+- validate
+- contract-test
+- fixture-replay
+- smoke
+- audit-log
+- openapi-check
+- scorecard
+- e2e
+- hardening
+- performance
+disabled_commands: []
+network_policy: local_only
+connector_policy: stub_only
+mt5_policy: simulation_only
+approval_policy: review_required
+reporting_policy:
+  reports_required: true
+  scorecards_required: true
+  fail_on_gaps: true
+codex_profile_id: controlled_write

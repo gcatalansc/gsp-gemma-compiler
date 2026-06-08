@@ -1,0 +1,6 @@
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix gsp: <https://plataforma.local/gsp#> .
+
+gsp:EvidenceSupport a prov:Entity .
+gsp:CompilationRun a prov:Activity .
+gsp:CanonicalEntity a prov:Entity .

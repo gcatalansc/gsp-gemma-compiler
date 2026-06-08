@@ -1,0 +1,17 @@
+meta:
+  fixture_id: equivalent_chunking
+  category: metamorphic
+  task_type: audit
+  source_docs:
+  - spec/19-CONFORMANCE-SUITE.md
+  expected_behavior: La transformación no debe romper invariantes semánticos
+  expected_contracts:
+  - retrieval.request
+  - context.plan
+  severity_if_fail: p1
+base_fixture_ref: fixture://golden/verify_conflict
+transformation: chunks equivalentes con diferente corte
+expected_invariants:
+- citations_preserved
+- conflict_visibility_preserved
+- context_plan_precedence_preserved

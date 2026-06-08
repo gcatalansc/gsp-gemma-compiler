@@ -1,0 +1,55 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix gsp: <https://plataforma.local/gsp#> .
+
+gsp:decisionAdopted a rdf:Property ;
+  gsp:contractId "decision.adopted" ;
+  rdfs:domain gsp:DecisionFrame ;
+  rdfs:range gsp:Project .
+
+
+gsp:requires a rdf:Property ;
+  gsp:contractId "requires" ;
+  rdfs:domain gsp:RequirementFrame ;
+  rdfs:range gsp:SemanticNode .
+
+gsp:supports a rdf:Property ;
+  gsp:contractId "supports" ;
+  rdfs:domain gsp:Frame ;
+  rdfs:range gsp:Frame .
+
+gsp:contradicts a rdf:Property , owl:SymmetricProperty ;
+  gsp:contractId "contradicts" ;
+  rdfs:domain gsp:Frame ;
+  rdfs:range gsp:Frame .
+
+gsp:dependsOn a rdf:Property ;
+  gsp:contractId "depends_on" ;
+  rdfs:domain gsp:Frame ;
+  rdfs:range gsp:Frame .
+
+gsp:blocks a rdf:Property ;
+  gsp:contractId "blocks" ;
+  rdfs:domain gsp:Frame ;
+  rdfs:range gsp:Frame .
+
+gsp:causes a rdf:Property ;
+  gsp:contractId "causes" ;
+  rdfs:domain gsp:Frame ;
+  rdfs:range gsp:Frame .
+
+gsp:precedes a rdf:Property ;
+  gsp:contractId "precedes" ;
+  rdfs:domain gsp:Frame ;
+  rdfs:range gsp:Frame .
+
+gsp:corefersWith a rdf:Property , owl:SymmetricProperty ;
+  gsp:contractId "corefers_with" ;
+  rdfs:domain gsp:Entity ;
+  rdfs:range gsp:Entity .
+
+gsp:sameAs a rdf:Property , owl:SymmetricProperty ;
+  gsp:contractId "same_as" ;
+  rdfs:domain gsp:Entity ;
+  rdfs:range gsp:Entity .

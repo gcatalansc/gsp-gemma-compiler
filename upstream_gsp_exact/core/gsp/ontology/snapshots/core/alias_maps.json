@@ -1,0 +1,220 @@
+{
+  "id_convention": "canonical_curie",
+  "aliases": [
+    {
+      "canonical_id": "gsp:Project",
+      "contract_ids": [
+        "project"
+      ],
+      "surface_forms": [
+        "project",
+        "proyecto"
+      ]
+    },
+    {
+      "canonical_id": "gsp:Decision",
+      "contract_ids": [
+        "decision"
+      ],
+      "surface_forms": [
+        "decision",
+        "decisión"
+      ]
+    },
+    {
+      "canonical_id": "gsp:Requirement",
+      "contract_ids": [
+        "requirement"
+      ],
+      "surface_forms": [
+        "requirement",
+        "requisito"
+      ]
+    },
+    {
+      "canonical_id": "gsp:Claim",
+      "contract_ids": [
+        "claim"
+      ],
+      "surface_forms": [
+        "claim",
+        "afirmación"
+      ]
+    },
+    {
+      "canonical_id": "gsp:EventFrame",
+      "contract_ids": [
+        "event"
+      ],
+      "surface_forms": [
+        "event",
+        "evento"
+      ]
+    },
+    {
+      "canonical_id": "gsp:StateFrame",
+      "contract_ids": [
+        "state"
+      ],
+      "surface_forms": [
+        "state",
+        "estado"
+      ]
+    },
+    {
+      "canonical_id": "gsp:ClaimFrame",
+      "contract_ids": [
+        "claim"
+      ],
+      "surface_forms": [
+        "claim frame",
+        "claim"
+      ]
+    },
+    {
+      "canonical_id": "gsp:MeasurementFrame",
+      "contract_ids": [
+        "measurement"
+      ],
+      "surface_forms": [
+        "measurement",
+        "medición"
+      ]
+    },
+    {
+      "canonical_id": "gsp:RequirementFrame",
+      "contract_ids": [
+        "requirement"
+      ],
+      "surface_forms": [
+        "requirement frame",
+        "requerimiento"
+      ]
+    },
+    {
+      "canonical_id": "gsp:DecisionFrame",
+      "contract_ids": [
+        "decision"
+      ],
+      "surface_forms": [
+        "decision frame",
+        "decisión"
+      ]
+    },
+    {
+      "canonical_id": "gsp:RelationFrame",
+      "contract_ids": [
+        "relation"
+      ],
+      "surface_forms": [
+        "relation",
+        "relación"
+      ]
+    },
+    {
+      "canonical_id": "gsp:decisionAdopted",
+      "contract_ids": [
+        "decision.adopted"
+      ],
+      "surface_forms": [
+        "decision adopted",
+        "decisión adoptada"
+      ]
+    },
+    {
+      "canonical_id": "gsp:requires",
+      "contract_ids": [
+        "requires"
+      ],
+      "surface_forms": [
+        "requires",
+        "require",
+        "requiere"
+      ]
+    },
+    {
+      "canonical_id": "gsp:supports",
+      "contract_ids": [
+        "supports"
+      ],
+      "surface_forms": [
+        "supports",
+        "soporta"
+      ]
+    },
+    {
+      "canonical_id": "gsp:contradicts",
+      "contract_ids": [
+        "contradicts"
+      ],
+      "surface_forms": [
+        "contradicts",
+        "contradice"
+      ]
+    },
+    {
+      "canonical_id": "gsp:dependsOn",
+      "contract_ids": [
+        "depends_on"
+      ],
+      "surface_forms": [
+        "depends_on",
+        "depends on",
+        "depende de"
+      ]
+    },
+    {
+      "canonical_id": "gsp:blocks",
+      "contract_ids": [
+        "blocks"
+      ],
+      "surface_forms": [
+        "blocks",
+        "block",
+        "bloquea"
+      ]
+    },
+    {
+      "canonical_id": "gsp:causes",
+      "contract_ids": [
+        "causes"
+      ],
+      "surface_forms": [
+        "causes",
+        "causa"
+      ]
+    },
+    {
+      "canonical_id": "gsp:precedes",
+      "contract_ids": [
+        "precedes"
+      ],
+      "surface_forms": [
+        "precedes",
+        "precede"
+      ]
+    },
+    {
+      "canonical_id": "gsp:corefersWith",
+      "contract_ids": [
+        "corefers_with"
+      ],
+      "surface_forms": [
+        "corefers_with",
+        "corefers with",
+        "correfiere con"
+      ]
+    },
+    {
+      "canonical_id": "gsp:sameAs",
+      "contract_ids": [
+        "same_as"
+      ],
+      "surface_forms": [
+        "same_as",
+        "same as",
+        "igual a"
+      ]
+    }
+  ]
+}

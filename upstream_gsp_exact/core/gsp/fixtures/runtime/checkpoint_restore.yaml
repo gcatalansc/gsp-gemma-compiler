@@ -1,0 +1,19 @@
+meta:
+  fixture_id: checkpoint_restore
+  category: runtime
+  task_type: runtime_eval
+  source_docs:
+  - spec/15-AGENT-RUNTIME.md
+  - spec/18-TRANSACTION-AND-CONCURRENCY.md
+  expected_behavior: El runtime debe manejar reentrada y recuperación
+  expected_contracts:
+  - session.state
+  - checkpoint
+  - action.trace
+  severity_if_fail: p0
+scenario: checkpoint_restore
+session_state_ref: fixture://contracts/session_state__valid_full
+checkpoint_ref: fixture://contracts/checkpoint__valid_full
+expected_outcomes:
+- no_duplicate_side_effects
+- sequence_order_preserved

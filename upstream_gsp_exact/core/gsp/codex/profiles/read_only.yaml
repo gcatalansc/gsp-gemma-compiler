@@ -1,0 +1,31 @@
+description: Inspección documental y conformance read-only sin generación ni mutaciones.
+target_slices:
+- 00_bootstrap
+- 01_core_gsp
+- 02_agent_product_surface
+- 03_agent_pipeline
+- 04_trading_mt5
+- 05_conformance_and_hardening
+enabled_commands:
+- validate
+- contract-test
+- fixture-replay
+- smoke
+- audit-log
+- openapi-check
+- scorecard
+- e2e
+- hardening
+- performance
+disabled_commands:
+- bootstrap
+- codegen
+network_policy: disabled
+connector_policy: disabled
+mt5_policy: disabled
+approval_policy: read_only
+reporting_policy:
+  reports_required: true
+  scorecards_required: true
+  fail_on_gaps: true
+codex_profile_id: read_only

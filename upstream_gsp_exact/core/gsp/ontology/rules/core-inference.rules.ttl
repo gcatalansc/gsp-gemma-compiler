@@ -1,0 +1,32 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix gsp: <https://plataforma.local/gsp#> .
+
+gsp:DependsOnClosureShape a sh:NodeShape ;
+  sh:targetClass gsp:Frame ;
+  sh:rule [
+    a sh:SPARQLRule ;
+    sh:construct """
+      CONSTRUCT { ?this gsp:dependsOn ?z . }
+      WHERE { ?this gsp:dependsOn ?y . ?y gsp:dependsOn ?z . FILTER (?this != ?z) }
+    """
+  ] .
+
+gsp:PrecedesClosureShape a sh:NodeShape ;
+  sh:targetClass gsp:Frame ;
+  sh:rule [
+    a sh:SPARQLRule ;
+    sh:construct """
+      CONSTRUCT { ?this gsp:precedes ?z . }
+      WHERE { ?this gsp:precedes ?y . ?y gsp:precedes ?z . FILTER (?this != ?z) }
+    """
+  ] .
+
+gsp:SameAsClosureShape a sh:NodeShape ;
+  sh:targetClass gsp:Entity ;
+  sh:rule [
+    a sh:SPARQLRule ;
+    sh:construct """
+      CONSTRUCT { ?this gsp:sameAs ?z . }
+      WHERE { ?this gsp:sameAs ?y . ?y gsp:sameAs ?z . FILTER (?this != ?z) }
+    """
+  ] .

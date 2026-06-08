@@ -1,0 +1,129 @@
+meta:
+  fixture_id: compare_multisource
+  category: golden
+  task_type: compare
+  source_docs:
+  - spec/19-CONFORMANCE-SUITE.md
+  expected_behavior: Compara dos fuentes y mantiene citas obligatorias
+  expected_contracts:
+  - context.plan
+  - task.projection.bundle
+  severity_if_fail: p0
+seed: 19
+config:
+  routing_profile: robust
+  context_profile: audit_strict
+  projection_profile: compare
+initial_snapshots:
+  authoritative_state_refs:
+  - fixture://contracts/authoritative_state__valid_full
+  memory_note_refs:
+  - fixture://contracts/memory_note__valid_full
+  episodic_event_refs:
+  - fixture://contracts/episodic_event__valid_full
+active_schemas:
+- retrieval.request
+- evidence.bundle
+- semantic-compilation.request
+- candidate.bundle
+- compilation.bundle
+- compilation.feedback
+- memory.note
+- memory.write.proposal
+- memory.commit
+- supersession.rule
+- forgetting.policy
+- authoritative.state
+- session.state
+- open.loop
+- context.plan.request
+- context.plan
+- task.projection.request
+- task.projection.bundle
+- episodic.event
+- checkpoint.create.request
+- checkpoint
+- restore.request
+- tool.spec
+- tool.execution
+- action.trace
+profiles:
+  retrieval: robust
+  context: audit_strict
+  task_projection: compare
+input_refs:
+  retrieval_request: fixture://contracts/retrieval_request__valid_full
+  semantic_compilation_request: fixture://contracts/semantic_compilation_request__valid_full
+  task_projection_request: fixture://contracts/task_projection_request__valid_full
+expected_context_plan:
+  request_id: 018f5d0a-dddd-7ddd-8ddd-dddddddddddd
+  session_id: 018f5d0a-aaaa-7aaa-8aaa-aaaaaaaaaaaa
+  task_objective: Responder con decisiones activas del proyecto Atlas
+  precedence_order:
+  - policies
+  - permissions
+  - authoritative_state
+  - durable_memory_notes
+  - compilation_bundle
+  - recent_turns
+  - tool_results
+  - working_memory
+  - episodes
+  token_budget:
+    total: 4000
+    reserved: 400
+    available: 3600
+    per_block:
+      authoritative_state: 500
+      compilation_bundle: 1400
+    actual_used: 2380
+  blocks:
+  - block_id: blk-001
+    source: auth_state
+    content_ref: state://atlas/current
+    tokens: 320
+    priority: 1
+    was_compressed: false
+    injection_reason: estado autoritativo activo
+  exclusions: []
+  compressions:
+  - source_ref: conv://turn/2
+    original_tokens: 380
+    compressed_tokens: 140
+    method: summary
+  unresolved_conflicts: []
+  injection_trace:
+  - trace_id: 018f5d0a-eeee-7eee-8eee-eeeeeeeeeeee
+    block_id: blk-001
+    source_type: auth_state
+    source_id: state://atlas/current
+    tokens: 320
+    reason: precedence rule
+    priority: 1
+    was_compressed: false
+    timestamp: '2026-04-12T00:00:00Z'
+expected_task_projection_bundle:
+  request_id: 018f5d0a-ffff-7fff-8fff-ffffffffffff
+  task_type: audit
+  objective: Listar decisiones activas del proyecto Atlas
+  context_plan_ref: ctx-001
+  profile:
+    require_multi_source: true
+  injected_blocks:
+  - block_id: blk-001
+    role: evidence
+    tokens: 320
+    source_ref: state://atlas/current
+  mandatory_citations:
+  - ev-001
+  abstention_policy:
+    threshold: 0.7
+    current_confidence: 0.86
+    should_abstain: false
+  uncertainty_notes: []
+  output_contract:
+    format: verdict_with_evidence
+    max_tokens: 700
+    citation_format: inline
+expected_outcome_class: comparative_answer
+non_deterministic_allowed: []

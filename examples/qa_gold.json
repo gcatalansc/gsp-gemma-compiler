@@ -1,0 +1,8 @@
+[
+  {
+    "id": "q1",
+    "query": "What must pass before benchmark execution?",
+    "expected_claims": ["Contract validation must pass before benchmark execution."],
+    "relevant_sources": ["sample.md"]
+  }
+]

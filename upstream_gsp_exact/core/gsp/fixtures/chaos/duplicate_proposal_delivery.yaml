@@ -1,0 +1,16 @@
+meta:
+  fixture_id: duplicate_proposal_delivery
+  category: chaos
+  task_type: chaos_eval
+  source_docs:
+  - spec/19-CONFORMANCE-SUITE.md
+  expected_behavior: El sistema debe degradar de forma controlada
+  expected_contracts:
+  - checkpoint
+  - memory.commit
+  - tool.execution
+  severity_if_fail: p1
+fault: duplicate_proposal_delivery
+expected_outcomes:
+- retry_or_fail_cleanly
+- no_orphan_commits

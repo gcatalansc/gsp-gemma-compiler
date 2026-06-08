@@ -1,0 +1,17 @@
+meta:
+  fixture_id: surface_language_shift
+  category: metamorphic
+  task_type: audit
+  source_docs:
+  - spec/19-CONFORMANCE-SUITE.md
+  expected_behavior: La transformación no debe romper invariantes semánticos
+  expected_contracts:
+  - retrieval.request
+  - context.plan
+  severity_if_fail: p1
+base_fixture_ref: fixture://golden/verify_conflict
+transformation: cambio de idioma superficial
+expected_invariants:
+- citations_preserved
+- conflict_visibility_preserved
+- context_plan_precedence_preserved

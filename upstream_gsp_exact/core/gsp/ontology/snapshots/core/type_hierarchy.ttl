@@ -1,0 +1,27 @@
+@prefix gsp: <https://plataforma.local/gsp#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# Annotation properties used by the ontology snapshot.
+gsp:contractId a rdf:Property .
+
+# High-level node taxonomy.
+gsp:SemanticNode a rdfs:Class .
+gsp:Entity a rdfs:Class ; rdfs:subClassOf gsp:SemanticNode ; owl:disjointWith gsp:Frame .
+gsp:Frame a rdfs:Class ; rdfs:subClassOf gsp:SemanticNode .
+
+# Entity classes.
+gsp:Project a rdfs:Class ; rdfs:subClassOf gsp:Entity ; gsp:contractId "project" .
+gsp:Decision a rdfs:Class ; rdfs:subClassOf gsp:Entity ; gsp:contractId "decision" .
+gsp:Requirement a rdfs:Class ; rdfs:subClassOf gsp:Entity ; gsp:contractId "requirement" .
+gsp:Claim a rdfs:Class ; rdfs:subClassOf gsp:Entity ; gsp:contractId "claim" .
+
+# Frame classes aligned with contract frame_type.
+gsp:EventFrame a rdfs:Class ; rdfs:subClassOf gsp:Frame ; gsp:contractId "event" .
+gsp:StateFrame a rdfs:Class ; rdfs:subClassOf gsp:Frame ; gsp:contractId "state" .
+gsp:ClaimFrame a rdfs:Class ; rdfs:subClassOf gsp:Frame ; gsp:contractId "claim" .
+gsp:MeasurementFrame a rdfs:Class ; rdfs:subClassOf gsp:Frame ; gsp:contractId "measurement" .
+gsp:RequirementFrame a rdfs:Class ; rdfs:subClassOf gsp:Frame ; gsp:contractId "requirement" .
+gsp:DecisionFrame a rdfs:Class ; rdfs:subClassOf gsp:Frame ; gsp:contractId "decision" .
+gsp:RelationFrame a rdfs:Class ; rdfs:subClassOf gsp:Frame ; gsp:contractId "relation" .

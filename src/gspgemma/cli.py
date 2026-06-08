@@ -10,8 +10,16 @@ from rich.console import Console
 from gspgemma.contracts.fixture_replay import replay_fixtures
 from gspgemma.contracts.guards import assert_no_local_schema_shadows
 from gspgemma.contracts.hashes import verify_upstream_hashes
-from gspgemma.contracts.validator import validate_contracts
+from gspgemma.contracts.loader import load_schema_catalog
+from gspgemma.contracts.validator import (
+    build_schema_registry,
+    validate_contracts,
+    validate_instance,
+)
+from gspgemma.ingest.pipeline import build_corpus_index
 from gspgemma.paths import FIXTURE_ROOT, HASH_MANIFEST, REPORTS_ROOT, SCHEMA_ROOT
+from gspgemma.reports import write_report
+from gspgemma.retrieval.pipeline import retrieve_evidence
 
 app = typer.Typer(no_args_is_help=True, help="GSP-Gemma compiler slice CLI.")
 console = Console()
@@ -71,14 +79,27 @@ def phase_stub(command_name: str) -> None:
 
 @app.command()
 def ingest(corpus_dir: Path) -> None:
-    _ = corpus_dir
-    phase_stub("ingest")
+    index = build_corpus_index(corpus_dir)
+    report_path = write_report("corpus_index.json", index)
+    console.print(
+        f"[green]Corpus indexed.[/green] documents={len(index['documents'])} "
+        f"chunks={len(index['chunks'])} report={report_path}"
+    )
 
 
 @app.command()
-def retrieve(query: Annotated[str, typer.Option("--query")]) -> None:
-    _ = query
-    phase_stub("retrieve")
+def retrieve(
+    query: Annotated[str, typer.Option("--query")],
+    top_k: Annotated[int, typer.Option("--top-k", min=1)] = 5,
+) -> None:
+    bundle = retrieve_evidence(query, top_k=top_k)
+    catalog = load_schema_catalog()
+    validate_instance(bundle, catalog.schema("evidence.bundle"), build_schema_registry(catalog))
+    report_path = write_report("evidence_bundle.json", bundle)
+    console.print(
+        f"[green]EvidenceBundle written.[/green] "
+        f"items={len(bundle['evidence_items'])} report={report_path}"
+    )
 
 
 @app.command()

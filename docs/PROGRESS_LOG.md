@@ -39,5 +39,14 @@ Persistent external memory for this project. Update this file whenever project s
 
 ### Next Work
 
-- Phase 2: implement Markdown/TXT ingestion and retrieval only after re-running Phase 0/1 gates.
-- Required Phase 2 target reports: `reports/corpus_index.json` and `reports/evidence_bundle.json`.
+- Phase 3: deterministic candidate extraction and semantic compilation, only after re-running contract and retrieval gates.
+- Required Phase 3 target reports: `reports/candidate_bundle.json`, `reports/compilation_bundle.json`, `reports/validation_report.json`, and `reports/uncertainty_map.json`.
+
+### Phase 2 Update
+
+- Markdown/TXT ingestion is implemented through `gspgemma.ingest.pipeline`.
+- Deterministic lexical retrieval is implemented through `gspgemma.retrieval.pipeline`.
+- `python -m gspgemma ingest examples/corpus` now writes `reports/corpus_index.json`.
+- `python -m gspgemma retrieve --query "What must pass before benchmark execution?"` now writes an upstream-valid `reports/evidence_bundle.json`.
+- Remaining Phase 0/1 stubs: `compile`, `project`, `answer`, and `benchmark`.
+- Verification after Phase 2: upstream hashes pass, contract validation passes, fixture replay passes, ingest/retrieve pass, `pytest -q` passes with 14 tests, and `ruff check .` passes.

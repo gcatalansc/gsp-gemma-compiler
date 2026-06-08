@@ -1,0 +1,43 @@
+{
+  "chunks": [
+    {
+      "chunk_id": "doc-9aa8614af047-chunk-001",
+      "doc_id": "doc-9aa8614af047",
+      "modality": "text",
+      "section_path": [
+        "GSP-Gemma Sample"
+      ],
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/corpus/sample.md",
+      "span_end": 78,
+      "span_start": 20,
+      "text": "Contract validation must pass before benchmark execution.",
+      "title": "GSP-Gemma Sample"
+    },
+    {
+      "chunk_id": "doc-9aa8614af047-chunk-002",
+      "doc_id": "doc-9aa8614af047",
+      "modality": "text",
+      "section_path": [
+        "GSP-Gemma Sample"
+      ],
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/corpus/sample.md",
+      "span_end": 143,
+      "span_start": 79,
+      "text": "Benchmark execution must not proceed when fixture replay fails.",
+      "title": "GSP-Gemma Sample"
+    }
+  ],
+  "corpus_dir": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/corpus",
+  "documents": [
+    {
+      "chunk_count": 2,
+      "doc_id": "doc-9aa8614af047",
+      "relative_path": "sample.md",
+      "sha256": "596a17c85c4de2e801c20fb3690b1cf75afcebe20f039313b8b621250293f597",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/corpus/sample.md",
+      "title": "sample"
+    }
+  ],
+  "generated_at": "2026-06-08T15:12:11Z",
+  "schema_version": "gspgemma.corpus-index.v1"
+}

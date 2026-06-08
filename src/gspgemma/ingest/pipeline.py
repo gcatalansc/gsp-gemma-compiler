@@ -5,7 +5,7 @@ import re
 from pathlib import Path
 from typing import Any
 
-from gspgemma.paths import PROJECT_ROOT, resolve_project_path
+from gspgemma.paths import reports_root, resolve_project_path
 from gspgemma.reports import utc_now
 
 SUPPORTED_EXTENSIONS = {".md", ".txt"}
@@ -151,4 +151,4 @@ def build_corpus_index(corpus_dir: Path | str) -> dict[str, Any]:
 
 
 def default_corpus_index_path() -> Path:
-    return PROJECT_ROOT / "reports" / "corpus_index.json"
+    return reports_root() / "corpus_index.json"

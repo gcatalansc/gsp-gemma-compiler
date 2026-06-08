@@ -29,6 +29,33 @@
     },
     {
       "arguments": {
+        "object": "men-ad876173",
+        "subject": "men-3cdb0b9b"
+      },
+      "candidate_frame_id": "cand-6117a8aa",
+      "frame_type": "requirement",
+      "modality": "asserted",
+      "polarity": "positive",
+      "predicate_candidate": "requires",
+      "qualifiers": {
+        "surface_text": "Benchmark execution must proceed when fixture replay fails"
+      },
+      "scores": {
+        "extraction": 0.86
+      },
+      "support": [
+        {
+          "evidence_id": "7a83bfaa-1085-532d-9fd5-4e281373c4a0",
+          "span": {
+            "end": 203,
+            "start": 144
+          }
+        }
+      ],
+      "temporal": {}
+    },
+    {
+      "arguments": {
         "object": "men-f5d09eba",
         "subject": "men-ccbdd4e9"
       },
@@ -83,6 +110,38 @@
         "start": 20
       },
       "text": "pass before benchmark execution",
+      "type_candidates": [
+        {
+          "score": 0.82,
+          "type_id": "requirement_target"
+        }
+      ]
+    },
+    {
+      "evidence_id": "7a83bfaa-1085-532d-9fd5-4e281373c4a0",
+      "extractor_score": 0.86,
+      "mention_id": "men-3cdb0b9b",
+      "span": {
+        "end": 163,
+        "start": 144
+      },
+      "text": "Benchmark execution",
+      "type_candidates": [
+        {
+          "score": 0.82,
+          "type_id": "local_entity"
+        }
+      ]
+    },
+    {
+      "evidence_id": "7a83bfaa-1085-532d-9fd5-4e281373c4a0",
+      "extractor_score": 0.86,
+      "mention_id": "men-ad876173",
+      "span": {
+        "end": 203,
+        "start": 144
+      },
+      "text": "proceed when fixture replay fails",
       "type_candidates": [
         {
           "score": 0.82,

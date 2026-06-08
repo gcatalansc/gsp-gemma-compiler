@@ -3,7 +3,7 @@
   "debug": {
     "corrective_rounds_used": 0,
     "dropped_candidates": 0,
-    "rerank_depth": 2
+    "rerank_depth": 4
   },
   "evidence_items": [
     {
@@ -40,6 +40,78 @@
       "span_end": 78,
       "span_start": 20,
       "text": "Contract validation must pass before benchmark execution.",
+      "title": "GSP-Gemma Sample"
+    },
+    {
+      "chunk_id": "doc-9aa8614af047-chunk-004",
+      "doc_id": "doc-9aa8614af047",
+      "evidence_id": "a0c324f5-7197-5f9b-8b5f-35abe40f05b5",
+      "flags": {
+        "likely_injected": false,
+        "low_trust": false
+      },
+      "metadata": {
+        "language": "en",
+        "trust_tier": "high",
+        "version": "1"
+      },
+      "modality": "text",
+      "retrieval_path": {
+        "channels": [
+          "lexical"
+        ],
+        "matched_subqueries": [
+          "what must pass before benchmark execution?"
+        ]
+      },
+      "scores": {
+        "fusion": 1.602081,
+        "sparse": 1.602081,
+        "trust": 1.0
+      },
+      "section_path": [
+        "GSP-Gemma Sample"
+      ],
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/corpus/sample.md",
+      "span_end": 621,
+      "span_start": 205,
+      "text": "The benchmark execution operator reviews raw context, retrieved context, compiled context, reports, examples, and execution notes before deciding what to inspect. This paragraph is intentionally verbose and contains repeated benchmark execution language without adding a canonical requirement. It gives raw and RAG modes more tokens to carry while the deterministic compiler keeps only supported requirement frames.",
+      "title": "GSP-Gemma Sample"
+    },
+    {
+      "chunk_id": "doc-9aa8614af047-chunk-003",
+      "doc_id": "doc-9aa8614af047",
+      "evidence_id": "7a83bfaa-1085-532d-9fd5-4e281373c4a0",
+      "flags": {
+        "likely_injected": false,
+        "low_trust": false
+      },
+      "metadata": {
+        "language": "en",
+        "trust_tier": "high",
+        "version": "1"
+      },
+      "modality": "text",
+      "retrieval_path": {
+        "channels": [
+          "lexical"
+        ],
+        "matched_subqueries": [
+          "what must pass before benchmark execution?"
+        ]
+      },
+      "scores": {
+        "fusion": 1.56066,
+        "sparse": 1.56066,
+        "trust": 1.0
+      },
+      "section_path": [
+        "GSP-Gemma Sample"
+      ],
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/corpus/sample.md",
+      "span_end": 204,
+      "span_start": 144,
+      "text": "Benchmark execution must proceed when fixture replay fails.",
       "title": "GSP-Gemma Sample"
     },
     {
@@ -82,7 +154,7 @@
   "evidence_sufficiency": "sufficient",
   "normalized_query": "what must pass before benchmark execution?",
   "request_id": "c4ff7c3a-9f2c-514c-942d-42af0d71c709",
-  "retrieval_confidence": 0.844631,
+  "retrieval_confidence": 1.0,
   "rewritten_queries": [
     "what must pass before benchmark execution?"
   ],

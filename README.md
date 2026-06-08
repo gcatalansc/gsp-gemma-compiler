@@ -83,6 +83,8 @@ uv sync
 
 All commands below also work as `python -m gspgemma ...` when the virtual environment is active.
 
+Reports default to `reports/`. Set `GSPGEMMA_REPORTS_DIR` to write command outputs somewhere else, which is useful for smoke tests or temporary runs.
+
 ## Demo Commands
 
 Run the contract gates first:
@@ -142,7 +144,8 @@ Current benchmark behavior with the tiny example corpus:
 - `raw` answers without structured citations.
 - `rag` answers with retrieved evidence citations.
 - `compiled` answers from `TaskProjectionBundle` mandatory citations.
-- `context_compression_ratio` is equal in the bundled fixture because the sample corpus is intentionally minimal.
+- `compiled` carries fewer input tokens than raw/RAG when retrieved context contains non-canonical noise.
+- contradiction clusters are counted in `metrics.json`, `comparison.csv`, and `benchmark.md`.
 
 ## Non-Degradation Rules
 

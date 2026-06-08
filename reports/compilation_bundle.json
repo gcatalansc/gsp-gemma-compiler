@@ -29,7 +29,7 @@
         ]
       },
       "resolution_status": "local_only",
-      "timestamp": "2026-06-08T15:36:34Z",
+      "timestamp": "2026-06-08T16:01:10Z",
       "type_id": "local_entity"
     },
     {
@@ -57,7 +57,7 @@
         ]
       },
       "resolution_status": "local_only",
-      "timestamp": "2026-06-08T15:36:34Z",
+      "timestamp": "2026-06-08T16:01:10Z",
       "type_id": "requirement_target"
     },
     {
@@ -75,17 +75,17 @@
       "provenance": {
         "support": [
           {
-            "evidence_id": "60cf4de1-00f4-5722-8bec-c83a061583ac",
+            "evidence_id": "7a83bfaa-1085-532d-9fd5-4e281373c4a0",
             "source_id": "doc-9aa8614af047",
             "span": {
-              "end": 142,
-              "start": 79
+              "end": 203,
+              "start": 144
             }
           }
         ]
       },
       "resolution_status": "local_only",
-      "timestamp": "2026-06-08T15:36:34Z",
+      "timestamp": "2026-06-08T16:01:10Z",
       "type_id": "local_entity"
     },
     {
@@ -103,17 +103,17 @@
       "provenance": {
         "support": [
           {
-            "evidence_id": "60cf4de1-00f4-5722-8bec-c83a061583ac",
+            "evidence_id": "7a83bfaa-1085-532d-9fd5-4e281373c4a0",
             "source_id": "doc-9aa8614af047",
             "span": {
-              "end": 142,
-              "start": 79
+              "end": 203,
+              "start": 144
             }
           }
         ]
       },
       "resolution_status": "local_only",
-      "timestamp": "2026-06-08T15:36:34Z",
+      "timestamp": "2026-06-08T16:01:10Z",
       "type_id": "requirement_target"
     }
   ],
@@ -155,7 +155,7 @@
         "surface_text": "Contract validation must pass before benchmark execution"
       },
       "temporal": {
-        "asserted_at": "2026-06-08T15:36:34Z"
+        "asserted_at": "2026-06-08T16:01:10Z"
       },
       "validation_state": {
         "contradiction_status": "none",
@@ -175,10 +175,56 @@
         "confidence": {
           "compiler": 0.9,
           "extractor": 0.86,
-          "final": 0.86,
-          "validator": 0.95
+          "final": 0.62,
+          "validator": 0.7
         },
-        "status": "observed"
+        "status": "conflicted"
+      },
+      "frame_id": "fr-c3f7b3b0",
+      "frame_type": "requirement",
+      "modality": "asserted",
+      "polarity": "positive",
+      "predicate_id": "requires",
+      "provenance": {
+        "support": [
+          {
+            "evidence_id": "7a83bfaa-1085-532d-9fd5-4e281373c4a0",
+            "source_id": "doc-9aa8614af047",
+            "span": {
+              "end": 203,
+              "start": 144
+            }
+          }
+        ]
+      },
+      "qualifiers": {
+        "surface_text": "Benchmark execution must proceed when fixture replay fails"
+      },
+      "temporal": {
+        "asserted_at": "2026-06-08T16:01:10Z"
+      },
+      "validation_state": {
+        "contradiction_status": "local_conflict",
+        "final_status": "flagged",
+        "ontology_valid": true,
+        "structural_valid": true,
+        "support_status": "supported",
+        "temporal_consistency": "unknown"
+      }
+    },
+    {
+      "arguments": {
+        "object": "ent-7e77822b",
+        "subject": "ent-5ecaa2fc"
+      },
+      "epistemic": {
+        "confidence": {
+          "compiler": 0.9,
+          "extractor": 0.86,
+          "final": 0.62,
+          "validator": 0.7
+        },
+        "status": "conflicted"
       },
       "frame_id": "fr-c860f27b",
       "frame_type": "requirement",
@@ -201,11 +247,11 @@
         "surface_text": "Benchmark execution must not proceed when fixture replay fails"
       },
       "temporal": {
-        "asserted_at": "2026-06-08T15:36:34Z"
+        "asserted_at": "2026-06-08T16:01:10Z"
       },
       "validation_state": {
-        "contradiction_status": "none",
-        "final_status": "accepted",
+        "contradiction_status": "local_conflict",
+        "final_status": "flagged",
         "ontology_valid": true,
         "structural_valid": true,
         "support_status": "supported",
@@ -239,6 +285,38 @@
         "start": 20
       },
       "text": "pass before benchmark execution",
+      "type_candidates": [
+        {
+          "score": 0.82,
+          "type_id": "requirement_target"
+        }
+      ]
+    },
+    {
+      "evidence_id": "7a83bfaa-1085-532d-9fd5-4e281373c4a0",
+      "extractor_score": 0.86,
+      "mention_id": "men-3cdb0b9b",
+      "span": {
+        "end": 163,
+        "start": 144
+      },
+      "text": "Benchmark execution",
+      "type_candidates": [
+        {
+          "score": 0.82,
+          "type_id": "local_entity"
+        }
+      ]
+    },
+    {
+      "evidence_id": "7a83bfaa-1085-532d-9fd5-4e281373c4a0",
+      "extractor_score": 0.86,
+      "mention_id": "men-ad876173",
+      "span": {
+        "end": 203,
+        "start": 144
+      },
+      "text": "proceed when fixture replay fails",
       "type_candidates": [
         {
           "score": 0.82,
@@ -281,26 +359,85 @@
   ],
   "ontology_version": "core",
   "patch_log": [],
-  "relations": [],
+  "relations": [
+    {
+      "confidence": 0.91,
+      "provenance": {
+        "support": [
+          {
+            "evidence_id": "7a83bfaa-1085-532d-9fd5-4e281373c4a0",
+            "source_id": "doc-9aa8614af047",
+            "span": {
+              "end": 203,
+              "start": 144
+            }
+          },
+          {
+            "evidence_id": "60cf4de1-00f4-5722-8bec-c83a061583ac",
+            "source_id": "doc-9aa8614af047",
+            "span": {
+              "end": 142,
+              "start": 79
+            }
+          }
+        ]
+      },
+      "relation_id": "rel-cfa80fa4",
+      "relation_type": "contradicts",
+      "source_node": "fr-c3f7b3b0",
+      "target_node": "fr-c860f27b"
+    }
+  ],
   "request_id": "c4ff7c3a-9f2c-514c-942d-42af0d71c709",
   "schema_version": "gsp-core",
-  "timestamp": "2026-06-08T15:36:34Z",
+  "timestamp": "2026-06-08T16:01:10Z",
   "uncertainty_map": {
     "compilation_bundle_ref": "bundle://compilation/c4ff7c3a-9f2c-514c-942d-42af0d71c709",
-    "generated_at": "2026-06-08T15:36:34Z",
-    "items": [],
+    "generated_at": "2026-06-08T16:01:10Z",
+    "items": [
+      {
+        "confidence": 0.91,
+        "evidence_ids": [
+          "7a83bfaa-1085-532d-9fd5-4e281373c4a0",
+          "60cf4de1-00f4-5722-8bec-c83a061583ac"
+        ],
+        "notes": [
+          "same normalized requirement with opposite polarity"
+        ],
+        "related_relations": [
+          "rel-cfa80fa4"
+        ],
+        "severity": "high",
+        "target_kind": "bundle",
+        "target_node": "conflict-fb1c69a6",
+        "uncertainty_type": "conflict"
+      }
+    ],
     "request_id": "c4ff7c3a-9f2c-514c-942d-42af0d71c709",
     "summary": {
-      "high_severity_count": 0,
-      "partial_validation": false
+      "high_severity_count": 1,
+      "partial_validation": true
     }
   },
   "validation": {
-    "contradiction_clusters": [],
+    "contradiction_clusters": [
+      {
+        "cluster_id": "conflict-fb1c69a6",
+        "evidence_ids": [
+          "7a83bfaa-1085-532d-9fd5-4e281373c4a0",
+          "60cf4de1-00f4-5722-8bec-c83a061583ac"
+        ],
+        "frame_ids": [
+          "fr-c3f7b3b0",
+          "fr-c860f27b"
+        ],
+        "reason": "same normalized requirement with opposite polarity"
+      }
+    ],
     "inferred_facts": [],
     "ontology_violations": [],
     "shape_violations": [],
-    "status": "pass",
+    "status": "partial",
     "unresolved_items": []
   }
 }

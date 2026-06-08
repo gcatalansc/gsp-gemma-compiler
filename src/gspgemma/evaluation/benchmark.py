@@ -10,7 +10,7 @@ from gspgemma.contracts.loader import load_schema_catalog
 from gspgemma.contracts.validator import build_schema_registry, validate_instance
 from gspgemma.ingest.pipeline import build_corpus_index
 from gspgemma.models.mock import answer_with_mock
-from gspgemma.paths import PROJECT_ROOT, REPORTS_ROOT, resolve_project_path
+from gspgemma.paths import PROJECT_ROOT, reports_root, resolve_project_path
 from gspgemma.projection.pipeline import build_task_projection
 from gspgemma.reports import utc_now, write_report
 from gspgemma.retrieval.pipeline import retrieve_evidence
@@ -22,6 +22,7 @@ METRIC_FIELDS = [
     "unsupported_claim_rate",
     "answer_relevance",
     "context_compression_ratio",
+    "contradiction_cluster_count",
 ]
 
 
@@ -100,6 +101,7 @@ def benchmark_row(
     projection_bundle: dict[str, Any],
     answer: dict[str, Any],
     raw_token_count: int,
+    contradiction_cluster_count: int,
 ) -> dict[str, Any]:
     input_tokens = mode_input_token_count(
         mode=mode,
@@ -116,6 +118,7 @@ def benchmark_row(
         "unsupported_claim_rate": unsupported_claim_rate(answer, evidence_bundle),
         "answer_relevance": lexical_relevance(question["query"], answer["answer"]),
         "context_compression_ratio": round(raw_token_count / input_tokens, 6),
+        "contradiction_cluster_count": contradiction_cluster_count,
         "answer": answer["answer"],
         "citations": answer.get("citations", []),
     }
@@ -155,6 +158,11 @@ def run_benchmark(
         compiled = compile_evidence(evidence_bundle)
         projection_bundle = build_task_projection(compiled["compilation_bundle"], query=query)
         validate_intermediate_bundles(evidence_bundle, compiled, projection_bundle)
+        contradiction_cluster_count = len(
+            compiled["compilation_bundle"].get("validation", {}).get(
+                "contradiction_clusters", []
+            )
+        )
 
         raw_token_count = mode_input_token_count(
             mode="raw",
@@ -176,6 +184,7 @@ def run_benchmark(
                     projection_bundle=projection_bundle,
                     answer=answer,
                     raw_token_count=raw_token_count,
+                    contradiction_cluster_count=contradiction_cluster_count,
                 )
             )
 
@@ -193,9 +202,10 @@ def run_benchmark(
     }
 
 
-def write_comparison_csv(result: dict[str, Any], reports_root: Path = REPORTS_ROOT) -> Path:
-    reports_root.mkdir(parents=True, exist_ok=True)
-    target = reports_root / "comparison.csv"
+def write_comparison_csv(result: dict[str, Any], root: Path | None = None) -> Path:
+    target_root = root or reports_root()
+    target_root.mkdir(parents=True, exist_ok=True)
+    target = target_root / "comparison.csv"
     fields = [
         "question_id",
         "mode",
@@ -204,6 +214,7 @@ def write_comparison_csv(result: dict[str, Any], reports_root: Path = REPORTS_RO
         "unsupported_claim_rate",
         "answer_relevance",
         "context_compression_ratio",
+        "contradiction_cluster_count",
     ]
     with target.open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=fields)
@@ -213,8 +224,9 @@ def write_comparison_csv(result: dict[str, Any], reports_root: Path = REPORTS_RO
     return target
 
 
-def write_benchmark_markdown(result: dict[str, Any], reports_root: Path = REPORTS_ROOT) -> Path:
-    reports_root.mkdir(parents=True, exist_ok=True)
+def write_benchmark_markdown(result: dict[str, Any], root: Path | None = None) -> Path:
+    target_root = root or reports_root()
+    target_root.mkdir(parents=True, exist_ok=True)
     lines = [
         "# GSP-Gemma Benchmark",
         "",
@@ -222,8 +234,11 @@ def write_benchmark_markdown(result: dict[str, Any], reports_root: Path = REPORT
         f"- Provider: {result['provider']}",
         f"- Checked rows: {result['checked_count']}",
         "",
-        "| mode | input tokens | citation validity | unsupported claim rate | compression |",
-        "| --- | ---: | ---: | ---: | ---: |",
+        (
+            "| mode | input tokens | citation validity | unsupported claim rate | "
+            "compression | contradictions |"
+        ),
+        "| --- | ---: | ---: | ---: | ---: | ---: |",
     ]
     for mode in MODES:
         metrics = result["metrics"][mode]
@@ -233,14 +248,16 @@ def write_benchmark_markdown(result: dict[str, Any], reports_root: Path = REPORT
             f"{metrics['input_token_count']} | "
             f"{metrics['citation_validity']} | "
             f"{metrics['unsupported_claim_rate']} | "
-            f"{metrics['context_compression_ratio']} |"
+            f"{metrics['context_compression_ratio']} | "
+            f"{metrics['contradiction_cluster_count']} |"
         )
-    target = reports_root / "benchmark.md"
+    target = target_root / "benchmark.md"
     target.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return target
 
 
-def write_benchmark_reports(result: dict[str, Any], reports_root: Path = REPORTS_ROOT) -> None:
-    write_report("metrics.json", result, reports_root)
-    write_comparison_csv(result, reports_root)
-    write_benchmark_markdown(result, reports_root)
+def write_benchmark_reports(result: dict[str, Any], root: Path | None = None) -> None:
+    target_root = root or reports_root()
+    write_report("metrics.json", result, target_root)
+    write_comparison_csv(result, target_root)
+    write_benchmark_markdown(result, target_root)

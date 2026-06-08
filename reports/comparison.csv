@@ -1,4 +1,7 @@
-question_id,mode,input_token_count,citation_validity,unsupported_claim_rate,answer_relevance,context_compression_ratio
-q1,raw,16,0.0,1.0,1.0,1.0
-q1,rag,16,1.0,0.0,1.0,1.0
-q1,compiled,16,1.0,0.0,1.0,1.0
+question_id,mode,input_token_count,citation_validity,unsupported_claim_rate,answer_relevance,context_compression_ratio,contradiction_cluster_count
+q1,raw,80,0.0,1.0,1.0,1.0,1
+q1,rag,80,1.0,0.0,1.0,1.0,1
+q1,compiled,7,1.0,0.0,1.0,11.428571,1
+q2,raw,80,0.0,1.0,1.0,1.0,1
+q2,rag,80,1.0,0.0,1.0,1.0,1
+q2,compiled,7,1.0,0.0,1.0,11.428571,1

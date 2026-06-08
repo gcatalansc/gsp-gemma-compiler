@@ -20,7 +20,7 @@ from gspgemma.contracts.validator import (
 from gspgemma.evaluation.benchmark import run_benchmark, write_benchmark_reports
 from gspgemma.ingest.pipeline import build_corpus_index
 from gspgemma.models.mock import answer_with_mock
-from gspgemma.paths import FIXTURE_ROOT, HASH_MANIFEST, REPORTS_ROOT, SCHEMA_ROOT
+from gspgemma.paths import FIXTURE_ROOT, HASH_MANIFEST, SCHEMA_ROOT, reports_root
 from gspgemma.projection.pipeline import build_task_projection
 from gspgemma.reports import write_report
 from gspgemma.retrieval.pipeline import retrieve_evidence
@@ -108,7 +108,8 @@ def retrieve(
 
 @app.command()
 def compile(query: Annotated[str, typer.Option("--query")]) -> None:
-    evidence_path = REPORTS_ROOT / "evidence_bundle.json"
+    root = reports_root()
+    evidence_path = root / "evidence_bundle.json"
     if not evidence_path.exists():
         retrieve_evidence_bundle = retrieve_evidence(query)
     else:
@@ -138,7 +139,7 @@ def compile(query: Annotated[str, typer.Option("--query")]) -> None:
 
 @app.command()
 def project(query: Annotated[str, typer.Option("--query")]) -> None:
-    compilation_path = REPORTS_ROOT / "compilation_bundle.json"
+    compilation_path = reports_root() / "compilation_bundle.json"
     if not compilation_path.exists():
         console.print("[yellow]project requires reports/compilation_bundle.json.[/yellow]")
         raise typer.Exit(2)
@@ -172,8 +173,9 @@ def answer(
 
     evidence_bundle = None
     projection_bundle = None
-    evidence_path = REPORTS_ROOT / "evidence_bundle.json"
-    projection_path = REPORTS_ROOT / "task_projection_bundle.json"
+    root = reports_root()
+    evidence_path = root / "evidence_bundle.json"
+    projection_path = root / "task_projection_bundle.json"
     if evidence_path.exists():
         evidence_bundle = json.loads(evidence_path.read_text(encoding="utf-8"))
     if projection_path.exists():
@@ -203,8 +205,9 @@ def benchmark(
     dataset: Annotated[Path, typer.Option("--dataset")],
     provider: Annotated[str, typer.Option("--provider")] = "mock",
 ) -> None:
-    contracts_report = REPORTS_ROOT / "contracts_validation.json"
-    fixture_report = REPORTS_ROOT / "fixture_replay.json"
+    root = reports_root()
+    contracts_report = root / "contracts_validation.json"
+    fixture_report = root / "fixture_replay.json"
     if not contracts_report.exists() or not fixture_report.exists():
         console.print(
             "[yellow]benchmark is blocked until contract reports exist and pass.[/yellow]"
@@ -225,5 +228,5 @@ def benchmark(
     write_benchmark_reports(result)
     console.print(
         f"[green]Benchmark reports written.[/green] "
-        f"rows={len(result['rows'])} reports={REPORTS_ROOT}"
+        f"rows={len(result['rows'])} reports={root}"
     )

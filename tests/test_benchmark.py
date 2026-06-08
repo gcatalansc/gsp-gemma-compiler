@@ -13,14 +13,19 @@ runner = CliRunner()
 
 def test_run_benchmark_compares_all_modes() -> None:
     result = run_benchmark(PROJECT_ROOT / "examples" / "qa_gold.json", provider="mock")
+    dataset = json.loads((PROJECT_ROOT / "examples" / "qa_gold.json").read_text(encoding="utf-8"))
 
     assert result["modes"] == ["raw", "rag", "compiled"]
-    assert len(result["rows"]) == 3
+    assert len(result["rows"]) == len(dataset) * 3
     assert {row["mode"] for row in result["rows"]} == {"raw", "rag", "compiled"}
     assert all(row["input_token_count"] > 0 for row in result["rows"])
     assert result["metrics"]["compiled"]["citation_validity"] > result["metrics"]["raw"][
         "citation_validity"
     ]
+    assert result["metrics"]["compiled"]["context_compression_ratio"] > result["metrics"]["raw"][
+        "context_compression_ratio"
+    ]
+    assert any(row["contradiction_cluster_count"] > 0 for row in result["rows"])
 
 
 def test_benchmark_cli_writes_reports() -> None:
@@ -44,3 +49,4 @@ def test_benchmark_cli_writes_reports() -> None:
     markdown = (PROJECT_ROOT / "reports" / "benchmark.md").read_text(encoding="utf-8")
     assert "# GSP-Gemma Benchmark" in markdown
     assert "| compiled |" in markdown
+    assert "contradictions" in markdown

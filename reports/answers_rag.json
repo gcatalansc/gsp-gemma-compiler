@@ -1,7 +1,9 @@
 {
-  "answer": "RAG evidence was retrieved for: What must pass before benchmark execution?. Citations: 0205d094-3c72-5f73-85a2-0e318fb7fad7, 60cf4de1-00f4-5722-8bec-c83a061583ac",
+  "answer": "RAG evidence was retrieved for: What must pass before benchmark execution?. Citations: 0205d094-3c72-5f73-85a2-0e318fb7fad7, a0c324f5-7197-5f9b-8b5f-35abe40f05b5, 7a83bfaa-1085-532d-9fd5-4e281373c4a0, 60cf4de1-00f4-5722-8bec-c83a061583ac",
   "citations": [
     "0205d094-3c72-5f73-85a2-0e318fb7fad7",
+    "a0c324f5-7197-5f9b-8b5f-35abe40f05b5",
+    "7a83bfaa-1085-532d-9fd5-4e281373c4a0",
     "60cf4de1-00f4-5722-8bec-c83a061583ac"
   ],
   "mode": "rag",

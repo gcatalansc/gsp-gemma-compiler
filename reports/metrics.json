@@ -1,29 +1,32 @@
 {
-  "checked_count": 3,
+  "checked_count": 6,
   "dataset": "C:\\Users\\Alfredo\\OneDrive\\Documentos\\Proyectos\\Trading-Inversi\u00f3n\\IA\\Proyectos\\G-GSP\\gsp_gemma_portfolio_slice_fix_04\\gsp_gemma_portfolio_slice\\examples\\qa_gold.json",
   "failed_count": 0,
   "failures": [],
-  "generated_at": "2026-06-08T15:36:30Z",
+  "generated_at": "2026-06-08T16:01:06Z",
   "metrics": {
     "compiled": {
       "answer_relevance": 1.0,
       "citation_validity": 1.0,
-      "context_compression_ratio": 1.0,
-      "input_token_count": 16.0,
+      "context_compression_ratio": 11.428571,
+      "contradiction_cluster_count": 1.0,
+      "input_token_count": 7.0,
       "unsupported_claim_rate": 0.0
     },
     "rag": {
       "answer_relevance": 1.0,
       "citation_validity": 1.0,
       "context_compression_ratio": 1.0,
-      "input_token_count": 16.0,
+      "contradiction_cluster_count": 1.0,
+      "input_token_count": 80.0,
       "unsupported_claim_rate": 0.0
     },
     "raw": {
       "answer_relevance": 1.0,
       "citation_validity": 0.0,
       "context_compression_ratio": 1.0,
-      "input_token_count": 16.0,
+      "contradiction_cluster_count": 1.0,
+      "input_token_count": 80.0,
       "unsupported_claim_rate": 1.0
     }
   },
@@ -40,40 +43,90 @@
       "citation_validity": 0.0,
       "citations": [],
       "context_compression_ratio": 1.0,
-      "input_token_count": 16,
+      "contradiction_cluster_count": 1,
+      "input_token_count": 80,
       "mode": "raw",
       "query": "What must pass before benchmark execution?",
       "question_id": "q1",
       "unsupported_claim_rate": 1.0
     },
     {
-      "answer": "RAG evidence was retrieved for: What must pass before benchmark execution?. Citations: 0205d094-3c72-5f73-85a2-0e318fb7fad7, 60cf4de1-00f4-5722-8bec-c83a061583ac",
+      "answer": "RAG evidence was retrieved for: What must pass before benchmark execution?. Citations: 0205d094-3c72-5f73-85a2-0e318fb7fad7, a0c324f5-7197-5f9b-8b5f-35abe40f05b5, 7a83bfaa-1085-532d-9fd5-4e281373c4a0, 60cf4de1-00f4-5722-8bec-c83a061583ac",
       "answer_relevance": 1.0,
       "citation_validity": 1.0,
       "citations": [
         "0205d094-3c72-5f73-85a2-0e318fb7fad7",
+        "a0c324f5-7197-5f9b-8b5f-35abe40f05b5",
+        "7a83bfaa-1085-532d-9fd5-4e281373c4a0",
         "60cf4de1-00f4-5722-8bec-c83a061583ac"
       ],
       "context_compression_ratio": 1.0,
-      "input_token_count": 16,
+      "contradiction_cluster_count": 1,
+      "input_token_count": 80,
       "mode": "rag",
       "query": "What must pass before benchmark execution?",
       "question_id": "q1",
       "unsupported_claim_rate": 0.0
     },
     {
-      "answer": "Compiled evidence supports the answer to: What must pass before benchmark execution?. Citations: 0205d094-3c72-5f73-85a2-0e318fb7fad7, 60cf4de1-00f4-5722-8bec-c83a061583ac",
+      "answer": "Compiled evidence supports the answer to: What must pass before benchmark execution?. Citations: 0205d094-3c72-5f73-85a2-0e318fb7fad7",
       "answer_relevance": 1.0,
       "citation_validity": 1.0,
       "citations": [
-        "0205d094-3c72-5f73-85a2-0e318fb7fad7",
-        "60cf4de1-00f4-5722-8bec-c83a061583ac"
+        "0205d094-3c72-5f73-85a2-0e318fb7fad7"
       ],
-      "context_compression_ratio": 1.0,
-      "input_token_count": 16,
+      "context_compression_ratio": 11.428571,
+      "contradiction_cluster_count": 1,
+      "input_token_count": 7,
       "mode": "compiled",
       "query": "What must pass before benchmark execution?",
       "question_id": "q1",
+      "unsupported_claim_rate": 0.0
+    },
+    {
+      "answer": "Raw context answer placeholder for: What happens when fixture replay fails before benchmark execution?.",
+      "answer_relevance": 1.0,
+      "citation_validity": 0.0,
+      "citations": [],
+      "context_compression_ratio": 1.0,
+      "contradiction_cluster_count": 1,
+      "input_token_count": 80,
+      "mode": "raw",
+      "query": "What happens when fixture replay fails before benchmark execution?",
+      "question_id": "q2",
+      "unsupported_claim_rate": 1.0
+    },
+    {
+      "answer": "RAG evidence was retrieved for: What happens when fixture replay fails before benchmark execution?. Citations: c6bdcb1d-e096-52d8-aa77-209b8897b460, a5d6646b-91d4-54cb-833b-efdf08e98db5, 3f49880d-f963-58cc-a3fb-f43e24be7331, 298072b2-8e1c-5cd7-99cd-cf3deeb69e14",
+      "answer_relevance": 1.0,
+      "citation_validity": 1.0,
+      "citations": [
+        "c6bdcb1d-e096-52d8-aa77-209b8897b460",
+        "a5d6646b-91d4-54cb-833b-efdf08e98db5",
+        "3f49880d-f963-58cc-a3fb-f43e24be7331",
+        "298072b2-8e1c-5cd7-99cd-cf3deeb69e14"
+      ],
+      "context_compression_ratio": 1.0,
+      "contradiction_cluster_count": 1,
+      "input_token_count": 80,
+      "mode": "rag",
+      "query": "What happens when fixture replay fails before benchmark execution?",
+      "question_id": "q2",
+      "unsupported_claim_rate": 0.0
+    },
+    {
+      "answer": "Compiled evidence supports the answer to: What happens when fixture replay fails before benchmark execution?. Citations: 3f49880d-f963-58cc-a3fb-f43e24be7331",
+      "answer_relevance": 1.0,
+      "citation_validity": 1.0,
+      "citations": [
+        "3f49880d-f963-58cc-a3fb-f43e24be7331"
+      ],
+      "context_compression_ratio": 11.428571,
+      "contradiction_cluster_count": 1,
+      "input_token_count": 7,
+      "mode": "compiled",
+      "query": "What happens when fixture replay fails before benchmark execution?",
+      "question_id": "q2",
       "unsupported_claim_rate": 0.0
     }
   ],

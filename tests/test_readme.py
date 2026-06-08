@@ -1,6 +1,13 @@
 from __future__ import annotations
 
+import shlex
+
+from typer.testing import CliRunner
+
+from gspgemma.cli import app
 from gspgemma.paths import PROJECT_ROOT
+
+runner = CliRunner()
 
 
 def test_readme_demo_commands_match_current_cli() -> None:
@@ -30,3 +37,24 @@ def test_readme_preserves_scope_boundaries() -> None:
     assert "upstream_gsp_exact/core/gsp/" in readme
     assert "The slice does not copy or reduce public schemas." in readme
     assert "MCP server implementation" in readme
+    assert "GSPGEMMA_REPORTS_DIR" in readme
+
+
+def test_readme_cli_commands_execute_with_temp_reports(tmp_path, monkeypatch) -> None:
+    reports_dir = tmp_path / "reports"
+    monkeypatch.setenv("GSPGEMMA_REPORTS_DIR", str(reports_dir))
+    readme = (PROJECT_ROOT / "README.md").read_text(encoding="utf-8")
+    prefix = "uv run python -m gspgemma "
+    commands = [
+        shlex.split(line.removeprefix(prefix))
+        for line in readme.splitlines()
+        if line.startswith(prefix)
+    ]
+
+    assert commands
+    for command in commands:
+        result = runner.invoke(app, command)
+        assert result.exit_code == 0, f"{command}: {result.output}"
+
+    assert (reports_dir / "metrics.json").exists()
+    assert (reports_dir / "benchmark.md").exists()

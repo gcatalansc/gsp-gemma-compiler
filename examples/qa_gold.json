@@ -4,5 +4,13 @@
     "query": "What must pass before benchmark execution?",
     "expected_claims": ["Contract validation must pass before benchmark execution."],
     "relevant_sources": ["sample.md"]
+  },
+  {
+    "id": "q2",
+    "query": "What happens when fixture replay fails before benchmark execution?",
+    "expected_claims": [
+      "Benchmark execution has conflicting requirements when fixture replay fails."
+    ],
+    "relevant_sources": ["sample.md"]
   }
 ]

@@ -12,17 +12,10 @@
       "role": "evidence",
       "source_ref": "frame://fr-3db76d05",
       "tokens": 7
-    },
-    {
-      "block_id": "blk-002",
-      "role": "evidence",
-      "source_ref": "frame://fr-c860f27b",
-      "tokens": 9
     }
   ],
   "mandatory_citations": [
-    "0205d094-3c72-5f73-85a2-0e318fb7fad7",
-    "60cf4de1-00f4-5722-8bec-c83a061583ac"
+    "0205d094-3c72-5f73-85a2-0e318fb7fad7"
   ],
   "objective": "What must pass before benchmark execution?",
   "output_contract": {
@@ -35,12 +28,28 @@
     ]
   },
   "profile": {
-    "accepted_frame_count": 2,
+    "accepted_frame_count": 1,
     "require_citations": true,
     "source": "compiled",
-    "total_frame_count": 2
+    "total_frame_count": 3
   },
   "request_id": "c4ff7c3a-9f2c-514c-942d-42af0d71c709",
   "task_type": "qa",
-  "uncertainty_notes": []
+  "uncertainty_notes": [
+    {
+      "description": "Frame was not accepted by validation.",
+      "frame_id": "fr-c3f7b3b0",
+      "issue": "flagged"
+    },
+    {
+      "description": "Frame was not accepted by validation.",
+      "frame_id": "fr-c860f27b",
+      "issue": "flagged"
+    },
+    {
+      "description": "same normalized requirement with opposite polarity",
+      "frame_id": "conflict-fb1c69a6",
+      "issue": "conflicted"
+    }
+  ]
 }

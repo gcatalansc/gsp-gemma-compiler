@@ -1,0 +1,81 @@
+{
+  "checked_count": 3,
+  "dataset": "C:\\Users\\Alfredo\\OneDrive\\Documentos\\Proyectos\\Trading-Inversi\u00f3n\\IA\\Proyectos\\G-GSP\\gsp_gemma_portfolio_slice_fix_04\\gsp_gemma_portfolio_slice\\examples\\qa_gold.json",
+  "failed_count": 0,
+  "failures": [],
+  "generated_at": "2026-06-08T15:31:34Z",
+  "metrics": {
+    "compiled": {
+      "answer_relevance": 1.0,
+      "citation_validity": 1.0,
+      "context_compression_ratio": 1.0,
+      "input_token_count": 16.0,
+      "unsupported_claim_rate": 0.0
+    },
+    "rag": {
+      "answer_relevance": 1.0,
+      "citation_validity": 1.0,
+      "context_compression_ratio": 1.0,
+      "input_token_count": 16.0,
+      "unsupported_claim_rate": 0.0
+    },
+    "raw": {
+      "answer_relevance": 1.0,
+      "citation_validity": 0.0,
+      "context_compression_ratio": 1.0,
+      "input_token_count": 16.0,
+      "unsupported_claim_rate": 1.0
+    }
+  },
+  "modes": [
+    "raw",
+    "rag",
+    "compiled"
+  ],
+  "provider": "mock",
+  "rows": [
+    {
+      "answer": "Raw context answer placeholder for: What must pass before benchmark execution?.",
+      "answer_relevance": 1.0,
+      "citation_validity": 0.0,
+      "citations": [],
+      "context_compression_ratio": 1.0,
+      "input_token_count": 16,
+      "mode": "raw",
+      "query": "What must pass before benchmark execution?",
+      "question_id": "q1",
+      "unsupported_claim_rate": 1.0
+    },
+    {
+      "answer": "RAG evidence was retrieved for: What must pass before benchmark execution?. Citations: 0205d094-3c72-5f73-85a2-0e318fb7fad7, 60cf4de1-00f4-5722-8bec-c83a061583ac",
+      "answer_relevance": 1.0,
+      "citation_validity": 1.0,
+      "citations": [
+        "0205d094-3c72-5f73-85a2-0e318fb7fad7",
+        "60cf4de1-00f4-5722-8bec-c83a061583ac"
+      ],
+      "context_compression_ratio": 1.0,
+      "input_token_count": 16,
+      "mode": "rag",
+      "query": "What must pass before benchmark execution?",
+      "question_id": "q1",
+      "unsupported_claim_rate": 0.0
+    },
+    {
+      "answer": "Compiled evidence supports the answer to: What must pass before benchmark execution?. Citations: 0205d094-3c72-5f73-85a2-0e318fb7fad7, 60cf4de1-00f4-5722-8bec-c83a061583ac",
+      "answer_relevance": 1.0,
+      "citation_validity": 1.0,
+      "citations": [
+        "0205d094-3c72-5f73-85a2-0e318fb7fad7",
+        "60cf4de1-00f4-5722-8bec-c83a061583ac"
+      ],
+      "context_compression_ratio": 1.0,
+      "input_token_count": 16,
+      "mode": "compiled",
+      "query": "What must pass before benchmark execution?",
+      "question_id": "q1",
+      "unsupported_claim_rate": 0.0
+    }
+  ],
+  "status": "pass"
+}

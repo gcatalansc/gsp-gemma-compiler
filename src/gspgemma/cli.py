@@ -17,6 +17,7 @@ from gspgemma.contracts.validator import (
     validate_contracts,
     validate_instance,
 )
+from gspgemma.evaluation.benchmark import run_benchmark, write_benchmark_reports
 from gspgemma.ingest.pipeline import build_corpus_index
 from gspgemma.models.mock import answer_with_mock
 from gspgemma.paths import FIXTURE_ROOT, HASH_MANIFEST, REPORTS_ROOT, SCHEMA_ROOT
@@ -202,11 +203,27 @@ def benchmark(
     dataset: Annotated[Path, typer.Option("--dataset")],
     provider: Annotated[str, typer.Option("--provider")] = "mock",
 ) -> None:
-    _ = (dataset, provider)
     contracts_report = REPORTS_ROOT / "contracts_validation.json"
     fixture_report = REPORTS_ROOT / "fixture_replay.json"
     if not contracts_report.exists() or not fixture_report.exists():
         console.print(
             "[yellow]benchmark is blocked until contract reports exist and pass.[/yellow]"
         )
-    phase_stub("benchmark")
+        raise typer.Exit(2)
+    for report_path in [contracts_report, fixture_report]:
+        report = json.loads(report_path.read_text(encoding="utf-8"))
+        if report.get("status") != "pass":
+            console.print(
+                f"[yellow]benchmark is blocked by failing report: {report_path}[/yellow]"
+            )
+            raise typer.Exit(2)
+    if provider != "mock":
+        console.print("[yellow]Only provider=mock is implemented in Phase 5.[/yellow]")
+        raise typer.Exit(2)
+
+    result = run_benchmark(dataset, provider=provider)
+    write_benchmark_reports(result)
+    console.print(
+        f"[green]Benchmark reports written.[/green] "
+        f"rows={len(result['rows'])} reports={REPORTS_ROOT}"
+    )

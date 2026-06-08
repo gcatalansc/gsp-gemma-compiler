@@ -11,9 +11,9 @@ def answer_with_mock(
     evidence_bundle: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     citations: list[str] = []
-    if projection_bundle:
+    if mode == "compiled" and projection_bundle:
         citations = list(projection_bundle.get("mandatory_citations", []))
-    elif evidence_bundle:
+    elif mode == "rag" and evidence_bundle:
         citations = [item["evidence_id"] for item in evidence_bundle.get("evidence_items", [])]
 
     if mode == "compiled" and projection_bundle:

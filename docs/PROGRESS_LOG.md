@@ -39,8 +39,9 @@ Persistent external memory for this project. Update this file whenever project s
 
 ### Next Work
 
-- Phase 5: benchmark and comparative report for raw, rag, and compiled modes, only after re-running contract, retrieval, compilation, projection, and answer gates.
-- Required Phase 5 target reports: `reports/metrics.json`, `reports/comparison.csv`, and `reports/benchmark.md`.
+- Phase 6: README/portfolio polish and final MVP hardening.
+- Document the current executable flow end-to-end: contracts, fixtures, ingest, retrieve, compile, project, answer, and benchmark.
+- Keep future MCP/skills material as workflow documentation only; do not let it substitute compiler-produced bundles.
 
 ### Phase 2 Update
 
@@ -75,3 +76,22 @@ Persistent external memory for this project. Update this file whenever project s
 - The compiled answer mode uses the `TaskProjectionBundle` mandatory citations; raw/rag use the evidence bundle.
 - Remaining stub: `benchmark`.
 - Verification after Phase 4: upstream hashes pass, contract validation passes, fixture replay passes, ingest/retrieve/compile/project/answer pass, `pytest -q` passes with 20 tests, and `ruff check .` passes.
+
+### Phase 5 Update
+
+- Benchmark execution is implemented through `gspgemma.evaluation.benchmark`.
+- `python -m gspgemma benchmark --dataset examples/qa_gold.json --provider mock` now compares `raw`, `rag`, and `compiled` modes using the mock provider.
+- The benchmark validates all intermediate GSP bundles against upstream schemas before scoring:
+  - `EvidenceBundle`
+  - `CandidateBundle`
+  - `CompilationBundle`
+  - `ValidationReport`
+  - `UncertaintyMap`
+  - `TaskProjectionBundle`
+- Benchmark reports are generated under `reports/`:
+  - `reports/metrics.json`
+  - `reports/comparison.csv`
+  - `reports/benchmark.md`
+- The mock provider now keeps `raw` free of structured citations while `rag` and `compiled` preserve evidence citations, so the traceability metric distinguishes the modes.
+- Current fixture note: `context_compression_ratio` is equal across modes because the sample corpus is intentionally tiny; this is an example-data limitation, not a compiler shortcut.
+- Verification after Phase 5: upstream hashes pass, contract validation passes, fixture replay passes, benchmark pass, `pytest -q` passes with 21 tests, and `ruff check .` passes.

@@ -1,0 +1,306 @@
+{
+  "assumptions": {
+    "closed_world_properties": [],
+    "world_assumption": "hybrid"
+  },
+  "canonical_entities": [
+    {
+      "aliases": [
+        "Contract validation"
+      ],
+      "canonical_name": "Contract validation",
+      "confidence": {
+        "aggregate": 0.86,
+        "linker": 0.0
+      },
+      "entity_id": "ent-f3cd8668",
+      "epistemic_status": "observed",
+      "mention_ids": [],
+      "provenance": {
+        "support": [
+          {
+            "evidence_id": "0205d094-3c72-5f73-85a2-0e318fb7fad7",
+            "source_id": "doc-9aa8614af047",
+            "span": {
+              "end": 77,
+              "start": 20
+            }
+          }
+        ]
+      },
+      "resolution_status": "local_only",
+      "timestamp": "2026-06-08T15:19:12Z",
+      "type_id": "local_entity"
+    },
+    {
+      "aliases": [
+        "pass before benchmark execution"
+      ],
+      "canonical_name": "pass before benchmark execution",
+      "confidence": {
+        "aggregate": 0.86,
+        "linker": 0.0
+      },
+      "entity_id": "ent-60270ec8",
+      "epistemic_status": "observed",
+      "mention_ids": [],
+      "provenance": {
+        "support": [
+          {
+            "evidence_id": "0205d094-3c72-5f73-85a2-0e318fb7fad7",
+            "source_id": "doc-9aa8614af047",
+            "span": {
+              "end": 77,
+              "start": 20
+            }
+          }
+        ]
+      },
+      "resolution_status": "local_only",
+      "timestamp": "2026-06-08T15:19:12Z",
+      "type_id": "requirement_target"
+    },
+    {
+      "aliases": [
+        "Benchmark execution"
+      ],
+      "canonical_name": "Benchmark execution",
+      "confidence": {
+        "aggregate": 0.86,
+        "linker": 0.0
+      },
+      "entity_id": "ent-5ecaa2fc",
+      "epistemic_status": "observed",
+      "mention_ids": [],
+      "provenance": {
+        "support": [
+          {
+            "evidence_id": "60cf4de1-00f4-5722-8bec-c83a061583ac",
+            "source_id": "doc-9aa8614af047",
+            "span": {
+              "end": 142,
+              "start": 79
+            }
+          }
+        ]
+      },
+      "resolution_status": "local_only",
+      "timestamp": "2026-06-08T15:19:12Z",
+      "type_id": "local_entity"
+    },
+    {
+      "aliases": [
+        "proceed when fixture replay fails"
+      ],
+      "canonical_name": "proceed when fixture replay fails",
+      "confidence": {
+        "aggregate": 0.86,
+        "linker": 0.0
+      },
+      "entity_id": "ent-7e77822b",
+      "epistemic_status": "observed",
+      "mention_ids": [],
+      "provenance": {
+        "support": [
+          {
+            "evidence_id": "60cf4de1-00f4-5722-8bec-c83a061583ac",
+            "source_id": "doc-9aa8614af047",
+            "span": {
+              "end": 142,
+              "start": 79
+            }
+          }
+        ]
+      },
+      "resolution_status": "local_only",
+      "timestamp": "2026-06-08T15:19:12Z",
+      "type_id": "requirement_target"
+    }
+  ],
+  "compilation_version": "gspgemma-deterministic-compiler-v1",
+  "extractor_version": "gspgemma-pattern-extractor-v1",
+  "frames": [
+    {
+      "arguments": {
+        "object": "ent-60270ec8",
+        "subject": "ent-f3cd8668"
+      },
+      "epistemic": {
+        "confidence": {
+          "compiler": 0.9,
+          "extractor": 0.86,
+          "final": 0.86,
+          "validator": 0.95
+        },
+        "status": "observed"
+      },
+      "frame_id": "fr-3db76d05",
+      "frame_type": "requirement",
+      "modality": "asserted",
+      "polarity": "positive",
+      "predicate_id": "requires",
+      "provenance": {
+        "support": [
+          {
+            "evidence_id": "0205d094-3c72-5f73-85a2-0e318fb7fad7",
+            "source_id": "doc-9aa8614af047",
+            "span": {
+              "end": 77,
+              "start": 20
+            }
+          }
+        ]
+      },
+      "qualifiers": {
+        "surface_text": "Contract validation must pass before benchmark execution"
+      },
+      "temporal": {
+        "asserted_at": "2026-06-08T15:19:12Z"
+      },
+      "validation_state": {
+        "contradiction_status": "none",
+        "final_status": "accepted",
+        "ontology_valid": true,
+        "structural_valid": true,
+        "support_status": "supported",
+        "temporal_consistency": "unknown"
+      }
+    },
+    {
+      "arguments": {
+        "object": "ent-7e77822b",
+        "subject": "ent-5ecaa2fc"
+      },
+      "epistemic": {
+        "confidence": {
+          "compiler": 0.9,
+          "extractor": 0.86,
+          "final": 0.86,
+          "validator": 0.95
+        },
+        "status": "observed"
+      },
+      "frame_id": "fr-c860f27b",
+      "frame_type": "requirement",
+      "modality": "asserted",
+      "polarity": "negative",
+      "predicate_id": "requires",
+      "provenance": {
+        "support": [
+          {
+            "evidence_id": "60cf4de1-00f4-5722-8bec-c83a061583ac",
+            "source_id": "doc-9aa8614af047",
+            "span": {
+              "end": 142,
+              "start": 79
+            }
+          }
+        ]
+      },
+      "qualifiers": {
+        "surface_text": "Benchmark execution must not proceed when fixture replay fails"
+      },
+      "temporal": {
+        "asserted_at": "2026-06-08T15:19:12Z"
+      },
+      "validation_state": {
+        "contradiction_status": "none",
+        "final_status": "accepted",
+        "ontology_valid": true,
+        "structural_valid": true,
+        "support_status": "supported",
+        "temporal_consistency": "unknown"
+      }
+    }
+  ],
+  "mentions": [
+    {
+      "evidence_id": "0205d094-3c72-5f73-85a2-0e318fb7fad7",
+      "extractor_score": 0.86,
+      "mention_id": "men-9d33f8de",
+      "span": {
+        "end": 39,
+        "start": 20
+      },
+      "text": "Contract validation",
+      "type_candidates": [
+        {
+          "score": 0.82,
+          "type_id": "local_entity"
+        }
+      ]
+    },
+    {
+      "evidence_id": "0205d094-3c72-5f73-85a2-0e318fb7fad7",
+      "extractor_score": 0.86,
+      "mention_id": "men-5ff8267c",
+      "span": {
+        "end": 77,
+        "start": 20
+      },
+      "text": "pass before benchmark execution",
+      "type_candidates": [
+        {
+          "score": 0.82,
+          "type_id": "requirement_target"
+        }
+      ]
+    },
+    {
+      "evidence_id": "60cf4de1-00f4-5722-8bec-c83a061583ac",
+      "extractor_score": 0.86,
+      "mention_id": "men-ccbdd4e9",
+      "span": {
+        "end": 98,
+        "start": 79
+      },
+      "text": "Benchmark execution",
+      "type_candidates": [
+        {
+          "score": 0.82,
+          "type_id": "local_entity"
+        }
+      ]
+    },
+    {
+      "evidence_id": "60cf4de1-00f4-5722-8bec-c83a061583ac",
+      "extractor_score": 0.86,
+      "mention_id": "men-f5d09eba",
+      "span": {
+        "end": 142,
+        "start": 79
+      },
+      "text": "proceed when fixture replay fails",
+      "type_candidates": [
+        {
+          "score": 0.82,
+          "type_id": "requirement_target"
+        }
+      ]
+    }
+  ],
+  "ontology_version": "core",
+  "patch_log": [],
+  "relations": [],
+  "request_id": "c4ff7c3a-9f2c-514c-942d-42af0d71c709",
+  "schema_version": "gsp-core",
+  "timestamp": "2026-06-08T15:19:12Z",
+  "uncertainty_map": {
+    "compilation_bundle_ref": "bundle://compilation/c4ff7c3a-9f2c-514c-942d-42af0d71c709",
+    "generated_at": "2026-06-08T15:19:12Z",
+    "items": [],
+    "request_id": "c4ff7c3a-9f2c-514c-942d-42af0d71c709",
+    "summary": {
+      "high_severity_count": 0,
+      "partial_validation": false
+    }
+  },
+  "validation": {
+    "contradiction_clusters": [],
+    "inferred_facts": [],
+    "ontology_violations": [],
+    "shape_violations": [],
+    "status": "pass",
+    "unresolved_items": []
+  }
+}

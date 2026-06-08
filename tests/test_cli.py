@@ -15,7 +15,6 @@ def test_cli_help_responds() -> None:
 
 def test_phase_stubs_return_exit_code_2() -> None:
     commands = [
-        ["compile", "--query", "What requirements are mandatory?"],
         ["project", "--query", "What requirements are mandatory?"],
         ["answer", "--mode", "compiled", "--query", "What requirements are mandatory?"],
         ["benchmark", "--dataset", "examples/qa_gold.json"],

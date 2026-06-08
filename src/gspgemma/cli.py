@@ -7,6 +7,7 @@ from typing import Annotated
 import typer
 from rich.console import Console
 
+from gspgemma.compiler.pipeline import compile_evidence
 from gspgemma.contracts.fixture_replay import replay_fixtures
 from gspgemma.contracts.guards import assert_no_local_schema_shadows
 from gspgemma.contracts.hashes import verify_upstream_hashes
@@ -104,8 +105,32 @@ def retrieve(
 
 @app.command()
 def compile(query: Annotated[str, typer.Option("--query")]) -> None:
-    _ = query
-    phase_stub("compile")
+    evidence_path = REPORTS_ROOT / "evidence_bundle.json"
+    if not evidence_path.exists():
+        retrieve_evidence_bundle = retrieve_evidence(query)
+    else:
+        retrieve_evidence_bundle = json.loads(evidence_path.read_text(encoding="utf-8"))
+
+    result = compile_evidence(retrieve_evidence_bundle)
+    catalog = load_schema_catalog()
+    registry = build_schema_registry(catalog)
+    schema_names = {
+        "candidate_bundle": "candidate.bundle",
+        "compilation_bundle": "compilation.bundle",
+        "validation_report": "validation.report",
+        "uncertainty_map": "uncertainty.map",
+    }
+    for key, schema_name in schema_names.items():
+        validate_instance(result[key], catalog.schema(schema_name), registry)
+
+    write_report("candidate_bundle.json", result["candidate_bundle"])
+    write_report("compilation_bundle.json", result["compilation_bundle"])
+    write_report("validation_report.json", result["validation_report"])
+    write_report("uncertainty_map.json", result["uncertainty_map"])
+    console.print(
+        f"[green]Compilation reports written.[/green] "
+        f"frames={len(result['compilation_bundle']['frames'])}"
+    )
 
 
 @app.command()

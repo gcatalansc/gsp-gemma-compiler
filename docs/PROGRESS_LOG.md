@@ -39,8 +39,8 @@ Persistent external memory for this project. Update this file whenever project s
 
 ### Next Work
 
-- Phase 3: deterministic candidate extraction and semantic compilation, only after re-running contract and retrieval gates.
-- Required Phase 3 target reports: `reports/candidate_bundle.json`, `reports/compilation_bundle.json`, `reports/validation_report.json`, and `reports/uncertainty_map.json`.
+- Phase 4: task projection and mock model answer modes, only after re-running contract, retrieval, and compilation gates.
+- Required Phase 4 target report: `reports/task_projection_bundle.json`, plus `reports/answers_raw.json`, `reports/answers_rag.json`, and `reports/answers_compiled.json`.
 
 ### Phase 2 Update
 
@@ -50,3 +50,15 @@ Persistent external memory for this project. Update this file whenever project s
 - `python -m gspgemma retrieve --query "What must pass before benchmark execution?"` now writes an upstream-valid `reports/evidence_bundle.json`.
 - Remaining Phase 0/1 stubs: `compile`, `project`, `answer`, and `benchmark`.
 - Verification after Phase 2: upstream hashes pass, contract validation passes, fixture replay passes, ingest/retrieve pass, `pytest -q` passes with 14 tests, and `ruff check .` passes.
+
+### Phase 3 Update
+
+- Deterministic candidate extraction and canonical compilation are implemented through `gspgemma.compiler.pipeline`.
+- `python -m gspgemma compile --query "What must pass before benchmark execution?"` now writes:
+  - `reports/candidate_bundle.json`
+  - `reports/compilation_bundle.json`
+  - `reports/validation_report.json`
+  - `reports/uncertainty_map.json`
+- The compiler uses deterministic modal-pattern extraction for `must` / `must not`, local-only canonical entities, typed `requirement` frames, structured provenance, validation state, and a basic contradiction scan for opposite polarity requirements with the same normalized key.
+- Remaining stubs: `project`, `answer`, and `benchmark`.
+- Verification after Phase 3: upstream hashes pass, contract validation passes, fixture replay passes, ingest/retrieve/compile pass, `pytest -q` passes with 17 tests, and `ruff check .` passes.

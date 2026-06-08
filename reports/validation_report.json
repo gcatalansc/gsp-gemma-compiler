@@ -1,0 +1,15 @@
+{
+  "compilation_bundle_ref": "bundle://compilation/c4ff7c3a-9f2c-514c-942d-42af0d71c709",
+  "contradiction_clusters": [],
+  "generated_at": "2026-06-08T15:19:12Z",
+  "inferred_facts": [],
+  "notes": [
+    "deterministic MVP validator"
+  ],
+  "ontology_violations": [],
+  "request_id": "c4ff7c3a-9f2c-514c-942d-42af0d71c709",
+  "shape_violations": [],
+  "status": "pass",
+  "uncertainty_map_ref": "bundle://uncertainty/c4ff7c3a-9f2c-514c-942d-42af0d71c709",
+  "unresolved_items": []
+}

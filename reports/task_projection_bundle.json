@@ -1,0 +1,46 @@
+{
+  "abstention_policy": {
+    "abstention_scope": "partial",
+    "current_confidence": 0.86,
+    "should_abstain": false,
+    "threshold": 0.7
+  },
+  "context_plan_ref": "context://projection/c4ff7c3a-9f2c-514c-942d-42af0d71c709",
+  "injected_blocks": [
+    {
+      "block_id": "blk-001",
+      "role": "evidence",
+      "source_ref": "frame://fr-3db76d05",
+      "tokens": 7
+    },
+    {
+      "block_id": "blk-002",
+      "role": "evidence",
+      "source_ref": "frame://fr-c860f27b",
+      "tokens": 9
+    }
+  ],
+  "mandatory_citations": [
+    "0205d094-3c72-5f73-85a2-0e318fb7fad7",
+    "60cf4de1-00f4-5722-8bec-c83a061583ac"
+  ],
+  "objective": "What must pass before benchmark execution?",
+  "output_contract": {
+    "citation_format": "evidence_id",
+    "format": "verdict_with_evidence",
+    "max_tokens": 700,
+    "required_fields": [
+      "answer",
+      "citations"
+    ]
+  },
+  "profile": {
+    "accepted_frame_count": 2,
+    "require_citations": true,
+    "source": "compiled",
+    "total_frame_count": 2
+  },
+  "request_id": "c4ff7c3a-9f2c-514c-942d-42af0d71c709",
+  "task_type": "qa",
+  "uncertainty_notes": []
+}

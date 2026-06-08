@@ -18,7 +18,9 @@ from gspgemma.contracts.validator import (
     validate_instance,
 )
 from gspgemma.ingest.pipeline import build_corpus_index
+from gspgemma.models.mock import answer_with_mock
 from gspgemma.paths import FIXTURE_ROOT, HASH_MANIFEST, REPORTS_ROOT, SCHEMA_ROOT
+from gspgemma.projection.pipeline import build_task_projection
 from gspgemma.reports import write_report
 from gspgemma.retrieval.pipeline import retrieve_evidence
 
@@ -135,8 +137,23 @@ def compile(query: Annotated[str, typer.Option("--query")]) -> None:
 
 @app.command()
 def project(query: Annotated[str, typer.Option("--query")]) -> None:
-    _ = query
-    phase_stub("project")
+    compilation_path = REPORTS_ROOT / "compilation_bundle.json"
+    if not compilation_path.exists():
+        console.print("[yellow]project requires reports/compilation_bundle.json.[/yellow]")
+        raise typer.Exit(2)
+    compilation_bundle = json.loads(compilation_path.read_text(encoding="utf-8"))
+    projection = build_task_projection(compilation_bundle, query=query)
+    catalog = load_schema_catalog()
+    validate_instance(
+        projection,
+        catalog.schema("task.projection.bundle"),
+        build_schema_registry(catalog),
+    )
+    report_path = write_report("task_projection_bundle.json", projection)
+    console.print(
+        f"[green]TaskProjectionBundle written.[/green] "
+        f"blocks={len(projection['injected_blocks'])} report={report_path}"
+    )
 
 
 @app.command()
@@ -145,8 +162,39 @@ def answer(
     query: Annotated[str, typer.Option("--query")],
     provider: Annotated[str, typer.Option("--provider")] = "mock",
 ) -> None:
-    _ = (mode, query, provider)
-    phase_stub("answer")
+    if provider != "mock":
+        console.print("[yellow]Only provider=mock is implemented in Phase 4.[/yellow]")
+        raise typer.Exit(2)
+    if mode not in {"raw", "rag", "compiled"}:
+        console.print("[red]mode must be raw, rag, or compiled.[/red]")
+        raise typer.Exit(1)
+
+    evidence_bundle = None
+    projection_bundle = None
+    evidence_path = REPORTS_ROOT / "evidence_bundle.json"
+    projection_path = REPORTS_ROOT / "task_projection_bundle.json"
+    if evidence_path.exists():
+        evidence_bundle = json.loads(evidence_path.read_text(encoding="utf-8"))
+    if projection_path.exists():
+        projection_bundle = json.loads(projection_path.read_text(encoding="utf-8"))
+
+    if mode in {"raw", "rag"} and evidence_bundle is None:
+        console.print("[yellow]answer raw/rag requires reports/evidence_bundle.json.[/yellow]")
+        raise typer.Exit(2)
+    if mode == "compiled" and projection_bundle is None:
+        console.print(
+            "[yellow]answer compiled requires reports/task_projection_bundle.json.[/yellow]"
+        )
+        raise typer.Exit(2)
+
+    report = answer_with_mock(
+        mode=mode,
+        query=query,
+        projection_bundle=projection_bundle,
+        evidence_bundle=evidence_bundle,
+    )
+    report_path = write_report(f"answers_{mode}.json", report)
+    console.print(f"[green]Answer written.[/green] mode={mode} report={report_path}")
 
 
 @app.command()

@@ -39,8 +39,8 @@ Persistent external memory for this project. Update this file whenever project s
 
 ### Next Work
 
-- Phase 4: task projection and mock model answer modes, only after re-running contract, retrieval, and compilation gates.
-- Required Phase 4 target report: `reports/task_projection_bundle.json`, plus `reports/answers_raw.json`, `reports/answers_rag.json`, and `reports/answers_compiled.json`.
+- Phase 5: benchmark and comparative report for raw, rag, and compiled modes, only after re-running contract, retrieval, compilation, projection, and answer gates.
+- Required Phase 5 target reports: `reports/metrics.json`, `reports/comparison.csv`, and `reports/benchmark.md`.
 
 ### Phase 2 Update
 
@@ -62,3 +62,16 @@ Persistent external memory for this project. Update this file whenever project s
 - The compiler uses deterministic modal-pattern extraction for `must` / `must not`, local-only canonical entities, typed `requirement` frames, structured provenance, validation state, and a basic contradiction scan for opposite polarity requirements with the same normalized key.
 - Remaining stubs: `project`, `answer`, and `benchmark`.
 - Verification after Phase 3: upstream hashes pass, contract validation passes, fixture replay passes, ingest/retrieve/compile pass, `pytest -q` passes with 17 tests, and `ruff check .` passes.
+
+### Phase 4 Update
+
+- Task projection is implemented through `gspgemma.projection.pipeline`.
+- Mock answer provider is implemented through `gspgemma.models.mock`.
+- `python -m gspgemma project --query "What must pass before benchmark execution?"` now writes upstream-valid `reports/task_projection_bundle.json`.
+- `python -m gspgemma answer --mode raw|rag|compiled --provider mock --query "What must pass before benchmark execution?"` now writes:
+  - `reports/answers_raw.json`
+  - `reports/answers_rag.json`
+  - `reports/answers_compiled.json`
+- The compiled answer mode uses the `TaskProjectionBundle` mandatory citations; raw/rag use the evidence bundle.
+- Remaining stub: `benchmark`.
+- Verification after Phase 4: upstream hashes pass, contract validation passes, fixture replay passes, ingest/retrieve/compile/project/answer pass, `pytest -q` passes with 20 tests, and `ruff check .` passes.

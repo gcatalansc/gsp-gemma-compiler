@@ -1,0 +1,10 @@
+{
+  "answer": "Raw context answer placeholder for: What must pass before benchmark execution?.",
+  "citations": [
+    "0205d094-3c72-5f73-85a2-0e318fb7fad7",
+    "60cf4de1-00f4-5722-8bec-c83a061583ac"
+  ],
+  "mode": "raw",
+  "provider": "mock",
+  "query": "What must pass before benchmark execution?"
+}

@@ -20,13 +20,32 @@ from gspgemma.contracts.validator import (
 from gspgemma.evaluation.benchmark import run_benchmark, write_benchmark_reports
 from gspgemma.ingest.pipeline import build_corpus_index
 from gspgemma.models.mock import answer_with_mock
-from gspgemma.paths import FIXTURE_ROOT, HASH_MANIFEST, SCHEMA_ROOT, reports_root
+from gspgemma.paths import (
+    FIXTURE_ROOT,
+    HASH_MANIFEST,
+    SCHEMA_ROOT,
+    reports_root,
+    set_reports_root_override,
+)
 from gspgemma.projection.pipeline import build_task_projection
 from gspgemma.reports import write_report
 from gspgemma.retrieval.pipeline import retrieve_evidence
 
 app = typer.Typer(no_args_is_help=True, help="GSP-Gemma compiler slice CLI.")
 console = Console()
+
+
+@app.callback()
+def main(
+    reports_dir: Annotated[
+        Path | None,
+        typer.Option(
+            "--reports-dir",
+            help="Override report output directory for this CLI invocation.",
+        ),
+    ] = None,
+) -> None:
+    set_reports_root_override(reports_dir)
 
 
 def emit_report_result(report: dict[str, object], success_message: str) -> None:

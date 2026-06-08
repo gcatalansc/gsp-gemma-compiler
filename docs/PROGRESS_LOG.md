@@ -8,8 +8,8 @@ Persistent external memory for this project. Update this file whenever project s
 
 - Repository initialized at `gsp_gemma_portfolio_slice`.
 - Current branch: `master`.
-- Latest completed commit before optional hardening work: `15712b4 docs: add executable mvp runbook`.
-- Working tree was clean before optional benchmark/readme smoke hardening work.
+- Latest completed commit before reports-dir/profile hardening work: `8b1dd4b test: add benchmark fixture and readme smoke`.
+- Working tree was clean before reports-dir/profile hardening work.
 - This file is now the persistent external memory for project progress and must be updated before context compaction or handoff.
 - Phase 0/1 is implemented: Python package scaffold, CLI, upstream hash verification, schema validation, contract fixture replay, non-degradation guards, tests, sample examples, and generated reports.
 - Phases 2-5 are implemented: ingestion, retrieval, deterministic compilation, projection, mock answers, and benchmark reports.
@@ -21,7 +21,7 @@ Persistent external memory for this project. Update this file whenever project s
 - `uv run python -m gspgemma verify-upstream-hashes`: pass.
 - `uv run python -m gspgemma validate-contracts`: pass.
 - `uv run python -m gspgemma fixture-replay`: pass.
-- `uv run pytest -q`: pass, 24 tests.
+- `uv run pytest -q`: pass, 26 tests.
 - `uv run ruff check .`: pass.
 
 ### Generated Reports
@@ -40,8 +40,8 @@ Persistent external memory for this project. Update this file whenever project s
 
 ### Next Work
 
-- Optional next hardening: introduce a configurable reports root CLI option in addition to the existing `GSPGEMMA_REPORTS_DIR` environment variable if command-line ergonomics require it.
-- Optional next hardening: split benchmark scoring into a documented metrics profile once more datasets are added.
+- Optional next hardening: add more benchmark datasets or corpus files if a broader portfolio demo is needed.
+- Optional next hardening: add CI workflow configuration once the repo is ready to publish remotely.
 - Keep future MCP/skills material as workflow documentation only; do not let it substitute compiler-produced bundles.
 
 ### Phase 2 Update
@@ -132,3 +132,15 @@ Persistent external memory for this project. Update this file whenever project s
 - Added `GSPGEMMA_REPORTS_DIR` as an environment override for report output location while preserving default `reports/`.
 - Added README smoke coverage that extracts documented `uv run python -m gspgemma ...` commands and executes them through the CLI against a temporary reports directory.
 - Verification after optional hardening: full documented CLI chain passes, `pytest -q` passes with 24 tests, and `ruff check .` passes.
+
+### Reports-Dir And Metrics Profile Update
+
+- Added global CLI option `--reports-dir` for single-invocation report directory override.
+- `--reports-dir` takes precedence over `GSPGEMMA_REPORTS_DIR`; default remains `reports/`.
+- Added `docs/METRICS_PROFILE.md` documenting benchmark modes, report files, row fields, aggregation, and deterministic metric definitions.
+- README now references the metrics profile and documents both report-root controls.
+- Added tests for:
+  - `--reports-dir` writing to the requested target while overriding the environment variable;
+  - README linking the metrics profile;
+  - metrics profile covering all benchmark fields.
+- Verification after reports-dir/profile hardening: full documented CLI chain passes, `pytest -q` passes with 26 tests, and `ruff check .` passes.

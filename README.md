@@ -83,7 +83,7 @@ uv sync
 
 All commands below also work as `python -m gspgemma ...` when the virtual environment is active.
 
-Reports default to `reports/`. Set `GSPGEMMA_REPORTS_DIR` to write command outputs somewhere else, which is useful for smoke tests or temporary runs.
+Reports default to `reports/`. Set `GSPGEMMA_REPORTS_DIR` to write command outputs somewhere else, or pass the global `--reports-dir` option before a subcommand for a single CLI invocation.
 
 ## Demo Commands
 
@@ -146,6 +146,8 @@ Current benchmark behavior with the tiny example corpus:
 - `compiled` answers from `TaskProjectionBundle` mandatory citations.
 - `compiled` carries fewer input tokens than raw/RAG when retrieved context contains non-canonical noise.
 - contradiction clusters are counted in `metrics.json`, `comparison.csv`, and `benchmark.md`.
+
+The benchmark metric definitions are documented in `docs/METRICS_PROFILE.md`.
 
 ## Non-Degradation Rules
 

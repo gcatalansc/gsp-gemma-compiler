@@ -38,6 +38,7 @@ def test_readme_preserves_scope_boundaries() -> None:
     assert "The slice does not copy or reduce public schemas." in readme
     assert "MCP server implementation" in readme
     assert "GSPGEMMA_REPORTS_DIR" in readme
+    assert "docs/METRICS_PROFILE.md" in readme
 
 
 def test_readme_cli_commands_execute_with_temp_reports(tmp_path, monkeypatch) -> None:
@@ -58,3 +59,20 @@ def test_readme_cli_commands_execute_with_temp_reports(tmp_path, monkeypatch) ->
 
     assert (reports_dir / "metrics.json").exists()
     assert (reports_dir / "benchmark.md").exists()
+
+
+def test_metrics_profile_documents_report_fields() -> None:
+    profile = (PROJECT_ROOT / "docs" / "METRICS_PROFILE.md").read_text(encoding="utf-8")
+
+    for field in [
+        "input_token_count",
+        "citation_validity",
+        "unsupported_claim_rate",
+        "answer_relevance",
+        "context_compression_ratio",
+        "contradiction_cluster_count",
+    ]:
+        assert field in profile
+    assert "raw" in profile
+    assert "rag" in profile
+    assert "compiled" in profile

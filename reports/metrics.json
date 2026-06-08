@@ -3,7 +3,7 @@
   "dataset": "C:\\Users\\Alfredo\\OneDrive\\Documentos\\Proyectos\\Trading-Inversi\u00f3n\\IA\\Proyectos\\G-GSP\\gsp_gemma_portfolio_slice_fix_04\\gsp_gemma_portfolio_slice\\examples\\qa_gold.json",
   "failed_count": 0,
   "failures": [],
-  "generated_at": "2026-06-08T16:01:06Z",
+  "generated_at": "2026-06-08T17:03:34Z",
   "metrics": {
     "compiled": {
       "answer_relevance": 1.0,

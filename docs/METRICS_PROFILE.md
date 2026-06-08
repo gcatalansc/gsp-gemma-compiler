@@ -1,0 +1,82 @@
+# Benchmark Metrics Profile
+
+This profile defines the deterministic metrics emitted by `python -m gspgemma benchmark`.
+
+The benchmark compares three modes:
+
+- `raw`: mock answer over unstructured context with no structured citations.
+- `rag`: mock answer over retrieved evidence items with evidence citations.
+- `compiled`: mock answer over `TaskProjectionBundle` mandatory citations after deterministic semantic compilation.
+
+Reports are written to:
+
+```text
+reports/metrics.json
+reports/comparison.csv
+reports/benchmark.md
+```
+
+The report root can be overridden with `GSPGEMMA_REPORTS_DIR` or the global CLI option `--reports-dir`.
+
+## Metrics
+
+### input_token_count
+
+Estimated input token count for the mode.
+
+- `raw` and `rag`: tokens in retrieved evidence text.
+- `compiled`: tokens in projected injected blocks.
+
+The estimator is intentionally deterministic and local: whitespace token count with a lower bound of 1.
+
+### citation_validity
+
+Whether answer citations resolve to retrieved evidence IDs.
+
+- `1.0`: all emitted citations exist in the `EvidenceBundle`.
+- `0.0`: no citations were emitted or at least one citation does not resolve.
+
+This makes `raw` directly comparable to `rag` and `compiled` without relying on an LLM judge.
+
+### unsupported_claim_rate
+
+Deterministic proxy for unsupported answer surface.
+
+- `0.0`: citation validity is `1.0`.
+- `1.0`: citation validity is `0.0`.
+
+This is intentionally conservative for the mock provider and should be replaced by a richer evaluator only after preserving the same report fields.
+
+### answer_relevance
+
+Lexical overlap between query tokens and answer tokens.
+
+The value is the fraction of normalized query tokens present in the answer text.
+
+### context_compression_ratio
+
+Raw-mode input tokens divided by mode input tokens.
+
+- `1.0`: no compression relative to raw context.
+- greater than `1.0`: fewer tokens than raw context.
+
+The enriched example corpus includes non-canonical noise so `compiled` demonstrates compression while preserving citations.
+
+### contradiction_cluster_count
+
+Number of contradiction clusters surfaced in the validated `CompilationBundle`.
+
+This value is copied into each mode row for the same question so benchmark comparison can include contradiction awareness without making the answer provider the contradiction judge.
+
+## Aggregation
+
+`metrics.json` stores:
+
+- `rows`: per-question, per-mode metric records.
+- `metrics`: arithmetic mean per mode for each metric.
+- `checked_count`: number of benchmark rows.
+- `failed_count` and `failures`: report-compatible failure fields.
+
+`comparison.csv` stores the same row-level numeric metrics for quick inspection.
+
+`benchmark.md` stores a compact mode-level summary for portfolio review.

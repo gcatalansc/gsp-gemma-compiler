@@ -214,6 +214,12 @@ For a recruiter walkthrough, inspect these artifacts in order:
 5. `reports/benchmark_traces/p1.html`: one benchmark question with the final prompt and answer per mode.
 6. `reports/compilation_bundle.json`: upstream-valid semantic frames, provenance, validation, and contradiction clusters.
 
+The top of the Trace Explorer has an explicit audit path:
+
+- `Query`: the selected benchmark question or trace query.
+- `DB / Stored Data`: document and chunk counts plus a link to corpus inspection.
+- `Prompt Sent To Model`: the exact final prompt preview for the selected mode plus a link to `model_runs.jsonl`.
+
 The compiler stages do not use hidden LLM prompts. Ingestion, retrieval, candidate extraction, compilation, validation, and projection are deterministic code paths. The visible prompt appears only at the final answer step, and the UI shows that prompt for every mode.
 
 ## Non-Degradation Rules

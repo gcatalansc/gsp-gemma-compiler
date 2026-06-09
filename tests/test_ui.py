@@ -83,6 +83,9 @@ def test_write_ui_assets_embeds_reports(tmp_path) -> None:
 
     assert target == tmp_path / "ui" / "index.html"
     assert "GSP-Gemma Trace Explorer" in html
+    assert "Prompt Sent To Model" in html
+    assert "DB / Stored Data" in html
+    assert "Selected benchmark question" in html
     assert "stored chunk" in html
     assert data["benchmark_traces"][0]["question_id"] == "q1"
 
@@ -95,4 +98,3 @@ def test_ui_cli_build_only_writes_index(tmp_path) -> None:
     assert result.exit_code == 0, result.output
     assert (tmp_path / "ui" / "index.html").exists()
     assert "Trace Explorer UI written" in result.output
-

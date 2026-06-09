@@ -228,6 +228,7 @@ Persistent external memory for this project. Update this file whenever project s
   - `--build-only` writes assets without starting a server.
 - Benchmark now writes `reports/ui/index.html` automatically.
 - The Trace Explorer UI embeds generated reports and supports:
+  - explicit audit path cards for query, DB/stored data, and prompt sent to model;
   - question selection;
   - `raw` / `rag` / `compiled` comparison;
   - tabs for prompt, answer, metrics, and raw row payload;
@@ -243,6 +244,7 @@ Persistent external memory for this project. Update this file whenever project s
   - `docs/assets/trace-explorer-mobile.png`
 - Generated screenshots with temporary Playwright Python dependency and cached Chromium.
 - Mobile screenshot was checked for horizontal overflow; `documentElement.scrollWidth <= window.innerWidth` passed at 390 px width.
+- Trace Explorer screenshot was regenerated after adding the explicit audit path and verified to show `QUERY`, `DB / STORED DATA`, `PROMPT SENT TO MODEL`, `provider=ollama`, and `rows=24`.
 - Verification after interactive UI hardening:
   - `uv run pytest -q`: pass, 45 tests.
   - `uv run ruff check .`: pass.

@@ -212,6 +212,42 @@ UI_HTML = r"""<!doctype html>
       grid-template-columns: repeat(3, minmax(0, 1fr));
       margin-bottom: 14px;
     }
+    .audit-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-bottom: 14px;
+    }
+    .audit-card {
+      display: grid;
+      gap: 8px;
+      min-height: 128px;
+    }
+    .audit-label {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .audit-value {
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .audit-detail {
+      color: #475569;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .audit-link {
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .audit-link:hover {
+      text-decoration: underline;
+    }
     .panel {
       background: var(--surface);
       border: 1px solid var(--line);
@@ -360,7 +396,7 @@ UI_HTML = r"""<!doctype html>
     @media (max-width: 1180px) {
       .app { grid-template-columns: 1fr; }
       .sidebar { position: static; height: auto; }
-      .summary-grid, .mode-grid, .layout-two { grid-template-columns: 1fr; }
+      .summary-grid, .audit-grid, .mode-grid, .layout-two { grid-template-columns: 1fr; }
       .topbar {
         align-items: stretch;
         flex-direction: column;
@@ -407,6 +443,7 @@ UI_HTML = r"""<!doctype html>
         </div>
       </div>
 
+      <section class="grid audit-grid" id="auditPath"></section>
       <section class="grid summary-grid" id="summary"></section>
       <section class="grid mode-grid" id="modeGrid"></section>
 
@@ -524,6 +561,48 @@ UI_HTML = r"""<!doctype html>
       }).join("");
     }
 
+    function selectedPrompt(question) {
+      const preferred = state.activePromptMode || "compiled";
+      const row = question.rows.find((item) => item.mode === preferred)
+        || question.rows.find((item) => item.mode === "compiled")
+        || question.rows[0]
+        || {};
+      return {
+        mode: row.mode || preferred,
+        prompt: row.prompt || "",
+      };
+    }
+
+    function renderAuditPath(question) {
+      const promptInfo = selectedPrompt(question);
+      const promptPreview = promptInfo.prompt
+        ? `${promptInfo.prompt.slice(0, 220)}${promptInfo.prompt.length > 220 ? "..." : ""}`
+        : "No prompt available. Run trace or benchmark first.";
+      document.getElementById("auditPath").innerHTML = `
+        <div class="panel audit-card">
+          <div class="audit-label">Query</div>
+          <div class="audit-value">${escapeHtml(question.query)}</div>
+          <div class="audit-detail">Selected benchmark question: ${escapeHtml(question.id)}</div>
+          <a class="audit-link" href="../trace.json">Open trace.json</a>
+        </div>
+        <div class="panel audit-card">
+          <div class="audit-label">DB / Stored Data</div>
+          <div class="audit-value">
+            ${fmt(DATA.corpus?.document_count || 0)} documents /
+            ${fmt(DATA.corpus?.chunk_count || 0)} chunks
+          </div>
+          <div class="audit-detail">SQLite-backed corpus inspection and searchable chunks.</div>
+          <a class="audit-link" href="../corpus_inspection.html">Open corpus inspection</a>
+        </div>
+        <div class="panel audit-card">
+          <div class="audit-label">Prompt Sent To Model</div>
+          <div class="audit-value">${escapeHtml((promptInfo.mode || "").toUpperCase())}</div>
+          <div class="audit-detail">${escapeHtml(promptPreview)}</div>
+          <a class="audit-link" href="../model_runs.jsonl">Open model_runs.jsonl</a>
+        </div>
+      `;
+    }
+
     function tabContent(row, tab) {
       if (tab === "prompt") return `<pre>${escapeHtml(row.prompt || "")}</pre>`;
       if (tab === "answer") {
@@ -574,6 +653,9 @@ UI_HTML = r"""<!doctype html>
       document.querySelectorAll(".tab").forEach((button) => {
         button.addEventListener("click", () => {
           state.activeTab[button.dataset.mode] = button.dataset.tab;
+          if (button.dataset.tab === "prompt") {
+            state.activePromptMode = button.dataset.mode;
+          }
           render();
         });
       });
@@ -620,6 +702,7 @@ UI_HTML = r"""<!doctype html>
     function render() {
       const question = currentQuestion();
       renderMeta();
+      renderAuditPath(question);
       renderSummary(question);
       renderModeGrid(question);
       renderEvidence();

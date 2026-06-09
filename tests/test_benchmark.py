@@ -28,10 +28,15 @@ def test_run_benchmark_compares_all_modes() -> None:
     assert any(row["contradiction_cluster_count"] > 0 for row in result["rows"])
 
 
-def test_benchmark_cli_writes_reports() -> None:
+def test_benchmark_cli_writes_reports(tmp_path) -> None:
+    runner.invoke(app, ["--reports-dir", str(tmp_path), "validate-contracts"])
+    runner.invoke(app, ["--reports-dir", str(tmp_path), "fixture-replay"])
+
     result = runner.invoke(
         app,
         [
+            "--reports-dir",
+            str(tmp_path),
             "benchmark",
             "--dataset",
             str(PROJECT_ROOT / "examples" / "qa_gold.json"),
@@ -41,13 +46,15 @@ def test_benchmark_cli_writes_reports() -> None:
     )
 
     assert result.exit_code == 0
-    metrics = json.loads((PROJECT_ROOT / "reports" / "metrics.json").read_text(encoding="utf-8"))
+    metrics = json.loads((tmp_path / "metrics.json").read_text(encoding="utf-8"))
     assert set(metrics["metrics"]) == {"raw", "rag", "compiled"}
-    assert (PROJECT_ROOT / "reports" / "comparison.csv").read_text(encoding="utf-8").startswith(
-        "question_id,mode"
+    assert "metrics_by_category" in metrics
+    assert (tmp_path / "comparison.csv").read_text(encoding="utf-8").startswith(
+        "question_id,category,difficulty,mode"
     )
-    markdown = (PROJECT_ROOT / "reports" / "benchmark.md").read_text(encoding="utf-8")
+    markdown = (tmp_path / "benchmark.md").read_text(encoding="utf-8")
     assert "# GSP-Gemma Benchmark" in markdown
+    assert "## Aggregate By Category" in markdown
     assert "| compiled |" in markdown
     assert "contradictions" in markdown
 
@@ -110,3 +117,38 @@ def test_benchmark_cli_accepts_portfolio_corpus_and_sqlite_store(tmp_path) -> No
     )
     assert metrics["checked_count"] == len(dataset) * 3
     assert (tmp_path / "corpus.sqlite").exists()
+
+
+def test_benchmark_reports_category_metrics_for_eval_corpus_v2(tmp_path) -> None:
+    runner.invoke(app, ["--reports-dir", str(tmp_path), "validate-contracts"])
+    runner.invoke(app, ["--reports-dir", str(tmp_path), "fixture-replay"])
+
+    result = runner.invoke(
+        app,
+        [
+            "--reports-dir",
+            str(tmp_path),
+            "benchmark",
+            "--dataset",
+            str(PROJECT_ROOT / "examples" / "qa_gold_v2.json"),
+            "--corpus-dir",
+            str(PROJECT_ROOT / "examples" / "eval_corpus_v2"),
+            "--store",
+            "sqlite",
+            "--provider",
+            "mock",
+        ],
+    )
+
+    assert result.exit_code == 0, result.output
+    metrics = json.loads((tmp_path / "metrics.json").read_text(encoding="utf-8"))
+    categories = set(metrics["metrics_by_category"])
+    assert {
+        "direct",
+        "multi_hop",
+        "contradiction",
+        "insufficient_evidence",
+        "negative_constraint",
+        "version_conflict",
+    } <= categories
+    assert metrics["checked_count"] >= 72

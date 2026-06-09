@@ -211,8 +211,12 @@ def benchmark_row(
     validity = citation_validity(answer, evidence_bundle)
     return {
         "question_id": question["id"],
+        "category": question.get("category", "uncategorized"),
+        "difficulty": question.get("difficulty", "unspecified"),
         "mode": mode,
         "query": question["query"],
+        "expected_claims": question.get("expected_claims", []),
+        "relevant_sources": question.get("relevant_sources", []),
         "input_token_count": input_tokens,
         "citation_validity": validity,
         "unsupported_claim_rate": unsupported_claim_rate(answer, evidence_bundle),
@@ -245,6 +249,18 @@ def aggregate_metrics(rows: list[dict[str, Any]]) -> dict[str, dict[str, float]]
             for field in METRIC_FIELDS
         }
     return metrics
+
+
+def aggregate_metrics_by_category(
+    rows: list[dict[str, Any]],
+) -> dict[str, dict[str, dict[str, float]]]:
+    categories = sorted({row.get("category", "uncategorized") for row in rows})
+    return {
+        category: aggregate_metrics(
+            [row for row in rows if row.get("category", "uncategorized") == category]
+        )
+        for category in categories
+    }
 
 
 def run_benchmark(
@@ -326,6 +342,7 @@ def run_benchmark(
         "failed_count": 0,
         "failures": [],
         "metrics": aggregate_metrics(rows),
+        "metrics_by_category": aggregate_metrics_by_category(rows),
         "rows": rows,
     }
 
@@ -336,6 +353,8 @@ def write_comparison_csv(result: dict[str, Any], root: Path | None = None) -> Pa
     target = target_root / "comparison.csv"
     fields = [
         "question_id",
+        "category",
+        "difficulty",
         "mode",
         "input_token_count",
         "citation_validity",
@@ -364,6 +383,8 @@ def write_benchmark_markdown(result: dict[str, Any], root: Path | None = None) -
         f"- Provider: {result['provider']}",
         f"- Checked rows: {result['checked_count']}",
         "",
+        "## Aggregate By Mode",
+        "",
         (
             "| mode | input tokens | citation validity | unsupported claim rate | "
             "compression | contradictions |"
@@ -381,6 +402,30 @@ def write_benchmark_markdown(result: dict[str, Any], root: Path | None = None) -
             f"{metrics['context_compression_ratio']} | "
             f"{metrics['contradiction_cluster_count']} |"
         )
+    lines.extend(
+        [
+            "",
+            "## Aggregate By Category",
+            "",
+            (
+                "| category | mode | citation validity | unsupported claim rate | "
+                "compression | contradictions |"
+            ),
+            "| --- | --- | ---: | ---: | ---: | ---: |",
+        ]
+    )
+    for category, category_metrics in result.get("metrics_by_category", {}).items():
+        for mode in MODES:
+            metrics = category_metrics[mode]
+            lines.append(
+                "| "
+                f"{category} | "
+                f"{mode} | "
+                f"{metrics['citation_validity']} | "
+                f"{metrics['unsupported_claim_rate']} | "
+                f"{metrics['context_compression_ratio']} | "
+                f"{metrics['contradiction_cluster_count']} |"
+            )
     target = target_root / "benchmark.md"
     target.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return target
@@ -392,6 +437,8 @@ def write_model_runs_jsonl(result: dict[str, Any], root: Path | None = None) -> 
     target = target_root / "model_runs.jsonl"
     fields = [
         "question_id",
+        "category",
+        "difficulty",
         "mode",
         "provider",
         "model",

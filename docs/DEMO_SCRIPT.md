@@ -9,10 +9,10 @@ This project demonstrates a local LLM evaluation pipeline for small Gemma-class 
 ```powershell
 uv run python -m gspgemma validate-contracts
 uv run python -m gspgemma fixture-replay
-uv run python -m gspgemma ingest examples/portfolio_corpus --store sqlite
-uv run python -m gspgemma inspect-corpus --corpus-dir examples/portfolio_corpus --store sqlite
-uv run python -m gspgemma trace --query "What does the portfolio demo compare?" --corpus-dir examples/portfolio_corpus --store sqlite --provider ollama --model gemma2:2b
-uv run python -m gspgemma benchmark --dataset examples/portfolio_qa_gold.json --corpus-dir examples/portfolio_corpus --store sqlite --provider ollama --model gemma2:2b
+uv run python -m gspgemma ingest examples/eval_corpus_v2 --store sqlite
+uv run python -m gspgemma inspect-corpus --corpus-dir examples/eval_corpus_v2 --store sqlite
+uv run python -m gspgemma trace --query "How does a reviewer connect stored chunks, retrieved evidence, and final model prompts?" --corpus-dir examples/eval_corpus_v2 --store sqlite --provider ollama --model gemma2:2b
+uv run python -m gspgemma benchmark --dataset examples/qa_gold_v2.json --corpus-dir examples/eval_corpus_v2 --store sqlite --provider ollama --model gemma2:2b
 uv run python -m gspgemma ui --reports reports --port 7860
 ```
 
@@ -27,6 +27,8 @@ uv run python -m gspgemma ui --reports reports --port 7860
 - `reports/trace.html`: one query shown end to end across raw, RAG, and compiled modes.
 - `reports/index.html`: navigable benchmark report index with per-question traces.
 - `reports/ui/index.html`: interactive Trace Explorer dashboard.
+- `examples/eval_corpus_v2`: larger portfolio corpus used for the main demo.
+- `examples/qa_gold_v2.json`: 24 categorized benchmark questions.
 
 ## Talking Points
 

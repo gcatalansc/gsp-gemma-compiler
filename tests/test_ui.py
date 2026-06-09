@@ -59,6 +59,8 @@ def seed_reports(root) -> None:
                 "rows": [
                     {
                         "mode": "raw",
+                        "category": "direct",
+                        "difficulty": "easy",
                         "prompt": "raw prompt",
                         "answer": "raw answer",
                         "citations": [],
@@ -86,6 +88,7 @@ def test_write_ui_assets_embeds_reports(tmp_path) -> None:
     assert "Prompt Sent To Model" in html
     assert "DB / Stored Data" in html
     assert "Selected benchmark question" in html
+    assert "category:" in html
     assert "stored chunk" in html
     assert data["benchmark_traces"][0]["question_id"] == "q1"
 

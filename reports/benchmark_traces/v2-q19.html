@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GSP-Gemma Benchmark Trace v2-q19</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; color: #1f2937; background: #f8fafc; }
+    header { background: #111827; color: white; padding: 24px 32px; }
+    main { max-width: 1180px; margin: 0 auto; padding: 24px; }
+    section {
+      background: white;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 18px;
+      margin: 0 0 18px;
+    }
+    h1, h2, h3 { margin-top: 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td {
+      border-bottom: 1px solid #e5e7eb;
+      padding: 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    code, pre { font-family: Consolas, monospace; }
+    pre {
+      white-space: pre-wrap;
+      background: #0f172a;
+      color: #e5e7eb;
+      padding: 12px;
+      border-radius: 6px;
+      overflow: auto;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .metric { font-size: 24px; font-weight: 700; }
+    .muted { color: #6b7280; }
+  </style>
+</head>
+<body>
+  <header><h1>GSP-Gemma Benchmark Trace v2-q19</h1></header>
+  <main>
+<section>
+  <h2>Question</h2>
+  <pre>Which release policy is current when old notes disagree with contract gates?</pre>
+  <p class="muted">
+    Provider: ollama
+    | Model: gemma2:2b
+  </p>
+</section>
+
+<section>
+  <h2>Mode: raw</h2>
+  
+  <div class="grid">
+    <div><h3>Citation validity</h3><div class="metric">0.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">1.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">68</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">1.0</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use the raw context. Do not invent citations.
+Return strict JSON with exactly these keys: answer, citations.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+Which release policy is current when old notes disagree with contract gates?
+
+Context:
+Current documentation supersedes this file when release policy conflicts with these historical notes.
+Contract validation must pass before any benchmark report is accepted for publication.
+If any contract report fails, benchmark results must be treated as invalid even when the model answer looks correct.
+The current release gate replaced older manual review notes that only checked Markdown summaries.
+Fixture replay must pass before benchmark execution is considered valid.
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;The current release policy is based on contract validation and includes a new release gate replacing older manual review notes.&quot;,
+  &quot;citations&quot;: [
+    &quot;Current documentation supersedes this file when release policy conflicts with these historical notes.&quot;
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;
+}</pre>
+</section>
+
+<section>
+  <h2>Mode: rag</h2>
+  
+  <div class="grid">
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">0.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">68</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">1.0</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use only cited evidence IDs from the retrieved context.
+Return strict JSON with exactly these keys: answer, citations.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+Which release policy is current when old notes disagree with contract gates?
+
+Context:
+[d00baed0-9bd0-5a81-87e5-2da309d43080] Current documentation supersedes this file when release policy conflicts with these historical notes.
+[cf70fbd6-9d49-518b-9d9d-5cbe84919b39] Contract validation must pass before any benchmark report is accepted for publication.
+[b529d56a-ffee-5da2-8c0a-ff9975c15a8f] If any contract report fails, benchmark results must be treated as invalid even when the model answer looks correct.
+[e1b3c28d-75bf-5582-a4a9-369e4901c71a] The current release gate replaced older manual review notes that only checked Markdown summaries.
+[5741e199-9819-5553-b4e2-6a36d2818cfa] Fixture replay must pass before benchmark execution is considered valid.
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;The current release policy supersedes older notes when there are conflicts with contract gates.&quot;,
+  &quot;citations&quot;: [
+    &quot;d00baed0-9bd0-5a81-87e5-2da309d43080&quot;,
+    &quot;cf70fbd6-9d49-518b-9d9d-5cbe84919b39&quot;,
+    &quot;b529d56a-ffee-5da2-8c0a-ff9975c15a8f&quot;,
+    &quot;e1b3c28d-75bf-5582-a4a9-369e4901c71a&quot;,
+    &quot;5741e199-9819-5553-b4e2-6a36d2818cfa&quot;
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;
+}</pre>
+</section>
+
+<section>
+  <h2>Mode: compiled</h2>
+  
+  <div class="grid">
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">0.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">41</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">1.658537</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use only the compiled task projection and mandatory citations.
+Return strict JSON with exactly these keys: answer, citations.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+Which release policy is current when old notes disagree with contract gates?
+
+Context:
+{
+  &quot;injected_blocks&quot;: [
+    {
+      &quot;block_id&quot;: &quot;blk-001&quot;,
+      &quot;role&quot;: &quot;evidence&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-94dc7374&quot;,
+      &quot;tokens&quot;: 12
+    },
+    {
+      &quot;block_id&quot;: &quot;blk-002&quot;,
+      &quot;role&quot;: &quot;evidence&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-4a1dde3f&quot;,
+      &quot;tokens&quot;: 19
+    },
+    {
+      &quot;block_id&quot;: &quot;blk-003&quot;,
+      &quot;role&quot;: &quot;evidence&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-d0b99505&quot;,
+      &quot;tokens&quot;: 10
+    }
+  ],
+  &quot;mandatory_citations&quot;: [
+    &quot;5741e199-9819-5553-b4e2-6a36d2818cfa&quot;,
+    &quot;b529d56a-ffee-5da2-8c0a-ff9975c15a8f&quot;,
+    &quot;cf70fbd6-9d49-518b-9d9d-5cbe84919b39&quot;
+  ],
+  &quot;objective&quot;: &quot;Which release policy is current when old notes disagree with contract gates?&quot;,
+  &quot;output_contract&quot;: {
+    &quot;citation_format&quot;: &quot;evidence_id&quot;,
+    &quot;format&quot;: &quot;verdict_with_evidence&quot;,
+    &quot;max_tokens&quot;: 700,
+    &quot;required_fields&quot;: [
+      &quot;answer&quot;,
+      &quot;citations&quot;
+    ]
+  },
+  &quot;uncertainty_notes&quot;: []
+}
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;The release policy is determined by the contract gates. When old notes disagree with contract gates, the current release policy will be based on the contract gate.&quot;,
+  &quot;citations&quot;: [
+    &quot;5741e199-9819-5553-b4e2-6a36d2818cfa&quot;,
+    &quot;b529d56a-ffee-5da2-8c0a-ff9975c15a8f&quot;,
+    &quot;cf70fbd6-9d49-518b-9d9d-5cbe84919b39&quot;
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;
+}</pre>
+</section>
+
+</main>
+</body>
+</html>

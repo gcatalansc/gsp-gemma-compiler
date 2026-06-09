@@ -8,8 +8,8 @@ Persistent external memory for this project. Update this file whenever project s
 
 - Repository initialized at `gsp_gemma_portfolio_slice`.
 - Current branch: `master`.
-- Latest completed commit before interactive UI hardening work: `7a88665 feat: add auditable trace reports`.
-- Working tree was clean before interactive UI hardening work.
+- Latest completed commit before eval corpus v2 hardening work: `3bce4e0 feat: surface query db and prompt audit path`.
+- Working tree was clean before eval corpus v2 hardening work.
 - This file is now the persistent external memory for project progress and must be updated before context compaction or handoff.
 - Phase 0/1 is implemented: Python package scaffold, CLI, upstream hash verification, schema validation, contract fixture replay, non-degradation guards, tests, sample examples, and generated reports.
 - Phases 2-5 are implemented: ingestion, retrieval, deterministic compilation, projection, mock answers, and benchmark reports.
@@ -17,6 +17,7 @@ Persistent external memory for this project. Update this file whenever project s
 - Publishability hardening is implemented: GitHub Actions CI now runs contract gates, portfolio mock benchmark, tests, and lint without Ollama/API keys.
 - Demo observability is implemented: corpus inspection, single-query trace reports, benchmark trace pages, and navigable HTML index.
 - Interactive Trace Explorer UI is implemented and generated under `reports/ui/index.html`.
+- Portfolio evaluation corpus v2 is implemented and is now the main demo dataset.
 - All required CLI commands are executable locally with `uv run python -m gspgemma ...`.
 
 ### Verified Gates
@@ -249,4 +250,37 @@ Persistent external memory for this project. Update this file whenever project s
   - `uv run pytest -q`: pass, 45 tests.
   - `uv run ruff check .`: pass.
   - Real Ollama/Gemma report regeneration passed through contracts, fixtures, ingest, inspect-corpus, trace, benchmark, and UI build.
-  - Current versioned `reports/benchmark.md` has provider `ollama`, 24 rows, and portfolio traces `p1` through `p8`.
+  - Superseded by eval corpus v2 in the next update.
+
+### Evaluation Corpus V2 Update
+
+- Added `examples/eval_corpus_v2` with 18 documents and 108 generated chunks.
+- Added `examples/qa_gold_v2.json` with 24 categorized benchmark questions.
+- Categories now include:
+  - `direct`
+  - `multi_hop`
+  - `contradiction`
+  - `insufficient_evidence`
+  - `negative_constraint`
+  - `version_conflict`
+  - `security`
+  - `observability`
+- Benchmark rows now include `category`, `difficulty`, `expected_claims`, and `relevant_sources`.
+- Benchmark reports now include `metrics_by_category` in JSON and a category breakdown table in Markdown.
+- CSV comparison now starts with `question_id,category,difficulty,mode`.
+- CI now runs the mock benchmark against `examples/eval_corpus_v2` and `examples/qa_gold_v2.json`.
+- README, demo script, local model setup, metrics profile, and Trace Explorer UI now point to v2 as the main portfolio demo.
+- Latest real Ollama/Gemma v2 benchmark:
+  - provider `ollama`
+  - model `gemma2:2b`
+  - 72 checked rows
+  - 18 documents
+  - 108 chunks
+  - `raw`: citation validity `0.0`, unsupported claim rate `1.0`, compression `1.0`
+  - `rag`: citation validity `1.0`, unsupported claim rate `0.0`, compression `1.0`
+  - `compiled`: citation validity `0.791667`, unsupported claim rate `0.208333`, compression `10.695536`
+- Trace Explorer screenshots were regenerated with v2 and verified to show `provider=ollama`, `rows=72`, and `18 documents / 108 chunks`.
+- Verification after eval corpus v2 hardening:
+  - `uv run pytest -q`: pass, 48 tests.
+  - `uv run ruff check .`: pass.
+  - Real Ollama/Gemma report regeneration passed through contracts, fixtures, ingest, inspect-corpus, trace, benchmark, UI build, and screenshot capture.

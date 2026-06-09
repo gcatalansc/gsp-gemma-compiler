@@ -21,10 +21,10 @@ def test_github_actions_ci_runs_contracts_mock_benchmark_and_quality_gates() -> 
         "uv run python -m gspgemma verify-upstream-hashes",
         "uv run python -m gspgemma validate-contracts",
         "uv run python -m gspgemma fixture-replay",
-        "uv run python -m gspgemma ingest examples/portfolio_corpus --store sqlite",
+        "uv run python -m gspgemma ingest examples/eval_corpus_v2 --store sqlite",
         (
             "uv run python -m gspgemma benchmark --dataset "
-            "examples/portfolio_qa_gold.json --corpus-dir examples/portfolio_corpus "
+            "examples/qa_gold_v2.json --corpus-dir examples/eval_corpus_v2 "
             "--store sqlite --provider mock"
         ),
         "uv run pytest -q",

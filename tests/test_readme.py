@@ -93,7 +93,8 @@ def test_local_demo_docs_reference_ollama_sqlite_and_portfolio_dataset() -> None
     for content in [setup, demo, readme]:
         assert "ollama" in content.lower()
         assert "gemma2:2b" in content
-        assert "examples/portfolio_qa_gold.json" in content
+        assert "examples/qa_gold_v2.json" in content
+        assert "examples/eval_corpus_v2" in content
     assert "--store sqlite" in demo
     assert "model_runs.jsonl" in demo
 
@@ -105,3 +106,5 @@ def test_readme_has_recruiter_inspection_path() -> None:
     assert "reports/ui/index.html" in readme
     assert "Trace Explorer" in readme
     assert "The compiler stages do not use hidden LLM prompts." in readme
+    assert "18 documents" in readme
+    assert "24 categorized questions" in readme

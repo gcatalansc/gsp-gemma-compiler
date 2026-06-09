@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GSP-Gemma Benchmark Trace v2-q22</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; color: #1f2937; background: #f8fafc; }
+    header { background: #111827; color: white; padding: 24px 32px; }
+    main { max-width: 1180px; margin: 0 auto; padding: 24px; }
+    section {
+      background: white;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 18px;
+      margin: 0 0 18px;
+    }
+    h1, h2, h3 { margin-top: 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td {
+      border-bottom: 1px solid #e5e7eb;
+      padding: 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    code, pre { font-family: Consolas, monospace; }
+    pre {
+      white-space: pre-wrap;
+      background: #0f172a;
+      color: #e5e7eb;
+      padding: 12px;
+      border-radius: 6px;
+      overflow: auto;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .metric { font-size: 24px; font-weight: 700; }
+    .muted { color: #6b7280; }
+  </style>
+</head>
+<body>
+  <header><h1>GSP-Gemma Benchmark Trace v2-q22</h1></header>
+  <main>
+<section>
+  <h2>Question</h2>
+  <pre>What should the final model prompt require for context use?</pre>
+  <p class="muted">
+    Provider: ollama
+    | Model: gemma2:2b
+  </p>
+</section>
+
+<section>
+  <h2>Mode: raw</h2>
+  
+  <div class="grid">
+    <div><h3>Citation validity</h3><div class="metric">0.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">1.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">64</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">1.0</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use the raw context. Do not invent citations.
+Return strict JSON with exactly these keys: answer, citations.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+What should the final model prompt require for context use?
+
+Context:
+The final model prompt must tell the provider to use only supplied context and citations.
+The final prompt sent to the model must be visible in `reports/model_runs.jsonl`.
+The final prompt for a single traced query must be visible in `reports/trace.json`.
+Only the final answer provider receives a prompt.
+The compiled context should be smaller than raw context when noisy retrieved paragraphs contain non-canonical details.
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;The final model prompt should require the use of only supplied context and citations.&quot;,
+  &quot;citations&quot;: [
+    &quot;reports/model_runs.jsonl&quot;,
+    &quot;reports/trace.json&quot;
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;
+}</pre>
+</section>
+
+<section>
+  <h2>Mode: rag</h2>
+  
+  <div class="grid">
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">0.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">64</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">1.0</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use only cited evidence IDs from the retrieved context.
+Return strict JSON with exactly these keys: answer, citations.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+What should the final model prompt require for context use?
+
+Context:
+[947b663c-043f-5162-bf7d-5d3325ebe40a] The final model prompt must tell the provider to use only supplied context and citations.
+[dad8508a-b872-533a-9c7a-ad8063ed15f6] The final prompt sent to the model must be visible in `reports/model_runs.jsonl`.
+[f9d4fc29-45b6-511e-894f-a4329bded26f] The final prompt for a single traced query must be visible in `reports/trace.json`.
+[2ee1f647-6f46-5498-883a-f02e49d66887] Only the final answer provider receives a prompt.
+[3b4f3c1f-1451-5b6d-92a0-7d530bee56a2] The compiled context should be smaller than raw context when noisy retrieved paragraphs contain non-canonical details.
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;The final model prompt must tell the provider to use only supplied context and citations.&quot;,
+  &quot;citations&quot;: [
+    &quot;947b663c-043f-5162-bf7d-5d3325ebe40a&quot;
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;
+}</pre>
+</section>
+
+<section>
+  <h2>Mode: compiled</h2>
+  
+  <div class="grid">
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">0.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">40</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">1.6</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use only the compiled task projection and mandatory citations.
+Return strict JSON with exactly these keys: answer, citations.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+What should the final model prompt require for context use?
+
+Context:
+{
+  &quot;injected_blocks&quot;: [
+    {
+      &quot;block_id&quot;: &quot;blk-001&quot;,
+      &quot;role&quot;: &quot;evidence&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-3496bced&quot;,
+      &quot;tokens&quot;: 15
+    },
+    {
+      &quot;block_id&quot;: &quot;blk-002&quot;,
+      &quot;role&quot;: &quot;evidence&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-012d0a99&quot;,
+      &quot;tokens&quot;: 12
+    },
+    {
+      &quot;block_id&quot;: &quot;blk-003&quot;,
+      &quot;role&quot;: &quot;evidence&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-f8e920e7&quot;,
+      &quot;tokens&quot;: 13
+    }
+  ],
+  &quot;mandatory_citations&quot;: [
+    &quot;947b663c-043f-5162-bf7d-5d3325ebe40a&quot;,
+    &quot;dad8508a-b872-533a-9c7a-ad8063ed15f6&quot;,
+    &quot;f9d4fc29-45b6-511e-894f-a4329bded26f&quot;
+  ],
+  &quot;objective&quot;: &quot;What should the final model prompt require for context use?&quot;,
+  &quot;output_contract&quot;: {
+    &quot;citation_format&quot;: &quot;evidence_id&quot;,
+    &quot;format&quot;: &quot;verdict_with_evidence&quot;,
+    &quot;max_tokens&quot;: 700,
+    &quot;required_fields&quot;: [
+      &quot;answer&quot;,
+      &quot;citations&quot;
+    ]
+  },
+  &quot;uncertainty_notes&quot;: []
+}
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;The final model prompt should require the context to include a specific citation format: &#x27;evidence_id&#x27;. This will allow for accurate referencing and verification of the provided information.&quot;,
+  &quot;citations&quot;: [
+    &quot;947b663c-043f-5162-bf7d-5d3325ebe40a&quot;,
+    &quot;dad8508a-b872-533a-9c7a-ad8063ed15f6&quot;,
+    &quot;f9d4fc29-45b6-511e-894f-a4329bded26f&quot;
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;
+}</pre>
+</section>
+
+</main>
+</body>
+</html>

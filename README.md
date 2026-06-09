@@ -118,8 +118,8 @@ uv run python -m gspgemma benchmark --dataset examples/qa_gold.json --provider m
 Inspect what is stored and trace one query end to end:
 
 ```bash
-uv run python -m gspgemma inspect-corpus --corpus-dir examples/portfolio_corpus --store sqlite
-uv run python -m gspgemma trace --query "What does the portfolio demo compare?" --corpus-dir examples/portfolio_corpus --store sqlite --provider mock
+uv run python -m gspgemma inspect-corpus --corpus-dir examples/eval_corpus_v2 --store sqlite
+uv run python -m gspgemma trace --query "How does a reviewer connect stored chunks, retrieved evidence, and final model prompts?" --corpus-dir examples/eval_corpus_v2 --store sqlite --provider mock
 uv run python -m gspgemma ui --reports reports --build-only
 ```
 
@@ -130,10 +130,10 @@ Run the recruiter demo with SQLite RAG and Ollama:
 ```bash
 uv run python -m gspgemma validate-contracts
 uv run python -m gspgemma fixture-replay
-uv run python -m gspgemma ingest examples/portfolio_corpus --store sqlite
-uv run python -m gspgemma inspect-corpus --corpus-dir examples/portfolio_corpus --store sqlite
-uv run python -m gspgemma trace --query "What does the portfolio demo compare?" --corpus-dir examples/portfolio_corpus --store sqlite --provider ollama --model gemma2:2b
-uv run python -m gspgemma benchmark --dataset examples/portfolio_qa_gold.json --corpus-dir examples/portfolio_corpus --store sqlite --provider ollama --model gemma2:2b
+uv run python -m gspgemma ingest examples/eval_corpus_v2 --store sqlite
+uv run python -m gspgemma inspect-corpus --corpus-dir examples/eval_corpus_v2 --store sqlite
+uv run python -m gspgemma trace --query "How does a reviewer connect stored chunks, retrieved evidence, and final model prompts?" --corpus-dir examples/eval_corpus_v2 --store sqlite --provider ollama --model gemma2:2b
+uv run python -m gspgemma benchmark --dataset examples/qa_gold_v2.json --corpus-dir examples/eval_corpus_v2 --store sqlite --provider ollama --model gemma2:2b
 ```
 
 Run local verification:
@@ -221,6 +221,11 @@ The top of the Trace Explorer has an explicit audit path:
 - `Prompt Sent To Model`: the exact final prompt preview for the selected mode plus a link to `model_runs.jsonl`.
 
 The compiler stages do not use hidden LLM prompts. Ingestion, retrieval, candidate extraction, compilation, validation, and projection are deterministic code paths. The visible prompt appears only at the final answer step, and the UI shows that prompt for every mode.
+
+The main portfolio benchmark uses `examples/eval_corpus_v2` and `examples/qa_gold_v2.json`.
+That fixture contains 18 documents, more than 80 chunks, and 24 categorized questions covering
+direct lookup, multi-hop, contradiction, insufficient evidence, negative constraints, version
+conflicts, security, and observability.
 
 ## Non-Degradation Rules
 

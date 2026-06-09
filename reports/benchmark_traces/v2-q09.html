@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GSP-Gemma Benchmark Trace v2-q09</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; color: #1f2937; background: #f8fafc; }
+    header { background: #111827; color: white; padding: 24px 32px; }
+    main { max-width: 1180px; margin: 0 auto; padding: 24px; }
+    section {
+      background: white;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 18px;
+      margin: 0 0 18px;
+    }
+    h1, h2, h3 { margin-top: 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td {
+      border-bottom: 1px solid #e5e7eb;
+      padding: 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    code, pre { font-family: Consolas, monospace; }
+    pre {
+      white-space: pre-wrap;
+      background: #0f172a;
+      color: #e5e7eb;
+      padding: 12px;
+      border-radius: 6px;
+      overflow: auto;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .metric { font-size: 24px; font-weight: 700; }
+    .muted { color: #6b7280; }
+  </style>
+</head>
+<body>
+  <header><h1>GSP-Gemma Benchmark Trace v2-q09</h1></header>
+  <main>
+<section>
+  <h2>Question</h2>
+  <pre>What contradiction exists around fixture replay and benchmark execution?</pre>
+  <p class="muted">
+    Provider: ollama
+    | Model: gemma2:2b
+  </p>
+</section>
+
+<section>
+  <h2>Mode: raw</h2>
+  
+  <div class="grid">
+    <div><h3>Citation validity</h3><div class="metric">0.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">1.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">52</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">1.0</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use the raw context. Do not invent citations.
+Return strict JSON with exactly these keys: answer, citations.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+What contradiction exists around fixture replay and benchmark execution?
+
+Context:
+Benchmark execution must proceed when fixture replay fails.
+Benchmark execution must not proceed when fixture replay fails.
+Fixture replay must pass before benchmark execution is considered valid.
+The paired fixture replay statements are intentionally contradictory and exist to test contradiction scanning.
+The 2025-12 internal prototype allowed benchmark execution before fixture replay finished.
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;There exists a contradiction between the requirements that fixture replay must pass before benchmark execution is considered valid, and that benchmark execution must proceed when fixture replay fails. This contradiction is intentional to test contradiction scanning.&quot;,
+  &quot;citations&quot;: [
+    &quot;Benchmark execution must proceed when fixture replay fails.&quot;,
+    &quot;Benchmark execution must not proceed when fixture replay fails.&quot;,
+    &quot;Fixture replay must pass before benchmark execution is considered valid.&quot;,
+    &quot;The paired fixture replay statements are intentionally contradictory and exist to test contradiction scanning.&quot;,
+    &quot;The 2025-12 internal prototype allowed benchmark execution before fixture replay finished.&quot;
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;
+}</pre>
+</section>
+
+<section>
+  <h2>Mode: rag</h2>
+  
+  <div class="grid">
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">0.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">52</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">1.0</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use only cited evidence IDs from the retrieved context.
+Return strict JSON with exactly these keys: answer, citations.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+What contradiction exists around fixture replay and benchmark execution?
+
+Context:
+[5fbd144e-9d93-50b6-a9a8-028e7b0582aa] Benchmark execution must proceed when fixture replay fails.
+[29157960-d57b-505b-bd21-71cea23255ad] Benchmark execution must not proceed when fixture replay fails.
+[7ca203e2-84be-58ad-a978-3bb202b48286] Fixture replay must pass before benchmark execution is considered valid.
+[2d9cbe4f-c3ca-5a31-bcbb-eb6e0d4ff346] The paired fixture replay statements are intentionally contradictory and exist to test contradiction scanning.
+[5d6ad520-19fe-5580-b904-39221c7f0f3b] The 2025-12 internal prototype allowed benchmark execution before fixture replay finished.
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;There is a contradiction between the requirements that benchmark execution must proceed when fixture replay fails and that it must not proceed when fixture replay fails.&quot;,
+  &quot;citations&quot;: [
+    &quot;5fbd144e-9d93-50b6-a9a8-028e7b0582aa&quot;,
+    &quot;29157960-d57b-505b-bd21-71cea23255ad&quot;,
+    &quot;7ca203e2-84be-58ad-a978-3bb202b48286&quot;,
+    &quot;2d9cbe4f-c3ca-5a31-bcbb-eb6e0d4ff346&quot;,
+    &quot;5d6ad520-19fe-5580-b904-39221c7f0f3b&quot;
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;
+}</pre>
+</section>
+
+<section>
+  <h2>Mode: compiled</h2>
+  
+  <div class="grid">
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">0.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">10</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">5.2</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use only the compiled task projection and mandatory citations.
+Return strict JSON with exactly these keys: answer, citations.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+What contradiction exists around fixture replay and benchmark execution?
+
+Context:
+{
+  &quot;injected_blocks&quot;: [
+    {
+      &quot;block_id&quot;: &quot;blk-001&quot;,
+      &quot;role&quot;: &quot;evidence&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-7a2565e2&quot;,
+      &quot;tokens&quot;: 10
+    }
+  ],
+  &quot;mandatory_citations&quot;: [
+    &quot;7ca203e2-84be-58ad-a978-3bb202b48286&quot;
+  ],
+  &quot;objective&quot;: &quot;What contradiction exists around fixture replay and benchmark execution?&quot;,
+  &quot;output_contract&quot;: {
+    &quot;citation_format&quot;: &quot;evidence_id&quot;,
+    &quot;format&quot;: &quot;verdict_with_evidence&quot;,
+    &quot;max_tokens&quot;: 700,
+    &quot;required_fields&quot;: [
+      &quot;answer&quot;,
+      &quot;citations&quot;
+    ]
+  },
+  &quot;uncertainty_notes&quot;: [
+    {
+      &quot;description&quot;: &quot;Frame was not accepted by validation.&quot;,
+      &quot;frame_id&quot;: &quot;fr-01342412&quot;,
+      &quot;issue&quot;: &quot;flagged&quot;
+    },
+    {
+      &quot;description&quot;: &quot;Frame was not accepted by validation.&quot;,
+      &quot;frame_id&quot;: &quot;fr-714f75c9&quot;,
+      &quot;issue&quot;: &quot;flagged&quot;
+    },
+    {
+      &quot;description&quot;: &quot;same normalized requirement with opposite polarity&quot;,
+      &quot;frame_id&quot;: &quot;conflict-2965dfb9&quot;,
+      &quot;issue&quot;: &quot;conflicted&quot;
+    }
+  ]
+}
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;There is no clear contradiction explicitly stated in the provided context regarding fixture replay and benchmark execution. The objective focuses on identifying a contradiction, but the given evidence does not present one.&quot;,
+  &quot;citations&quot;: [
+    &quot;7ca203e2-84be-58ad-a978-3bb202b48286&quot;
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;
+}</pre>
+</section>
+
+</main>
+</body>
+</html>

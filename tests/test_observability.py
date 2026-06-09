@@ -17,7 +17,7 @@ def test_inspect_corpus_writes_auditable_json_and_html(tmp_path, monkeypatch) ->
         [
             "inspect-corpus",
             "--corpus-dir",
-            "examples/portfolio_corpus",
+            "examples/eval_corpus_v2",
             "--store",
             "sqlite",
         ],
@@ -29,8 +29,8 @@ def test_inspect_corpus_writes_auditable_json_and_html(tmp_path, monkeypatch) ->
 
     assert report["status"] == "pass"
     assert report["store"] == "sqlite"
-    assert report["document_count"] == 4
-    assert report["chunk_count"] >= 20
+    assert report["document_count"] >= 16
+    assert report["chunk_count"] >= 80
     assert report["documents"]
     assert report["chunks"]
     assert "Stored Documents" in html
@@ -40,15 +40,19 @@ def test_inspect_corpus_writes_auditable_json_and_html(tmp_path, monkeypatch) ->
 
 def test_trace_writes_query_prompts_answers_bundles_and_html(tmp_path, monkeypatch) -> None:
     monkeypatch.setenv("GSPGEMMA_REPORTS_DIR", str(tmp_path))
+    query = (
+        "How does a reviewer connect stored chunks, retrieved evidence, "
+        "and final model prompts?"
+    )
 
     result = runner.invoke(
         app,
         [
             "trace",
             "--query",
-            "What does the portfolio demo compare?",
+            query,
             "--corpus-dir",
-            "examples/portfolio_corpus",
+            "examples/eval_corpus_v2",
             "--store",
             "sqlite",
             "--provider",
@@ -61,7 +65,7 @@ def test_trace_writes_query_prompts_answers_bundles_and_html(tmp_path, monkeypat
     html = (tmp_path / "trace.html").read_text(encoding="utf-8")
 
     assert trace["status"] == "pass"
-    assert trace["query"] == "What does the portfolio demo compare?"
+    assert trace["query"] == query
     assert trace["retrieval"]["evidence_items"]
     assert "evidence_bundle" in trace["bundles"]
     assert "compilation_bundle" in trace["bundles"]
@@ -89,9 +93,9 @@ def test_benchmark_writes_navigable_trace_index(tmp_path, monkeypatch) -> None:
         [
             "benchmark",
             "--dataset",
-            "examples/portfolio_qa_gold.json",
+            "examples/qa_gold_v2.json",
             "--corpus-dir",
-            "examples/portfolio_corpus",
+            "examples/eval_corpus_v2",
             "--store",
             "sqlite",
             "--provider",

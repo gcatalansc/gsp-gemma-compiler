@@ -48,32 +48,32 @@
   <h2>Benchmark Summary</h2>
   <pre>{
   &quot;compiled&quot;: {
-    &quot;answer_relevance&quot;: 0.873611,
-    &quot;citation_validity&quot;: 0.75,
-    &quot;context_compression_ratio&quot;: 2.350131,
-    &quot;contradiction_cluster_count&quot;: 0.375,
-    &quot;input_token_count&quot;: 27.0,
-    &quot;latency_ms&quot;: 5407.543375,
-    &quot;unsupported_claim_rate&quot;: 0.25,
-    &quot;valid_json_rate&quot;: 0.75
+    &quot;answer_relevance&quot;: 0.765616,
+    &quot;citation_validity&quot;: 0.791667,
+    &quot;context_compression_ratio&quot;: 10.695536,
+    &quot;contradiction_cluster_count&quot;: 0.083333,
+    &quot;input_token_count&quot;: 27.541667,
+    &quot;latency_ms&quot;: 4930.853083,
+    &quot;unsupported_claim_rate&quot;: 0.208333,
+    &quot;valid_json_rate&quot;: 0.875
   },
   &quot;rag&quot;: {
-    &quot;answer_relevance&quot;: 0.4,
+    &quot;answer_relevance&quot;: 0.553996,
     &quot;citation_validity&quot;: 1.0,
     &quot;context_compression_ratio&quot;: 1.0,
-    &quot;contradiction_cluster_count&quot;: 0.375,
-    &quot;input_token_count&quot;: 55.125,
-    &quot;latency_ms&quot;: 4568.455125,
+    &quot;contradiction_cluster_count&quot;: 0.083333,
+    &quot;input_token_count&quot;: 63.583333,
+    &quot;latency_ms&quot;: 5628.627,
     &quot;unsupported_claim_rate&quot;: 0.0,
     &quot;valid_json_rate&quot;: 1.0
   },
   &quot;raw&quot;: {
-    &quot;answer_relevance&quot;: 0.631945,
+    &quot;answer_relevance&quot;: 0.626264,
     &quot;citation_validity&quot;: 0.0,
     &quot;context_compression_ratio&quot;: 1.0,
-    &quot;contradiction_cluster_count&quot;: 0.375,
-    &quot;input_token_count&quot;: 55.125,
-    &quot;latency_ms&quot;: 3548.31825,
+    &quot;contradiction_cluster_count&quot;: 0.083333,
+    &quot;input_token_count&quot;: 63.583333,
+    &quot;latency_ms&quot;: 3753.497083,
     &quot;unsupported_claim_rate&quot;: 1.0,
     &quot;valid_json_rate&quot;: 1.0
   }
@@ -81,7 +81,7 @@
 </section>
 <section>
   <h2>Question Traces</h2>
-  <ul><li><a href="benchmark_traces/p1.html">p1: What must pass before benchmark execution?</a></li><li><a href="benchmark_traces/p2.html">p2: What makes the benchmark invalid?</a></li><li><a href="benchmark_traces/p3.html">p3: Which local provider and model are used by default?</a></li><li><a href="benchmark_traces/p4.html">p4: Why must mock provider remain available?</a></li><li><a href="benchmark_traces/p5.html">p5: Who is the primary canonization authority?</a></li><li><a href="benchmark_traces/p6.html">p6: What must every compiled frame include?</a></li><li><a href="benchmark_traces/p7.html">p7: How should contradictions be surfaced?</a></li><li><a href="benchmark_traces/p8.html">p8: Which platform features are out of scope for the MVP?</a></li></ul>
+  <ul><li><a href="benchmark_traces/v2-q01.html">v2-q01: What must pass before benchmark execution is considered valid?</a></li><li><a href="benchmark_traces/v2-q02.html">v2-q02: Where can I inspect the prompt sent to the model?</a></li><li><a href="benchmark_traces/v2-q03.html">v2-q03: Which SQLite tables hold documents, chunks, and sparse retrieval text?</a></li><li><a href="benchmark_traces/v2-q04.html">v2-q04: What is the current default local model?</a></li><li><a href="benchmark_traces/v2-q05.html">v2-q05: Why can CI run benchmarks without Ollama while local demos still use Gemma?</a></li><li><a href="benchmark_traces/v2-q06.html">v2-q06: How does a reviewer connect stored chunks, retrieved evidence, and final model prompts?</a></li><li><a href="benchmark_traces/v2-q07.html">v2-q07: Why should compiled mode use fewer tokens than raw mode on noisy context?</a></li><li><a href="benchmark_traces/v2-q08.html">v2-q08: Which artifacts prove that benchmark numbers came from validated GSP packets and not only a prompt wrapper?</a></li><li><a href="benchmark_traces/v2-q09.html">v2-q09: What contradiction exists around fixture replay and benchmark execution?</a></li><li><a href="benchmark_traces/v2-q10.html">v2-q10: How should opposite accepted frames be handled?</a></li><li><a href="benchmark_traces/v2-q11.html">v2-q11: Which current rule supersedes the legacy note that benchmark execution could run before fixture replay finished?</a></li><li><a href="benchmark_traces/v2-q12.html">v2-q12: Can this corpus validate LM Studio as a production benchmark provider?</a></li><li><a href="benchmark_traces/v2-q13.html">v2-q13: Can we claim dense vector retrieval is the active validated retrieval path?</a></li><li><a href="benchmark_traces/v2-q14.html">v2-q14: What should the system do when evidence cannot support an answer?</a></li><li><a href="benchmark_traces/v2-q15.html">v2-q15: Which platform features cannot be implemented in the MVP?</a></li><li><a href="benchmark_traces/v2-q16.html">v2-q16: Why cannot a free LLM be the primary canonization authority?</a></li><li><a href="benchmark_traces/v2-q17.html">v2-q17: What cannot be hidden when presenting compiled answers?</a></li><li><a href="benchmark_traces/v2-q18.html">v2-q18: What is the current model despite the legacy qwen note?</a></li><li><a href="benchmark_traces/v2-q19.html">v2-q19: Which release policy is current when old notes disagree with contract gates?</a></li><li><a href="benchmark_traces/v2-q20.html">v2-q20: After the May incident, what must be checked before publication?</a></li><li><a href="benchmark_traces/v2-q21.html">v2-q21: How should retrieved text that tries to override instructions be treated?</a></li><li><a href="benchmark_traces/v2-q22.html">v2-q22: What should the final model prompt require for context use?</a></li><li><a href="benchmark_traces/v2-q23.html">v2-q23: What exactly should a reviewer inspect to trust the benchmark?</a></li><li><a href="benchmark_traces/v2-q24.html">v2-q24: Why should publication wait if reports, CI, and Trace Explorer tell different stories?</a></li></ul>
 </section>
 <section>
   <h2>Report Files</h2>

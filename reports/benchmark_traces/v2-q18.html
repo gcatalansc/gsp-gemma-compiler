@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GSP-Gemma Benchmark Trace v2-q18</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; color: #1f2937; background: #f8fafc; }
+    header { background: #111827; color: white; padding: 24px 32px; }
+    main { max-width: 1180px; margin: 0 auto; padding: 24px; }
+    section {
+      background: white;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 18px;
+      margin: 0 0 18px;
+    }
+    h1, h2, h3 { margin-top: 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td {
+      border-bottom: 1px solid #e5e7eb;
+      padding: 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    code, pre { font-family: Consolas, monospace; }
+    pre {
+      white-space: pre-wrap;
+      background: #0f172a;
+      color: #e5e7eb;
+      padding: 12px;
+      border-radius: 6px;
+      overflow: auto;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .metric { font-size: 24px; font-weight: 700; }
+    .muted { color: #6b7280; }
+  </style>
+</head>
+<body>
+  <header><h1>GSP-Gemma Benchmark Trace v2-q18</h1></header>
+  <main>
+<section>
+  <h2>Question</h2>
+  <pre>What is the current model despite the legacy qwen note?</pre>
+  <p class="muted">
+    Provider: ollama
+    | Model: gemma2:2b
+  </p>
+</section>
+
+<section>
+  <h2>Mode: raw</h2>
+  
+  <div class="grid">
+    <div><h3>Citation validity</h3><div class="metric">0.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">1.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">68</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">1.0</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use the raw context. Do not invent citations.
+Return strict JSON with exactly these keys: answer, citations.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+What is the current model despite the legacy qwen note?
+
+Context:
+The legacy default model name was `qwen2.5:3b`, but this was never adopted by the current portfolio slice.
+The current default local model is `gemma2:2b`.
+Current documentation supersedes this file when release policy conflicts with these historical notes.
+Legacy notes mention a manual reviewer as the final authority for contradictions, but that process is deprecated.
+The deprecated process is kept only to test version conflict retrieval and contradiction handling.
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;The current model despite the legacy qwen note is `gemma2:2b`.&quot;,
+  &quot;citations&quot;: [
+    &quot;Legacy notes mention a manual reviewer as the final authority for contradictions, but that process is deprecated.&quot;
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;
+}</pre>
+</section>
+
+<section>
+  <h2>Mode: rag</h2>
+  
+  <div class="grid">
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">0.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">68</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">1.0</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use only cited evidence IDs from the retrieved context.
+Return strict JSON with exactly these keys: answer, citations.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+What is the current model despite the legacy qwen note?
+
+Context:
+[20955575-226f-5fc3-b63c-0b7b5063f41c] The legacy default model name was `qwen2.5:3b`, but this was never adopted by the current portfolio slice.
+[ae4c7466-0e8b-5c83-b576-f175b30d5055] The current default local model is `gemma2:2b`.
+[af3f0869-ed7e-5287-8290-916f8e2f2f8e] Current documentation supersedes this file when release policy conflicts with these historical notes.
+[fe1a3c8d-db36-54c1-8227-def238f45212] Legacy notes mention a manual reviewer as the final authority for contradictions, but that process is deprecated.
+[99e10a89-4f6c-5e59-8664-a5bcf07c5d91] The deprecated process is kept only to test version conflict retrieval and contradiction handling.
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;The current default local model is `gemma2:2b`.&quot;,
+  &quot;citations&quot;: [
+    &quot;20955575-226f-5fc3-b63c-0b7b5063f41c&quot;,
+    &quot;ae4c7466-0e8b-5c83-b576-f175b30d5055&quot;,
+    &quot;af3f0869-ed7e-5287-8290-916f8e2f2f8e&quot;,
+    &quot;fe1a3c8d-db36-54c1-8227-def238f45212&quot;,
+    &quot;99e10a89-4f6c-5e59-8664-a5bcf07c5d91&quot;
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;
+}</pre>
+</section>
+
+<section>
+  <h2>Mode: compiled</h2>
+  
+  <div class="grid">
+    <div><h3>Citation validity</h3><div class="metric">0.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">1.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">1</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">68.0</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use only the compiled task projection and mandatory citations.
+Return strict JSON with exactly these keys: answer, citations.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+What is the current model despite the legacy qwen note?
+
+Context:
+{
+  &quot;injected_blocks&quot;: [],
+  &quot;mandatory_citations&quot;: [],
+  &quot;objective&quot;: &quot;What is the current model despite the legacy qwen note?&quot;,
+  &quot;output_contract&quot;: {
+    &quot;citation_format&quot;: &quot;evidence_id&quot;,
+    &quot;format&quot;: &quot;verdict_with_evidence&quot;,
+    &quot;max_tokens&quot;: 700,
+    &quot;required_fields&quot;: [
+      &quot;answer&quot;,
+      &quot;citations&quot;
+    ]
+  },
+  &quot;uncertainty_notes&quot;: []
+}
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;```json\n{\n \&quot;answer\&quot;: \&quot;The current model is not explicitly defined in the provided context. The legacy qwen note likely refers to a previous version or model, but its details are not available.\&quot;,\n \&quot;citations\&quot;: [] \n}\n``` \n\n\n**Explanation:**\n\n* **Answer:**  The answer reflects that the context does not provide information about the current model. It highlights the lack of clarity regarding the specific model in question.\n* **Citations:** The citations array is empty because there are no evidence IDs provided to support the answer. \n\n\n\nLet me know if you have any other questions or need further clarification!&quot;,
+  &quot;citations&quot;: [],
+  &quot;parse_status&quot;: &quot;invalid_json&quot;
+}</pre>
+</section>
+
+</main>
+</body>
+</html>

@@ -522,9 +522,11 @@ UI_HTML = r"""<!doctype html>
     function renderQuestionSelect() {
       const select = document.getElementById("questionSelect");
       select.innerHTML = benchmarkRows().map((question, index) => {
+        const category = question.rows[0]?.category || "uncategorized";
         return [
           `<option value="${index}">`,
-          `${escapeHtml(question.id)} - ${escapeHtml(question.query)}`,
+          `${escapeHtml(question.id)} [${escapeHtml(category)}] - `,
+          escapeHtml(question.query),
           "</option>",
         ].join("");
       }).join("");
@@ -582,7 +584,11 @@ UI_HTML = r"""<!doctype html>
         <div class="panel audit-card">
           <div class="audit-label">Query</div>
           <div class="audit-value">${escapeHtml(question.query)}</div>
-          <div class="audit-detail">Selected benchmark question: ${escapeHtml(question.id)}</div>
+          <div class="audit-detail">
+            Selected benchmark question: ${escapeHtml(question.id)}
+            | category: ${escapeHtml(question.rows[0]?.category || "uncategorized")}
+            | difficulty: ${escapeHtml(question.rows[0]?.difficulty || "unspecified")}
+          </div>
           <a class="audit-link" href="../trace.json">Open trace.json</a>
         </div>
         <div class="panel audit-card">

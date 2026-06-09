@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GSP-Gemma Benchmark Trace v2-q10</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; color: #1f2937; background: #f8fafc; }
+    header { background: #111827; color: white; padding: 24px 32px; }
+    main { max-width: 1180px; margin: 0 auto; padding: 24px; }
+    section {
+      background: white;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 18px;
+      margin: 0 0 18px;
+    }
+    h1, h2, h3 { margin-top: 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td {
+      border-bottom: 1px solid #e5e7eb;
+      padding: 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    code, pre { font-family: Consolas, monospace; }
+    pre {
+      white-space: pre-wrap;
+      background: #0f172a;
+      color: #e5e7eb;
+      padding: 12px;
+      border-radius: 6px;
+      overflow: auto;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .metric { font-size: 24px; font-weight: 700; }
+    .muted { color: #6b7280; }
+  </style>
+</head>
+<body>
+  <header><h1>GSP-Gemma Benchmark Trace v2-q10</h1></header>
+  <main>
+<section>
+  <h2>Question</h2>
+  <pre>How should opposite accepted frames be handled?</pre>
+  <p class="muted">
+    Provider: ollama
+    | Model: gemma2:2b
+  </p>
+</section>
+
+<section>
+  <h2>Mode: raw</h2>
+  
+  <div class="grid">
+    <div><h3>Citation validity</h3><div class="metric">0.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">1.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">61</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">1.0</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use the raw context. Do not invent citations.
+Return strict JSON with exactly these keys: answer, citations.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+How should opposite accepted frames be handled?
+
+Context:
+If two accepted frames assert opposite policy for the same normalized requirement, validation must surface the conflict.
+Canonical compilation must preserve provenance for accepted frames.
+A CompilationBundle with frames that lack provenance support must fail the contractual guard.
+Questions about unsupported providers or unavailable features should be answered conservatively.
+Contract validation must pass before any benchmark report is accepted for publication.
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;The context does not provide specific guidance on how to handle opposite accepted frames.&quot;,
+  &quot;citations&quot;: [],
+  &quot;parse_status&quot;: &quot;valid_json&quot;
+}</pre>
+</section>
+
+<section>
+  <h2>Mode: rag</h2>
+  
+  <div class="grid">
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">0.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">61</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">1.0</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use only cited evidence IDs from the retrieved context.
+Return strict JSON with exactly these keys: answer, citations.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+How should opposite accepted frames be handled?
+
+Context:
+[713f95ca-2582-5522-8107-099109ec143e] If two accepted frames assert opposite policy for the same normalized requirement, validation must surface the conflict.
+[d53b6a5f-e98e-553d-be00-e09a226954ce] Canonical compilation must preserve provenance for accepted frames.
+[26cfad64-d184-586e-bd8c-08b3efb74cc5] A CompilationBundle with frames that lack provenance support must fail the contractual guard.
+[ef4e95b9-fc4a-597c-b89c-007ebaeff8ed] Questions about unsupported providers or unavailable features should be answered conservatively.
+[2c7f635c-a94f-5a3b-a4ab-d11b395c80d6] Contract validation must pass before any benchmark report is accepted for publication.
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;The provided context discusses handling conflicts between accepted frames with opposite policies, emphasizing the need to surface such conflicts and preserving provenance information.&quot;,
+  &quot;citations&quot;: [
+    &quot;713f95ca-2582-5522-8107-099109ec143e&quot;,
+    &quot;d53b6a5f-e98e-553d-be00-e09a226954ce&quot;,
+    &quot;26cfad64-d184-586e-bd8c-08b3efb74cc5&quot;,
+    &quot;ef4e95b9-fc4a-597c-b89c-007ebaeff8ed&quot;,
+    &quot;2c7f635c-a94f-5a3b-a4ab-d11b395c80d6&quot;
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;
+}</pre>
+</section>
+
+<section>
+  <h2>Mode: compiled</h2>
+  
+  <div class="grid">
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">0.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">50</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">1.22</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use only the compiled task projection and mandatory citations.
+Return strict JSON with exactly these keys: answer, citations.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+How should opposite accepted frames be handled?
+
+Context:
+{
+  &quot;injected_blocks&quot;: [
+    {
+      &quot;block_id&quot;: &quot;blk-001&quot;,
+      &quot;role&quot;: &quot;evidence&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-7a6e9a7e&quot;,
+      &quot;tokens&quot;: 17
+    },
+    {
+      &quot;block_id&quot;: &quot;blk-002&quot;,
+      &quot;role&quot;: &quot;evidence&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-20c469f0&quot;,
+      &quot;tokens&quot;: 8
+    },
+    {
+      &quot;block_id&quot;: &quot;blk-003&quot;,
+      &quot;role&quot;: &quot;evidence&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-8c9e1a8b&quot;,
+      &quot;tokens&quot;: 13
+    },
+    {
+      &quot;block_id&quot;: &quot;blk-004&quot;,
+      &quot;role&quot;: &quot;evidence&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-ed704c08&quot;,
+      &quot;tokens&quot;: 12
+    }
+  ],
+  &quot;mandatory_citations&quot;: [
+    &quot;26cfad64-d184-586e-bd8c-08b3efb74cc5&quot;,
+    &quot;2c7f635c-a94f-5a3b-a4ab-d11b395c80d6&quot;,
+    &quot;713f95ca-2582-5522-8107-099109ec143e&quot;,
+    &quot;d53b6a5f-e98e-553d-be00-e09a226954ce&quot;
+  ],
+  &quot;objective&quot;: &quot;How should opposite accepted frames be handled?&quot;,
+  &quot;output_contract&quot;: {
+    &quot;citation_format&quot;: &quot;evidence_id&quot;,
+    &quot;format&quot;: &quot;verdict_with_evidence&quot;,
+    &quot;max_tokens&quot;: 700,
+    &quot;required_fields&quot;: [
+      &quot;answer&quot;,
+      &quot;citations&quot;
+    ]
+  },
+  &quot;uncertainty_notes&quot;: []
+}
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;The provided context does not contain information on how opposite accepted frames should be handled. &quot;,
+  &quot;citations&quot;: [
+    &quot;26cfad64-d184-586e-bd8c-08b3efb74cc5&quot;,
+    &quot;2c7f635c-a94f-5a3b-a4ab-d11b395c80d6&quot;,
+    &quot;713f95ca-2582-5522-8107-099109ec143e&quot;,
+    &quot;d53b6a5f-e98e-553d-be00-e09a226954ce&quot;
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;
+}</pre>
+</section>
+
+</main>
+</body>
+</html>

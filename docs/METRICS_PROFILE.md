@@ -108,3 +108,5 @@ Whether the provider returned parseable JSON with `answer` and `citations`.
 `benchmark_traces/` stores one navigable HTML/JSON trace per benchmark question. These traces explain the rows behind the aggregate metrics.
 
 `ui/index.html` is the interactive Trace Explorer. It loads the generated report data embedded by `gspgemma ui` or by the benchmark command and provides mode tabs, prompt/answer panels, metrics, evidence inspection, and corpus chunk search.
+
+`metrics_by_category` groups benchmark metrics by question category when the dataset includes a `category` field. The v2 portfolio dataset uses categories such as `direct`, `multi_hop`, `contradiction`, `insufficient_evidence`, `negative_constraint`, and `version_conflict`.

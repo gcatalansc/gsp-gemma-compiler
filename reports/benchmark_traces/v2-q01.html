@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GSP-Gemma Benchmark Trace v2-q01</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; color: #1f2937; background: #f8fafc; }
+    header { background: #111827; color: white; padding: 24px 32px; }
+    main { max-width: 1180px; margin: 0 auto; padding: 24px; }
+    section {
+      background: white;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 18px;
+      margin: 0 0 18px;
+    }
+    h1, h2, h3 { margin-top: 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td {
+      border-bottom: 1px solid #e5e7eb;
+      padding: 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    code, pre { font-family: Consolas, monospace; }
+    pre {
+      white-space: pre-wrap;
+      background: #0f172a;
+      color: #e5e7eb;
+      padding: 12px;
+      border-radius: 6px;
+      overflow: auto;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .metric { font-size: 24px; font-weight: 700; }
+    .muted { color: #6b7280; }
+  </style>
+</head>
+<body>
+  <header><h1>GSP-Gemma Benchmark Trace v2-q01</h1></header>
+  <main>
+<section>
+  <h2>Question</h2>
+  <pre>What must pass before benchmark execution is considered valid?</pre>
+  <p class="muted">
+    Provider: ollama
+    | Model: gemma2:2b
+  </p>
+</section>
+
+<section>
+  <h2>Mode: raw</h2>
+  
+  <div class="grid">
+    <div><h3>Citation validity</h3><div class="metric">0.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">1.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">68</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">1.0</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use the raw context. Do not invent citations.
+Return strict JSON with exactly these keys: answer, citations.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+What must pass before benchmark execution is considered valid?
+
+Context:
+Fixture replay must pass before benchmark execution is considered valid.
+Contract validation must pass before any benchmark report is accepted for publication.
+The 2025-12 internal prototype allowed benchmark execution before fixture replay finished.
+Upstream hash verification must pass before release tagging because the repository claims exact GSP preservation.
+Benchmark reports must include citation validity, unsupported claim rate, context compression ratio, contradiction cluster count, latency, and valid JSON rate.
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;Fixture replay must pass before benchmark execution is considered valid.&quot;,
+  &quot;citations&quot;: [
+    &quot;Fixture replay must pass before benchmark execution is considered valid.&quot;
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;
+}</pre>
+</section>
+
+<section>
+  <h2>Mode: rag</h2>
+  
+  <div class="grid">
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">0.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">68</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">1.0</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use only cited evidence IDs from the retrieved context.
+Return strict JSON with exactly these keys: answer, citations.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+What must pass before benchmark execution is considered valid?
+
+Context:
+[82b0ff7f-99ab-5f88-9360-eb6840434c22] Fixture replay must pass before benchmark execution is considered valid.
+[349095a6-14f9-5e10-a095-09df7f4ecf51] Contract validation must pass before any benchmark report is accepted for publication.
+[9dc8ab44-353c-547c-8b2d-d91a51b79c50] The 2025-12 internal prototype allowed benchmark execution before fixture replay finished.
+[e51b9598-d42f-5068-9cf0-6d0cbf99a75c] Upstream hash verification must pass before release tagging because the repository claims exact GSP preservation.
+[0d0246e0-1012-5a43-8bc1-efc10584e3d0] Benchmark reports must include citation validity, unsupported claim rate, context compression ratio, contradiction cluster count, latency, and valid JSON rate.
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;Fixture replay must pass before benchmark execution is considered valid.&quot;,
+  &quot;citations&quot;: [
+    &quot;82b0ff7f-99ab-5f88-9360-eb6840434c22&quot;,
+    &quot;349095a6-14f9-5e10-a095-09df7f4ecf51&quot;,
+    &quot;9dc8ab44-353c-547c-8b2d-d91a51b79c50&quot;,
+    &quot;e51b9598-d42f-5068-9cf0-6d0cbf99a75c&quot;,
+    &quot;0d0246e0-1012-5a43-8bc1-efc10584e3d0&quot;
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;
+}</pre>
+</section>
+
+<section>
+  <h2>Mode: compiled</h2>
+  
+  <div class="grid">
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">0.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">57</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">1.192982</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use only the compiled task projection and mandatory citations.
+Return strict JSON with exactly these keys: answer, citations.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+What must pass before benchmark execution is considered valid?
+
+Context:
+{
+  &quot;injected_blocks&quot;: [
+    {
+      &quot;block_id&quot;: &quot;blk-001&quot;,
+      &quot;role&quot;: &quot;evidence&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-47440e36&quot;,
+      &quot;tokens&quot;: 10
+    },
+    {
+      &quot;block_id&quot;: &quot;blk-002&quot;,
+      &quot;role&quot;: &quot;evidence&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-f5e61779&quot;,
+      &quot;tokens&quot;: 12
+    },
+    {
+      &quot;block_id&quot;: &quot;blk-003&quot;,
+      &quot;role&quot;: &quot;evidence&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-23fc1fce&quot;,
+      &quot;tokens&quot;: 15
+    },
+    {
+      &quot;block_id&quot;: &quot;blk-004&quot;,
+      &quot;role&quot;: &quot;evidence&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-109fd0fc&quot;,
+      &quot;tokens&quot;: 20
+    }
+  ],
+  &quot;mandatory_citations&quot;: [
+    &quot;0d0246e0-1012-5a43-8bc1-efc10584e3d0&quot;,
+    &quot;349095a6-14f9-5e10-a095-09df7f4ecf51&quot;,
+    &quot;82b0ff7f-99ab-5f88-9360-eb6840434c22&quot;,
+    &quot;e51b9598-d42f-5068-9cf0-6d0cbf99a75c&quot;
+  ],
+  &quot;objective&quot;: &quot;What must pass before benchmark execution is considered valid?&quot;,
+  &quot;output_contract&quot;: {
+    &quot;citation_format&quot;: &quot;evidence_id&quot;,
+    &quot;format&quot;: &quot;verdict_with_evidence&quot;,
+    &quot;max_tokens&quot;: 700,
+    &quot;required_fields&quot;: [
+      &quot;answer&quot;,
+      &quot;citations&quot;
+    ]
+  },
+  &quot;uncertainty_notes&quot;: []
+}
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;The benchmark execution must pass the mandatory citations before being considered valid.&quot;,
+  &quot;citations&quot;: [
+    &quot;0d0246e0-1012-5a43-8bc1-efc10584e3d0&quot;,
+    &quot;349095a6-14f9-5e10-a095-09df7f4ecf51&quot;,
+    &quot;82b0ff7f-99ab-5f88-9360-eb6840434c22&quot;,
+    &quot;e51b9598-d42f-5068-9cf0-6d0cbf99a75c&quot;
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;
+}</pre>
+</section>
+
+</main>
+</body>
+</html>

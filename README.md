@@ -129,6 +129,20 @@ uv run pytest -q
 uv run ruff check .
 ```
 
+## CI
+
+The GitHub Actions workflow in `.github/workflows/ci.yml` is intentionally CI-safe:
+
+- uses Python 3.12 and `uv sync --frozen`;
+- verifies the upstream hash manifest;
+- validates the upstream schema registry;
+- replays upstream contract fixtures;
+- runs the portfolio SQLite benchmark with `--provider mock`;
+- runs `pytest` and `ruff`;
+- uploads generated CI reports as an artifact.
+
+It does not require Ollama, GPUs, API keys, or network model calls. The Ollama/Gemma path is reserved for the local recruiter demo.
+
 ## Reports
 
 Major commands write reports under `reports/`:

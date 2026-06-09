@@ -14,7 +14,7 @@ from gspgemma.contracts.validator import (
     validate_instance,
     validate_schema_registry,
 )
-from gspgemma.paths import FIXTURE_ROOT, PROJECT_ROOT
+from gspgemma.paths import FIXTURE_ROOT
 
 
 def fixture_payload(name: str) -> dict[str, object]:
@@ -51,11 +51,10 @@ def test_fixture_replay_respects_valid_and_invalid_fixtures() -> None:
     assert report["failed_count"] == 0
 
 
-def test_contract_commands_write_reports() -> None:
-    contracts_report = PROJECT_ROOT / "reports" / "contracts_validation.json"
-    fixture_report = PROJECT_ROOT / "reports" / "fixture_replay.json"
-    contracts_report.unlink(missing_ok=True)
-    fixture_report.unlink(missing_ok=True)
+def test_contract_commands_write_reports(tmp_path, monkeypatch) -> None:
+    monkeypatch.setenv("GSPGEMMA_REPORTS_DIR", str(tmp_path))
+    contracts_report = tmp_path / "contracts_validation.json"
+    fixture_report = tmp_path / "fixture_replay.json"
 
     validate_contracts(write=True)
     replay_fixtures(write=True)

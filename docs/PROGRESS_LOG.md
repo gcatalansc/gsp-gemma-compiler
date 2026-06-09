@@ -8,12 +8,13 @@ Persistent external memory for this project. Update this file whenever project s
 
 - Repository initialized at `gsp_gemma_portfolio_slice`.
 - Current branch: `master`.
-- Latest completed commit before local LLM/RAG hardening work: `b1a1e1d feat: add reports dir option and metrics profile`.
-- Working tree was clean before local LLM/RAG hardening work.
+- Latest completed commit before CI hardening work: `34faf13 feat: add ollama provider and sqlite rag demo`.
+- Working tree was clean before CI hardening work.
 - This file is now the persistent external memory for project progress and must be updated before context compaction or handoff.
 - Phase 0/1 is implemented: Python package scaffold, CLI, upstream hash verification, schema validation, contract fixture replay, non-degradation guards, tests, sample examples, and generated reports.
 - Phases 2-5 are implemented: ingestion, retrieval, deterministic compilation, projection, mock answers, and benchmark reports.
 - Local demo hardening is implemented: SQLite FTS5 retrieval, Ollama provider support, portfolio corpus/dataset, local model setup docs, demo script, and `model_runs.jsonl`.
+- Publishability hardening is implemented: GitHub Actions CI now runs contract gates, portfolio mock benchmark, tests, and lint without Ollama/API keys.
 - All required CLI commands are executable locally with `uv run python -m gspgemma ...`.
 
 ### Verified Gates
@@ -41,8 +42,8 @@ Persistent external memory for this project. Update this file whenever project s
 
 ### Next Work
 
-- Next hardening: publish-ready CI workflow configuration once the repo is ready to push remotely.
 - Next hardening: optional lightweight demo UI or notebook only after the CLI/RAG benchmark remains green.
+- Next hardening: repository publication polish, including remote setup, project description, screenshots or benchmark table excerpt, and final recruiter-oriented README pass.
 - Keep future MCP/skills material as workflow documentation only; do not let it substitute compiler-produced bundles.
 
 ### Phase 2 Update
@@ -177,3 +178,18 @@ Persistent external memory for this project. Update this file whenever project s
   - `uv run python -m gspgemma ingest examples/portfolio_corpus --store sqlite`: pass, 4 documents and 24 chunks.
   - `uv run python -m gspgemma benchmark --dataset examples/portfolio_qa_gold.json --corpus-dir examples/portfolio_corpus --store sqlite --provider mock`: pass, 24 rows.
   - `uv run python -m gspgemma benchmark --dataset examples/portfolio_qa_gold.json --corpus-dir examples/portfolio_corpus --store sqlite --provider ollama --model gemma2:2b --timeout 180`: pass, 24 rows.
+
+### CI Hardening Update
+
+- Added `.github/workflows/ci.yml`.
+- CI uses Python 3.12, `uv sync --frozen`, and `GSPGEMMA_REPORTS_DIR=reports-ci`.
+- CI verifies upstream hashes, validates contracts, replays fixtures, runs the portfolio SQLite benchmark with `--provider mock`, runs tests, runs ruff, and uploads generated CI reports.
+- CI intentionally does not require Ollama, GPUs, API keys, or network model calls.
+- Added `tests/test_ci_workflow.py` to guard the workflow contract.
+- Hardened contract report tests so they respect `GSPGEMMA_REPORTS_DIR` and do not mutate tracked `reports/` during CI-equivalent runs.
+- Updated README with a CI section explaining the split between deterministic CI and local Ollama/Gemma recruiter demo.
+- Added `reports-ci/` to `.gitignore`.
+- Verification after CI hardening:
+  - `uv run pytest -q`: pass, 39 tests.
+  - `uv run ruff check .`: pass.
+  - Local CI-equivalent flow with `GSPGEMMA_REPORTS_DIR=reports-ci`: pass through upstream hash verification, contract validation, fixture replay, portfolio SQLite ingest, and portfolio mock benchmark.

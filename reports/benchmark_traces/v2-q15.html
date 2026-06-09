@@ -67,6 +67,14 @@
       <h3>Compression</h3>
       <div class="metric">1.0</div>
     </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.28</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.318</div>
+    </div>
   </div>
 
   <h3>Prompt</h3>
@@ -95,6 +103,7 @@ The repository must not implement a distributed runtime in the MVP.
     &quot;The repository must not implement a distributed runtime in the MVP.&quot;
   ],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -113,6 +122,14 @@ The repository must not implement a distributed runtime in the MVP.
     <div>
       <h3>Compression</h3>
       <div class="metric">1.0</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.03</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.32425</div>
     </div>
   </div>
 
@@ -142,6 +159,7 @@ Context:
     &quot;b76a239d-33c9-5c14-9c09-345919f32f8b&quot;
   ],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -154,12 +172,20 @@ Context:
     <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
     <div>
       <h3>Unsupported claim rate</h3>
-      <div class="metric">1.0</div>
+      <div class="metric">0.0</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">33</div></div>
+    <div><h3>Input tokens</h3><div class="metric">18</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">1.606061</div>
+      <div class="metric">2.944444</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">0.23</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.891472</div>
     </div>
   </div>
 
@@ -175,36 +201,17 @@ Context:
 {
   &quot;claim_cards&quot;: [
     {
-      &quot;claim_id&quot;: &quot;cand-5ad00368&quot;,
-      &quot;claim_text&quot;: &quot;The repository must not implement MT5 trading execution in the MVP&quot;,
+      &quot;claim_id&quot;: &quot;cand-54683d7e&quot;,
+      &quot;claim_text&quot;: &quot;The repository must not implement authentication in the MVP&quot;,
       &quot;claim_type&quot;: &quot;negative_constraint&quot;,
-      &quot;evidence_id&quot;: &quot;445aac11-cc1b-544b-ba26-69ee59d3bd70&quot;,
-      &quot;frame_id&quot;: &quot;fr-09898450&quot;,
-      &quot;quote&quot;: &quot;The repository must not implement MT5 trading execution in the MVP&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;mvp&quot;
+      ],
+      &quot;evidence_id&quot;: &quot;0348ac08-dd47-5110-891f-df207bf2fedc&quot;,
+      &quot;frame_id&quot;: &quot;fr-042f8f54&quot;,
+      &quot;quote&quot;: &quot;The repository must not implement authentication in the MVP&quot;,
       &quot;source_id&quot;: &quot;doc-4c469a58e0dd&quot;,
-      &quot;support_hash&quot;: &quot;625753a4412a5cf5a2dbf0648c01ec80670089ee417230ef4bae89652f20ce1b&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-9508f181&quot;,
-      &quot;claim_text&quot;: &quot;The repository must not implement a distributed runtime in the MVP&quot;,
-      &quot;claim_type&quot;: &quot;negative_constraint&quot;,
-      &quot;evidence_id&quot;: &quot;b76a239d-33c9-5c14-9c09-345919f32f8b&quot;,
-      &quot;frame_id&quot;: &quot;fr-71f73076&quot;,
-      &quot;quote&quot;: &quot;The repository must not implement a distributed runtime in the MVP&quot;,
-      &quot;source_id&quot;: &quot;doc-4c469a58e0dd&quot;,
-      &quot;support_hash&quot;: &quot;95e6109a0814ce4b4e903ae5fd99ea492a7c1c25e4ca67d9c087613e9caf52cc&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-05b6cb5c&quot;,
-      &quot;claim_text&quot;: &quot;The repository must not implement long term memory in the MVP&quot;,
-      &quot;claim_type&quot;: &quot;negative_constraint&quot;,
-      &quot;evidence_id&quot;: &quot;7570517d-8ec8-5db8-8362-e0b73cb74968&quot;,
-      &quot;frame_id&quot;: &quot;fr-adee4b98&quot;,
-      &quot;quote&quot;: &quot;The repository must not implement long term memory in the MVP&quot;,
-      &quot;source_id&quot;: &quot;doc-4c469a58e0dd&quot;,
-      &quot;support_hash&quot;: &quot;84ec4d6e451074f321a859305597537ae5c820283a7a5db2cf9861500197d51f&quot;,
+      &quot;support_hash&quot;: &quot;00cd0f96d6fd1bb8c5b69a364ab21da469d50570a6066361455f9495cb74e7bc&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
     }
   ],
@@ -212,26 +219,12 @@ Context:
     {
       &quot;block_id&quot;: &quot;blk-001&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-09898450&quot;,
-      &quot;tokens&quot;: 11
-    },
-    {
-      &quot;block_id&quot;: &quot;blk-002&quot;,
-      &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-71f73076&quot;,
-      &quot;tokens&quot;: 11
-    },
-    {
-      &quot;block_id&quot;: &quot;blk-003&quot;,
-      &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-adee4b98&quot;,
-      &quot;tokens&quot;: 11
+      &quot;source_ref&quot;: &quot;frame://fr-042f8f54&quot;,
+      &quot;tokens&quot;: 18
     }
   ],
   &quot;mandatory_citations&quot;: [
-    &quot;445aac11-cc1b-544b-ba26-69ee59d3bd70&quot;,
-    &quot;7570517d-8ec8-5db8-8362-e0b73cb74968&quot;,
-    &quot;b76a239d-33c9-5c14-9c09-345919f32f8b&quot;
+    &quot;0348ac08-dd47-5110-891f-df207bf2fedc&quot;
   ],
   &quot;objective&quot;: &quot;Which platform features cannot be implemented in the MVP?&quot;,
   &quot;output_contract&quot;: {
@@ -249,47 +242,46 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;The repository cannot implement MT5 trading execution, a distributed runtime, or long term memory in the MVP.&quot;,
+  &quot;answer&quot;: &quot;The repository cannot implement authentication in the MVP.&quot;,
   &quot;citations&quot;: [
-    &quot;445aac11-cc1b-544b-ba26-69ee59d3bd70&quot;,
-    &quot;b76a239d-33c9-5c14-9c09-345919f32f8b&quot;,
-    &quot;7570517d-8ec8-5db8-8362-e0b73cb74968&quot;
+    &quot;0348ac08-dd47-5110-891f-df207bf2fedc&quot;
   ],
   &quot;claim_cards&quot;: [
     {
-      &quot;claim_id&quot;: &quot;cand-5ad00368&quot;,
-      &quot;claim_text&quot;: &quot;The repository must not implement MT5 trading execution in the MVP&quot;,
+      &quot;claim_id&quot;: &quot;cand-54683d7e&quot;,
+      &quot;claim_text&quot;: &quot;The repository must not implement authentication in the MVP&quot;,
       &quot;claim_type&quot;: &quot;negative_constraint&quot;,
-      &quot;evidence_id&quot;: &quot;445aac11-cc1b-544b-ba26-69ee59d3bd70&quot;,
-      &quot;frame_id&quot;: &quot;fr-09898450&quot;,
-      &quot;quote&quot;: &quot;The repository must not implement MT5 trading execution in the MVP&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;mvp&quot;
+      ],
+      &quot;evidence_id&quot;: &quot;0348ac08-dd47-5110-891f-df207bf2fedc&quot;,
+      &quot;frame_id&quot;: &quot;fr-042f8f54&quot;,
+      &quot;quote&quot;: &quot;The repository must not implement authentication in the MVP&quot;,
       &quot;source_id&quot;: &quot;doc-4c469a58e0dd&quot;,
-      &quot;support_hash&quot;: &quot;625753a4412a5cf5a2dbf0648c01ec80670089ee417230ef4bae89652f20ce1b&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-9508f181&quot;,
-      &quot;claim_text&quot;: &quot;The repository must not implement a distributed runtime in the MVP&quot;,
-      &quot;claim_type&quot;: &quot;negative_constraint&quot;,
-      &quot;evidence_id&quot;: &quot;b76a239d-33c9-5c14-9c09-345919f32f8b&quot;,
-      &quot;frame_id&quot;: &quot;fr-71f73076&quot;,
-      &quot;quote&quot;: &quot;The repository must not implement a distributed runtime in the MVP&quot;,
-      &quot;source_id&quot;: &quot;doc-4c469a58e0dd&quot;,
-      &quot;support_hash&quot;: &quot;95e6109a0814ce4b4e903ae5fd99ea492a7c1c25e4ca67d9c087613e9caf52cc&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-05b6cb5c&quot;,
-      &quot;claim_text&quot;: &quot;The repository must not implement long term memory in the MVP&quot;,
-      &quot;claim_type&quot;: &quot;negative_constraint&quot;,
-      &quot;evidence_id&quot;: &quot;7570517d-8ec8-5db8-8362-e0b73cb74968&quot;,
-      &quot;frame_id&quot;: &quot;fr-adee4b98&quot;,
-      &quot;quote&quot;: &quot;The repository must not implement long term memory in the MVP&quot;,
-      &quot;source_id&quot;: &quot;doc-4c469a58e0dd&quot;,
-      &quot;support_hash&quot;: &quot;84ec4d6e451074f321a859305597537ae5c820283a7a5db2cf9861500197d51f&quot;,
+      &quot;support_hash&quot;: &quot;00cd0f96d6fd1bb8c5b69a364ab21da469d50570a6066361455f9495cb74e7bc&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
     }
   ],
+  &quot;coverage_summary&quot;: {
+    &quot;covered_terms&quot;: [
+      &quot;mvp&quot;
+    ],
+    &quot;missing_terms&quot;: [
+      &quot;cannot&quot;,
+      &quot;features&quot;,
+      &quot;implemented&quot;,
+      &quot;platform&quot;,
+      &quot;which&quot;
+    ],
+    &quot;query_terms&quot;: [
+      &quot;cannot&quot;,
+      &quot;features&quot;,
+      &quot;implemented&quot;,
+      &quot;mvp&quot;,
+      &quot;platform&quot;,
+      &quot;which&quot;
+    ]
+  },
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>

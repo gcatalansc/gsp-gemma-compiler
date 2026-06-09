@@ -67,6 +67,14 @@
       <h3>Compression</h3>
       <div class="metric">1.0</div>
     </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.43</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.31425</div>
+    </div>
   </div>
 
   <h3>Prompt</h3>
@@ -91,6 +99,7 @@ Fixture replay must pass before benchmark execution is considered valid.
     &quot;Current documentation supersedes this file when release policy conflicts with these historical notes.&quot;
   ],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -109,6 +118,14 @@ Fixture replay must pass before benchmark execution is considered valid.
     <div>
       <h3>Compression</h3>
       <div class="metric">1.0</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.18</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.7705</div>
     </div>
   </div>
 
@@ -138,6 +155,7 @@ Context:
     &quot;5741e199-9819-5553-b4e2-6a36d2818cfa&quot;
   ],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -152,10 +170,18 @@ Context:
       <h3>Unsupported claim rate</h3>
       <div class="metric">0.0</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">44</div></div>
+    <div><h3>Input tokens</h3><div class="metric">88</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">1.545455</div>
+      <div class="metric">0.772727</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">0.93</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.765386</div>
     </div>
   </div>
 
@@ -174,9 +200,23 @@ Context:
       &quot;claim_id&quot;: &quot;cand-f8767782&quot;,
       &quot;claim_text&quot;: &quot;Current documentation supersedes this file when release policy conflicts with these historical notes&quot;,
       &quot;claim_type&quot;: &quot;version_policy&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;current&quot;,
+        &quot;notes&quot;,
+        &quot;policy&quot;,
+        &quot;release&quot;,
+        &quot;when&quot;,
+        &quot;with&quot;
+      ],
       &quot;evidence_id&quot;: &quot;d00baed0-9bd0-5a81-87e5-2da309d43080&quot;,
       &quot;frame_id&quot;: &quot;fr-d575da3a&quot;,
       &quot;quote&quot;: &quot;Current documentation supersedes this file when release policy conflicts with these historical notes&quot;,
+      &quot;secondary_quote&quot;: {
+        &quot;evidence_id&quot;: &quot;cf70fbd6-9d49-518b-9d9d-5cbe84919b39&quot;,
+        &quot;quote&quot;: &quot;Contract validation must pass before any benchmark report is accepted for publication&quot;,
+        &quot;source_id&quot;: &quot;doc-fd9d117b92b5&quot;,
+        &quot;support_hash&quot;: &quot;9d66a5fe2bb431641c718ddc67a5e6e1cb59b1f9b11a95ed233a081e531eb2ba&quot;
+      },
       &quot;source_id&quot;: &quot;doc-4e0886d11f6b&quot;,
       &quot;support_hash&quot;: &quot;f91aaa2cbb7b66d750f144628506bba402eccd5119002ae3744730418ce1f768&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
@@ -185,22 +225,21 @@ Context:
       &quot;claim_id&quot;: &quot;cand-be80815d&quot;,
       &quot;claim_text&quot;: &quot;If any contract report fails, benchmark results must be treated as invalid even when the model answer looks correct&quot;,
       &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;contract&quot;,
+        &quot;when&quot;
+      ],
       &quot;evidence_id&quot;: &quot;b529d56a-ffee-5da2-8c0a-ff9975c15a8f&quot;,
       &quot;frame_id&quot;: &quot;fr-f8923d02&quot;,
       &quot;quote&quot;: &quot;If any contract report fails, benchmark results must be treated as invalid even when the model answer looks correct&quot;,
+      &quot;secondary_quote&quot;: {
+        &quot;evidence_id&quot;: &quot;cf70fbd6-9d49-518b-9d9d-5cbe84919b39&quot;,
+        &quot;quote&quot;: &quot;Contract validation must pass before any benchmark report is accepted for publication&quot;,
+        &quot;source_id&quot;: &quot;doc-fd9d117b92b5&quot;,
+        &quot;support_hash&quot;: &quot;9d66a5fe2bb431641c718ddc67a5e6e1cb59b1f9b11a95ed233a081e531eb2ba&quot;
+      },
       &quot;source_id&quot;: &quot;doc-fd9d117b92b5&quot;,
       &quot;support_hash&quot;: &quot;46a8be1a7283ecab6ef35a3ad2f3b9662bac30954fcc9ca0793b395dd270a355&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-d9471cb6&quot;,
-      &quot;claim_text&quot;: &quot;Contract validation must pass before any benchmark report is accepted for publication&quot;,
-      &quot;claim_type&quot;: &quot;requirement&quot;,
-      &quot;evidence_id&quot;: &quot;cf70fbd6-9d49-518b-9d9d-5cbe84919b39&quot;,
-      &quot;frame_id&quot;: &quot;fr-644f0f5b&quot;,
-      &quot;quote&quot;: &quot;Contract validation must pass before any benchmark report is accepted for publication&quot;,
-      &quot;source_id&quot;: &quot;doc-fd9d117b92b5&quot;,
-      &quot;support_hash&quot;: &quot;9d66a5fe2bb431641c718ddc67a5e6e1cb59b1f9b11a95ed233a081e531eb2ba&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
     }
   ],
@@ -209,19 +248,13 @@ Context:
       &quot;block_id&quot;: &quot;blk-001&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
       &quot;source_ref&quot;: &quot;frame://fr-d575da3a&quot;,
-      &quot;tokens&quot;: 13
+      &quot;tokens&quot;: 38
     },
     {
       &quot;block_id&quot;: &quot;blk-002&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
       &quot;source_ref&quot;: &quot;frame://fr-f8923d02&quot;,
-      &quot;tokens&quot;: 19
-    },
-    {
-      &quot;block_id&quot;: &quot;blk-003&quot;,
-      &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-644f0f5b&quot;,
-      &quot;tokens&quot;: 12
+      &quot;tokens&quot;: 50
     }
   ],
   &quot;mandatory_citations&quot;: [
@@ -245,7 +278,7 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;Current documentation supersedes this file when release policy conflicts with these historical notes.&quot;,
+  &quot;answer&quot;: &quot;The current release policy supersedes historical notes when there is a conflict.&quot;,
   &quot;citations&quot;: [
     &quot;d00baed0-9bd0-5a81-87e5-2da309d43080&quot;
   ],
@@ -254,9 +287,23 @@ Context:
       &quot;claim_id&quot;: &quot;cand-f8767782&quot;,
       &quot;claim_text&quot;: &quot;Current documentation supersedes this file when release policy conflicts with these historical notes&quot;,
       &quot;claim_type&quot;: &quot;version_policy&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;current&quot;,
+        &quot;notes&quot;,
+        &quot;policy&quot;,
+        &quot;release&quot;,
+        &quot;when&quot;,
+        &quot;with&quot;
+      ],
       &quot;evidence_id&quot;: &quot;d00baed0-9bd0-5a81-87e5-2da309d43080&quot;,
       &quot;frame_id&quot;: &quot;fr-d575da3a&quot;,
       &quot;quote&quot;: &quot;Current documentation supersedes this file when release policy conflicts with these historical notes&quot;,
+      &quot;secondary_quote&quot;: {
+        &quot;evidence_id&quot;: &quot;cf70fbd6-9d49-518b-9d9d-5cbe84919b39&quot;,
+        &quot;quote&quot;: &quot;Contract validation must pass before any benchmark report is accepted for publication&quot;,
+        &quot;source_id&quot;: &quot;doc-fd9d117b92b5&quot;,
+        &quot;support_hash&quot;: &quot;9d66a5fe2bb431641c718ddc67a5e6e1cb59b1f9b11a95ed233a081e531eb2ba&quot;
+      },
       &quot;source_id&quot;: &quot;doc-4e0886d11f6b&quot;,
       &quot;support_hash&quot;: &quot;f91aaa2cbb7b66d750f144628506bba402eccd5119002ae3744730418ce1f768&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
@@ -265,25 +312,54 @@ Context:
       &quot;claim_id&quot;: &quot;cand-be80815d&quot;,
       &quot;claim_text&quot;: &quot;If any contract report fails, benchmark results must be treated as invalid even when the model answer looks correct&quot;,
       &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;contract&quot;,
+        &quot;when&quot;
+      ],
       &quot;evidence_id&quot;: &quot;b529d56a-ffee-5da2-8c0a-ff9975c15a8f&quot;,
       &quot;frame_id&quot;: &quot;fr-f8923d02&quot;,
       &quot;quote&quot;: &quot;If any contract report fails, benchmark results must be treated as invalid even when the model answer looks correct&quot;,
+      &quot;secondary_quote&quot;: {
+        &quot;evidence_id&quot;: &quot;cf70fbd6-9d49-518b-9d9d-5cbe84919b39&quot;,
+        &quot;quote&quot;: &quot;Contract validation must pass before any benchmark report is accepted for publication&quot;,
+        &quot;source_id&quot;: &quot;doc-fd9d117b92b5&quot;,
+        &quot;support_hash&quot;: &quot;9d66a5fe2bb431641c718ddc67a5e6e1cb59b1f9b11a95ed233a081e531eb2ba&quot;
+      },
       &quot;source_id&quot;: &quot;doc-fd9d117b92b5&quot;,
       &quot;support_hash&quot;: &quot;46a8be1a7283ecab6ef35a3ad2f3b9662bac30954fcc9ca0793b395dd270a355&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-d9471cb6&quot;,
-      &quot;claim_text&quot;: &quot;Contract validation must pass before any benchmark report is accepted for publication&quot;,
-      &quot;claim_type&quot;: &quot;requirement&quot;,
-      &quot;evidence_id&quot;: &quot;cf70fbd6-9d49-518b-9d9d-5cbe84919b39&quot;,
-      &quot;frame_id&quot;: &quot;fr-644f0f5b&quot;,
-      &quot;quote&quot;: &quot;Contract validation must pass before any benchmark report is accepted for publication&quot;,
-      &quot;source_id&quot;: &quot;doc-fd9d117b92b5&quot;,
-      &quot;support_hash&quot;: &quot;9d66a5fe2bb431641c718ddc67a5e6e1cb59b1f9b11a95ed233a081e531eb2ba&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
     }
   ],
+  &quot;coverage_summary&quot;: {
+    &quot;covered_terms&quot;: [
+      &quot;contract&quot;,
+      &quot;current&quot;,
+      &quot;notes&quot;,
+      &quot;policy&quot;,
+      &quot;release&quot;,
+      &quot;when&quot;,
+      &quot;with&quot;
+    ],
+    &quot;missing_terms&quot;: [
+      &quot;disagree&quot;,
+      &quot;gates&quot;,
+      &quot;old&quot;,
+      &quot;which&quot;
+    ],
+    &quot;query_terms&quot;: [
+      &quot;contract&quot;,
+      &quot;current&quot;,
+      &quot;disagree&quot;,
+      &quot;gates&quot;,
+      &quot;notes&quot;,
+      &quot;old&quot;,
+      &quot;policy&quot;,
+      &quot;release&quot;,
+      &quot;when&quot;,
+      &quot;which&quot;,
+      &quot;with&quot;
+    ]
+  },
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>

@@ -379,3 +379,59 @@ Persistent external memory for this project. Update this file whenever project s
   - `uv run ruff check .`: pass
   - `git diff --check`: pass with only CRLF normalization warnings for generated reports
   - Playwright UI check passed for the `claims` tab
+
+### Next Technical Direction For Spanish Compiled
+
+- Preserve this as a future implementation target:
+  - add more Spanish extraction patterns;
+  - select claim cards by coverage, not only relevance;
+  - include one extra supporting quote per claim when the question is multi-hop;
+  - add an optional semantic metric, without replacing deterministic validation.
+- Product thesis to keep central:
+  - GSP was designed so a small LLM spends more of its limited compute on the answer and less on cleaning data, filtering truth, resolving contradictions, and reconstructing structure.
+  - Future metrics should explicitly measure this, not only citation validity and support.
+
+### GSP Efficiency And Spanish Coverage Update
+
+- Implemented the preserved Spanish compiled improvement plan:
+  - added Spanish extraction coverage for `se almacena en`, `se guarda en`, `se escribe en`, `se muestra en`, `se genera bajo`, `no puede`, `se requiere`, `es obligatorio`, `queda`, `contiene`, `incluye`, and related operational claims;
+  - fixed sentence and extraction boundaries so file paths such as `reports/corpus.sqlite` are preserved;
+  - changed compiled claim-card selection from relevance-only to query-term coverage;
+  - added `coverage_summary` and per-card `coverage_terms` under `TaskProjectionBundle.profile`;
+  - multi-hop, contradiction, and version-conflict queries can include one `secondary_quote` from another evidence item;
+  - secondary quote evidence IDs are included in mandatory citations and deterministic support checks.
+- Added metrics for the original GSP thesis that a small model should spend less prompt budget on cleanup and more on supported answers:
+  - `supported_claims_per_100_input_tokens`;
+  - `answer_quality_per_input_token`;
+  - `noise_filtering_gain`;
+  - `prompt_workload_score`;
+  - `direct_answer_rate`;
+  - `small_model_efficiency_score`;
+  - optional diagnostic `semantic_support_similarity`, disabled by default unless `GSPGEMMA_ENABLE_SEMANTIC_METRIC=1`.
+- Updated benchmark Markdown, CSV, JSON metrics, single-query traces, benchmark traces, and Trace Explorer UI to expose the new efficiency metrics and coverage summary.
+- Updated README, demo script, metrics profile, and tests so recruiter inspection includes query, DB chunks, prompt sent to model, claim cards, coverage, and efficiency metrics.
+- Regenerated English and Spanish reports with Ollama `gemma2:2b`.
+- Latest English Ollama/Gemma benchmark after coverage and efficiency update:
+  - provider `ollama`;
+  - model `gemma2:2b`;
+  - 72 checked rows;
+  - `raw`: citation ID validity `0.0`, claim support `0.041667`, unsupported `0.958333`, compression `1.0`, workload `1.394167`, supported claims per 100 tokens `0.0`, noise filtering gain `0.0`, small-model efficiency `0.329729`, valid JSON `1.0`;
+  - `rag`: citation ID validity `1.0`, claim support `0.677083`, unsupported `0.322917`, compression `1.0`, workload `1.144167`, supported claims per 100 tokens `1.199902`, noise filtering gain `0.0`, small-model efficiency `0.621917`, valid JSON `1.0`;
+  - `compiled`: citation ID validity `1.0`, claim support `0.770833`, unsupported `0.229167`, compression `1.615971`, workload `0.601667`, supported claims per 100 tokens `2.058037`, noise filtering gain `0.142314`, small-model efficiency `0.712632`, valid JSON `1.0`.
+- Latest Spanish Ollama/Gemma benchmark after coverage and efficiency update:
+  - provider `ollama`;
+  - model `gemma2:2b`;
+  - 72 checked rows;
+  - `raw`: citation ID validity `0.0`, claim support `0.0`, unsupported `1.0`, compression `1.0`, workload `1.485`, supported claims per 100 tokens `0.0`, noise filtering gain `0.0`, small-model efficiency `0.304542`, valid JSON `1.0`;
+  - `rag`: citation ID validity `1.0`, claim support `0.75`, unsupported `0.25`, compression `1.0`, workload `1.235`, supported claims per 100 tokens `1.142317`, noise filtering gain `0.0`, small-model efficiency `0.656625`, valid JSON `1.0`;
+  - `compiled`: citation ID validity `0.875`, claim support `0.770833`, unsupported `0.229167`, compression `1.671316`, workload `0.632917`, supported claims per 100 tokens `1.933848`, noise filtering gain `0.216554`, small-model efficiency `0.714618`, valid JSON `1.0`.
+- Interpretation:
+  - English `compiled` now beats `rag` on citation ID validity parity, claim support, unsupported claim rate, compression, workload, supported claims per input token, noise filtering gain, and small-model efficiency.
+  - Spanish `compiled` now beats `rag` on claim support parity-plus, unsupported claim rate, compression, workload, supported claims per input token, noise filtering gain, and small-model efficiency, but trails on citation ID validity because Gemma sometimes emits citation IDs less consistently in Spanish compiled mode.
+  - This is now measuring the intended thesis more directly than the previous benchmark because it includes support normalized by prompt cost and explicit prompt-workload pressure.
+- Verification after update:
+  - `uv run python -m gspgemma verify-upstream-hashes`: pass;
+  - `GSPGEMMA_REPORTS_DIR=reports-ci uv run pytest -q`: pass, 59 tests;
+  - `uv run ruff check .`: pass;
+  - Playwright UI check passed at `http://127.0.0.1:7860/ui/index.html` after selecting Spanish and opening compiled metrics;
+  - screenshot added at `docs/assets/trace-explorer-efficiency-metrics.png`.

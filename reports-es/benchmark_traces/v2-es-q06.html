@@ -67,6 +67,14 @@
       <h3>Compression</h3>
       <div class="metric">1.0</div>
     </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.45</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.21375</div>
+    </div>
   </div>
 
   <h3>Prompt</h3>
@@ -86,9 +94,16 @@ Trace Explorer debe mostrar la consulta seleccionada, el resumen de datos almace
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;The provided context describes how to connect the reviewer&#x27;s stored chunks, recovered evidence, and final model prompts. It outlines the Trace Explorer interface for displaying evidence, chunks, and reports, emphasizing provenance linking between recovered evidence and compiled context.&quot;,
-  &quot;citations&quot;: [],
+  &quot;answer&quot;: &quot;The provided context describes how to connect the reviewer&#x27;s stored chunks, recovered evidence, and final model prompts. It outlines the Trace Explorer&#x27;s role in displaying the retrieved evidence separately from the corpus&#x27;s stored chunks. The UI should display both the recovered evidence and the corpus&#x27;s stored chunks.  Trace reports will ensure provenance by linking recovered evidence to compiled context. Finally, the Trace Explorer UI should show the selected query, summary of data stored, and the prompt sent to the model.&quot;,
+  &quot;citations&quot;: [
+    &quot;Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus.&quot;,
+    &quot;La UI debe exponer evidencia recuperada y chunks almacenados del corpus.&quot;,
+    &quot;Los reportes de traza deben hacer auditable la provenance enlazando evidencia recuperada con contexto compilado.&quot;,
+    &quot;Trace Explorer UI debe mostrar los conteos de BD y datos almacenados.&quot;,
+    &quot;Trace Explorer debe mostrar la consulta seleccionada, el resumen de datos almacenados y el prompt enviado al modelo.&quot;
+  ],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -107,6 +122,14 @@ Trace Explorer debe mostrar la consulta seleccionada, el resumen de datos almace
     <div>
       <h3>Compression</h3>
       <div class="metric">1.0</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.2</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.77</div>
     </div>
   </div>
 
@@ -132,6 +155,7 @@ Context:
     &quot;83489a02-9aa5-51fe-b211-90e85061461f&quot;
   ],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -146,10 +170,18 @@ Context:
       <h3>Unsupported claim rate</h3>
       <div class="metric">0.0</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">43</div></div>
+    <div><h3>Input tokens</h3><div class="metric">86</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">1.627907</div>
+      <div class="metric">0.813953</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">0.91</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.767948</div>
     </div>
   </div>
 
@@ -165,23 +197,24 @@ Context:
 {
   &quot;claim_cards&quot;: [
     {
-      &quot;claim_id&quot;: &quot;cand-8a043a9e&quot;,
-      &quot;claim_text&quot;: &quot;Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus&quot;,
-      &quot;claim_type&quot;: &quot;requirement&quot;,
-      &quot;evidence_id&quot;: &quot;9f9fd69f-6364-5d98-ab86-827247e73a59&quot;,
-      &quot;frame_id&quot;: &quot;fr-0a3b4d63&quot;,
-      &quot;quote&quot;: &quot;Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus&quot;,
-      &quot;source_id&quot;: &quot;doc-2364a8d77202&quot;,
-      &quot;support_hash&quot;: &quot;eb7f5de98253841bfd889d6cd9845d3eccec2f3ca4f94abf35761d79656def0e&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
       &quot;claim_id&quot;: &quot;cand-cd91e247&quot;,
       &quot;claim_text&quot;: &quot;La UI debe exponer evidencia recuperada y chunks almacenados del corpus&quot;,
       &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;almacenados&quot;,
+        &quot;chunks&quot;,
+        &quot;evidencia&quot;,
+        &quot;recuperada&quot;
+      ],
       &quot;evidence_id&quot;: &quot;91dff269-4b64-5a7e-ae51-7627cb5508b5&quot;,
       &quot;frame_id&quot;: &quot;fr-93c348cd&quot;,
       &quot;quote&quot;: &quot;La UI debe exponer evidencia recuperada y chunks almacenados del corpus&quot;,
+      &quot;secondary_quote&quot;: {
+        &quot;evidence_id&quot;: &quot;9f9fd69f-6364-5d98-ab86-827247e73a59&quot;,
+        &quot;quote&quot;: &quot;Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus&quot;,
+        &quot;source_id&quot;: &quot;doc-2364a8d77202&quot;,
+        &quot;support_hash&quot;: &quot;eb7f5de98253841bfd889d6cd9845d3eccec2f3ca4f94abf35761d79656def0e&quot;
+      },
       &quot;source_id&quot;: &quot;doc-0a4f486f54d4&quot;,
       &quot;support_hash&quot;: &quot;334c28dd2586a55c1a3aab9f2e9c3a85f4c8da8af36a9bf187ada224e02ea8e3&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
@@ -190,9 +223,19 @@ Context:
       &quot;claim_id&quot;: &quot;cand-72c883f2&quot;,
       &quot;claim_text&quot;: &quot;Trace Explorer debe mostrar la consulta seleccionada, el resumen de datos almacenados y el prompt enviado al modelo&quot;,
       &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;almacenados&quot;,
+        &quot;modelo&quot;
+      ],
       &quot;evidence_id&quot;: &quot;5b37644b-7075-594e-a8a5-f3540c3926ea&quot;,
       &quot;frame_id&quot;: &quot;fr-ecbbe87e&quot;,
       &quot;quote&quot;: &quot;Trace Explorer debe mostrar la consulta seleccionada, el resumen de datos almacenados y el prompt enviado al modelo&quot;,
+      &quot;secondary_quote&quot;: {
+        &quot;evidence_id&quot;: &quot;9f9fd69f-6364-5d98-ab86-827247e73a59&quot;,
+        &quot;quote&quot;: &quot;Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus&quot;,
+        &quot;source_id&quot;: &quot;doc-2364a8d77202&quot;,
+        &quot;support_hash&quot;: &quot;eb7f5de98253841bfd889d6cd9845d3eccec2f3ca4f94abf35761d79656def0e&quot;
+      },
       &quot;source_id&quot;: &quot;doc-734327a4edcb&quot;,
       &quot;support_hash&quot;: &quot;7305649f4f6df7c9da5b680c9572c31dfc4cbf16ebefea51db15ab1269a1ba90&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
@@ -202,20 +245,14 @@ Context:
     {
       &quot;block_id&quot;: &quot;blk-001&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-0a3b4d63&quot;,
-      &quot;tokens&quot;: 14
+      &quot;source_ref&quot;: &quot;frame://fr-93c348cd&quot;,
+      &quot;tokens&quot;: 36
     },
     {
       &quot;block_id&quot;: &quot;blk-002&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-93c348cd&quot;,
-      &quot;tokens&quot;: 11
-    },
-    {
-      &quot;block_id&quot;: &quot;blk-003&quot;,
-      &quot;role&quot;: &quot;evidence&quot;,
       &quot;source_ref&quot;: &quot;frame://fr-ecbbe87e&quot;,
-      &quot;tokens&quot;: 18
+      &quot;tokens&quot;: 50
     }
   ],
   &quot;mandatory_citations&quot;: [
@@ -245,23 +282,24 @@ Context:
   ],
   &quot;claim_cards&quot;: [
     {
-      &quot;claim_id&quot;: &quot;cand-8a043a9e&quot;,
-      &quot;claim_text&quot;: &quot;Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus&quot;,
-      &quot;claim_type&quot;: &quot;requirement&quot;,
-      &quot;evidence_id&quot;: &quot;9f9fd69f-6364-5d98-ab86-827247e73a59&quot;,
-      &quot;frame_id&quot;: &quot;fr-0a3b4d63&quot;,
-      &quot;quote&quot;: &quot;Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus&quot;,
-      &quot;source_id&quot;: &quot;doc-2364a8d77202&quot;,
-      &quot;support_hash&quot;: &quot;eb7f5de98253841bfd889d6cd9845d3eccec2f3ca4f94abf35761d79656def0e&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
       &quot;claim_id&quot;: &quot;cand-cd91e247&quot;,
       &quot;claim_text&quot;: &quot;La UI debe exponer evidencia recuperada y chunks almacenados del corpus&quot;,
       &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;almacenados&quot;,
+        &quot;chunks&quot;,
+        &quot;evidencia&quot;,
+        &quot;recuperada&quot;
+      ],
       &quot;evidence_id&quot;: &quot;91dff269-4b64-5a7e-ae51-7627cb5508b5&quot;,
       &quot;frame_id&quot;: &quot;fr-93c348cd&quot;,
       &quot;quote&quot;: &quot;La UI debe exponer evidencia recuperada y chunks almacenados del corpus&quot;,
+      &quot;secondary_quote&quot;: {
+        &quot;evidence_id&quot;: &quot;9f9fd69f-6364-5d98-ab86-827247e73a59&quot;,
+        &quot;quote&quot;: &quot;Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus&quot;,
+        &quot;source_id&quot;: &quot;doc-2364a8d77202&quot;,
+        &quot;support_hash&quot;: &quot;eb7f5de98253841bfd889d6cd9845d3eccec2f3ca4f94abf35761d79656def0e&quot;
+      },
       &quot;source_id&quot;: &quot;doc-0a4f486f54d4&quot;,
       &quot;support_hash&quot;: &quot;334c28dd2586a55c1a3aab9f2e9c3a85f4c8da8af36a9bf187ada224e02ea8e3&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
@@ -270,14 +308,52 @@ Context:
       &quot;claim_id&quot;: &quot;cand-72c883f2&quot;,
       &quot;claim_text&quot;: &quot;Trace Explorer debe mostrar la consulta seleccionada, el resumen de datos almacenados y el prompt enviado al modelo&quot;,
       &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;almacenados&quot;,
+        &quot;modelo&quot;
+      ],
       &quot;evidence_id&quot;: &quot;5b37644b-7075-594e-a8a5-f3540c3926ea&quot;,
       &quot;frame_id&quot;: &quot;fr-ecbbe87e&quot;,
       &quot;quote&quot;: &quot;Trace Explorer debe mostrar la consulta seleccionada, el resumen de datos almacenados y el prompt enviado al modelo&quot;,
+      &quot;secondary_quote&quot;: {
+        &quot;evidence_id&quot;: &quot;9f9fd69f-6364-5d98-ab86-827247e73a59&quot;,
+        &quot;quote&quot;: &quot;Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus&quot;,
+        &quot;source_id&quot;: &quot;doc-2364a8d77202&quot;,
+        &quot;support_hash&quot;: &quot;eb7f5de98253841bfd889d6cd9845d3eccec2f3ca4f94abf35761d79656def0e&quot;
+      },
       &quot;source_id&quot;: &quot;doc-734327a4edcb&quot;,
       &quot;support_hash&quot;: &quot;7305649f4f6df7c9da5b680c9572c31dfc4cbf16ebefea51db15ab1269a1ba90&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
     }
   ],
+  &quot;coverage_summary&quot;: {
+    &quot;covered_terms&quot;: [
+      &quot;almacenados&quot;,
+      &quot;chunks&quot;,
+      &quot;evidencia&quot;,
+      &quot;modelo&quot;,
+      &quot;recuperada&quot;
+    ],
+    &quot;missing_terms&quot;: [
+      &quot;conecta&quot;,
+      &quot;c\u00f3mo&quot;,
+      &quot;finales&quot;,
+      &quot;prompts&quot;,
+      &quot;revisor&quot;
+    ],
+    &quot;query_terms&quot;: [
+      &quot;almacenados&quot;,
+      &quot;chunks&quot;,
+      &quot;conecta&quot;,
+      &quot;c\u00f3mo&quot;,
+      &quot;evidencia&quot;,
+      &quot;finales&quot;,
+      &quot;modelo&quot;,
+      &quot;prompts&quot;,
+      &quot;recuperada&quot;,
+      &quot;revisor&quot;
+    ]
+  },
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>

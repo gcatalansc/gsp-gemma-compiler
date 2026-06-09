@@ -67,6 +67,14 @@
       <h3>Compression</h3>
       <div class="metric">1.0</div>
     </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.36</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.316</div>
+    </div>
   </div>
 
   <h3>Prompt</h3>
@@ -92,6 +100,7 @@ Current documentation supersedes this file when release policy conflicts with th
     &quot;Current documentation&quot;
   ],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -110,6 +119,14 @@ Current documentation supersedes this file when release policy conflicts with th
     <div>
       <h3>Compression</h3>
       <div class="metric">1.0</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.11</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.77225</div>
     </div>
   </div>
 
@@ -138,6 +155,7 @@ Context:
     &quot;cb92fec3-ab9f-56eb-8cdf-30c4b5fd9e43&quot;
   ],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -152,10 +170,18 @@ Context:
       <h3>Unsupported claim rate</h3>
       <div class="metric">1.0</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">23</div></div>
+    <div><h3>Input tokens</h3><div class="metric">46</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">2.217391</div>
+      <div class="metric">1.108696</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">0.61</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.340185</div>
     </div>
   </div>
 
@@ -174,6 +200,13 @@ Context:
       &quot;claim_id&quot;: &quot;cand-93eacf71&quot;,
       &quot;claim_text&quot;: &quot;Fixture replay must pass before benchmark execution is considered valid&quot;,
       &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;before&quot;,
+        &quot;benchmark&quot;,
+        &quot;execution&quot;,
+        &quot;fixture&quot;,
+        &quot;replay&quot;
+      ],
       &quot;evidence_id&quot;: &quot;c0277e93-adcb-5a68-9782-021dac0b5772&quot;,
       &quot;frame_id&quot;: &quot;fr-24b7dd84&quot;,
       &quot;quote&quot;: &quot;Fixture replay must pass before benchmark execution is considered valid&quot;,
@@ -185,6 +218,10 @@ Context:
       &quot;claim_id&quot;: &quot;cand-737b3a67&quot;,
       &quot;claim_text&quot;: &quot;Current documentation supersedes this file when release policy conflicts with these historical notes&quot;,
       &quot;claim_type&quot;: &quot;version_policy&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;current&quot;,
+        &quot;supersedes&quot;
+      ],
       &quot;evidence_id&quot;: &quot;14edea6a-31e0-58b4-8137-c086c1adf1e7&quot;,
       &quot;frame_id&quot;: &quot;fr-724c2c4d&quot;,
       &quot;quote&quot;: &quot;Current documentation supersedes this file when release policy conflicts with these historical notes&quot;,
@@ -198,13 +235,13 @@ Context:
       &quot;block_id&quot;: &quot;blk-001&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
       &quot;source_ref&quot;: &quot;frame://fr-24b7dd84&quot;,
-      &quot;tokens&quot;: 10
+      &quot;tokens&quot;: 20
     },
     {
       &quot;block_id&quot;: &quot;blk-002&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
       &quot;source_ref&quot;: &quot;frame://fr-724c2c4d&quot;,
-      &quot;tokens&quot;: 13
+      &quot;tokens&quot;: 26
     }
   ],
   &quot;mandatory_citations&quot;: [
@@ -253,6 +290,13 @@ Context:
       &quot;claim_id&quot;: &quot;cand-93eacf71&quot;,
       &quot;claim_text&quot;: &quot;Fixture replay must pass before benchmark execution is considered valid&quot;,
       &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;before&quot;,
+        &quot;benchmark&quot;,
+        &quot;execution&quot;,
+        &quot;fixture&quot;,
+        &quot;replay&quot;
+      ],
       &quot;evidence_id&quot;: &quot;c0277e93-adcb-5a68-9782-021dac0b5772&quot;,
       &quot;frame_id&quot;: &quot;fr-24b7dd84&quot;,
       &quot;quote&quot;: &quot;Fixture replay must pass before benchmark execution is considered valid&quot;,
@@ -264,6 +308,10 @@ Context:
       &quot;claim_id&quot;: &quot;cand-737b3a67&quot;,
       &quot;claim_text&quot;: &quot;Current documentation supersedes this file when release policy conflicts with these historical notes&quot;,
       &quot;claim_type&quot;: &quot;version_policy&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;current&quot;,
+        &quot;supersedes&quot;
+      ],
       &quot;evidence_id&quot;: &quot;14edea6a-31e0-58b4-8137-c086c1adf1e7&quot;,
       &quot;frame_id&quot;: &quot;fr-724c2c4d&quot;,
       &quot;quote&quot;: &quot;Current documentation supersedes this file when release policy conflicts with these historical notes&quot;,
@@ -272,6 +320,44 @@ Context:
       &quot;support_status&quot;: &quot;supported&quot;
     }
   ],
+  &quot;coverage_summary&quot;: {
+    &quot;covered_terms&quot;: [
+      &quot;before&quot;,
+      &quot;benchmark&quot;,
+      &quot;current&quot;,
+      &quot;execution&quot;,
+      &quot;fixture&quot;,
+      &quot;replay&quot;,
+      &quot;supersedes&quot;
+    ],
+    &quot;missing_terms&quot;: [
+      &quot;could&quot;,
+      &quot;finished&quot;,
+      &quot;legacy&quot;,
+      &quot;note&quot;,
+      &quot;rule&quot;,
+      &quot;run&quot;,
+      &quot;that&quot;,
+      &quot;which&quot;
+    ],
+    &quot;query_terms&quot;: [
+      &quot;before&quot;,
+      &quot;benchmark&quot;,
+      &quot;could&quot;,
+      &quot;current&quot;,
+      &quot;execution&quot;,
+      &quot;finished&quot;,
+      &quot;fixture&quot;,
+      &quot;legacy&quot;,
+      &quot;note&quot;,
+      &quot;replay&quot;,
+      &quot;rule&quot;,
+      &quot;run&quot;,
+      &quot;supersedes&quot;,
+      &quot;that&quot;,
+      &quot;which&quot;
+    ]
+  },
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>

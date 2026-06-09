@@ -67,6 +67,14 @@
       <h3>Compression</h3>
       <div class="metric">1.0</div>
     </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.41</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.31475</div>
+    </div>
   </div>
 
   <h3>Prompt</h3>
@@ -89,6 +97,7 @@ La UI debe permitir cambiar entre tabs raw, rag y compiled.
   &quot;answer&quot;: &quot;No se puede ocultar al presentar respuestas compiladas.&quot;,
   &quot;citations&quot;: [],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -107,6 +116,14 @@ La UI debe permitir cambiar entre tabs raw, rag y compiled.
     <div>
       <h3>Compression</h3>
       <div class="metric">1.0</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.16</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.771</div>
     </div>
   </div>
 
@@ -132,6 +149,7 @@ Context:
     &quot;2b1e6d0b-ec85-58d1-80ee-bc9d55086bcb&quot;
   ],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -146,10 +164,18 @@ Context:
       <h3>Unsupported claim rate</h3>
       <div class="metric">0.0</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">35</div></div>
+    <div><h3>Input tokens</h3><div class="metric">46</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">1.885714</div>
+      <div class="metric">1.434783</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">0.51</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.808989</div>
     </div>
   </div>
 
@@ -168,6 +194,10 @@ Context:
       &quot;claim_id&quot;: &quot;cand-487f86f8&quot;,
       &quot;claim_text&quot;: &quot;El benchmark no debe ocultar clusters de contradicci\u00f3n al presentar respuestas compiladas&quot;,
       &quot;claim_type&quot;: &quot;negative_constraint&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;presentar&quot;,
+        &quot;respuestas&quot;
+      ],
       &quot;evidence_id&quot;: &quot;2b1e6d0b-ec85-58d1-80ee-bc9d55086bcb&quot;,
       &quot;frame_id&quot;: &quot;fr-c3e5265b&quot;,
       &quot;quote&quot;: &quot;El benchmark no debe ocultar clusters de contradicci\u00f3n al presentar respuestas compiladas&quot;,
@@ -176,20 +206,12 @@ Context:
       &quot;support_status&quot;: &quot;supported&quot;
     },
     {
-      &quot;claim_id&quot;: &quot;cand-ed99d6df&quot;,
-      &quot;claim_text&quot;: &quot;El benchmark deber\u00eda penalizar respuestas no respaldadas que carecen de citas v\u00e1lidas&quot;,
-      &quot;claim_type&quot;: &quot;requirement&quot;,
-      &quot;evidence_id&quot;: &quot;91b32598-6d29-5fb6-86b8-e0309b46ab70&quot;,
-      &quot;frame_id&quot;: &quot;fr-e0cd9e0c&quot;,
-      &quot;quote&quot;: &quot;El benchmark deber\u00eda penalizar respuestas no respaldadas que carecen de citas v\u00e1lidas&quot;,
-      &quot;source_id&quot;: &quot;doc-da3fa9dd67c5&quot;,
-      &quot;support_hash&quot;: &quot;b66e0531867df77aa159dd7a7181cac9f8035029b953946415dbf66b01759ac7&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
       &quot;claim_id&quot;: &quot;cand-321a69c9&quot;,
       &quot;claim_text&quot;: &quot;La UI debe permitir cambiar entre tabs raw, rag y compiled&quot;,
       &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;compiled&quot;
+      ],
       &quot;evidence_id&quot;: &quot;7a9075f5-54ad-54d8-83d5-42536ead4419&quot;,
       &quot;frame_id&quot;: &quot;fr-877450b2&quot;,
       &quot;quote&quot;: &quot;La UI debe permitir cambiar entre tabs raw, rag y compiled&quot;,
@@ -203,25 +225,18 @@ Context:
       &quot;block_id&quot;: &quot;blk-001&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
       &quot;source_ref&quot;: &quot;frame://fr-c3e5265b&quot;,
-      &quot;tokens&quot;: 12
+      &quot;tokens&quot;: 24
     },
     {
       &quot;block_id&quot;: &quot;blk-002&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-e0cd9e0c&quot;,
-      &quot;tokens&quot;: 12
-    },
-    {
-      &quot;block_id&quot;: &quot;blk-003&quot;,
-      &quot;role&quot;: &quot;evidence&quot;,
       &quot;source_ref&quot;: &quot;frame://fr-877450b2&quot;,
-      &quot;tokens&quot;: 11
+      &quot;tokens&quot;: 22
     }
   ],
   &quot;mandatory_citations&quot;: [
     &quot;2b1e6d0b-ec85-58d1-80ee-bc9d55086bcb&quot;,
-    &quot;7a9075f5-54ad-54d8-83d5-42536ead4419&quot;,
-    &quot;91b32598-6d29-5fb6-86b8-e0309b46ab70&quot;
+    &quot;7a9075f5-54ad-54d8-83d5-42536ead4419&quot;
   ],
   &quot;objective&quot;: &quot;\u00bfQu\u00e9 no puede ocultarse al presentar respuestas compiled?&quot;,
   &quot;output_contract&quot;: {
@@ -239,7 +254,7 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;No se puede ocultar informaci\u00f3n al presentar respuestas compiladas.&quot;,
+  &quot;answer&quot;: &quot;El benchmark no debe ocultar clusters de contradicci\u00f3n al presentar respuestas compiladas.&quot;,
   &quot;citations&quot;: [
     &quot;2b1e6d0b-ec85-58d1-80ee-bc9d55086bcb&quot;
   ],
@@ -248,6 +263,10 @@ Context:
       &quot;claim_id&quot;: &quot;cand-487f86f8&quot;,
       &quot;claim_text&quot;: &quot;El benchmark no debe ocultar clusters de contradicci\u00f3n al presentar respuestas compiladas&quot;,
       &quot;claim_type&quot;: &quot;negative_constraint&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;presentar&quot;,
+        &quot;respuestas&quot;
+      ],
       &quot;evidence_id&quot;: &quot;2b1e6d0b-ec85-58d1-80ee-bc9d55086bcb&quot;,
       &quot;frame_id&quot;: &quot;fr-c3e5265b&quot;,
       &quot;quote&quot;: &quot;El benchmark no debe ocultar clusters de contradicci\u00f3n al presentar respuestas compiladas&quot;,
@@ -256,20 +275,12 @@ Context:
       &quot;support_status&quot;: &quot;supported&quot;
     },
     {
-      &quot;claim_id&quot;: &quot;cand-ed99d6df&quot;,
-      &quot;claim_text&quot;: &quot;El benchmark deber\u00eda penalizar respuestas no respaldadas que carecen de citas v\u00e1lidas&quot;,
-      &quot;claim_type&quot;: &quot;requirement&quot;,
-      &quot;evidence_id&quot;: &quot;91b32598-6d29-5fb6-86b8-e0309b46ab70&quot;,
-      &quot;frame_id&quot;: &quot;fr-e0cd9e0c&quot;,
-      &quot;quote&quot;: &quot;El benchmark deber\u00eda penalizar respuestas no respaldadas que carecen de citas v\u00e1lidas&quot;,
-      &quot;source_id&quot;: &quot;doc-da3fa9dd67c5&quot;,
-      &quot;support_hash&quot;: &quot;b66e0531867df77aa159dd7a7181cac9f8035029b953946415dbf66b01759ac7&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
       &quot;claim_id&quot;: &quot;cand-321a69c9&quot;,
       &quot;claim_text&quot;: &quot;La UI debe permitir cambiar entre tabs raw, rag y compiled&quot;,
       &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;compiled&quot;
+      ],
       &quot;evidence_id&quot;: &quot;7a9075f5-54ad-54d8-83d5-42536ead4419&quot;,
       &quot;frame_id&quot;: &quot;fr-877450b2&quot;,
       &quot;quote&quot;: &quot;La UI debe permitir cambiar entre tabs raw, rag y compiled&quot;,
@@ -278,6 +289,26 @@ Context:
       &quot;support_status&quot;: &quot;supported&quot;
     }
   ],
+  &quot;coverage_summary&quot;: {
+    &quot;covered_terms&quot;: [
+      &quot;compiled&quot;,
+      &quot;presentar&quot;,
+      &quot;respuestas&quot;
+    ],
+    &quot;missing_terms&quot;: [
+      &quot;ocultarse&quot;,
+      &quot;puede&quot;,
+      &quot;qu\u00e9&quot;
+    ],
+    &quot;query_terms&quot;: [
+      &quot;compiled&quot;,
+      &quot;ocultarse&quot;,
+      &quot;presentar&quot;,
+      &quot;puede&quot;,
+      &quot;qu\u00e9&quot;,
+      &quot;respuestas&quot;
+    ]
+  },
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>

@@ -5,7 +5,12 @@ import json
 from typer.testing import CliRunner
 
 from gspgemma.cli import app
-from gspgemma.evaluation.benchmark import claim_support_rate, run_benchmark
+from gspgemma.evaluation.benchmark import (
+    claim_support_rate,
+    prompt_workload_score,
+    run_benchmark,
+    small_model_efficiency_score,
+)
 from gspgemma.paths import PROJECT_ROOT
 
 runner = CliRunner()
@@ -21,6 +26,9 @@ def test_run_benchmark_compares_all_modes() -> None:
     assert all(row["input_token_count"] > 0 for row in result["rows"])
     assert all("citation_id_validity" in row for row in result["rows"])
     assert all("claim_support_rate" in row for row in result["rows"])
+    assert all("supported_claims_per_100_input_tokens" in row for row in result["rows"])
+    assert all("small_model_efficiency_score" in row for row in result["rows"])
+    assert all("semantic_support_similarity" in row for row in result["rows"])
     assert result["metrics"]["compiled"]["citation_validity"] > result["metrics"]["raw"][
         "citation_validity"
     ]
@@ -57,9 +65,11 @@ def test_benchmark_cli_writes_reports(tmp_path) -> None:
     markdown = (tmp_path / "benchmark.md").read_text(encoding="utf-8")
     assert "# GSP-Gemma Benchmark" in markdown
     assert "## Aggregate By Category" in markdown
+    assert "## Small Model Efficiency" in markdown
     assert "| compiled |" in markdown
     assert "contradictions" in markdown
     assert "claim support" in markdown
+    assert "semantic support" in markdown
 
 
 def test_benchmark_writes_model_runs_jsonl(tmp_path) -> None:
@@ -199,3 +209,36 @@ def test_claim_support_rate_requires_cited_supporting_text() -> None:
 
     assert supported == 1.0
     assert unsupported == 0.0
+
+
+def test_efficiency_score_rewards_supported_compressed_structured_outputs() -> None:
+    high_workload = prompt_workload_score(
+        mode="raw",
+        input_tokens=160,
+        contradiction_cluster_count=1,
+        projection_bundle={"profile": {}},
+    )
+    low_workload = prompt_workload_score(
+        mode="compiled",
+        input_tokens=40,
+        contradiction_cluster_count=0,
+        projection_bundle={"profile": {"claim_cards": [{"claim_text": "supported"}]}},
+    )
+
+    raw_score = small_model_efficiency_score(
+        support_rate=0.25,
+        compression=1.0,
+        valid_json=1.0,
+        direct_answer=0.0,
+        workload=high_workload,
+    )
+    compiled_score = small_model_efficiency_score(
+        support_rate=1.0,
+        compression=4.0,
+        valid_json=1.0,
+        direct_answer=1.0,
+        workload=low_workload,
+    )
+
+    assert low_workload < high_workload
+    assert compiled_score > raw_score

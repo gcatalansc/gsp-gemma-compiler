@@ -67,6 +67,14 @@
       <h3>Compression</h3>
       <div class="metric">1.0</div>
     </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.52</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.312</div>
+    </div>
   </div>
 
   <h3>Prompt</h3>
@@ -92,6 +100,7 @@ After the correction, tests should use a temporary reports directory when possib
     &quot;evidence_id2&quot;
   ],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -110,6 +119,14 @@ After the correction, tests should use a temporary reports directory when possib
     <div>
       <h3>Compression</h3>
       <div class="metric">1.0</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.27</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.31825</div>
     </div>
   </div>
 
@@ -139,6 +156,7 @@ Context:
     &quot;b3f016a2-9fb2-5e2e-b505-e3746cd04013&quot;
   ],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -151,12 +169,20 @@ Context:
     <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
     <div>
       <h3>Unsupported claim rate</h3>
-      <div class="metric">0.0</div>
+      <div class="metric">0.5</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">44</div></div>
+    <div><h3>Input tokens</h3><div class="metric">64</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">1.75</div>
+      <div class="metric">1.203125</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">0.69</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.567906</div>
     </div>
   </div>
 
@@ -175,6 +201,10 @@ Context:
       &quot;claim_id&quot;: &quot;cand-4f842306&quot;,
       &quot;claim_text&quot;: &quot;The benchmark should include questions that are not answered by a single exact phrase lookup&quot;,
       &quot;claim_type&quot;: &quot;fact&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;benchmark&quot;,
+        &quot;should&quot;
+      ],
       &quot;evidence_id&quot;: &quot;f08dae26-c8b9-50f6-8f3f-9fab0cc7a1ac&quot;,
       &quot;frame_id&quot;: &quot;fr-9bfcab6f&quot;,
       &quot;quote&quot;: &quot;The benchmark should include questions that are not answered by a single exact phrase lookup&quot;,
@@ -186,22 +216,14 @@ Context:
       &quot;claim_id&quot;: &quot;cand-a6043787&quot;,
       &quot;claim_text&quot;: &quot;Legacy notes mention a manual reviewer as the final authority for contradictions, but that process is deprecated&quot;,
       &quot;claim_type&quot;: &quot;version_policy&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;reviewer&quot;
+      ],
       &quot;evidence_id&quot;: &quot;43269cfc-69ea-5193-8e3b-efb093c7fbd2&quot;,
       &quot;frame_id&quot;: &quot;fr-1991e2ab&quot;,
       &quot;quote&quot;: &quot;Legacy notes mention a manual reviewer as the final authority for contradictions, but that process is deprecated&quot;,
       &quot;source_id&quot;: &quot;doc-4e0886d11f6b&quot;,
       &quot;support_hash&quot;: &quot;912d8c9f22cf86869071f160397926848747e4c5386a19de635d62c63704843a&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-c10c75ac&quot;,
-      &quot;claim_text&quot;: &quot;After the correction, tests should use a temporary reports directory when possible&quot;,
-      &quot;claim_type&quot;: &quot;location&quot;,
-      &quot;evidence_id&quot;: &quot;b3f016a2-9fb2-5e2e-b505-e3746cd04013&quot;,
-      &quot;frame_id&quot;: &quot;fr-eca87d7a&quot;,
-      &quot;quote&quot;: &quot;After the correction, tests should use a temporary reports directory when possible&quot;,
-      &quot;source_id&quot;: &quot;doc-418b0662d4b0&quot;,
-      &quot;support_hash&quot;: &quot;1793fbe8fc31a2d8b46f3b5d758408f45a7e0143b21463c1237604a0b4085abd&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
     }
   ],
@@ -210,24 +232,17 @@ Context:
       &quot;block_id&quot;: &quot;blk-001&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
       &quot;source_ref&quot;: &quot;frame://fr-9bfcab6f&quot;,
-      &quot;tokens&quot;: 15
+      &quot;tokens&quot;: 30
     },
     {
       &quot;block_id&quot;: &quot;blk-002&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
       &quot;source_ref&quot;: &quot;frame://fr-1991e2ab&quot;,
-      &quot;tokens&quot;: 17
-    },
-    {
-      &quot;block_id&quot;: &quot;blk-003&quot;,
-      &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-eca87d7a&quot;,
-      &quot;tokens&quot;: 12
+      &quot;tokens&quot;: 34
     }
   ],
   &quot;mandatory_citations&quot;: [
     &quot;43269cfc-69ea-5193-8e3b-efb093c7fbd2&quot;,
-    &quot;b3f016a2-9fb2-5e2e-b505-e3746cd04013&quot;,
     &quot;f08dae26-c8b9-50f6-8f3f-9fab0cc7a1ac&quot;
   ],
   &quot;objective&quot;: &quot;What exactly should a reviewer inspect to trust the benchmark?&quot;,
@@ -246,8 +261,9 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;The benchmark should include questions that are not answered by a single exact phrase lookup.&quot;,
+  &quot;answer&quot;: &quot;A reviewer should inspect the benchmark to ensure it includes questions that are not answered by a single exact phrase lookup. This means the benchmark should include questions that require more nuanced understanding and analysis.&quot;,
   &quot;citations&quot;: [
+    &quot;43269cfc-69ea-5193-8e3b-efb093c7fbd2&quot;,
     &quot;f08dae26-c8b9-50f6-8f3f-9fab0cc7a1ac&quot;
   ],
   &quot;claim_cards&quot;: [
@@ -255,6 +271,10 @@ Context:
       &quot;claim_id&quot;: &quot;cand-4f842306&quot;,
       &quot;claim_text&quot;: &quot;The benchmark should include questions that are not answered by a single exact phrase lookup&quot;,
       &quot;claim_type&quot;: &quot;fact&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;benchmark&quot;,
+        &quot;should&quot;
+      ],
       &quot;evidence_id&quot;: &quot;f08dae26-c8b9-50f6-8f3f-9fab0cc7a1ac&quot;,
       &quot;frame_id&quot;: &quot;fr-9bfcab6f&quot;,
       &quot;quote&quot;: &quot;The benchmark should include questions that are not answered by a single exact phrase lookup&quot;,
@@ -266,27 +286,43 @@ Context:
       &quot;claim_id&quot;: &quot;cand-a6043787&quot;,
       &quot;claim_text&quot;: &quot;Legacy notes mention a manual reviewer as the final authority for contradictions, but that process is deprecated&quot;,
       &quot;claim_type&quot;: &quot;version_policy&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;reviewer&quot;
+      ],
       &quot;evidence_id&quot;: &quot;43269cfc-69ea-5193-8e3b-efb093c7fbd2&quot;,
       &quot;frame_id&quot;: &quot;fr-1991e2ab&quot;,
       &quot;quote&quot;: &quot;Legacy notes mention a manual reviewer as the final authority for contradictions, but that process is deprecated&quot;,
       &quot;source_id&quot;: &quot;doc-4e0886d11f6b&quot;,
       &quot;support_hash&quot;: &quot;912d8c9f22cf86869071f160397926848747e4c5386a19de635d62c63704843a&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-c10c75ac&quot;,
-      &quot;claim_text&quot;: &quot;After the correction, tests should use a temporary reports directory when possible&quot;,
-      &quot;claim_type&quot;: &quot;location&quot;,
-      &quot;evidence_id&quot;: &quot;b3f016a2-9fb2-5e2e-b505-e3746cd04013&quot;,
-      &quot;frame_id&quot;: &quot;fr-eca87d7a&quot;,
-      &quot;quote&quot;: &quot;After the correction, tests should use a temporary reports directory when possible&quot;,
-      &quot;source_id&quot;: &quot;doc-418b0662d4b0&quot;,
-      &quot;support_hash&quot;: &quot;1793fbe8fc31a2d8b46f3b5d758408f45a7e0143b21463c1237604a0b4085abd&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
     }
   ],
+  &quot;coverage_summary&quot;: {
+    &quot;covered_terms&quot;: [
+      &quot;benchmark&quot;,
+      &quot;reviewer&quot;,
+      &quot;should&quot;
+    ],
+    &quot;missing_terms&quot;: [
+      &quot;exactly&quot;,
+      &quot;inspect&quot;,
+      &quot;trust&quot;,
+      &quot;what&quot;
+    ],
+    &quot;query_terms&quot;: [
+      &quot;benchmark&quot;,
+      &quot;exactly&quot;,
+      &quot;inspect&quot;,
+      &quot;reviewer&quot;,
+      &quot;should&quot;,
+      &quot;trust&quot;,
+      &quot;what&quot;
+    ]
+  },
   &quot;parse_status&quot;: &quot;valid_json&quot;,
-  &quot;unsupported_claims&quot;: []
+  &quot;unsupported_claims&quot;: [
+    &quot;{}&quot;
+  ]
 }</pre>
 </section>
 

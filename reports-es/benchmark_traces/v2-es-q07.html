@@ -67,6 +67,14 @@
       <h3>Compression</h3>
       <div class="metric">1.0</div>
     </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.43</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.31425</div>
+    </div>
   </div>
 
   <h3>Prompt</h3>
@@ -89,6 +97,7 @@ El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de 
   &quot;answer&quot;: &quot;The compiled mode uses fewer tokens than raw when there is noisy context because it receives a TaskProjectionBundle instead of full paragraphs. The compressed context should be smaller than the raw context when retrieved noisy paragraphs contain non-canonical details.&quot;,
   &quot;citations&quot;: [],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -107,6 +116,14 @@ El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de 
     <div>
       <h3>Compression</h3>
       <div class="metric">1.0</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.18</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.3205</div>
     </div>
   </div>
 
@@ -136,6 +153,7 @@ Context:
     &quot;af35597b-b92e-5b3f-80c5-83c2baf8e360&quot;
   ],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -150,10 +168,18 @@ Context:
       <h3>Unsupported claim rate</h3>
       <div class="metric">1.0</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">45</div></div>
+    <div><h3>Input tokens</h3><div class="metric">90</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">1.511111</div>
+      <div class="metric">0.755556</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">0.95</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.314028</div>
     </div>
   </div>
 
@@ -172,31 +198,42 @@ Context:
       &quot;claim_id&quot;: &quot;cand-cbe22fcc&quot;,
       &quot;claim_text&quot;: &quot;El contexto compilado deber\u00eda ser menor que el contexto raw cuando los p\u00e1rrafos recuperados ruidosos contienen detalles no can\u00f3nicos&quot;,
       &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;contexto&quot;,
+        &quot;cuando&quot;,
+        &quot;deber\u00eda&quot;,
+        &quot;raw&quot;
+      ],
       &quot;evidence_id&quot;: &quot;0c236a48-ac53-5238-84b7-46f7e54a8e43&quot;,
       &quot;frame_id&quot;: &quot;fr-3d3ba8ce&quot;,
       &quot;quote&quot;: &quot;El contexto compilado deber\u00eda ser menor que el contexto raw cuando los p\u00e1rrafos recuperados ruidosos contienen detalles no can\u00f3nicos&quot;,
+      &quot;secondary_quote&quot;: {
+        &quot;evidence_id&quot;: &quot;af35597b-b92e-5b3f-80c5-83c2baf8e360&quot;,
+        &quot;quote&quot;: &quot;El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de preguntas&quot;,
+        &quot;source_id&quot;: &quot;doc-6a4892f6417e&quot;,
+        &quot;support_hash&quot;: &quot;305a1f0aac86b72d891f01b6334360eea090db53de11239f368778a6f6e78fbe&quot;
+      },
       &quot;source_id&quot;: &quot;doc-85e3efc9fdb0&quot;,
       &quot;support_hash&quot;: &quot;6e00b0a8636215d2be5defbab5285c2e8a7613f56cb29ecf4b7c5c29048bbc85&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-53701a9a&quot;,
-      &quot;claim_text&quot;: &quot;El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de preguntas&quot;,
-      &quot;claim_type&quot;: &quot;requirement&quot;,
-      &quot;evidence_id&quot;: &quot;af35597b-b92e-5b3f-80c5-83c2baf8e360&quot;,
-      &quot;frame_id&quot;: &quot;fr-4fd8d776&quot;,
-      &quot;quote&quot;: &quot;El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de preguntas&quot;,
-      &quot;source_id&quot;: &quot;doc-6a4892f6417e&quot;,
-      &quot;support_hash&quot;: &quot;305a1f0aac86b72d891f01b6334360eea090db53de11239f368778a6f6e78fbe&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
     },
     {
       &quot;claim_id&quot;: &quot;cand-fc6cb9c6&quot;,
       &quot;claim_text&quot;: &quot;La UI debe permitir cambiar entre tabs raw, rag y compiled&quot;,
       &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;compiled&quot;,
+        &quot;raw&quot;
+      ],
       &quot;evidence_id&quot;: &quot;77766ea8-3300-5fba-a2b6-5f5be429de07&quot;,
       &quot;frame_id&quot;: &quot;fr-4e87e531&quot;,
       &quot;quote&quot;: &quot;La UI debe permitir cambiar entre tabs raw, rag y compiled&quot;,
+      &quot;secondary_quote&quot;: {
+        &quot;evidence_id&quot;: &quot;af35597b-b92e-5b3f-80c5-83c2baf8e360&quot;,
+        &quot;quote&quot;: &quot;El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de preguntas&quot;,
+        &quot;source_id&quot;: &quot;doc-6a4892f6417e&quot;,
+        &quot;support_hash&quot;: &quot;305a1f0aac86b72d891f01b6334360eea090db53de11239f368778a6f6e78fbe&quot;
+      },
       &quot;source_id&quot;: &quot;doc-0a4f486f54d4&quot;,
       &quot;support_hash&quot;: &quot;f466cdeace3f68572025d7bb91a91a813ad8b2822d92e9f4a25a8fcd01b17ccf&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
@@ -207,19 +244,13 @@ Context:
       &quot;block_id&quot;: &quot;blk-001&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
       &quot;source_ref&quot;: &quot;frame://fr-3d3ba8ce&quot;,
-      &quot;tokens&quot;: 19
+      &quot;tokens&quot;: 53
     },
     {
       &quot;block_id&quot;: &quot;blk-002&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-4fd8d776&quot;,
-      &quot;tokens&quot;: 15
-    },
-    {
-      &quot;block_id&quot;: &quot;blk-003&quot;,
-      &quot;role&quot;: &quot;evidence&quot;,
       &quot;source_ref&quot;: &quot;frame://fr-4e87e531&quot;,
-      &quot;tokens&quot;: 11
+      &quot;tokens&quot;: 37
     }
   ],
   &quot;mandatory_citations&quot;: [
@@ -252,36 +283,79 @@ Context:
       &quot;claim_id&quot;: &quot;cand-cbe22fcc&quot;,
       &quot;claim_text&quot;: &quot;El contexto compilado deber\u00eda ser menor que el contexto raw cuando los p\u00e1rrafos recuperados ruidosos contienen detalles no can\u00f3nicos&quot;,
       &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;contexto&quot;,
+        &quot;cuando&quot;,
+        &quot;deber\u00eda&quot;,
+        &quot;raw&quot;
+      ],
       &quot;evidence_id&quot;: &quot;0c236a48-ac53-5238-84b7-46f7e54a8e43&quot;,
       &quot;frame_id&quot;: &quot;fr-3d3ba8ce&quot;,
       &quot;quote&quot;: &quot;El contexto compilado deber\u00eda ser menor que el contexto raw cuando los p\u00e1rrafos recuperados ruidosos contienen detalles no can\u00f3nicos&quot;,
+      &quot;secondary_quote&quot;: {
+        &quot;evidence_id&quot;: &quot;af35597b-b92e-5b3f-80c5-83c2baf8e360&quot;,
+        &quot;quote&quot;: &quot;El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de preguntas&quot;,
+        &quot;source_id&quot;: &quot;doc-6a4892f6417e&quot;,
+        &quot;support_hash&quot;: &quot;305a1f0aac86b72d891f01b6334360eea090db53de11239f368778a6f6e78fbe&quot;
+      },
       &quot;source_id&quot;: &quot;doc-85e3efc9fdb0&quot;,
       &quot;support_hash&quot;: &quot;6e00b0a8636215d2be5defbab5285c2e8a7613f56cb29ecf4b7c5c29048bbc85&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-53701a9a&quot;,
-      &quot;claim_text&quot;: &quot;El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de preguntas&quot;,
-      &quot;claim_type&quot;: &quot;requirement&quot;,
-      &quot;evidence_id&quot;: &quot;af35597b-b92e-5b3f-80c5-83c2baf8e360&quot;,
-      &quot;frame_id&quot;: &quot;fr-4fd8d776&quot;,
-      &quot;quote&quot;: &quot;El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de preguntas&quot;,
-      &quot;source_id&quot;: &quot;doc-6a4892f6417e&quot;,
-      &quot;support_hash&quot;: &quot;305a1f0aac86b72d891f01b6334360eea090db53de11239f368778a6f6e78fbe&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
     },
     {
       &quot;claim_id&quot;: &quot;cand-fc6cb9c6&quot;,
       &quot;claim_text&quot;: &quot;La UI debe permitir cambiar entre tabs raw, rag y compiled&quot;,
       &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;compiled&quot;,
+        &quot;raw&quot;
+      ],
       &quot;evidence_id&quot;: &quot;77766ea8-3300-5fba-a2b6-5f5be429de07&quot;,
       &quot;frame_id&quot;: &quot;fr-4e87e531&quot;,
       &quot;quote&quot;: &quot;La UI debe permitir cambiar entre tabs raw, rag y compiled&quot;,
+      &quot;secondary_quote&quot;: {
+        &quot;evidence_id&quot;: &quot;af35597b-b92e-5b3f-80c5-83c2baf8e360&quot;,
+        &quot;quote&quot;: &quot;El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de preguntas&quot;,
+        &quot;source_id&quot;: &quot;doc-6a4892f6417e&quot;,
+        &quot;support_hash&quot;: &quot;305a1f0aac86b72d891f01b6334360eea090db53de11239f368778a6f6e78fbe&quot;
+      },
       &quot;source_id&quot;: &quot;doc-0a4f486f54d4&quot;,
       &quot;support_hash&quot;: &quot;f466cdeace3f68572025d7bb91a91a813ad8b2822d92e9f4a25a8fcd01b17ccf&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
     }
   ],
+  &quot;coverage_summary&quot;: {
+    &quot;covered_terms&quot;: [
+      &quot;compiled&quot;,
+      &quot;contexto&quot;,
+      &quot;cuando&quot;,
+      &quot;deber\u00eda&quot;,
+      &quot;raw&quot;
+    ],
+    &quot;missing_terms&quot;: [
+      &quot;hay&quot;,
+      &quot;menos&quot;,
+      &quot;modo&quot;,
+      &quot;qu\u00e9&quot;,
+      &quot;ruidoso&quot;,
+      &quot;tokens&quot;,
+      &quot;usar&quot;
+    ],
+    &quot;query_terms&quot;: [
+      &quot;compiled&quot;,
+      &quot;contexto&quot;,
+      &quot;cuando&quot;,
+      &quot;deber\u00eda&quot;,
+      &quot;hay&quot;,
+      &quot;menos&quot;,
+      &quot;modo&quot;,
+      &quot;qu\u00e9&quot;,
+      &quot;raw&quot;,
+      &quot;ruidoso&quot;,
+      &quot;tokens&quot;,
+      &quot;usar&quot;
+    ]
+  },
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>

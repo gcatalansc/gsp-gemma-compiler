@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import csv
 import json
+import os
 import time
 from pathlib import Path
 from typing import Any
@@ -31,6 +32,13 @@ METRIC_FIELDS = [
     "latency_ms",
     "valid_json_rate",
     "abstention_rate",
+    "supported_claims_per_100_input_tokens",
+    "answer_quality_per_input_token",
+    "noise_filtering_gain",
+    "prompt_workload_score",
+    "direct_answer_rate",
+    "small_model_efficiency_score",
+    "semantic_support_similarity",
 ]
 STOPWORDS = {
     "a",
@@ -167,11 +175,14 @@ def citation_support_texts(
 ) -> list[str]:
     if mode == "compiled":
         cards = projection_bundle.get("profile", {}).get("claim_cards", [])
-        return [
-            f"{card.get('claim_text', '')} {card.get('quote', '')}"
-            for card in cards
-            if card.get("evidence_id") in citations
-        ]
+        support_texts = []
+        for card in cards:
+            if card.get("evidence_id") in citations:
+                support_texts.append(f"{card.get('claim_text', '')} {card.get('quote', '')}")
+            secondary = card.get("secondary_quote") or {}
+            if secondary.get("evidence_id") in citations:
+                support_texts.append(str(secondary.get("quote", "")))
+        return support_texts
     evidence_by_id = {
         item["evidence_id"]: item["text"] for item in evidence_bundle.get("evidence_items", [])
     }
@@ -234,6 +245,29 @@ def claim_support_rate(
     return round(supported / len(claims), 6)
 
 
+def supported_claim_count(
+    *,
+    mode: str,
+    answer: dict[str, Any],
+    evidence_bundle: dict[str, Any],
+    projection_bundle: dict[str, Any],
+) -> float:
+    answer_text = str(answer.get("answer", ""))
+    if is_abstention(answer_text):
+        return 0.0
+    claims = answer_claims(answer_text)
+    return round(
+        claim_support_rate(
+            mode=mode,
+            answer=answer,
+            evidence_bundle=evidence_bundle,
+            projection_bundle=projection_bundle,
+        )
+        * len(claims),
+        6,
+    )
+
+
 def unsupported_claim_rate(
     *,
     mode: str,
@@ -251,6 +285,90 @@ def unsupported_claim_rate(
         ),
         6,
     )
+
+
+def direct_answer_rate(answer_text: str) -> float:
+    normalized = answer_text.strip().casefold()
+    if not normalized:
+        return 0.0
+    indirect_markers = [
+        "here is",
+        "sure",
+        "i can",
+        "i cannot",
+        "as an ai",
+        "aquí",
+        "claro",
+    ]
+    if any(normalized.startswith(marker) for marker in indirect_markers):
+        return 0.0
+    return 1.0 if len(answer_claims(answer_text)) <= 3 else 0.0
+
+
+def prompt_workload_score(
+    *,
+    mode: str,
+    input_tokens: int,
+    contradiction_cluster_count: int,
+    projection_bundle: dict[str, Any],
+) -> float:
+    structure_penalty = {"raw": 0.55, "rag": 0.3, "compiled": 0.05}[mode]
+    missing_structure_penalty = (
+        0.0
+        if mode == "compiled" and projection_bundle.get("profile", {}).get("claim_cards")
+        else 0.2
+    )
+    contradiction_penalty = min(0.3, contradiction_cluster_count * 0.1)
+    return round(
+        (input_tokens / 100.0)
+        + structure_penalty
+        + missing_structure_penalty
+        + contradiction_penalty,
+        6,
+    )
+
+
+def small_model_efficiency_score(
+    *,
+    support_rate: float,
+    compression: float,
+    valid_json: float,
+    direct_answer: float,
+    workload: float,
+) -> float:
+    workload_component = max(0.0, 1.0 - min(workload, 2.0) / 2.0)
+    compression_component = min(compression, 5.0) / 5.0
+    return round(
+        support_rate * 0.45
+        + compression_component * 0.25
+        + valid_json * 0.15
+        + direct_answer * 0.1
+        + workload_component * 0.05,
+        6,
+    )
+
+
+def semantic_support_similarity(
+    *,
+    mode: str,
+    answer: dict[str, Any],
+    evidence_bundle: dict[str, Any],
+    projection_bundle: dict[str, Any],
+) -> float:
+    if os.environ.get("GSPGEMMA_ENABLE_SEMANTIC_METRIC") != "1":
+        return 0.0
+    citations = [str(citation) for citation in answer.get("citations", [])]
+    supports = citation_support_texts(
+        mode=mode,
+        citations=citations,
+        evidence_bundle=evidence_bundle,
+        projection_bundle=projection_bundle,
+    )
+    answer_terms = claim_tokens(str(answer.get("answer", "")))
+    support_terms = claim_tokens(" ".join(supports))
+    if not answer_terms or not support_terms:
+        return 0.0
+    return round(len(answer_terms & support_terms) / len(answer_terms | support_terms), 6)
 
 
 def evidence_context(evidence_bundle: dict[str, Any], *, include_ids: bool) -> str:
@@ -376,6 +494,21 @@ def benchmark_row(
         evidence_bundle=evidence_bundle,
         projection_bundle=projection_bundle,
     )
+    supported_count = supported_claim_count(
+        mode=mode,
+        answer=answer,
+        evidence_bundle=evidence_bundle,
+        projection_bundle=projection_bundle,
+    )
+    compression = round(raw_token_count / input_tokens, 6)
+    valid_json = 1.0 if answer.get("parse_status") == "valid_json" else 0.0
+    direct_answer = direct_answer_rate(str(answer.get("answer", "")))
+    workload = prompt_workload_score(
+        mode=mode,
+        input_tokens=input_tokens,
+        contradiction_cluster_count=contradiction_cluster_count,
+        projection_bundle=projection_bundle,
+    )
     return {
         "question_id": question["id"],
         "category": question.get("category", "uncategorized"),
@@ -395,11 +528,38 @@ def benchmark_row(
             projection_bundle=projection_bundle,
         ),
         "answer_relevance": lexical_relevance(question["query"], answer["answer"]),
-        "context_compression_ratio": round(raw_token_count / input_tokens, 6),
+        "context_compression_ratio": compression,
         "contradiction_cluster_count": contradiction_cluster_count,
         "latency_ms": float(answer.get("latency_ms") or 0.0),
-        "valid_json_rate": 1.0 if answer.get("parse_status") == "valid_json" else 0.0,
+        "valid_json_rate": valid_json,
         "abstention_rate": 1.0 if is_abstention(str(answer.get("answer", ""))) else 0.0,
+        "supported_claims_per_100_input_tokens": round(
+            supported_count / max(1, input_tokens) * 100,
+            6,
+        ),
+        "answer_quality_per_input_token": round(
+            support_rate / max(1, input_tokens) * 100,
+            6,
+        ),
+        "noise_filtering_gain": round(
+            ((raw_token_count - input_tokens) / max(1, raw_token_count)) * support_rate,
+            6,
+        ),
+        "prompt_workload_score": workload,
+        "direct_answer_rate": direct_answer,
+        "small_model_efficiency_score": small_model_efficiency_score(
+            support_rate=support_rate,
+            compression=compression,
+            valid_json=valid_json,
+            direct_answer=direct_answer,
+            workload=workload,
+        ),
+        "semantic_support_similarity": semantic_support_similarity(
+            mode=mode,
+            answer=answer,
+            evidence_bundle=evidence_bundle,
+            projection_bundle=projection_bundle,
+        ),
         "answer": answer["answer"],
         "citations": answer.get("citations", []),
         "unsupported_claims": answer.get("unsupported_claims", []),
@@ -407,6 +567,11 @@ def benchmark_row(
             projection_bundle.get("profile", {}).get("claim_cards", [])
             if mode == "compiled"
             else []
+        ),
+        "coverage_summary": (
+            projection_bundle.get("profile", {}).get("coverage_summary", {})
+            if mode == "compiled"
+            else {}
         ),
         "parse_status": answer.get("parse_status", "unknown"),
         "provider": answer.get("provider"),
@@ -475,7 +640,11 @@ def run_benchmark(
         else:
             evidence_bundle = retrieve_evidence(query, index=index, top_k=top_k)
         compiled = compile_evidence(evidence_bundle)
-        projection_bundle = build_task_projection(compiled["compilation_bundle"], query=query)
+        projection_bundle = build_task_projection(
+            compiled["compilation_bundle"],
+            query=query,
+            category=question.get("category"),
+        )
         validate_intermediate_bundles(evidence_bundle, compiled, projection_bundle)
         contradiction_cluster_count = len(
             compiled["compilation_bundle"].get("validation", {}).get(
@@ -548,6 +717,13 @@ def write_comparison_csv(result: dict[str, Any], root: Path | None = None) -> Pa
         "latency_ms",
         "valid_json_rate",
         "abstention_rate",
+        "supported_claims_per_100_input_tokens",
+        "answer_quality_per_input_token",
+        "noise_filtering_gain",
+        "prompt_workload_score",
+        "direct_answer_rate",
+        "small_model_efficiency_score",
+        "semantic_support_similarity",
     ]
     with target.open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=fields)
@@ -586,6 +762,32 @@ def write_benchmark_markdown(result: dict[str, Any], root: Path | None = None) -
             f"{metrics['unsupported_claim_rate']} | "
             f"{metrics['context_compression_ratio']} | "
             f"{metrics['contradiction_cluster_count']} |"
+        )
+    lines.extend(
+        [
+            "",
+            "## Small Model Efficiency",
+            "",
+            (
+                "| mode | supported claims / 100 tokens | quality / input token | "
+                "noise filtering gain | prompt workload | direct answer | "
+                "efficiency score | semantic support |"
+            ),
+            "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+        ]
+    )
+    for mode in MODES:
+        metrics = result["metrics"][mode]
+        lines.append(
+            "| "
+            f"{mode} | "
+            f"{metrics['supported_claims_per_100_input_tokens']} | "
+            f"{metrics['answer_quality_per_input_token']} | "
+            f"{metrics['noise_filtering_gain']} | "
+            f"{metrics['prompt_workload_score']} | "
+            f"{metrics['direct_answer_rate']} | "
+            f"{metrics['small_model_efficiency_score']} | "
+            f"{metrics['semantic_support_similarity']} |"
         )
     lines.extend(
         [

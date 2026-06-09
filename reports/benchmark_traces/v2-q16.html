@@ -67,6 +67,14 @@
       <h3>Compression</h3>
       <div class="metric">1.0</div>
     </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.51</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.31225</div>
+    </div>
   </div>
 
   <h3>Prompt</h3>
@@ -89,6 +97,7 @@ LM Studio support is deferred and must not be described as a validated benchmark
   &quot;answer&quot;: &quot;LLMs should not be the primary canonization authority due to their inherent limitations in terms of transparency, bias, and potential for manipulation.&quot;,
   &quot;citations&quot;: [],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -107,6 +116,14 @@ LM Studio support is deferred and must not be described as a validated benchmark
     <div>
       <h3>Compression</h3>
       <div class="metric">1.0</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.26</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.3185</div>
     </div>
   </div>
 
@@ -136,6 +153,7 @@ Context:
     &quot;8902fa05-5b52-54f8-a44e-c6c9bed5201f&quot;
   ],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -150,10 +168,18 @@ Context:
       <h3>Unsupported claim rate</h3>
       <div class="metric">1.0</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">48</div></div>
+    <div><h3>Input tokens</h3><div class="metric">41</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">1.583333</div>
+      <div class="metric">1.853659</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">0.46</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.381183</div>
     </div>
   </div>
 
@@ -172,33 +198,24 @@ Context:
       &quot;claim_id&quot;: &quot;cand-5e12ea4e&quot;,
       &quot;claim_text&quot;: &quot;A free LLM must not be the primary canonization authority&quot;,
       &quot;claim_type&quot;: &quot;negative_constraint&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;authority&quot;,
+        &quot;canonization&quot;,
+        &quot;free&quot;,
+        &quot;llm&quot;,
+        &quot;primary&quot;
+      ],
       &quot;evidence_id&quot;: &quot;ad47582c-d819-599e-8ef7-114ada2b94fe&quot;,
       &quot;frame_id&quot;: &quot;fr-d3b86f54&quot;,
       &quot;quote&quot;: &quot;A free LLM must not be the primary canonization authority&quot;,
+      &quot;secondary_quote&quot;: {
+        &quot;evidence_id&quot;: &quot;00d00c0b-f50a-52f9-a10e-f8d922e5cd2b&quot;,
+        &quot;quote&quot;: &quot;Compiler stages do not use hidden LLM prompts because ingestion, retrieval, candidate extraction, compilation, validation, and projection are deterministic code paths&quot;,
+        &quot;source_id&quot;: &quot;doc-e2719a1f20e4&quot;,
+        &quot;support_hash&quot;: &quot;e9529a135196bdcd7caac9a4630c0270db7f514f7caf4031d89d5fc2023f58a1&quot;
+      },
       &quot;source_id&quot;: &quot;doc-85e3efc9fdb0&quot;,
       &quot;support_hash&quot;: &quot;fcfa7569d0e107eef2ca21db5dd2323d9c378ffc96ed6a2f48d5e28c78f40846&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-5e393425&quot;,
-      &quot;claim_text&quot;: &quot;Compiler stages do not use hidden LLM prompts because ingestion, retrieval, candidate extraction, compilation, validation, and projection are deterministic code paths&quot;,
-      &quot;claim_type&quot;: &quot;fact&quot;,
-      &quot;evidence_id&quot;: &quot;00d00c0b-f50a-52f9-a10e-f8d922e5cd2b&quot;,
-      &quot;frame_id&quot;: &quot;fr-dd593aee&quot;,
-      &quot;quote&quot;: &quot;Compiler stages do not use hidden LLM prompts because ingestion, retrieval, candidate extraction, compilation, validation, and projection are deterministic code paths&quot;,
-      &quot;source_id&quot;: &quot;doc-e2719a1f20e4&quot;,
-      &quot;support_hash&quot;: &quot;e9529a135196bdcd7caac9a4630c0270db7f514f7caf4031d89d5fc2023f58a1&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-5eee4618&quot;,
-      &quot;claim_text&quot;: &quot;Legacy notes mention a manual reviewer as the final authority for contradictions, but that process is deprecated&quot;,
-      &quot;claim_type&quot;: &quot;version_policy&quot;,
-      &quot;evidence_id&quot;: &quot;92b17928-3410-507e-99cd-76f5ff2b1765&quot;,
-      &quot;frame_id&quot;: &quot;fr-fbd79303&quot;,
-      &quot;quote&quot;: &quot;Legacy notes mention a manual reviewer as the final authority for contradictions, but that process is deprecated&quot;,
-      &quot;source_id&quot;: &quot;doc-4e0886d11f6b&quot;,
-      &quot;support_hash&quot;: &quot;ad884b662130e0d5a2e18954a881d277fb4be47c7f8f3600ee7ab0dea2535b3c&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
     }
   ],
@@ -207,24 +224,11 @@ Context:
       &quot;block_id&quot;: &quot;blk-001&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
       &quot;source_ref&quot;: &quot;frame://fr-d3b86f54&quot;,
-      &quot;tokens&quot;: 10
-    },
-    {
-      &quot;block_id&quot;: &quot;blk-002&quot;,
-      &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-dd593aee&quot;,
-      &quot;tokens&quot;: 21
-    },
-    {
-      &quot;block_id&quot;: &quot;blk-003&quot;,
-      &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-fbd79303&quot;,
-      &quot;tokens&quot;: 17
+      &quot;tokens&quot;: 41
     }
   ],
   &quot;mandatory_citations&quot;: [
     &quot;00d00c0b-f50a-52f9-a10e-f8d922e5cd2b&quot;,
-    &quot;92b17928-3410-507e-99cd-76f5ff2b1765&quot;,
     &quot;ad47582c-d819-599e-8ef7-114ada2b94fe&quot;
   ],
   &quot;objective&quot;: &quot;Why cannot a free LLM be the primary canonization authority?&quot;,
@@ -243,7 +247,7 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;A free LLM cannot be the primary canonization authority because it lacks the deterministic code paths necessary for accurate and consistent canonization.&quot;,
+  &quot;answer&quot;: &quot;A free LLM must not be the primary canonization authority.&quot;,
   &quot;citations&quot;: [
     &quot;00d00c0b-f50a-52f9-a10e-f8d922e5cd2b&quot;
   ],
@@ -252,36 +256,49 @@ Context:
       &quot;claim_id&quot;: &quot;cand-5e12ea4e&quot;,
       &quot;claim_text&quot;: &quot;A free LLM must not be the primary canonization authority&quot;,
       &quot;claim_type&quot;: &quot;negative_constraint&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;authority&quot;,
+        &quot;canonization&quot;,
+        &quot;free&quot;,
+        &quot;llm&quot;,
+        &quot;primary&quot;
+      ],
       &quot;evidence_id&quot;: &quot;ad47582c-d819-599e-8ef7-114ada2b94fe&quot;,
       &quot;frame_id&quot;: &quot;fr-d3b86f54&quot;,
       &quot;quote&quot;: &quot;A free LLM must not be the primary canonization authority&quot;,
+      &quot;secondary_quote&quot;: {
+        &quot;evidence_id&quot;: &quot;00d00c0b-f50a-52f9-a10e-f8d922e5cd2b&quot;,
+        &quot;quote&quot;: &quot;Compiler stages do not use hidden LLM prompts because ingestion, retrieval, candidate extraction, compilation, validation, and projection are deterministic code paths&quot;,
+        &quot;source_id&quot;: &quot;doc-e2719a1f20e4&quot;,
+        &quot;support_hash&quot;: &quot;e9529a135196bdcd7caac9a4630c0270db7f514f7caf4031d89d5fc2023f58a1&quot;
+      },
       &quot;source_id&quot;: &quot;doc-85e3efc9fdb0&quot;,
       &quot;support_hash&quot;: &quot;fcfa7569d0e107eef2ca21db5dd2323d9c378ffc96ed6a2f48d5e28c78f40846&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-5e393425&quot;,
-      &quot;claim_text&quot;: &quot;Compiler stages do not use hidden LLM prompts because ingestion, retrieval, candidate extraction, compilation, validation, and projection are deterministic code paths&quot;,
-      &quot;claim_type&quot;: &quot;fact&quot;,
-      &quot;evidence_id&quot;: &quot;00d00c0b-f50a-52f9-a10e-f8d922e5cd2b&quot;,
-      &quot;frame_id&quot;: &quot;fr-dd593aee&quot;,
-      &quot;quote&quot;: &quot;Compiler stages do not use hidden LLM prompts because ingestion, retrieval, candidate extraction, compilation, validation, and projection are deterministic code paths&quot;,
-      &quot;source_id&quot;: &quot;doc-e2719a1f20e4&quot;,
-      &quot;support_hash&quot;: &quot;e9529a135196bdcd7caac9a4630c0270db7f514f7caf4031d89d5fc2023f58a1&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-5eee4618&quot;,
-      &quot;claim_text&quot;: &quot;Legacy notes mention a manual reviewer as the final authority for contradictions, but that process is deprecated&quot;,
-      &quot;claim_type&quot;: &quot;version_policy&quot;,
-      &quot;evidence_id&quot;: &quot;92b17928-3410-507e-99cd-76f5ff2b1765&quot;,
-      &quot;frame_id&quot;: &quot;fr-fbd79303&quot;,
-      &quot;quote&quot;: &quot;Legacy notes mention a manual reviewer as the final authority for contradictions, but that process is deprecated&quot;,
-      &quot;source_id&quot;: &quot;doc-4e0886d11f6b&quot;,
-      &quot;support_hash&quot;: &quot;ad884b662130e0d5a2e18954a881d277fb4be47c7f8f3600ee7ab0dea2535b3c&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
     }
   ],
+  &quot;coverage_summary&quot;: {
+    &quot;covered_terms&quot;: [
+      &quot;authority&quot;,
+      &quot;canonization&quot;,
+      &quot;free&quot;,
+      &quot;llm&quot;,
+      &quot;primary&quot;
+    ],
+    &quot;missing_terms&quot;: [
+      &quot;cannot&quot;,
+      &quot;why&quot;
+    ],
+    &quot;query_terms&quot;: [
+      &quot;authority&quot;,
+      &quot;cannot&quot;,
+      &quot;canonization&quot;,
+      &quot;free&quot;,
+      &quot;llm&quot;,
+      &quot;primary&quot;,
+      &quot;why&quot;
+    ]
+  },
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>

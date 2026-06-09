@@ -215,6 +215,8 @@ Current benchmark behavior with the tiny example corpus:
 - `compiled` answers from `TaskProjectionBundle` mandatory citations.
 - `compiled` carries fewer input tokens than raw/RAG by sending claim cards instead of full chunks.
 - `compiled` claim cards expose the claim text, supporting quote, evidence ID, source ID, and support hash.
+- multi-hop `compiled` claim cards are selected by query coverage and may include a secondary supporting quote.
+- `small_model_efficiency_score`, `supported_claims_per_100_input_tokens`, `noise_filtering_gain`, and `prompt_workload_score` measure whether GSP helps a small model spend less prompt budget on cleanup and more on supported answers.
 - contradiction clusters are counted in `metrics.json`, `comparison.csv`, and `benchmark.md`.
 
 The benchmark metric definitions are documented in `docs/METRICS_PROFILE.md`.
@@ -241,6 +243,7 @@ The top of the Trace Explorer has an explicit audit path:
 - `DB / Stored Data`: document and chunk counts plus a link to corpus inspection.
 - `Prompt Sent To Model`: the exact final prompt preview for the selected mode plus a link to `model_runs.jsonl`.
 - `Claims`: the compiled claim cards and unsupported claims for the selected `compiled` row.
+- `Metrics`: support, compression, workload, direct answer rate, and small-model efficiency for each mode.
 
 Use the `English` / `Español` selector before inspecting those cards. In Spanish mode,
 the audit path shows `Consulta`, `BD / Datos Almacenados`, and `Prompt Enviado Al

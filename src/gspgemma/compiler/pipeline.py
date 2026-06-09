@@ -16,30 +16,46 @@ ONTOLOGY_VERSION = "core"
 REQUIREMENT_PATTERNS = [
     re.compile(
         r"(?P<subject>.+?)\s+must\s+(?P<post_negation>not\s+)?"
-        r"(?P<object>.+?)(?:\.|$)",
+        r"(?P<object>.+?)(?:\.(?=\s|$)|$)",
         re.IGNORECASE,
     ),
     re.compile(
         r"(?P<subject>.+?)\s+(?P<pre_negation>no\s+)?"
-        r"(?:debe(?:n)?|deber[ií]a(?:n)?|tiene(?:n)?\s+que)\s+"
-        r"(?P<post_negation>no\s+)?(?P<object>.+?)(?:\.|$)",
+        r"(?:debe(?:n)?|deber[ií]a(?:n)?|tiene(?:n)?\s+que|"
+        r"es\s+obligatorio|se\s+requiere)\s+"
+        r"(?P<post_negation>no\s+)?(?P<object>.+?)(?:\.(?=\s|$)|$)",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"(?P<subject>.+?)\s+(?P<pre_negation>no\s+)(?:puede(?:n)?|se\s+debe)\s+"
+        r"(?P<object>.+?)(?:\.(?=\s|$)|$)",
         re.IGNORECASE,
     ),
 ]
 DECLARATIVE_PATTERNS = [
     re.compile(
         r"(?P<subject>.+?)\s+(?P<predicate>is|are|stores?|writes?|shows?|uses?|"
-        r"validates?|requires?|replaces?|supersedes?)\s+(?P<object>.+?)(?:\.|$)",
+        r"validates?|requires?|replaces?|supersedes?)\s+(?P<object>.+?)(?:\.(?=\s|$)|$)",
         re.IGNORECASE,
     ),
     re.compile(
         r"(?P<subject>.+?)\s+(?P<predicate>es|son|almacena(?:n)?|guarda(?:n)?|"
-        r"escribe(?:n)?|muestra(?:n)?|usa(?:n)?|valida(?:n)?|requiere(?:n)?|"
-        r"reemplaza(?:n)?)\s+(?P<object>.+?)(?:\.|$)",
+        r"escribe(?:n)?|muestra(?:n)?|usa(?:n)?|valida(?:n)?|requiere(?:n)?|queda|"
+        r"contiene(?:n)?|incluye(?:n)?|permanece(?:n)?|reemplaza(?:n)?)\s+"
+        r"(?P<object>.+?)(?:\.(?=\s|$)|$)",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"(?P<subject>.+?)\s+(?P<predicate>se\s+almacena\s+en|se\s+guarda\s+en|"
+        r"se\s+escribe\s+en|se\s+genera\s+bajo|se\s+muestra\s+en)\s+"
+        r"(?P<object>.+?)(?:\.(?=\s|$)|$)",
         re.IGNORECASE,
     ),
 ]
-SENTENCE_RE = re.compile(r"[^.!?¿?]+[.!?]?", re.UNICODE)
+SENTENCE_RE = re.compile(
+    r"[^.!?¿?]+(?:[.!?](?!\s|$)[^.!?¿?]+)*(?:[.!?](?=\s|$)|$)",
+    re.UNICODE,
+)
 
 
 @dataclass(frozen=True)
@@ -82,14 +98,26 @@ def support_hash(evidence_id: str, quote: str) -> str:
 def claim_type_for(predicate: str, text: str, *, is_requirement: bool) -> str:
     normalized = normalize_text(f"{predicate} {text}")
     if is_requirement:
-        if any(term in normalized for term in ["no debe", "must not"]):
+        if any(
+            term in normalized
+            for term in ["no debe", "no deben", "no puede", "no pueden", "must not"]
+        ):
             return "negative_constraint"
         return "requirement"
     if any(term in normalized for term in ["model", "modelo", "provider", "proveedor"]):
         return "model_config"
     if any(
         term in normalized
-        for term in ["legacy", "actual", "current", "reemplaza", "supersedes"]
+        for term in [
+            "legacy",
+            "actual",
+            "current",
+            "nota antigua",
+            "reemplaza",
+            "supersedes",
+            "diferido",
+            "no validado",
+        ]
     ):
         return "version_policy"
     if any(term in normalized for term in ["report", "reports", "reporte", "reportes"]):

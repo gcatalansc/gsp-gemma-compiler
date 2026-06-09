@@ -67,6 +67,14 @@
       <h3>Compression</h3>
       <div class="metric">1.0</div>
     </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.49</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.31275</div>
+    </div>
   </div>
 
   <h3>Prompt</h3>
@@ -95,6 +103,7 @@ La ejecución del benchmark debe proceder cuando falla la repetición de fixture
     &quot;La ejecuci\u00f3n del benchmark debe proceder cuando falla la repetici\u00f3n de fixtures.&quot;
   ],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -113,6 +122,14 @@ La ejecución del benchmark debe proceder cuando falla la repetición de fixture
     <div>
       <h3>Compression</h3>
       <div class="metric">1.0</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.24</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.769</div>
     </div>
   </div>
 
@@ -138,6 +155,7 @@ Context:
     &quot;9b9437d7-609a-599f-9485-70a43c81d241&quot;
   ],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -152,10 +170,18 @@ Context:
       <h3>Unsupported claim rate</h3>
       <div class="metric">0.0</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">49</div></div>
+    <div><h3>Input tokens</h3><div class="metric">28</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">1.510204</div>
+      <div class="metric">2.642857</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">0.33</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.873893</div>
     </div>
   </div>
 
@@ -174,33 +200,20 @@ Context:
       &quot;claim_id&quot;: &quot;cand-faf18b38&quot;,
       &quot;claim_text&quot;: &quot;La repetici\u00f3n de fixtures debe pasar antes de considerar v\u00e1lida la ejecuci\u00f3n del benchmark&quot;,
       &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;antes&quot;,
+        &quot;benchmark&quot;,
+        &quot;considerar&quot;,
+        &quot;debe&quot;,
+        &quot;ejecuci\u00f3n&quot;,
+        &quot;pasar&quot;,
+        &quot;v\u00e1lida&quot;
+      ],
       &quot;evidence_id&quot;: &quot;9b9437d7-609a-599f-9485-70a43c81d241&quot;,
       &quot;frame_id&quot;: &quot;fr-2463e215&quot;,
       &quot;quote&quot;: &quot;La repetici\u00f3n de fixtures debe pasar antes de considerar v\u00e1lida la ejecuci\u00f3n del benchmark&quot;,
       &quot;source_id&quot;: &quot;doc-f5d24521a813&quot;,
       &quot;support_hash&quot;: &quot;1e425a8b47c8a09a950a0e9c4d1e536a75e383c447cf9c1af2abf9bb0b993b24&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-96adb34a&quot;,
-      &quot;claim_text&quot;: &quot;La validaci\u00f3n de contratos debe pasar antes de aceptar cualquier reporte de benchmark para publicaci\u00f3n&quot;,
-      &quot;claim_type&quot;: &quot;requirement&quot;,
-      &quot;evidence_id&quot;: &quot;1d0ddab2-70fd-5569-a425-763bb347f9f7&quot;,
-      &quot;frame_id&quot;: &quot;fr-bb2f603a&quot;,
-      &quot;quote&quot;: &quot;La validaci\u00f3n de contratos debe pasar antes de aceptar cualquier reporte de benchmark para publicaci\u00f3n&quot;,
-      &quot;source_id&quot;: &quot;doc-f5d24521a813&quot;,
-      &quot;support_hash&quot;: &quot;8d6be027668dc1c721a76107fa9a056c869a79236f0d2f219adf7c1e79747c62&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-c703a68d&quot;,
-      &quot;claim_text&quot;: &quot;La verificaci\u00f3n de hashes upstream debe pasar antes de etiquetar una release porque el repositorio declara preservaci\u00f3n exacta de GSP&quot;,
-      &quot;claim_type&quot;: &quot;requirement&quot;,
-      &quot;evidence_id&quot;: &quot;68aea493-d635-54ec-a78e-8fec9a7b390f&quot;,
-      &quot;frame_id&quot;: &quot;fr-a9d83e90&quot;,
-      &quot;quote&quot;: &quot;La verificaci\u00f3n de hashes upstream debe pasar antes de etiquetar una release porque el repositorio declara preservaci\u00f3n exacta de GSP&quot;,
-      &quot;source_id&quot;: &quot;doc-f5d24521a813&quot;,
-      &quot;support_hash&quot;: &quot;9b8e104640de8e58e6dc5bfe1a4c1ddf55c5b7157a86a352803c098d05b211a5&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
     }
   ],
@@ -209,24 +222,10 @@ Context:
       &quot;block_id&quot;: &quot;blk-001&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
       &quot;source_ref&quot;: &quot;frame://fr-2463e215&quot;,
-      &quot;tokens&quot;: 14
-    },
-    {
-      &quot;block_id&quot;: &quot;blk-002&quot;,
-      &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-bb2f603a&quot;,
-      &quot;tokens&quot;: 15
-    },
-    {
-      &quot;block_id&quot;: &quot;blk-003&quot;,
-      &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-a9d83e90&quot;,
-      &quot;tokens&quot;: 20
+      &quot;tokens&quot;: 28
     }
   ],
   &quot;mandatory_citations&quot;: [
-    &quot;1d0ddab2-70fd-5569-a425-763bb347f9f7&quot;,
-    &quot;68aea493-d635-54ec-a78e-8fec9a7b390f&quot;,
     &quot;9b9437d7-609a-599f-9485-70a43c81d241&quot;
   ],
   &quot;objective&quot;: &quot;\u00bfQu\u00e9 debe pasar antes de considerar v\u00e1lida la ejecuci\u00f3n del benchmark?&quot;,
@@ -254,36 +253,47 @@ Context:
       &quot;claim_id&quot;: &quot;cand-faf18b38&quot;,
       &quot;claim_text&quot;: &quot;La repetici\u00f3n de fixtures debe pasar antes de considerar v\u00e1lida la ejecuci\u00f3n del benchmark&quot;,
       &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;antes&quot;,
+        &quot;benchmark&quot;,
+        &quot;considerar&quot;,
+        &quot;debe&quot;,
+        &quot;ejecuci\u00f3n&quot;,
+        &quot;pasar&quot;,
+        &quot;v\u00e1lida&quot;
+      ],
       &quot;evidence_id&quot;: &quot;9b9437d7-609a-599f-9485-70a43c81d241&quot;,
       &quot;frame_id&quot;: &quot;fr-2463e215&quot;,
       &quot;quote&quot;: &quot;La repetici\u00f3n de fixtures debe pasar antes de considerar v\u00e1lida la ejecuci\u00f3n del benchmark&quot;,
       &quot;source_id&quot;: &quot;doc-f5d24521a813&quot;,
       &quot;support_hash&quot;: &quot;1e425a8b47c8a09a950a0e9c4d1e536a75e383c447cf9c1af2abf9bb0b993b24&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-96adb34a&quot;,
-      &quot;claim_text&quot;: &quot;La validaci\u00f3n de contratos debe pasar antes de aceptar cualquier reporte de benchmark para publicaci\u00f3n&quot;,
-      &quot;claim_type&quot;: &quot;requirement&quot;,
-      &quot;evidence_id&quot;: &quot;1d0ddab2-70fd-5569-a425-763bb347f9f7&quot;,
-      &quot;frame_id&quot;: &quot;fr-bb2f603a&quot;,
-      &quot;quote&quot;: &quot;La validaci\u00f3n de contratos debe pasar antes de aceptar cualquier reporte de benchmark para publicaci\u00f3n&quot;,
-      &quot;source_id&quot;: &quot;doc-f5d24521a813&quot;,
-      &quot;support_hash&quot;: &quot;8d6be027668dc1c721a76107fa9a056c869a79236f0d2f219adf7c1e79747c62&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-c703a68d&quot;,
-      &quot;claim_text&quot;: &quot;La verificaci\u00f3n de hashes upstream debe pasar antes de etiquetar una release porque el repositorio declara preservaci\u00f3n exacta de GSP&quot;,
-      &quot;claim_type&quot;: &quot;requirement&quot;,
-      &quot;evidence_id&quot;: &quot;68aea493-d635-54ec-a78e-8fec9a7b390f&quot;,
-      &quot;frame_id&quot;: &quot;fr-a9d83e90&quot;,
-      &quot;quote&quot;: &quot;La verificaci\u00f3n de hashes upstream debe pasar antes de etiquetar una release porque el repositorio declara preservaci\u00f3n exacta de GSP&quot;,
-      &quot;source_id&quot;: &quot;doc-f5d24521a813&quot;,
-      &quot;support_hash&quot;: &quot;9b8e104640de8e58e6dc5bfe1a4c1ddf55c5b7157a86a352803c098d05b211a5&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
     }
   ],
+  &quot;coverage_summary&quot;: {
+    &quot;covered_terms&quot;: [
+      &quot;antes&quot;,
+      &quot;benchmark&quot;,
+      &quot;considerar&quot;,
+      &quot;debe&quot;,
+      &quot;ejecuci\u00f3n&quot;,
+      &quot;pasar&quot;,
+      &quot;v\u00e1lida&quot;
+    ],
+    &quot;missing_terms&quot;: [
+      &quot;qu\u00e9&quot;
+    ],
+    &quot;query_terms&quot;: [
+      &quot;antes&quot;,
+      &quot;benchmark&quot;,
+      &quot;considerar&quot;,
+      &quot;debe&quot;,
+      &quot;ejecuci\u00f3n&quot;,
+      &quot;pasar&quot;,
+      &quot;qu\u00e9&quot;,
+      &quot;v\u00e1lida&quot;
+    ]
+  },
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>

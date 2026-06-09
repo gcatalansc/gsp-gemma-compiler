@@ -67,6 +67,14 @@
       <h3>Compression</h3>
       <div class="metric">1.0</div>
     </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.43</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.31425</div>
+    </div>
   </div>
 
   <h3>Prompt</h3>
@@ -92,6 +100,7 @@ The deprecated process is kept only to test version conflict retrieval and contr
     &quot;current_documentation&quot;
   ],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -110,6 +119,14 @@ The deprecated process is kept only to test version conflict retrieval and contr
     <div>
       <h3>Compression</h3>
       <div class="metric">1.0</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.18</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.7705</div>
     </div>
   </div>
 
@@ -139,6 +156,7 @@ Context:
     &quot;99e10a89-4f6c-5e59-8664-a5bcf07c5d91&quot;
   ],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -153,10 +171,18 @@ Context:
       <h3>Unsupported claim rate</h3>
       <div class="metric">0.0</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">37</div></div>
+    <div><h3>Input tokens</h3><div class="metric">74</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">1.837838</div>
+      <div class="metric">0.918919</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">0.79</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.776196</div>
     </div>
   </div>
 
@@ -175,9 +201,19 @@ Context:
       &quot;claim_id&quot;: &quot;cand-a20bb474&quot;,
       &quot;claim_text&quot;: &quot;The current default local model is `gemma2:2b`&quot;,
       &quot;claim_type&quot;: &quot;model_config&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;current&quot;,
+        &quot;model&quot;
+      ],
       &quot;evidence_id&quot;: &quot;ae4c7466-0e8b-5c83-b576-f175b30d5055&quot;,
       &quot;frame_id&quot;: &quot;fr-6e060744&quot;,
       &quot;quote&quot;: &quot;The current default local model is `gemma2:2b`&quot;,
+      &quot;secondary_quote&quot;: {
+        &quot;evidence_id&quot;: &quot;af3f0869-ed7e-5287-8290-916f8e2f2f8e&quot;,
+        &quot;quote&quot;: &quot;Current documentation supersedes this file when release policy conflicts with these historical notes&quot;,
+        &quot;source_id&quot;: &quot;doc-4e0886d11f6b&quot;,
+        &quot;support_hash&quot;: &quot;cf24bf8ec097bab0ed5e07eb558a5351a0f66d60b9dabbb771edc200fe411c9a&quot;
+      },
       &quot;source_id&quot;: &quot;doc-ee14ff2603a1&quot;,
       &quot;support_hash&quot;: &quot;6ddafe14c504d8f86f1a36c9a53613af68d48b58d2e9cc75c37b4adb574dc130&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
@@ -186,22 +222,20 @@ Context:
       &quot;claim_id&quot;: &quot;cand-7f57d516&quot;,
       &quot;claim_text&quot;: &quot;Legacy notes mention a manual reviewer as the final authority for contradictions, but that process is deprecated&quot;,
       &quot;claim_type&quot;: &quot;version_policy&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;legacy&quot;
+      ],
       &quot;evidence_id&quot;: &quot;fe1a3c8d-db36-54c1-8227-def238f45212&quot;,
       &quot;frame_id&quot;: &quot;fr-4fd1a60e&quot;,
       &quot;quote&quot;: &quot;Legacy notes mention a manual reviewer as the final authority for contradictions, but that process is deprecated&quot;,
+      &quot;secondary_quote&quot;: {
+        &quot;evidence_id&quot;: &quot;af3f0869-ed7e-5287-8290-916f8e2f2f8e&quot;,
+        &quot;quote&quot;: &quot;Current documentation supersedes this file when release policy conflicts with these historical notes&quot;,
+        &quot;source_id&quot;: &quot;doc-4e0886d11f6b&quot;,
+        &quot;support_hash&quot;: &quot;cf24bf8ec097bab0ed5e07eb558a5351a0f66d60b9dabbb771edc200fe411c9a&quot;
+      },
       &quot;source_id&quot;: &quot;doc-4e0886d11f6b&quot;,
       &quot;support_hash&quot;: &quot;ce2e5ca29b7cac16f1eb7a4d374dab105261b0521e0bd4d2e48e92afb646feda&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-5a397852&quot;,
-      &quot;claim_text&quot;: &quot;Current documentation supersedes this file when release policy conflicts with these historical notes&quot;,
-      &quot;claim_type&quot;: &quot;version_policy&quot;,
-      &quot;evidence_id&quot;: &quot;af3f0869-ed7e-5287-8290-916f8e2f2f8e&quot;,
-      &quot;frame_id&quot;: &quot;fr-69ccc3e0&quot;,
-      &quot;quote&quot;: &quot;Current documentation supersedes this file when release policy conflicts with these historical notes&quot;,
-      &quot;source_id&quot;: &quot;doc-4e0886d11f6b&quot;,
-      &quot;support_hash&quot;: &quot;cf24bf8ec097bab0ed5e07eb558a5351a0f66d60b9dabbb771edc200fe411c9a&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
     }
   ],
@@ -210,19 +244,13 @@ Context:
       &quot;block_id&quot;: &quot;blk-001&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
       &quot;source_ref&quot;: &quot;frame://fr-6e060744&quot;,
-      &quot;tokens&quot;: 7
+      &quot;tokens&quot;: 27
     },
     {
       &quot;block_id&quot;: &quot;blk-002&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
       &quot;source_ref&quot;: &quot;frame://fr-4fd1a60e&quot;,
-      &quot;tokens&quot;: 17
-    },
-    {
-      &quot;block_id&quot;: &quot;blk-003&quot;,
-      &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-69ccc3e0&quot;,
-      &quot;tokens&quot;: 13
+      &quot;tokens&quot;: 47
     }
   ],
   &quot;mandatory_citations&quot;: [
@@ -255,9 +283,19 @@ Context:
       &quot;claim_id&quot;: &quot;cand-a20bb474&quot;,
       &quot;claim_text&quot;: &quot;The current default local model is `gemma2:2b`&quot;,
       &quot;claim_type&quot;: &quot;model_config&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;current&quot;,
+        &quot;model&quot;
+      ],
       &quot;evidence_id&quot;: &quot;ae4c7466-0e8b-5c83-b576-f175b30d5055&quot;,
       &quot;frame_id&quot;: &quot;fr-6e060744&quot;,
       &quot;quote&quot;: &quot;The current default local model is `gemma2:2b`&quot;,
+      &quot;secondary_quote&quot;: {
+        &quot;evidence_id&quot;: &quot;af3f0869-ed7e-5287-8290-916f8e2f2f8e&quot;,
+        &quot;quote&quot;: &quot;Current documentation supersedes this file when release policy conflicts with these historical notes&quot;,
+        &quot;source_id&quot;: &quot;doc-4e0886d11f6b&quot;,
+        &quot;support_hash&quot;: &quot;cf24bf8ec097bab0ed5e07eb558a5351a0f66d60b9dabbb771edc200fe411c9a&quot;
+      },
       &quot;source_id&quot;: &quot;doc-ee14ff2603a1&quot;,
       &quot;support_hash&quot;: &quot;6ddafe14c504d8f86f1a36c9a53613af68d48b58d2e9cc75c37b4adb574dc130&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
@@ -266,25 +304,45 @@ Context:
       &quot;claim_id&quot;: &quot;cand-7f57d516&quot;,
       &quot;claim_text&quot;: &quot;Legacy notes mention a manual reviewer as the final authority for contradictions, but that process is deprecated&quot;,
       &quot;claim_type&quot;: &quot;version_policy&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;legacy&quot;
+      ],
       &quot;evidence_id&quot;: &quot;fe1a3c8d-db36-54c1-8227-def238f45212&quot;,
       &quot;frame_id&quot;: &quot;fr-4fd1a60e&quot;,
       &quot;quote&quot;: &quot;Legacy notes mention a manual reviewer as the final authority for contradictions, but that process is deprecated&quot;,
+      &quot;secondary_quote&quot;: {
+        &quot;evidence_id&quot;: &quot;af3f0869-ed7e-5287-8290-916f8e2f2f8e&quot;,
+        &quot;quote&quot;: &quot;Current documentation supersedes this file when release policy conflicts with these historical notes&quot;,
+        &quot;source_id&quot;: &quot;doc-4e0886d11f6b&quot;,
+        &quot;support_hash&quot;: &quot;cf24bf8ec097bab0ed5e07eb558a5351a0f66d60b9dabbb771edc200fe411c9a&quot;
+      },
       &quot;source_id&quot;: &quot;doc-4e0886d11f6b&quot;,
       &quot;support_hash&quot;: &quot;ce2e5ca29b7cac16f1eb7a4d374dab105261b0521e0bd4d2e48e92afb646feda&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-5a397852&quot;,
-      &quot;claim_text&quot;: &quot;Current documentation supersedes this file when release policy conflicts with these historical notes&quot;,
-      &quot;claim_type&quot;: &quot;version_policy&quot;,
-      &quot;evidence_id&quot;: &quot;af3f0869-ed7e-5287-8290-916f8e2f2f8e&quot;,
-      &quot;frame_id&quot;: &quot;fr-69ccc3e0&quot;,
-      &quot;quote&quot;: &quot;Current documentation supersedes this file when release policy conflicts with these historical notes&quot;,
-      &quot;source_id&quot;: &quot;doc-4e0886d11f6b&quot;,
-      &quot;support_hash&quot;: &quot;cf24bf8ec097bab0ed5e07eb558a5351a0f66d60b9dabbb771edc200fe411c9a&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
     }
   ],
+  &quot;coverage_summary&quot;: {
+    &quot;covered_terms&quot;: [
+      &quot;current&quot;,
+      &quot;legacy&quot;,
+      &quot;model&quot;
+    ],
+    &quot;missing_terms&quot;: [
+      &quot;despite&quot;,
+      &quot;note&quot;,
+      &quot;qwen&quot;,
+      &quot;what&quot;
+    ],
+    &quot;query_terms&quot;: [
+      &quot;current&quot;,
+      &quot;despite&quot;,
+      &quot;legacy&quot;,
+      &quot;model&quot;,
+      &quot;note&quot;,
+      &quot;qwen&quot;,
+      &quot;what&quot;
+    ]
+  },
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>

@@ -67,6 +67,14 @@
       <h3>Compression</h3>
       <div class="metric">1.0</div>
     </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.43</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.31425</div>
+    </div>
   </div>
 
   <h3>Prompt</h3>
@@ -89,6 +97,7 @@ The CI workflow must not require Ollama to be installed.
   &quot;answer&quot;: &quot;CI can run benchmarks without Ollama because it doesn&#x27;t need the full functionality of Ollama for deterministic testing.  Ollama is useful for demos but isn&#x27;t necessary for CI, which focuses on ensuring code quality and consistency.&quot;,
   &quot;citations&quot;: [],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -107,6 +116,14 @@ The CI workflow must not require Ollama to be installed.
     <div>
       <h3>Compression</h3>
       <div class="metric">1.0</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.18</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.5455</div>
     </div>
   </div>
 
@@ -136,6 +153,7 @@ Context:
     &quot;21261b44-26a8-59db-8f53-edeb894a031e&quot;
   ],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -148,12 +166,20 @@ Context:
     <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
     <div>
       <h3>Unsupported claim rate</h3>
-      <div class="metric">1.0</div>
+      <div class="metric">0.5</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">50</div></div>
+    <div><h3>Input tokens</h3><div class="metric">100</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">1.36</div>
+      <div class="metric">0.68</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.05</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.53275</div>
     </div>
   </div>
 
@@ -172,9 +198,21 @@ Context:
       &quot;claim_id&quot;: &quot;cand-a3328e01&quot;,
       &quot;claim_text&quot;: &quot;The mock provider must remain available so CI can run without GPU, local model server, or API keys&quot;,
       &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;can&quot;,
+        &quot;local&quot;,
+        &quot;run&quot;,
+        &quot;without&quot;
+      ],
       &quot;evidence_id&quot;: &quot;6ca3ad7e-89b9-5f44-b51b-7c1db03e73e6&quot;,
       &quot;frame_id&quot;: &quot;fr-345aa18c&quot;,
       &quot;quote&quot;: &quot;The mock provider must remain available so CI can run without GPU, local model server, or API keys&quot;,
+      &quot;secondary_quote&quot;: {
+        &quot;evidence_id&quot;: &quot;c95a3016-6e07-54d6-a8ed-8930f48b91a4&quot;,
+        &quot;quote&quot;: &quot;The CI workflow must run upstream hash verification, contract validation, fixture replay, pytest, ruff, and the portfolio benchmark&quot;,
+        &quot;source_id&quot;: &quot;doc-3fff3b732481&quot;,
+        &quot;support_hash&quot;: &quot;8848167f2c61c64bd20096be9f2f260b8bf16bb863f06e98129ac846855651d4&quot;
+      },
       &quot;source_id&quot;: &quot;doc-3fff3b732481&quot;,
       &quot;support_hash&quot;: &quot;fa6cafc15680a7198c5136ed0fbf14e05ca7d0fa76b8d4c8da6a2a2f02023296&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
@@ -183,22 +221,21 @@ Context:
       &quot;claim_id&quot;: &quot;cand-f243546c&quot;,
       &quot;claim_text&quot;: &quot;Real Ollama output is useful for demos but is not required for deterministic CI&quot;,
       &quot;claim_type&quot;: &quot;fact&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;demos&quot;,
+        &quot;ollama&quot;
+      ],
       &quot;evidence_id&quot;: &quot;c19b8196-67d6-5f63-b3a0-c9153f00a224&quot;,
       &quot;frame_id&quot;: &quot;fr-c771015f&quot;,
       &quot;quote&quot;: &quot;Real Ollama output is useful for demos but is not required for deterministic CI&quot;,
+      &quot;secondary_quote&quot;: {
+        &quot;evidence_id&quot;: &quot;c95a3016-6e07-54d6-a8ed-8930f48b91a4&quot;,
+        &quot;quote&quot;: &quot;The CI workflow must run upstream hash verification, contract validation, fixture replay, pytest, ruff, and the portfolio benchmark&quot;,
+        &quot;source_id&quot;: &quot;doc-3fff3b732481&quot;,
+        &quot;support_hash&quot;: &quot;8848167f2c61c64bd20096be9f2f260b8bf16bb863f06e98129ac846855651d4&quot;
+      },
       &quot;source_id&quot;: &quot;doc-3fff3b732481&quot;,
       &quot;support_hash&quot;: &quot;d282b452267a427690b8cc658840211db1513d3a6c5b7caea0e906b08f3a383d&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-ff6636a2&quot;,
-      &quot;claim_text&quot;: &quot;The CI workflow must run upstream hash verification, contract validation, fixture replay, pytest, ruff, and the portfolio benchmark&quot;,
-      &quot;claim_type&quot;: &quot;requirement&quot;,
-      &quot;evidence_id&quot;: &quot;c95a3016-6e07-54d6-a8ed-8930f48b91a4&quot;,
-      &quot;frame_id&quot;: &quot;fr-32ef294f&quot;,
-      &quot;quote&quot;: &quot;The CI workflow must run upstream hash verification, contract validation, fixture replay, pytest, ruff, and the portfolio benchmark&quot;,
-      &quot;source_id&quot;: &quot;doc-3fff3b732481&quot;,
-      &quot;support_hash&quot;: &quot;8848167f2c61c64bd20096be9f2f260b8bf16bb863f06e98129ac846855651d4&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
     }
   ],
@@ -207,19 +244,13 @@ Context:
       &quot;block_id&quot;: &quot;blk-001&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
       &quot;source_ref&quot;: &quot;frame://fr-345aa18c&quot;,
-      &quot;tokens&quot;: 18
+      &quot;tokens&quot;: 54
     },
     {
       &quot;block_id&quot;: &quot;blk-002&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
       &quot;source_ref&quot;: &quot;frame://fr-c771015f&quot;,
-      &quot;tokens&quot;: 14
-    },
-    {
-      &quot;block_id&quot;: &quot;blk-003&quot;,
-      &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-32ef294f&quot;,
-      &quot;tokens&quot;: 18
+      &quot;tokens&quot;: 46
     }
   ],
   &quot;mandatory_citations&quot;: [
@@ -243,7 +274,7 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;CI can run benchmarks without Ollama because the CI workflow requires deterministic execution, and real Ollama output is not necessary for this. Local demos still use Gemma because it&#x27;s useful for interactive testing and demonstration purposes.&quot;,
+  &quot;answer&quot;: &quot;CI can run benchmarks without Ollama because it requires a mock provider that remains available for CI, while local demos still use Gemma. This is because real Ollama output is useful for demos but not required for deterministic CI.&quot;,
   &quot;citations&quot;: [
     &quot;6ca3ad7e-89b9-5f44-b51b-7c1db03e73e6&quot;,
     &quot;c19b8196-67d6-5f63-b3a0-c9153f00a224&quot;
@@ -253,9 +284,21 @@ Context:
       &quot;claim_id&quot;: &quot;cand-a3328e01&quot;,
       &quot;claim_text&quot;: &quot;The mock provider must remain available so CI can run without GPU, local model server, or API keys&quot;,
       &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;can&quot;,
+        &quot;local&quot;,
+        &quot;run&quot;,
+        &quot;without&quot;
+      ],
       &quot;evidence_id&quot;: &quot;6ca3ad7e-89b9-5f44-b51b-7c1db03e73e6&quot;,
       &quot;frame_id&quot;: &quot;fr-345aa18c&quot;,
       &quot;quote&quot;: &quot;The mock provider must remain available so CI can run without GPU, local model server, or API keys&quot;,
+      &quot;secondary_quote&quot;: {
+        &quot;evidence_id&quot;: &quot;c95a3016-6e07-54d6-a8ed-8930f48b91a4&quot;,
+        &quot;quote&quot;: &quot;The CI workflow must run upstream hash verification, contract validation, fixture replay, pytest, ruff, and the portfolio benchmark&quot;,
+        &quot;source_id&quot;: &quot;doc-3fff3b732481&quot;,
+        &quot;support_hash&quot;: &quot;8848167f2c61c64bd20096be9f2f260b8bf16bb863f06e98129ac846855651d4&quot;
+      },
       &quot;source_id&quot;: &quot;doc-3fff3b732481&quot;,
       &quot;support_hash&quot;: &quot;fa6cafc15680a7198c5136ed0fbf14e05ca7d0fa76b8d4c8da6a2a2f02023296&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
@@ -264,25 +307,56 @@ Context:
       &quot;claim_id&quot;: &quot;cand-f243546c&quot;,
       &quot;claim_text&quot;: &quot;Real Ollama output is useful for demos but is not required for deterministic CI&quot;,
       &quot;claim_type&quot;: &quot;fact&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;demos&quot;,
+        &quot;ollama&quot;
+      ],
       &quot;evidence_id&quot;: &quot;c19b8196-67d6-5f63-b3a0-c9153f00a224&quot;,
       &quot;frame_id&quot;: &quot;fr-c771015f&quot;,
       &quot;quote&quot;: &quot;Real Ollama output is useful for demos but is not required for deterministic CI&quot;,
+      &quot;secondary_quote&quot;: {
+        &quot;evidence_id&quot;: &quot;c95a3016-6e07-54d6-a8ed-8930f48b91a4&quot;,
+        &quot;quote&quot;: &quot;The CI workflow must run upstream hash verification, contract validation, fixture replay, pytest, ruff, and the portfolio benchmark&quot;,
+        &quot;source_id&quot;: &quot;doc-3fff3b732481&quot;,
+        &quot;support_hash&quot;: &quot;8848167f2c61c64bd20096be9f2f260b8bf16bb863f06e98129ac846855651d4&quot;
+      },
       &quot;source_id&quot;: &quot;doc-3fff3b732481&quot;,
       &quot;support_hash&quot;: &quot;d282b452267a427690b8cc658840211db1513d3a6c5b7caea0e906b08f3a383d&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-ff6636a2&quot;,
-      &quot;claim_text&quot;: &quot;The CI workflow must run upstream hash verification, contract validation, fixture replay, pytest, ruff, and the portfolio benchmark&quot;,
-      &quot;claim_type&quot;: &quot;requirement&quot;,
-      &quot;evidence_id&quot;: &quot;c95a3016-6e07-54d6-a8ed-8930f48b91a4&quot;,
-      &quot;frame_id&quot;: &quot;fr-32ef294f&quot;,
-      &quot;quote&quot;: &quot;The CI workflow must run upstream hash verification, contract validation, fixture replay, pytest, ruff, and the portfolio benchmark&quot;,
-      &quot;source_id&quot;: &quot;doc-3fff3b732481&quot;,
-      &quot;support_hash&quot;: &quot;8848167f2c61c64bd20096be9f2f260b8bf16bb863f06e98129ac846855651d4&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
     }
   ],
+  &quot;coverage_summary&quot;: {
+    &quot;covered_terms&quot;: [
+      &quot;can&quot;,
+      &quot;demos&quot;,
+      &quot;local&quot;,
+      &quot;ollama&quot;,
+      &quot;run&quot;,
+      &quot;without&quot;
+    ],
+    &quot;missing_terms&quot;: [
+      &quot;benchmarks&quot;,
+      &quot;gemma&quot;,
+      &quot;still&quot;,
+      &quot;use&quot;,
+      &quot;while&quot;,
+      &quot;why&quot;
+    ],
+    &quot;query_terms&quot;: [
+      &quot;benchmarks&quot;,
+      &quot;can&quot;,
+      &quot;demos&quot;,
+      &quot;gemma&quot;,
+      &quot;local&quot;,
+      &quot;ollama&quot;,
+      &quot;run&quot;,
+      &quot;still&quot;,
+      &quot;use&quot;,
+      &quot;while&quot;,
+      &quot;why&quot;,
+      &quot;without&quot;
+    ]
+  },
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>

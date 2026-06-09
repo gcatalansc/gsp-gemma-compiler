@@ -67,6 +67,14 @@
       <h3>Compression</h3>
       <div class="metric">1.0</div>
     </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.61</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.30975</div>
+    </div>
   </div>
 
   <h3>Prompt</h3>
@@ -89,6 +97,7 @@ La ejecución del benchmark no debe proceder cuando falla la repetición de fixt
   &quot;answer&quot;: &quot;The context mentions that the statements about fixture replay are intentionally contradictory and exist to test for contradiction scanning. The benchmark should compare raw, rag, and compiled modes on the same set of questions.  However, the documentation currently prevails over this file when release policy conflicts with these historical notes.&quot;,
   &quot;citations&quot;: [],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -107,6 +116,14 @@ La ejecución del benchmark no debe proceder cuando falla la repetición de fixt
     <div>
       <h3>Compression</h3>
       <div class="metric">1.0</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.36</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.316</div>
     </div>
   </div>
 
@@ -136,6 +153,7 @@ Context:
     &quot;289fc5ab-76b8-5b08-aada-890fc2c7d6a8&quot;
   ],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -150,10 +168,18 @@ Context:
       <h3>Unsupported claim rate</h3>
       <div class="metric">0.0</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">32</div></div>
+    <div><h3>Input tokens</h3><div class="metric">64</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">2.375</div>
+      <div class="metric">1.1875</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">0.79</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.789625</div>
     </div>
   </div>
 
@@ -172,6 +198,11 @@ Context:
       &quot;claim_id&quot;: &quot;cand-9eecc545&quot;,
       &quot;claim_text&quot;: &quot;Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones&quot;,
       &quot;claim_type&quot;: &quot;fact&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;fixture&quot;,
+        &quot;replay&quot;,
+        &quot;sobre&quot;
+      ],
       &quot;evidence_id&quot;: &quot;4a7b6369-4e07-5518-ab93-eeda7406fb78&quot;,
       &quot;frame_id&quot;: &quot;fr-aad6a84c&quot;,
       &quot;quote&quot;: &quot;Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones&quot;,
@@ -183,6 +214,10 @@ Context:
       &quot;claim_id&quot;: &quot;cand-f1c47d5d&quot;,
       &quot;claim_text&quot;: &quot;El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de preguntas&quot;,
       &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;benchmark&quot;,
+        &quot;sobre&quot;
+      ],
       &quot;evidence_id&quot;: &quot;8ed6ea33-c97d-5777-a1cf-7f72f7530e52&quot;,
       &quot;frame_id&quot;: &quot;fr-a0cad7a3&quot;,
       &quot;quote&quot;: &quot;El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de preguntas&quot;,
@@ -196,13 +231,13 @@ Context:
       &quot;block_id&quot;: &quot;blk-001&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
       &quot;source_ref&quot;: &quot;frame://fr-aad6a84c&quot;,
-      &quot;tokens&quot;: 17
+      &quot;tokens&quot;: 34
     },
     {
       &quot;block_id&quot;: &quot;blk-002&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
       &quot;source_ref&quot;: &quot;frame://fr-a0cad7a3&quot;,
-      &quot;tokens&quot;: 15
+      &quot;tokens&quot;: 30
     }
   ],
   &quot;mandatory_citations&quot;: [
@@ -250,6 +285,11 @@ Context:
       &quot;claim_id&quot;: &quot;cand-9eecc545&quot;,
       &quot;claim_text&quot;: &quot;Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones&quot;,
       &quot;claim_type&quot;: &quot;fact&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;fixture&quot;,
+        &quot;replay&quot;,
+        &quot;sobre&quot;
+      ],
       &quot;evidence_id&quot;: &quot;4a7b6369-4e07-5518-ab93-eeda7406fb78&quot;,
       &quot;frame_id&quot;: &quot;fr-aad6a84c&quot;,
       &quot;quote&quot;: &quot;Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones&quot;,
@@ -261,6 +301,10 @@ Context:
       &quot;claim_id&quot;: &quot;cand-f1c47d5d&quot;,
       &quot;claim_text&quot;: &quot;El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de preguntas&quot;,
       &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;benchmark&quot;,
+        &quot;sobre&quot;
+      ],
       &quot;evidence_id&quot;: &quot;8ed6ea33-c97d-5777-a1cf-7f72f7530e52&quot;,
       &quot;frame_id&quot;: &quot;fr-a0cad7a3&quot;,
       &quot;quote&quot;: &quot;El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de preguntas&quot;,
@@ -269,6 +313,30 @@ Context:
       &quot;support_status&quot;: &quot;supported&quot;
     }
   ],
+  &quot;coverage_summary&quot;: {
+    &quot;covered_terms&quot;: [
+      &quot;benchmark&quot;,
+      &quot;fixture&quot;,
+      &quot;replay&quot;,
+      &quot;sobre&quot;
+    ],
+    &quot;missing_terms&quot;: [
+      &quot;contradicci\u00f3n&quot;,
+      &quot;ejecuci\u00f3n&quot;,
+      &quot;existe&quot;,
+      &quot;qu\u00e9&quot;
+    ],
+    &quot;query_terms&quot;: [
+      &quot;benchmark&quot;,
+      &quot;contradicci\u00f3n&quot;,
+      &quot;ejecuci\u00f3n&quot;,
+      &quot;existe&quot;,
+      &quot;fixture&quot;,
+      &quot;qu\u00e9&quot;,
+      &quot;replay&quot;,
+      &quot;sobre&quot;
+    ]
+  },
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>

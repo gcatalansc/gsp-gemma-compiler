@@ -67,6 +67,14 @@
       <h3>Compression</h3>
       <div class="metric">1.0</div>
     </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.49</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.31275</div>
+    </div>
   </div>
 
   <h3>Prompt</h3>
@@ -89,6 +97,7 @@ El repositorio puede incluir una UI local Trace Explorer porque explica reportes
   &quot;answer&quot;: &quot;LLMs libres no deber\u00edan ser la autoridad primaria de canonizaci\u00f3n debido a las razones siguientes: \n\n*  No pueden ser la autoridad final para contradicciones, ya que el proceso de revisi\u00f3n manual est\u00e1 deprecado.\n*  Los LLMs libres no son un reemplazo para los compiladores existentes. \n*  La UI local Trace Explorer puede proporcionar una alternativa al repositorio, permitiendo la comprensi\u00f3n de reportes generados en lugar de reemplazar el compilador.&quot;,
   &quot;citations&quot;: [],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -107,6 +116,14 @@ El repositorio puede incluir una UI local Trace Explorer porque explica reportes
     <div>
       <h3>Compression</h3>
       <div class="metric">1.0</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.24</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.319</div>
     </div>
   </div>
 
@@ -136,6 +153,7 @@ Context:
     &quot;58a8656d-ec6f-5be2-8ea7-4791153ab94f&quot;
   ],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -150,10 +168,18 @@ Context:
       <h3>Unsupported claim rate</h3>
       <div class="metric">0.0</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">25</div></div>
+    <div><h3>Input tokens</h3><div class="metric">22</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">2.96</div>
+      <div class="metric">3.363636</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">0.27</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.911432</div>
     </div>
   </div>
 
@@ -172,22 +198,19 @@ Context:
       &quot;claim_id&quot;: &quot;cand-5f6b1a53&quot;,
       &quot;claim_text&quot;: &quot;Un LLM libre no debe ser la autoridad primaria de canonizaci\u00f3n&quot;,
       &quot;claim_type&quot;: &quot;negative_constraint&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;autoridad&quot;,
+        &quot;canonizaci\u00f3n&quot;,
+        &quot;libre&quot;,
+        &quot;llm&quot;,
+        &quot;primaria&quot;,
+        &quot;ser&quot;
+      ],
       &quot;evidence_id&quot;: &quot;f75a8019-7362-5174-bb26-6f61493d6578&quot;,
       &quot;frame_id&quot;: &quot;fr-e88fd6c8&quot;,
       &quot;quote&quot;: &quot;Un LLM libre no debe ser la autoridad primaria de canonizaci\u00f3n&quot;,
       &quot;source_id&quot;: &quot;doc-85e3efc9fdb0&quot;,
       &quot;support_hash&quot;: &quot;b85a5f3eea9df208b38692363232a491ad277a6c7421699b469f59b87c7486c5&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-d968e46d&quot;,
-      &quot;claim_text&quot;: &quot;Semantic Compilation no es un wrapper de prompt alrededor de un modelo m\u00e1s grande&quot;,
-      &quot;claim_type&quot;: &quot;model_config&quot;,
-      &quot;evidence_id&quot;: &quot;5dbd2dbb-4f67-570b-b6c0-34c426b1b1b3&quot;,
-      &quot;frame_id&quot;: &quot;fr-78174ff9&quot;,
-      &quot;quote&quot;: &quot;Semantic Compilation no es un wrapper de prompt alrededor de un modelo m\u00e1s grande&quot;,
-      &quot;source_id&quot;: &quot;doc-85e3efc9fdb0&quot;,
-      &quot;support_hash&quot;: &quot;d9aeea3da9f0fa7cbd71d21d5f0c0e5920d886f87adcc63895c5d3eb5cdc92c6&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
     }
   ],
@@ -196,17 +219,10 @@ Context:
       &quot;block_id&quot;: &quot;blk-001&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
       &quot;source_ref&quot;: &quot;frame://fr-e88fd6c8&quot;,
-      &quot;tokens&quot;: 11
-    },
-    {
-      &quot;block_id&quot;: &quot;blk-002&quot;,
-      &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-78174ff9&quot;,
-      &quot;tokens&quot;: 14
+      &quot;tokens&quot;: 22
     }
   ],
   &quot;mandatory_citations&quot;: [
-    &quot;5dbd2dbb-4f67-570b-b6c0-34c426b1b1b3&quot;,
     &quot;f75a8019-7362-5174-bb26-6f61493d6578&quot;
   ],
   &quot;objective&quot;: &quot;\u00bfPor qu\u00e9 un LLM libre no puede ser la autoridad primaria de canonizaci\u00f3n?&quot;,
@@ -227,7 +243,6 @@ Context:
   <pre>{
   &quot;answer&quot;: &quot;Un LLM libre no debe ser la autoridad primaria de canonizaci\u00f3n.&quot;,
   &quot;citations&quot;: [
-    &quot;5dbd2dbb-4f67-570b-b6c0-34c426b1b1b3&quot;,
     &quot;f75a8019-7362-5174-bb26-6f61493d6578&quot;
   ],
   &quot;claim_cards&quot;: [
@@ -235,25 +250,46 @@ Context:
       &quot;claim_id&quot;: &quot;cand-5f6b1a53&quot;,
       &quot;claim_text&quot;: &quot;Un LLM libre no debe ser la autoridad primaria de canonizaci\u00f3n&quot;,
       &quot;claim_type&quot;: &quot;negative_constraint&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;autoridad&quot;,
+        &quot;canonizaci\u00f3n&quot;,
+        &quot;libre&quot;,
+        &quot;llm&quot;,
+        &quot;primaria&quot;,
+        &quot;ser&quot;
+      ],
       &quot;evidence_id&quot;: &quot;f75a8019-7362-5174-bb26-6f61493d6578&quot;,
       &quot;frame_id&quot;: &quot;fr-e88fd6c8&quot;,
       &quot;quote&quot;: &quot;Un LLM libre no debe ser la autoridad primaria de canonizaci\u00f3n&quot;,
       &quot;source_id&quot;: &quot;doc-85e3efc9fdb0&quot;,
       &quot;support_hash&quot;: &quot;b85a5f3eea9df208b38692363232a491ad277a6c7421699b469f59b87c7486c5&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-d968e46d&quot;,
-      &quot;claim_text&quot;: &quot;Semantic Compilation no es un wrapper de prompt alrededor de un modelo m\u00e1s grande&quot;,
-      &quot;claim_type&quot;: &quot;model_config&quot;,
-      &quot;evidence_id&quot;: &quot;5dbd2dbb-4f67-570b-b6c0-34c426b1b1b3&quot;,
-      &quot;frame_id&quot;: &quot;fr-78174ff9&quot;,
-      &quot;quote&quot;: &quot;Semantic Compilation no es un wrapper de prompt alrededor de un modelo m\u00e1s grande&quot;,
-      &quot;source_id&quot;: &quot;doc-85e3efc9fdb0&quot;,
-      &quot;support_hash&quot;: &quot;d9aeea3da9f0fa7cbd71d21d5f0c0e5920d886f87adcc63895c5d3eb5cdc92c6&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
     }
   ],
+  &quot;coverage_summary&quot;: {
+    &quot;covered_terms&quot;: [
+      &quot;autoridad&quot;,
+      &quot;canonizaci\u00f3n&quot;,
+      &quot;libre&quot;,
+      &quot;llm&quot;,
+      &quot;primaria&quot;,
+      &quot;ser&quot;
+    ],
+    &quot;missing_terms&quot;: [
+      &quot;puede&quot;,
+      &quot;qu\u00e9&quot;
+    ],
+    &quot;query_terms&quot;: [
+      &quot;autoridad&quot;,
+      &quot;canonizaci\u00f3n&quot;,
+      &quot;libre&quot;,
+      &quot;llm&quot;,
+      &quot;primaria&quot;,
+      &quot;puede&quot;,
+      &quot;qu\u00e9&quot;,
+      &quot;ser&quot;
+    ]
+  },
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>

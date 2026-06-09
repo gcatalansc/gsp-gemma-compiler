@@ -67,6 +67,14 @@
       <h3>Compression</h3>
       <div class="metric">1.0</div>
     </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.32</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.317</div>
+    </div>
   </div>
 
   <h3>Prompt</h3>
@@ -91,6 +99,7 @@ El proveedor de modelo puede cambiarse con las opciones CLI `--model` y `--base-
     &quot;El modelo local actual por defecto es `gemma2:2b`&quot;
   ],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -109,6 +118,14 @@ El proveedor de modelo puede cambiarse con las opciones CLI `--model` y `--base-
     <div>
       <h3>Compression</h3>
       <div class="metric">1.0</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.07</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.77325</div>
     </div>
   </div>
 
@@ -138,6 +155,7 @@ Context:
     &quot;bed8ced1-86f7-5c63-a22d-21c0ad093bdd&quot;
   ],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -152,10 +170,18 @@ Context:
       <h3>Unsupported claim rate</h3>
       <div class="metric">0.0</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">25</div></div>
+    <div><h3>Input tokens</h3><div class="metric">26</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">2.28</div>
+      <div class="metric">2.192308</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">0.31</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.851865</div>
     </div>
   </div>
 
@@ -174,33 +200,23 @@ Context:
       &quot;claim_id&quot;: &quot;cand-e3ee208f&quot;,
       &quot;claim_text&quot;: &quot;El modelo local actual por defecto es `gemma2:2b`&quot;,
       &quot;claim_type&quot;: &quot;model_config&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;actual&quot;,
+        &quot;defecto&quot;,
+        &quot;local&quot;,
+        &quot;modelo&quot;
+      ],
       &quot;evidence_id&quot;: &quot;f4573c39-a5f1-57c1-99d7-6077cecdf634&quot;,
       &quot;frame_id&quot;: &quot;fr-49467934&quot;,
       &quot;quote&quot;: &quot;El modelo local actual por defecto es `gemma2:2b`&quot;,
+      &quot;secondary_quote&quot;: {
+        &quot;evidence_id&quot;: &quot;9f662cec-ab4a-53f2-bf11-37421b03208c&quot;,
+        &quot;quote&quot;: &quot;El modelo local secundario usado para experimentos manuales es `gemma3:4b`&quot;,
+        &quot;source_id&quot;: &quot;doc-28a9f6d1fd52&quot;,
+        &quot;support_hash&quot;: &quot;1f17812b96bc011145c056dbfb5fbc1d5fb00c8dcff8522159c1ff65ce6c24a4&quot;
+      },
       &quot;source_id&quot;: &quot;doc-28a9f6d1fd52&quot;,
       &quot;support_hash&quot;: &quot;5a5303bf021f2fd7b8201f961b99c9e1f73a92ac103c69cf1b0905a719f71bf2&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-39eaefb3&quot;,
-      &quot;claim_text&quot;: &quot;El modelo local secundario usado para experimentos manuales es `gemma3:4b`&quot;,
-      &quot;claim_type&quot;: &quot;model_config&quot;,
-      &quot;evidence_id&quot;: &quot;9f662cec-ab4a-53f2-bf11-37421b03208c&quot;,
-      &quot;frame_id&quot;: &quot;fr-02c6334d&quot;,
-      &quot;quote&quot;: &quot;El modelo local secundario usado para experimentos manuales es `gemma3:4b`&quot;,
-      &quot;source_id&quot;: &quot;doc-28a9f6d1fd52&quot;,
-      &quot;support_hash&quot;: &quot;1f17812b96bc011145c056dbfb5fbc1d5fb00c8dcff8522159c1ff65ce6c24a4&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-108a9421&quot;,
-      &quot;claim_text&quot;: &quot;La URL base de Ollama es `http://localhost:11434`&quot;,
-      &quot;claim_type&quot;: &quot;fact&quot;,
-      &quot;evidence_id&quot;: &quot;4a53213d-c059-532c-a2de-f28fb6f53ce2&quot;,
-      &quot;frame_id&quot;: &quot;fr-d9098cfc&quot;,
-      &quot;quote&quot;: &quot;La URL base de Ollama es `http://localhost:11434`&quot;,
-      &quot;source_id&quot;: &quot;doc-28a9f6d1fd52&quot;,
-      &quot;support_hash&quot;: &quot;f950bedd1338b1f4ee5cb5eedebd72acafef07bc9dd899ee0d1fadfddf65e114&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
     }
   ],
@@ -209,23 +225,10 @@ Context:
       &quot;block_id&quot;: &quot;blk-001&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
       &quot;source_ref&quot;: &quot;frame://fr-49467934&quot;,
-      &quot;tokens&quot;: 8
-    },
-    {
-      &quot;block_id&quot;: &quot;blk-002&quot;,
-      &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-02c6334d&quot;,
-      &quot;tokens&quot;: 10
-    },
-    {
-      &quot;block_id&quot;: &quot;blk-003&quot;,
-      &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-d9098cfc&quot;,
-      &quot;tokens&quot;: 7
+      &quot;tokens&quot;: 26
     }
   ],
   &quot;mandatory_citations&quot;: [
-    &quot;4a53213d-c059-532c-a2de-f28fb6f53ce2&quot;,
     &quot;9f662cec-ab4a-53f2-bf11-37421b03208c&quot;,
     &quot;f4573c39-a5f1-57c1-99d7-6077cecdf634&quot;
   ],
@@ -245,7 +248,7 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;El modelo local por defecto actual es `gemma2:2b`&quot;,
+  &quot;answer&quot;: &quot;El modelo local actual por defecto es `gemma2:2b`&quot;,
   &quot;citations&quot;: [
     &quot;f4573c39-a5f1-57c1-99d7-6077cecdf634&quot;
   ],
@@ -254,36 +257,44 @@ Context:
       &quot;claim_id&quot;: &quot;cand-e3ee208f&quot;,
       &quot;claim_text&quot;: &quot;El modelo local actual por defecto es `gemma2:2b`&quot;,
       &quot;claim_type&quot;: &quot;model_config&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;actual&quot;,
+        &quot;defecto&quot;,
+        &quot;local&quot;,
+        &quot;modelo&quot;
+      ],
       &quot;evidence_id&quot;: &quot;f4573c39-a5f1-57c1-99d7-6077cecdf634&quot;,
       &quot;frame_id&quot;: &quot;fr-49467934&quot;,
       &quot;quote&quot;: &quot;El modelo local actual por defecto es `gemma2:2b`&quot;,
+      &quot;secondary_quote&quot;: {
+        &quot;evidence_id&quot;: &quot;9f662cec-ab4a-53f2-bf11-37421b03208c&quot;,
+        &quot;quote&quot;: &quot;El modelo local secundario usado para experimentos manuales es `gemma3:4b`&quot;,
+        &quot;source_id&quot;: &quot;doc-28a9f6d1fd52&quot;,
+        &quot;support_hash&quot;: &quot;1f17812b96bc011145c056dbfb5fbc1d5fb00c8dcff8522159c1ff65ce6c24a4&quot;
+      },
       &quot;source_id&quot;: &quot;doc-28a9f6d1fd52&quot;,
       &quot;support_hash&quot;: &quot;5a5303bf021f2fd7b8201f961b99c9e1f73a92ac103c69cf1b0905a719f71bf2&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-39eaefb3&quot;,
-      &quot;claim_text&quot;: &quot;El modelo local secundario usado para experimentos manuales es `gemma3:4b`&quot;,
-      &quot;claim_type&quot;: &quot;model_config&quot;,
-      &quot;evidence_id&quot;: &quot;9f662cec-ab4a-53f2-bf11-37421b03208c&quot;,
-      &quot;frame_id&quot;: &quot;fr-02c6334d&quot;,
-      &quot;quote&quot;: &quot;El modelo local secundario usado para experimentos manuales es `gemma3:4b`&quot;,
-      &quot;source_id&quot;: &quot;doc-28a9f6d1fd52&quot;,
-      &quot;support_hash&quot;: &quot;1f17812b96bc011145c056dbfb5fbc1d5fb00c8dcff8522159c1ff65ce6c24a4&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-108a9421&quot;,
-      &quot;claim_text&quot;: &quot;La URL base de Ollama es `http://localhost:11434`&quot;,
-      &quot;claim_type&quot;: &quot;fact&quot;,
-      &quot;evidence_id&quot;: &quot;4a53213d-c059-532c-a2de-f28fb6f53ce2&quot;,
-      &quot;frame_id&quot;: &quot;fr-d9098cfc&quot;,
-      &quot;quote&quot;: &quot;La URL base de Ollama es `http://localhost:11434`&quot;,
-      &quot;source_id&quot;: &quot;doc-28a9f6d1fd52&quot;,
-      &quot;support_hash&quot;: &quot;f950bedd1338b1f4ee5cb5eedebd72acafef07bc9dd899ee0d1fadfddf65e114&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
     }
   ],
+  &quot;coverage_summary&quot;: {
+    &quot;covered_terms&quot;: [
+      &quot;actual&quot;,
+      &quot;defecto&quot;,
+      &quot;local&quot;,
+      &quot;modelo&quot;
+    ],
+    &quot;missing_terms&quot;: [
+      &quot;cu\u00e1l&quot;
+    ],
+    &quot;query_terms&quot;: [
+      &quot;actual&quot;,
+      &quot;cu\u00e1l&quot;,
+      &quot;defecto&quot;,
+      &quot;local&quot;,
+      &quot;modelo&quot;
+    ]
+  },
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>

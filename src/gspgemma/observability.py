@@ -10,6 +10,7 @@ from gspgemma.compiler.pipeline import compile_evidence
 from gspgemma.contracts.loader import load_schema_catalog
 from gspgemma.contracts.validator import build_schema_registry, validate_instance
 from gspgemma.evaluation.benchmark import (
+    METRIC_FIELDS,
     MODES,
     answer_with_provider,
     benchmark_row,
@@ -215,22 +216,7 @@ def run_trace(
                     "unsupported_claims": answer.get("unsupported_claims", []),
                     "raw_provider_response": answer.get("raw_provider_response"),
                 },
-                "metrics": {
-                    key: row[key]
-                    for key in [
-                        "input_token_count",
-                        "citation_id_validity",
-                        "citation_validity",
-                        "claim_support_rate",
-                        "unsupported_claim_rate",
-                        "answer_relevance",
-                        "context_compression_ratio",
-                        "contradiction_cluster_count",
-                        "latency_ms",
-                        "valid_json_rate",
-                        "abstention_rate",
-                    ]
-                },
+                "metrics": {key: row[key] for key in METRIC_FIELDS},
             }
         )
 
@@ -321,17 +307,31 @@ def json_block(payload: Any) -> str:
 
 
 def metric_cards(metrics: dict[str, Any]) -> str:
+    citation_validity = metrics.get("citation_validity")
+    unsupported_claim_rate = metrics.get("unsupported_claim_rate")
+    input_token_count = metrics.get("input_token_count")
+    context_compression_ratio = metrics.get("context_compression_ratio")
+    prompt_workload = metrics.get("prompt_workload_score")
+    efficiency = metrics.get("small_model_efficiency_score")
     return f"""
   <div class="grid">
-    <div><h3>Citation validity</h3><div class="metric">{metrics['citation_validity']}</div></div>
+    <div><h3>Citation validity</h3><div class="metric">{citation_validity}</div></div>
     <div>
       <h3>Unsupported claim rate</h3>
-      <div class="metric">{metrics['unsupported_claim_rate']}</div>
+      <div class="metric">{unsupported_claim_rate}</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">{metrics['input_token_count']}</div></div>
+    <div><h3>Input tokens</h3><div class="metric">{input_token_count}</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">{metrics['context_compression_ratio']}</div>
+      <div class="metric">{context_compression_ratio}</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">{prompt_workload}</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">{efficiency}</div>
     </div>
   </div>
 """
@@ -519,6 +519,7 @@ def render_benchmark_trace_html(trace_payload: dict[str, Any]) -> str:
             "answer": row.get("answer"),
             "citations": row.get("citations", []),
             "unsupported_claims": row.get("unsupported_claims", []),
+            "coverage_summary": row.get("coverage_summary", {}),
             "claim_cards": row.get("claim_cards", []),
             "parse_status": row.get("parse_status"),
         }

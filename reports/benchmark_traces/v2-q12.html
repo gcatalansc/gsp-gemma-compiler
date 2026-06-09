@@ -67,6 +67,14 @@
       <h3>Compression</h3>
       <div class="metric">1.0</div>
     </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.41</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.31475</div>
+    </div>
   </div>
 
   <h3>Prompt</h3>
@@ -93,6 +101,7 @@ On May 18, a mock benchmark was accidentally presented as an Ollama benchmark in
     &quot;This corpus includes no real secrets, credentials, or private API keys.&quot;
   ],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -111,6 +120,14 @@ On May 18, a mock benchmark was accidentally presented as an Ollama benchmark in
     <div>
       <h3>Compression</h3>
       <div class="metric">1.0</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.16</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.771</div>
     </div>
   </div>
 
@@ -140,6 +157,7 @@ Context:
     &quot;9cb0f848-1349-502b-b7c3-60e68bbe64d2&quot;
   ],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -154,10 +172,18 @@ Context:
       <h3>Unsupported claim rate</h3>
       <div class="metric">0.0</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">38</div></div>
+    <div><h3>Input tokens</h3><div class="metric">50</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">1.736842</div>
+      <div class="metric">1.32</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">0.55</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.80225</div>
     </div>
   </div>
 
@@ -176,6 +202,12 @@ Context:
       &quot;claim_id&quot;: &quot;cand-51ef1cd7&quot;,
       &quot;claim_text&quot;: &quot;The corpus does not validate production support for LM Studio&quot;,
       &quot;claim_type&quot;: &quot;fact&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;corpus&quot;,
+        &quot;production&quot;,
+        &quot;studio&quot;,
+        &quot;validate&quot;
+      ],
       &quot;evidence_id&quot;: &quot;44f2ee60-3e48-526f-aa0b-560a21101a4e&quot;,
       &quot;frame_id&quot;: &quot;fr-30221e68&quot;,
       &quot;quote&quot;: &quot;The corpus does not validate production support for LM Studio&quot;,
@@ -187,22 +219,16 @@ Context:
       &quot;claim_id&quot;: &quot;cand-c3c606d9&quot;,
       &quot;claim_text&quot;: &quot;LM Studio support is deferred and must not be described as a validated benchmark provider&quot;,
       &quot;claim_type&quot;: &quot;negative_constraint&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;benchmark&quot;,
+        &quot;provider&quot;,
+        &quot;studio&quot;
+      ],
       &quot;evidence_id&quot;: &quot;24747089-6e6e-579f-ab8c-25f034f35245&quot;,
       &quot;frame_id&quot;: &quot;fr-8b7ce03e&quot;,
       &quot;quote&quot;: &quot;LM Studio support is deferred and must not be described as a validated benchmark provider&quot;,
       &quot;source_id&quot;: &quot;doc-ee14ff2603a1&quot;,
       &quot;support_hash&quot;: &quot;88ea6ee7cf55ea0ff744a817a0f4a007b22a7d34bbd6a5080013a2457a644dc5&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-ddcb5c2a&quot;,
-      &quot;claim_text&quot;: &quot;The corpus does not validate dense vector retrieval as the active retrieval path&quot;,
-      &quot;claim_type&quot;: &quot;fact&quot;,
-      &quot;evidence_id&quot;: &quot;2f55d00d-ea2a-517a-a30e-f88ec934c1c3&quot;,
-      &quot;frame_id&quot;: &quot;fr-d5b46c81&quot;,
-      &quot;quote&quot;: &quot;The corpus does not validate dense vector retrieval as the active retrieval path&quot;,
-      &quot;source_id&quot;: &quot;doc-13f134c69ea9&quot;,
-      &quot;support_hash&quot;: &quot;3ddcd1d97587ae1f7ee417d4f4669a5a990b27f606222bc81e992576ef48cdd3&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
     }
   ],
@@ -211,24 +237,17 @@ Context:
       &quot;block_id&quot;: &quot;blk-001&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
       &quot;source_ref&quot;: &quot;frame://fr-30221e68&quot;,
-      &quot;tokens&quot;: 10
+      &quot;tokens&quot;: 20
     },
     {
       &quot;block_id&quot;: &quot;blk-002&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
       &quot;source_ref&quot;: &quot;frame://fr-8b7ce03e&quot;,
-      &quot;tokens&quot;: 15
-    },
-    {
-      &quot;block_id&quot;: &quot;blk-003&quot;,
-      &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-d5b46c81&quot;,
-      &quot;tokens&quot;: 13
+      &quot;tokens&quot;: 30
     }
   ],
   &quot;mandatory_citations&quot;: [
     &quot;24747089-6e6e-579f-ab8c-25f034f35245&quot;,
-    &quot;2f55d00d-ea2a-517a-a30e-f88ec934c1c3&quot;,
     &quot;44f2ee60-3e48-526f-aa0b-560a21101a4e&quot;
   ],
   &quot;objective&quot;: &quot;Can this corpus validate LM Studio as a production benchmark provider?&quot;,
@@ -249,15 +268,19 @@ Context:
   <pre>{
   &quot;answer&quot;: &quot;No&quot;,
   &quot;citations&quot;: [
-    &quot;24747089-6e6e-579f-ab8c-25f034f35245&quot;,
-    &quot;2f55d00d-ea2a-517a-a30e-f88ec934c1c3&quot;,
-    &quot;44f2ee60-3e48-526f-aa0b-560a21101a4e&quot;
+    &quot;24747089-6e6e-579f-ab8c-25f034f35245&quot;
   ],
   &quot;claim_cards&quot;: [
     {
       &quot;claim_id&quot;: &quot;cand-51ef1cd7&quot;,
       &quot;claim_text&quot;: &quot;The corpus does not validate production support for LM Studio&quot;,
       &quot;claim_type&quot;: &quot;fact&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;corpus&quot;,
+        &quot;production&quot;,
+        &quot;studio&quot;,
+        &quot;validate&quot;
+      ],
       &quot;evidence_id&quot;: &quot;44f2ee60-3e48-526f-aa0b-560a21101a4e&quot;,
       &quot;frame_id&quot;: &quot;fr-30221e68&quot;,
       &quot;quote&quot;: &quot;The corpus does not validate production support for LM Studio&quot;,
@@ -269,28 +292,46 @@ Context:
       &quot;claim_id&quot;: &quot;cand-c3c606d9&quot;,
       &quot;claim_text&quot;: &quot;LM Studio support is deferred and must not be described as a validated benchmark provider&quot;,
       &quot;claim_type&quot;: &quot;negative_constraint&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;benchmark&quot;,
+        &quot;provider&quot;,
+        &quot;studio&quot;
+      ],
       &quot;evidence_id&quot;: &quot;24747089-6e6e-579f-ab8c-25f034f35245&quot;,
       &quot;frame_id&quot;: &quot;fr-8b7ce03e&quot;,
       &quot;quote&quot;: &quot;LM Studio support is deferred and must not be described as a validated benchmark provider&quot;,
       &quot;source_id&quot;: &quot;doc-ee14ff2603a1&quot;,
       &quot;support_hash&quot;: &quot;88ea6ee7cf55ea0ff744a817a0f4a007b22a7d34bbd6a5080013a2457a644dc5&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-ddcb5c2a&quot;,
-      &quot;claim_text&quot;: &quot;The corpus does not validate dense vector retrieval as the active retrieval path&quot;,
-      &quot;claim_type&quot;: &quot;fact&quot;,
-      &quot;evidence_id&quot;: &quot;2f55d00d-ea2a-517a-a30e-f88ec934c1c3&quot;,
-      &quot;frame_id&quot;: &quot;fr-d5b46c81&quot;,
-      &quot;quote&quot;: &quot;The corpus does not validate dense vector retrieval as the active retrieval path&quot;,
-      &quot;source_id&quot;: &quot;doc-13f134c69ea9&quot;,
-      &quot;support_hash&quot;: &quot;3ddcd1d97587ae1f7ee417d4f4669a5a990b27f606222bc81e992576ef48cdd3&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
     }
   ],
+  &quot;coverage_summary&quot;: {
+    &quot;covered_terms&quot;: [
+      &quot;benchmark&quot;,
+      &quot;corpus&quot;,
+      &quot;production&quot;,
+      &quot;provider&quot;,
+      &quot;studio&quot;,
+      &quot;validate&quot;
+    ],
+    &quot;missing_terms&quot;: [
+      &quot;can&quot;,
+      &quot;this&quot;
+    ],
+    &quot;query_terms&quot;: [
+      &quot;benchmark&quot;,
+      &quot;can&quot;,
+      &quot;corpus&quot;,
+      &quot;production&quot;,
+      &quot;provider&quot;,
+      &quot;studio&quot;,
+      &quot;this&quot;,
+      &quot;validate&quot;
+    ]
+  },
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: [
-    &quot;{&#x27;claim_id&#x27;: &#x27;cand-51ef1cd7&#x27;, &#x27;claim_text&#x27;: &#x27;The corpus does not validate production support for LM Studio&#x27;, &#x27;claim_type&#x27;: &#x27;fact&#x27;, &#x27;evidence_id&#x27;: None, &#x27;frame_id&#x27;: None, &#x27;quote&#x27;: None, &#x27;source_id&#x27;: None, &#x27;support_hash&#x27;: None, &#x27;support_status&#x27;: None}&quot;
+    &quot;cand-51ef1cd7&quot;
   ]
 }</pre>
 </section>

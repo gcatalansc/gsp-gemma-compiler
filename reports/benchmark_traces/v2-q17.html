@@ -67,6 +67,14 @@
       <h3>Compression</h3>
       <div class="metric">1.0</div>
     </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.37</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.31575</div>
+    </div>
   </div>
 
   <h3>Prompt</h3>
@@ -89,6 +97,7 @@ ValidationReport and UncertaintyMap must be written when compilation runs.
   &quot;answer&quot;: &quot;Contradiction clusters&quot;,
   &quot;citations&quot;: [],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -107,6 +116,14 @@ ValidationReport and UncertaintyMap must be written when compilation runs.
     <div>
       <h3>Compression</h3>
       <div class="metric">1.0</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.12</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.772</div>
     </div>
   </div>
 
@@ -136,6 +153,7 @@ Context:
     &quot;bfc4c6ca-702f-5e13-8abd-9fba9c347f65&quot;
   ],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -150,10 +168,18 @@ Context:
       <h3>Unsupported claim rate</h3>
       <div class="metric">0.0</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">37</div></div>
+    <div><h3>Input tokens</h3><div class="metric">22</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">1.675676</div>
+      <div class="metric">2.818182</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">0.27</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.884159</div>
     </div>
   </div>
 
@@ -172,33 +198,17 @@ Context:
       &quot;claim_id&quot;: &quot;cand-6230b0f9&quot;,
       &quot;claim_text&quot;: &quot;The benchmark must not hide contradiction clusters when presenting compiled answers&quot;,
       &quot;claim_type&quot;: &quot;negative_constraint&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;answers&quot;,
+        &quot;compiled&quot;,
+        &quot;presenting&quot;,
+        &quot;when&quot;
+      ],
       &quot;evidence_id&quot;: &quot;d374bbd0-d404-52d6-acbe-3b1f25429a5d&quot;,
       &quot;frame_id&quot;: &quot;fr-3bca7ed5&quot;,
       &quot;quote&quot;: &quot;The benchmark must not hide contradiction clusters when presenting compiled answers&quot;,
       &quot;source_id&quot;: &quot;doc-b0d70b9f39a5&quot;,
       &quot;support_hash&quot;: &quot;6ce286084828168889211663cdcadcfdbf848da0ef1e44cefc2fcc591599b3a6&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-f3ec1df8&quot;,
-      &quot;claim_text&quot;: &quot;Compiled task projections must include mandatory citations when accepted evidence supports the answer&quot;,
-      &quot;claim_type&quot;: &quot;requirement&quot;,
-      &quot;evidence_id&quot;: &quot;2cc03596-8b4f-53b7-a8c7-5c300dad9ea1&quot;,
-      &quot;frame_id&quot;: &quot;fr-bb3f2bdc&quot;,
-      &quot;quote&quot;: &quot;Compiled task projections must include mandatory citations when accepted evidence supports the answer&quot;,
-      &quot;source_id&quot;: &quot;doc-85e3efc9fdb0&quot;,
-      &quot;support_hash&quot;: &quot;4b08af16e0cd5194e0e3e300920a3195365fcaf922ff31d86759d5066bc4875a&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-c5a8d3fa&quot;,
-      &quot;claim_text&quot;: &quot;The portfolio should show when compiled context helps and when evidence is insufficient&quot;,
-      &quot;claim_type&quot;: &quot;fact&quot;,
-      &quot;evidence_id&quot;: &quot;881343b8-30bb-52cd-9902-f7680691b0ea&quot;,
-      &quot;frame_id&quot;: &quot;fr-3b4676e0&quot;,
-      &quot;quote&quot;: &quot;The portfolio should show when compiled context helps and when evidence is insufficient&quot;,
-      &quot;source_id&quot;: &quot;doc-d0bfc79efc32&quot;,
-      &quot;support_hash&quot;: &quot;9fc7fa179cfff92dcf1714ae9df2ca063979ed4d556e142b63106633f3f62033&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
     }
   ],
@@ -207,24 +217,10 @@ Context:
       &quot;block_id&quot;: &quot;blk-001&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
       &quot;source_ref&quot;: &quot;frame://fr-3bca7ed5&quot;,
-      &quot;tokens&quot;: 11
-    },
-    {
-      &quot;block_id&quot;: &quot;blk-002&quot;,
-      &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-bb3f2bdc&quot;,
-      &quot;tokens&quot;: 13
-    },
-    {
-      &quot;block_id&quot;: &quot;blk-003&quot;,
-      &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-3b4676e0&quot;,
-      &quot;tokens&quot;: 13
+      &quot;tokens&quot;: 22
     }
   ],
   &quot;mandatory_citations&quot;: [
-    &quot;2cc03596-8b4f-53b7-a8c7-5c300dad9ea1&quot;,
-    &quot;881343b8-30bb-52cd-9902-f7680691b0ea&quot;,
     &quot;d374bbd0-d404-52d6-acbe-3b1f25429a5d&quot;
   ],
   &quot;objective&quot;: &quot;What cannot be hidden when presenting compiled answers?&quot;,
@@ -243,45 +239,51 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;Compiled task projections must include mandatory citations when accepted evidence supports the answer.&quot;,
+  &quot;answer&quot;: &quot;Contradiction clusters cannot be hidden when presenting compiled answers.&quot;,
   &quot;citations&quot;: [
-    &quot;2cc03596-8b4f-53b7-a8c7-5c300dad9ea1&quot;
+    &quot;d374bbd0-d404-52d6-acbe-3b1f25429a5d&quot;
   ],
   &quot;claim_cards&quot;: [
     {
       &quot;claim_id&quot;: &quot;cand-6230b0f9&quot;,
       &quot;claim_text&quot;: &quot;The benchmark must not hide contradiction clusters when presenting compiled answers&quot;,
       &quot;claim_type&quot;: &quot;negative_constraint&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;answers&quot;,
+        &quot;compiled&quot;,
+        &quot;presenting&quot;,
+        &quot;when&quot;
+      ],
       &quot;evidence_id&quot;: &quot;d374bbd0-d404-52d6-acbe-3b1f25429a5d&quot;,
       &quot;frame_id&quot;: &quot;fr-3bca7ed5&quot;,
       &quot;quote&quot;: &quot;The benchmark must not hide contradiction clusters when presenting compiled answers&quot;,
       &quot;source_id&quot;: &quot;doc-b0d70b9f39a5&quot;,
       &quot;support_hash&quot;: &quot;6ce286084828168889211663cdcadcfdbf848da0ef1e44cefc2fcc591599b3a6&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-f3ec1df8&quot;,
-      &quot;claim_text&quot;: &quot;Compiled task projections must include mandatory citations when accepted evidence supports the answer&quot;,
-      &quot;claim_type&quot;: &quot;requirement&quot;,
-      &quot;evidence_id&quot;: &quot;2cc03596-8b4f-53b7-a8c7-5c300dad9ea1&quot;,
-      &quot;frame_id&quot;: &quot;fr-bb3f2bdc&quot;,
-      &quot;quote&quot;: &quot;Compiled task projections must include mandatory citations when accepted evidence supports the answer&quot;,
-      &quot;source_id&quot;: &quot;doc-85e3efc9fdb0&quot;,
-      &quot;support_hash&quot;: &quot;4b08af16e0cd5194e0e3e300920a3195365fcaf922ff31d86759d5066bc4875a&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-c5a8d3fa&quot;,
-      &quot;claim_text&quot;: &quot;The portfolio should show when compiled context helps and when evidence is insufficient&quot;,
-      &quot;claim_type&quot;: &quot;fact&quot;,
-      &quot;evidence_id&quot;: &quot;881343b8-30bb-52cd-9902-f7680691b0ea&quot;,
-      &quot;frame_id&quot;: &quot;fr-3b4676e0&quot;,
-      &quot;quote&quot;: &quot;The portfolio should show when compiled context helps and when evidence is insufficient&quot;,
-      &quot;source_id&quot;: &quot;doc-d0bfc79efc32&quot;,
-      &quot;support_hash&quot;: &quot;9fc7fa179cfff92dcf1714ae9df2ca063979ed4d556e142b63106633f3f62033&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
     }
   ],
+  &quot;coverage_summary&quot;: {
+    &quot;covered_terms&quot;: [
+      &quot;answers&quot;,
+      &quot;compiled&quot;,
+      &quot;presenting&quot;,
+      &quot;when&quot;
+    ],
+    &quot;missing_terms&quot;: [
+      &quot;cannot&quot;,
+      &quot;hidden&quot;,
+      &quot;what&quot;
+    ],
+    &quot;query_terms&quot;: [
+      &quot;answers&quot;,
+      &quot;cannot&quot;,
+      &quot;compiled&quot;,
+      &quot;hidden&quot;,
+      &quot;presenting&quot;,
+      &quot;what&quot;,
+      &quot;when&quot;
+    ]
+  },
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>

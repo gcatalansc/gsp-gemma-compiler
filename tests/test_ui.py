@@ -65,6 +65,7 @@ def seed_reports(root) -> None:
                         "answer": "raw answer",
                         "citations": [],
                         "claim_cards": [],
+                        "coverage_summary": {},
                         "unsupported_claims": [],
                         "citation_validity": 0.0,
                         "citation_id_validity": 0.0,
@@ -73,6 +74,13 @@ def seed_reports(root) -> None:
                         "abstention_rate": 0.0,
                         "input_token_count": 10,
                         "context_compression_ratio": 1.0,
+                        "supported_claims_per_100_input_tokens": 0.0,
+                        "answer_quality_per_input_token": 0.0,
+                        "noise_filtering_gain": 0.0,
+                        "prompt_workload_score": 1.0,
+                        "direct_answer_rate": 0.0,
+                        "small_model_efficiency_score": 0.0,
+                        "semantic_support_similarity": 0.0,
                     }
                 ],
             }
@@ -111,6 +119,7 @@ def seed_spanish_reports(root) -> None:
                         "answer": "respuesta en español",
                         "citations": [],
                         "claim_cards": [{"claim_text": "claim en español", "evidence_id": "e1"}],
+                        "coverage_summary": {"covered_terms": ["claim"]},
                         "unsupported_claims": [],
                         "citation_validity": 1.0,
                         "citation_id_validity": 1.0,
@@ -119,6 +128,13 @@ def seed_spanish_reports(root) -> None:
                         "abstention_rate": 0.0,
                         "input_token_count": 10,
                         "context_compression_ratio": 2.0,
+                        "supported_claims_per_100_input_tokens": 10.0,
+                        "answer_quality_per_input_token": 0.1,
+                        "noise_filtering_gain": 0.5,
+                        "prompt_workload_score": 0.4,
+                        "direct_answer_rate": 1.0,
+                        "small_model_efficiency_score": 0.9,
+                        "semantic_support_similarity": 0.0,
                     }
                 ],
             }
@@ -141,6 +157,9 @@ def test_write_ui_assets_embeds_reports(tmp_path) -> None:
     assert "Selected benchmark question" in html
     assert "category:" in html
     assert "claim_cards" in html
+    assert "coverage_summary" in html
+    assert "small_model_efficiency_score" in html
+    assert "prompt_workload_score" in html
     assert "stored chunk" in html
     assert data["benchmark_traces"][0]["question_id"] == "q1"
 

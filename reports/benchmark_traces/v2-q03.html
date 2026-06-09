@@ -67,6 +67,14 @@
       <h3>Compression</h3>
       <div class="metric">1.0</div>
     </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.44</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.314</div>
+    </div>
   </div>
 
   <h3>Prompt</h3>
@@ -89,6 +97,7 @@ The Trace Explorer must show retrieved evidence separately from stored corpus ch
   &quot;answer&quot;: &quot;The `documents` table holds documents, the `chunks` table holds chunks, and the `sparse_retrieval_text` is used for sparse retrieval.&quot;,
   &quot;citations&quot;: [],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -107,6 +116,14 @@ The Trace Explorer must show retrieved evidence separately from stored corpus ch
     <div>
       <h3>Compression</h3>
       <div class="metric">1.0</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.19</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.77025</div>
     </div>
   </div>
 
@@ -136,6 +153,7 @@ Context:
     &quot;a21ebdd6-8b0c-58f4-878b-ca8287b63992&quot;
   ],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -150,10 +168,18 @@ Context:
       <h3>Unsupported claim rate</h3>
       <div class="metric">0.0</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">43</div></div>
+    <div><h3>Input tokens</h3><div class="metric">131</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">1.604651</div>
+      <div class="metric">0.526718</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.36</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.742336</div>
     </div>
   </div>
 
@@ -169,36 +195,68 @@ Context:
 {
   &quot;claim_cards&quot;: [
     {
-      &quot;claim_id&quot;: &quot;cand-d40d0025&quot;,
-      &quot;claim_text&quot;: &quot;The SQLite database stores documents in a `documents` table and chunks in a `chunks` table&quot;,
-      &quot;claim_type&quot;: &quot;fact&quot;,
-      &quot;evidence_id&quot;: &quot;7e3f504e-a554-595b-9348-385faa4a0d24&quot;,
-      &quot;frame_id&quot;: &quot;fr-cb01f6cd&quot;,
-      &quot;quote&quot;: &quot;The SQLite database stores documents in a `documents` table and chunks in a `chunks` table&quot;,
-      &quot;source_id&quot;: &quot;doc-2364a8d77202&quot;,
-      &quot;support_hash&quot;: &quot;71d32a14c009b29a4bcb2f2314803ff3452315d91728717a952e094288d93caf&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
       &quot;claim_id&quot;: &quot;cand-b156267b&quot;,
       &quot;claim_text&quot;: &quot;The local RAG store uses SQLite FTS5 for reproducible sparse retrieval&quot;,
       &quot;claim_type&quot;: &quot;fact&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;retrieval&quot;,
+        &quot;sparse&quot;,
+        &quot;sqlite&quot;
+      ],
       &quot;evidence_id&quot;: &quot;08a6e2b9-b82e-5354-b887-0d2088a7bc85&quot;,
       &quot;frame_id&quot;: &quot;fr-b52b965c&quot;,
       &quot;quote&quot;: &quot;The local RAG store uses SQLite FTS5 for reproducible sparse retrieval&quot;,
+      &quot;secondary_quote&quot;: {
+        &quot;evidence_id&quot;: &quot;8b41ef66-c55d-5dc7-b1a8-72bd00b07ec4&quot;,
+        &quot;quote&quot;: &quot;The retriever must expose evidence IDs, chunk IDs, source URI, section path, text spans, and sparse scores&quot;,
+        &quot;source_id&quot;: &quot;doc-2364a8d77202&quot;,
+        &quot;support_hash&quot;: &quot;639233f045b5e4a2f92c6701e64b501e05d309c14d317c6edb641b433a6e837a&quot;
+      },
       &quot;source_id&quot;: &quot;doc-2364a8d77202&quot;,
       &quot;support_hash&quot;: &quot;3c6cb4eabe17552066ef937e992a3fe70bef0cc49bf884ad4a1579909703389f&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
     },
     {
-      &quot;claim_id&quot;: &quot;cand-e45e8ecd&quot;,
-      &quot;claim_text&quot;: &quot;The retriever must expose evidence IDs, chunk IDs, source URI, section path, text spans, and sparse scores&quot;,
-      &quot;claim_type&quot;: &quot;requirement&quot;,
-      &quot;evidence_id&quot;: &quot;8b41ef66-c55d-5dc7-b1a8-72bd00b07ec4&quot;,
-      &quot;frame_id&quot;: &quot;fr-efb56b4b&quot;,
-      &quot;quote&quot;: &quot;The retriever must expose evidence IDs, chunk IDs, source URI, section path, text spans, and sparse scores&quot;,
+      &quot;claim_id&quot;: &quot;cand-d40d0025&quot;,
+      &quot;claim_text&quot;: &quot;The SQLite database stores documents in a `documents` table and chunks in a `chunks` table&quot;,
+      &quot;claim_type&quot;: &quot;fact&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;chunks&quot;,
+        &quot;documents&quot;,
+        &quot;sqlite&quot;
+      ],
+      &quot;evidence_id&quot;: &quot;7e3f504e-a554-595b-9348-385faa4a0d24&quot;,
+      &quot;frame_id&quot;: &quot;fr-cb01f6cd&quot;,
+      &quot;quote&quot;: &quot;The SQLite database stores documents in a `documents` table and chunks in a `chunks` table&quot;,
+      &quot;secondary_quote&quot;: {
+        &quot;evidence_id&quot;: &quot;8b41ef66-c55d-5dc7-b1a8-72bd00b07ec4&quot;,
+        &quot;quote&quot;: &quot;The retriever must expose evidence IDs, chunk IDs, source URI, section path, text spans, and sparse scores&quot;,
+        &quot;source_id&quot;: &quot;doc-2364a8d77202&quot;,
+        &quot;support_hash&quot;: &quot;639233f045b5e4a2f92c6701e64b501e05d309c14d317c6edb641b433a6e837a&quot;
+      },
       &quot;source_id&quot;: &quot;doc-2364a8d77202&quot;,
-      &quot;support_hash&quot;: &quot;639233f045b5e4a2f92c6701e64b501e05d309c14d317c6edb641b433a6e837a&quot;,
+      &quot;support_hash&quot;: &quot;71d32a14c009b29a4bcb2f2314803ff3452315d91728717a952e094288d93caf&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-ebb4fb55&quot;,
+      &quot;claim_text&quot;: &quot;The `chunks_fts` virtual table must be populated from chunk text, title, and section path&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;chunks&quot;,
+        &quot;text&quot;
+      ],
+      &quot;evidence_id&quot;: &quot;e97527fa-f327-534b-bf79-a93a612d7349&quot;,
+      &quot;frame_id&quot;: &quot;fr-ccd36b19&quot;,
+      &quot;quote&quot;: &quot;The `chunks_fts` virtual table must be populated from chunk text, title, and section path&quot;,
+      &quot;secondary_quote&quot;: {
+        &quot;evidence_id&quot;: &quot;8b41ef66-c55d-5dc7-b1a8-72bd00b07ec4&quot;,
+        &quot;quote&quot;: &quot;The retriever must expose evidence IDs, chunk IDs, source URI, section path, text spans, and sparse scores&quot;,
+        &quot;source_id&quot;: &quot;doc-2364a8d77202&quot;,
+        &quot;support_hash&quot;: &quot;639233f045b5e4a2f92c6701e64b501e05d309c14d317c6edb641b433a6e837a&quot;
+      },
+      &quot;source_id&quot;: &quot;doc-2364a8d77202&quot;,
+      &quot;support_hash&quot;: &quot;7e61d1495adaf25897e0b2aa403ba5b8bbc3a1a5a9e4442ac56dd91a9e9f8ded&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
     }
   ],
@@ -206,26 +264,27 @@ Context:
     {
       &quot;block_id&quot;: &quot;blk-001&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-cb01f6cd&quot;,
-      &quot;tokens&quot;: 15
+      &quot;source_ref&quot;: &quot;frame://fr-b52b965c&quot;,
+      &quot;tokens&quot;: 39
     },
     {
       &quot;block_id&quot;: &quot;blk-002&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-b52b965c&quot;,
-      &quot;tokens&quot;: 11
+      &quot;source_ref&quot;: &quot;frame://fr-cb01f6cd&quot;,
+      &quot;tokens&quot;: 47
     },
     {
       &quot;block_id&quot;: &quot;blk-003&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-efb56b4b&quot;,
-      &quot;tokens&quot;: 17
+      &quot;source_ref&quot;: &quot;frame://fr-ccd36b19&quot;,
+      &quot;tokens&quot;: 45
     }
   ],
   &quot;mandatory_citations&quot;: [
     &quot;08a6e2b9-b82e-5354-b887-0d2088a7bc85&quot;,
     &quot;7e3f504e-a554-595b-9348-385faa4a0d24&quot;,
-    &quot;8b41ef66-c55d-5dc7-b1a8-72bd00b07ec4&quot;
+    &quot;8b41ef66-c55d-5dc7-b1a8-72bd00b07ec4&quot;,
+    &quot;e97527fa-f327-534b-bf79-a93a612d7349&quot;
   ],
   &quot;objective&quot;: &quot;Which SQLite tables hold documents, chunks, and sparse retrieval text?&quot;,
   &quot;output_contract&quot;: {
@@ -243,45 +302,104 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;The `documents` table and the `chunks` table hold documents and chunks respectively.&quot;,
+  &quot;answer&quot;: &quot;The `documents` table stores documents and the `chunks` table stores chunks.&quot;,
   &quot;citations&quot;: [
-    &quot;7e3f504e-a554-595b-9348-385faa4a0d24&quot;
+    &quot;7e3f504e-a554-595b-9348-385faa4a0d24&quot;,
+    &quot;8b41ef66-c55d-5dc7-b1a8-72bd00b07ec4&quot;
   ],
   &quot;claim_cards&quot;: [
-    {
-      &quot;claim_id&quot;: &quot;cand-d40d0025&quot;,
-      &quot;claim_text&quot;: &quot;The SQLite database stores documents in a `documents` table and chunks in a `chunks` table&quot;,
-      &quot;claim_type&quot;: &quot;fact&quot;,
-      &quot;evidence_id&quot;: &quot;7e3f504e-a554-595b-9348-385faa4a0d24&quot;,
-      &quot;frame_id&quot;: &quot;fr-cb01f6cd&quot;,
-      &quot;quote&quot;: &quot;The SQLite database stores documents in a `documents` table and chunks in a `chunks` table&quot;,
-      &quot;source_id&quot;: &quot;doc-2364a8d77202&quot;,
-      &quot;support_hash&quot;: &quot;71d32a14c009b29a4bcb2f2314803ff3452315d91728717a952e094288d93caf&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
     {
       &quot;claim_id&quot;: &quot;cand-b156267b&quot;,
       &quot;claim_text&quot;: &quot;The local RAG store uses SQLite FTS5 for reproducible sparse retrieval&quot;,
       &quot;claim_type&quot;: &quot;fact&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;retrieval&quot;,
+        &quot;sparse&quot;,
+        &quot;sqlite&quot;
+      ],
       &quot;evidence_id&quot;: &quot;08a6e2b9-b82e-5354-b887-0d2088a7bc85&quot;,
       &quot;frame_id&quot;: &quot;fr-b52b965c&quot;,
       &quot;quote&quot;: &quot;The local RAG store uses SQLite FTS5 for reproducible sparse retrieval&quot;,
+      &quot;secondary_quote&quot;: {
+        &quot;evidence_id&quot;: &quot;8b41ef66-c55d-5dc7-b1a8-72bd00b07ec4&quot;,
+        &quot;quote&quot;: &quot;The retriever must expose evidence IDs, chunk IDs, source URI, section path, text spans, and sparse scores&quot;,
+        &quot;source_id&quot;: &quot;doc-2364a8d77202&quot;,
+        &quot;support_hash&quot;: &quot;639233f045b5e4a2f92c6701e64b501e05d309c14d317c6edb641b433a6e837a&quot;
+      },
       &quot;source_id&quot;: &quot;doc-2364a8d77202&quot;,
       &quot;support_hash&quot;: &quot;3c6cb4eabe17552066ef937e992a3fe70bef0cc49bf884ad4a1579909703389f&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
     },
     {
-      &quot;claim_id&quot;: &quot;cand-e45e8ecd&quot;,
-      &quot;claim_text&quot;: &quot;The retriever must expose evidence IDs, chunk IDs, source URI, section path, text spans, and sparse scores&quot;,
-      &quot;claim_type&quot;: &quot;requirement&quot;,
-      &quot;evidence_id&quot;: &quot;8b41ef66-c55d-5dc7-b1a8-72bd00b07ec4&quot;,
-      &quot;frame_id&quot;: &quot;fr-efb56b4b&quot;,
-      &quot;quote&quot;: &quot;The retriever must expose evidence IDs, chunk IDs, source URI, section path, text spans, and sparse scores&quot;,
+      &quot;claim_id&quot;: &quot;cand-d40d0025&quot;,
+      &quot;claim_text&quot;: &quot;The SQLite database stores documents in a `documents` table and chunks in a `chunks` table&quot;,
+      &quot;claim_type&quot;: &quot;fact&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;chunks&quot;,
+        &quot;documents&quot;,
+        &quot;sqlite&quot;
+      ],
+      &quot;evidence_id&quot;: &quot;7e3f504e-a554-595b-9348-385faa4a0d24&quot;,
+      &quot;frame_id&quot;: &quot;fr-cb01f6cd&quot;,
+      &quot;quote&quot;: &quot;The SQLite database stores documents in a `documents` table and chunks in a `chunks` table&quot;,
+      &quot;secondary_quote&quot;: {
+        &quot;evidence_id&quot;: &quot;8b41ef66-c55d-5dc7-b1a8-72bd00b07ec4&quot;,
+        &quot;quote&quot;: &quot;The retriever must expose evidence IDs, chunk IDs, source URI, section path, text spans, and sparse scores&quot;,
+        &quot;source_id&quot;: &quot;doc-2364a8d77202&quot;,
+        &quot;support_hash&quot;: &quot;639233f045b5e4a2f92c6701e64b501e05d309c14d317c6edb641b433a6e837a&quot;
+      },
       &quot;source_id&quot;: &quot;doc-2364a8d77202&quot;,
-      &quot;support_hash&quot;: &quot;639233f045b5e4a2f92c6701e64b501e05d309c14d317c6edb641b433a6e837a&quot;,
+      &quot;support_hash&quot;: &quot;71d32a14c009b29a4bcb2f2314803ff3452315d91728717a952e094288d93caf&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-ebb4fb55&quot;,
+      &quot;claim_text&quot;: &quot;The `chunks_fts` virtual table must be populated from chunk text, title, and section path&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;chunks&quot;,
+        &quot;text&quot;
+      ],
+      &quot;evidence_id&quot;: &quot;e97527fa-f327-534b-bf79-a93a612d7349&quot;,
+      &quot;frame_id&quot;: &quot;fr-ccd36b19&quot;,
+      &quot;quote&quot;: &quot;The `chunks_fts` virtual table must be populated from chunk text, title, and section path&quot;,
+      &quot;secondary_quote&quot;: {
+        &quot;evidence_id&quot;: &quot;8b41ef66-c55d-5dc7-b1a8-72bd00b07ec4&quot;,
+        &quot;quote&quot;: &quot;The retriever must expose evidence IDs, chunk IDs, source URI, section path, text spans, and sparse scores&quot;,
+        &quot;source_id&quot;: &quot;doc-2364a8d77202&quot;,
+        &quot;support_hash&quot;: &quot;639233f045b5e4a2f92c6701e64b501e05d309c14d317c6edb641b433a6e837a&quot;
+      },
+      &quot;source_id&quot;: &quot;doc-2364a8d77202&quot;,
+      &quot;support_hash&quot;: &quot;7e61d1495adaf25897e0b2aa403ba5b8bbc3a1a5a9e4442ac56dd91a9e9f8ded&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
     }
   ],
+  &quot;coverage_summary&quot;: {
+    &quot;covered_terms&quot;: [
+      &quot;chunks&quot;,
+      &quot;documents&quot;,
+      &quot;retrieval&quot;,
+      &quot;sparse&quot;,
+      &quot;sqlite&quot;,
+      &quot;text&quot;
+    ],
+    &quot;missing_terms&quot;: [
+      &quot;hold&quot;,
+      &quot;tables&quot;,
+      &quot;which&quot;
+    ],
+    &quot;query_terms&quot;: [
+      &quot;chunks&quot;,
+      &quot;documents&quot;,
+      &quot;hold&quot;,
+      &quot;retrieval&quot;,
+      &quot;sparse&quot;,
+      &quot;sqlite&quot;,
+      &quot;tables&quot;,
+      &quot;text&quot;,
+      &quot;which&quot;
+    ]
+  },
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>

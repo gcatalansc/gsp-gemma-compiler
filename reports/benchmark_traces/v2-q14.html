@@ -67,6 +67,14 @@
       <h3>Compression</h3>
       <div class="metric">1.0</div>
     </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.33</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.76675</div>
+    </div>
   </div>
 
   <h3>Prompt</h3>
@@ -89,6 +97,7 @@ The corpus does not validate production support for LM Studio.
   &quot;answer&quot;: &quot;If evidence cannot support an answer, the system should state that validated evidence is insufficient.&quot;,
   &quot;citations&quot;: [],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -107,6 +116,14 @@ The corpus does not validate production support for LM Studio.
     <div>
       <h3>Compression</h3>
       <div class="metric">1.0</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.08</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.773</div>
     </div>
   </div>
 
@@ -136,6 +153,7 @@ Context:
     &quot;e4465af0-43dc-50e3-a306-de4e92ce2ca2&quot;
   ],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -150,10 +168,18 @@ Context:
       <h3>Unsupported claim rate</h3>
       <div class="metric">0.0</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">39</div></div>
+    <div><h3>Input tokens</h3><div class="metric">72</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">1.487179</div>
+      <div class="metric">0.805556</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">0.77</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.771028</div>
     </div>
   </div>
 
@@ -169,20 +195,14 @@ Context:
 {
   &quot;claim_cards&quot;: [
     {
-      &quot;claim_id&quot;: &quot;cand-1ede41ca&quot;,
-      &quot;claim_text&quot;: &quot;Compiled task projections must include mandatory citations when accepted evidence supports the answer&quot;,
-      &quot;claim_type&quot;: &quot;requirement&quot;,
-      &quot;evidence_id&quot;: &quot;28d6e42c-7cea-5e56-b6b7-22edb362c915&quot;,
-      &quot;frame_id&quot;: &quot;fr-2cd5bf12&quot;,
-      &quot;quote&quot;: &quot;Compiled task projections must include mandatory citations when accepted evidence supports the answer&quot;,
-      &quot;source_id&quot;: &quot;doc-85e3efc9fdb0&quot;,
-      &quot;support_hash&quot;: &quot;ea1ce4e7c7bbe53f569133e5fe0a22328fd6ae21ff31ddd624504bb5de75bc79&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
       &quot;claim_id&quot;: &quot;cand-5f1c3347&quot;,
       &quot;claim_text&quot;: &quot;If evidence is insufficient, the answer should state that validated evidence is insufficient&quot;,
       &quot;claim_type&quot;: &quot;fact&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;answer&quot;,
+        &quot;evidence&quot;,
+        &quot;should&quot;
+      ],
       &quot;evidence_id&quot;: &quot;e626a26c-1513-5d95-b915-be7f7db57fc9&quot;,
       &quot;frame_id&quot;: &quot;fr-6fcd921d&quot;,
       &quot;quote&quot;: &quot;If evidence is insufficient, the answer should state that validated evidence is insufficient&quot;,
@@ -191,14 +211,33 @@ Context:
       &quot;support_status&quot;: &quot;supported&quot;
     },
     {
-      &quot;claim_id&quot;: &quot;cand-521ba585&quot;,
-      &quot;claim_text&quot;: &quot;The portfolio should show when compiled context helps and when evidence is insufficient&quot;,
+      &quot;claim_id&quot;: &quot;cand-1ede41ca&quot;,
+      &quot;claim_text&quot;: &quot;Compiled task projections must include mandatory citations when accepted evidence supports the answer&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;answer&quot;,
+        &quot;evidence&quot;,
+        &quot;when&quot;
+      ],
+      &quot;evidence_id&quot;: &quot;28d6e42c-7cea-5e56-b6b7-22edb362c915&quot;,
+      &quot;frame_id&quot;: &quot;fr-2cd5bf12&quot;,
+      &quot;quote&quot;: &quot;Compiled task projections must include mandatory citations when accepted evidence supports the answer&quot;,
+      &quot;source_id&quot;: &quot;doc-85e3efc9fdb0&quot;,
+      &quot;support_hash&quot;: &quot;ea1ce4e7c7bbe53f569133e5fe0a22328fd6ae21ff31ddd624504bb5de75bc79&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-8832d456&quot;,
+      &quot;claim_text&quot;: &quot;The corpus does not validate production support for LM Studio&quot;,
       &quot;claim_type&quot;: &quot;fact&quot;,
-      &quot;evidence_id&quot;: &quot;6da7b992-a8c5-5cac-93ce-a8f8f03f8078&quot;,
-      &quot;frame_id&quot;: &quot;fr-9eef3eb0&quot;,
-      &quot;quote&quot;: &quot;The portfolio should show when compiled context helps and when evidence is insufficient&quot;,
-      &quot;source_id&quot;: &quot;doc-d0bfc79efc32&quot;,
-      &quot;support_hash&quot;: &quot;3bb5e252491162a9696a76fb2ebf7636567a09bd91a74b100d6902b74d4ebfab&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;support&quot;
+      ],
+      &quot;evidence_id&quot;: &quot;e4465af0-43dc-50e3-a306-de4e92ce2ca2&quot;,
+      &quot;frame_id&quot;: &quot;fr-fe54949d&quot;,
+      &quot;quote&quot;: &quot;The corpus does not validate production support for LM Studio&quot;,
+      &quot;source_id&quot;: &quot;doc-13f134c69ea9&quot;,
+      &quot;support_hash&quot;: &quot;07d2a1286872e71fd92064a1a4df1272d9fb81ea19a8881c3fd02bb9f186de89&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
     }
   ],
@@ -206,25 +245,25 @@ Context:
     {
       &quot;block_id&quot;: &quot;blk-001&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-2cd5bf12&quot;,
-      &quot;tokens&quot;: 13
+      &quot;source_ref&quot;: &quot;frame://fr-6fcd921d&quot;,
+      &quot;tokens&quot;: 26
     },
     {
       &quot;block_id&quot;: &quot;blk-002&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-6fcd921d&quot;,
-      &quot;tokens&quot;: 13
+      &quot;source_ref&quot;: &quot;frame://fr-2cd5bf12&quot;,
+      &quot;tokens&quot;: 26
     },
     {
       &quot;block_id&quot;: &quot;blk-003&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-9eef3eb0&quot;,
-      &quot;tokens&quot;: 13
+      &quot;source_ref&quot;: &quot;frame://fr-fe54949d&quot;,
+      &quot;tokens&quot;: 20
     }
   ],
   &quot;mandatory_citations&quot;: [
     &quot;28d6e42c-7cea-5e56-b6b7-22edb362c915&quot;,
-    &quot;6da7b992-a8c5-5cac-93ce-a8f8f03f8078&quot;,
+    &quot;e4465af0-43dc-50e3-a306-de4e92ce2ca2&quot;,
     &quot;e626a26c-1513-5d95-b915-be7f7db57fc9&quot;
   ],
   &quot;objective&quot;: &quot;What should the system do when evidence cannot support an answer?&quot;,
@@ -249,20 +288,14 @@ Context:
   ],
   &quot;claim_cards&quot;: [
     {
-      &quot;claim_id&quot;: &quot;cand-1ede41ca&quot;,
-      &quot;claim_text&quot;: &quot;Compiled task projections must include mandatory citations when accepted evidence supports the answer&quot;,
-      &quot;claim_type&quot;: &quot;requirement&quot;,
-      &quot;evidence_id&quot;: &quot;28d6e42c-7cea-5e56-b6b7-22edb362c915&quot;,
-      &quot;frame_id&quot;: &quot;fr-2cd5bf12&quot;,
-      &quot;quote&quot;: &quot;Compiled task projections must include mandatory citations when accepted evidence supports the answer&quot;,
-      &quot;source_id&quot;: &quot;doc-85e3efc9fdb0&quot;,
-      &quot;support_hash&quot;: &quot;ea1ce4e7c7bbe53f569133e5fe0a22328fd6ae21ff31ddd624504bb5de75bc79&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
       &quot;claim_id&quot;: &quot;cand-5f1c3347&quot;,
       &quot;claim_text&quot;: &quot;If evidence is insufficient, the answer should state that validated evidence is insufficient&quot;,
       &quot;claim_type&quot;: &quot;fact&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;answer&quot;,
+        &quot;evidence&quot;,
+        &quot;should&quot;
+      ],
       &quot;evidence_id&quot;: &quot;e626a26c-1513-5d95-b915-be7f7db57fc9&quot;,
       &quot;frame_id&quot;: &quot;fr-6fcd921d&quot;,
       &quot;quote&quot;: &quot;If evidence is insufficient, the answer should state that validated evidence is insufficient&quot;,
@@ -271,17 +304,60 @@ Context:
       &quot;support_status&quot;: &quot;supported&quot;
     },
     {
-      &quot;claim_id&quot;: &quot;cand-521ba585&quot;,
-      &quot;claim_text&quot;: &quot;The portfolio should show when compiled context helps and when evidence is insufficient&quot;,
+      &quot;claim_id&quot;: &quot;cand-1ede41ca&quot;,
+      &quot;claim_text&quot;: &quot;Compiled task projections must include mandatory citations when accepted evidence supports the answer&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;answer&quot;,
+        &quot;evidence&quot;,
+        &quot;when&quot;
+      ],
+      &quot;evidence_id&quot;: &quot;28d6e42c-7cea-5e56-b6b7-22edb362c915&quot;,
+      &quot;frame_id&quot;: &quot;fr-2cd5bf12&quot;,
+      &quot;quote&quot;: &quot;Compiled task projections must include mandatory citations when accepted evidence supports the answer&quot;,
+      &quot;source_id&quot;: &quot;doc-85e3efc9fdb0&quot;,
+      &quot;support_hash&quot;: &quot;ea1ce4e7c7bbe53f569133e5fe0a22328fd6ae21ff31ddd624504bb5de75bc79&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-8832d456&quot;,
+      &quot;claim_text&quot;: &quot;The corpus does not validate production support for LM Studio&quot;,
       &quot;claim_type&quot;: &quot;fact&quot;,
-      &quot;evidence_id&quot;: &quot;6da7b992-a8c5-5cac-93ce-a8f8f03f8078&quot;,
-      &quot;frame_id&quot;: &quot;fr-9eef3eb0&quot;,
-      &quot;quote&quot;: &quot;The portfolio should show when compiled context helps and when evidence is insufficient&quot;,
-      &quot;source_id&quot;: &quot;doc-d0bfc79efc32&quot;,
-      &quot;support_hash&quot;: &quot;3bb5e252491162a9696a76fb2ebf7636567a09bd91a74b100d6902b74d4ebfab&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;support&quot;
+      ],
+      &quot;evidence_id&quot;: &quot;e4465af0-43dc-50e3-a306-de4e92ce2ca2&quot;,
+      &quot;frame_id&quot;: &quot;fr-fe54949d&quot;,
+      &quot;quote&quot;: &quot;The corpus does not validate production support for LM Studio&quot;,
+      &quot;source_id&quot;: &quot;doc-13f134c69ea9&quot;,
+      &quot;support_hash&quot;: &quot;07d2a1286872e71fd92064a1a4df1272d9fb81ea19a8881c3fd02bb9f186de89&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
     }
   ],
+  &quot;coverage_summary&quot;: {
+    &quot;covered_terms&quot;: [
+      &quot;answer&quot;,
+      &quot;evidence&quot;,
+      &quot;should&quot;,
+      &quot;support&quot;,
+      &quot;when&quot;
+    ],
+    &quot;missing_terms&quot;: [
+      &quot;cannot&quot;,
+      &quot;system&quot;,
+      &quot;what&quot;
+    ],
+    &quot;query_terms&quot;: [
+      &quot;answer&quot;,
+      &quot;cannot&quot;,
+      &quot;evidence&quot;,
+      &quot;should&quot;,
+      &quot;support&quot;,
+      &quot;system&quot;,
+      &quot;what&quot;,
+      &quot;when&quot;
+    ]
+  },
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>

@@ -67,6 +67,14 @@
       <h3>Compression</h3>
       <div class="metric">1.0</div>
     </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.36</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.316</div>
+    </div>
   </div>
 
   <h3>Prompt</h3>
@@ -89,6 +97,7 @@ Contract validation must pass before any benchmark report is accepted for public
   &quot;answer&quot;: &quot;The context does not provide specific guidance on how to handle opposite accepted frames.&quot;,
   &quot;citations&quot;: [],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -107,6 +116,14 @@ Contract validation must pass before any benchmark report is accepted for public
     <div>
       <h3>Compression</h3>
       <div class="metric">1.0</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.11</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.32225</div>
     </div>
   </div>
 
@@ -136,6 +153,7 @@ Context:
     &quot;2c7f635c-a94f-5a3b-a4ab-d11b395c80d6&quot;
   ],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -150,10 +168,18 @@ Context:
       <h3>Unsupported claim rate</h3>
       <div class="metric">0.0</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">38</div></div>
+    <div><h3>Input tokens</h3><div class="metric">42</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">1.605263</div>
+      <div class="metric">1.452381</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">0.47</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.810869</div>
     </div>
   </div>
 
@@ -172,33 +198,22 @@ Context:
       &quot;claim_id&quot;: &quot;cand-806997d9&quot;,
       &quot;claim_text&quot;: &quot;If two accepted frames assert opposite policy for the same normalized requirement, validation must surface the conflict&quot;,
       &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;accepted&quot;,
+        &quot;frames&quot;,
+        &quot;opposite&quot;
+      ],
       &quot;evidence_id&quot;: &quot;713f95ca-2582-5522-8107-099109ec143e&quot;,
       &quot;frame_id&quot;: &quot;fr-81391e22&quot;,
       &quot;quote&quot;: &quot;If two accepted frames assert opposite policy for the same normalized requirement, validation must surface the conflict&quot;,
+      &quot;secondary_quote&quot;: {
+        &quot;evidence_id&quot;: &quot;d53b6a5f-e98e-553d-be00-e09a226954ce&quot;,
+        &quot;quote&quot;: &quot;Canonical compilation must preserve provenance for accepted frames&quot;,
+        &quot;source_id&quot;: &quot;doc-85e3efc9fdb0&quot;,
+        &quot;support_hash&quot;: &quot;950142adfb78032534dd0fd489ea685ec2875c3f0a2d61dc7d59164a1f3ba90d&quot;
+      },
       &quot;source_id&quot;: &quot;doc-b0d70b9f39a5&quot;,
       &quot;support_hash&quot;: &quot;45e1ba4dd93875430c988207c0720f338cb1d089cd870de724dcd4824f38c546&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-b83c199c&quot;,
-      &quot;claim_text&quot;: &quot;Canonical compilation must preserve provenance for accepted frames&quot;,
-      &quot;claim_type&quot;: &quot;requirement&quot;,
-      &quot;evidence_id&quot;: &quot;d53b6a5f-e98e-553d-be00-e09a226954ce&quot;,
-      &quot;frame_id&quot;: &quot;fr-7846f5e9&quot;,
-      &quot;quote&quot;: &quot;Canonical compilation must preserve provenance for accepted frames&quot;,
-      &quot;source_id&quot;: &quot;doc-85e3efc9fdb0&quot;,
-      &quot;support_hash&quot;: &quot;950142adfb78032534dd0fd489ea685ec2875c3f0a2d61dc7d59164a1f3ba90d&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-e835c57c&quot;,
-      &quot;claim_text&quot;: &quot;A CompilationBundle with frames that lack provenance support must fail the contractual guard&quot;,
-      &quot;claim_type&quot;: &quot;requirement&quot;,
-      &quot;evidence_id&quot;: &quot;26cfad64-d184-586e-bd8c-08b3efb74cc5&quot;,
-      &quot;frame_id&quot;: &quot;fr-d05b1f37&quot;,
-      &quot;quote&quot;: &quot;A CompilationBundle with frames that lack provenance support must fail the contractual guard&quot;,
-      &quot;source_id&quot;: &quot;doc-3b0c8101be96&quot;,
-      &quot;support_hash&quot;: &quot;026426431d534cb098bcba30cf5ec54424259ddb8b187866f3c7c3343be3a28e&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
     }
   ],
@@ -207,23 +222,10 @@ Context:
       &quot;block_id&quot;: &quot;blk-001&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
       &quot;source_ref&quot;: &quot;frame://fr-81391e22&quot;,
-      &quot;tokens&quot;: 17
-    },
-    {
-      &quot;block_id&quot;: &quot;blk-002&quot;,
-      &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-7846f5e9&quot;,
-      &quot;tokens&quot;: 8
-    },
-    {
-      &quot;block_id&quot;: &quot;blk-003&quot;,
-      &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-d05b1f37&quot;,
-      &quot;tokens&quot;: 13
+      &quot;tokens&quot;: 42
     }
   ],
   &quot;mandatory_citations&quot;: [
-    &quot;26cfad64-d184-586e-bd8c-08b3efb74cc5&quot;,
     &quot;713f95ca-2582-5522-8107-099109ec143e&quot;,
     &quot;d53b6a5f-e98e-553d-be00-e09a226954ce&quot;
   ],
@@ -252,36 +254,45 @@ Context:
       &quot;claim_id&quot;: &quot;cand-806997d9&quot;,
       &quot;claim_text&quot;: &quot;If two accepted frames assert opposite policy for the same normalized requirement, validation must surface the conflict&quot;,
       &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;accepted&quot;,
+        &quot;frames&quot;,
+        &quot;opposite&quot;
+      ],
       &quot;evidence_id&quot;: &quot;713f95ca-2582-5522-8107-099109ec143e&quot;,
       &quot;frame_id&quot;: &quot;fr-81391e22&quot;,
       &quot;quote&quot;: &quot;If two accepted frames assert opposite policy for the same normalized requirement, validation must surface the conflict&quot;,
+      &quot;secondary_quote&quot;: {
+        &quot;evidence_id&quot;: &quot;d53b6a5f-e98e-553d-be00-e09a226954ce&quot;,
+        &quot;quote&quot;: &quot;Canonical compilation must preserve provenance for accepted frames&quot;,
+        &quot;source_id&quot;: &quot;doc-85e3efc9fdb0&quot;,
+        &quot;support_hash&quot;: &quot;950142adfb78032534dd0fd489ea685ec2875c3f0a2d61dc7d59164a1f3ba90d&quot;
+      },
       &quot;source_id&quot;: &quot;doc-b0d70b9f39a5&quot;,
       &quot;support_hash&quot;: &quot;45e1ba4dd93875430c988207c0720f338cb1d089cd870de724dcd4824f38c546&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-b83c199c&quot;,
-      &quot;claim_text&quot;: &quot;Canonical compilation must preserve provenance for accepted frames&quot;,
-      &quot;claim_type&quot;: &quot;requirement&quot;,
-      &quot;evidence_id&quot;: &quot;d53b6a5f-e98e-553d-be00-e09a226954ce&quot;,
-      &quot;frame_id&quot;: &quot;fr-7846f5e9&quot;,
-      &quot;quote&quot;: &quot;Canonical compilation must preserve provenance for accepted frames&quot;,
-      &quot;source_id&quot;: &quot;doc-85e3efc9fdb0&quot;,
-      &quot;support_hash&quot;: &quot;950142adfb78032534dd0fd489ea685ec2875c3f0a2d61dc7d59164a1f3ba90d&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-e835c57c&quot;,
-      &quot;claim_text&quot;: &quot;A CompilationBundle with frames that lack provenance support must fail the contractual guard&quot;,
-      &quot;claim_type&quot;: &quot;requirement&quot;,
-      &quot;evidence_id&quot;: &quot;26cfad64-d184-586e-bd8c-08b3efb74cc5&quot;,
-      &quot;frame_id&quot;: &quot;fr-d05b1f37&quot;,
-      &quot;quote&quot;: &quot;A CompilationBundle with frames that lack provenance support must fail the contractual guard&quot;,
-      &quot;source_id&quot;: &quot;doc-3b0c8101be96&quot;,
-      &quot;support_hash&quot;: &quot;026426431d534cb098bcba30cf5ec54424259ddb8b187866f3c7c3343be3a28e&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
     }
   ],
+  &quot;coverage_summary&quot;: {
+    &quot;covered_terms&quot;: [
+      &quot;accepted&quot;,
+      &quot;frames&quot;,
+      &quot;opposite&quot;
+    ],
+    &quot;missing_terms&quot;: [
+      &quot;handled&quot;,
+      &quot;how&quot;,
+      &quot;should&quot;
+    ],
+    &quot;query_terms&quot;: [
+      &quot;accepted&quot;,
+      &quot;frames&quot;,
+      &quot;handled&quot;,
+      &quot;how&quot;,
+      &quot;opposite&quot;,
+      &quot;should&quot;
+    ]
+  },
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>

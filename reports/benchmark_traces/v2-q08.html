@@ -67,6 +67,14 @@
       <h3>Compression</h3>
       <div class="metric">1.0</div>
     </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.31</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.31725</div>
+    </div>
   </div>
 
   <h3>Prompt</h3>
@@ -89,6 +97,7 @@ LM Studio support is deferred and must not be described as a validated benchmark
   &quot;answer&quot;: &quot;The provided context does not explicitly state which artifacts prove that benchmark numbers came from validated GSP packets and not only a prompt wrapper.&quot;,
   &quot;citations&quot;: [],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -107,6 +116,14 @@ LM Studio support is deferred and must not be described as a validated benchmark
     <div>
       <h3>Compression</h3>
       <div class="metric">1.0</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.06</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.3235</div>
     </div>
   </div>
 
@@ -136,6 +153,7 @@ Context:
     &quot;9579e9c3-ca0b-5ae7-b068-20e5da8d8d98&quot;
   ],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -150,10 +168,18 @@ Context:
       <h3>Unsupported claim rate</h3>
       <div class="metric">1.0</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">34</div></div>
+    <div><h3>Input tokens</h3><div class="metric">68</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">1.647059</div>
+      <div class="metric">0.823529</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">0.73</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.322926</div>
     </div>
   </div>
 
@@ -169,20 +195,14 @@ Context:
 {
   &quot;claim_cards&quot;: [
     {
-      &quot;claim_id&quot;: &quot;cand-e740481b&quot;,
-      &quot;claim_text&quot;: &quot;LM Studio support is deferred and must not be described as a validated benchmark provider&quot;,
-      &quot;claim_type&quot;: &quot;negative_constraint&quot;,
-      &quot;evidence_id&quot;: &quot;9579e9c3-ca0b-5ae7-b068-20e5da8d8d98&quot;,
-      &quot;frame_id&quot;: &quot;fr-8ba65b2e&quot;,
-      &quot;quote&quot;: &quot;LM Studio support is deferred and must not be described as a validated benchmark provider&quot;,
-      &quot;source_id&quot;: &quot;doc-ee14ff2603a1&quot;,
-      &quot;support_hash&quot;: &quot;72f90f7c6b26c4df532957544511c930514078efdf069d08d214ab9cce52a743&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
       &quot;claim_id&quot;: &quot;cand-88564b46&quot;,
       &quot;claim_text&quot;: &quot;Semantic Compilation is not a prompt wrapper around a larger model&quot;,
       &quot;claim_type&quot;: &quot;model_config&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;not&quot;,
+        &quot;prompt&quot;,
+        &quot;wrapper&quot;
+      ],
       &quot;evidence_id&quot;: &quot;33042097-c931-5013-9b37-6c8480fba7db&quot;,
       &quot;frame_id&quot;: &quot;fr-93ecad69&quot;,
       &quot;quote&quot;: &quot;Semantic Compilation is not a prompt wrapper around a larger model&quot;,
@@ -191,9 +211,29 @@ Context:
       &quot;support_status&quot;: &quot;supported&quot;
     },
     {
+      &quot;claim_id&quot;: &quot;cand-e740481b&quot;,
+      &quot;claim_text&quot;: &quot;LM Studio support is deferred and must not be described as a validated benchmark provider&quot;,
+      &quot;claim_type&quot;: &quot;negative_constraint&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;benchmark&quot;,
+        &quot;not&quot;,
+        &quot;validated&quot;
+      ],
+      &quot;evidence_id&quot;: &quot;9579e9c3-ca0b-5ae7-b068-20e5da8d8d98&quot;,
+      &quot;frame_id&quot;: &quot;fr-8ba65b2e&quot;,
+      &quot;quote&quot;: &quot;LM Studio support is deferred and must not be described as a validated benchmark provider&quot;,
+      &quot;source_id&quot;: &quot;doc-ee14ff2603a1&quot;,
+      &quot;support_hash&quot;: &quot;72f90f7c6b26c4df532957544511c930514078efdf069d08d214ab9cce52a743&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
       &quot;claim_id&quot;: &quot;cand-442f8bc3&quot;,
       &quot;claim_text&quot;: &quot;TaskProjectionBundle mandatory citations must come from validated evidence&quot;,
       &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;from&quot;,
+        &quot;validated&quot;
+      ],
       &quot;evidence_id&quot;: &quot;f116c98d-e5ca-5293-bda7-86c2ed5487f4&quot;,
       &quot;frame_id&quot;: &quot;fr-bfce81e2&quot;,
       &quot;quote&quot;: &quot;TaskProjectionBundle mandatory citations must come from validated evidence&quot;,
@@ -206,20 +246,20 @@ Context:
     {
       &quot;block_id&quot;: &quot;blk-001&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-8ba65b2e&quot;,
-      &quot;tokens&quot;: 15
+      &quot;source_ref&quot;: &quot;frame://fr-93ecad69&quot;,
+      &quot;tokens&quot;: 22
     },
     {
       &quot;block_id&quot;: &quot;blk-002&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-93ecad69&quot;,
-      &quot;tokens&quot;: 11
+      &quot;source_ref&quot;: &quot;frame://fr-8ba65b2e&quot;,
+      &quot;tokens&quot;: 30
     },
     {
       &quot;block_id&quot;: &quot;blk-003&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
       &quot;source_ref&quot;: &quot;frame://fr-bfce81e2&quot;,
-      &quot;tokens&quot;: 8
+      &quot;tokens&quot;: 16
     }
   ],
   &quot;mandatory_citations&quot;: [
@@ -243,28 +283,20 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;The claim that benchmark numbers came from validated GSP packets and not only a prompt wrapper is supported by the evidence provided in mandatory citations. &quot;,
+  &quot;answer&quot;: &quot;The claim that benchmark numbers came from validated GSP packets and not only a prompt wrapper is supported by the evidence provided in the TaskProjectionBundle mandatory citations. Specifically, evidence ID &#x27;f116c98d-e5ca-5293-bda7-86c2ed5487f4&#x27; states that TaskProjectionBundle mandatory citations must come from validated evidence.&quot;,
   &quot;citations&quot;: [
-    &quot;33042097-c931-5013-9b37-6c8480fba7db&quot;,
-    &quot;9579e9c3-ca0b-5ae7-b068-20e5da8d8d98&quot;,
     &quot;f116c98d-e5ca-5293-bda7-86c2ed5487f4&quot;
   ],
   &quot;claim_cards&quot;: [
     {
-      &quot;claim_id&quot;: &quot;cand-e740481b&quot;,
-      &quot;claim_text&quot;: &quot;LM Studio support is deferred and must not be described as a validated benchmark provider&quot;,
-      &quot;claim_type&quot;: &quot;negative_constraint&quot;,
-      &quot;evidence_id&quot;: &quot;9579e9c3-ca0b-5ae7-b068-20e5da8d8d98&quot;,
-      &quot;frame_id&quot;: &quot;fr-8ba65b2e&quot;,
-      &quot;quote&quot;: &quot;LM Studio support is deferred and must not be described as a validated benchmark provider&quot;,
-      &quot;source_id&quot;: &quot;doc-ee14ff2603a1&quot;,
-      &quot;support_hash&quot;: &quot;72f90f7c6b26c4df532957544511c930514078efdf069d08d214ab9cce52a743&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
       &quot;claim_id&quot;: &quot;cand-88564b46&quot;,
       &quot;claim_text&quot;: &quot;Semantic Compilation is not a prompt wrapper around a larger model&quot;,
       &quot;claim_type&quot;: &quot;model_config&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;not&quot;,
+        &quot;prompt&quot;,
+        &quot;wrapper&quot;
+      ],
       &quot;evidence_id&quot;: &quot;33042097-c931-5013-9b37-6c8480fba7db&quot;,
       &quot;frame_id&quot;: &quot;fr-93ecad69&quot;,
       &quot;quote&quot;: &quot;Semantic Compilation is not a prompt wrapper around a larger model&quot;,
@@ -273,9 +305,29 @@ Context:
       &quot;support_status&quot;: &quot;supported&quot;
     },
     {
+      &quot;claim_id&quot;: &quot;cand-e740481b&quot;,
+      &quot;claim_text&quot;: &quot;LM Studio support is deferred and must not be described as a validated benchmark provider&quot;,
+      &quot;claim_type&quot;: &quot;negative_constraint&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;benchmark&quot;,
+        &quot;not&quot;,
+        &quot;validated&quot;
+      ],
+      &quot;evidence_id&quot;: &quot;9579e9c3-ca0b-5ae7-b068-20e5da8d8d98&quot;,
+      &quot;frame_id&quot;: &quot;fr-8ba65b2e&quot;,
+      &quot;quote&quot;: &quot;LM Studio support is deferred and must not be described as a validated benchmark provider&quot;,
+      &quot;source_id&quot;: &quot;doc-ee14ff2603a1&quot;,
+      &quot;support_hash&quot;: &quot;72f90f7c6b26c4df532957544511c930514078efdf069d08d214ab9cce52a743&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
       &quot;claim_id&quot;: &quot;cand-442f8bc3&quot;,
       &quot;claim_text&quot;: &quot;TaskProjectionBundle mandatory citations must come from validated evidence&quot;,
       &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;from&quot;,
+        &quot;validated&quot;
+      ],
       &quot;evidence_id&quot;: &quot;f116c98d-e5ca-5293-bda7-86c2ed5487f4&quot;,
       &quot;frame_id&quot;: &quot;fr-bfce81e2&quot;,
       &quot;quote&quot;: &quot;TaskProjectionBundle mandatory citations must come from validated evidence&quot;,
@@ -284,6 +336,44 @@ Context:
       &quot;support_status&quot;: &quot;supported&quot;
     }
   ],
+  &quot;coverage_summary&quot;: {
+    &quot;covered_terms&quot;: [
+      &quot;benchmark&quot;,
+      &quot;from&quot;,
+      &quot;not&quot;,
+      &quot;prompt&quot;,
+      &quot;validated&quot;,
+      &quot;wrapper&quot;
+    ],
+    &quot;missing_terms&quot;: [
+      &quot;artifacts&quot;,
+      &quot;came&quot;,
+      &quot;gsp&quot;,
+      &quot;numbers&quot;,
+      &quot;only&quot;,
+      &quot;packets&quot;,
+      &quot;prove&quot;,
+      &quot;that&quot;,
+      &quot;which&quot;
+    ],
+    &quot;query_terms&quot;: [
+      &quot;artifacts&quot;,
+      &quot;benchmark&quot;,
+      &quot;came&quot;,
+      &quot;from&quot;,
+      &quot;gsp&quot;,
+      &quot;not&quot;,
+      &quot;numbers&quot;,
+      &quot;only&quot;,
+      &quot;packets&quot;,
+      &quot;prompt&quot;,
+      &quot;prove&quot;,
+      &quot;that&quot;,
+      &quot;validated&quot;,
+      &quot;which&quot;,
+      &quot;wrapper&quot;
+    ]
+  },
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>

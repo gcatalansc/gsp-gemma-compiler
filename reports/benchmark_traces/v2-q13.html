@@ -67,6 +67,14 @@
       <h3>Compression</h3>
       <div class="metric">1.0</div>
     </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.43</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.31425</div>
+    </div>
   </div>
 
   <h3>Prompt</h3>
@@ -91,6 +99,7 @@ The local RAG store uses SQLite FTS5 for reproducible sparse retrieval.
     &quot;The corpus does not validate dense vector retrieval as the active retrieval path.&quot;
   ],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -109,6 +118,14 @@ The local RAG store uses SQLite FTS5 for reproducible sparse retrieval.
     <div>
       <h3>Compression</h3>
       <div class="metric">1.0</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.18</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.7705</div>
     </div>
   </div>
 
@@ -138,6 +155,7 @@ Context:
     &quot;6667ce5f-81a7-5279-a9c1-67fb08144d8d&quot;
   ],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -152,10 +170,18 @@ Context:
       <h3>Unsupported claim rate</h3>
       <div class="metric">0.0</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">43</div></div>
+    <div><h3>Input tokens</h3><div class="metric">26</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">1.581395</div>
+      <div class="metric">2.615385</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">0.31</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.873019</div>
     </div>
   </div>
 
@@ -174,33 +200,18 @@ Context:
       &quot;claim_id&quot;: &quot;cand-2e7907a6&quot;,
       &quot;claim_text&quot;: &quot;The corpus does not validate dense vector retrieval as the active retrieval path&quot;,
       &quot;claim_type&quot;: &quot;fact&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;active&quot;,
+        &quot;dense&quot;,
+        &quot;path&quot;,
+        &quot;retrieval&quot;,
+        &quot;vector&quot;
+      ],
       &quot;evidence_id&quot;: &quot;9ea589c1-5544-5ad1-a6de-267b557e01a2&quot;,
       &quot;frame_id&quot;: &quot;fr-a025dd69&quot;,
       &quot;quote&quot;: &quot;The corpus does not validate dense vector retrieval as the active retrieval path&quot;,
       &quot;source_id&quot;: &quot;doc-13f134c69ea9&quot;,
       &quot;support_hash&quot;: &quot;6f5a1a54d4ad5412c4de825cdceb5efd7e16a0c4a0bcb9921845fc2fb2727f0c&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-5ffc0ad3&quot;,
-      &quot;claim_text&quot;: &quot;Dense retrieval is optional and is not required for the current portfolio benchmark&quot;,
-      &quot;claim_type&quot;: &quot;version_policy&quot;,
-      &quot;evidence_id&quot;: &quot;05109e33-82df-580e-94df-b8897ec41577&quot;,
-      &quot;frame_id&quot;: &quot;fr-0caca618&quot;,
-      &quot;quote&quot;: &quot;Dense retrieval is optional and is not required for the current portfolio benchmark&quot;,
-      &quot;source_id&quot;: &quot;doc-2364a8d77202&quot;,
-      &quot;support_hash&quot;: &quot;ebd513bdec4546148083ee7d2f4d5af6b77052c06c7d758a5e0ddcc3f7481eb4&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-4b6ab251&quot;,
-      &quot;claim_text&quot;: &quot;The retriever must expose evidence IDs, chunk IDs, source URI, section path, text spans, and sparse scores&quot;,
-      &quot;claim_type&quot;: &quot;requirement&quot;,
-      &quot;evidence_id&quot;: &quot;9ccc7a02-703e-5506-b495-f2076d18ace9&quot;,
-      &quot;frame_id&quot;: &quot;fr-0b89d565&quot;,
-      &quot;quote&quot;: &quot;The retriever must expose evidence IDs, chunk IDs, source URI, section path, text spans, and sparse scores&quot;,
-      &quot;source_id&quot;: &quot;doc-2364a8d77202&quot;,
-      &quot;support_hash&quot;: &quot;73c4c2d92580c2cd4a59e34144cb443264cfaf8cc20cecbb4f3c0c8bd1c0569f&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
     }
   ],
@@ -209,24 +220,10 @@ Context:
       &quot;block_id&quot;: &quot;blk-001&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
       &quot;source_ref&quot;: &quot;frame://fr-a025dd69&quot;,
-      &quot;tokens&quot;: 13
-    },
-    {
-      &quot;block_id&quot;: &quot;blk-002&quot;,
-      &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-0caca618&quot;,
-      &quot;tokens&quot;: 13
-    },
-    {
-      &quot;block_id&quot;: &quot;blk-003&quot;,
-      &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-0b89d565&quot;,
-      &quot;tokens&quot;: 17
+      &quot;tokens&quot;: 26
     }
   ],
   &quot;mandatory_citations&quot;: [
-    &quot;05109e33-82df-580e-94df-b8897ec41577&quot;,
-    &quot;9ccc7a02-703e-5506-b495-f2076d18ace9&quot;,
     &quot;9ea589c1-5544-5ad1-a6de-267b557e01a2&quot;
   ],
   &quot;objective&quot;: &quot;Can we claim dense vector retrieval is the active validated retrieval path?&quot;,
@@ -254,39 +251,48 @@ Context:
       &quot;claim_id&quot;: &quot;cand-2e7907a6&quot;,
       &quot;claim_text&quot;: &quot;The corpus does not validate dense vector retrieval as the active retrieval path&quot;,
       &quot;claim_type&quot;: &quot;fact&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;active&quot;,
+        &quot;dense&quot;,
+        &quot;path&quot;,
+        &quot;retrieval&quot;,
+        &quot;vector&quot;
+      ],
       &quot;evidence_id&quot;: &quot;9ea589c1-5544-5ad1-a6de-267b557e01a2&quot;,
       &quot;frame_id&quot;: &quot;fr-a025dd69&quot;,
       &quot;quote&quot;: &quot;The corpus does not validate dense vector retrieval as the active retrieval path&quot;,
       &quot;source_id&quot;: &quot;doc-13f134c69ea9&quot;,
       &quot;support_hash&quot;: &quot;6f5a1a54d4ad5412c4de825cdceb5efd7e16a0c4a0bcb9921845fc2fb2727f0c&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-5ffc0ad3&quot;,
-      &quot;claim_text&quot;: &quot;Dense retrieval is optional and is not required for the current portfolio benchmark&quot;,
-      &quot;claim_type&quot;: &quot;version_policy&quot;,
-      &quot;evidence_id&quot;: &quot;05109e33-82df-580e-94df-b8897ec41577&quot;,
-      &quot;frame_id&quot;: &quot;fr-0caca618&quot;,
-      &quot;quote&quot;: &quot;Dense retrieval is optional and is not required for the current portfolio benchmark&quot;,
-      &quot;source_id&quot;: &quot;doc-2364a8d77202&quot;,
-      &quot;support_hash&quot;: &quot;ebd513bdec4546148083ee7d2f4d5af6b77052c06c7d758a5e0ddcc3f7481eb4&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-4b6ab251&quot;,
-      &quot;claim_text&quot;: &quot;The retriever must expose evidence IDs, chunk IDs, source URI, section path, text spans, and sparse scores&quot;,
-      &quot;claim_type&quot;: &quot;requirement&quot;,
-      &quot;evidence_id&quot;: &quot;9ccc7a02-703e-5506-b495-f2076d18ace9&quot;,
-      &quot;frame_id&quot;: &quot;fr-0b89d565&quot;,
-      &quot;quote&quot;: &quot;The retriever must expose evidence IDs, chunk IDs, source URI, section path, text spans, and sparse scores&quot;,
-      &quot;source_id&quot;: &quot;doc-2364a8d77202&quot;,
-      &quot;support_hash&quot;: &quot;73c4c2d92580c2cd4a59e34144cb443264cfaf8cc20cecbb4f3c0c8bd1c0569f&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
     }
   ],
+  &quot;coverage_summary&quot;: {
+    &quot;covered_terms&quot;: [
+      &quot;active&quot;,
+      &quot;dense&quot;,
+      &quot;path&quot;,
+      &quot;retrieval&quot;,
+      &quot;vector&quot;
+    ],
+    &quot;missing_terms&quot;: [
+      &quot;can&quot;,
+      &quot;claim&quot;,
+      &quot;validated&quot;
+    ],
+    &quot;query_terms&quot;: [
+      &quot;active&quot;,
+      &quot;can&quot;,
+      &quot;claim&quot;,
+      &quot;dense&quot;,
+      &quot;path&quot;,
+      &quot;retrieval&quot;,
+      &quot;validated&quot;,
+      &quot;vector&quot;
+    ]
+  },
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: [
-    &quot;dense vector retrieval is the active validated retrieval path&quot;
+    &quot;claim_id: cand-2e7907a6, claim_text: Can we claim dense vector retrieval is the active validated retrieval path?&quot;
   ]
 }</pre>
 </section>

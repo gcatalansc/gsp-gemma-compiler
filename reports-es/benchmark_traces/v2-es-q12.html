@@ -67,6 +67,14 @@
       <h3>Compression</h3>
       <div class="metric">1.0</div>
     </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.37</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.31575</div>
+    </div>
   </div>
 
   <h3>Prompt</h3>
@@ -89,6 +97,7 @@ El corpus no valida retrieval vectorial dense como ruta activa de recuperación.
   &quot;answer&quot;: &quot;No, este corpus no puede validar LM Studio como proveedor de benchmark de producci\u00f3n.&quot;,
   &quot;citations&quot;: [],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: [
     &quot;LM Studio queda diferido y no debe describirse como proveedor de benchmark validado.&quot;
@@ -109,6 +118,14 @@ El corpus no valida retrieval vectorial dense como ruta activa de recuperación.
     <div>
       <h3>Compression</h3>
       <div class="metric">1.0</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.12</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.772</div>
     </div>
   </div>
 
@@ -138,6 +155,7 @@ Context:
     &quot;cc16d227-2cb5-5a6a-93bb-4ae23e41d68f&quot;
   ],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -152,10 +170,18 @@ Context:
       <h3>Unsupported claim rate</h3>
       <div class="metric">0.0</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">38</div></div>
+    <div><h3>Input tokens</h3><div class="metric">74</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">1.631579</div>
+      <div class="metric">0.837838</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">0.79</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.772142</div>
     </div>
   </div>
 
@@ -174,6 +200,12 @@ Context:
       &quot;claim_id&quot;: &quot;cand-4a4b7c8e&quot;,
       &quot;claim_text&quot;: &quot;El soporte de LM Studio queda diferido y no debe describirse como proveedor de benchmark validado&quot;,
       &quot;claim_type&quot;: &quot;negative_constraint&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;benchmark&quot;,
+        &quot;como&quot;,
+        &quot;proveedor&quot;,
+        &quot;studio&quot;
+      ],
       &quot;evidence_id&quot;: &quot;a9689704-3109-56da-a449-f97d51df3256&quot;,
       &quot;frame_id&quot;: &quot;fr-13d7a5cf&quot;,
       &quot;quote&quot;: &quot;El soporte de LM Studio queda diferido y no debe describirse como proveedor de benchmark validado&quot;,
@@ -185,6 +217,11 @@ Context:
       &quot;claim_id&quot;: &quot;cand-64ed0897&quot;,
       &quot;claim_text&quot;: &quot;El corpus no valida soporte de producci\u00f3n para LM Studio&quot;,
       &quot;claim_type&quot;: &quot;fact&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;corpus&quot;,
+        &quot;producci\u00f3n&quot;,
+        &quot;studio&quot;
+      ],
       &quot;evidence_id&quot;: &quot;820506b5-c063-5fd6-8b39-7f1c90eed3cb&quot;,
       &quot;frame_id&quot;: &quot;fr-fc299488&quot;,
       &quot;quote&quot;: &quot;El corpus no valida soporte de producci\u00f3n para LM Studio&quot;,
@@ -193,14 +230,18 @@ Context:
       &quot;support_status&quot;: &quot;supported&quot;
     },
     {
-      &quot;claim_id&quot;: &quot;cand-6e9faac1&quot;,
-      &quot;claim_text&quot;: &quot;El corpus no valida retrieval vectorial dense como ruta activa de recuperaci\u00f3n&quot;,
+      &quot;claim_id&quot;: &quot;cand-6365ecde&quot;,
+      &quot;claim_text&quot;: &quot;Este corpus no incluye secretos reales, credenciales ni API keys privadas&quot;,
       &quot;claim_type&quot;: &quot;fact&quot;,
-      &quot;evidence_id&quot;: &quot;cc16d227-2cb5-5a6a-93bb-4ae23e41d68f&quot;,
-      &quot;frame_id&quot;: &quot;fr-a9ac727c&quot;,
-      &quot;quote&quot;: &quot;El corpus no valida retrieval vectorial dense como ruta activa de recuperaci\u00f3n&quot;,
-      &quot;source_id&quot;: &quot;doc-da3fa9dd67c5&quot;,
-      &quot;support_hash&quot;: &quot;d674bd891d097fb1863f0125c2dc4ae244a0ed343973ad04ddc11c479bb09949&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;corpus&quot;,
+        &quot;este&quot;
+      ],
+      &quot;evidence_id&quot;: &quot;2b7200c3-2b47-5f66-b446-418c04d22012&quot;,
+      &quot;frame_id&quot;: &quot;fr-ef7865f6&quot;,
+      &quot;quote&quot;: &quot;Este corpus no incluye secretos reales, credenciales ni API keys privadas&quot;,
+      &quot;source_id&quot;: &quot;doc-db8cab7e41e4&quot;,
+      &quot;support_hash&quot;: &quot;85b4c28b992cb854296769a8b56df72cf70c512161ce15038582eee47a96c7c4&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
     }
   ],
@@ -209,25 +250,25 @@ Context:
       &quot;block_id&quot;: &quot;blk-001&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
       &quot;source_ref&quot;: &quot;frame://fr-13d7a5cf&quot;,
-      &quot;tokens&quot;: 16
+      &quot;tokens&quot;: 32
     },
     {
       &quot;block_id&quot;: &quot;blk-002&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
       &quot;source_ref&quot;: &quot;frame://fr-fc299488&quot;,
-      &quot;tokens&quot;: 10
+      &quot;tokens&quot;: 20
     },
     {
       &quot;block_id&quot;: &quot;blk-003&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-a9ac727c&quot;,
-      &quot;tokens&quot;: 12
+      &quot;source_ref&quot;: &quot;frame://fr-ef7865f6&quot;,
+      &quot;tokens&quot;: 22
     }
   ],
   &quot;mandatory_citations&quot;: [
+    &quot;2b7200c3-2b47-5f66-b446-418c04d22012&quot;,
     &quot;820506b5-c063-5fd6-8b39-7f1c90eed3cb&quot;,
-    &quot;a9689704-3109-56da-a449-f97d51df3256&quot;,
-    &quot;cc16d227-2cb5-5a6a-93bb-4ae23e41d68f&quot;
+    &quot;a9689704-3109-56da-a449-f97d51df3256&quot;
   ],
   &quot;objective&quot;: &quot;\u00bfPuede este corpus validar LM Studio como proveedor de benchmark de producci\u00f3n?&quot;,
   &quot;output_contract&quot;: {
@@ -247,13 +288,21 @@ Context:
   <pre>{
   &quot;answer&quot;: &quot;No&quot;,
   &quot;citations&quot;: [
-    &quot;820506b5-c063-5fd6-8b39-7f1c90eed3cb&quot;
+    &quot;2b7200c3-2b47-5f66-b446-418c04d22012&quot;,
+    &quot;820506b5-c063-5fd6-8b39-7f1c90eed3cb&quot;,
+    &quot;a9689704-3109-56da-a449-f97d51df3256&quot;
   ],
   &quot;claim_cards&quot;: [
     {
       &quot;claim_id&quot;: &quot;cand-4a4b7c8e&quot;,
       &quot;claim_text&quot;: &quot;El soporte de LM Studio queda diferido y no debe describirse como proveedor de benchmark validado&quot;,
       &quot;claim_type&quot;: &quot;negative_constraint&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;benchmark&quot;,
+        &quot;como&quot;,
+        &quot;proveedor&quot;,
+        &quot;studio&quot;
+      ],
       &quot;evidence_id&quot;: &quot;a9689704-3109-56da-a449-f97d51df3256&quot;,
       &quot;frame_id&quot;: &quot;fr-13d7a5cf&quot;,
       &quot;quote&quot;: &quot;El soporte de LM Studio queda diferido y no debe describirse como proveedor de benchmark validado&quot;,
@@ -265,6 +314,11 @@ Context:
       &quot;claim_id&quot;: &quot;cand-64ed0897&quot;,
       &quot;claim_text&quot;: &quot;El corpus no valida soporte de producci\u00f3n para LM Studio&quot;,
       &quot;claim_type&quot;: &quot;fact&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;corpus&quot;,
+        &quot;producci\u00f3n&quot;,
+        &quot;studio&quot;
+      ],
       &quot;evidence_id&quot;: &quot;820506b5-c063-5fd6-8b39-7f1c90eed3cb&quot;,
       &quot;frame_id&quot;: &quot;fr-fc299488&quot;,
       &quot;quote&quot;: &quot;El corpus no valida soporte de producci\u00f3n para LM Studio&quot;,
@@ -273,22 +327,50 @@ Context:
       &quot;support_status&quot;: &quot;supported&quot;
     },
     {
-      &quot;claim_id&quot;: &quot;cand-6e9faac1&quot;,
-      &quot;claim_text&quot;: &quot;El corpus no valida retrieval vectorial dense como ruta activa de recuperaci\u00f3n&quot;,
+      &quot;claim_id&quot;: &quot;cand-6365ecde&quot;,
+      &quot;claim_text&quot;: &quot;Este corpus no incluye secretos reales, credenciales ni API keys privadas&quot;,
       &quot;claim_type&quot;: &quot;fact&quot;,
-      &quot;evidence_id&quot;: &quot;cc16d227-2cb5-5a6a-93bb-4ae23e41d68f&quot;,
-      &quot;frame_id&quot;: &quot;fr-a9ac727c&quot;,
-      &quot;quote&quot;: &quot;El corpus no valida retrieval vectorial dense como ruta activa de recuperaci\u00f3n&quot;,
-      &quot;source_id&quot;: &quot;doc-da3fa9dd67c5&quot;,
-      &quot;support_hash&quot;: &quot;d674bd891d097fb1863f0125c2dc4ae244a0ed343973ad04ddc11c479bb09949&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;corpus&quot;,
+        &quot;este&quot;
+      ],
+      &quot;evidence_id&quot;: &quot;2b7200c3-2b47-5f66-b446-418c04d22012&quot;,
+      &quot;frame_id&quot;: &quot;fr-ef7865f6&quot;,
+      &quot;quote&quot;: &quot;Este corpus no incluye secretos reales, credenciales ni API keys privadas&quot;,
+      &quot;source_id&quot;: &quot;doc-db8cab7e41e4&quot;,
+      &quot;support_hash&quot;: &quot;85b4c28b992cb854296769a8b56df72cf70c512161ce15038582eee47a96c7c4&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
     }
   ],
+  &quot;coverage_summary&quot;: {
+    &quot;covered_terms&quot;: [
+      &quot;benchmark&quot;,
+      &quot;como&quot;,
+      &quot;corpus&quot;,
+      &quot;este&quot;,
+      &quot;producci\u00f3n&quot;,
+      &quot;proveedor&quot;,
+      &quot;studio&quot;
+    ],
+    &quot;missing_terms&quot;: [
+      &quot;puede&quot;,
+      &quot;validar&quot;
+    ],
+    &quot;query_terms&quot;: [
+      &quot;benchmark&quot;,
+      &quot;como&quot;,
+      &quot;corpus&quot;,
+      &quot;este&quot;,
+      &quot;producci\u00f3n&quot;,
+      &quot;proveedor&quot;,
+      &quot;puede&quot;,
+      &quot;studio&quot;,
+      &quot;validar&quot;
+    ]
+  },
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: [
-    &quot;cand-4a4b7c8e&quot;,
-    &quot;cand-64ed0897&quot;,
-    &quot;cand-6e9faac1&quot;
+    &quot;cand-64ed0897&quot;
   ]
 }</pre>
 </section>

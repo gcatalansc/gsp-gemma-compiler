@@ -67,6 +67,14 @@
       <h3>Compression</h3>
       <div class="metric">1.0</div>
     </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.53</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.31175</div>
+    </div>
   </div>
 
   <h3>Prompt</h3>
@@ -92,6 +100,7 @@ Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almac
     &quot;chunks&quot;
   ],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -110,6 +119,14 @@ Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almac
     <div>
       <h3>Compression</h3>
       <div class="metric">1.0</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.28</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.318</div>
     </div>
   </div>
 
@@ -139,6 +156,7 @@ Context:
     &quot;58cf2070-b451-5044-9640-678dacbb8c2a&quot;
   ],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -151,12 +169,20 @@ Context:
     <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
     <div>
       <h3>Unsupported claim rate</h3>
-      <div class="metric">1.0</div>
+      <div class="metric">0.0</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">53</div></div>
+    <div><h3>Input tokens</h3><div class="metric">70</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">1.471698</div>
+      <div class="metric">1.114286</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">0.75</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.786964</div>
     </div>
   </div>
 
@@ -175,6 +201,11 @@ Context:
       &quot;claim_id&quot;: &quot;cand-2f7db7cd&quot;,
       &quot;claim_text&quot;: &quot;La base SQLite almacena documentos en una tabla `documents` y chunks en una tabla `chunks`&quot;,
       &quot;claim_type&quot;: &quot;fact&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;chunks&quot;,
+        &quot;documentos&quot;,
+        &quot;sqlite&quot;
+      ],
       &quot;evidence_id&quot;: &quot;ea4e4ee5-9f8a-5e43-bf2b-8dd9106c60a3&quot;,
       &quot;frame_id&quot;: &quot;fr-9590f62e&quot;,
       &quot;quote&quot;: &quot;La base SQLite almacena documentos en una tabla `documents` y chunks en una tabla `chunks`&quot;,
@@ -186,22 +217,15 @@ Context:
       &quot;claim_id&quot;: &quot;cand-d3c1bf72&quot;,
       &quot;claim_text&quot;: &quot;El retriever debe exponer evidence IDs, chunk IDs, URI de fuente, ruta de secci\u00f3n, spans de texto y puntajes sparse&quot;,
       &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;sparse&quot;,
+        &quot;texto&quot;
+      ],
       &quot;evidence_id&quot;: &quot;e4f3168d-caf4-5b01-b218-c91449dd3136&quot;,
       &quot;frame_id&quot;: &quot;fr-4b6996ac&quot;,
       &quot;quote&quot;: &quot;El retriever debe exponer evidence IDs, chunk IDs, URI de fuente, ruta de secci\u00f3n, spans de texto y puntajes sparse&quot;,
       &quot;source_id&quot;: &quot;doc-2364a8d77202&quot;,
       &quot;support_hash&quot;: &quot;7ad1c22d1d1e4cde66cc496bb6ab9f8256c1099f7f37af8adcd74b47b5e09b7c&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-9c46f477&quot;,
-      &quot;claim_text&quot;: &quot;La tabla virtual `chunks_fts` debe poblarse desde el texto del chunk, el t\u00edtulo y la ruta de secci\u00f3n&quot;,
-      &quot;claim_type&quot;: &quot;requirement&quot;,
-      &quot;evidence_id&quot;: &quot;bd774215-31b7-5698-8d45-5ba111eee542&quot;,
-      &quot;frame_id&quot;: &quot;fr-c24f9c0c&quot;,
-      &quot;quote&quot;: &quot;La tabla virtual `chunks_fts` debe poblarse desde el texto del chunk, el t\u00edtulo y la ruta de secci\u00f3n&quot;,
-      &quot;source_id&quot;: &quot;doc-2364a8d77202&quot;,
-      &quot;support_hash&quot;: &quot;30578ec295f8227fd3c27ab34084bad70cbe03215083a3cdcc415dbefb911a3b&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
     }
   ],
@@ -210,23 +234,16 @@ Context:
       &quot;block_id&quot;: &quot;blk-001&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
       &quot;source_ref&quot;: &quot;frame://fr-9590f62e&quot;,
-      &quot;tokens&quot;: 15
+      &quot;tokens&quot;: 30
     },
     {
       &quot;block_id&quot;: &quot;blk-002&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
       &quot;source_ref&quot;: &quot;frame://fr-4b6996ac&quot;,
-      &quot;tokens&quot;: 20
-    },
-    {
-      &quot;block_id&quot;: &quot;blk-003&quot;,
-      &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-c24f9c0c&quot;,
-      &quot;tokens&quot;: 18
+      &quot;tokens&quot;: 40
     }
   ],
   &quot;mandatory_citations&quot;: [
-    &quot;bd774215-31b7-5698-8d45-5ba111eee542&quot;,
     &quot;e4f3168d-caf4-5b01-b218-c91449dd3136&quot;,
     &quot;ea4e4ee5-9f8a-5e43-bf2b-8dd9106c60a3&quot;
   ],
@@ -246,7 +263,7 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;Las tablas SQLite que guardan documentos, chunks y texto para retrieval sparse son `documents` y `chunks`.&quot;,
+  &quot;answer&quot;: &quot;Las tablas SQLite guardan documentos en una tabla `documents` y chunks en una tabla `chunks`. &quot;,
   &quot;citations&quot;: [
     &quot;ea4e4ee5-9f8a-5e43-bf2b-8dd9106c60a3&quot;
   ],
@@ -255,6 +272,11 @@ Context:
       &quot;claim_id&quot;: &quot;cand-2f7db7cd&quot;,
       &quot;claim_text&quot;: &quot;La base SQLite almacena documentos en una tabla `documents` y chunks en una tabla `chunks`&quot;,
       &quot;claim_type&quot;: &quot;fact&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;chunks&quot;,
+        &quot;documentos&quot;,
+        &quot;sqlite&quot;
+      ],
       &quot;evidence_id&quot;: &quot;ea4e4ee5-9f8a-5e43-bf2b-8dd9106c60a3&quot;,
       &quot;frame_id&quot;: &quot;fr-9590f62e&quot;,
       &quot;quote&quot;: &quot;La base SQLite almacena documentos en una tabla `documents` y chunks en una tabla `chunks`&quot;,
@@ -266,25 +288,44 @@ Context:
       &quot;claim_id&quot;: &quot;cand-d3c1bf72&quot;,
       &quot;claim_text&quot;: &quot;El retriever debe exponer evidence IDs, chunk IDs, URI de fuente, ruta de secci\u00f3n, spans de texto y puntajes sparse&quot;,
       &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;sparse&quot;,
+        &quot;texto&quot;
+      ],
       &quot;evidence_id&quot;: &quot;e4f3168d-caf4-5b01-b218-c91449dd3136&quot;,
       &quot;frame_id&quot;: &quot;fr-4b6996ac&quot;,
       &quot;quote&quot;: &quot;El retriever debe exponer evidence IDs, chunk IDs, URI de fuente, ruta de secci\u00f3n, spans de texto y puntajes sparse&quot;,
       &quot;source_id&quot;: &quot;doc-2364a8d77202&quot;,
       &quot;support_hash&quot;: &quot;7ad1c22d1d1e4cde66cc496bb6ab9f8256c1099f7f37af8adcd74b47b5e09b7c&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-9c46f477&quot;,
-      &quot;claim_text&quot;: &quot;La tabla virtual `chunks_fts` debe poblarse desde el texto del chunk, el t\u00edtulo y la ruta de secci\u00f3n&quot;,
-      &quot;claim_type&quot;: &quot;requirement&quot;,
-      &quot;evidence_id&quot;: &quot;bd774215-31b7-5698-8d45-5ba111eee542&quot;,
-      &quot;frame_id&quot;: &quot;fr-c24f9c0c&quot;,
-      &quot;quote&quot;: &quot;La tabla virtual `chunks_fts` debe poblarse desde el texto del chunk, el t\u00edtulo y la ruta de secci\u00f3n&quot;,
-      &quot;source_id&quot;: &quot;doc-2364a8d77202&quot;,
-      &quot;support_hash&quot;: &quot;30578ec295f8227fd3c27ab34084bad70cbe03215083a3cdcc415dbefb911a3b&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
     }
   ],
+  &quot;coverage_summary&quot;: {
+    &quot;covered_terms&quot;: [
+      &quot;chunks&quot;,
+      &quot;documentos&quot;,
+      &quot;sparse&quot;,
+      &quot;sqlite&quot;,
+      &quot;texto&quot;
+    ],
+    &quot;missing_terms&quot;: [
+      &quot;guardan&quot;,
+      &quot;qu\u00e9&quot;,
+      &quot;retrieval&quot;,
+      &quot;tablas&quot;
+    ],
+    &quot;query_terms&quot;: [
+      &quot;chunks&quot;,
+      &quot;documentos&quot;,
+      &quot;guardan&quot;,
+      &quot;qu\u00e9&quot;,
+      &quot;retrieval&quot;,
+      &quot;sparse&quot;,
+      &quot;sqlite&quot;,
+      &quot;tablas&quot;,
+      &quot;texto&quot;
+    ]
+  },
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>

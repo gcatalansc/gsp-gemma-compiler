@@ -67,6 +67,14 @@
       <h3>Compression</h3>
       <div class="metric">1.0</div>
     </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.63</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.30925</div>
+    </div>
   </div>
 
   <h3>Prompt</h3>
@@ -89,6 +97,7 @@ El nombre de modelo legacy por defecto era `qwen2.5:3b`, pero eso nunca fue adop
   &quot;answer&quot;: &quot;La regla actual que reemplaza la nota legacy que permit\u00eda ejecutar benchmark antes de terminar fixture replay es no especificada en el contexto proporcionado.&quot;,
   &quot;citations&quot;: [],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -107,6 +116,14 @@ El nombre de modelo legacy por defecto era `qwen2.5:3b`, pero eso nunca fue adop
     <div>
       <h3>Compression</h3>
       <div class="metric">1.0</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.38</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.7655</div>
     </div>
   </div>
 
@@ -136,6 +153,7 @@ Context:
     &quot;133a0511-9b08-58c8-908a-c849c37488b8&quot;
   ],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -150,10 +168,18 @@ Context:
       <h3>Unsupported claim rate</h3>
       <div class="metric">1.0</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">17</div></div>
+    <div><h3>Input tokens</h3><div class="metric">34</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">5.176471</div>
+      <div class="metric">2.588235</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">0.39</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.419662</div>
     </div>
   </div>
 
@@ -172,6 +198,10 @@ Context:
       &quot;claim_id&quot;: &quot;cand-414dea84&quot;,
       &quot;claim_text&quot;: &quot;Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones&quot;,
       &quot;claim_type&quot;: &quot;fact&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;fixture&quot;,
+        &quot;replay&quot;
+      ],
       &quot;evidence_id&quot;: &quot;23386be0-4b84-5d28-b217-4e2f51da6e21&quot;,
       &quot;frame_id&quot;: &quot;fr-9aa79a6e&quot;,
       &quot;quote&quot;: &quot;Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones&quot;,
@@ -185,7 +215,7 @@ Context:
       &quot;block_id&quot;: &quot;blk-001&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
       &quot;source_ref&quot;: &quot;frame://fr-9aa79a6e&quot;,
-      &quot;tokens&quot;: 17
+      &quot;tokens&quot;: 34
     }
   ],
   &quot;mandatory_citations&quot;: [
@@ -214,6 +244,10 @@ Context:
       &quot;claim_id&quot;: &quot;cand-414dea84&quot;,
       &quot;claim_text&quot;: &quot;Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones&quot;,
       &quot;claim_type&quot;: &quot;fact&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;fixture&quot;,
+        &quot;replay&quot;
+      ],
       &quot;evidence_id&quot;: &quot;23386be0-4b84-5d28-b217-4e2f51da6e21&quot;,
       &quot;frame_id&quot;: &quot;fr-9aa79a6e&quot;,
       &quot;quote&quot;: &quot;Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones&quot;,
@@ -222,6 +256,40 @@ Context:
       &quot;support_status&quot;: &quot;supported&quot;
     }
   ],
+  &quot;coverage_summary&quot;: {
+    &quot;covered_terms&quot;: [
+      &quot;fixture&quot;,
+      &quot;replay&quot;
+    ],
+    &quot;missing_terms&quot;: [
+      &quot;actual&quot;,
+      &quot;antes&quot;,
+      &quot;benchmark&quot;,
+      &quot;ejecutar&quot;,
+      &quot;legacy&quot;,
+      &quot;nota&quot;,
+      &quot;permit\u00eda&quot;,
+      &quot;qu\u00e9&quot;,
+      &quot;reemplaza&quot;,
+      &quot;regla&quot;,
+      &quot;terminar&quot;
+    ],
+    &quot;query_terms&quot;: [
+      &quot;actual&quot;,
+      &quot;antes&quot;,
+      &quot;benchmark&quot;,
+      &quot;ejecutar&quot;,
+      &quot;fixture&quot;,
+      &quot;legacy&quot;,
+      &quot;nota&quot;,
+      &quot;permit\u00eda&quot;,
+      &quot;qu\u00e9&quot;,
+      &quot;reemplaza&quot;,
+      &quot;regla&quot;,
+      &quot;replay&quot;,
+      &quot;terminar&quot;
+    ]
+  },
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: [
     &quot;Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones&quot;

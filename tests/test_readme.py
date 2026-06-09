@@ -83,6 +83,13 @@ def test_metrics_profile_documents_report_fields() -> None:
         "latency_ms",
         "valid_json_rate",
         "abstention_rate",
+        "supported_claims_per_100_input_tokens",
+        "answer_quality_per_input_token",
+        "noise_filtering_gain",
+        "prompt_workload_score",
+        "direct_answer_rate",
+        "small_model_efficiency_score",
+        "semantic_support_similarity",
     ]:
         assert field in profile
     assert "raw" in profile

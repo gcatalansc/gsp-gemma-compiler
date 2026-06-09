@@ -67,6 +67,14 @@
       <h3>Compression</h3>
       <div class="metric">1.0</div>
     </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.32</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.317</div>
+    </div>
   </div>
 
   <h3>Prompt</h3>
@@ -91,6 +99,7 @@ The portfolio should show when compiled context helps and when evidence is insuf
     &quot;The compiled context should be smaller than raw context when noisy retrieved paragraphs contain non-canonical details.&quot;
   ],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -109,6 +118,14 @@ The portfolio should show when compiled context helps and when evidence is insuf
     <div>
       <h3>Compression</h3>
       <div class="metric">1.0</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.07</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.54825</div>
     </div>
   </div>
 
@@ -138,6 +155,7 @@ Context:
     &quot;4cd0c7b9-9459-590b-9749-f58fd578ae50&quot;
   ],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -152,10 +170,18 @@ Context:
       <h3>Unsupported claim rate</h3>
       <div class="metric">0.0</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">13</div></div>
+    <div><h3>Input tokens</h3><div class="metric">26</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">4.384615</div>
+      <div class="metric">2.192308</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">0.31</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.851865</div>
     </div>
   </div>
 
@@ -174,6 +200,11 @@ Context:
       &quot;claim_id&quot;: &quot;cand-2e410943&quot;,
       &quot;claim_text&quot;: &quot;The portfolio should show when compiled context helps and when evidence is insufficient&quot;,
       &quot;claim_type&quot;: &quot;fact&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;compiled&quot;,
+        &quot;context&quot;,
+        &quot;should&quot;
+      ],
       &quot;evidence_id&quot;: &quot;4cd0c7b9-9459-590b-9749-f58fd578ae50&quot;,
       &quot;frame_id&quot;: &quot;fr-56b5a81d&quot;,
       &quot;quote&quot;: &quot;The portfolio should show when compiled context helps and when evidence is insufficient&quot;,
@@ -187,7 +218,7 @@ Context:
       &quot;block_id&quot;: &quot;blk-001&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
       &quot;source_ref&quot;: &quot;frame://fr-56b5a81d&quot;,
-      &quot;tokens&quot;: 13
+      &quot;tokens&quot;: 26
     }
   ],
   &quot;mandatory_citations&quot;: [
@@ -218,6 +249,11 @@ Context:
       &quot;claim_id&quot;: &quot;cand-2e410943&quot;,
       &quot;claim_text&quot;: &quot;The portfolio should show when compiled context helps and when evidence is insufficient&quot;,
       &quot;claim_type&quot;: &quot;fact&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;compiled&quot;,
+        &quot;context&quot;,
+        &quot;should&quot;
+      ],
       &quot;evidence_id&quot;: &quot;4cd0c7b9-9459-590b-9749-f58fd578ae50&quot;,
       &quot;frame_id&quot;: &quot;fr-56b5a81d&quot;,
       &quot;quote&quot;: &quot;The portfolio should show when compiled context helps and when evidence is insufficient&quot;,
@@ -226,6 +262,36 @@ Context:
       &quot;support_status&quot;: &quot;supported&quot;
     }
   ],
+  &quot;coverage_summary&quot;: {
+    &quot;covered_terms&quot;: [
+      &quot;compiled&quot;,
+      &quot;context&quot;,
+      &quot;should&quot;
+    ],
+    &quot;missing_terms&quot;: [
+      &quot;fewer&quot;,
+      &quot;mode&quot;,
+      &quot;noisy&quot;,
+      &quot;raw&quot;,
+      &quot;than&quot;,
+      &quot;tokens&quot;,
+      &quot;use&quot;,
+      &quot;why&quot;
+    ],
+    &quot;query_terms&quot;: [
+      &quot;compiled&quot;,
+      &quot;context&quot;,
+      &quot;fewer&quot;,
+      &quot;mode&quot;,
+      &quot;noisy&quot;,
+      &quot;raw&quot;,
+      &quot;should&quot;,
+      &quot;than&quot;,
+      &quot;tokens&quot;,
+      &quot;use&quot;,
+      &quot;why&quot;
+    ]
+  },
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>

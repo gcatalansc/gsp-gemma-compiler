@@ -67,6 +67,14 @@
       <h3>Compression</h3>
       <div class="metric">1.0</div>
     </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.55</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.31125</div>
+    </div>
   </div>
 
   <h3>Prompt</h3>
@@ -89,6 +97,7 @@ Un CompilationBundle con frames sin soporte de provenance debe fallar la guarda 
   &quot;answer&quot;: &quot;La compilaci\u00f3n can\u00f3nica debe tratar los frames aceptados que dicen lo opuesto como inv\u00e1lidos, aunque la respuesta del modelo parezca correcta.&quot;,
   &quot;citations&quot;: [],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -107,6 +116,14 @@ Un CompilationBundle con frames sin soporte de provenance debe fallar la guarda 
     <div>
       <h3>Compression</h3>
       <div class="metric">1.0</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.3</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.7675</div>
     </div>
   </div>
 
@@ -136,6 +153,7 @@ Context:
     &quot;51c7786c-72bf-547c-828a-b0c5aa68b3a5&quot;
   ],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -150,10 +168,18 @@ Context:
       <h3>Unsupported claim rate</h3>
       <div class="metric">0.0</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">48</div></div>
+    <div><h3>Input tokens</h3><div class="metric">96</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">1.666667</div>
+      <div class="metric">0.833333</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.01</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.766417</div>
     </div>
   </div>
 
@@ -169,36 +195,45 @@ Context:
 {
   &quot;claim_cards&quot;: [
     {
-      &quot;claim_id&quot;: &quot;cand-c8d7b054&quot;,
-      &quot;claim_text&quot;: &quot;Si dos frames aceptados afirman pol\u00edticas opuestas para el mismo requerimiento normalizado, la validaci\u00f3n debe exponer el conflicto&quot;,
+      &quot;claim_id&quot;: &quot;cand-fe69899c&quot;,
+      &quot;claim_text&quot;: &quot;La compilaci\u00f3n can\u00f3nica debe preservar provenance para los frames aceptados&quot;,
       &quot;claim_type&quot;: &quot;requirement&quot;,
-      &quot;evidence_id&quot;: &quot;e5ef0de5-959d-51f6-bcac-9269746df033&quot;,
-      &quot;frame_id&quot;: &quot;fr-d0667fc7&quot;,
-      &quot;quote&quot;: &quot;Si dos frames aceptados afirman pol\u00edticas opuestas para el mismo requerimiento normalizado, la validaci\u00f3n debe exponer el conflicto&quot;,
-      &quot;source_id&quot;: &quot;doc-3b38542081ab&quot;,
-      &quot;support_hash&quot;: &quot;756081844d4d28ea94646ad954f58d64b6f3acdb44491a4f16ada7e9af044787&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;aceptados&quot;,
+        &quot;frames&quot;
+      ],
+      &quot;evidence_id&quot;: &quot;fafa326d-d2ee-5546-a3dc-e3a31fbe401a&quot;,
+      &quot;frame_id&quot;: &quot;fr-f1fb3f1e&quot;,
+      &quot;quote&quot;: &quot;La compilaci\u00f3n can\u00f3nica debe preservar provenance para los frames aceptados&quot;,
+      &quot;secondary_quote&quot;: {
+        &quot;evidence_id&quot;: &quot;e5ef0de5-959d-51f6-bcac-9269746df033&quot;,
+        &quot;quote&quot;: &quot;Si dos frames aceptados afirman pol\u00edticas opuestas para el mismo requerimiento normalizado, la validaci\u00f3n debe exponer el conflicto&quot;,
+        &quot;source_id&quot;: &quot;doc-3b38542081ab&quot;,
+        &quot;support_hash&quot;: &quot;756081844d4d28ea94646ad954f58d64b6f3acdb44491a4f16ada7e9af044787&quot;
+      },
+      &quot;source_id&quot;: &quot;doc-85e3efc9fdb0&quot;,
+      &quot;support_hash&quot;: &quot;45723a3c652e2e8749fea192f00413b2d6ad680cae1e54f31f0f18b66c9930c7&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
     },
     {
       &quot;claim_id&quot;: &quot;cand-8f8bfe3e&quot;,
       &quot;claim_text&quot;: &quot;Si falla cualquier reporte contractual, los resultados del benchmark deben tratarse como inv\u00e1lidos aunque la respuesta del modelo parezca correcta&quot;,
       &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;deben&quot;,
+        &quot;tratarse&quot;
+      ],
       &quot;evidence_id&quot;: &quot;c21a1642-1786-545d-8829-c01d884b7ca0&quot;,
       &quot;frame_id&quot;: &quot;fr-5188c1f4&quot;,
       &quot;quote&quot;: &quot;Si falla cualquier reporte contractual, los resultados del benchmark deben tratarse como inv\u00e1lidos aunque la respuesta del modelo parezca correcta&quot;,
+      &quot;secondary_quote&quot;: {
+        &quot;evidence_id&quot;: &quot;e5ef0de5-959d-51f6-bcac-9269746df033&quot;,
+        &quot;quote&quot;: &quot;Si dos frames aceptados afirman pol\u00edticas opuestas para el mismo requerimiento normalizado, la validaci\u00f3n debe exponer el conflicto&quot;,
+        &quot;source_id&quot;: &quot;doc-3b38542081ab&quot;,
+        &quot;support_hash&quot;: &quot;756081844d4d28ea94646ad954f58d64b6f3acdb44491a4f16ada7e9af044787&quot;
+      },
       &quot;source_id&quot;: &quot;doc-f5d24521a813&quot;,
       &quot;support_hash&quot;: &quot;10711a006d13f25cf829e89a8eabf72dd82f6004303044aba26c7b342fea6ea7&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-fe69899c&quot;,
-      &quot;claim_text&quot;: &quot;La compilaci\u00f3n can\u00f3nica debe preservar provenance para los frames aceptados&quot;,
-      &quot;claim_type&quot;: &quot;requirement&quot;,
-      &quot;evidence_id&quot;: &quot;fafa326d-d2ee-5546-a3dc-e3a31fbe401a&quot;,
-      &quot;frame_id&quot;: &quot;fr-f1fb3f1e&quot;,
-      &quot;quote&quot;: &quot;La compilaci\u00f3n can\u00f3nica debe preservar provenance para los frames aceptados&quot;,
-      &quot;source_id&quot;: &quot;doc-85e3efc9fdb0&quot;,
-      &quot;support_hash&quot;: &quot;45723a3c652e2e8749fea192f00413b2d6ad680cae1e54f31f0f18b66c9930c7&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
     }
   ],
@@ -206,20 +241,14 @@ Context:
     {
       &quot;block_id&quot;: &quot;blk-001&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-d0667fc7&quot;,
-      &quot;tokens&quot;: 18
+      &quot;source_ref&quot;: &quot;frame://fr-f1fb3f1e&quot;,
+      &quot;tokens&quot;: 38
     },
     {
       &quot;block_id&quot;: &quot;blk-002&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
       &quot;source_ref&quot;: &quot;frame://fr-5188c1f4&quot;,
-      &quot;tokens&quot;: 20
-    },
-    {
-      &quot;block_id&quot;: &quot;blk-003&quot;,
-      &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-f1fb3f1e&quot;,
-      &quot;tokens&quot;: 10
+      &quot;tokens&quot;: 58
     }
   ],
   &quot;mandatory_citations&quot;: [
@@ -249,39 +278,70 @@ Context:
   ],
   &quot;claim_cards&quot;: [
     {
-      &quot;claim_id&quot;: &quot;cand-c8d7b054&quot;,
-      &quot;claim_text&quot;: &quot;Si dos frames aceptados afirman pol\u00edticas opuestas para el mismo requerimiento normalizado, la validaci\u00f3n debe exponer el conflicto&quot;,
+      &quot;claim_id&quot;: &quot;cand-fe69899c&quot;,
+      &quot;claim_text&quot;: &quot;La compilaci\u00f3n can\u00f3nica debe preservar provenance para los frames aceptados&quot;,
       &quot;claim_type&quot;: &quot;requirement&quot;,
-      &quot;evidence_id&quot;: &quot;e5ef0de5-959d-51f6-bcac-9269746df033&quot;,
-      &quot;frame_id&quot;: &quot;fr-d0667fc7&quot;,
-      &quot;quote&quot;: &quot;Si dos frames aceptados afirman pol\u00edticas opuestas para el mismo requerimiento normalizado, la validaci\u00f3n debe exponer el conflicto&quot;,
-      &quot;source_id&quot;: &quot;doc-3b38542081ab&quot;,
-      &quot;support_hash&quot;: &quot;756081844d4d28ea94646ad954f58d64b6f3acdb44491a4f16ada7e9af044787&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;aceptados&quot;,
+        &quot;frames&quot;
+      ],
+      &quot;evidence_id&quot;: &quot;fafa326d-d2ee-5546-a3dc-e3a31fbe401a&quot;,
+      &quot;frame_id&quot;: &quot;fr-f1fb3f1e&quot;,
+      &quot;quote&quot;: &quot;La compilaci\u00f3n can\u00f3nica debe preservar provenance para los frames aceptados&quot;,
+      &quot;secondary_quote&quot;: {
+        &quot;evidence_id&quot;: &quot;e5ef0de5-959d-51f6-bcac-9269746df033&quot;,
+        &quot;quote&quot;: &quot;Si dos frames aceptados afirman pol\u00edticas opuestas para el mismo requerimiento normalizado, la validaci\u00f3n debe exponer el conflicto&quot;,
+        &quot;source_id&quot;: &quot;doc-3b38542081ab&quot;,
+        &quot;support_hash&quot;: &quot;756081844d4d28ea94646ad954f58d64b6f3acdb44491a4f16ada7e9af044787&quot;
+      },
+      &quot;source_id&quot;: &quot;doc-85e3efc9fdb0&quot;,
+      &quot;support_hash&quot;: &quot;45723a3c652e2e8749fea192f00413b2d6ad680cae1e54f31f0f18b66c9930c7&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
     },
     {
       &quot;claim_id&quot;: &quot;cand-8f8bfe3e&quot;,
       &quot;claim_text&quot;: &quot;Si falla cualquier reporte contractual, los resultados del benchmark deben tratarse como inv\u00e1lidos aunque la respuesta del modelo parezca correcta&quot;,
       &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;deben&quot;,
+        &quot;tratarse&quot;
+      ],
       &quot;evidence_id&quot;: &quot;c21a1642-1786-545d-8829-c01d884b7ca0&quot;,
       &quot;frame_id&quot;: &quot;fr-5188c1f4&quot;,
       &quot;quote&quot;: &quot;Si falla cualquier reporte contractual, los resultados del benchmark deben tratarse como inv\u00e1lidos aunque la respuesta del modelo parezca correcta&quot;,
+      &quot;secondary_quote&quot;: {
+        &quot;evidence_id&quot;: &quot;e5ef0de5-959d-51f6-bcac-9269746df033&quot;,
+        &quot;quote&quot;: &quot;Si dos frames aceptados afirman pol\u00edticas opuestas para el mismo requerimiento normalizado, la validaci\u00f3n debe exponer el conflicto&quot;,
+        &quot;source_id&quot;: &quot;doc-3b38542081ab&quot;,
+        &quot;support_hash&quot;: &quot;756081844d4d28ea94646ad954f58d64b6f3acdb44491a4f16ada7e9af044787&quot;
+      },
       &quot;source_id&quot;: &quot;doc-f5d24521a813&quot;,
       &quot;support_hash&quot;: &quot;10711a006d13f25cf829e89a8eabf72dd82f6004303044aba26c7b342fea6ea7&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-fe69899c&quot;,
-      &quot;claim_text&quot;: &quot;La compilaci\u00f3n can\u00f3nica debe preservar provenance para los frames aceptados&quot;,
-      &quot;claim_type&quot;: &quot;requirement&quot;,
-      &quot;evidence_id&quot;: &quot;fafa326d-d2ee-5546-a3dc-e3a31fbe401a&quot;,
-      &quot;frame_id&quot;: &quot;fr-f1fb3f1e&quot;,
-      &quot;quote&quot;: &quot;La compilaci\u00f3n can\u00f3nica debe preservar provenance para los frames aceptados&quot;,
-      &quot;source_id&quot;: &quot;doc-85e3efc9fdb0&quot;,
-      &quot;support_hash&quot;: &quot;45723a3c652e2e8749fea192f00413b2d6ad680cae1e54f31f0f18b66c9930c7&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
     }
   ],
+  &quot;coverage_summary&quot;: {
+    &quot;covered_terms&quot;: [
+      &quot;aceptados&quot;,
+      &quot;deben&quot;,
+      &quot;frames&quot;,
+      &quot;tratarse&quot;
+    ],
+    &quot;missing_terms&quot;: [
+      &quot;c\u00f3mo&quot;,
+      &quot;dicen&quot;,
+      &quot;opuesto&quot;
+    ],
+    &quot;query_terms&quot;: [
+      &quot;aceptados&quot;,
+      &quot;c\u00f3mo&quot;,
+      &quot;deben&quot;,
+      &quot;dicen&quot;,
+      &quot;frames&quot;,
+      &quot;opuesto&quot;,
+      &quot;tratarse&quot;
+    ]
+  },
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>

@@ -67,6 +67,14 @@
       <h3>Compression</h3>
       <div class="metric">1.0</div>
     </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.29</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.31775</div>
+    </div>
   </div>
 
   <h3>Prompt</h3>
@@ -89,6 +97,7 @@ The Trace Explorer UI must show the prompt sent to the model.
   &quot;answer&quot;: &quot;Publication should wait until README, CI, reports, and Trace Explorer tell the same story.&quot;,
   &quot;citations&quot;: [],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -107,6 +116,14 @@ The Trace Explorer UI must show the prompt sent to the model.
     <div>
       <h3>Compression</h3>
       <div class="metric">1.0</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.04</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.774</div>
     </div>
   </div>
 
@@ -136,6 +153,7 @@ Context:
     &quot;d49c9fdb-5e91-5061-a78d-7e36d5f58e48&quot;
   ],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -145,15 +163,23 @@ Context:
   <h2>Mode: compiled</h2>
   
   <div class="grid">
-    <div><h3>Citation validity</h3><div class="metric">0.0</div></div>
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
     <div>
       <h3>Unsupported claim rate</h3>
       <div class="metric">1.0</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">31</div></div>
+    <div><h3>Input tokens</h3><div class="metric">28</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">1.741935</div>
+      <div class="metric">1.928571</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">0.33</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.388179</div>
     </div>
   </div>
 
@@ -169,36 +195,25 @@ Context:
 {
   &quot;claim_cards&quot;: [
     {
-      &quot;claim_id&quot;: &quot;cand-2b44c1f4&quot;,
-      &quot;claim_text&quot;: &quot;The interactive Trace Explorer is written to `reports/ui/index&quot;,
+      &quot;claim_id&quot;: &quot;cand-4311b2ab&quot;,
+      &quot;claim_text&quot;: &quot;The interactive Trace Explorer is written to `reports/ui/index.html`&quot;,
       &quot;claim_type&quot;: &quot;location&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;explorer&quot;,
+        &quot;reports&quot;,
+        &quot;trace&quot;
+      ],
       &quot;evidence_id&quot;: &quot;9cb93571-78c0-5771-8665-db7967c38515&quot;,
-      &quot;frame_id&quot;: &quot;fr-3d4a1968&quot;,
-      &quot;quote&quot;: &quot;The interactive Trace Explorer is written to `reports/ui/index&quot;,
+      &quot;frame_id&quot;: &quot;fr-93226b39&quot;,
+      &quot;quote&quot;: &quot;The interactive Trace Explorer is written to `reports/ui/index.html`&quot;,
+      &quot;secondary_quote&quot;: {
+        &quot;evidence_id&quot;: &quot;d49c9fdb-5e91-5061-a78d-7e36d5f58e48&quot;,
+        &quot;quote&quot;: &quot;The Trace Explorer UI must show the prompt sent to the model&quot;,
+        &quot;source_id&quot;: &quot;doc-0a4f486f54d4&quot;,
+        &quot;support_hash&quot;: &quot;27dd9f68efa6959616c478cd6be919a913db923ad978286e502ec41b7cfe6e3f&quot;
+      },
       &quot;source_id&quot;: &quot;doc-409dcdd0778d&quot;,
-      &quot;support_hash&quot;: &quot;1e21b7070d342fa27fc150c6950b6b94a19f93104d2e865be952b7563b0cbabb&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-82a3e25d&quot;,
-      &quot;claim_text&quot;: &quot;The Trace Explorer UI must show the prompt sent to the model&quot;,
-      &quot;claim_type&quot;: &quot;requirement&quot;,
-      &quot;evidence_id&quot;: &quot;d49c9fdb-5e91-5061-a78d-7e36d5f58e48&quot;,
-      &quot;frame_id&quot;: &quot;fr-3a5b6353&quot;,
-      &quot;quote&quot;: &quot;The Trace Explorer UI must show the prompt sent to the model&quot;,
-      &quot;source_id&quot;: &quot;doc-0a4f486f54d4&quot;,
-      &quot;support_hash&quot;: &quot;27dd9f68efa6959616c478cd6be919a913db923ad978286e502ec41b7cfe6e3f&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-fa537ced&quot;,
-      &quot;claim_text&quot;: &quot;The Trace Explorer UI must show DB and stored data counts&quot;,
-      &quot;claim_type&quot;: &quot;requirement&quot;,
-      &quot;evidence_id&quot;: &quot;3152d553-f61d-53fa-b3bb-319433d9932f&quot;,
-      &quot;frame_id&quot;: &quot;fr-9eab979b&quot;,
-      &quot;quote&quot;: &quot;The Trace Explorer UI must show DB and stored data counts&quot;,
-      &quot;source_id&quot;: &quot;doc-0a4f486f54d4&quot;,
-      &quot;support_hash&quot;: &quot;4dfd3fb2635e54a9f1eb9416a509003d47ac9fbb3c3b2f85afae930272593dfb&quot;,
+      &quot;support_hash&quot;: &quot;be7a953afda0329c6b2d0f1e5f08bc2190043bc7b3bf951d6b833ba8fba5f8d6&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
     }
   ],
@@ -206,24 +221,11 @@ Context:
     {
       &quot;block_id&quot;: &quot;blk-001&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-3d4a1968&quot;,
-      &quot;tokens&quot;: 8
-    },
-    {
-      &quot;block_id&quot;: &quot;blk-002&quot;,
-      &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-3a5b6353&quot;,
-      &quot;tokens&quot;: 12
-    },
-    {
-      &quot;block_id&quot;: &quot;blk-003&quot;,
-      &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-9eab979b&quot;,
-      &quot;tokens&quot;: 11
+      &quot;source_ref&quot;: &quot;frame://fr-93226b39&quot;,
+      &quot;tokens&quot;: 28
     }
   ],
   &quot;mandatory_citations&quot;: [
-    &quot;3152d553-f61d-53fa-b3bb-319433d9932f&quot;,
     &quot;9cb93571-78c0-5771-8665-db7967c38515&quot;,
     &quot;d49c9fdb-5e91-5061-a78d-7e36d5f58e48&quot;
   ],
@@ -243,46 +245,65 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;The provided context does not offer a definitive answer to the question. It focuses on requirements for the Trace Explorer UI and mentions reports, CI, and Trace Explorer as sources of information.&quot;,
-  &quot;citations&quot;: [],
+  &quot;answer&quot;: &quot;The provided context does not offer a definitive answer to the question. It focuses on the location of the interactive Trace Explorer and its relationship to reports and CI.&quot;,
+  &quot;citations&quot;: [
+    &quot;9cb93571-78c0-5771-8665-db7967c38515&quot;
+  ],
   &quot;claim_cards&quot;: [
     {
-      &quot;claim_id&quot;: &quot;cand-2b44c1f4&quot;,
-      &quot;claim_text&quot;: &quot;The interactive Trace Explorer is written to `reports/ui/index&quot;,
+      &quot;claim_id&quot;: &quot;cand-4311b2ab&quot;,
+      &quot;claim_text&quot;: &quot;The interactive Trace Explorer is written to `reports/ui/index.html`&quot;,
       &quot;claim_type&quot;: &quot;location&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;explorer&quot;,
+        &quot;reports&quot;,
+        &quot;trace&quot;
+      ],
       &quot;evidence_id&quot;: &quot;9cb93571-78c0-5771-8665-db7967c38515&quot;,
-      &quot;frame_id&quot;: &quot;fr-3d4a1968&quot;,
-      &quot;quote&quot;: &quot;The interactive Trace Explorer is written to `reports/ui/index&quot;,
+      &quot;frame_id&quot;: &quot;fr-93226b39&quot;,
+      &quot;quote&quot;: &quot;The interactive Trace Explorer is written to `reports/ui/index.html`&quot;,
+      &quot;secondary_quote&quot;: {
+        &quot;evidence_id&quot;: &quot;d49c9fdb-5e91-5061-a78d-7e36d5f58e48&quot;,
+        &quot;quote&quot;: &quot;The Trace Explorer UI must show the prompt sent to the model&quot;,
+        &quot;source_id&quot;: &quot;doc-0a4f486f54d4&quot;,
+        &quot;support_hash&quot;: &quot;27dd9f68efa6959616c478cd6be919a913db923ad978286e502ec41b7cfe6e3f&quot;
+      },
       &quot;source_id&quot;: &quot;doc-409dcdd0778d&quot;,
-      &quot;support_hash&quot;: &quot;1e21b7070d342fa27fc150c6950b6b94a19f93104d2e865be952b7563b0cbabb&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-82a3e25d&quot;,
-      &quot;claim_text&quot;: &quot;The Trace Explorer UI must show the prompt sent to the model&quot;,
-      &quot;claim_type&quot;: &quot;requirement&quot;,
-      &quot;evidence_id&quot;: &quot;d49c9fdb-5e91-5061-a78d-7e36d5f58e48&quot;,
-      &quot;frame_id&quot;: &quot;fr-3a5b6353&quot;,
-      &quot;quote&quot;: &quot;The Trace Explorer UI must show the prompt sent to the model&quot;,
-      &quot;source_id&quot;: &quot;doc-0a4f486f54d4&quot;,
-      &quot;support_hash&quot;: &quot;27dd9f68efa6959616c478cd6be919a913db923ad978286e502ec41b7cfe6e3f&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-fa537ced&quot;,
-      &quot;claim_text&quot;: &quot;The Trace Explorer UI must show DB and stored data counts&quot;,
-      &quot;claim_type&quot;: &quot;requirement&quot;,
-      &quot;evidence_id&quot;: &quot;3152d553-f61d-53fa-b3bb-319433d9932f&quot;,
-      &quot;frame_id&quot;: &quot;fr-9eab979b&quot;,
-      &quot;quote&quot;: &quot;The Trace Explorer UI must show DB and stored data counts&quot;,
-      &quot;source_id&quot;: &quot;doc-0a4f486f54d4&quot;,
-      &quot;support_hash&quot;: &quot;4dfd3fb2635e54a9f1eb9416a509003d47ac9fbb3c3b2f85afae930272593dfb&quot;,
+      &quot;support_hash&quot;: &quot;be7a953afda0329c6b2d0f1e5f08bc2190043bc7b3bf951d6b833ba8fba5f8d6&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
     }
   ],
+  &quot;coverage_summary&quot;: {
+    &quot;covered_terms&quot;: [
+      &quot;explorer&quot;,
+      &quot;reports&quot;,
+      &quot;trace&quot;
+    ],
+    &quot;missing_terms&quot;: [
+      &quot;different&quot;,
+      &quot;publication&quot;,
+      &quot;should&quot;,
+      &quot;stories&quot;,
+      &quot;tell&quot;,
+      &quot;wait&quot;,
+      &quot;why&quot;
+    ],
+    &quot;query_terms&quot;: [
+      &quot;different&quot;,
+      &quot;explorer&quot;,
+      &quot;publication&quot;,
+      &quot;reports&quot;,
+      &quot;should&quot;,
+      &quot;stories&quot;,
+      &quot;tell&quot;,
+      &quot;trace&quot;,
+      &quot;wait&quot;,
+      &quot;why&quot;
+    ]
+  },
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: [
-    &quot;Why should publication wait if reports, CI, and Trace Explorer tell different stories?&quot;
+    &quot;The interactive Trace Explorer is written to `reports/ui/index.html`&quot;
   ]
 }</pre>
 </section>

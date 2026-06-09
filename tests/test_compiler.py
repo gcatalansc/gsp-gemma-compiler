@@ -123,6 +123,33 @@ def test_compile_evidence_supports_spanish_modal_requirements() -> None:
     assert_upstream_valid("compilation.bundle", compilation)
 
 
+def test_compile_evidence_extracts_spanish_operational_claims() -> None:
+    result = compile_evidence(
+        evidence_bundle(
+            [
+                "La base de datos se almacena en reports/corpus.sqlite.",
+                "La interfaz muestra la consulta, la evidencia y el prompt final.",
+                "MCP queda diferido hasta una fase posterior.",
+                "El compilador no puede producir frames sin provenance.",
+            ]
+        )
+    )
+
+    compilation = result["compilation_bundle"]
+    claim_texts = [frame["qualifiers"]["claim_text"] for frame in compilation["frames"]]
+
+    assert len(compilation["frames"]) == 4
+    assert any("reports/corpus.sqlite" in text for text in claim_texts)
+    assert any("interfaz muestra" in text for text in claim_texts)
+    assert any(
+        frame["qualifiers"]["claim_type"] == "version_policy"
+        for frame in compilation["frames"]
+    )
+    assert any(frame["polarity"] == "negative" for frame in compilation["frames"])
+    assert all(frame["provenance"]["support"] for frame in compilation["frames"])
+    assert_upstream_valid("compilation.bundle", compilation)
+
+
 def test_compile_evidence_extracts_declarative_claim_cards() -> None:
     result = compile_evidence(evidence_bundle(["The current default local model is gemma2:2b."]))
 

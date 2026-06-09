@@ -116,6 +116,59 @@ Whether the answer explicitly abstained because compiled or retrieved evidence w
 - `1.0`: answer abstained.
 - `0.0`: answer attempted a substantive response.
 
+### supported_claims_per_100_input_tokens
+
+Supported answer claims normalized by prompt size.
+
+This is a direct efficiency metric for the GSP thesis: a small model should produce more
+supported useful surface per 100 input tokens when it receives compiled claim cards instead
+of unstructured chunks.
+
+### answer_quality_per_input_token
+
+Claim support rate divided by input tokens and scaled by 100.
+
+This rewards answers that stay grounded while using fewer prompt tokens. It does not replace
+`claim_support_rate`; it contextualizes support by prompt cost.
+
+### noise_filtering_gain
+
+Raw-context token reduction multiplied by deterministic claim support.
+
+High values mean the mode removed context noise while preserving support. Negative values are
+not expected in the current implementation because modes never receive more context than raw,
+but a future dense retrieval path could expose that behavior.
+
+### prompt_workload_score
+
+Deterministic estimate of how much cleanup and structure recovery the model must perform.
+
+The score increases with input token count, unresolved contradiction clusters, and lack of
+compiled structure. Lower is better. This is a proxy for the idea that GSP should spend compute
+on the final answer rather than on filtering, contradiction handling, and schema reconstruction.
+
+### direct_answer_rate
+
+Whether the answer is concise and starts directly with substantive content.
+
+- `1.0`: direct answer with at most three extracted answer claims.
+- `0.0`: empty, prefaced, refusal-like, or overly broad answer surface.
+
+### small_model_efficiency_score
+
+Composite portfolio metric for Gemma-class local models.
+
+It combines deterministic support, compression, valid JSON, directness, and inverse workload.
+It is intentionally transparent and deterministic; it is not an LLM judge.
+
+### semantic_support_similarity
+
+Optional diagnostic semantic-overlap metric.
+
+By default it is `0.0` and disabled. Set `GSPGEMMA_ENABLE_SEMANTIC_METRIC=1` to compute a local
+support-term similarity between answer and cited support. This metric is secondary only and does
+not replace deterministic citation validity or claim support.
+
 ## Aggregation
 
 `metrics.json` stores:
@@ -134,6 +187,8 @@ Whether the answer explicitly abstained because compiled or retrieved evidence w
 Compiled rows also include `unsupported_claims` and `claim_cards` in benchmark traces. A claim
 card is the compact compiled unit sent to the model: claim text, evidence ID, supporting quote,
 source ID, support hash, and support status.
+For multi-hop, contradiction, and version-conflict questions, compiled rows may include one
+`secondary_quote` per claim card plus a `coverage_summary` with query terms covered and missing.
 
 `trace.html` stores a human-auditable single-query path: stored evidence, canonical bundles, the final prompt sent to the model for each mode, model output, citations, and row metrics.
 

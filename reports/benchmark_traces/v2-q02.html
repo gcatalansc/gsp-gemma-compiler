@@ -67,6 +67,14 @@
       <h3>Compression</h3>
       <div class="metric">1.0</div>
     </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.45</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.21375</div>
+    </div>
   </div>
 
   <h3>Prompt</h3>
@@ -86,13 +94,13 @@ The model provider can be changed with the CLI `--model` and `--base-url` option
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;You can inspect the prompt sent to the model in the following locations:\n\n* **Reports:** The final prompt sent to the model is visible in `reports/model_runs.jsonl`. \n* **Trace Explorer:**  The Trace Explorer shows the selected query, stored data summary, and prompt sent to the model.\n* **UI:** The UI of the Trace Explorer displays the prompt sent to the model.\n\nAdditionally, reviewers can inspect the database, query, prompt, answer, citations, and benchmark score.&quot;,
+  &quot;answer&quot;: &quot;You can inspect the prompt sent to the model in the following locations:\n\n* **Reports:** The final prompt sent to the model is visible in `reports/model_runs.jsonl`. \n* **Trace Explorer:**  The Trace Explorer shows the selected query, stored data summary, and prompt sent to the model.\n* **UI:** The UI of the Trace Explorer displays the prompt sent to the model.\n\nAdditionally, reviewers can inspect the database, query, answer, citations, and benchmark score.&quot;,
   &quot;citations&quot;: [
     &quot;reports/model_runs.jsonl&quot;,
-    &quot;Trace Explorer UI&quot;,
     &quot;Trace Explorer&quot;
   ],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -111,6 +119,14 @@ The model provider can be changed with the CLI `--model` and `--base-url` option
     <div>
       <h3>Compression</h3>
       <div class="metric">1.0</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.2</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.77</div>
     </div>
   </div>
 
@@ -140,6 +156,7 @@ Context:
     &quot;22d74df1-8ddf-540d-88d6-30ebfe88914a&quot;
   ],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -154,10 +171,18 @@ Context:
       <h3>Unsupported claim rate</h3>
       <div class="metric">0.0</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">41</div></div>
+    <div><h3>Input tokens</h3><div class="metric">24</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">1.707317</div>
+      <div class="metric">2.916667</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">0.29</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.888583</div>
     </div>
   </div>
 
@@ -173,36 +198,19 @@ Context:
 {
   &quot;claim_cards&quot;: [
     {
-      &quot;claim_id&quot;: &quot;cand-da365af7&quot;,
-      &quot;claim_text&quot;: &quot;The Trace Explorer must show the selected query, stored data summary, and prompt sent to the model&quot;,
+      &quot;claim_id&quot;: &quot;cand-592ad91d&quot;,
+      &quot;claim_text&quot;: &quot;The final prompt sent to the model must be visible in `reports/model_runs.jsonl`&quot;,
       &quot;claim_type&quot;: &quot;requirement&quot;,
-      &quot;evidence_id&quot;: &quot;53b7200c-56ae-5a5c-880f-e39ffc6237f7&quot;,
-      &quot;frame_id&quot;: &quot;fr-e13f1aa2&quot;,
-      &quot;quote&quot;: &quot;The Trace Explorer must show the selected query, stored data summary, and prompt sent to the model&quot;,
-      &quot;source_id&quot;: &quot;doc-e2719a1f20e4&quot;,
-      &quot;support_hash&quot;: &quot;194568c827af877149030c0cf8108123801c0f870d8d8005c1984d10cb09be36&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-4c07a95b&quot;,
-      &quot;claim_text&quot;: &quot;The final prompt sent to the model must be visible in `reports/model_runs&quot;,
-      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;model&quot;,
+        &quot;prompt&quot;,
+        &quot;sent&quot;
+      ],
       &quot;evidence_id&quot;: &quot;ef0eda36-81a4-51d6-ba90-b89482b8946f&quot;,
-      &quot;frame_id&quot;: &quot;fr-e3f4f0a4&quot;,
-      &quot;quote&quot;: &quot;The final prompt sent to the model must be visible in `reports/model_runs&quot;,
+      &quot;frame_id&quot;: &quot;fr-0cdbefcf&quot;,
+      &quot;quote&quot;: &quot;The final prompt sent to the model must be visible in `reports/model_runs.jsonl`&quot;,
       &quot;source_id&quot;: &quot;doc-e2719a1f20e4&quot;,
-      &quot;support_hash&quot;: &quot;3ce7b1098d8a6c5a76334df468539453d3891ba34726d92a2eb0c4fe25435170&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-d9587088&quot;,
-      &quot;claim_text&quot;: &quot;The Trace Explorer UI must show the prompt sent to the model&quot;,
-      &quot;claim_type&quot;: &quot;requirement&quot;,
-      &quot;evidence_id&quot;: &quot;4a0ed539-28c2-50b7-888b-5a5dc2c26d7f&quot;,
-      &quot;frame_id&quot;: &quot;fr-2f7a5063&quot;,
-      &quot;quote&quot;: &quot;The Trace Explorer UI must show the prompt sent to the model&quot;,
-      &quot;source_id&quot;: &quot;doc-0a4f486f54d4&quot;,
-      &quot;support_hash&quot;: &quot;10a3bbc7c4e312cd50db87f037450cb6d9b3542369f45c5f918e95ac9c114f00&quot;,
+      &quot;support_hash&quot;: &quot;6f8978e632b51fdc63c0140cfaa076fdc9ffdb770f760bea753dbb55d469b54e&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
     }
   ],
@@ -210,25 +218,11 @@ Context:
     {
       &quot;block_id&quot;: &quot;blk-001&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-e13f1aa2&quot;,
-      &quot;tokens&quot;: 17
-    },
-    {
-      &quot;block_id&quot;: &quot;blk-002&quot;,
-      &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-e3f4f0a4&quot;,
-      &quot;tokens&quot;: 12
-    },
-    {
-      &quot;block_id&quot;: &quot;blk-003&quot;,
-      &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-2f7a5063&quot;,
-      &quot;tokens&quot;: 12
+      &quot;source_ref&quot;: &quot;frame://fr-0cdbefcf&quot;,
+      &quot;tokens&quot;: 24
     }
   ],
   &quot;mandatory_citations&quot;: [
-    &quot;4a0ed539-28c2-50b7-888b-5a5dc2c26d7f&quot;,
-    &quot;53b7200c-56ae-5a5c-880f-e39ffc6237f7&quot;,
     &quot;ef0eda36-81a4-51d6-ba90-b89482b8946f&quot;
   ],
   &quot;objective&quot;: &quot;Where can I inspect the prompt sent to the model?&quot;,
@@ -247,45 +241,48 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;The prompt sent to the model can be inspected in `reports/model_runs`.&quot;,
+  &quot;answer&quot;: &quot;The final prompt sent to the model must be visible in `reports/model_runs.jsonl`&quot;,
   &quot;citations&quot;: [
     &quot;ef0eda36-81a4-51d6-ba90-b89482b8946f&quot;
   ],
   &quot;claim_cards&quot;: [
     {
-      &quot;claim_id&quot;: &quot;cand-da365af7&quot;,
-      &quot;claim_text&quot;: &quot;The Trace Explorer must show the selected query, stored data summary, and prompt sent to the model&quot;,
+      &quot;claim_id&quot;: &quot;cand-592ad91d&quot;,
+      &quot;claim_text&quot;: &quot;The final prompt sent to the model must be visible in `reports/model_runs.jsonl`&quot;,
       &quot;claim_type&quot;: &quot;requirement&quot;,
-      &quot;evidence_id&quot;: &quot;53b7200c-56ae-5a5c-880f-e39ffc6237f7&quot;,
-      &quot;frame_id&quot;: &quot;fr-e13f1aa2&quot;,
-      &quot;quote&quot;: &quot;The Trace Explorer must show the selected query, stored data summary, and prompt sent to the model&quot;,
-      &quot;source_id&quot;: &quot;doc-e2719a1f20e4&quot;,
-      &quot;support_hash&quot;: &quot;194568c827af877149030c0cf8108123801c0f870d8d8005c1984d10cb09be36&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-4c07a95b&quot;,
-      &quot;claim_text&quot;: &quot;The final prompt sent to the model must be visible in `reports/model_runs&quot;,
-      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;model&quot;,
+        &quot;prompt&quot;,
+        &quot;sent&quot;
+      ],
       &quot;evidence_id&quot;: &quot;ef0eda36-81a4-51d6-ba90-b89482b8946f&quot;,
-      &quot;frame_id&quot;: &quot;fr-e3f4f0a4&quot;,
-      &quot;quote&quot;: &quot;The final prompt sent to the model must be visible in `reports/model_runs&quot;,
+      &quot;frame_id&quot;: &quot;fr-0cdbefcf&quot;,
+      &quot;quote&quot;: &quot;The final prompt sent to the model must be visible in `reports/model_runs.jsonl`&quot;,
       &quot;source_id&quot;: &quot;doc-e2719a1f20e4&quot;,
-      &quot;support_hash&quot;: &quot;3ce7b1098d8a6c5a76334df468539453d3891ba34726d92a2eb0c4fe25435170&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-d9587088&quot;,
-      &quot;claim_text&quot;: &quot;The Trace Explorer UI must show the prompt sent to the model&quot;,
-      &quot;claim_type&quot;: &quot;requirement&quot;,
-      &quot;evidence_id&quot;: &quot;4a0ed539-28c2-50b7-888b-5a5dc2c26d7f&quot;,
-      &quot;frame_id&quot;: &quot;fr-2f7a5063&quot;,
-      &quot;quote&quot;: &quot;The Trace Explorer UI must show the prompt sent to the model&quot;,
-      &quot;source_id&quot;: &quot;doc-0a4f486f54d4&quot;,
-      &quot;support_hash&quot;: &quot;10a3bbc7c4e312cd50db87f037450cb6d9b3542369f45c5f918e95ac9c114f00&quot;,
+      &quot;support_hash&quot;: &quot;6f8978e632b51fdc63c0140cfaa076fdc9ffdb770f760bea753dbb55d469b54e&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
     }
   ],
+  &quot;coverage_summary&quot;: {
+    &quot;covered_terms&quot;: [
+      &quot;model&quot;,
+      &quot;prompt&quot;,
+      &quot;sent&quot;
+    ],
+    &quot;missing_terms&quot;: [
+      &quot;can&quot;,
+      &quot;inspect&quot;,
+      &quot;where&quot;
+    ],
+    &quot;query_terms&quot;: [
+      &quot;can&quot;,
+      &quot;inspect&quot;,
+      &quot;model&quot;,
+      &quot;prompt&quot;,
+      &quot;sent&quot;,
+      &quot;where&quot;
+    ]
+  },
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>

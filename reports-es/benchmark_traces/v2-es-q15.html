@@ -67,6 +67,14 @@
       <h3>Compression</h3>
       <div class="metric">1.0</div>
     </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.35</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.31625</div>
+    </div>
   </div>
 
   <h3>Prompt</h3>
@@ -94,6 +102,7 @@ El incidente mostró que los tests pueden mutar el directorio de reportes por de
     &quot;El incidente mostr\u00f3 que los tests pueden mutar el directorio de reportes por defecto si `GSPGEMMA_REPORTS_DIR` no est\u00e1 aislado.&quot;
   ],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -112,6 +121,14 @@ El incidente mostró que los tests pueden mutar el directorio de reportes por de
     <div>
       <h3>Compression</h3>
       <div class="metric">1.0</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.1</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.3225</div>
     </div>
   </div>
 
@@ -141,6 +158,7 @@ Context:
     &quot;e9f95607-912f-59e9-a66c-a486be4c9783&quot;
   ],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -155,10 +173,18 @@ Context:
       <h3>Unsupported claim rate</h3>
       <div class="metric">0.0</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">31</div></div>
+    <div><h3>Input tokens</h3><div class="metric">18</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">1.935484</div>
+      <div class="metric">3.333333</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">0.23</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.910917</div>
     </div>
   </div>
 
@@ -174,31 +200,12 @@ Context:
 {
   &quot;claim_cards&quot;: [
     {
-      &quot;claim_id&quot;: &quot;cand-641174ca&quot;,
-      &quot;claim_text&quot;: &quot;El repositorio no debe implementar ejecuci\u00f3n de trading MT5 en el MVP&quot;,
-      &quot;claim_type&quot;: &quot;negative_constraint&quot;,
-      &quot;evidence_id&quot;: &quot;fd729d01-6f36-5177-bb2e-f6cdf410f09d&quot;,
-      &quot;frame_id&quot;: &quot;fr-972cd502&quot;,
-      &quot;quote&quot;: &quot;El repositorio no debe implementar ejecuci\u00f3n de trading MT5 en el MVP&quot;,
-      &quot;source_id&quot;: &quot;doc-81db4fdbc30f&quot;,
-      &quot;support_hash&quot;: &quot;edc14474c3488719aaebf9ec6da79c35bb193fc007b84013cf215a5f294e926b&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-4a7a56e2&quot;,
-      &quot;claim_text&quot;: &quot;El repositorio no debe implementar runtime distribuido en el MVP&quot;,
-      &quot;claim_type&quot;: &quot;negative_constraint&quot;,
-      &quot;evidence_id&quot;: &quot;2806bad7-cd40-5bc6-b80c-a7d3f6395ca6&quot;,
-      &quot;frame_id&quot;: &quot;fr-65f2acf2&quot;,
-      &quot;quote&quot;: &quot;El repositorio no debe implementar runtime distribuido en el MVP&quot;,
-      &quot;source_id&quot;: &quot;doc-81db4fdbc30f&quot;,
-      &quot;support_hash&quot;: &quot;3caad89e08dc35e5be6a3a3f2adde3058ce82a9cce6722efece9baeea85dec6d&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
       &quot;claim_id&quot;: &quot;cand-76d116de&quot;,
       &quot;claim_text&quot;: &quot;El repositorio no debe implementar autenticaci\u00f3n en el MVP&quot;,
       &quot;claim_type&quot;: &quot;negative_constraint&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;mvp&quot;
+      ],
       &quot;evidence_id&quot;: &quot;3a4258c1-cfd8-5020-8125-3ca0d268f9ff&quot;,
       &quot;frame_id&quot;: &quot;fr-67cb0b53&quot;,
       &quot;quote&quot;: &quot;El repositorio no debe implementar autenticaci\u00f3n en el MVP&quot;,
@@ -211,26 +218,12 @@ Context:
     {
       &quot;block_id&quot;: &quot;blk-001&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-972cd502&quot;,
-      &quot;tokens&quot;: 12
-    },
-    {
-      &quot;block_id&quot;: &quot;blk-002&quot;,
-      &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-65f2acf2&quot;,
-      &quot;tokens&quot;: 10
-    },
-    {
-      &quot;block_id&quot;: &quot;blk-003&quot;,
-      &quot;role&quot;: &quot;evidence&quot;,
       &quot;source_ref&quot;: &quot;frame://fr-67cb0b53&quot;,
-      &quot;tokens&quot;: 9
+      &quot;tokens&quot;: 18
     }
   ],
   &quot;mandatory_citations&quot;: [
-    &quot;2806bad7-cd40-5bc6-b80c-a7d3f6395ca6&quot;,
-    &quot;3a4258c1-cfd8-5020-8125-3ca0d268f9ff&quot;,
-    &quot;fd729d01-6f36-5177-bb2e-f6cdf410f09d&quot;
+    &quot;3a4258c1-cfd8-5020-8125-3ca0d268f9ff&quot;
   ],
   &quot;objective&quot;: &quot;\u00bfQu\u00e9 caracter\u00edsticas de plataforma no pueden implementarse en el MVP?&quot;,
   &quot;output_contract&quot;: {
@@ -248,39 +241,18 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;El repositorio no debe implementar ejecuci\u00f3n de trading MT5 en el MVP, ni runtime distribuido en el MVP, ni autenticaci\u00f3n en el MVP.&quot;,
+  &quot;answer&quot;: &quot;El repositorio no debe implementar autenticaci\u00f3n en el MVP.&quot;,
   &quot;citations&quot;: [
-    &quot;fd729d01-6f36-5177-bb2e-f6cdf410f09d&quot;,
-    &quot;2806bad7-cd40-5bc6-b80c-a7d3f6395ca6&quot;,
     &quot;3a4258c1-cfd8-5020-8125-3ca0d268f9ff&quot;
   ],
   &quot;claim_cards&quot;: [
     {
-      &quot;claim_id&quot;: &quot;cand-641174ca&quot;,
-      &quot;claim_text&quot;: &quot;El repositorio no debe implementar ejecuci\u00f3n de trading MT5 en el MVP&quot;,
-      &quot;claim_type&quot;: &quot;negative_constraint&quot;,
-      &quot;evidence_id&quot;: &quot;fd729d01-6f36-5177-bb2e-f6cdf410f09d&quot;,
-      &quot;frame_id&quot;: &quot;fr-972cd502&quot;,
-      &quot;quote&quot;: &quot;El repositorio no debe implementar ejecuci\u00f3n de trading MT5 en el MVP&quot;,
-      &quot;source_id&quot;: &quot;doc-81db4fdbc30f&quot;,
-      &quot;support_hash&quot;: &quot;edc14474c3488719aaebf9ec6da79c35bb193fc007b84013cf215a5f294e926b&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-4a7a56e2&quot;,
-      &quot;claim_text&quot;: &quot;El repositorio no debe implementar runtime distribuido en el MVP&quot;,
-      &quot;claim_type&quot;: &quot;negative_constraint&quot;,
-      &quot;evidence_id&quot;: &quot;2806bad7-cd40-5bc6-b80c-a7d3f6395ca6&quot;,
-      &quot;frame_id&quot;: &quot;fr-65f2acf2&quot;,
-      &quot;quote&quot;: &quot;El repositorio no debe implementar runtime distribuido en el MVP&quot;,
-      &quot;source_id&quot;: &quot;doc-81db4fdbc30f&quot;,
-      &quot;support_hash&quot;: &quot;3caad89e08dc35e5be6a3a3f2adde3058ce82a9cce6722efece9baeea85dec6d&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
       &quot;claim_id&quot;: &quot;cand-76d116de&quot;,
       &quot;claim_text&quot;: &quot;El repositorio no debe implementar autenticaci\u00f3n en el MVP&quot;,
       &quot;claim_type&quot;: &quot;negative_constraint&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;mvp&quot;
+      ],
       &quot;evidence_id&quot;: &quot;3a4258c1-cfd8-5020-8125-3ca0d268f9ff&quot;,
       &quot;frame_id&quot;: &quot;fr-67cb0b53&quot;,
       &quot;quote&quot;: &quot;El repositorio no debe implementar autenticaci\u00f3n en el MVP&quot;,
@@ -289,6 +261,26 @@ Context:
       &quot;support_status&quot;: &quot;supported&quot;
     }
   ],
+  &quot;coverage_summary&quot;: {
+    &quot;covered_terms&quot;: [
+      &quot;mvp&quot;
+    ],
+    &quot;missing_terms&quot;: [
+      &quot;caracter\u00edsticas&quot;,
+      &quot;implementarse&quot;,
+      &quot;plataforma&quot;,
+      &quot;pueden&quot;,
+      &quot;qu\u00e9&quot;
+    ],
+    &quot;query_terms&quot;: [
+      &quot;caracter\u00edsticas&quot;,
+      &quot;implementarse&quot;,
+      &quot;mvp&quot;,
+      &quot;plataforma&quot;,
+      &quot;pueden&quot;,
+      &quot;qu\u00e9&quot;
+    ]
+  },
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>

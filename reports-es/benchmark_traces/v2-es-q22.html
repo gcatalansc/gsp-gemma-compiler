@@ -67,6 +67,14 @@
       <h3>Compression</h3>
       <div class="metric">1.0</div>
     </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.43</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.31425</div>
+    </div>
   </div>
 
   <h3>Prompt</h3>
@@ -89,6 +97,7 @@ Trace Explorer debe mostrar la consulta seleccionada, el resumen de datos almace
   &quot;answer&quot;: &quot;The final prompt of the model should indicate to the provider that they use only the provided context and citations.&quot;,
   &quot;citations&quot;: [],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -107,6 +116,14 @@ Trace Explorer debe mostrar la consulta seleccionada, el resumen de datos almace
     <div>
       <h3>Compression</h3>
       <div class="metric">1.0</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.18</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.7705</div>
     </div>
   </div>
 
@@ -136,6 +153,7 @@ Context:
     &quot;39a21c89-259e-5410-83c9-fed8885c6bfa&quot;
   ],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -150,10 +168,18 @@ Context:
       <h3>Unsupported claim rate</h3>
       <div class="metric">0.0</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">47</div></div>
+    <div><h3>Input tokens</h3><div class="metric">36</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">1.446809</div>
+      <div class="metric">1.888889</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">0.41</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.834194</div>
     </div>
   </div>
 
@@ -172,33 +198,18 @@ Context:
       &quot;claim_id&quot;: &quot;cand-20ceb674&quot;,
       &quot;claim_text&quot;: &quot;El prompt final del modelo debe indicar al proveedor que use solo el contexto suministrado y las citas&quot;,
       &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;contexto&quot;,
+        &quot;debe&quot;,
+        &quot;final&quot;,
+        &quot;modelo&quot;,
+        &quot;prompt&quot;
+      ],
       &quot;evidence_id&quot;: &quot;5891940d-2568-5bbf-9197-0ddb320c1c3e&quot;,
       &quot;frame_id&quot;: &quot;fr-bed547c4&quot;,
       &quot;quote&quot;: &quot;El prompt final del modelo debe indicar al proveedor que use solo el contexto suministrado y las citas&quot;,
       &quot;source_id&quot;: &quot;doc-db8cab7e41e4&quot;,
       &quot;support_hash&quot;: &quot;55e47c67543a3018be2ad94ed28dc5304469aece1f4757dd6e7f223b51bfbdd7&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-c65a1730&quot;,
-      &quot;claim_text&quot;: &quot;El prompt final enviado al modelo debe ser visible en `reports/model_runs&quot;,
-      &quot;claim_type&quot;: &quot;requirement&quot;,
-      &quot;evidence_id&quot;: &quot;138f1a74-5653-522f-8ac7-6397ef0544a7&quot;,
-      &quot;frame_id&quot;: &quot;fr-8b5fb8f2&quot;,
-      &quot;quote&quot;: &quot;El prompt final enviado al modelo debe ser visible en `reports/model_runs&quot;,
-      &quot;source_id&quot;: &quot;doc-734327a4edcb&quot;,
-      &quot;support_hash&quot;: &quot;715db620a9f2b43dca1d38359782e40598857666ad1e57bd1f00db8a3b905a2c&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-4587d939&quot;,
-      &quot;claim_text&quot;: &quot;Trace Explorer debe mostrar la consulta seleccionada, el resumen de datos almacenados y el prompt enviado al modelo&quot;,
-      &quot;claim_type&quot;: &quot;requirement&quot;,
-      &quot;evidence_id&quot;: &quot;39a21c89-259e-5410-83c9-fed8885c6bfa&quot;,
-      &quot;frame_id&quot;: &quot;fr-8067954c&quot;,
-      &quot;quote&quot;: &quot;Trace Explorer debe mostrar la consulta seleccionada, el resumen de datos almacenados y el prompt enviado al modelo&quot;,
-      &quot;source_id&quot;: &quot;doc-734327a4edcb&quot;,
-      &quot;support_hash&quot;: &quot;2adf86c5e309f76a6e95958c91ef9e10aab61b8ce5770f6d4f32efe1bef2149d&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
     }
   ],
@@ -207,24 +218,10 @@ Context:
       &quot;block_id&quot;: &quot;blk-001&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
       &quot;source_ref&quot;: &quot;frame://fr-bed547c4&quot;,
-      &quot;tokens&quot;: 18
-    },
-    {
-      &quot;block_id&quot;: &quot;blk-002&quot;,
-      &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-8b5fb8f2&quot;,
-      &quot;tokens&quot;: 11
-    },
-    {
-      &quot;block_id&quot;: &quot;blk-003&quot;,
-      &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-8067954c&quot;,
-      &quot;tokens&quot;: 18
+      &quot;tokens&quot;: 36
     }
   ],
   &quot;mandatory_citations&quot;: [
-    &quot;138f1a74-5653-522f-8ac7-6397ef0544a7&quot;,
-    &quot;39a21c89-259e-5410-83c9-fed8885c6bfa&quot;,
     &quot;5891940d-2568-5bbf-9197-0ddb320c1c3e&quot;
   ],
   &quot;objective&quot;: &quot;\u00bfQu\u00e9 debe exigir el prompt final del modelo sobre el uso del contexto?&quot;,
@@ -252,36 +249,47 @@ Context:
       &quot;claim_id&quot;: &quot;cand-20ceb674&quot;,
       &quot;claim_text&quot;: &quot;El prompt final del modelo debe indicar al proveedor que use solo el contexto suministrado y las citas&quot;,
       &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;contexto&quot;,
+        &quot;debe&quot;,
+        &quot;final&quot;,
+        &quot;modelo&quot;,
+        &quot;prompt&quot;
+      ],
       &quot;evidence_id&quot;: &quot;5891940d-2568-5bbf-9197-0ddb320c1c3e&quot;,
       &quot;frame_id&quot;: &quot;fr-bed547c4&quot;,
       &quot;quote&quot;: &quot;El prompt final del modelo debe indicar al proveedor que use solo el contexto suministrado y las citas&quot;,
       &quot;source_id&quot;: &quot;doc-db8cab7e41e4&quot;,
       &quot;support_hash&quot;: &quot;55e47c67543a3018be2ad94ed28dc5304469aece1f4757dd6e7f223b51bfbdd7&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-c65a1730&quot;,
-      &quot;claim_text&quot;: &quot;El prompt final enviado al modelo debe ser visible en `reports/model_runs&quot;,
-      &quot;claim_type&quot;: &quot;requirement&quot;,
-      &quot;evidence_id&quot;: &quot;138f1a74-5653-522f-8ac7-6397ef0544a7&quot;,
-      &quot;frame_id&quot;: &quot;fr-8b5fb8f2&quot;,
-      &quot;quote&quot;: &quot;El prompt final enviado al modelo debe ser visible en `reports/model_runs&quot;,
-      &quot;source_id&quot;: &quot;doc-734327a4edcb&quot;,
-      &quot;support_hash&quot;: &quot;715db620a9f2b43dca1d38359782e40598857666ad1e57bd1f00db8a3b905a2c&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-4587d939&quot;,
-      &quot;claim_text&quot;: &quot;Trace Explorer debe mostrar la consulta seleccionada, el resumen de datos almacenados y el prompt enviado al modelo&quot;,
-      &quot;claim_type&quot;: &quot;requirement&quot;,
-      &quot;evidence_id&quot;: &quot;39a21c89-259e-5410-83c9-fed8885c6bfa&quot;,
-      &quot;frame_id&quot;: &quot;fr-8067954c&quot;,
-      &quot;quote&quot;: &quot;Trace Explorer debe mostrar la consulta seleccionada, el resumen de datos almacenados y el prompt enviado al modelo&quot;,
-      &quot;source_id&quot;: &quot;doc-734327a4edcb&quot;,
-      &quot;support_hash&quot;: &quot;2adf86c5e309f76a6e95958c91ef9e10aab61b8ce5770f6d4f32efe1bef2149d&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
     }
   ],
+  &quot;coverage_summary&quot;: {
+    &quot;covered_terms&quot;: [
+      &quot;contexto&quot;,
+      &quot;debe&quot;,
+      &quot;final&quot;,
+      &quot;modelo&quot;,
+      &quot;prompt&quot;
+    ],
+    &quot;missing_terms&quot;: [
+      &quot;exigir&quot;,
+      &quot;qu\u00e9&quot;,
+      &quot;sobre&quot;,
+      &quot;uso&quot;
+    ],
+    &quot;query_terms&quot;: [
+      &quot;contexto&quot;,
+      &quot;debe&quot;,
+      &quot;exigir&quot;,
+      &quot;final&quot;,
+      &quot;modelo&quot;,
+      &quot;prompt&quot;,
+      &quot;qu\u00e9&quot;,
+      &quot;sobre&quot;,
+      &quot;uso&quot;
+    ]
+  },
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>

@@ -67,6 +67,14 @@
       <h3>Compression</h3>
       <div class="metric">1.0</div>
     </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.54</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.3115</div>
+    </div>
   </div>
 
   <h3>Prompt</h3>
@@ -91,6 +99,7 @@ Semantic Compilation no es un wrapper de prompt alrededor de un modelo más gran
     &quot;18 de mayo, un benchmark mock fue presentado accidentalmente como benchmark Ollama en una nota borrador.&quot;
   ],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -109,6 +118,14 @@ Semantic Compilation no es un wrapper de prompt alrededor de un modelo más gran
     <div>
       <h3>Compression</h3>
       <div class="metric">1.0</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.29</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.76775</div>
     </div>
   </div>
 
@@ -137,6 +154,7 @@ Context:
     &quot;171f4cdf-a3b4-5d05-9e54-201c71199eda&quot;
   ],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -151,10 +169,18 @@ Context:
       <h3>Unsupported claim rate</h3>
       <div class="metric">0.0</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">44</div></div>
+    <div><h3>Input tokens</h3><div class="metric">32</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">1.795455</div>
+      <div class="metric">2.46875</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">0.37</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.864187</div>
     </div>
   </div>
 
@@ -173,33 +199,17 @@ Context:
       &quot;claim_id&quot;: &quot;cand-2956b546&quot;,
       &quot;claim_text&quot;: &quot;El revisor deber\u00eda poder inspeccionar base de datos, consulta, prompt, respuesta, citas y puntaje de benchmark&quot;,
       &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;benchmark&quot;,
+        &quot;deber\u00eda&quot;,
+        &quot;inspeccionar&quot;,
+        &quot;revisor&quot;
+      ],
       &quot;evidence_id&quot;: &quot;b31abd06-bfd5-5b80-b5f5-7a756a216963&quot;,
       &quot;frame_id&quot;: &quot;fr-cb4e3226&quot;,
       &quot;quote&quot;: &quot;El revisor deber\u00eda poder inspeccionar base de datos, consulta, prompt, respuesta, citas y puntaje de benchmark&quot;,
       &quot;source_id&quot;: &quot;doc-4d90d78fa392&quot;,
       &quot;support_hash&quot;: &quot;8648196f86c05f733da571205a5c1d6311cc079dbd055df203a5c50cdac0d0ce&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-5590a292&quot;,
-      &quot;claim_text&quot;: &quot;La provenance de frames debe apuntar a evidence IDs o referencias de fuente inspeccionables&quot;,
-      &quot;claim_type&quot;: &quot;requirement&quot;,
-      &quot;evidence_id&quot;: &quot;0b16b2c5-4f10-58ee-83b7-92c555e80de1&quot;,
-      &quot;frame_id&quot;: &quot;fr-f4ef94a8&quot;,
-      &quot;quote&quot;: &quot;La provenance de frames debe apuntar a evidence IDs o referencias de fuente inspeccionables&quot;,
-      &quot;source_id&quot;: &quot;doc-0758d26862e8&quot;,
-      &quot;support_hash&quot;: &quot;6cd63593b6f7bb7fea2886092ee83f4792b10c9acf763772b55a4a07477a15dc&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-76cbcfa4&quot;,
-      &quot;claim_text&quot;: &quot;Semantic Compilation no es un wrapper de prompt alrededor de un modelo m\u00e1s grande&quot;,
-      &quot;claim_type&quot;: &quot;model_config&quot;,
-      &quot;evidence_id&quot;: &quot;171f4cdf-a3b4-5d05-9e54-201c71199eda&quot;,
-      &quot;frame_id&quot;: &quot;fr-b2e8a2a1&quot;,
-      &quot;quote&quot;: &quot;Semantic Compilation no es un wrapper de prompt alrededor de un modelo m\u00e1s grande&quot;,
-      &quot;source_id&quot;: &quot;doc-85e3efc9fdb0&quot;,
-      &quot;support_hash&quot;: &quot;91f520124c531c6cd2b82f502516372c0c0068abc4d51c0a799ec4367c6c6d8b&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
     }
   ],
@@ -208,24 +218,10 @@ Context:
       &quot;block_id&quot;: &quot;blk-001&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
       &quot;source_ref&quot;: &quot;frame://fr-cb4e3226&quot;,
-      &quot;tokens&quot;: 16
-    },
-    {
-      &quot;block_id&quot;: &quot;blk-002&quot;,
-      &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-f4ef94a8&quot;,
-      &quot;tokens&quot;: 14
-    },
-    {
-      &quot;block_id&quot;: &quot;blk-003&quot;,
-      &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-b2e8a2a1&quot;,
-      &quot;tokens&quot;: 14
+      &quot;tokens&quot;: 32
     }
   ],
   &quot;mandatory_citations&quot;: [
-    &quot;0b16b2c5-4f10-58ee-83b7-92c555e80de1&quot;,
-    &quot;171f4cdf-a3b4-5d05-9e54-201c71199eda&quot;,
     &quot;b31abd06-bfd5-5b80-b5f5-7a756a216963&quot;
   ],
   &quot;objective&quot;: &quot;\u00bfQu\u00e9 exactamente deber\u00eda inspeccionar un revisor para confiar en el benchmark?&quot;,
@@ -246,8 +242,6 @@ Context:
   <pre>{
   &quot;answer&quot;: &quot;Un revisor debe poder inspeccionar base de datos, consulta, prompt, respuesta, citas y puntaje de benchmark.&quot;,
   &quot;citations&quot;: [
-    &quot;0b16b2c5-4f10-58ee-83b7-92c555e80de1&quot;,
-    &quot;171f4cdf-a3b4-5d05-9e54-201c71199eda&quot;,
     &quot;b31abd06-bfd5-5b80-b5f5-7a756a216963&quot;
   ],
   &quot;claim_cards&quot;: [
@@ -255,36 +249,42 @@ Context:
       &quot;claim_id&quot;: &quot;cand-2956b546&quot;,
       &quot;claim_text&quot;: &quot;El revisor deber\u00eda poder inspeccionar base de datos, consulta, prompt, respuesta, citas y puntaje de benchmark&quot;,
       &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;benchmark&quot;,
+        &quot;deber\u00eda&quot;,
+        &quot;inspeccionar&quot;,
+        &quot;revisor&quot;
+      ],
       &quot;evidence_id&quot;: &quot;b31abd06-bfd5-5b80-b5f5-7a756a216963&quot;,
       &quot;frame_id&quot;: &quot;fr-cb4e3226&quot;,
       &quot;quote&quot;: &quot;El revisor deber\u00eda poder inspeccionar base de datos, consulta, prompt, respuesta, citas y puntaje de benchmark&quot;,
       &quot;source_id&quot;: &quot;doc-4d90d78fa392&quot;,
       &quot;support_hash&quot;: &quot;8648196f86c05f733da571205a5c1d6311cc079dbd055df203a5c50cdac0d0ce&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-5590a292&quot;,
-      &quot;claim_text&quot;: &quot;La provenance de frames debe apuntar a evidence IDs o referencias de fuente inspeccionables&quot;,
-      &quot;claim_type&quot;: &quot;requirement&quot;,
-      &quot;evidence_id&quot;: &quot;0b16b2c5-4f10-58ee-83b7-92c555e80de1&quot;,
-      &quot;frame_id&quot;: &quot;fr-f4ef94a8&quot;,
-      &quot;quote&quot;: &quot;La provenance de frames debe apuntar a evidence IDs o referencias de fuente inspeccionables&quot;,
-      &quot;source_id&quot;: &quot;doc-0758d26862e8&quot;,
-      &quot;support_hash&quot;: &quot;6cd63593b6f7bb7fea2886092ee83f4792b10c9acf763772b55a4a07477a15dc&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-76cbcfa4&quot;,
-      &quot;claim_text&quot;: &quot;Semantic Compilation no es un wrapper de prompt alrededor de un modelo m\u00e1s grande&quot;,
-      &quot;claim_type&quot;: &quot;model_config&quot;,
-      &quot;evidence_id&quot;: &quot;171f4cdf-a3b4-5d05-9e54-201c71199eda&quot;,
-      &quot;frame_id&quot;: &quot;fr-b2e8a2a1&quot;,
-      &quot;quote&quot;: &quot;Semantic Compilation no es un wrapper de prompt alrededor de un modelo m\u00e1s grande&quot;,
-      &quot;source_id&quot;: &quot;doc-85e3efc9fdb0&quot;,
-      &quot;support_hash&quot;: &quot;91f520124c531c6cd2b82f502516372c0c0068abc4d51c0a799ec4367c6c6d8b&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
     }
   ],
+  &quot;coverage_summary&quot;: {
+    &quot;covered_terms&quot;: [
+      &quot;benchmark&quot;,
+      &quot;deber\u00eda&quot;,
+      &quot;inspeccionar&quot;,
+      &quot;revisor&quot;
+    ],
+    &quot;missing_terms&quot;: [
+      &quot;confiar&quot;,
+      &quot;exactamente&quot;,
+      &quot;qu\u00e9&quot;
+    ],
+    &quot;query_terms&quot;: [
+      &quot;benchmark&quot;,
+      &quot;confiar&quot;,
+      &quot;deber\u00eda&quot;,
+      &quot;exactamente&quot;,
+      &quot;inspeccionar&quot;,
+      &quot;qu\u00e9&quot;,
+      &quot;revisor&quot;
+    ]
+  },
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>

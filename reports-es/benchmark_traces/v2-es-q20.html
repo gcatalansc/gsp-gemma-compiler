@@ -67,6 +67,14 @@
       <h3>Compression</h3>
       <div class="metric">1.0</div>
     </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.64</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.309</div>
+    </div>
   </div>
 
   <h3>Prompt</h3>
@@ -91,6 +99,7 @@ Después de la corrección, los tests deberían usar un directorio temporal de r
     &quot;El checklist de release ahora requiere revisar proveedor, modelo, cantidad de filas y ruta de dataset antes de publicar.&quot;
   ],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -109,6 +118,14 @@ Después de la corrección, los tests deberían usar un directorio temporal de r
     <div>
       <h3>Compression</h3>
       <div class="metric">1.0</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.39</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.76525</div>
     </div>
   </div>
 
@@ -138,6 +155,7 @@ Context:
     &quot;e74720de-c13a-59b8-bb27-f685fab17f92&quot;
   ],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -152,10 +170,18 @@ Context:
       <h3>Unsupported claim rate</h3>
       <div class="metric">0.0</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">53</div></div>
+    <div><h3>Input tokens</h3><div class="metric">106</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">1.679245</div>
+      <div class="metric">0.839623</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.11</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.764231</div>
     </div>
   </div>
 
@@ -174,6 +200,10 @@ Context:
       &quot;claim_id&quot;: &quot;cand-80c24d10&quot;,
       &quot;claim_text&quot;: &quot;El checklist de release ahora requiere revisar proveedor, modelo, cantidad de filas y ruta de dataset antes de publicar&quot;,
       &quot;claim_type&quot;: &quot;model_config&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;antes&quot;,
+        &quot;publicar&quot;
+      ],
       &quot;evidence_id&quot;: &quot;af4408cd-e785-5d1f-8985-67c74d0e2052&quot;,
       &quot;frame_id&quot;: &quot;fr-0d095245&quot;,
       &quot;quote&quot;: &quot;El checklist de release ahora requiere revisar proveedor, modelo, cantidad de filas y ruta de dataset antes de publicar&quot;,
@@ -182,25 +212,31 @@ Context:
       &quot;support_status&quot;: &quot;supported&quot;
     },
     {
-      &quot;claim_id&quot;: &quot;cand-784e2622&quot;,
-      &quot;claim_text&quot;: &quot;El log del proyecto debe actualizarse cuando cambien materialmente la sem\u00e1ntica de reportes o los datos del benchmark&quot;,
-      &quot;claim_type&quot;: &quot;requirement&quot;,
-      &quot;evidence_id&quot;: &quot;5948e9fe-8499-5f56-ba9e-f876b6d60f00&quot;,
-      &quot;frame_id&quot;: &quot;fr-4eebdcf1&quot;,
-      &quot;quote&quot;: &quot;El log del proyecto debe actualizarse cuando cambien materialmente la sem\u00e1ntica de reportes o los datos del benchmark&quot;,
-      &quot;source_id&quot;: &quot;doc-912f4b618ff6&quot;,
-      &quot;support_hash&quot;: &quot;dc0f94c1a92d8851bdb6d4dc22fb0d7c325aded3631ecb77d71691946218c707&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
       &quot;claim_id&quot;: &quot;cand-d4ef58ce&quot;,
       &quot;claim_text&quot;: &quot;Despu\u00e9s de la correcci\u00f3n, los tests deber\u00edan usar un directorio temporal de reportes cuando sea posible&quot;,
       &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;despu\u00e9s&quot;
+      ],
       &quot;evidence_id&quot;: &quot;e74720de-c13a-59b8-bb27-f685fab17f92&quot;,
       &quot;frame_id&quot;: &quot;fr-27efc716&quot;,
       &quot;quote&quot;: &quot;Despu\u00e9s de la correcci\u00f3n, los tests deber\u00edan usar un directorio temporal de reportes cuando sea posible&quot;,
       &quot;source_id&quot;: &quot;doc-912f4b618ff6&quot;,
       &quot;support_hash&quot;: &quot;1e2df3cadaec120eebf1328b6b8de8cc88605907971d33c6eb7a16047e6c905c&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-784e2622&quot;,
+      &quot;claim_text&quot;: &quot;El log del proyecto debe actualizarse cuando cambien materialmente la sem\u00e1ntica de reportes o los datos del benchmark&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;debe&quot;
+      ],
+      &quot;evidence_id&quot;: &quot;5948e9fe-8499-5f56-ba9e-f876b6d60f00&quot;,
+      &quot;frame_id&quot;: &quot;fr-4eebdcf1&quot;,
+      &quot;quote&quot;: &quot;El log del proyecto debe actualizarse cuando cambien materialmente la sem\u00e1ntica de reportes o los datos del benchmark&quot;,
+      &quot;source_id&quot;: &quot;doc-912f4b618ff6&quot;,
+      &quot;support_hash&quot;: &quot;dc0f94c1a92d8851bdb6d4dc22fb0d7c325aded3631ecb77d71691946218c707&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
     }
   ],
@@ -209,19 +245,19 @@ Context:
       &quot;block_id&quot;: &quot;blk-001&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
       &quot;source_ref&quot;: &quot;frame://fr-0d095245&quot;,
-      &quot;tokens&quot;: 19
+      &quot;tokens&quot;: 38
     },
     {
       &quot;block_id&quot;: &quot;blk-002&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-4eebdcf1&quot;,
-      &quot;tokens&quot;: 18
+      &quot;source_ref&quot;: &quot;frame://fr-27efc716&quot;,
+      &quot;tokens&quot;: 32
     },
     {
       &quot;block_id&quot;: &quot;blk-003&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-27efc716&quot;,
-      &quot;tokens&quot;: 16
+      &quot;source_ref&quot;: &quot;frame://fr-4eebdcf1&quot;,
+      &quot;tokens&quot;: 36
     }
   ],
   &quot;mandatory_citations&quot;: [
@@ -254,6 +290,10 @@ Context:
       &quot;claim_id&quot;: &quot;cand-80c24d10&quot;,
       &quot;claim_text&quot;: &quot;El checklist de release ahora requiere revisar proveedor, modelo, cantidad de filas y ruta de dataset antes de publicar&quot;,
       &quot;claim_type&quot;: &quot;model_config&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;antes&quot;,
+        &quot;publicar&quot;
+      ],
       &quot;evidence_id&quot;: &quot;af4408cd-e785-5d1f-8985-67c74d0e2052&quot;,
       &quot;frame_id&quot;: &quot;fr-0d095245&quot;,
       &quot;quote&quot;: &quot;El checklist de release ahora requiere revisar proveedor, modelo, cantidad de filas y ruta de dataset antes de publicar&quot;,
@@ -262,28 +302,58 @@ Context:
       &quot;support_status&quot;: &quot;supported&quot;
     },
     {
-      &quot;claim_id&quot;: &quot;cand-784e2622&quot;,
-      &quot;claim_text&quot;: &quot;El log del proyecto debe actualizarse cuando cambien materialmente la sem\u00e1ntica de reportes o los datos del benchmark&quot;,
-      &quot;claim_type&quot;: &quot;requirement&quot;,
-      &quot;evidence_id&quot;: &quot;5948e9fe-8499-5f56-ba9e-f876b6d60f00&quot;,
-      &quot;frame_id&quot;: &quot;fr-4eebdcf1&quot;,
-      &quot;quote&quot;: &quot;El log del proyecto debe actualizarse cuando cambien materialmente la sem\u00e1ntica de reportes o los datos del benchmark&quot;,
-      &quot;source_id&quot;: &quot;doc-912f4b618ff6&quot;,
-      &quot;support_hash&quot;: &quot;dc0f94c1a92d8851bdb6d4dc22fb0d7c325aded3631ecb77d71691946218c707&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
       &quot;claim_id&quot;: &quot;cand-d4ef58ce&quot;,
       &quot;claim_text&quot;: &quot;Despu\u00e9s de la correcci\u00f3n, los tests deber\u00edan usar un directorio temporal de reportes cuando sea posible&quot;,
       &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;despu\u00e9s&quot;
+      ],
       &quot;evidence_id&quot;: &quot;e74720de-c13a-59b8-bb27-f685fab17f92&quot;,
       &quot;frame_id&quot;: &quot;fr-27efc716&quot;,
       &quot;quote&quot;: &quot;Despu\u00e9s de la correcci\u00f3n, los tests deber\u00edan usar un directorio temporal de reportes cuando sea posible&quot;,
       &quot;source_id&quot;: &quot;doc-912f4b618ff6&quot;,
       &quot;support_hash&quot;: &quot;1e2df3cadaec120eebf1328b6b8de8cc88605907971d33c6eb7a16047e6c905c&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-784e2622&quot;,
+      &quot;claim_text&quot;: &quot;El log del proyecto debe actualizarse cuando cambien materialmente la sem\u00e1ntica de reportes o los datos del benchmark&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;debe&quot;
+      ],
+      &quot;evidence_id&quot;: &quot;5948e9fe-8499-5f56-ba9e-f876b6d60f00&quot;,
+      &quot;frame_id&quot;: &quot;fr-4eebdcf1&quot;,
+      &quot;quote&quot;: &quot;El log del proyecto debe actualizarse cuando cambien materialmente la sem\u00e1ntica de reportes o los datos del benchmark&quot;,
+      &quot;source_id&quot;: &quot;doc-912f4b618ff6&quot;,
+      &quot;support_hash&quot;: &quot;dc0f94c1a92d8851bdb6d4dc22fb0d7c325aded3631ecb77d71691946218c707&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
     }
   ],
+  &quot;coverage_summary&quot;: {
+    &quot;covered_terms&quot;: [
+      &quot;antes&quot;,
+      &quot;debe&quot;,
+      &quot;despu\u00e9s&quot;,
+      &quot;publicar&quot;
+    ],
+    &quot;missing_terms&quot;: [
+      &quot;incidente&quot;,
+      &quot;mayo&quot;,
+      &quot;qu\u00e9&quot;,
+      &quot;revisarse&quot;
+    ],
+    &quot;query_terms&quot;: [
+      &quot;antes&quot;,
+      &quot;debe&quot;,
+      &quot;despu\u00e9s&quot;,
+      &quot;incidente&quot;,
+      &quot;mayo&quot;,
+      &quot;publicar&quot;,
+      &quot;qu\u00e9&quot;,
+      &quot;revisarse&quot;
+    ]
+  },
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>

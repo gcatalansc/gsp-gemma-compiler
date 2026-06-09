@@ -774,10 +774,19 @@ UI_HTML = r"""<!doctype html>
           latency_ms: row.latency_ms,
           valid_json_rate: row.valid_json_rate,
           abstention_rate: row.abstention_rate,
+          supported_claims_per_100_input_tokens:
+            row.supported_claims_per_100_input_tokens,
+          answer_quality_per_input_token: row.answer_quality_per_input_token,
+          noise_filtering_gain: row.noise_filtering_gain,
+          prompt_workload_score: row.prompt_workload_score,
+          direct_answer_rate: row.direct_answer_rate,
+          small_model_efficiency_score: row.small_model_efficiency_score,
+          semantic_support_similarity: row.semantic_support_similarity,
         })}</pre>`;
       }
       if (tab === "claims") {
         return `<pre>${json({
+          coverage_summary: row.coverage_summary || {},
           claim_cards: row.claim_cards || [],
           unsupported_claims: row.unsupported_claims || [],
         })}</pre>`;

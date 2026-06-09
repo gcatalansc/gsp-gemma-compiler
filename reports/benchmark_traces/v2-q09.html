@@ -67,6 +67,14 @@
       <h3>Compression</h3>
       <div class="metric">1.0</div>
     </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.37</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.31575</div>
+    </div>
   </div>
 
   <h3>Prompt</h3>
@@ -91,6 +99,7 @@ The 2025-12 internal prototype allowed benchmark execution before fixture replay
     &quot;2025-12 internal prototype allowed benchmark execution before fixture replay finished.&quot;
   ],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -109,6 +118,14 @@ The 2025-12 internal prototype allowed benchmark execution before fixture replay
     <div>
       <h3>Compression</h3>
       <div class="metric">1.0</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.12</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.3345</div>
     </div>
   </div>
 
@@ -138,6 +155,7 @@ Context:
     &quot;5d6ad520-19fe-5580-b904-39221c7f0f3b&quot;
   ],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -152,10 +170,18 @@ Context:
       <h3>Unsupported claim rate</h3>
       <div class="metric">0.0</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">24</div></div>
+    <div><h3>Input tokens</h3><div class="metric">48</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">2.166667</div>
+      <div class="metric">1.083333</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">0.63</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.788417</div>
     </div>
   </div>
 
@@ -174,6 +200,12 @@ Context:
       &quot;claim_id&quot;: &quot;cand-89d9249a&quot;,
       &quot;claim_text&quot;: &quot;Fixture replay must pass before benchmark execution is considered valid&quot;,
       &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;benchmark&quot;,
+        &quot;execution&quot;,
+        &quot;fixture&quot;,
+        &quot;replay&quot;
+      ],
       &quot;evidence_id&quot;: &quot;7ca203e2-84be-58ad-a978-3bb202b48286&quot;,
       &quot;frame_id&quot;: &quot;fr-37dda6b1&quot;,
       &quot;quote&quot;: &quot;Fixture replay must pass before benchmark execution is considered valid&quot;,
@@ -185,6 +217,11 @@ Context:
       &quot;claim_id&quot;: &quot;cand-e319f4a1&quot;,
       &quot;claim_text&quot;: &quot;The paired fixture replay statements are intentionally contradictory and exist to test contradiction scanning&quot;,
       &quot;claim_type&quot;: &quot;fact&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;contradiction&quot;,
+        &quot;fixture&quot;,
+        &quot;replay&quot;
+      ],
       &quot;evidence_id&quot;: &quot;2d9cbe4f-c3ca-5a31-bcbb-eb6e0d4ff346&quot;,
       &quot;frame_id&quot;: &quot;fr-319d0cff&quot;,
       &quot;quote&quot;: &quot;The paired fixture replay statements are intentionally contradictory and exist to test contradiction scanning&quot;,
@@ -198,13 +235,13 @@ Context:
       &quot;block_id&quot;: &quot;blk-001&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
       &quot;source_ref&quot;: &quot;frame://fr-37dda6b1&quot;,
-      &quot;tokens&quot;: 10
+      &quot;tokens&quot;: 20
     },
     {
       &quot;block_id&quot;: &quot;blk-002&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
       &quot;source_ref&quot;: &quot;frame://fr-319d0cff&quot;,
-      &quot;tokens&quot;: 14
+      &quot;tokens&quot;: 28
     }
   ],
   &quot;mandatory_citations&quot;: [
@@ -243,15 +280,22 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;The paired fixture replay statements are intentionally contradictory and exist to test contradiction scanning.&quot;,
+  &quot;answer&quot;: &quot;The claim that fixture replay must pass before benchmark execution is considered valid exists as a requirement. The paired fixture replay statements are intentionally contradictory and exist to test contradiction scanning.&quot;,
   &quot;citations&quot;: [
-    &quot;2d9cbe4f-c3ca-5a31-bcbb-eb6e0d4ff346&quot;
+    &quot;2d9cbe4f-c3ca-5a31-bcbb-eb6e0d4ff346&quot;,
+    &quot;7ca203e2-84be-58ad-a978-3bb202b48286&quot;
   ],
   &quot;claim_cards&quot;: [
     {
       &quot;claim_id&quot;: &quot;cand-89d9249a&quot;,
       &quot;claim_text&quot;: &quot;Fixture replay must pass before benchmark execution is considered valid&quot;,
       &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;benchmark&quot;,
+        &quot;execution&quot;,
+        &quot;fixture&quot;,
+        &quot;replay&quot;
+      ],
       &quot;evidence_id&quot;: &quot;7ca203e2-84be-58ad-a978-3bb202b48286&quot;,
       &quot;frame_id&quot;: &quot;fr-37dda6b1&quot;,
       &quot;quote&quot;: &quot;Fixture replay must pass before benchmark execution is considered valid&quot;,
@@ -263,6 +307,11 @@ Context:
       &quot;claim_id&quot;: &quot;cand-e319f4a1&quot;,
       &quot;claim_text&quot;: &quot;The paired fixture replay statements are intentionally contradictory and exist to test contradiction scanning&quot;,
       &quot;claim_type&quot;: &quot;fact&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;contradiction&quot;,
+        &quot;fixture&quot;,
+        &quot;replay&quot;
+      ],
       &quot;evidence_id&quot;: &quot;2d9cbe4f-c3ca-5a31-bcbb-eb6e0d4ff346&quot;,
       &quot;frame_id&quot;: &quot;fr-319d0cff&quot;,
       &quot;quote&quot;: &quot;The paired fixture replay statements are intentionally contradictory and exist to test contradiction scanning&quot;,
@@ -271,8 +320,34 @@ Context:
       &quot;support_status&quot;: &quot;supported&quot;
     }
   ],
+  &quot;coverage_summary&quot;: {
+    &quot;covered_terms&quot;: [
+      &quot;benchmark&quot;,
+      &quot;contradiction&quot;,
+      &quot;execution&quot;,
+      &quot;fixture&quot;,
+      &quot;replay&quot;
+    ],
+    &quot;missing_terms&quot;: [
+      &quot;around&quot;,
+      &quot;exists&quot;,
+      &quot;what&quot;
+    ],
+    &quot;query_terms&quot;: [
+      &quot;around&quot;,
+      &quot;benchmark&quot;,
+      &quot;contradiction&quot;,
+      &quot;execution&quot;,
+      &quot;exists&quot;,
+      &quot;fixture&quot;,
+      &quot;replay&quot;,
+      &quot;what&quot;
+    ]
+  },
   &quot;parse_status&quot;: &quot;valid_json&quot;,
-  &quot;unsupported_claims&quot;: []
+  &quot;unsupported_claims&quot;: [
+    &quot;{&#x27;claim_id&#x27;: &#x27;cand-e319f4a1&#x27;, &#x27;claim_text&#x27;: &#x27;The paired fixture replay statements are intentionally contradictory and exist to test contradiction scanning&#x27;, &#x27;claim_type&#x27;: &#x27;fact&#x27;, &#x27;coverage_terms&#x27;: [&#x27;contradiction&#x27;, &#x27;fixture&#x27;, &#x27;replay&#x27;]}&quot;
+  ]
 }</pre>
 </section>
 

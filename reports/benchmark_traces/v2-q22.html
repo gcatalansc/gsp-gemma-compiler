@@ -67,6 +67,14 @@
       <h3>Compression</h3>
       <div class="metric">1.0</div>
     </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.39</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.31525</div>
+    </div>
   </div>
 
   <h3>Prompt</h3>
@@ -92,6 +100,7 @@ The compiled context should be smaller than raw context when noisy retrieved par
     &quot;reports/trace.json&quot;
   ],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -110,6 +119,14 @@ The compiled context should be smaller than raw context when noisy retrieved par
     <div>
       <h3>Compression</h3>
       <div class="metric">1.0</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.14</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.7715</div>
     </div>
   </div>
 
@@ -139,6 +156,7 @@ Context:
     &quot;3b4f3c1f-1451-5b6d-92a0-7d530bee56a2&quot;
   ],
   &quot;claim_cards&quot;: [],
+  &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -153,10 +171,18 @@ Context:
       <h3>Unsupported claim rate</h3>
       <div class="metric">0.0</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">40</div></div>
+    <div><h3>Input tokens</h3><div class="metric">30</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">1.6</div>
+      <div class="metric">2.133333</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">0.35</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.847917</div>
     </div>
   </div>
 
@@ -175,33 +201,18 @@ Context:
       &quot;claim_id&quot;: &quot;cand-18d8443d&quot;,
       &quot;claim_text&quot;: &quot;The final model prompt must tell the provider to use only supplied context and citations&quot;,
       &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;context&quot;,
+        &quot;final&quot;,
+        &quot;model&quot;,
+        &quot;prompt&quot;,
+        &quot;use&quot;
+      ],
       &quot;evidence_id&quot;: &quot;947b663c-043f-5162-bf7d-5d3325ebe40a&quot;,
       &quot;frame_id&quot;: &quot;fr-6f483468&quot;,
       &quot;quote&quot;: &quot;The final model prompt must tell the provider to use only supplied context and citations&quot;,
       &quot;source_id&quot;: &quot;doc-9caf33b22530&quot;,
       &quot;support_hash&quot;: &quot;beaf41394ec832a4c6f8cb7a27111bd4dc99c1d291650b87ff69d0b55763c206&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-c1cf41bc&quot;,
-      &quot;claim_text&quot;: &quot;The final prompt sent to the model must be visible in `reports/model_runs&quot;,
-      &quot;claim_type&quot;: &quot;requirement&quot;,
-      &quot;evidence_id&quot;: &quot;dad8508a-b872-533a-9c7a-ad8063ed15f6&quot;,
-      &quot;frame_id&quot;: &quot;fr-1cb01eda&quot;,
-      &quot;quote&quot;: &quot;The final prompt sent to the model must be visible in `reports/model_runs&quot;,
-      &quot;source_id&quot;: &quot;doc-e2719a1f20e4&quot;,
-      &quot;support_hash&quot;: &quot;c160150eb11e4debfa315bbba9075b7466bb5205aba6a9ffa71b3da8050dcfb4&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-3d216707&quot;,
-      &quot;claim_text&quot;: &quot;The final prompt for a single traced query must be visible in `reports/trace&quot;,
-      &quot;claim_type&quot;: &quot;requirement&quot;,
-      &quot;evidence_id&quot;: &quot;f9d4fc29-45b6-511e-894f-a4329bded26f&quot;,
-      &quot;frame_id&quot;: &quot;fr-57be7e17&quot;,
-      &quot;quote&quot;: &quot;The final prompt for a single traced query must be visible in `reports/trace&quot;,
-      &quot;source_id&quot;: &quot;doc-e2719a1f20e4&quot;,
-      &quot;support_hash&quot;: &quot;b62fc2f23c33b3a32d08286f1960f0f916f88e8e7fe7e67ff16d099c235ca031&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
     }
   ],
@@ -210,25 +221,11 @@ Context:
       &quot;block_id&quot;: &quot;blk-001&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
       &quot;source_ref&quot;: &quot;frame://fr-6f483468&quot;,
-      &quot;tokens&quot;: 15
-    },
-    {
-      &quot;block_id&quot;: &quot;blk-002&quot;,
-      &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-1cb01eda&quot;,
-      &quot;tokens&quot;: 12
-    },
-    {
-      &quot;block_id&quot;: &quot;blk-003&quot;,
-      &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-57be7e17&quot;,
-      &quot;tokens&quot;: 13
+      &quot;tokens&quot;: 30
     }
   ],
   &quot;mandatory_citations&quot;: [
-    &quot;947b663c-043f-5162-bf7d-5d3325ebe40a&quot;,
-    &quot;dad8508a-b872-533a-9c7a-ad8063ed15f6&quot;,
-    &quot;f9d4fc29-45b6-511e-894f-a4329bded26f&quot;
+    &quot;947b663c-043f-5162-bf7d-5d3325ebe40a&quot;
   ],
   &quot;objective&quot;: &quot;What should the final model prompt require for context use?&quot;,
   &quot;output_contract&quot;: {
@@ -255,36 +252,45 @@ Context:
       &quot;claim_id&quot;: &quot;cand-18d8443d&quot;,
       &quot;claim_text&quot;: &quot;The final model prompt must tell the provider to use only supplied context and citations&quot;,
       &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;context&quot;,
+        &quot;final&quot;,
+        &quot;model&quot;,
+        &quot;prompt&quot;,
+        &quot;use&quot;
+      ],
       &quot;evidence_id&quot;: &quot;947b663c-043f-5162-bf7d-5d3325ebe40a&quot;,
       &quot;frame_id&quot;: &quot;fr-6f483468&quot;,
       &quot;quote&quot;: &quot;The final model prompt must tell the provider to use only supplied context and citations&quot;,
       &quot;source_id&quot;: &quot;doc-9caf33b22530&quot;,
       &quot;support_hash&quot;: &quot;beaf41394ec832a4c6f8cb7a27111bd4dc99c1d291650b87ff69d0b55763c206&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-c1cf41bc&quot;,
-      &quot;claim_text&quot;: &quot;The final prompt sent to the model must be visible in `reports/model_runs&quot;,
-      &quot;claim_type&quot;: &quot;requirement&quot;,
-      &quot;evidence_id&quot;: &quot;dad8508a-b872-533a-9c7a-ad8063ed15f6&quot;,
-      &quot;frame_id&quot;: &quot;fr-1cb01eda&quot;,
-      &quot;quote&quot;: &quot;The final prompt sent to the model must be visible in `reports/model_runs&quot;,
-      &quot;source_id&quot;: &quot;doc-e2719a1f20e4&quot;,
-      &quot;support_hash&quot;: &quot;c160150eb11e4debfa315bbba9075b7466bb5205aba6a9ffa71b3da8050dcfb4&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
-    },
-    {
-      &quot;claim_id&quot;: &quot;cand-3d216707&quot;,
-      &quot;claim_text&quot;: &quot;The final prompt for a single traced query must be visible in `reports/trace&quot;,
-      &quot;claim_type&quot;: &quot;requirement&quot;,
-      &quot;evidence_id&quot;: &quot;f9d4fc29-45b6-511e-894f-a4329bded26f&quot;,
-      &quot;frame_id&quot;: &quot;fr-57be7e17&quot;,
-      &quot;quote&quot;: &quot;The final prompt for a single traced query must be visible in `reports/trace&quot;,
-      &quot;source_id&quot;: &quot;doc-e2719a1f20e4&quot;,
-      &quot;support_hash&quot;: &quot;b62fc2f23c33b3a32d08286f1960f0f916f88e8e7fe7e67ff16d099c235ca031&quot;,
-      &quot;support_status&quot;: &quot;supported&quot;
     }
   ],
+  &quot;coverage_summary&quot;: {
+    &quot;covered_terms&quot;: [
+      &quot;context&quot;,
+      &quot;final&quot;,
+      &quot;model&quot;,
+      &quot;prompt&quot;,
+      &quot;use&quot;
+    ],
+    &quot;missing_terms&quot;: [
+      &quot;require&quot;,
+      &quot;should&quot;,
+      &quot;what&quot;
+    ],
+    &quot;query_terms&quot;: [
+      &quot;context&quot;,
+      &quot;final&quot;,
+      &quot;model&quot;,
+      &quot;prompt&quot;,
+      &quot;require&quot;,
+      &quot;should&quot;,
+      &quot;use&quot;,
+      &quot;what&quot;
+    ]
+  },
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>

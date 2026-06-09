@@ -13,7 +13,7 @@ runner = CliRunner()
 def test_readme_demo_commands_match_current_cli() -> None:
     readme = (PROJECT_ROOT / "README.md").read_text(encoding="utf-8")
 
-    assert "--model gemma" not in readme
+    assert "answer --mode compiled --model gemma" not in readme
     required_commands = [
         "uv run python -m gspgemma verify-upstream-hashes",
         "uv run python -m gspgemma validate-contracts --schema-root",
@@ -54,6 +54,8 @@ def test_readme_cli_commands_execute_with_temp_reports(tmp_path, monkeypatch) ->
 
     assert commands
     for command in commands:
+        if "--provider" in command and command[command.index("--provider") + 1] == "ollama":
+            continue
         result = runner.invoke(app, command)
         assert result.exit_code == 0, f"{command}: {result.output}"
 
@@ -71,8 +73,23 @@ def test_metrics_profile_documents_report_fields() -> None:
         "answer_relevance",
         "context_compression_ratio",
         "contradiction_cluster_count",
+        "latency_ms",
+        "valid_json_rate",
     ]:
         assert field in profile
     assert "raw" in profile
     assert "rag" in profile
     assert "compiled" in profile
+
+
+def test_local_demo_docs_reference_ollama_sqlite_and_portfolio_dataset() -> None:
+    setup = (PROJECT_ROOT / "docs" / "LOCAL_MODEL_SETUP.md").read_text(encoding="utf-8")
+    demo = (PROJECT_ROOT / "docs" / "DEMO_SCRIPT.md").read_text(encoding="utf-8")
+    readme = (PROJECT_ROOT / "README.md").read_text(encoding="utf-8")
+
+    for content in [setup, demo, readme]:
+        assert "ollama" in content.lower()
+        assert "gemma2:2b" in content
+        assert "examples/portfolio_qa_gold.json" in content
+    assert "--store sqlite" in demo
+    assert "model_runs.jsonl" in demo

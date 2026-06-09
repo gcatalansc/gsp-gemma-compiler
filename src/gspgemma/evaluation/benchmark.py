@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import csv
 import json
+import time
 from pathlib import Path
 from typing import Any
 
@@ -10,10 +11,12 @@ from gspgemma.contracts.loader import load_schema_catalog
 from gspgemma.contracts.validator import build_schema_registry, validate_instance
 from gspgemma.ingest.pipeline import build_corpus_index
 from gspgemma.models.mock import answer_with_mock
+from gspgemma.models.ollama import DEFAULT_OLLAMA_BASE_URL, DEFAULT_OLLAMA_MODEL, OllamaProvider
 from gspgemma.paths import PROJECT_ROOT, reports_root, resolve_project_path
 from gspgemma.projection.pipeline import build_task_projection
 from gspgemma.reports import utc_now, write_report
 from gspgemma.retrieval.pipeline import retrieve_evidence
+from gspgemma.retrieval.sqlite_store import build_sqlite_store, retrieve_evidence_sqlite
 
 MODES = ["raw", "rag", "compiled"]
 METRIC_FIELDS = [
@@ -23,6 +26,8 @@ METRIC_FIELDS = [
     "answer_relevance",
     "context_compression_ratio",
     "contradiction_cluster_count",
+    "latency_ms",
+    "valid_json_rate",
 ]
 
 
@@ -93,6 +98,101 @@ def unsupported_claim_rate(answer: dict[str, Any], evidence_bundle: dict[str, An
     return 0.0 if citation_validity(answer, evidence_bundle) == 1.0 else 1.0
 
 
+def evidence_context(evidence_bundle: dict[str, Any], *, include_ids: bool) -> str:
+    lines = []
+    for item in evidence_bundle.get("evidence_items", []):
+        prefix = f"[{item['evidence_id']}] " if include_ids else ""
+        lines.append(f"{prefix}{item['text']}")
+    return "\n".join(lines)
+
+
+def projection_context(projection_bundle: dict[str, Any]) -> str:
+    return json.dumps(
+        {
+            "objective": projection_bundle.get("objective"),
+            "injected_blocks": projection_bundle.get("injected_blocks", []),
+            "mandatory_citations": projection_bundle.get("mandatory_citations", []),
+            "uncertainty_notes": projection_bundle.get("uncertainty_notes", []),
+            "output_contract": projection_bundle.get("output_contract", {}),
+        },
+        indent=2,
+        sort_keys=True,
+    )
+
+
+def build_prompt(
+    *,
+    mode: str,
+    query: str,
+    evidence_bundle: dict[str, Any],
+    projection_bundle: dict[str, Any],
+) -> str:
+    if mode == "compiled":
+        context = projection_context(projection_bundle)
+        instruction = "Use only the compiled task projection and mandatory citations."
+    elif mode == "rag":
+        context = evidence_context(evidence_bundle, include_ids=True)
+        instruction = "Use only cited evidence IDs from the retrieved context."
+    else:
+        context = evidence_context(evidence_bundle, include_ids=False)
+        instruction = "Use the raw context. Do not invent citations."
+
+    return (
+        f"{instruction}\n"
+        "Return strict JSON with exactly these keys: answer, citations.\n"
+        "citations must be an array of evidence_id strings and may be empty.\n\n"
+        f"Question:\n{query}\n\nContext:\n{context}\n"
+    )
+
+
+def answer_with_provider(
+    *,
+    provider: str,
+    mode: str,
+    query: str,
+    evidence_bundle: dict[str, Any],
+    projection_bundle: dict[str, Any],
+    model: str,
+    base_url: str,
+    temperature: float,
+    timeout: float,
+) -> dict[str, Any]:
+    prompt = build_prompt(
+        mode=mode,
+        query=query,
+        evidence_bundle=evidence_bundle,
+        projection_bundle=projection_bundle,
+    )
+    if provider == "ollama":
+        answer = OllamaProvider(
+            model=model,
+            base_url=base_url,
+            temperature=temperature,
+            timeout=timeout,
+        ).generate(mode=mode, query=query, prompt=prompt)
+    else:
+        started = time.perf_counter()
+        answer = answer_with_mock(
+            mode=mode,
+            query=query,
+            evidence_bundle=evidence_bundle,
+            projection_bundle=projection_bundle if mode == "compiled" else None,
+        )
+        raw_provider_response = dict(answer)
+        answer.update(
+            {
+                "model": "mock",
+                "parse_status": "valid_json",
+                "latency_ms": round((time.perf_counter() - started) * 1000, 3),
+                "prompt_eval_count": None,
+                "eval_count": None,
+                "raw_provider_response": raw_provider_response,
+            }
+        )
+    answer["prompt"] = prompt
+    return answer
+
+
 def benchmark_row(
     *,
     question: dict[str, Any],
@@ -119,8 +219,17 @@ def benchmark_row(
         "answer_relevance": lexical_relevance(question["query"], answer["answer"]),
         "context_compression_ratio": round(raw_token_count / input_tokens, 6),
         "contradiction_cluster_count": contradiction_cluster_count,
+        "latency_ms": float(answer.get("latency_ms") or 0.0),
+        "valid_json_rate": 1.0 if answer.get("parse_status") == "valid_json" else 0.0,
         "answer": answer["answer"],
         "citations": answer.get("citations", []),
+        "parse_status": answer.get("parse_status", "unknown"),
+        "provider": answer.get("provider"),
+        "model": answer.get("model"),
+        "prompt_eval_count": answer.get("prompt_eval_count"),
+        "eval_count": answer.get("eval_count"),
+        "prompt": answer.get("prompt", ""),
+        "raw_provider_response": answer.get("raw_provider_response"),
     }
 
 
@@ -142,19 +251,32 @@ def run_benchmark(
     dataset_path: Path | str,
     *,
     provider: str = "mock",
+    model: str = DEFAULT_OLLAMA_MODEL,
+    base_url: str = DEFAULT_OLLAMA_BASE_URL,
+    temperature: float = 0.0,
+    timeout: float = 120.0,
     corpus_dir: Path | str = PROJECT_ROOT / "examples" / "corpus",
     top_k: int = 5,
+    store: str = "json",
 ) -> dict[str, Any]:
-    if provider != "mock":
-        raise ValueError("Only provider=mock is implemented.")
+    if provider not in {"mock", "ollama"}:
+        raise ValueError("provider must be mock or ollama.")
+    if store not in {"json", "sqlite"}:
+        raise ValueError("store must be json or sqlite.")
 
     dataset = load_dataset(dataset_path)
     index = build_corpus_index(corpus_dir)
+    sqlite_path = reports_root() / "corpus.sqlite"
+    if store == "sqlite":
+        build_sqlite_store(index, sqlite_path)
     rows: list[dict[str, Any]] = []
 
     for question in dataset:
         query = question["query"]
-        evidence_bundle = retrieve_evidence(query, index=index, top_k=top_k)
+        if store == "sqlite":
+            evidence_bundle = retrieve_evidence_sqlite(query, db_path=sqlite_path, top_k=top_k)
+        else:
+            evidence_bundle = retrieve_evidence(query, index=index, top_k=top_k)
         compiled = compile_evidence(evidence_bundle)
         projection_bundle = build_task_projection(compiled["compilation_bundle"], query=query)
         validate_intermediate_bundles(evidence_bundle, compiled, projection_bundle)
@@ -170,11 +292,16 @@ def run_benchmark(
             projection_bundle=projection_bundle,
         )
         for mode in MODES:
-            answer = answer_with_mock(
+            answer = answer_with_provider(
+                provider=provider,
                 mode=mode,
                 query=query,
                 evidence_bundle=evidence_bundle,
-                projection_bundle=projection_bundle if mode == "compiled" else None,
+                projection_bundle=projection_bundle,
+                model=model,
+                base_url=base_url,
+                temperature=temperature,
+                timeout=timeout,
             )
             rows.append(
                 benchmark_row(
@@ -193,6 +320,7 @@ def run_benchmark(
         "generated_at": utc_now(),
         "dataset": str(resolve_project_path(dataset_path)),
         "provider": provider,
+        "model": model if provider == "ollama" else "mock",
         "modes": MODES,
         "checked_count": len(rows),
         "failed_count": 0,
@@ -215,6 +343,8 @@ def write_comparison_csv(result: dict[str, Any], root: Path | None = None) -> Pa
         "answer_relevance",
         "context_compression_ratio",
         "contradiction_cluster_count",
+        "latency_ms",
+        "valid_json_rate",
     ]
     with target.open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=fields)
@@ -256,8 +386,45 @@ def write_benchmark_markdown(result: dict[str, Any], root: Path | None = None) -
     return target
 
 
+def write_model_runs_jsonl(result: dict[str, Any], root: Path | None = None) -> Path:
+    target_root = root or reports_root()
+    target_root.mkdir(parents=True, exist_ok=True)
+    target = target_root / "model_runs.jsonl"
+    fields = [
+        "question_id",
+        "mode",
+        "provider",
+        "model",
+        "prompt",
+        "answer",
+        "citations",
+        "parse_status",
+        "latency_ms",
+        "prompt_eval_count",
+        "eval_count",
+        "raw_provider_response",
+    ]
+    with target.open("w", encoding="utf-8") as handle:
+        for row in result["rows"]:
+            handle.write(json.dumps({field: row.get(field) for field in fields}, sort_keys=True))
+            handle.write("\n")
+    return target
+
+
 def write_benchmark_reports(result: dict[str, Any], root: Path | None = None) -> None:
     target_root = root or reports_root()
-    write_report("metrics.json", result, target_root)
+    metrics_result = {
+        **result,
+        "rows": [
+            {
+                key: value
+                for key, value in row.items()
+                if key not in {"prompt", "raw_provider_response"}
+            }
+            for row in result["rows"]
+        ],
+    }
+    write_report("metrics.json", metrics_result, target_root)
     write_comparison_csv(result, target_root)
     write_benchmark_markdown(result, target_root)
+    write_model_runs_jsonl(result, target_root)

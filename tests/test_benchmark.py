@@ -50,3 +50,63 @@ def test_benchmark_cli_writes_reports() -> None:
     assert "# GSP-Gemma Benchmark" in markdown
     assert "| compiled |" in markdown
     assert "contradictions" in markdown
+
+
+def test_benchmark_writes_model_runs_jsonl(tmp_path) -> None:
+    runner.invoke(app, ["--reports-dir", str(tmp_path), "validate-contracts"])
+    runner.invoke(app, ["--reports-dir", str(tmp_path), "fixture-replay"])
+
+    result = runner.invoke(
+        app,
+        [
+            "--reports-dir",
+            str(tmp_path),
+            "benchmark",
+            "--dataset",
+            str(PROJECT_ROOT / "examples" / "qa_gold.json"),
+            "--provider",
+            "mock",
+        ],
+    )
+
+    assert result.exit_code == 0
+    runs_path = tmp_path / "model_runs.jsonl"
+    rows = [
+        json.loads(line)
+        for line in runs_path.read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    assert rows
+    assert {"question_id", "mode", "provider", "prompt", "answer", "latency_ms"} <= set(
+        rows[0]
+    )
+
+
+def test_benchmark_cli_accepts_portfolio_corpus_and_sqlite_store(tmp_path) -> None:
+    runner.invoke(app, ["--reports-dir", str(tmp_path), "validate-contracts"])
+    runner.invoke(app, ["--reports-dir", str(tmp_path), "fixture-replay"])
+
+    result = runner.invoke(
+        app,
+        [
+            "--reports-dir",
+            str(tmp_path),
+            "benchmark",
+            "--dataset",
+            str(PROJECT_ROOT / "examples" / "portfolio_qa_gold.json"),
+            "--corpus-dir",
+            str(PROJECT_ROOT / "examples" / "portfolio_corpus"),
+            "--store",
+            "sqlite",
+            "--provider",
+            "mock",
+        ],
+    )
+
+    assert result.exit_code == 0
+    metrics = json.loads((tmp_path / "metrics.json").read_text(encoding="utf-8"))
+    dataset = json.loads(
+        (PROJECT_ROOT / "examples" / "portfolio_qa_gold.json").read_text(encoding="utf-8")
+    )
+    assert metrics["checked_count"] == len(dataset) * 3
+    assert (tmp_path / "corpus.sqlite").exists()

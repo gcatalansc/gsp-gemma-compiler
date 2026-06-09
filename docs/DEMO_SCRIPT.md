@@ -1,0 +1,36 @@
+# Recruiter Demo Script
+
+## Pitch
+
+This project demonstrates a local LLM evaluation pipeline for small Gemma-class models. It compares raw context, plain RAG, and compiled semantic packets that preserve provenance and contradictions.
+
+## What To Run
+
+```powershell
+uv run python -m gspgemma validate-contracts
+uv run python -m gspgemma fixture-replay
+uv run python -m gspgemma ingest examples/portfolio_corpus --store sqlite
+uv run python -m gspgemma benchmark --dataset examples/portfolio_qa_gold.json --corpus-dir examples/portfolio_corpus --store sqlite --provider ollama --model gemma2:2b
+```
+
+## What To Show
+
+- `reports/benchmark.md`: concise comparison.
+- `reports/comparison.csv`: row-level metrics.
+- `reports/metrics.json`: complete benchmark payload.
+- `reports/model_runs.jsonl`: prompts, answers, citations, latency, and raw provider responses.
+- `reports/compilation_bundle.json`: upstream-valid compiled semantic frames.
+
+## Talking Points
+
+- The compiler is deterministic; the LLM is not the canonization authority.
+- All intermediate GSP artifacts validate against upstream schemas.
+- SQLite FTS5 provides a local reproducible RAG store.
+- `mock` keeps CI deterministic, while `ollama` proves the pipeline against a real local model.
+- The benchmark tests whether compiled packets improve citation validity, unsupported claim rate, and context compression.
+
+## Honest Limits
+
+- The corpus is intentionally small for a portable portfolio demo.
+- The evaluator is deterministic and conservative; it is not an LLM-as-judge.
+- LM Studio support is deferred because Ollama is enough to prove the local model workflow.

@@ -59,6 +59,8 @@ Implemented:
 - provenance and basic contradiction guards;
 - upstream-valid `TaskProjectionBundle`;
 - CI-safe mock answer provider;
+- Ollama local model provider for recruiter demos;
+- SQLite FTS5 local RAG store;
 - benchmark reports for `raw`, `rag`, and `compiled`;
 - pytest and ruff gates.
 
@@ -85,6 +87,8 @@ All commands below also work as `python -m gspgemma ...` when the virtual enviro
 
 Reports default to `reports/`. Set `GSPGEMMA_REPORTS_DIR` to write command outputs somewhere else, or pass the global `--reports-dir` option before a subcommand for a single CLI invocation.
 
+For a real local model demo, install Ollama and pull `gemma2:2b`. See `docs/LOCAL_MODEL_SETUP.md`.
+
 ## Demo Commands
 
 Run the contract gates first:
@@ -107,6 +111,15 @@ uv run python -m gspgemma answer --mode raw --provider mock --query "What must p
 uv run python -m gspgemma answer --mode rag --provider mock --query "What must pass before benchmark execution?"
 uv run python -m gspgemma answer --mode compiled --provider mock --query "What must pass before benchmark execution?"
 uv run python -m gspgemma benchmark --dataset examples/qa_gold.json --provider mock
+```
+
+Run the recruiter demo with SQLite RAG and Ollama:
+
+```bash
+uv run python -m gspgemma validate-contracts
+uv run python -m gspgemma fixture-replay
+uv run python -m gspgemma ingest examples/portfolio_corpus --store sqlite
+uv run python -m gspgemma benchmark --dataset examples/portfolio_qa_gold.json --corpus-dir examples/portfolio_corpus --store sqlite --provider ollama --model gemma2:2b
 ```
 
 Run local verification:
@@ -137,6 +150,7 @@ reports/answers_compiled.json
 reports/metrics.json
 reports/comparison.csv
 reports/benchmark.md
+reports/model_runs.jsonl
 ```
 
 Current benchmark behavior with the tiny example corpus:
@@ -148,6 +162,7 @@ Current benchmark behavior with the tiny example corpus:
 - contradiction clusters are counted in `metrics.json`, `comparison.csv`, and `benchmark.md`.
 
 The benchmark metric definitions are documented in `docs/METRICS_PROFILE.md`.
+The interview walkthrough is documented in `docs/DEMO_SCRIPT.md`.
 
 ## Non-Degradation Rules
 

@@ -1,0 +1,69 @@
+[
+  {
+    "id": "p1",
+    "query": "What must pass before benchmark execution?",
+    "expected_claims": [
+      "Contract validation must pass before benchmark execution.",
+      "Fixture replay must pass before benchmark execution."
+    ],
+    "relevant_sources": ["01_contract_gates.md"]
+  },
+  {
+    "id": "p2",
+    "query": "What makes the benchmark invalid?",
+    "expected_claims": [
+      "Benchmark execution must not proceed when fixture replay fails."
+    ],
+    "relevant_sources": ["01_contract_gates.md", "04_conflicts_and_limits.md"]
+  },
+  {
+    "id": "p3",
+    "query": "Which local provider and model are used by default?",
+    "expected_claims": [
+      "Ollama must be available before using provider ollama.",
+      "The default local model is gemma2:2b."
+    ],
+    "relevant_sources": ["02_local_model_setup.md"]
+  },
+  {
+    "id": "p4",
+    "query": "Why must mock provider remain available?",
+    "expected_claims": [
+      "The benchmark must keep mock provider available for CI without GPU or API keys."
+    ],
+    "relevant_sources": ["02_local_model_setup.md"]
+  },
+  {
+    "id": "p5",
+    "query": "Who is the primary canonization authority?",
+    "expected_claims": [
+      "The compiler must use deterministic candidate extraction as the canonical core.",
+      "A free LLM must not be the primary canonization authority."
+    ],
+    "relevant_sources": ["03_semantic_compilation.md"]
+  },
+  {
+    "id": "p6",
+    "query": "What must every compiled frame include?",
+    "expected_claims": [
+      "Every compiled frame must include provenance support."
+    ],
+    "relevant_sources": ["03_semantic_compilation.md"]
+  },
+  {
+    "id": "p7",
+    "query": "How should contradictions be surfaced?",
+    "expected_claims": [
+      "Contradictions must be reflected in validation contradiction clusters."
+    ],
+    "relevant_sources": ["03_semantic_compilation.md", "04_conflicts_and_limits.md"]
+  },
+  {
+    "id": "p8",
+    "query": "Which platform features are out of scope for the MVP?",
+    "expected_claims": [
+      "The repository must not implement MT5, auth, UI, distributed runtime, or long term memory in the MVP."
+    ],
+    "relevant_sources": ["04_conflicts_and_limits.md"]
+  }
+]

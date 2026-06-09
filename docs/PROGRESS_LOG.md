@@ -8,11 +8,12 @@ Persistent external memory for this project. Update this file whenever project s
 
 - Repository initialized at `gsp_gemma_portfolio_slice`.
 - Current branch: `master`.
-- Latest completed commit before reports-dir/profile hardening work: `8b1dd4b test: add benchmark fixture and readme smoke`.
-- Working tree was clean before reports-dir/profile hardening work.
+- Latest completed commit before local LLM/RAG hardening work: `b1a1e1d feat: add reports dir option and metrics profile`.
+- Working tree was clean before local LLM/RAG hardening work.
 - This file is now the persistent external memory for project progress and must be updated before context compaction or handoff.
 - Phase 0/1 is implemented: Python package scaffold, CLI, upstream hash verification, schema validation, contract fixture replay, non-degradation guards, tests, sample examples, and generated reports.
 - Phases 2-5 are implemented: ingestion, retrieval, deterministic compilation, projection, mock answers, and benchmark reports.
+- Local demo hardening is implemented: SQLite FTS5 retrieval, Ollama provider support, portfolio corpus/dataset, local model setup docs, demo script, and `model_runs.jsonl`.
 - All required CLI commands are executable locally with `uv run python -m gspgemma ...`.
 
 ### Verified Gates
@@ -21,7 +22,7 @@ Persistent external memory for this project. Update this file whenever project s
 - `uv run python -m gspgemma verify-upstream-hashes`: pass.
 - `uv run python -m gspgemma validate-contracts`: pass.
 - `uv run python -m gspgemma fixture-replay`: pass.
-- `uv run pytest -q`: pass, 26 tests.
+- `uv run pytest -q`: pass, 38 tests.
 - `uv run ruff check .`: pass.
 
 ### Generated Reports
@@ -40,8 +41,8 @@ Persistent external memory for this project. Update this file whenever project s
 
 ### Next Work
 
-- Optional next hardening: add more benchmark datasets or corpus files if a broader portfolio demo is needed.
-- Optional next hardening: add CI workflow configuration once the repo is ready to publish remotely.
+- Next hardening: publish-ready CI workflow configuration once the repo is ready to push remotely.
+- Next hardening: optional lightweight demo UI or notebook only after the CLI/RAG benchmark remains green.
 - Keep future MCP/skills material as workflow documentation only; do not let it substitute compiler-produced bundles.
 
 ### Phase 2 Update
@@ -144,3 +145,35 @@ Persistent external memory for this project. Update this file whenever project s
   - README linking the metrics profile;
   - metrics profile covering all benchmark fields.
 - Verification after reports-dir/profile hardening: full documented CLI chain passes, `pytest -q` passes with 26 tests, and `ruff check .` passes.
+
+### Local LLM/RAG Portfolio Update
+
+- Added SQLite FTS5 retrieval through `gspgemma.retrieval.sqlite_store`.
+- Added `--store json|sqlite` to `ingest`, `retrieve`, and `benchmark`.
+- Added Ollama provider support through `gspgemma.models.ollama`.
+- Added `--provider mock|ollama`, `--model`, `--base-url`, `--temperature`, and `--timeout` to answer/benchmark flows.
+- Added resilient JSON parsing for local model output, including fenced JSON and trailing comma repair.
+- Added `httpx` dependency for local HTTP model providers.
+- Added portfolio demo corpus under `examples/portfolio_corpus/` and dataset `examples/portfolio_qa_gold.json`.
+- Added `docs/LOCAL_MODEL_SETUP.md` and `docs/DEMO_SCRIPT.md`.
+- Updated benchmark reports with `latency_ms`, `valid_json_rate`, provider/model fields, prompt traces, token counts, and `reports/model_runs.jsonl`.
+- Installed Ollama 0.30.6 locally via winget in this workstation.
+- Pulled local models:
+  - `gemma2:2b`
+  - `gemma3:4b`
+- Real benchmark executed with:
+  - `uv run python -m gspgemma benchmark --dataset examples/portfolio_qa_gold.json --corpus-dir examples/portfolio_corpus --store sqlite --provider ollama --model gemma2:2b --timeout 180`
+- Latest real benchmark summary:
+  - `raw`: citation validity `0.0`, unsupported claim rate `1.0`, compression `1.0`.
+  - `rag`: citation validity `1.0`, unsupported claim rate `0.0`, compression `1.0`.
+  - `compiled`: citation validity `0.75`, unsupported claim rate `0.25`, compression `2.350131`.
+- Verification after local LLM/RAG hardening:
+  - `uv run pytest tests/test_ollama_provider.py -q`: pass, 6 tests.
+  - `uv run pytest -q`: pass, 38 tests.
+  - `uv run ruff check .`: pass.
+  - `uv run python -m gspgemma verify-upstream-hashes`: pass.
+  - `uv run python -m gspgemma validate-contracts`: pass.
+  - `uv run python -m gspgemma fixture-replay`: pass.
+  - `uv run python -m gspgemma ingest examples/portfolio_corpus --store sqlite`: pass, 4 documents and 24 chunks.
+  - `uv run python -m gspgemma benchmark --dataset examples/portfolio_qa_gold.json --corpus-dir examples/portfolio_corpus --store sqlite --provider mock`: pass, 24 rows.
+  - `uv run python -m gspgemma benchmark --dataset examples/portfolio_qa_gold.json --corpus-dir examples/portfolio_corpus --store sqlite --provider ollama --model gemma2:2b --timeout 180`: pass, 24 rows.

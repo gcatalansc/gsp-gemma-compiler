@@ -104,3 +104,42 @@ def test_project_and_answer_cli_write_reports() -> None:
         assert report["mode"] == mode
         assert report["provider"] == "mock"
         assert report["answer"]
+
+
+def test_answer_cli_ollama_fails_clearly_when_server_is_unreachable(tmp_path) -> None:
+    runner.invoke(
+        app,
+        ["--reports-dir", str(tmp_path), "ingest", str(PROJECT_ROOT / "examples" / "corpus")],
+    )
+    runner.invoke(
+        app,
+        [
+            "--reports-dir",
+            str(tmp_path),
+            "retrieve",
+            "--query",
+            "What must pass before benchmark execution?",
+        ],
+    )
+
+    result = runner.invoke(
+        app,
+        [
+            "--reports-dir",
+            str(tmp_path),
+            "answer",
+            "--mode",
+            "rag",
+            "--provider",
+            "ollama",
+            "--model",
+            "gemma2:2b",
+            "--base-url",
+            "http://127.0.0.1:9",
+            "--query",
+            "What must pass before benchmark execution?",
+        ],
+    )
+
+    assert result.exit_code == 2
+    assert "Ollama provider unavailable" in result.output

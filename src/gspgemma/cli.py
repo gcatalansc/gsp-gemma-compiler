@@ -20,6 +20,12 @@ from gspgemma.contracts.validator import (
 from gspgemma.evaluation.benchmark import run_benchmark, write_benchmark_reports
 from gspgemma.ingest.pipeline import build_corpus_index
 from gspgemma.models.mock import answer_with_mock
+from gspgemma.models.ollama import (
+    DEFAULT_OLLAMA_BASE_URL,
+    DEFAULT_OLLAMA_MODEL,
+    OllamaConnectionError,
+    OllamaProvider,
+)
 from gspgemma.paths import (
     FIXTURE_ROOT,
     HASH_MANIFEST,
@@ -30,6 +36,7 @@ from gspgemma.paths import (
 from gspgemma.projection.pipeline import build_task_projection
 from gspgemma.reports import write_report
 from gspgemma.retrieval.pipeline import retrieve_evidence
+from gspgemma.retrieval.sqlite_store import build_sqlite_store, retrieve_evidence_sqlite
 
 app = typer.Typer(no_args_is_help=True, help="GSP-Gemma compiler slice CLI.")
 console = Console()
@@ -100,22 +107,47 @@ def phase_stub(command_name: str) -> None:
     raise typer.Exit(2)
 
 
+def validate_store(store: str) -> None:
+    if store not in {"json", "sqlite"}:
+        console.print("[red]store must be json or sqlite.[/red]")
+        raise typer.Exit(1)
+
+
 @app.command()
-def ingest(corpus_dir: Path) -> None:
+def ingest(
+    corpus_dir: Path,
+    store: Annotated[str, typer.Option("--store")] = "json",
+) -> None:
+    validate_store(store)
     index = build_corpus_index(corpus_dir)
     report_path = write_report("corpus_index.json", index)
+    sqlite_path = None
+    if store == "sqlite":
+        sqlite_path = reports_root() / "corpus.sqlite"
+        build_sqlite_store(index, sqlite_path)
     console.print(
         f"[green]Corpus indexed.[/green] documents={len(index['documents'])} "
         f"chunks={len(index['chunks'])} report={report_path}"
     )
+    if sqlite_path:
+        console.print(f"[green]SQLite store written.[/green] db={sqlite_path}")
 
 
 @app.command()
 def retrieve(
     query: Annotated[str, typer.Option("--query")],
     top_k: Annotated[int, typer.Option("--top-k", min=1)] = 5,
+    store: Annotated[str, typer.Option("--store")] = "json",
 ) -> None:
-    bundle = retrieve_evidence(query, top_k=top_k)
+    validate_store(store)
+    if store == "sqlite":
+        bundle = retrieve_evidence_sqlite(
+            query,
+            db_path=reports_root() / "corpus.sqlite",
+            top_k=top_k,
+        )
+    else:
+        bundle = retrieve_evidence(query, top_k=top_k)
     catalog = load_schema_catalog()
     validate_instance(bundle, catalog.schema("evidence.bundle"), build_schema_registry(catalog))
     report_path = write_report("evidence_bundle.json", bundle)
@@ -182,10 +214,14 @@ def answer(
     mode: Annotated[str, typer.Option("--mode")],
     query: Annotated[str, typer.Option("--query")],
     provider: Annotated[str, typer.Option("--provider")] = "mock",
+    model: Annotated[str, typer.Option("--model")] = DEFAULT_OLLAMA_MODEL,
+    base_url: Annotated[str, typer.Option("--base-url")] = DEFAULT_OLLAMA_BASE_URL,
+    temperature: Annotated[float, typer.Option("--temperature")] = 0.0,
+    timeout: Annotated[float, typer.Option("--timeout")] = 120.0,
 ) -> None:
-    if provider != "mock":
-        console.print("[yellow]Only provider=mock is implemented in Phase 4.[/yellow]")
-        raise typer.Exit(2)
+    if provider not in {"mock", "ollama"}:
+        console.print("[red]provider must be mock or ollama.[/red]")
+        raise typer.Exit(1)
     if mode not in {"raw", "rag", "compiled"}:
         console.print("[red]mode must be raw, rag, or compiled.[/red]")
         raise typer.Exit(1)
@@ -209,12 +245,38 @@ def answer(
         )
         raise typer.Exit(2)
 
-    report = answer_with_mock(
-        mode=mode,
-        query=query,
-        projection_bundle=projection_bundle,
-        evidence_bundle=evidence_bundle,
-    )
+    if provider == "ollama":
+        from gspgemma.evaluation.benchmark import build_prompt
+
+        if evidence_bundle is None:
+            console.print("[yellow]answer ollama requires reports/evidence_bundle.json.[/yellow]")
+            raise typer.Exit(2)
+        if projection_bundle is None:
+            projection_bundle = {"injected_blocks": [], "mandatory_citations": []}
+        prompt = build_prompt(
+            mode=mode,
+            query=query,
+            evidence_bundle=evidence_bundle,
+            projection_bundle=projection_bundle,
+        )
+        try:
+            report = OllamaProvider(
+                model=model,
+                base_url=base_url,
+                temperature=temperature,
+                timeout=timeout,
+            ).generate(mode=mode, query=query, prompt=prompt)
+            report["prompt"] = prompt
+        except OllamaConnectionError as exc:
+            console.print(f"[yellow]Ollama provider unavailable: {exc}[/yellow]")
+            raise typer.Exit(2) from exc
+    else:
+        report = answer_with_mock(
+            mode=mode,
+            query=query,
+            projection_bundle=projection_bundle,
+            evidence_bundle=evidence_bundle,
+        )
     report_path = write_report(f"answers_{mode}.json", report)
     console.print(f"[green]Answer written.[/green] mode={mode} report={report_path}")
 
@@ -223,7 +285,14 @@ def answer(
 def benchmark(
     dataset: Annotated[Path, typer.Option("--dataset")],
     provider: Annotated[str, typer.Option("--provider")] = "mock",
+    model: Annotated[str, typer.Option("--model")] = DEFAULT_OLLAMA_MODEL,
+    base_url: Annotated[str, typer.Option("--base-url")] = DEFAULT_OLLAMA_BASE_URL,
+    temperature: Annotated[float, typer.Option("--temperature")] = 0.0,
+    timeout: Annotated[float, typer.Option("--timeout")] = 120.0,
+    corpus_dir: Annotated[Path, typer.Option("--corpus-dir")] = Path("examples/corpus"),
+    store: Annotated[str, typer.Option("--store")] = "json",
 ) -> None:
+    validate_store(store)
     root = reports_root()
     contracts_report = root / "contracts_validation.json"
     fixture_report = root / "fixture_replay.json"
@@ -239,11 +308,24 @@ def benchmark(
                 f"[yellow]benchmark is blocked by failing report: {report_path}[/yellow]"
             )
             raise typer.Exit(2)
-    if provider != "mock":
-        console.print("[yellow]Only provider=mock is implemented in Phase 5.[/yellow]")
-        raise typer.Exit(2)
+    if provider not in {"mock", "ollama"}:
+        console.print("[red]provider must be mock or ollama.[/red]")
+        raise typer.Exit(1)
 
-    result = run_benchmark(dataset, provider=provider)
+    try:
+        result = run_benchmark(
+            dataset,
+            provider=provider,
+            model=model,
+            base_url=base_url,
+            temperature=temperature,
+            timeout=timeout,
+            corpus_dir=corpus_dir,
+            store=store,
+        )
+    except OllamaConnectionError as exc:
+        console.print(f"[yellow]Ollama provider unavailable: {exc}[/yellow]")
+        raise typer.Exit(2) from exc
     write_benchmark_reports(result)
     console.print(
         f"[green]Benchmark reports written.[/green] "

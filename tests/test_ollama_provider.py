@@ -1,0 +1,106 @@
+from __future__ import annotations
+
+from typing import Any
+
+import pytest
+
+from gspgemma.models.ollama import (
+    OllamaConnectionError,
+    OllamaProvider,
+    parse_json_answer,
+)
+
+
+def test_parse_json_answer_accepts_model_json() -> None:
+    parsed = parse_json_answer(
+        '{"answer":"Contracts must pass.","citations":["evidence-1"]}',
+        mode="compiled",
+        query="What must pass?",
+    )
+
+    assert parsed["parse_status"] == "valid_json"
+    assert parsed["answer"] == "Contracts must pass."
+    assert parsed["citations"] == ["evidence-1"]
+
+
+def test_parse_json_answer_accepts_fenced_json() -> None:
+    parsed = parse_json_answer(
+        '```json\n{"answer":"ok","citations":[]}\n```',
+        mode="raw",
+        query="Q?",
+    )
+
+    assert parsed["parse_status"] == "valid_json"
+    assert parsed["answer"] == "ok"
+
+
+def test_parse_json_answer_repairs_trailing_commas() -> None:
+    parsed = parse_json_answer(
+        '```json\n{"answer":"ok","citations":["e1",]}\n```',
+        mode="rag",
+        query="Q?",
+    )
+
+    assert parsed["parse_status"] == "valid_json"
+    assert parsed["citations"] == ["e1"]
+
+
+def test_parse_json_answer_degrades_invalid_json() -> None:
+    parsed = parse_json_answer("Contracts must pass.", mode="rag", query="What must pass?")
+
+    assert parsed["parse_status"] == "invalid_json"
+    assert parsed["answer"] == "Contracts must pass."
+    assert parsed["citations"] == []
+
+
+def test_ollama_provider_builds_generate_payload_and_parses_response() -> None:
+    calls: list[dict[str, Any]] = []
+
+    class FakeClient:
+        def post(self, url: str, json: dict[str, Any]) -> Any:
+            calls.append({"url": url, "json": json})
+
+            class Response:
+                def raise_for_status(self) -> None:
+                    return None
+
+                def json(self) -> dict[str, Any]:
+                    return {
+                        "response": '{"answer":"ok","citations":["e1"]}',
+                        "prompt_eval_count": 12,
+                        "eval_count": 4,
+                    }
+
+            return Response()
+
+    provider = OllamaProvider(
+        model="gemma2:2b",
+        base_url="http://localhost:11434",
+        client=FakeClient(),
+    )
+
+    answer = provider.generate(mode="compiled", query="Q?", prompt="Prompt body")
+
+    assert calls[0]["url"] == "http://localhost:11434/api/generate"
+    payload = calls[0]["json"]
+    assert payload["model"] == "gemma2:2b"
+    assert payload["stream"] is False
+    assert payload["options"]["temperature"] == 0.0
+    assert "Prompt body" in payload["prompt"]
+    assert answer["provider"] == "ollama"
+    assert answer["model"] == "gemma2:2b"
+    assert answer["answer"] == "ok"
+    assert answer["citations"] == ["e1"]
+    assert answer["prompt_eval_count"] == 12
+    assert answer["eval_count"] == 4
+
+
+def test_ollama_provider_raises_connection_error() -> None:
+    class FailingClient:
+        def post(self, url: str, json: dict[str, Any]) -> Any:
+            raise RuntimeError("connection refused")
+
+    provider = OllamaProvider(model="gemma2:2b", client=FailingClient())
+
+    with pytest.raises(OllamaConnectionError):
+        provider.generate(mode="raw", query="Q?", prompt="Prompt body")

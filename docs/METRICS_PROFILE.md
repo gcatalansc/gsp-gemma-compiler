@@ -14,6 +14,7 @@ Reports are written to:
 reports/metrics.json
 reports/comparison.csv
 reports/benchmark.md
+reports/model_runs.jsonl
 ```
 
 The report root can be overridden with `GSPGEMMA_REPORTS_DIR` or the global CLI option `--reports-dir`.
@@ -68,6 +69,20 @@ Number of contradiction clusters surfaced in the validated `CompilationBundle`.
 
 This value is copied into each mode row for the same question so benchmark comparison can include contradiction awareness without making the answer provider the contradiction judge.
 
+### latency_ms
+
+Elapsed provider-call time in milliseconds.
+
+- `mock`: local mock response time.
+- `ollama`: HTTP request time to the local Ollama API.
+
+### valid_json_rate
+
+Whether the provider returned parseable JSON with `answer` and `citations`.
+
+- `1.0`: provider output was valid JSON.
+- `0.0`: provider output was preserved as text fallback with empty citations.
+
 ## Aggregation
 
 `metrics.json` stores:
@@ -80,3 +95,5 @@ This value is copied into each mode row for the same question so benchmark compa
 `comparison.csv` stores the same row-level numeric metrics for quick inspection.
 
 `benchmark.md` stores a compact mode-level summary for portfolio review.
+
+`model_runs.jsonl` stores prompts, answers, citations, parse status, latency, token counts when available, and raw provider response per row.

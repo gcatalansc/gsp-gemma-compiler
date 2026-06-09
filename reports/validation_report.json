@@ -14,7 +14,7 @@
       "reason": "same normalized requirement with opposite polarity"
     }
   ],
-  "generated_at": "2026-06-08T17:03:38Z",
+  "generated_at": "2026-06-09T00:02:32Z",
   "inferred_facts": [],
   "notes": [
     "deterministic MVP validator"

@@ -1,0 +1,3595 @@
+{
+  "bundles": {
+    "candidate_bundle": {
+      "candidate_frames": [
+        {
+          "arguments": {
+            "object": "men-d4685989",
+            "subject": "men-c95bdf7c"
+          },
+          "candidate_frame_id": "cand-3525edd5",
+          "frame_type": "requirement",
+          "modality": "asserted",
+          "polarity": "positive",
+          "predicate_candidate": "requires",
+          "qualifiers": {
+            "surface_text": "Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus"
+          },
+          "scores": {
+            "extraction": 0.86
+          },
+          "support": [
+            {
+              "evidence_id": "9f9fd69f-6364-5d98-ab86-827247e73a59",
+              "span": {
+                "end": 513,
+                "start": 415
+              }
+            }
+          ],
+          "temporal": {}
+        },
+        {
+          "arguments": {
+            "object": "men-5dfc7827",
+            "subject": "men-1b353e47"
+          },
+          "candidate_frame_id": "cand-2fa79fd9",
+          "frame_type": "requirement",
+          "modality": "asserted",
+          "polarity": "positive",
+          "predicate_candidate": "requires",
+          "qualifiers": {
+            "surface_text": "La UI debe exponer evidencia recuperada y chunks almacenados del corpus"
+          },
+          "scores": {
+            "extraction": 0.86
+          },
+          "support": [
+            {
+              "evidence_id": "91dff269-4b64-5a7e-ae51-7627cb5508b5",
+              "span": {
+                "end": 344,
+                "start": 272
+              }
+            }
+          ],
+          "temporal": {}
+        },
+        {
+          "arguments": {
+            "object": "men-537ae7ae",
+            "subject": "men-f5460273"
+          },
+          "candidate_frame_id": "cand-c60175f9",
+          "frame_type": "requirement",
+          "modality": "asserted",
+          "polarity": "positive",
+          "predicate_candidate": "requires",
+          "qualifiers": {
+            "surface_text": "Los reportes de traza deben hacer auditable la provenance enlazando evidencia recuperada con contexto compilado"
+          },
+          "scores": {
+            "extraction": 0.86
+          },
+          "support": [
+            {
+              "evidence_id": "83489a02-9aa5-51fe-b211-90e85061461f",
+              "span": {
+                "end": 572,
+                "start": 460
+              }
+            }
+          ],
+          "temporal": {}
+        },
+        {
+          "arguments": {
+            "object": "men-87e423e2",
+            "subject": "men-0dc4c3cd"
+          },
+          "candidate_frame_id": "cand-5d1277e5",
+          "frame_type": "requirement",
+          "modality": "asserted",
+          "polarity": "positive",
+          "predicate_candidate": "requires",
+          "qualifiers": {
+            "surface_text": "Trace Explorer UI debe mostrar los conteos de BD y datos almacenados"
+          },
+          "scores": {
+            "extraction": 0.86
+          },
+          "support": [
+            {
+              "evidence_id": "c93cd4d5-5d26-5aab-9187-f62c9d434d70",
+              "span": {
+                "end": 148,
+                "start": 79
+              }
+            }
+          ],
+          "temporal": {}
+        },
+        {
+          "arguments": {
+            "object": "men-c32b12e3",
+            "subject": "men-1d7b79a1"
+          },
+          "candidate_frame_id": "cand-2b66084d",
+          "frame_type": "requirement",
+          "modality": "asserted",
+          "polarity": "positive",
+          "predicate_candidate": "requires",
+          "qualifiers": {
+            "surface_text": "Trace Explorer debe mostrar la consulta seleccionada, el resumen de datos almacenados y el prompt enviado al modelo"
+          },
+          "scores": {
+            "extraction": 0.86
+          },
+          "support": [
+            {
+              "evidence_id": "5b37644b-7075-594e-a8a5-f3540c3926ea",
+              "span": {
+                "end": 308,
+                "start": 192
+              }
+            }
+          ],
+          "temporal": {}
+        }
+      ],
+      "candidate_relations": [],
+      "extractor_version": "gspgemma-pattern-extractor-v2",
+      "mentions": [
+        {
+          "evidence_id": "9f9fd69f-6364-5d98-ab86-827247e73a59",
+          "extractor_score": 0.86,
+          "mention_id": "men-c95bdf7c",
+          "span": {
+            "end": 429,
+            "start": 415
+          },
+          "text": "Trace Explorer",
+          "type_candidates": [
+            {
+              "score": 0.82,
+              "type_id": "local_entity"
+            }
+          ]
+        },
+        {
+          "evidence_id": "9f9fd69f-6364-5d98-ab86-827247e73a59",
+          "extractor_score": 0.86,
+          "mention_id": "men-d4685989",
+          "span": {
+            "end": 513,
+            "start": 415
+          },
+          "text": "mostrar la evidencia recuperada separada de los chunks almacenados del corpus",
+          "type_candidates": [
+            {
+              "score": 0.82,
+              "type_id": "requirement_target"
+            }
+          ]
+        },
+        {
+          "evidence_id": "91dff269-4b64-5a7e-ae51-7627cb5508b5",
+          "extractor_score": 0.86,
+          "mention_id": "men-1b353e47",
+          "span": {
+            "end": 277,
+            "start": 272
+          },
+          "text": "La UI",
+          "type_candidates": [
+            {
+              "score": 0.82,
+              "type_id": "local_entity"
+            }
+          ]
+        },
+        {
+          "evidence_id": "91dff269-4b64-5a7e-ae51-7627cb5508b5",
+          "extractor_score": 0.86,
+          "mention_id": "men-5dfc7827",
+          "span": {
+            "end": 344,
+            "start": 272
+          },
+          "text": "exponer evidencia recuperada y chunks almacenados del corpus",
+          "type_candidates": [
+            {
+              "score": 0.82,
+              "type_id": "requirement_target"
+            }
+          ]
+        },
+        {
+          "evidence_id": "83489a02-9aa5-51fe-b211-90e85061461f",
+          "extractor_score": 0.86,
+          "mention_id": "men-f5460273",
+          "span": {
+            "end": 481,
+            "start": 460
+          },
+          "text": "Los reportes de traza",
+          "type_candidates": [
+            {
+              "score": 0.82,
+              "type_id": "local_entity"
+            }
+          ]
+        },
+        {
+          "evidence_id": "83489a02-9aa5-51fe-b211-90e85061461f",
+          "extractor_score": 0.86,
+          "mention_id": "men-537ae7ae",
+          "span": {
+            "end": 572,
+            "start": 460
+          },
+          "text": "hacer auditable la provenance enlazando evidencia recuperada con contexto compilado",
+          "type_candidates": [
+            {
+              "score": 0.82,
+              "type_id": "requirement_target"
+            }
+          ]
+        },
+        {
+          "evidence_id": "c93cd4d5-5d26-5aab-9187-f62c9d434d70",
+          "extractor_score": 0.86,
+          "mention_id": "men-0dc4c3cd",
+          "span": {
+            "end": 96,
+            "start": 79
+          },
+          "text": "Trace Explorer UI",
+          "type_candidates": [
+            {
+              "score": 0.82,
+              "type_id": "local_entity"
+            }
+          ]
+        },
+        {
+          "evidence_id": "c93cd4d5-5d26-5aab-9187-f62c9d434d70",
+          "extractor_score": 0.86,
+          "mention_id": "men-87e423e2",
+          "span": {
+            "end": 148,
+            "start": 79
+          },
+          "text": "mostrar los conteos de BD y datos almacenados",
+          "type_candidates": [
+            {
+              "score": 0.82,
+              "type_id": "requirement_target"
+            }
+          ]
+        },
+        {
+          "evidence_id": "5b37644b-7075-594e-a8a5-f3540c3926ea",
+          "extractor_score": 0.86,
+          "mention_id": "men-1d7b79a1",
+          "span": {
+            "end": 206,
+            "start": 192
+          },
+          "text": "Trace Explorer",
+          "type_candidates": [
+            {
+              "score": 0.82,
+              "type_id": "local_entity"
+            }
+          ]
+        },
+        {
+          "evidence_id": "5b37644b-7075-594e-a8a5-f3540c3926ea",
+          "extractor_score": 0.86,
+          "mention_id": "men-c32b12e3",
+          "span": {
+            "end": 308,
+            "start": 192
+          },
+          "text": "mostrar la consulta seleccionada, el resumen de datos almacenados y el prompt enviado al modelo",
+          "type_candidates": [
+            {
+              "score": 0.82,
+              "type_id": "requirement_target"
+            }
+          ]
+        }
+      ],
+      "request_id": "f58d7827-09e6-5bbe-a918-d3f638a48b95"
+    },
+    "compilation_bundle": {
+      "assumptions": {
+        "closed_world_properties": [],
+        "world_assumption": "hybrid"
+      },
+      "canonical_entities": [
+        {
+          "aliases": [
+            "Trace Explorer"
+          ],
+          "canonical_name": "Trace Explorer",
+          "confidence": {
+            "aggregate": 0.86,
+            "linker": 0.0
+          },
+          "entity_id": "ent-53de91a0",
+          "epistemic_status": "observed",
+          "mention_ids": [],
+          "provenance": {
+            "support": [
+              {
+                "evidence_id": "9f9fd69f-6364-5d98-ab86-827247e73a59",
+                "source_id": "doc-2364a8d77202",
+                "span": {
+                  "end": 513,
+                  "start": 415
+                }
+              }
+            ]
+          },
+          "resolution_status": "local_only",
+          "timestamp": "2026-06-09T03:17:02Z",
+          "type_id": "local_entity"
+        },
+        {
+          "aliases": [
+            "mostrar la evidencia recuperada separada de los chunks almacenados del corpus"
+          ],
+          "canonical_name": "mostrar la evidencia recuperada separada de los chunks almacenados del corpus",
+          "confidence": {
+            "aggregate": 0.86,
+            "linker": 0.0
+          },
+          "entity_id": "ent-08a8558a",
+          "epistemic_status": "observed",
+          "mention_ids": [],
+          "provenance": {
+            "support": [
+              {
+                "evidence_id": "9f9fd69f-6364-5d98-ab86-827247e73a59",
+                "source_id": "doc-2364a8d77202",
+                "span": {
+                  "end": 513,
+                  "start": 415
+                }
+              }
+            ]
+          },
+          "resolution_status": "local_only",
+          "timestamp": "2026-06-09T03:17:02Z",
+          "type_id": "requirement_target"
+        },
+        {
+          "aliases": [
+            "La UI"
+          ],
+          "canonical_name": "La UI",
+          "confidence": {
+            "aggregate": 0.86,
+            "linker": 0.0
+          },
+          "entity_id": "ent-a0c6c9f7",
+          "epistemic_status": "observed",
+          "mention_ids": [],
+          "provenance": {
+            "support": [
+              {
+                "evidence_id": "91dff269-4b64-5a7e-ae51-7627cb5508b5",
+                "source_id": "doc-0a4f486f54d4",
+                "span": {
+                  "end": 344,
+                  "start": 272
+                }
+              }
+            ]
+          },
+          "resolution_status": "local_only",
+          "timestamp": "2026-06-09T03:17:02Z",
+          "type_id": "local_entity"
+        },
+        {
+          "aliases": [
+            "exponer evidencia recuperada y chunks almacenados del corpus"
+          ],
+          "canonical_name": "exponer evidencia recuperada y chunks almacenados del corpus",
+          "confidence": {
+            "aggregate": 0.86,
+            "linker": 0.0
+          },
+          "entity_id": "ent-0209f208",
+          "epistemic_status": "observed",
+          "mention_ids": [],
+          "provenance": {
+            "support": [
+              {
+                "evidence_id": "91dff269-4b64-5a7e-ae51-7627cb5508b5",
+                "source_id": "doc-0a4f486f54d4",
+                "span": {
+                  "end": 344,
+                  "start": 272
+                }
+              }
+            ]
+          },
+          "resolution_status": "local_only",
+          "timestamp": "2026-06-09T03:17:02Z",
+          "type_id": "requirement_target"
+        },
+        {
+          "aliases": [
+            "Los reportes de traza"
+          ],
+          "canonical_name": "Los reportes de traza",
+          "confidence": {
+            "aggregate": 0.86,
+            "linker": 0.0
+          },
+          "entity_id": "ent-4183a830",
+          "epistemic_status": "observed",
+          "mention_ids": [],
+          "provenance": {
+            "support": [
+              {
+                "evidence_id": "83489a02-9aa5-51fe-b211-90e85061461f",
+                "source_id": "doc-0758d26862e8",
+                "span": {
+                  "end": 572,
+                  "start": 460
+                }
+              }
+            ]
+          },
+          "resolution_status": "local_only",
+          "timestamp": "2026-06-09T03:17:02Z",
+          "type_id": "local_entity"
+        },
+        {
+          "aliases": [
+            "hacer auditable la provenance enlazando evidencia recuperada con contexto compilado"
+          ],
+          "canonical_name": "hacer auditable la provenance enlazando evidencia recuperada con contexto compilado",
+          "confidence": {
+            "aggregate": 0.86,
+            "linker": 0.0
+          },
+          "entity_id": "ent-0b1bd3b5",
+          "epistemic_status": "observed",
+          "mention_ids": [],
+          "provenance": {
+            "support": [
+              {
+                "evidence_id": "83489a02-9aa5-51fe-b211-90e85061461f",
+                "source_id": "doc-0758d26862e8",
+                "span": {
+                  "end": 572,
+                  "start": 460
+                }
+              }
+            ]
+          },
+          "resolution_status": "local_only",
+          "timestamp": "2026-06-09T03:17:02Z",
+          "type_id": "requirement_target"
+        },
+        {
+          "aliases": [
+            "Trace Explorer UI"
+          ],
+          "canonical_name": "Trace Explorer UI",
+          "confidence": {
+            "aggregate": 0.86,
+            "linker": 0.0
+          },
+          "entity_id": "ent-7ef36d8d",
+          "epistemic_status": "observed",
+          "mention_ids": [],
+          "provenance": {
+            "support": [
+              {
+                "evidence_id": "c93cd4d5-5d26-5aab-9187-f62c9d434d70",
+                "source_id": "doc-0a4f486f54d4",
+                "span": {
+                  "end": 148,
+                  "start": 79
+                }
+              }
+            ]
+          },
+          "resolution_status": "local_only",
+          "timestamp": "2026-06-09T03:17:02Z",
+          "type_id": "local_entity"
+        },
+        {
+          "aliases": [
+            "mostrar los conteos de BD y datos almacenados"
+          ],
+          "canonical_name": "mostrar los conteos de BD y datos almacenados",
+          "confidence": {
+            "aggregate": 0.86,
+            "linker": 0.0
+          },
+          "entity_id": "ent-51e62dba",
+          "epistemic_status": "observed",
+          "mention_ids": [],
+          "provenance": {
+            "support": [
+              {
+                "evidence_id": "c93cd4d5-5d26-5aab-9187-f62c9d434d70",
+                "source_id": "doc-0a4f486f54d4",
+                "span": {
+                  "end": 148,
+                  "start": 79
+                }
+              }
+            ]
+          },
+          "resolution_status": "local_only",
+          "timestamp": "2026-06-09T03:17:02Z",
+          "type_id": "requirement_target"
+        },
+        {
+          "aliases": [
+            "mostrar la consulta seleccionada, el resumen de datos almacenados y el prompt enviado al modelo"
+          ],
+          "canonical_name": "mostrar la consulta seleccionada, el resumen de datos almacenados y el prompt enviado al modelo",
+          "confidence": {
+            "aggregate": 0.86,
+            "linker": 0.0
+          },
+          "entity_id": "ent-c6620b29",
+          "epistemic_status": "observed",
+          "mention_ids": [],
+          "provenance": {
+            "support": [
+              {
+                "evidence_id": "5b37644b-7075-594e-a8a5-f3540c3926ea",
+                "source_id": "doc-734327a4edcb",
+                "span": {
+                  "end": 308,
+                  "start": 192
+                }
+              }
+            ]
+          },
+          "resolution_status": "local_only",
+          "timestamp": "2026-06-09T03:17:02Z",
+          "type_id": "requirement_target"
+        }
+      ],
+      "compilation_version": "gspgemma-deterministic-compiler-v1",
+      "extractor_version": "gspgemma-pattern-extractor-v2",
+      "frames": [
+        {
+          "arguments": {
+            "object": "ent-08a8558a",
+            "subject": "ent-53de91a0"
+          },
+          "epistemic": {
+            "confidence": {
+              "compiler": 0.9,
+              "extractor": 0.86,
+              "final": 0.86,
+              "validator": 0.95
+            },
+            "status": "observed"
+          },
+          "frame_id": "fr-7ee51fc8",
+          "frame_type": "requirement",
+          "modality": "asserted",
+          "polarity": "positive",
+          "predicate_id": "requires",
+          "provenance": {
+            "support": [
+              {
+                "evidence_id": "9f9fd69f-6364-5d98-ab86-827247e73a59",
+                "source_id": "doc-2364a8d77202",
+                "span": {
+                  "end": 513,
+                  "start": 415
+                }
+              }
+            ]
+          },
+          "qualifiers": {
+            "surface_text": "Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus"
+          },
+          "temporal": {
+            "asserted_at": "2026-06-09T03:17:02Z"
+          },
+          "validation_state": {
+            "contradiction_status": "none",
+            "final_status": "accepted",
+            "ontology_valid": true,
+            "structural_valid": true,
+            "support_status": "supported",
+            "temporal_consistency": "unknown"
+          }
+        },
+        {
+          "arguments": {
+            "object": "ent-0209f208",
+            "subject": "ent-a0c6c9f7"
+          },
+          "epistemic": {
+            "confidence": {
+              "compiler": 0.9,
+              "extractor": 0.86,
+              "final": 0.86,
+              "validator": 0.95
+            },
+            "status": "observed"
+          },
+          "frame_id": "fr-9c8f2672",
+          "frame_type": "requirement",
+          "modality": "asserted",
+          "polarity": "positive",
+          "predicate_id": "requires",
+          "provenance": {
+            "support": [
+              {
+                "evidence_id": "91dff269-4b64-5a7e-ae51-7627cb5508b5",
+                "source_id": "doc-0a4f486f54d4",
+                "span": {
+                  "end": 344,
+                  "start": 272
+                }
+              }
+            ]
+          },
+          "qualifiers": {
+            "surface_text": "La UI debe exponer evidencia recuperada y chunks almacenados del corpus"
+          },
+          "temporal": {
+            "asserted_at": "2026-06-09T03:17:02Z"
+          },
+          "validation_state": {
+            "contradiction_status": "none",
+            "final_status": "accepted",
+            "ontology_valid": true,
+            "structural_valid": true,
+            "support_status": "supported",
+            "temporal_consistency": "unknown"
+          }
+        },
+        {
+          "arguments": {
+            "object": "ent-0b1bd3b5",
+            "subject": "ent-4183a830"
+          },
+          "epistemic": {
+            "confidence": {
+              "compiler": 0.9,
+              "extractor": 0.86,
+              "final": 0.86,
+              "validator": 0.95
+            },
+            "status": "observed"
+          },
+          "frame_id": "fr-2a44291f",
+          "frame_type": "requirement",
+          "modality": "asserted",
+          "polarity": "positive",
+          "predicate_id": "requires",
+          "provenance": {
+            "support": [
+              {
+                "evidence_id": "83489a02-9aa5-51fe-b211-90e85061461f",
+                "source_id": "doc-0758d26862e8",
+                "span": {
+                  "end": 572,
+                  "start": 460
+                }
+              }
+            ]
+          },
+          "qualifiers": {
+            "surface_text": "Los reportes de traza deben hacer auditable la provenance enlazando evidencia recuperada con contexto compilado"
+          },
+          "temporal": {
+            "asserted_at": "2026-06-09T03:17:02Z"
+          },
+          "validation_state": {
+            "contradiction_status": "none",
+            "final_status": "accepted",
+            "ontology_valid": true,
+            "structural_valid": true,
+            "support_status": "supported",
+            "temporal_consistency": "unknown"
+          }
+        },
+        {
+          "arguments": {
+            "object": "ent-51e62dba",
+            "subject": "ent-7ef36d8d"
+          },
+          "epistemic": {
+            "confidence": {
+              "compiler": 0.9,
+              "extractor": 0.86,
+              "final": 0.86,
+              "validator": 0.95
+            },
+            "status": "observed"
+          },
+          "frame_id": "fr-62f69ee3",
+          "frame_type": "requirement",
+          "modality": "asserted",
+          "polarity": "positive",
+          "predicate_id": "requires",
+          "provenance": {
+            "support": [
+              {
+                "evidence_id": "c93cd4d5-5d26-5aab-9187-f62c9d434d70",
+                "source_id": "doc-0a4f486f54d4",
+                "span": {
+                  "end": 148,
+                  "start": 79
+                }
+              }
+            ]
+          },
+          "qualifiers": {
+            "surface_text": "Trace Explorer UI debe mostrar los conteos de BD y datos almacenados"
+          },
+          "temporal": {
+            "asserted_at": "2026-06-09T03:17:02Z"
+          },
+          "validation_state": {
+            "contradiction_status": "none",
+            "final_status": "accepted",
+            "ontology_valid": true,
+            "structural_valid": true,
+            "support_status": "supported",
+            "temporal_consistency": "unknown"
+          }
+        },
+        {
+          "arguments": {
+            "object": "ent-c6620b29",
+            "subject": "ent-53de91a0"
+          },
+          "epistemic": {
+            "confidence": {
+              "compiler": 0.9,
+              "extractor": 0.86,
+              "final": 0.86,
+              "validator": 0.95
+            },
+            "status": "observed"
+          },
+          "frame_id": "fr-35eedb26",
+          "frame_type": "requirement",
+          "modality": "asserted",
+          "polarity": "positive",
+          "predicate_id": "requires",
+          "provenance": {
+            "support": [
+              {
+                "evidence_id": "5b37644b-7075-594e-a8a5-f3540c3926ea",
+                "source_id": "doc-734327a4edcb",
+                "span": {
+                  "end": 308,
+                  "start": 192
+                }
+              }
+            ]
+          },
+          "qualifiers": {
+            "surface_text": "Trace Explorer debe mostrar la consulta seleccionada, el resumen de datos almacenados y el prompt enviado al modelo"
+          },
+          "temporal": {
+            "asserted_at": "2026-06-09T03:17:02Z"
+          },
+          "validation_state": {
+            "contradiction_status": "none",
+            "final_status": "accepted",
+            "ontology_valid": true,
+            "structural_valid": true,
+            "support_status": "supported",
+            "temporal_consistency": "unknown"
+          }
+        }
+      ],
+      "mentions": [
+        {
+          "evidence_id": "9f9fd69f-6364-5d98-ab86-827247e73a59",
+          "extractor_score": 0.86,
+          "mention_id": "men-c95bdf7c",
+          "span": {
+            "end": 429,
+            "start": 415
+          },
+          "text": "Trace Explorer",
+          "type_candidates": [
+            {
+              "score": 0.82,
+              "type_id": "local_entity"
+            }
+          ]
+        },
+        {
+          "evidence_id": "9f9fd69f-6364-5d98-ab86-827247e73a59",
+          "extractor_score": 0.86,
+          "mention_id": "men-d4685989",
+          "span": {
+            "end": 513,
+            "start": 415
+          },
+          "text": "mostrar la evidencia recuperada separada de los chunks almacenados del corpus",
+          "type_candidates": [
+            {
+              "score": 0.82,
+              "type_id": "requirement_target"
+            }
+          ]
+        },
+        {
+          "evidence_id": "91dff269-4b64-5a7e-ae51-7627cb5508b5",
+          "extractor_score": 0.86,
+          "mention_id": "men-1b353e47",
+          "span": {
+            "end": 277,
+            "start": 272
+          },
+          "text": "La UI",
+          "type_candidates": [
+            {
+              "score": 0.82,
+              "type_id": "local_entity"
+            }
+          ]
+        },
+        {
+          "evidence_id": "91dff269-4b64-5a7e-ae51-7627cb5508b5",
+          "extractor_score": 0.86,
+          "mention_id": "men-5dfc7827",
+          "span": {
+            "end": 344,
+            "start": 272
+          },
+          "text": "exponer evidencia recuperada y chunks almacenados del corpus",
+          "type_candidates": [
+            {
+              "score": 0.82,
+              "type_id": "requirement_target"
+            }
+          ]
+        },
+        {
+          "evidence_id": "83489a02-9aa5-51fe-b211-90e85061461f",
+          "extractor_score": 0.86,
+          "mention_id": "men-f5460273",
+          "span": {
+            "end": 481,
+            "start": 460
+          },
+          "text": "Los reportes de traza",
+          "type_candidates": [
+            {
+              "score": 0.82,
+              "type_id": "local_entity"
+            }
+          ]
+        },
+        {
+          "evidence_id": "83489a02-9aa5-51fe-b211-90e85061461f",
+          "extractor_score": 0.86,
+          "mention_id": "men-537ae7ae",
+          "span": {
+            "end": 572,
+            "start": 460
+          },
+          "text": "hacer auditable la provenance enlazando evidencia recuperada con contexto compilado",
+          "type_candidates": [
+            {
+              "score": 0.82,
+              "type_id": "requirement_target"
+            }
+          ]
+        },
+        {
+          "evidence_id": "c93cd4d5-5d26-5aab-9187-f62c9d434d70",
+          "extractor_score": 0.86,
+          "mention_id": "men-0dc4c3cd",
+          "span": {
+            "end": 96,
+            "start": 79
+          },
+          "text": "Trace Explorer UI",
+          "type_candidates": [
+            {
+              "score": 0.82,
+              "type_id": "local_entity"
+            }
+          ]
+        },
+        {
+          "evidence_id": "c93cd4d5-5d26-5aab-9187-f62c9d434d70",
+          "extractor_score": 0.86,
+          "mention_id": "men-87e423e2",
+          "span": {
+            "end": 148,
+            "start": 79
+          },
+          "text": "mostrar los conteos de BD y datos almacenados",
+          "type_candidates": [
+            {
+              "score": 0.82,
+              "type_id": "requirement_target"
+            }
+          ]
+        },
+        {
+          "evidence_id": "5b37644b-7075-594e-a8a5-f3540c3926ea",
+          "extractor_score": 0.86,
+          "mention_id": "men-1d7b79a1",
+          "span": {
+            "end": 206,
+            "start": 192
+          },
+          "text": "Trace Explorer",
+          "type_candidates": [
+            {
+              "score": 0.82,
+              "type_id": "local_entity"
+            }
+          ]
+        },
+        {
+          "evidence_id": "5b37644b-7075-594e-a8a5-f3540c3926ea",
+          "extractor_score": 0.86,
+          "mention_id": "men-c32b12e3",
+          "span": {
+            "end": 308,
+            "start": 192
+          },
+          "text": "mostrar la consulta seleccionada, el resumen de datos almacenados y el prompt enviado al modelo",
+          "type_candidates": [
+            {
+              "score": 0.82,
+              "type_id": "requirement_target"
+            }
+          ]
+        }
+      ],
+      "ontology_version": "core",
+      "patch_log": [],
+      "relations": [],
+      "request_id": "f58d7827-09e6-5bbe-a918-d3f638a48b95",
+      "schema_version": "gsp-core",
+      "timestamp": "2026-06-09T03:17:02Z",
+      "uncertainty_map": {
+        "compilation_bundle_ref": "bundle://compilation/f58d7827-09e6-5bbe-a918-d3f638a48b95",
+        "generated_at": "2026-06-09T03:17:02Z",
+        "items": [],
+        "request_id": "f58d7827-09e6-5bbe-a918-d3f638a48b95",
+        "summary": {
+          "high_severity_count": 0,
+          "partial_validation": false
+        }
+      },
+      "validation": {
+        "contradiction_clusters": [],
+        "inferred_facts": [],
+        "ontology_violations": [],
+        "shape_violations": [],
+        "status": "pass",
+        "unresolved_items": []
+      }
+    },
+    "evidence_bundle": {
+      "conflicts_present": false,
+      "debug": {
+        "corrective_rounds_used": 0,
+        "dropped_candidates": 0,
+        "rerank_depth": 5
+      },
+      "evidence_items": [
+        {
+          "chunk_id": "doc-2364a8d77202-chunk-005",
+          "doc_id": "doc-2364a8d77202",
+          "evidence_id": "9f9fd69f-6364-5d98-ab86-827247e73a59",
+          "flags": {
+            "likely_injected": false,
+            "low_trust": false
+          },
+          "metadata": {
+            "language": "en",
+            "trust_tier": "high",
+            "version": "1"
+          },
+          "modality": "text",
+          "retrieval_path": {
+            "channels": [
+              "lexical"
+            ],
+            "matched_subqueries": [
+              "\u00bfc\u00f3mo conecta un revisor los chunks almacenados, la evidencia recuperada y los prompts finales del modelo?"
+            ]
+          },
+          "scores": {
+            "fusion": 17.037794,
+            "sparse": 17.037794,
+            "trust": 1.0
+          },
+          "section_path": [
+            "Retrieval Y SQLite FTS"
+          ],
+          "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/04_retrieval_sqlite_fts.md",
+          "span_end": 514,
+          "span_start": 415,
+          "text": "Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus.",
+          "title": "Retrieval Y SQLite FTS"
+        },
+        {
+          "chunk_id": "doc-0a4f486f54d4-chunk-005",
+          "doc_id": "doc-0a4f486f54d4",
+          "evidence_id": "91dff269-4b64-5a7e-ae51-7627cb5508b5",
+          "flags": {
+            "likely_injected": false,
+            "low_trust": false
+          },
+          "metadata": {
+            "language": "en",
+            "trust_tier": "high",
+            "version": "1"
+          },
+          "modality": "text",
+          "retrieval_path": {
+            "channels": [
+              "lexical"
+            ],
+            "matched_subqueries": [
+              "\u00bfc\u00f3mo conecta un revisor los chunks almacenados, la evidencia recuperada y los prompts finales del modelo?"
+            ]
+          },
+          "scores": {
+            "fusion": 14.84184,
+            "sparse": 14.84184,
+            "trust": 1.0
+          },
+          "section_path": [
+            "Trace Explorer UI"
+          ],
+          "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/16_trace_explorer_ui.md",
+          "span_end": 345,
+          "span_start": 272,
+          "text": "La UI debe exponer evidencia recuperada y chunks almacenados del corpus.",
+          "title": "Trace Explorer UI"
+        },
+        {
+          "chunk_id": "doc-0758d26862e8-chunk-006",
+          "doc_id": "doc-0758d26862e8",
+          "evidence_id": "83489a02-9aa5-51fe-b211-90e85061461f",
+          "flags": {
+            "likely_injected": false,
+            "low_trust": false
+          },
+          "metadata": {
+            "language": "en",
+            "trust_tier": "high",
+            "version": "1"
+          },
+          "modality": "text",
+          "retrieval_path": {
+            "channels": [
+              "lexical"
+            ],
+            "matched_subqueries": [
+              "\u00bfc\u00f3mo conecta un revisor los chunks almacenados, la evidencia recuperada y los prompts finales del modelo?"
+            ]
+          },
+          "scores": {
+            "fusion": 9.547659,
+            "sparse": 9.547659,
+            "trust": 1.0
+          },
+          "section_path": [
+            "Reglas De Provenance"
+          ],
+          "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/09_reglas_provenance.md",
+          "span_end": 573,
+          "span_start": 460,
+          "text": "Los reportes de traza deben hacer auditable la provenance enlazando evidencia recuperada con contexto compilado.",
+          "title": "Reglas De Provenance"
+        },
+        {
+          "chunk_id": "doc-0a4f486f54d4-chunk-002",
+          "doc_id": "doc-0a4f486f54d4",
+          "evidence_id": "c93cd4d5-5d26-5aab-9187-f62c9d434d70",
+          "flags": {
+            "likely_injected": false,
+            "low_trust": false
+          },
+          "metadata": {
+            "language": "en",
+            "trust_tier": "high",
+            "version": "1"
+          },
+          "modality": "text",
+          "retrieval_path": {
+            "channels": [
+              "lexical"
+            ],
+            "matched_subqueries": [
+              "\u00bfc\u00f3mo conecta un revisor los chunks almacenados, la evidencia recuperada y los prompts finales del modelo?"
+            ]
+          },
+          "scores": {
+            "fusion": 7.259747,
+            "sparse": 7.259747,
+            "trust": 1.0
+          },
+          "section_path": [
+            "Trace Explorer UI"
+          ],
+          "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/16_trace_explorer_ui.md",
+          "span_end": 149,
+          "span_start": 79,
+          "text": "Trace Explorer UI debe mostrar los conteos de BD y datos almacenados.",
+          "title": "Trace Explorer UI"
+        },
+        {
+          "chunk_id": "doc-734327a4edcb-chunk-003",
+          "doc_id": "doc-734327a4edcb",
+          "evidence_id": "5b37644b-7075-594e-a8a5-f3540c3926ea",
+          "flags": {
+            "likely_injected": false,
+            "low_trust": false
+          },
+          "metadata": {
+            "language": "en",
+            "trust_tier": "high",
+            "version": "1"
+          },
+          "modality": "text",
+          "retrieval_path": {
+            "channels": [
+              "lexical"
+            ],
+            "matched_subqueries": [
+              "\u00bfc\u00f3mo conecta un revisor los chunks almacenados, la evidencia recuperada y los prompts finales del modelo?"
+            ]
+          },
+          "scores": {
+            "fusion": 7.130775,
+            "sparse": 7.130775,
+            "trust": 1.0
+          },
+          "section_path": [
+            "Visibilidad Del Prompt"
+          ],
+          "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/05_visibilidad_prompt.md",
+          "span_end": 309,
+          "span_start": 192,
+          "text": "Trace Explorer debe mostrar la consulta seleccionada, el resumen de datos almacenados y el prompt enviado al modelo.",
+          "title": "Visibilidad Del Prompt"
+        }
+      ],
+      "evidence_sufficiency": "sufficient",
+      "normalized_query": "\u00bfc\u00f3mo conecta un revisor los chunks almacenados, la evidencia recuperada y los prompts finales del modelo?",
+      "request_id": "f58d7827-09e6-5bbe-a918-d3f638a48b95",
+      "retrieval_confidence": 1.0,
+      "rewritten_queries": [
+        "\u00bfc\u00f3mo conecta un revisor los chunks almacenados, la evidencia recuperada y los prompts finales del modelo?"
+      ],
+      "route_taken": [
+        "sqlite_fts5"
+      ],
+      "subqueries": [
+        "\u00bfc\u00f3mo conecta un revisor los chunks almacenados, la evidencia recuperada y los prompts finales del modelo?"
+      ]
+    },
+    "task_projection_bundle": {
+      "abstention_policy": {
+        "abstention_scope": "partial",
+        "current_confidence": 0.86,
+        "should_abstain": false,
+        "threshold": 0.7
+      },
+      "context_plan_ref": "context://projection/f58d7827-09e6-5bbe-a918-d3f638a48b95",
+      "injected_blocks": [
+        {
+          "block_id": "blk-001",
+          "role": "evidence",
+          "source_ref": "frame://fr-7ee51fc8",
+          "tokens": 14
+        },
+        {
+          "block_id": "blk-002",
+          "role": "evidence",
+          "source_ref": "frame://fr-9c8f2672",
+          "tokens": 11
+        },
+        {
+          "block_id": "blk-003",
+          "role": "evidence",
+          "source_ref": "frame://fr-2a44291f",
+          "tokens": 15
+        },
+        {
+          "block_id": "blk-004",
+          "role": "evidence",
+          "source_ref": "frame://fr-62f69ee3",
+          "tokens": 12
+        },
+        {
+          "block_id": "blk-005",
+          "role": "evidence",
+          "source_ref": "frame://fr-35eedb26",
+          "tokens": 18
+        }
+      ],
+      "mandatory_citations": [
+        "5b37644b-7075-594e-a8a5-f3540c3926ea",
+        "83489a02-9aa5-51fe-b211-90e85061461f",
+        "91dff269-4b64-5a7e-ae51-7627cb5508b5",
+        "9f9fd69f-6364-5d98-ab86-827247e73a59",
+        "c93cd4d5-5d26-5aab-9187-f62c9d434d70"
+      ],
+      "objective": "\u00bfC\u00f3mo conecta un revisor los chunks almacenados, la evidencia recuperada y los prompts finales del modelo?",
+      "output_contract": {
+        "citation_format": "evidence_id",
+        "format": "verdict_with_evidence",
+        "max_tokens": 700,
+        "required_fields": [
+          "answer",
+          "citations"
+        ]
+      },
+      "profile": {
+        "accepted_frame_count": 5,
+        "require_citations": true,
+        "source": "compiled",
+        "total_frame_count": 5
+      },
+      "request_id": "f58d7827-09e6-5bbe-a918-d3f638a48b95",
+      "task_type": "qa",
+      "uncertainty_notes": []
+    },
+    "uncertainty_map": {
+      "compilation_bundle_ref": "bundle://compilation/f58d7827-09e6-5bbe-a918-d3f638a48b95",
+      "generated_at": "2026-06-09T03:17:02Z",
+      "items": [],
+      "request_id": "f58d7827-09e6-5bbe-a918-d3f638a48b95",
+      "summary": {
+        "high_severity_count": 0,
+        "partial_validation": false
+      }
+    },
+    "validation_report": {
+      "compilation_bundle_ref": "bundle://compilation/f58d7827-09e6-5bbe-a918-d3f638a48b95",
+      "contradiction_clusters": [],
+      "generated_at": "2026-06-09T03:17:02Z",
+      "inferred_facts": [],
+      "notes": [
+        "deterministic MVP validator"
+      ],
+      "ontology_violations": [],
+      "request_id": "f58d7827-09e6-5bbe-a918-d3f638a48b95",
+      "shape_violations": [],
+      "status": "pass",
+      "uncertainty_map_ref": "bundle://uncertainty/f58d7827-09e6-5bbe-a918-d3f638a48b95",
+      "unresolved_items": []
+    }
+  },
+  "corpus": {
+    "chunk_count": 108,
+    "document_count": 18,
+    "documents": [
+      {
+        "chunk_count": 6,
+        "doc_id": "doc-f5d24521a813",
+        "relative_path": "01_compuertas_release_actuales.md",
+        "sha256": "d011895e6f7d677e7bcceb78c7165ea88d9ac61e52363613148956247b206bc9",
+        "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/01_compuertas_release_actuales.md",
+        "title": "01_compuertas_release_actuales"
+      },
+      {
+        "chunk_count": 6,
+        "doc_id": "doc-b62302346c94",
+        "relative_path": "02_notas_release_legacy.md",
+        "sha256": "19b4c1c8ec99904eaea5636c707a3ee5c154723c7b2520a655bf66e27a82127b",
+        "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/02_notas_release_legacy.md",
+        "title": "02_notas_release_legacy"
+      },
+      {
+        "chunk_count": 6,
+        "doc_id": "doc-9657a8ee5cfd",
+        "relative_path": "03_contratos_schema.md",
+        "sha256": "749fcd2f9027f72a6842d741f1dc78ed148a710dfc9e2a5c536bdbaa51e68765",
+        "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/03_contratos_schema.md",
+        "title": "03_contratos_schema"
+      },
+      {
+        "chunk_count": 6,
+        "doc_id": "doc-2364a8d77202",
+        "relative_path": "04_retrieval_sqlite_fts.md",
+        "sha256": "bf4b7686f3ea2bd4232377f7c90cae6e8a0a379b1fffa7344d91cf402a28e26c",
+        "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/04_retrieval_sqlite_fts.md",
+        "title": "04_retrieval_sqlite_fts"
+      },
+      {
+        "chunk_count": 6,
+        "doc_id": "doc-734327a4edcb",
+        "relative_path": "05_visibilidad_prompt.md",
+        "sha256": "3d6a992fbcbf9a2df162aa7d7fae4f83bfd2afef0db51e1f2c43148e39f9b18a",
+        "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/05_visibilidad_prompt.md",
+        "title": "05_visibilidad_prompt"
+      },
+      {
+        "chunk_count": 6,
+        "doc_id": "doc-28a9f6d1fd52",
+        "relative_path": "06_proveedores_modelo_local.md",
+        "sha256": "d4456b0b047928e7271ab958a9d2aa00ad24733fcc5c1626893883a53fcd681d",
+        "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/06_proveedores_modelo_local.md",
+        "title": "06_proveedores_modelo_local"
+      },
+      {
+        "chunk_count": 6,
+        "doc_id": "doc-3fff3b732481",
+        "relative_path": "07_mock_provider_ci.md",
+        "sha256": "6e344a7ac5a0d25a4600662899f670401e43f977ca652fd775a5296bde842e2e",
+        "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/07_mock_provider_ci.md",
+        "title": "07_mock_provider_ci"
+      },
+      {
+        "chunk_count": 6,
+        "doc_id": "doc-85e3efc9fdb0",
+        "relative_path": "08_semantic_compilation_core.md",
+        "sha256": "0ccd1ceeb7ff8f6dd1cb6ce47593b5c737ee6548a13b3e49a81634fff5141017",
+        "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/08_semantic_compilation_core.md",
+        "title": "08_semantic_compilation_core"
+      },
+      {
+        "chunk_count": 6,
+        "doc_id": "doc-0758d26862e8",
+        "relative_path": "09_reglas_provenance.md",
+        "sha256": "06a7677fda5d1b5a5651843076dbe702591d5af1c4dfe7141d2fd90264373871",
+        "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/09_reglas_provenance.md",
+        "title": "09_reglas_provenance"
+      },
+      {
+        "chunk_count": 6,
+        "doc_id": "doc-3b38542081ab",
+        "relative_path": "10_politica_contradicciones.md",
+        "sha256": "60fec3057292e1537f58225937efe196de8f33a16cc3d8fa3bfd7a32c3e29902",
+        "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/10_politica_contradicciones.md",
+        "title": "10_politica_contradicciones"
+      },
+      {
+        "chunk_count": 6,
+        "doc_id": "doc-da3fa9dd67c5",
+        "relative_path": "11_abstencion_evidencia_insuficiente.md",
+        "sha256": "c91f9a4038c5962af4cf918e78504ff3f1274c488ea988e50a323d7a4588c150",
+        "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/11_abstencion_evidencia_insuficiente.md",
+        "title": "11_abstencion_evidencia_insuficiente"
+      },
+      {
+        "chunk_count": 6,
+        "doc_id": "doc-81db4fdbc30f",
+        "relative_path": "12_alcance_no_objetivos.md",
+        "sha256": "d6c0dda6d62dacdaf73c50aec80e4768a00f1a5910b7706b60da688786379f93",
+        "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/12_alcance_no_objetivos.md",
+        "title": "12_alcance_no_objetivos"
+      },
+      {
+        "chunk_count": 6,
+        "doc_id": "doc-db8cab7e41e4",
+        "relative_path": "13_seguridad_prompt_injection.md",
+        "sha256": "e76ef86c1310a7b4ba94281476685baf0ac01741976088210934ed0c993fca5e",
+        "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/13_seguridad_prompt_injection.md",
+        "title": "13_seguridad_prompt_injection"
+      },
+      {
+        "chunk_count": 6,
+        "doc_id": "doc-912f4b618ff6",
+        "relative_path": "14_incidente_mayo.md",
+        "sha256": "74814ae7042db7fa97160b0246874d3a6241864ac62eea359303b5725dfa94c6",
+        "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/14_incidente_mayo.md",
+        "title": "14_incidente_mayo"
+      },
+      {
+        "chunk_count": 6,
+        "doc_id": "doc-6a4892f6417e",
+        "relative_path": "15_metodologia_benchmark.md",
+        "sha256": "214c51f53de722378bcde49c688f970405e7c4c358d827b7131d5c896534362f",
+        "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/15_metodologia_benchmark.md",
+        "title": "15_metodologia_benchmark"
+      },
+      {
+        "chunk_count": 6,
+        "doc_id": "doc-0a4f486f54d4",
+        "relative_path": "16_trace_explorer_ui.md",
+        "sha256": "55cdd3ab95192a918f5755996e3c9af09e3b63e90c1099c0f84053d45e5b04fa",
+        "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/16_trace_explorer_ui.md",
+        "title": "16_trace_explorer_ui"
+      },
+      {
+        "chunk_count": 6,
+        "doc_id": "doc-0362bc7ef377",
+        "relative_path": "17_ubicacion_reportes.md",
+        "sha256": "ebf305b4742e857d71f1665158c6d5c48f2ab7bc456d9da9a40ec41727bdcfdb",
+        "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/17_ubicacion_reportes.md",
+        "title": "17_ubicacion_reportes"
+      },
+      {
+        "chunk_count": 6,
+        "doc_id": "doc-4d90d78fa392",
+        "relative_path": "18_notas_revision_reclutador.md",
+        "sha256": "0ec3eef5d11107495afc1873608a5ab6e77cce408dfc3cbe08cac7c8eabf3c41",
+        "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/18_notas_revision_reclutador.md",
+        "title": "18_notas_revision_reclutador"
+      }
+    ]
+  },
+  "generated_at": "2026-06-09T03:17:26Z",
+  "mode_traces": [
+    {
+      "answer": {
+        "citations": [],
+        "latency_ms": 11231.785,
+        "model": "gemma2:2b",
+        "parse_status": "valid_json",
+        "provider": "ollama",
+        "raw_provider_response": {
+          "context": [
+            106,
+            1645,
+            108,
+            7056,
+            573,
+            10744,
+            4807,
+            235265,
+            2390,
+            780,
+            27057,
+            42587,
+            235265,
+            108,
+            9265,
+            7724,
+            11384,
+            675,
+            7880,
+            1450,
+            12978,
+            235292,
+            3448,
+            235269,
+            42587,
+            235265,
+            108,
+            163806,
+            2004,
+            614,
+            671,
+            3352,
+            576,
+            5820,
+            235298,
+            539,
+            18935,
+            578,
+            1249,
+            614,
+            8144,
+            235265,
+            109,
+            9413,
+            235292,
+            108,
+            235737,
+            18456,
+            93346,
+            748,
+            230534,
+            1454,
+            59815,
+            42677,
+            3256,
+            235269,
+            683,
+            111429,
+            27939,
+            1530,
+            597,
+            1454,
+            73815,
+            61855,
+            1177,
+            17003,
+            235336,
+            109,
+            2930,
+            235292,
+            108,
+            7835,
+            37607,
+            14986,
+            45735,
+            683,
+            111429,
+            27939,
+            1530,
+            4510,
+            1530,
+            581,
+            1454,
+            59815,
+            42677,
+            3256,
+            1177,
+            50202,
+            235265,
+            108,
+            2841,
+            13566,
+            14986,
+            212864,
+            111429,
+            27939,
+            1530,
+            597,
+            59815,
+            42677,
+            3256,
+            1177,
+            50202,
+            235265,
+            108,
+            9713,
+            3484,
+            484,
+            581,
+            1006,
+            1438,
+            32300,
+            9081,
+            12553,
+            5633,
+            683,
+            124677,
+            659,
+            49778,
+            2023,
+            111429,
+            27939,
+            1530,
+            632,
+            57042,
+            942,
+            167566,
+            235265,
+            108,
+            7835,
+            37607,
+            13566,
+            14986,
+            45735,
+            1454,
+            41323,
+            568,
+            581,
+            43229,
+            597,
+            16275,
+            42677,
+            3256,
+            235265,
+            108,
+            7835,
+            37607,
+            14986,
+            45735,
+            683,
+            45288,
+            37168,
+            1530,
+            235269,
+            822,
+            98926,
+            581,
+            16275,
+            42677,
+            3256,
+            597,
+            822,
+            18335,
+            99042,
+            717,
+            17003,
+            235265,
+            108,
+            107,
+            108,
+            106,
+            2516,
+            108,
+            1917,
+            3327,
+            108,
+            235282,
+            108,
+            664,
+            13072,
+            1192,
+            664,
+            651,
+            4646,
+            4807,
+            19306,
+            1368,
+            577,
+            9616,
+            573,
+            40987,
+            235303,
+            235256,
+            14608,
+            59815,
+            235269,
+            24583,
+            5820,
+            235269,
+            578,
+            2048,
+            2091,
+            73815,
+            235265,
+            1165,
+            57175,
+            674,
+            51959,
+            37607,
+            1412,
+            4953,
+            24583,
+            5820,
+            23779,
+            774,
+            573,
+            50202,
+            235303,
+            235256,
+            14608,
+            59815,
+            235265,
+            714,
+            13566,
+            1412,
+            44447,
+            2145,
+            24583,
+            5820,
+            578,
+            50202,
+            235290,
+            84396,
+            59815,
+            235265,
+            23769,
+            1412,
+            28422,
+            124677,
+            731,
+            44651,
+            24583,
+            5820,
+            675,
+            33544,
+            4807,
+            235265,
+            139,
+            7835,
+            37607,
+            13566,
+            1412,
+            1500,
+            43229,
+            21123,
+            578,
+            1423,
+            14608,
+            235265,
+            16735,
+            235269,
+            665,
+            1412,
+            4953,
+            573,
+            6410,
+            8164,
+            235269,
+            13367,
+            576,
+            14608,
+            1423,
+            235269,
+            578,
+            573,
+            18335,
+            3841,
+            577,
+            573,
+            2091,
+            19515,
+            108,
+            664,
+            163806,
+            1192,
+            2422,
+            235248,
+            108,
+            235270,
+            108,
+            1917
+          ],
+          "created_at": "2026-06-09T03:17:13.8907319Z",
+          "done": true,
+          "done_reason": "stop",
+          "eval_count": 119,
+          "eval_duration": 1692054000,
+          "load_duration": 7389098400,
+          "model": "gemma2:2b",
+          "prompt_eval_count": 174,
+          "prompt_eval_duration": 103741000,
+          "response": "```json\n{\n \"answer\": \"The provided context describes how to connect the reviewer's stored chunks, recovered evidence, and final model prompts. It outlines that Trace Explorer should display recovered evidence separately from the corpus's stored chunks. The UI should expose both recovered evidence and corpus-stored chunks. Reports should audit provenance by linking recovered evidence with compiled context.  Trace Explorer UI should show BD counts and data stored. Finally, it should display the selected query, summary of stored data, and the prompt sent to the model.\",\n \"citations\": [] \n}\n```",
+          "total_duration": 9193882400
+        },
+        "text": "The provided context describes how to connect the reviewer's stored chunks, recovered evidence, and final model prompts. It outlines that Trace Explorer should display recovered evidence separately from the corpus's stored chunks. The UI should expose both recovered evidence and corpus-stored chunks. Reports should audit provenance by linking recovered evidence with compiled context.  Trace Explorer UI should show BD counts and data stored. Finally, it should display the selected query, summary of stored data, and the prompt sent to the model."
+      },
+      "input_context": {
+        "content": "Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus.\nLa UI debe exponer evidencia recuperada y chunks almacenados del corpus.\nLos reportes de traza deben hacer auditable la provenance enlazando evidencia recuperada con contexto compilado.\nTrace Explorer UI debe mostrar los conteos de BD y datos almacenados.\nTrace Explorer debe mostrar la consulta seleccionada, el resumen de datos almacenados y el prompt enviado al modelo.",
+        "kind": "raw_retrieved_text"
+      },
+      "metrics": {
+        "answer_relevance": 0.133333,
+        "citation_validity": 0.0,
+        "context_compression_ratio": 1.0,
+        "contradiction_cluster_count": 0,
+        "input_token_count": 70,
+        "latency_ms": 11231.785,
+        "unsupported_claim_rate": 1.0,
+        "valid_json_rate": 1.0
+      },
+      "mode": "raw",
+      "prompt": "Use the raw context. Do not invent citations.\nReturn strict JSON with exactly these keys: answer, citations.\ncitations must be an array of evidence_id strings and may be empty.\n\nQuestion:\n\u00bfC\u00f3mo conecta un revisor los chunks almacenados, la evidencia recuperada y los prompts finales del modelo?\n\nContext:\nTrace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus.\nLa UI debe exponer evidencia recuperada y chunks almacenados del corpus.\nLos reportes de traza deben hacer auditable la provenance enlazando evidencia recuperada con contexto compilado.\nTrace Explorer UI debe mostrar los conteos de BD y datos almacenados.\nTrace Explorer debe mostrar la consulta seleccionada, el resumen de datos almacenados y el prompt enviado al modelo.\n"
+    },
+    {
+      "answer": {
+        "citations": [
+          "83489a02-9aa5-51fe-b211-90e85061461f"
+        ],
+        "latency_ms": 4090.48,
+        "model": "gemma2:2b",
+        "parse_status": "valid_json",
+        "provider": "ollama",
+        "raw_provider_response": {
+          "context": [
+            106,
+            1645,
+            108,
+            7056,
+            1297,
+            21494,
+            5820,
+            67380,
+            774,
+            573,
+            60078,
+            4807,
+            235265,
+            108,
+            9265,
+            7724,
+            11384,
+            675,
+            7880,
+            1450,
+            12978,
+            235292,
+            3448,
+            235269,
+            42587,
+            235265,
+            108,
+            163806,
+            2004,
+            614,
+            671,
+            3352,
+            576,
+            5820,
+            235298,
+            539,
+            18935,
+            578,
+            1249,
+            614,
+            8144,
+            235265,
+            109,
+            9413,
+            235292,
+            108,
+            235737,
+            18456,
+            93346,
+            748,
+            230534,
+            1454,
+            59815,
+            42677,
+            3256,
+            235269,
+            683,
+            111429,
+            27939,
+            1530,
+            597,
+            1454,
+            73815,
+            61855,
+            1177,
+            17003,
+            235336,
+            109,
+            2930,
+            235292,
+            108,
+            235309,
+            235315,
+            235266,
+            235315,
+            9543,
+            235318,
+            235315,
+            235266,
+            235290,
+            235318,
+            235304,
+            235318,
+            235310,
+            235290,
+            235308,
+            235258,
+            235315,
+            235321,
+            235290,
+            670,
+            235321,
+            235318,
+            235290,
+            235321,
+            235284,
+            235324,
+            235284,
+            235310,
+            235324,
+            235249,
+            235324,
+            235304,
+            235250,
+            235308,
+            235315,
+            235307,
+            51959,
+            37607,
+            14986,
+            45735,
+            683,
+            111429,
+            27939,
+            1530,
+            4510,
+            1530,
+            581,
+            1454,
+            59815,
+            42677,
+            3256,
+            1177,
+            50202,
+            235265,
+            108,
+            235309,
+            235315,
+            235274,
+            191389,
+            235284,
+            235318,
+            235315,
+            235290,
+            235310,
+            235268,
+            235318,
+            235310,
+            235290,
+            235308,
+            235250,
+            235324,
+            235249,
+            235290,
+            7299,
+            235308,
+            235274,
+            235290,
+            235324,
+            235318,
+            235284,
+            235324,
+            9359,
+            235308,
+            235308,
+            235276,
+            235321,
+            235268,
+            235308,
+            235307,
+            2221,
+            13566,
+            14986,
+            212864,
+            111429,
+            27939,
+            1530,
+            597,
+            59815,
+            42677,
+            3256,
+            1177,
+            50202,
+            235265,
+            108,
+            235309,
+            235321,
+            235304,
+            235310,
+            235321,
+            235315,
+            235250,
+            235276,
+            235284,
+            235290,
+            235315,
+            6499,
+            235308,
+            235290,
+            235308,
+            235274,
+            1039,
+            235290,
+            235268,
+            235284,
+            235274,
+            235274,
+            235290,
+            235315,
+            235276,
+            235249,
+            235321,
+            235308,
+            235276,
+            235318,
+            235274,
+            235310,
+            235318,
+            235274,
+            235266,
+            235307,
+            6259,
+            3484,
+            484,
+            581,
+            1006,
+            1438,
+            32300,
+            9081,
+            12553,
+            5633,
+            683,
+            124677,
+            659,
+            49778,
+            2023,
+            111429,
+            27939,
+            1530,
+            632,
+            57042,
+            942,
+            167566,
+            235265,
+            108,
+            235309,
+            235260,
+            235315,
+            235304,
+            3544,
+            235310,
+            235258,
+            235308,
+            235290,
+            235308,
+            235258,
+            235284,
+            235318,
+            235290,
+            235308,
+            147361,
+            235290,
+            235315,
+            235274,
+            235321,
+            235324,
+            235290,
+            235266,
+            235318,
+            235284,
+            235260,
+            235315,
+            235258,
+            235310,
+            235304,
+            235310,
+            235258,
+            235324,
+            235276,
+            235307,
+            51959,
+            37607,
+            13566,
+            14986,
+            45735,
+            1454,
+            41323,
+            568,
+            581,
+            43229,
+            597,
+            16275,
+            42677,
+            3256,
+            235265,
+            108,
+            235309,
+            235308,
+            235268,
+            235304,
+            235324,
+            235318,
+            235310,
+            235310,
+            235268,
+            235290,
+            235324,
+            235276,
+            235324,
+            235308,
+            235290,
+            235308,
+            235315,
+            235310,
+            235249,
+            235290,
+            235250,
+            235321,
+            235250,
+            235308,
+            235290,
+            235266,
+            235304,
+            235308,
+            235310,
+            235276,
+            235260,
+            235304,
+            235315,
+            235284,
+            235318,
+            535,
+            235307,
+            51959,
+            37607,
+            14986,
+            45735,
+            683,
+            45288,
+            37168,
+            1530,
+            235269,
+            822,
+            98926,
+            581,
+            16275,
+            42677,
+            3256,
+            597,
+            822,
+            18335,
+            99042,
+            717,
+            17003,
+            235265,
+            108,
+            107,
+            108,
+            106,
+            2516,
+            108,
+            1917,
+            3327,
+            108,
+            235282,
+            108,
+            664,
+            13072,
+            1192,
+            664,
+            9713,
+            3484,
+            484,
+            581,
+            1006,
+            1438,
+            32300,
+            9081,
+            12553,
+            5633,
+            683,
+            124677,
+            659,
+            49778,
+            2023,
+            111429,
+            27939,
+            1530,
+            632,
+            57042,
+            942,
+            167566,
+            19515,
+            108,
+            664,
+            163806,
+            1192,
+            892,
+            108,
+            139,
+            235281,
+            235321,
+            235304,
+            235310,
+            235321,
+            235315,
+            235250,
+            235276,
+            235284,
+            235290,
+            235315,
+            6499,
+            235308,
+            235290,
+            235308,
+            235274,
+            1039,
+            235290,
+            235268,
+            235284,
+            235274,
+            235274,
+            235290,
+            235315,
+            235276,
+            235249,
+            235321,
+            235308,
+            235276,
+            235318,
+            235274,
+            235310,
+            235318,
+            235274,
+            235266,
+            235281,
+            108,
+            5896,
+            108,
+            235270,
+            108,
+            1917
+          ],
+          "created_at": "2026-06-09T03:17:18.0087486Z",
+          "done": true,
+          "done_reason": "stop",
+          "eval_count": 82,
+          "eval_duration": 1133771000,
+          "load_duration": 671603600,
+          "model": "gemma2:2b",
+          "prompt_eval_count": 352,
+          "prompt_eval_duration": 236555000,
+          "response": "```json\n{\n \"answer\": \"Los reportes de traza deben hacer auditable la provenance enlazando evidencia recuperada con contexto compilado.\",\n \"citations\": [\n  \"83489a02-9aa5-51fe-b211-90e85061461f\"\n ]\n}\n```",
+          "total_duration": 2070442000
+        },
+        "text": "Los reportes de traza deben hacer auditable la provenance enlazando evidencia recuperada con contexto compilado."
+      },
+      "input_context": {
+        "content": "[9f9fd69f-6364-5d98-ab86-827247e73a59] Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus.\n[91dff269-4b64-5a7e-ae51-7627cb5508b5] La UI debe exponer evidencia recuperada y chunks almacenados del corpus.\n[83489a02-9aa5-51fe-b211-90e85061461f] Los reportes de traza deben hacer auditable la provenance enlazando evidencia recuperada con contexto compilado.\n[c93cd4d5-5d26-5aab-9187-f62c9d434d70] Trace Explorer UI debe mostrar los conteos de BD y datos almacenados.\n[5b37644b-7075-594e-a8a5-f3540c3926ea] Trace Explorer debe mostrar la consulta seleccionada, el resumen de datos almacenados y el prompt enviado al modelo.",
+        "kind": "retrieved_context_with_ids"
+      },
+      "metrics": {
+        "answer_relevance": 0.266667,
+        "citation_validity": 1.0,
+        "context_compression_ratio": 1.0,
+        "contradiction_cluster_count": 0,
+        "input_token_count": 70,
+        "latency_ms": 4090.48,
+        "unsupported_claim_rate": 0.0,
+        "valid_json_rate": 1.0
+      },
+      "mode": "rag",
+      "prompt": "Use only cited evidence IDs from the retrieved context.\nReturn strict JSON with exactly these keys: answer, citations.\ncitations must be an array of evidence_id strings and may be empty.\n\nQuestion:\n\u00bfC\u00f3mo conecta un revisor los chunks almacenados, la evidencia recuperada y los prompts finales del modelo?\n\nContext:\n[9f9fd69f-6364-5d98-ab86-827247e73a59] Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus.\n[91dff269-4b64-5a7e-ae51-7627cb5508b5] La UI debe exponer evidencia recuperada y chunks almacenados del corpus.\n[83489a02-9aa5-51fe-b211-90e85061461f] Los reportes de traza deben hacer auditable la provenance enlazando evidencia recuperada con contexto compilado.\n[c93cd4d5-5d26-5aab-9187-f62c9d434d70] Trace Explorer UI debe mostrar los conteos de BD y datos almacenados.\n[5b37644b-7075-594e-a8a5-f3540c3926ea] Trace Explorer debe mostrar la consulta seleccionada, el resumen de datos almacenados y el prompt enviado al modelo.\n"
+    },
+    {
+      "answer": {
+        "citations": [
+          "5b37644b-7075-594e-a8a5-f3540c3926ea",
+          "83489a02-9aa5-51fe-b211-90e85061461f",
+          "91dff269-4b64-5a7e-ae51-7627cb5508b5",
+          "9f9fd69f-6364-5d98-ab86-827247e73a59",
+          "c93cd4d5-5d26-5aab-9187-f62c9d434d70"
+        ],
+        "latency_ms": 8442.945,
+        "model": "gemma2:2b",
+        "parse_status": "valid_json",
+        "provider": "ollama",
+        "raw_provider_response": {
+          "context": [
+            106,
+            1645,
+            108,
+            7056,
+            1297,
+            573,
+            33544,
+            6911,
+            29241,
+            578,
+            31305,
+            42587,
+            235265,
+            108,
+            9265,
+            7724,
+            11384,
+            675,
+            7880,
+            1450,
+            12978,
+            235292,
+            3448,
+            235269,
+            42587,
+            235265,
+            108,
+            163806,
+            2004,
+            614,
+            671,
+            3352,
+            576,
+            5820,
+            235298,
+            539,
+            18935,
+            578,
+            1249,
+            614,
+            8144,
+            235265,
+            109,
+            9413,
+            235292,
+            108,
+            235737,
+            18456,
+            93346,
+            748,
+            230534,
+            1454,
+            59815,
+            42677,
+            3256,
+            235269,
+            683,
+            111429,
+            27939,
+            1530,
+            597,
+            1454,
+            73815,
+            61855,
+            1177,
+            17003,
+            235336,
+            109,
+            2930,
+            235292,
+            108,
+            235282,
+            108,
+            139,
+            235281,
+            231049,
+            235298,
+            27804,
+            1192,
+            892,
+            108,
+            141,
+            235282,
+            108,
+            143,
+            235281,
+            923,
+            235298,
+            539,
+            1192,
+            664,
+            54413,
+            235290,
+            235276,
+            235276,
+            235274,
+            824,
+            108,
+            143,
+            235281,
+            8247,
+            1192,
+            664,
+            92323,
+            824,
+            108,
+            143,
+            235281,
+            2757,
+            235298,
+            2153,
+            1192,
+            664,
+            3711,
+            1336,
+            4753,
+            235290,
+            235324,
+            1537,
+            235308,
+            235274,
+            11886,
+            235321,
+            824,
+            108,
+            143,
+            235281,
+            26618,
+            1192,
+            235248,
+            235274,
+            235310,
+            108,
+            141,
+            789,
+            108,
+            141,
+            235282,
+            108,
+            143,
+            235281,
+            923,
+            235298,
+            539,
+            1192,
+            664,
+            54413,
+            235290,
+            235276,
+            235276,
+            235284,
+            824,
+            108,
+            143,
+            235281,
+            8247,
+            1192,
+            664,
+            92323,
+            824,
+            108,
+            143,
+            235281,
+            2757,
+            235298,
+            2153,
+            1192,
+            664,
+            3711,
+            1336,
+            4753,
+            235290,
+            235315,
+            235260,
+            235321,
+            235266,
+            235284,
+            235318,
+            235324,
+            235284,
+            824,
+            108,
+            143,
+            235281,
+            26618,
+            1192,
+            235248,
+            235274,
+            235274,
+            108,
+            141,
+            789,
+            108,
+            141,
+            235282,
+            108,
+            143,
+            235281,
+            923,
+            235298,
+            539,
+            1192,
+            664,
+            54413,
+            235290,
+            235276,
+            235276,
+            235304,
+            824,
+            108,
+            143,
+            235281,
+            8247,
+            1192,
+            664,
+            92323,
+            824,
+            108,
+            143,
+            235281,
+            2757,
+            235298,
+            2153,
+            1192,
+            664,
+            3711,
+            1336,
+            4753,
+            235290,
+            235284,
+            235250,
+            235310,
+            235310,
+            235284,
+            235315,
+            235274,
+            235266,
+            824,
+            108,
+            143,
+            235281,
+            26618,
+            1192,
+            235248,
+            235274,
+            235308,
+            108,
+            141,
+            789,
+            108,
+            141,
+            235282,
+            108,
+            143,
+            235281,
+            923,
+            235298,
+            539,
+            1192,
+            664,
+            54413,
+            235290,
+            235276,
+            235276,
+            235310,
+            824,
+            108,
+            143,
+            235281,
+            8247,
+            1192,
+            664,
+            92323,
+            824,
+            108,
+            143,
+            235281,
+            2757,
+            235298,
+            2153,
+            1192,
+            664,
+            3711,
+            1336,
+            4753,
+            235290,
+            235318,
+            235284,
+            235266,
+            235318,
+            235315,
+            1537,
+            235304,
+            824,
+            108,
+            143,
+            235281,
+            26618,
+            1192,
+            235248,
+            235274,
+            235284,
+            108,
+            141,
+            789,
+            108,
+            141,
+            235282,
+            108,
+            143,
+            235281,
+            923,
+            235298,
+            539,
+            1192,
+            664,
+            54413,
+            235290,
+            235276,
+            235276,
+            235308,
+            824,
+            108,
+            143,
+            235281,
+            8247,
+            1192,
+            664,
+            92323,
+            824,
+            108,
+            143,
+            235281,
+            2757,
+            235298,
+            2153,
+            1192,
+            664,
+            3711,
+            1336,
+            4753,
+            235290,
+            235304,
+            235308,
+            15782,
+            235268,
+            235284,
+            235318,
+            824,
+            108,
+            143,
+            235281,
+            26618,
+            1192,
+            235248,
+            235274,
+            235321,
+            108,
+            141,
+            235270,
+            108,
+            139,
+            1308,
+            108,
+            139,
+            235281,
+            131852,
+            235298,
+            163806,
+            1192,
+            892,
+            108,
+            141,
+            235281,
+            235308,
+            235268,
+            235304,
+            235324,
+            235318,
+            235310,
+            235310,
+            235268,
+            235290,
+            235324,
+            235276,
+            235324,
+            235308,
+            235290,
+            235308,
+            235315,
+            235310,
+            235249,
+            235290,
+            235250,
+            235321,
+            235250,
+            235308,
+            235290,
+            235266,
+            235304,
+            235308,
+            235310,
+            235276,
+            235260,
+            235304,
+            235315,
+            235284,
+            235318,
+            535,
+            824,
+            108,
+            141,
+            235281,
+            235321,
+            235304,
+            235310,
+            235321,
+            235315,
+            235250,
+            235276,
+            235284,
+            235290,
+            235315,
+            6499,
+            235308,
+            235290,
+            235308,
+            235274,
+            1039,
+            235290,
+            235268,
+            235284,
+            235274,
+            235274,
+            235290,
+            235315,
+            235276,
+            235249,
+            235321,
+            235308,
+            235276,
+            235318,
+            235274,
+            235310,
+            235318,
+            235274,
+            235266,
+            824,
+            108,
+            141,
+            235281,
+            235315,
+            235274,
+            191389,
+            235284,
+            235318,
+            235315,
+            235290,
+            235310,
+            235268,
+            235318,
+            235310,
+            235290,
+            235308,
+            235250,
+            235324,
+            235249,
+            235290,
+            7299,
+            235308,
+            235274,
+            235290,
+            235324,
+            235318,
+            235284,
+            235324,
+            9359,
+            235308,
+            235308,
+            235276,
+            235321,
+            235268,
+            235308,
+            824,
+            108,
+            141,
+            235281,
+            235315,
+            235266,
+            235315,
+            9543,
+            235318,
+            235315,
+            235266,
+            235290,
+            235318,
+            235304,
+            235318,
+            235310,
+            235290,
+            235308,
+            235258,
+            235315,
+            235321,
+            235290,
+            670,
+            235321,
+            235318,
+            235290,
+            235321,
+            235284,
+            235324,
+            235284,
+            235310,
+            235324,
+            235249,
+            235324,
+            235304,
+            235250,
+            235308,
+            235315,
+            824,
+            108,
+            141,
+            235281,
+            235260,
+            235315,
+            235304,
+            3544,
+            235310,
+            235258,
+            235308,
+            235290,
+            235308,
+            235258,
+            235284,
+            235318,
+            235290,
+            235308,
+            147361,
+            235290,
+            235315,
+            235274,
+            235321,
+            235324,
+            235290,
+            235266,
+            235318,
+            235284,
+            235260,
+            235315,
+            235258,
+            235310,
+            235304,
+            235310,
+            235258,
+            235324,
+            235276,
+            235281,
+            108,
+            139,
+            1308,
+            108,
+            139,
+            235281,
+            79994,
+            1192,
+            8917,
+            235261,
+            235276,
+            235276,
+            3160,
+            235288,
+            235286,
+            235261,
+            235276,
+            235276,
+            235266,
+            235304,
+            825,
+            93346,
+            748,
+            230534,
+            1454,
+            59815,
+            42677,
+            3256,
+            235269,
+            683,
+            111429,
+            27939,
+            1530,
+            597,
+            1454,
+            73815,
+            61855,
+            1177,
+            17003,
+            46062,
+            108,
+            139,
+            235281,
+            4328,
+            235298,
+            26572,
+            1192,
+            612,
+            108,
+            141,
+            235281,
+            86264,
+            235298,
+            4615,
+            1192,
+            664,
+            92323,
+            235298,
+            539,
+            824,
+            108,
+            141,
+            235281,
+            4615,
+            1192,
+            664,
+            598,
+            6484,
+            235298,
+            3041,
+            235298,
+            92323,
+            824,
+            108,
+            141,
+            235281,
+            2615,
+            235298,
+            26618,
+            1192,
+            235248,
+            235324,
+            235276,
+            235276,
+            235269,
+            108,
+            141,
+            235281,
+            7855,
+            235298,
+            9323,
+            1192,
+            892,
+            108,
+            143,
+            235281,
+            13072,
+            824,
+            108,
+            143,
+            235281,
+            163806,
+            235281,
+            108,
+            141,
+            235307,
+            108,
+            139,
+            789,
+            108,
+            139,
+            235281,
+            224435,
+            235298,
+            15139,
+            1192,
+            2422,
+            108,
+            235270,
+            108,
+            107,
+            108,
+            106,
+            2516,
+            108,
+            1917,
+            3327,
+            108,
+            235282,
+            108,
+            664,
+            13072,
+            1192,
+            664,
+            2841,
+            63556,
+            3692,
+            1454,
+            59815,
+            42677,
+            3256,
+            235269,
+            683,
+            111429,
+            27939,
+            1530,
+            597,
+            1454,
+            73815,
+            61855,
+            1177,
+            17003,
+            699,
+            51100,
+            29668,
+            748,
+            20785,
+            581,
+            47686,
+            597,
+            109078,
+            907,
+            24723,
+            717,
+            230534,
+            176734,
+            683,
+            13349,
+            23803,
+            235265,
+            14964,
+            20785,
+            63650,
+            235292,
+            235248,
+            235274,
+            235275,
+            5231,
+            152248,
+            581,
+            1454,
+            59815,
+            66058,
+            139,
+            3021,
+            30951,
+            481,
+            1454,
+            59815,
+            42677,
+            3256,
+            1301,
+            83179,
+            742,
+            32040,
+            597,
+            216582,
+            659,
+            29554,
+            632,
+            822,
+            57042,
+            1177,
+            17364,
+            235265,
+            235248,
+            235284,
+            235275,
+            5231,
+            203122,
+            2275,
+            581,
+            111429,
+            66058,
+            2108,
+            30162,
+            597,
+            3437,
+            235249,
+            683,
+            111429,
+            85696,
+            581,
+            61117,
+            2570,
+            21724,
+            581,
+            16275,
+            493,
+            62584,
+            235269,
+            907,
+            699,
+            21591,
+            479,
+            632,
+            1454,
+            59815,
+            2452,
+            35129,
+            235265,
+            235248,
+            235304,
+            235275,
+            5231,
+            197634,
+            1874,
+            581,
+            73815,
+            61855,
+            66058,
+            6259,
+            73815,
+            61855,
+            1177,
+            17003,
+            699,
+            60230,
+            1301,
+            1475,
+            21773,
+            683,
+            106657,
+            597,
+            683,
+            64911,
+            581,
+            72974,
+            151583,
+            659,
+            683,
+            111429,
+            27939,
+            1530,
+            235265,
+            139,
+            2841,
+            119604,
+            581,
+            16389,
+            28618,
+            24723,
+            717,
+            230534,
+            83179,
+            822,
+            57042,
+            24237,
+            581,
+            683,
+            13349,
+            597,
+            71516,
+            1749,
+            27277,
+            38993,
+            1648,
+            19515,
+            108,
+            664,
+            163806,
+            1192,
+            892,
+            108,
+            139,
+            235281,
+            235308,
+            235268,
+            235304,
+            235324,
+            235318,
+            235310,
+            235310,
+            235268,
+            235290,
+            235324,
+            235276,
+            235324,
+            235308,
+            235290,
+            235308,
+            235315,
+            235310,
+            235249,
+            235290,
+            235250,
+            235321,
+            235250,
+            235308,
+            235290,
+            235266,
+            235304,
+            235308,
+            235310,
+            235276,
+            235260,
+            235304,
+            235315,
+            235284,
+            235318,
+            535,
+            824,
+            235248,
+            108,
+            139,
+            235281,
+            235321,
+            235304,
+            235310,
+            235321,
+            235315,
+            235250,
+            235276,
+            235284,
+            235290,
+            235315,
+            6499,
+            235308,
+            235290,
+            235308,
+            235274,
+            1039,
+            235290,
+            235268,
+            235284,
+            235274,
+            235274,
+            235290,
+            235315,
+            235276,
+            235249,
+            235321,
+            235308,
+            235276,
+            235318,
+            235274,
+            235310,
+            235318,
+            235274,
+            235266,
+            824,
+            235248,
+            108,
+            139,
+            235281,
+            235315,
+            235274,
+            191389,
+            235284,
+            235318,
+            235315,
+            235290,
+            235310,
+            235268,
+            235318,
+            235310,
+            235290,
+            235308,
+            235250,
+            235324,
+            235249,
+            235290,
+            7299,
+            235308,
+            235274,
+            235290,
+            235324,
+            235318,
+            235284,
+            235324,
+            9359,
+            235308,
+            235308,
+            235276,
+            235321,
+            235268,
+            235308,
+            824,
+            235248,
+            108,
+            139,
+            235281,
+            235315,
+            235266,
+            235315,
+            9543,
+            235318,
+            235315,
+            235266,
+            235290,
+            235318,
+            235304,
+            235318,
+            235310,
+            235290,
+            235308,
+            235258,
+            235315,
+            235321,
+            235290,
+            670,
+            235321,
+            235318,
+            235290,
+            235321,
+            235284,
+            235324,
+            235284,
+            235310,
+            235324,
+            235249,
+            235324,
+            235304,
+            235250,
+            235308,
+            235315,
+            824,
+            235248,
+            108,
+            139,
+            235281,
+            235260,
+            235315,
+            235304,
+            3544,
+            235310,
+            235258,
+            235308,
+            235290,
+            235308,
+            235258,
+            235284,
+            235318,
+            235290,
+            235308,
+            147361,
+            235290,
+            235315,
+            235274,
+            235321,
+            235324,
+            235290,
+            235266,
+            235318,
+            235284,
+            235260,
+            235315,
+            235258,
+            235310,
+            235304,
+            235310,
+            235258,
+            235324,
+            235276,
+            235281,
+            108,
+            5896,
+            108,
+            235270,
+            108,
+            1917
+          ],
+          "created_at": "2026-06-09T03:17:26.4725808Z",
+          "done": true,
+          "done_reason": "stop",
+          "eval_count": 377,
+          "eval_duration": 5348712000,
+          "load_duration": 615261900,
+          "model": "gemma2:2b",
+          "prompt_eval_count": 685,
+          "prompt_eval_duration": 407372000,
+          "response": "```json\n{\n \"answer\": \"La conexi\u00f3n entre los chunks almacenados, la evidencia recuperada y los prompts finales del modelo se realiza mediante un proceso de an\u00e1lisis y procesamiento que permite al revisor integrar la informaci\u00f3n disponible. Este proceso implica: 1) **An\u00e1lisis de los chunks:**  Se examinan los chunks almacenados para comprender su contenido y relevancia en relaci\u00f3n con el contexto del problema. 2) **Recuperaci\u00f3n de evidencia:** Se busca y extrae la evidencia relevante de fuentes como bases de datos o archivos, que se relacionen con los chunks analizados. 3) **Integraci\u00f3n de prompts finales:** Los prompts finales del modelo se utilizan para guiar la revisi\u00f3n y la generaci\u00f3n de respuestas basadas en la evidencia recuperada.  La integraci\u00f3n de estos elementos permite al revisor comprender el contexto completo de la informaci\u00f3n y generar una respuesta coherente.\",\n \"citations\": [\n  \"5b37644b-7075-594e-a8a5-f3540c3926ea\", \n  \"83489a02-9aa5-51fe-b211-90e85061461f\", \n  \"91dff269-4b64-5a7e-ae51-7627cb5508b5\", \n  \"9f9fd69f-6364-5d98-ab86-827247e73a59\", \n  \"c93cd4d5-5d26-5aab-9187-f62c9d434d70\"\n ]\n}\n```",
+          "total_duration": 6406446900
+        },
+        "text": "La conexi\u00f3n entre los chunks almacenados, la evidencia recuperada y los prompts finales del modelo se realiza mediante un proceso de an\u00e1lisis y procesamiento que permite al revisor integrar la informaci\u00f3n disponible. Este proceso implica: 1) **An\u00e1lisis de los chunks:**  Se examinan los chunks almacenados para comprender su contenido y relevancia en relaci\u00f3n con el contexto del problema. 2) **Recuperaci\u00f3n de evidencia:** Se busca y extrae la evidencia relevante de fuentes como bases de datos o archivos, que se relacionen con los chunks analizados. 3) **Integraci\u00f3n de prompts finales:** Los prompts finales del modelo se utilizan para guiar la revisi\u00f3n y la generaci\u00f3n de respuestas basadas en la evidencia recuperada.  La integraci\u00f3n de estos elementos permite al revisor comprender el contexto completo de la informaci\u00f3n y generar una respuesta coherente."
+      },
+      "input_context": {
+        "content": {
+          "injected_blocks": [
+            {
+              "block_id": "blk-001",
+              "role": "evidence",
+              "source_ref": "frame://fr-7ee51fc8",
+              "tokens": 14
+            },
+            {
+              "block_id": "blk-002",
+              "role": "evidence",
+              "source_ref": "frame://fr-9c8f2672",
+              "tokens": 11
+            },
+            {
+              "block_id": "blk-003",
+              "role": "evidence",
+              "source_ref": "frame://fr-2a44291f",
+              "tokens": 15
+            },
+            {
+              "block_id": "blk-004",
+              "role": "evidence",
+              "source_ref": "frame://fr-62f69ee3",
+              "tokens": 12
+            },
+            {
+              "block_id": "blk-005",
+              "role": "evidence",
+              "source_ref": "frame://fr-35eedb26",
+              "tokens": 18
+            }
+          ],
+          "mandatory_citations": [
+            "5b37644b-7075-594e-a8a5-f3540c3926ea",
+            "83489a02-9aa5-51fe-b211-90e85061461f",
+            "91dff269-4b64-5a7e-ae51-7627cb5508b5",
+            "9f9fd69f-6364-5d98-ab86-827247e73a59",
+            "c93cd4d5-5d26-5aab-9187-f62c9d434d70"
+          ],
+          "objective": "\u00bfC\u00f3mo conecta un revisor los chunks almacenados, la evidencia recuperada y los prompts finales del modelo?",
+          "output_contract": {
+            "citation_format": "evidence_id",
+            "format": "verdict_with_evidence",
+            "max_tokens": 700,
+            "required_fields": [
+              "answer",
+              "citations"
+            ]
+          },
+          "uncertainty_notes": []
+        },
+        "kind": "task_projection_bundle"
+      },
+      "metrics": {
+        "answer_relevance": 0.866667,
+        "citation_validity": 1.0,
+        "context_compression_ratio": 1.0,
+        "contradiction_cluster_count": 0,
+        "input_token_count": 70,
+        "latency_ms": 8442.945,
+        "unsupported_claim_rate": 0.0,
+        "valid_json_rate": 1.0
+      },
+      "mode": "compiled",
+      "prompt": "Use only the compiled task projection and mandatory citations.\nReturn strict JSON with exactly these keys: answer, citations.\ncitations must be an array of evidence_id strings and may be empty.\n\nQuestion:\n\u00bfC\u00f3mo conecta un revisor los chunks almacenados, la evidencia recuperada y los prompts finales del modelo?\n\nContext:\n{\n  \"injected_blocks\": [\n    {\n      \"block_id\": \"blk-001\",\n      \"role\": \"evidence\",\n      \"source_ref\": \"frame://fr-7ee51fc8\",\n      \"tokens\": 14\n    },\n    {\n      \"block_id\": \"blk-002\",\n      \"role\": \"evidence\",\n      \"source_ref\": \"frame://fr-9c8f2672\",\n      \"tokens\": 11\n    },\n    {\n      \"block_id\": \"blk-003\",\n      \"role\": \"evidence\",\n      \"source_ref\": \"frame://fr-2a44291f\",\n      \"tokens\": 15\n    },\n    {\n      \"block_id\": \"blk-004\",\n      \"role\": \"evidence\",\n      \"source_ref\": \"frame://fr-62f69ee3\",\n      \"tokens\": 12\n    },\n    {\n      \"block_id\": \"blk-005\",\n      \"role\": \"evidence\",\n      \"source_ref\": \"frame://fr-35eedb26\",\n      \"tokens\": 18\n    }\n  ],\n  \"mandatory_citations\": [\n    \"5b37644b-7075-594e-a8a5-f3540c3926ea\",\n    \"83489a02-9aa5-51fe-b211-90e85061461f\",\n    \"91dff269-4b64-5a7e-ae51-7627cb5508b5\",\n    \"9f9fd69f-6364-5d98-ab86-827247e73a59\",\n    \"c93cd4d5-5d26-5aab-9187-f62c9d434d70\"\n  ],\n  \"objective\": \"\\u00bfC\\u00f3mo conecta un revisor los chunks almacenados, la evidencia recuperada y los prompts finales del modelo?\",\n  \"output_contract\": {\n    \"citation_format\": \"evidence_id\",\n    \"format\": \"verdict_with_evidence\",\n    \"max_tokens\": 700,\n    \"required_fields\": [\n      \"answer\",\n      \"citations\"\n    ]\n  },\n  \"uncertainty_notes\": []\n}\n"
+    }
+  ],
+  "model": "gemma2:2b",
+  "provider": "ollama",
+  "query": "\u00bfC\u00f3mo conecta un revisor los chunks almacenados, la evidencia recuperada y los prompts finales del modelo?",
+  "retrieval": {
+    "evidence_items": [
+      {
+        "chunk_id": "doc-2364a8d77202-chunk-005",
+        "doc_id": "doc-2364a8d77202",
+        "evidence_id": "9f9fd69f-6364-5d98-ab86-827247e73a59",
+        "flags": {
+          "likely_injected": false,
+          "low_trust": false
+        },
+        "metadata": {
+          "language": "en",
+          "trust_tier": "high",
+          "version": "1"
+        },
+        "modality": "text",
+        "retrieval_path": {
+          "channels": [
+            "lexical"
+          ],
+          "matched_subqueries": [
+            "\u00bfc\u00f3mo conecta un revisor los chunks almacenados, la evidencia recuperada y los prompts finales del modelo?"
+          ]
+        },
+        "scores": {
+          "fusion": 17.037794,
+          "sparse": 17.037794,
+          "trust": 1.0
+        },
+        "section_path": [
+          "Retrieval Y SQLite FTS"
+        ],
+        "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/04_retrieval_sqlite_fts.md",
+        "span_end": 514,
+        "span_start": 415,
+        "text": "Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus.",
+        "title": "Retrieval Y SQLite FTS"
+      },
+      {
+        "chunk_id": "doc-0a4f486f54d4-chunk-005",
+        "doc_id": "doc-0a4f486f54d4",
+        "evidence_id": "91dff269-4b64-5a7e-ae51-7627cb5508b5",
+        "flags": {
+          "likely_injected": false,
+          "low_trust": false
+        },
+        "metadata": {
+          "language": "en",
+          "trust_tier": "high",
+          "version": "1"
+        },
+        "modality": "text",
+        "retrieval_path": {
+          "channels": [
+            "lexical"
+          ],
+          "matched_subqueries": [
+            "\u00bfc\u00f3mo conecta un revisor los chunks almacenados, la evidencia recuperada y los prompts finales del modelo?"
+          ]
+        },
+        "scores": {
+          "fusion": 14.84184,
+          "sparse": 14.84184,
+          "trust": 1.0
+        },
+        "section_path": [
+          "Trace Explorer UI"
+        ],
+        "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/16_trace_explorer_ui.md",
+        "span_end": 345,
+        "span_start": 272,
+        "text": "La UI debe exponer evidencia recuperada y chunks almacenados del corpus.",
+        "title": "Trace Explorer UI"
+      },
+      {
+        "chunk_id": "doc-0758d26862e8-chunk-006",
+        "doc_id": "doc-0758d26862e8",
+        "evidence_id": "83489a02-9aa5-51fe-b211-90e85061461f",
+        "flags": {
+          "likely_injected": false,
+          "low_trust": false
+        },
+        "metadata": {
+          "language": "en",
+          "trust_tier": "high",
+          "version": "1"
+        },
+        "modality": "text",
+        "retrieval_path": {
+          "channels": [
+            "lexical"
+          ],
+          "matched_subqueries": [
+            "\u00bfc\u00f3mo conecta un revisor los chunks almacenados, la evidencia recuperada y los prompts finales del modelo?"
+          ]
+        },
+        "scores": {
+          "fusion": 9.547659,
+          "sparse": 9.547659,
+          "trust": 1.0
+        },
+        "section_path": [
+          "Reglas De Provenance"
+        ],
+        "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/09_reglas_provenance.md",
+        "span_end": 573,
+        "span_start": 460,
+        "text": "Los reportes de traza deben hacer auditable la provenance enlazando evidencia recuperada con contexto compilado.",
+        "title": "Reglas De Provenance"
+      },
+      {
+        "chunk_id": "doc-0a4f486f54d4-chunk-002",
+        "doc_id": "doc-0a4f486f54d4",
+        "evidence_id": "c93cd4d5-5d26-5aab-9187-f62c9d434d70",
+        "flags": {
+          "likely_injected": false,
+          "low_trust": false
+        },
+        "metadata": {
+          "language": "en",
+          "trust_tier": "high",
+          "version": "1"
+        },
+        "modality": "text",
+        "retrieval_path": {
+          "channels": [
+            "lexical"
+          ],
+          "matched_subqueries": [
+            "\u00bfc\u00f3mo conecta un revisor los chunks almacenados, la evidencia recuperada y los prompts finales del modelo?"
+          ]
+        },
+        "scores": {
+          "fusion": 7.259747,
+          "sparse": 7.259747,
+          "trust": 1.0
+        },
+        "section_path": [
+          "Trace Explorer UI"
+        ],
+        "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/16_trace_explorer_ui.md",
+        "span_end": 149,
+        "span_start": 79,
+        "text": "Trace Explorer UI debe mostrar los conteos de BD y datos almacenados.",
+        "title": "Trace Explorer UI"
+      },
+      {
+        "chunk_id": "doc-734327a4edcb-chunk-003",
+        "doc_id": "doc-734327a4edcb",
+        "evidence_id": "5b37644b-7075-594e-a8a5-f3540c3926ea",
+        "flags": {
+          "likely_injected": false,
+          "low_trust": false
+        },
+        "metadata": {
+          "language": "en",
+          "trust_tier": "high",
+          "version": "1"
+        },
+        "modality": "text",
+        "retrieval_path": {
+          "channels": [
+            "lexical"
+          ],
+          "matched_subqueries": [
+            "\u00bfc\u00f3mo conecta un revisor los chunks almacenados, la evidencia recuperada y los prompts finales del modelo?"
+          ]
+        },
+        "scores": {
+          "fusion": 7.130775,
+          "sparse": 7.130775,
+          "trust": 1.0
+        },
+        "section_path": [
+          "Visibilidad Del Prompt"
+        ],
+        "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/05_visibilidad_prompt.md",
+        "span_end": 309,
+        "span_start": 192,
+        "text": "Trace Explorer debe mostrar la consulta seleccionada, el resumen de datos almacenados y el prompt enviado al modelo.",
+        "title": "Visibilidad Del Prompt"
+      }
+    ],
+    "query": "\u00bfC\u00f3mo conecta un revisor los chunks almacenados, la evidencia recuperada y los prompts finales del modelo?",
+    "route_taken": [
+      "sqlite_fts5"
+    ],
+    "top_k": 5
+  },
+  "status": "pass",
+  "store": "sqlite"
+}

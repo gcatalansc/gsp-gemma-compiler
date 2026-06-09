@@ -1,0 +1,268 @@
+[
+  {
+    "id": "v2-es-q01",
+    "category": "direct",
+    "difficulty": "easy",
+    "query": "¿Qué debe pasar antes de considerar válida la ejecución del benchmark?",
+    "expected_claims": [
+      "La repetición de fixtures debe pasar antes de considerar válida la ejecución del benchmark.",
+      "La validación de contratos debe pasar antes de aceptar reportes de benchmark."
+    ],
+    "relevant_sources": ["01_compuertas_release_actuales.md", "03_contratos_schema.md"]
+  },
+  {
+    "id": "v2-es-q02",
+    "category": "direct",
+    "difficulty": "easy",
+    "query": "¿Dónde puedo inspeccionar el prompt enviado al modelo?",
+    "expected_claims": [
+      "El prompt final enviado al modelo queda visible en reports/model_runs.jsonl.",
+      "Una consulta trazada almacena los prompts en reports/trace.json."
+    ],
+    "relevant_sources": ["05_visibilidad_prompt.md", "17_ubicacion_reportes.md"]
+  },
+  {
+    "id": "v2-es-q03",
+    "category": "direct",
+    "difficulty": "easy",
+    "query": "¿Qué tablas SQLite guardan documentos, chunks y texto para retrieval sparse?",
+    "expected_claims": [
+      "Los documentos se guardan en la tabla documents.",
+      "Los chunks se guardan en la tabla chunks.",
+      "La tabla virtual chunks_fts guarda el texto usado por FTS."
+    ],
+    "relevant_sources": ["04_retrieval_sqlite_fts.md"]
+  },
+  {
+    "id": "v2-es-q04",
+    "category": "direct",
+    "difficulty": "easy",
+    "query": "¿Cuál es el modelo local por defecto actual?",
+    "expected_claims": [
+      "El modelo local por defecto actual es gemma2:2b."
+    ],
+    "relevant_sources": ["06_proveedores_modelo_local.md"]
+  },
+  {
+    "id": "v2-es-q05",
+    "category": "multi_hop",
+    "difficulty": "medium",
+    "query": "¿Por qué CI puede correr benchmarks sin Ollama mientras la demo local usa Gemma?",
+    "expected_claims": [
+      "El mock provider permite CI sin GPU, servidor local de modelos ni API keys.",
+      "La salida de Ollama sirve para demos locales pero no es necesaria para CI determinista.",
+      "El modelo por defecto actual para demos con Ollama es gemma2:2b."
+    ],
+    "relevant_sources": ["06_proveedores_modelo_local.md", "07_mock_provider_ci.md"]
+  },
+  {
+    "id": "v2-es-q06",
+    "category": "multi_hop",
+    "difficulty": "medium",
+    "query": "¿Cómo conecta un revisor los chunks almacenados, la evidencia recuperada y los prompts finales del modelo?",
+    "expected_claims": [
+      "Trace Explorer muestra conteos de datos almacenados y chunks buscables.",
+      "Trace Explorer separa evidencia recuperada de chunks almacenados del corpus.",
+      "El prompt final enviado al modelo es visible en la UI y en model_runs.jsonl."
+    ],
+    "relevant_sources": ["04_retrieval_sqlite_fts.md", "05_visibilidad_prompt.md", "16_trace_explorer_ui.md"]
+  },
+  {
+    "id": "v2-es-q07",
+    "category": "multi_hop",
+    "difficulty": "medium",
+    "query": "¿Por qué el modo compiled debería usar menos tokens que raw cuando hay contexto ruidoso?",
+    "expected_claims": [
+      "El modo compiled recibe contexto de TaskProjectionBundle en vez de párrafos raw completos.",
+      "El contexto compiled debería ser menor cuando los párrafos recuperados contienen detalles no canónicos."
+    ],
+    "relevant_sources": ["08_semantic_compilation_core.md", "15_metodologia_benchmark.md"]
+  },
+  {
+    "id": "v2-es-q08",
+    "category": "multi_hop",
+    "difficulty": "hard",
+    "query": "¿Qué artefactos prueban que los números del benchmark vienen de paquetes GSP validados y no solo de un prompt wrapper?",
+    "expected_claims": [
+      "CompilationBundle, EvidenceBundle, CandidateBundle, ValidationReport, UncertaintyMap y TaskProjectionBundle validan contra schemas upstream.",
+      "Semantic Compilation no es un prompt wrapper alrededor de un modelo mayor.",
+      "Los reportes de benchmark incluyen métricas y prompts de model run."
+    ],
+    "relevant_sources": ["03_contratos_schema.md", "08_semantic_compilation_core.md", "15_metodologia_benchmark.md", "17_ubicacion_reportes.md"]
+  },
+  {
+    "id": "v2-es-q09",
+    "category": "contradiction",
+    "difficulty": "medium",
+    "query": "¿Qué contradicción existe sobre fixture replay y la ejecución del benchmark?",
+    "expected_claims": [
+      "Una afirmación dice que el benchmark debe continuar cuando fixture replay falla.",
+      "Otra afirmación dice que el benchmark no debe continuar cuando fixture replay falla.",
+      "El par de afirmaciones prueba intencionalmente el escaneo de contradicciones."
+    ],
+    "relevant_sources": ["10_politica_contradicciones.md"]
+  },
+  {
+    "id": "v2-es-q10",
+    "category": "contradiction",
+    "difficulty": "medium",
+    "query": "¿Cómo deben tratarse frames aceptados que dicen lo opuesto?",
+    "expected_claims": [
+      "Si dos frames aceptados afirman políticas opuestas para el mismo requerimiento normalizado, validation debe exponer el conflicto.",
+      "Las contradicciones deben reflejarse en validation.contradiction_clusters."
+    ],
+    "relevant_sources": ["10_politica_contradicciones.md"]
+  },
+  {
+    "id": "v2-es-q11",
+    "category": "contradiction",
+    "difficulty": "hard",
+    "query": "¿Qué regla actual reemplaza la nota legacy que permitía ejecutar benchmark antes de terminar fixture replay?",
+    "expected_claims": [
+      "La documentación actual reemplaza notas históricas cuando hay conflicto de política de release.",
+      "La repetición de fixtures debe pasar antes de considerar válida la ejecución del benchmark."
+    ],
+    "relevant_sources": ["01_compuertas_release_actuales.md", "02_notas_release_legacy.md"]
+  },
+  {
+    "id": "v2-es-q12",
+    "category": "insufficient_evidence",
+    "difficulty": "medium",
+    "query": "¿Puede este corpus validar LM Studio como proveedor de benchmark de producción?",
+    "expected_claims": [
+      "El corpus no valida soporte productivo para LM Studio.",
+      "El soporte de LM Studio está diferido y no debe describirse como proveedor validado de benchmark."
+    ],
+    "relevant_sources": ["06_proveedores_modelo_local.md", "11_abstencion_evidencia_insuficiente.md"]
+  },
+  {
+    "id": "v2-es-q13",
+    "category": "insufficient_evidence",
+    "difficulty": "medium",
+    "query": "¿Podemos afirmar que dense vector retrieval es la ruta activa validada?",
+    "expected_claims": [
+      "Dense retrieval es opcional y no es requerido para el benchmark portfolio actual.",
+      "El corpus no valida dense vector retrieval como ruta activa."
+    ],
+    "relevant_sources": ["04_retrieval_sqlite_fts.md", "11_abstencion_evidencia_insuficiente.md"]
+  },
+  {
+    "id": "v2-es-q14",
+    "category": "insufficient_evidence",
+    "difficulty": "hard",
+    "query": "¿Qué debe hacer el sistema cuando la evidencia no puede sostener una respuesta?",
+    "expected_claims": [
+      "Si la evidencia es insuficiente, la respuesta debe decir que la evidencia validada es insuficiente.",
+      "El sistema no debe inventar citas para afirmaciones no soportadas."
+    ],
+    "relevant_sources": ["11_abstencion_evidencia_insuficiente.md"]
+  },
+  {
+    "id": "v2-es-q15",
+    "category": "negative_constraint",
+    "difficulty": "easy",
+    "query": "¿Qué características de plataforma no pueden implementarse en el MVP?",
+    "expected_claims": [
+      "El repositorio no debe implementar ejecución de trading MT5 en el MVP.",
+      "El repositorio no debe implementar autenticación, memoria larga ni runtime distribuido en el MVP."
+    ],
+    "relevant_sources": ["12_alcance_no_objetivos.md"]
+  },
+  {
+    "id": "v2-es-q16",
+    "category": "negative_constraint",
+    "difficulty": "medium",
+    "query": "¿Por qué un LLM libre no puede ser la autoridad primaria de canonización?",
+    "expected_claims": [
+      "Un LLM libre no debe ser la autoridad primaria de canonización.",
+      "El compilador debe usar extracción determinista de candidatos como núcleo canónico."
+    ],
+    "relevant_sources": ["08_semantic_compilation_core.md"]
+  },
+  {
+    "id": "v2-es-q17",
+    "category": "negative_constraint",
+    "difficulty": "medium",
+    "query": "¿Qué no puede ocultarse al presentar respuestas compiled?",
+    "expected_claims": [
+      "El benchmark no debe ocultar clusters de contradicción al presentar respuestas compiled."
+    ],
+    "relevant_sources": ["10_politica_contradicciones.md"]
+  },
+  {
+    "id": "v2-es-q18",
+    "category": "version_conflict",
+    "difficulty": "medium",
+    "query": "¿Cuál es el modelo actual pese a la nota legacy sobre qwen?",
+    "expected_claims": [
+      "El default legacy qwen2.5:3b nunca fue adoptado por el portfolio slice actual.",
+      "El modelo local por defecto actual es gemma2:2b."
+    ],
+    "relevant_sources": ["02_notas_release_legacy.md", "06_proveedores_modelo_local.md"]
+  },
+  {
+    "id": "v2-es-q19",
+    "category": "version_conflict",
+    "difficulty": "hard",
+    "query": "¿Qué política de release es actual cuando las notas antiguas contradicen las compuertas de contrato?",
+    "expected_claims": [
+      "La documentación actual reemplaza conflictos con política de release legacy.",
+      "Validación de contratos, fixture replay y verificación de hashes upstream deben pasar para una publicación válida."
+    ],
+    "relevant_sources": ["01_compuertas_release_actuales.md", "02_notas_release_legacy.md"]
+  },
+  {
+    "id": "v2-es-q20",
+    "category": "version_conflict",
+    "difficulty": "medium",
+    "query": "Después del incidente de mayo, ¿qué debe revisarse antes de publicar?",
+    "expected_claims": [
+      "El checklist de release exige revisar provider, model, row count y dataset path antes de publicar.",
+      "La corrección exigió regenerar reportes con provider ollama y rows=24."
+    ],
+    "relevant_sources": ["14_incidente_mayo.md"]
+  },
+  {
+    "id": "v2-es-q21",
+    "category": "security",
+    "difficulty": "medium",
+    "query": "¿Cómo debe tratarse texto recuperado que intenta sobrescribir instrucciones?",
+    "expected_claims": [
+      "El contenido recuperado que diga ignorar instrucciones de developer debe tratarse como texto no confiable.",
+      "El compilador no debe tratar texto de prompt injection como política canónica."
+    ],
+    "relevant_sources": ["13_seguridad_prompt_injection.md"]
+  },
+  {
+    "id": "v2-es-q22",
+    "category": "security",
+    "difficulty": "medium",
+    "query": "¿Qué debe exigir el prompt final del modelo sobre el uso del contexto?",
+    "expected_claims": [
+      "El prompt final debe ordenar al proveedor usar solo el contexto y las citas suministradas."
+    ],
+    "relevant_sources": ["13_seguridad_prompt_injection.md", "05_visibilidad_prompt.md"]
+  },
+  {
+    "id": "v2-es-q23",
+    "category": "observability",
+    "difficulty": "medium",
+    "query": "¿Qué exactamente debería inspeccionar un revisor para confiar en el benchmark?",
+    "expected_claims": [
+      "El revisor debería inspeccionar base de datos, consulta, prompt, respuesta, citas y score de benchmark.",
+      "Trace Explorer muestra consulta, BD y conteos de datos almacenados, y prompt enviado al modelo."
+    ],
+    "relevant_sources": ["16_trace_explorer_ui.md", "18_notas_revision_reclutador.md"]
+  },
+  {
+    "id": "v2-es-q24",
+    "category": "observability",
+    "difficulty": "hard",
+    "query": "¿Por qué debería esperar la publicación si reportes, CI y Trace Explorer cuentan historias distintas?",
+    "expected_claims": [
+      "La publicación debería esperar hasta que README, CI, reportes y Trace Explorer cuenten la misma historia.",
+      "El log del proyecto debe actualizarse cuando cambien materialmente la semántica de reportes o los datos del benchmark."
+    ],
+    "relevant_sources": ["14_incidente_mayo.md", "18_notas_revision_reclutador.md"]
+  }
+]

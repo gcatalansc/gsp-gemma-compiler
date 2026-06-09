@@ -13,34 +13,75 @@ def read_json(path: Path, default: Any) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def load_ui_data(reports_dir: Path) -> dict[str, Any]:
+def variant_label(reports_dir: Path) -> tuple[str, str]:
+    if reports_dir.name.endswith("-es"):
+        return ("Español", "es")
+    return ("English", "en")
+
+
+def report_links(link_prefix: str) -> dict[str, str]:
+    return {
+        "benchmark": f"{link_prefix}benchmark.md",
+        "metrics": f"{link_prefix}metrics.json",
+        "model_runs": f"{link_prefix}model_runs.jsonl",
+        "trace": f"{link_prefix}trace.html",
+        "trace_json": f"{link_prefix}trace.json",
+        "corpus": f"{link_prefix}corpus_inspection.html",
+        "index": f"{link_prefix}index.html",
+    }
+
+
+def load_single_ui_data(
+    reports_dir: Path,
+    *,
+    link_prefix: str = "../",
+) -> dict[str, Any]:
     traces_dir = reports_dir / "benchmark_traces"
     benchmark_traces = []
     if traces_dir.exists():
         for path in sorted(traces_dir.glob("*.json")):
             benchmark_traces.append(read_json(path, {}))
 
+    label, locale = variant_label(reports_dir)
     return {
+        "label": label,
+        "locale": locale,
+        "reports_dir": reports_dir.name,
         "metrics": read_json(reports_dir / "metrics.json", {}),
         "comparison": read_json(reports_dir / "trace.json", {}),
         "corpus": read_json(reports_dir / "corpus_inspection.json", {}),
         "benchmark_traces": benchmark_traces,
-        "report_links": {
-            "benchmark": "../benchmark.md",
-            "metrics": "../metrics.json",
-            "model_runs": "../model_runs.jsonl",
-            "trace": "../trace.html",
-            "corpus": "../corpus_inspection.html",
-            "index": "../index.html",
-        },
+        "report_links": report_links(link_prefix),
     }
+
+
+def load_ui_data(reports_dir: Path) -> dict[str, Any]:
+    primary = load_single_ui_data(reports_dir)
+    variants = [dict(primary)]
+    sibling_candidates = []
+    if reports_dir.name == "reports":
+        sibling_candidates.append(reports_dir.parent / "reports-es")
+    elif reports_dir.name == "reports-es":
+        sibling_candidates.append(reports_dir.parent / "reports")
+
+    for sibling in sibling_candidates:
+        if sibling.exists() and sibling.resolve() != reports_dir.resolve():
+            link_prefix = f"../../{sibling.name}/"
+            variants.append(load_single_ui_data(sibling, link_prefix=link_prefix))
+
+    data = dict(primary)
+    data["variants"] = variants
+    return data
 
 
 def write_ui_assets(reports_dir: Path) -> Path:
     target_dir = reports_dir / "ui"
     target_dir.mkdir(parents=True, exist_ok=True)
     data = load_ui_data(reports_dir)
-    html = UI_HTML.replace("__GSPGEMMA_DATA__", json.dumps(data, sort_keys=True))
+    html = UI_HTML.replace(
+        "__GSPGEMMA_DATA__",
+        json.dumps(data, ensure_ascii=False, sort_keys=True),
+    )
     target = target_dir / "index.html"
     target.write_text(html, encoding="utf-8")
     return target
@@ -422,11 +463,15 @@ UI_HTML = r"""<!doctype html>
         </div>
       </div>
       <div class="nav-title">Reports</div>
-      <a class="nav-link" href="../benchmark.md">Benchmark <span>md</span></a>
-      <a class="nav-link" href="../metrics.json">Metrics <span>json</span></a>
-      <a class="nav-link" href="../model_runs.jsonl">Model Runs <span>jsonl</span></a>
-      <a class="nav-link" href="../trace.html">Static Trace <span>html</span></a>
-      <a class="nav-link" href="../corpus_inspection.html">Corpus <span>html</span></a>
+      <a id="navBenchmark" class="nav-link" href="../benchmark.md">Benchmark <span>md</span></a>
+      <a id="navMetrics" class="nav-link" href="../metrics.json">Metrics <span>json</span></a>
+      <a id="navModelRuns" class="nav-link" href="../model_runs.jsonl">
+        Model Runs <span>jsonl</span>
+      </a>
+      <a id="navTrace" class="nav-link" href="../trace.html">Static Trace <span>html</span></a>
+      <a id="navCorpus" class="nav-link" href="../corpus_inspection.html">
+        Corpus <span>html</span>
+      </a>
       <div class="nav-title">Corpus</div>
       <div id="corpusStats" class="muted"></div>
     </aside>
@@ -438,6 +483,7 @@ UI_HTML = r"""<!doctype html>
           <div id="runMeta" class="muted"></div>
         </div>
         <div class="toolbar">
+          <select id="variantSelect" aria-label="Language"></select>
           <select id="questionSelect" aria-label="Question"></select>
           <input id="chunkSearch" class="search" type="search" placeholder="Search stored chunks">
         </div>
@@ -449,11 +495,11 @@ UI_HTML = r"""<!doctype html>
 
       <section class="grid layout-two">
         <div class="panel">
-          <h2>Retrieved Evidence</h2>
+          <h2 id="evidenceTitle">Retrieved Evidence</h2>
           <div id="evidenceList" class="chunk-list"></div>
         </div>
         <div class="panel">
-          <h2>Stored Corpus Chunks</h2>
+          <h2 id="chunksTitle">Stored Corpus Chunks</h2>
           <div id="chunkList" class="chunk-list"></div>
         </div>
       </section>
@@ -462,8 +508,68 @@ UI_HTML = r"""<!doctype html>
 
   <script>
     const DATA = __GSPGEMMA_DATA__;
-    const state = { questionIndex: 0, activeTab: {} };
+    const state = { variantIndex: 0, questionIndex: 0, activeTab: {} };
     const modes = ["raw", "rag", "compiled"];
+    const UI_TEXT = {
+      en: {
+        appSubtitle: "Trace Explorer",
+        reports: "Reports",
+        corpus: "Corpus",
+        question: "Query",
+        db: "DB / Stored Data",
+        prompt: "Prompt Sent To Model",
+        selected: "Selected benchmark question",
+        category: "category",
+        difficulty: "difficulty",
+        noPrompt: "No prompt available. Run trace or benchmark first.",
+        openTraceJson: "Open trace.json",
+        openCorpus: "Open corpus inspection",
+        openModelRuns: "Open model_runs.jsonl",
+        storedDetail: "SQLite-backed corpus inspection and searchable chunks.",
+        evidenceTitle: "Retrieved Evidence",
+        chunksTitle: "Stored Corpus Chunks",
+        noEvidence: "Run gspgemma trace to populate retrieved evidence.",
+        noChunks: "No chunks match the current search.",
+        searchPlaceholder: "Search stored chunks",
+        singleTrace: "Single trace",
+        noTrace: "No trace data",
+      },
+      es: {
+        appSubtitle: "Explorador de Trazas",
+        reports: "Reportes",
+        corpus: "Corpus",
+        question: "Consulta",
+        db: "BD / Datos Almacenados",
+        prompt: "Prompt Enviado Al Modelo",
+        selected: "Pregunta de benchmark seleccionada",
+        category: "categoría",
+        difficulty: "dificultad",
+        noPrompt: "No hay prompt disponible. Ejecuta trace o benchmark primero.",
+        openTraceJson: "Abrir trace.json",
+        openCorpus: "Abrir inspección de corpus",
+        openModelRuns: "Abrir model_runs.jsonl",
+        storedDetail: "Inspección del corpus en SQLite y chunks buscables.",
+        evidenceTitle: "Evidencia Recuperada",
+        chunksTitle: "Chunks Almacenados En La BD",
+        noEvidence: "Ejecuta gspgemma trace para poblar la evidencia recuperada.",
+        noChunks: "Ningún chunk coincide con la búsqueda actual.",
+        searchPlaceholder: "Buscar chunks almacenados",
+        singleTrace: "Traza única",
+        noTrace: "No hay datos de traza",
+      },
+    };
+
+    function variants() {
+      return DATA.variants?.length ? DATA.variants : [DATA];
+    }
+
+    function currentData() {
+      return variants()[state.variantIndex] || variants()[0];
+    }
+
+    function text() {
+      return UI_TEXT[currentData().locale || "en"] || UI_TEXT.en;
+    }
 
     function fmt(value) {
       if (value === undefined || value === null || value === "") return "n/a";
@@ -486,8 +592,8 @@ UI_HTML = r"""<!doctype html>
       return escapeHtml(JSON.stringify(value ?? {}, null, 2));
     }
 
-    function benchmarkRows() {
-      const traces = DATA.benchmark_traces || [];
+    function benchmarkRows(data = currentData()) {
+      const traces = data.benchmark_traces || [];
       if (traces.length) {
         return traces.map((trace) => ({
           id: trace.question_id,
@@ -495,13 +601,13 @@ UI_HTML = r"""<!doctype html>
           rows: trace.rows || [],
         }));
       }
-      const modeTraces = DATA.comparison?.mode_traces || [];
+      const modeTraces = data.comparison?.mode_traces || [];
       return [{
         id: "trace",
-        query: DATA.comparison?.query || "Single trace",
+        query: data.comparison?.query || text().singleTrace,
         rows: modeTraces.map((item) => ({
           mode: item.mode,
-          query: DATA.comparison?.query,
+          query: data.comparison?.query,
           prompt: item.prompt,
           answer: item.answer?.text,
           citations: item.answer?.citations || [],
@@ -514,8 +620,25 @@ UI_HTML = r"""<!doctype html>
     function currentQuestion() {
       return benchmarkRows()[state.questionIndex] || {
         id: "none",
-        query: "No trace data",
+        query: text().noTrace,
         rows: [],
+      };
+    }
+
+    function renderVariantSelect() {
+      const select = document.getElementById("variantSelect");
+      select.innerHTML = variants().map((variant, index) => {
+        const label = escapeHtml(variant.label || variant.locale || index);
+        return `<option value="${index}">${label}</option>`;
+      }).join("");
+      select.value = String(state.variantIndex);
+      select.onchange = () => {
+        state.variantIndex = Number(select.value);
+        state.questionIndex = 0;
+        state.activeTab = {};
+        state.activePromptMode = undefined;
+        renderQuestionSelect();
+        render();
       };
     }
 
@@ -531,10 +654,10 @@ UI_HTML = r"""<!doctype html>
         ].join("");
       }).join("");
       select.value = String(state.questionIndex);
-      select.addEventListener("change", () => {
+      select.onchange = () => {
         state.questionIndex = Number(select.value);
         render();
-      });
+      };
     }
 
     function metricBadge(value, invert = false) {
@@ -545,7 +668,7 @@ UI_HTML = r"""<!doctype html>
     }
 
     function renderSummary(question) {
-      const metrics = DATA.metrics?.metrics || {};
+      const metrics = currentData().metrics?.metrics || {};
       document.getElementById("summary").innerHTML = modes.map((mode) => {
         const row = question.rows.find((item) => item.mode === mode) || {};
         const aggregate = metrics[mode] || {};
@@ -576,35 +699,52 @@ UI_HTML = r"""<!doctype html>
     }
 
     function renderAuditPath(question) {
+      const data = currentData();
+      const labels = text();
+      const links = data.report_links || {};
       const promptInfo = selectedPrompt(question);
       const promptPreview = promptInfo.prompt
         ? `${promptInfo.prompt.slice(0, 220)}${promptInfo.prompt.length > 220 ? "..." : ""}`
-        : "No prompt available. Run trace or benchmark first.";
+        : labels.noPrompt;
       document.getElementById("auditPath").innerHTML = `
         <div class="panel audit-card">
-          <div class="audit-label">Query</div>
+          <div class="audit-label">${escapeHtml(labels.question)}</div>
           <div class="audit-value">${escapeHtml(question.query)}</div>
           <div class="audit-detail">
-            Selected benchmark question: ${escapeHtml(question.id)}
-            | category: ${escapeHtml(question.rows[0]?.category || "uncategorized")}
-            | difficulty: ${escapeHtml(question.rows[0]?.difficulty || "unspecified")}
+            ${escapeHtml(labels.selected)}: ${escapeHtml(question.id)}
+            | ${escapeHtml(labels.category)}:
+            ${escapeHtml(question.rows[0]?.category || "uncategorized")}
+            | ${escapeHtml(labels.difficulty)}:
+            ${escapeHtml(question.rows[0]?.difficulty || "unspecified")}
           </div>
-          <a class="audit-link" href="../trace.json">Open trace.json</a>
+          <a class="audit-link" href="${escapeHtml(links.trace_json || "../trace.json")}">
+            ${escapeHtml(labels.openTraceJson)}
+          </a>
         </div>
         <div class="panel audit-card">
-          <div class="audit-label">DB / Stored Data</div>
+          <div class="audit-label">${escapeHtml(labels.db)}</div>
           <div class="audit-value">
-            ${fmt(DATA.corpus?.document_count || 0)} documents /
-            ${fmt(DATA.corpus?.chunk_count || 0)} chunks
+            ${fmt(data.corpus?.document_count || 0)} documents /
+            ${fmt(data.corpus?.chunk_count || 0)} chunks
           </div>
-          <div class="audit-detail">SQLite-backed corpus inspection and searchable chunks.</div>
-          <a class="audit-link" href="../corpus_inspection.html">Open corpus inspection</a>
+          <div class="audit-detail">${escapeHtml(labels.storedDetail)}</div>
+          <a
+            class="audit-link"
+            href="${escapeHtml(links.corpus || "../corpus_inspection.html")}"
+          >
+            ${escapeHtml(labels.openCorpus)}
+          </a>
         </div>
         <div class="panel audit-card">
-          <div class="audit-label">Prompt Sent To Model</div>
+          <div class="audit-label">${escapeHtml(labels.prompt)}</div>
           <div class="audit-value">${escapeHtml((promptInfo.mode || "").toUpperCase())}</div>
           <div class="audit-detail">${escapeHtml(promptPreview)}</div>
-          <a class="audit-link" href="../model_runs.jsonl">Open model_runs.jsonl</a>
+          <a
+            class="audit-link"
+            href="${escapeHtml(links.model_runs || "../model_runs.jsonl")}"
+          >
+            ${escapeHtml(labels.openModelRuns)}
+          </a>
         </div>
       `;
     }
@@ -668,19 +808,19 @@ UI_HTML = r"""<!doctype html>
     }
 
     function renderEvidence() {
-      const evidence = DATA.comparison?.retrieval?.evidence_items || [];
+      const evidence = currentData().comparison?.retrieval?.evidence_items || [];
       document.getElementById("evidenceList").innerHTML = evidence.length ? evidence.map((item) => {
         return `<div class="chunk">
           <strong>${escapeHtml(item.evidence_id)}</strong>
           <p>${escapeHtml(item.text)}</p>
           <div class="muted">${escapeHtml(item.chunk_id)} | sparse=${fmt(item.scores?.sparse)}</div>
         </div>`;
-      }).join("") : `<div class="empty">Run gspgemma trace to populate retrieved evidence.</div>`;
+      }).join("") : `<div class="empty">${escapeHtml(text().noEvidence)}</div>`;
     }
 
     function renderChunks() {
       const query = document.getElementById("chunkSearch").value.toLowerCase();
-      const chunks = DATA.corpus?.chunks || [];
+      const chunks = currentData().corpus?.chunks || [];
       const visible = chunks.filter((chunk) => {
         const haystack = `${chunk.chunk_id} ${chunk.text} ${chunk.title}`.toLowerCase();
         return !query || haystack.includes(query);
@@ -692,17 +832,27 @@ UI_HTML = r"""<!doctype html>
           <p>${escapeHtml(chunk.text)}</p>
           <div class="muted">${escapeHtml(chunk.doc_id)} | ${section}</div>
         </div>`;
-      }).join("") : `<div class="empty">No chunks match the current search.</div>`;
+      }).join("") : `<div class="empty">${escapeHtml(text().noChunks)}</div>`;
     }
 
     function renderMeta() {
-      const provider = DATA.metrics?.provider || DATA.comparison?.provider || "unknown";
-      const model = DATA.metrics?.model || DATA.comparison?.model || "unknown";
-      const rows = DATA.metrics?.checked_count || 0;
+      const data = currentData();
+      const links = data.report_links || {};
+      const provider = data.metrics?.provider || data.comparison?.provider || "unknown";
+      const model = data.metrics?.model || data.comparison?.model || "unknown";
+      const rows = data.metrics?.checked_count || 0;
       document.getElementById("runMeta").textContent =
-        `provider=${provider} model=${model} rows=${rows}`;
+        `language=${data.label || data.locale} provider=${provider} model=${model} rows=${rows}`;
       document.getElementById("corpusStats").textContent =
-        `${DATA.corpus?.document_count || 0} documents / ${DATA.corpus?.chunk_count || 0} chunks`;
+        `${data.corpus?.document_count || 0} documents / ${data.corpus?.chunk_count || 0} chunks`;
+      document.getElementById("chunkSearch").placeholder = text().searchPlaceholder;
+      document.getElementById("evidenceTitle").textContent = text().evidenceTitle;
+      document.getElementById("chunksTitle").textContent = text().chunksTitle;
+      document.getElementById("navBenchmark").href = links.benchmark || "../benchmark.md";
+      document.getElementById("navMetrics").href = links.metrics || "../metrics.json";
+      document.getElementById("navModelRuns").href = links.model_runs || "../model_runs.jsonl";
+      document.getElementById("navTrace").href = links.trace || "../trace.html";
+      document.getElementById("navCorpus").href = links.corpus || "../corpus_inspection.html";
     }
 
     function render() {
@@ -716,6 +866,7 @@ UI_HTML = r"""<!doctype html>
     }
 
     document.getElementById("chunkSearch").addEventListener("input", renderChunks);
+    renderVariantSelect();
     renderQuestionSelect();
     render();
   </script>

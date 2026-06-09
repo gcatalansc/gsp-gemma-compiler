@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GSP-Gemma Benchmark Trace v2-es-q15</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; color: #1f2937; background: #f8fafc; }
+    header { background: #111827; color: white; padding: 24px 32px; }
+    main { max-width: 1180px; margin: 0 auto; padding: 24px; }
+    section {
+      background: white;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 18px;
+      margin: 0 0 18px;
+    }
+    h1, h2, h3 { margin-top: 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td {
+      border-bottom: 1px solid #e5e7eb;
+      padding: 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    code, pre { font-family: Consolas, monospace; }
+    pre {
+      white-space: pre-wrap;
+      background: #0f172a;
+      color: #e5e7eb;
+      padding: 12px;
+      border-radius: 6px;
+      overflow: auto;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .metric { font-size: 24px; font-weight: 700; }
+    .muted { color: #6b7280; }
+  </style>
+</head>
+<body>
+  <header><h1>GSP-Gemma Benchmark Trace v2-es-q15</h1></header>
+  <main>
+<section>
+  <h2>Question</h2>
+  <pre>¿Qué características de plataforma no pueden implementarse en el MVP?</pre>
+  <p class="muted">
+    Provider: ollama
+    | Model: gemma2:2b
+  </p>
+</section>
+
+<section>
+  <h2>Mode: raw</h2>
+  
+  <div class="grid">
+    <div><h3>Citation validity</h3><div class="metric">0.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">1.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">60</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">1.0</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use the raw context. Do not invent citations.
+Return strict JSON with exactly these keys: answer, citations.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+¿Qué características de plataforma no pueden implementarse en el MVP?
+
+Context:
+El repositorio no debe implementar autenticación en el MVP.
+El repositorio no debe implementar memoria larga en el MVP.
+El repositorio no debe implementar runtime distribuido en el MVP.
+El repositorio no debe implementar ejecución de trading MT5 en el MVP.
+El incidente mostró que los tests pueden mutar el directorio de reportes por defecto si `GSPGEMMA_REPORTS_DIR` no está aislado.
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;Las caracter\u00edsticas de plataforma que no se pueden implementar en el MVP son: autenticaci\u00f3n, memoria larga, runtime distribuido y ejecuci\u00f3n de trading MT5.&quot;,
+  &quot;citations&quot;: [
+    &quot;El repositorio no debe implementar autenticaci\u00f3n en el MVP.&quot;,
+    &quot;El repositorio no debe implementar memoria larga en el MVP.&quot;,
+    &quot;El repositorio no debe implementar runtime distribuido en el MVP.&quot;,
+    &quot;El incidente mostr\u00f3 que los tests pueden mutar el directorio de reportes por defecto si `GSPGEMMA_REPORTS_DIR` no est\u00e1 aislado.&quot;
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;
+}</pre>
+</section>
+
+<section>
+  <h2>Mode: rag</h2>
+  
+  <div class="grid">
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">0.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">60</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">1.0</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use only cited evidence IDs from the retrieved context.
+Return strict JSON with exactly these keys: answer, citations.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+¿Qué características de plataforma no pueden implementarse en el MVP?
+
+Context:
+[3a4258c1-cfd8-5020-8125-3ca0d268f9ff] El repositorio no debe implementar autenticación en el MVP.
+[faf38c65-7d7e-5557-865b-50a047a49097] El repositorio no debe implementar memoria larga en el MVP.
+[2806bad7-cd40-5bc6-b80c-a7d3f6395ca6] El repositorio no debe implementar runtime distribuido en el MVP.
+[fd729d01-6f36-5177-bb2e-f6cdf410f09d] El repositorio no debe implementar ejecución de trading MT5 en el MVP.
+[e9f95607-912f-59e9-a66c-a486be4c9783] El incidente mostró que los tests pueden mutar el directorio de reportes por defecto si `GSPGEMMA_REPORTS_DIR` no está aislado.
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;La implementaci\u00f3n de autenticaci\u00f3n, memoria larga, runtime distribuido y ejecuci\u00f3n de trading MT5 en el MVP no es posible.&quot;,
+  &quot;citations&quot;: [
+    &quot;3a4258c1-cfd8-5020-8125-3ca0d268f9ff&quot;,
+    &quot;faf38c65-7d7e-5557-865b-50a047a49097&quot;,
+    &quot;2806bad7-cd40-5bc6-b80c-a7d3f6395ca6&quot;,
+    &quot;fd729d01-6f36-5177-bb2e-f6cdf410f09d&quot;,
+    &quot;e9f95607-912f-59e9-a66c-a486be4c9783&quot;
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;
+}</pre>
+</section>
+
+<section>
+  <h2>Mode: compiled</h2>
+  
+  <div class="grid">
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">0.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">41</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">1.463415</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use only the compiled task projection and mandatory citations.
+Return strict JSON with exactly these keys: answer, citations.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+¿Qué características de plataforma no pueden implementarse en el MVP?
+
+Context:
+{
+  &quot;injected_blocks&quot;: [
+    {
+      &quot;block_id&quot;: &quot;blk-001&quot;,
+      &quot;role&quot;: &quot;evidence&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-d879c256&quot;,
+      &quot;tokens&quot;: 9
+    },
+    {
+      &quot;block_id&quot;: &quot;blk-002&quot;,
+      &quot;role&quot;: &quot;evidence&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-d127833e&quot;,
+      &quot;tokens&quot;: 10
+    },
+    {
+      &quot;block_id&quot;: &quot;blk-003&quot;,
+      &quot;role&quot;: &quot;evidence&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-627fdf98&quot;,
+      &quot;tokens&quot;: 10
+    },
+    {
+      &quot;block_id&quot;: &quot;blk-004&quot;,
+      &quot;role&quot;: &quot;evidence&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-45e2a891&quot;,
+      &quot;tokens&quot;: 12
+    }
+  ],
+  &quot;mandatory_citations&quot;: [
+    &quot;2806bad7-cd40-5bc6-b80c-a7d3f6395ca6&quot;,
+    &quot;3a4258c1-cfd8-5020-8125-3ca0d268f9ff&quot;,
+    &quot;faf38c65-7d7e-5557-865b-50a047a49097&quot;,
+    &quot;fd729d01-6f36-5177-bb2e-f6cdf410f09d&quot;
+  ],
+  &quot;objective&quot;: &quot;\u00bfQu\u00e9 caracter\u00edsticas de plataforma no pueden implementarse en el MVP?&quot;,
+  &quot;output_contract&quot;: {
+    &quot;citation_format&quot;: &quot;evidence_id&quot;,
+    &quot;format&quot;: &quot;verdict_with_evidence&quot;,
+    &quot;max_tokens&quot;: 700,
+    &quot;required_fields&quot;: [
+      &quot;answer&quot;,
+      &quot;citations&quot;
+    ]
+  },
+  &quot;uncertainty_notes&quot;: []
+}
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;Las caracter\u00edsticas de plataforma que no pueden implementarse en el MVP son las que requieren un desarrollo extenso y complejo, como por ejemplo la integraci\u00f3n con sistemas externos o la escalabilidad a gran escala.&quot;,
+  &quot;citations&quot;: [
+    &quot;2806bad7-cd40-5bc6-b80c-a7d3f6395ca6&quot;,
+    &quot;3a4258c1-cfd8-5020-8125-3ca0d268f9ff&quot;,
+    &quot;faf38c65-7d7e-5557-865b-50a047a49097&quot;,
+    &quot;fd729d01-6f36-5177-bb2e-f6cdf410f09d&quot;
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;
+}</pre>
+</section>
+
+</main>
+</body>
+</html>

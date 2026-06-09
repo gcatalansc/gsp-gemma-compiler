@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GSP-Gemma Benchmark Trace v2-es-q12</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; color: #1f2937; background: #f8fafc; }
+    header { background: #111827; color: white; padding: 24px 32px; }
+    main { max-width: 1180px; margin: 0 auto; padding: 24px; }
+    section {
+      background: white;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 18px;
+      margin: 0 0 18px;
+    }
+    h1, h2, h3 { margin-top: 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td {
+      border-bottom: 1px solid #e5e7eb;
+      padding: 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    code, pre { font-family: Consolas, monospace; }
+    pre {
+      white-space: pre-wrap;
+      background: #0f172a;
+      color: #e5e7eb;
+      padding: 12px;
+      border-radius: 6px;
+      overflow: auto;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .metric { font-size: 24px; font-weight: 700; }
+    .muted { color: #6b7280; }
+  </style>
+</head>
+<body>
+  <header><h1>GSP-Gemma Benchmark Trace v2-es-q12</h1></header>
+  <main>
+<section>
+  <h2>Question</h2>
+  <pre>¿Puede este corpus validar LM Studio como proveedor de benchmark de producción?</pre>
+  <p class="muted">
+    Provider: ollama
+    | Model: gemma2:2b
+  </p>
+</section>
+
+<section>
+  <h2>Mode: raw</h2>
+  
+  <div class="grid">
+    <div><h3>Citation validity</h3><div class="metric">0.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">1.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">62</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">1.0</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use the raw context. Do not invent citations.
+Return strict JSON with exactly these keys: answer, citations.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+¿Puede este corpus validar LM Studio como proveedor de benchmark de producción?
+
+Context:
+El soporte de LM Studio queda diferido y no debe describirse como proveedor de benchmark validado.
+El corpus no valida soporte de producción para LM Studio.
+Este corpus no incluye secretos reales, credenciales ni API keys privadas.
+El proveedor de modelo puede cambiarse con las opciones CLI `--model` y `--base-url`.
+El corpus no valida retrieval vectorial dense como ruta activa de recuperación.
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;No, este corpus no puede validar LM Studio como proveedor de benchmark de producci\u00f3n.&quot;,
+  &quot;citations&quot;: [],
+  &quot;parse_status&quot;: &quot;valid_json&quot;
+}</pre>
+</section>
+
+<section>
+  <h2>Mode: rag</h2>
+  
+  <div class="grid">
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">0.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">62</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">1.0</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use only cited evidence IDs from the retrieved context.
+Return strict JSON with exactly these keys: answer, citations.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+¿Puede este corpus validar LM Studio como proveedor de benchmark de producción?
+
+Context:
+[a9689704-3109-56da-a449-f97d51df3256] El soporte de LM Studio queda diferido y no debe describirse como proveedor de benchmark validado.
+[820506b5-c063-5fd6-8b39-7f1c90eed3cb] El corpus no valida soporte de producción para LM Studio.
+[2b7200c3-2b47-5f66-b446-418c04d22012] Este corpus no incluye secretos reales, credenciales ni API keys privadas.
+[d3bde5af-b0ef-5bb2-9c20-7e9aa7b6fba7] El proveedor de modelo puede cambiarse con las opciones CLI `--model` y `--base-url`.
+[cc16d227-2cb5-5a6a-93bb-4ae23e41d68f] El corpus no valida retrieval vectorial dense como ruta activa de recuperación.
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;No, el corpus no puede validar LM Studio como proveedor de benchmark de producci\u00f3n.&quot;,
+  &quot;citations&quot;: [
+    &quot;a9689704-3109-56da-a449-f97d51df3256&quot;,
+    &quot;820506b5-c063-5fd6-8b39-7f1c90eed3cb&quot;,
+    &quot;2b7200c3-2b47-5f66-b446-418c04d22012&quot;,
+    &quot;d3bde5af-b0ef-5bb2-9c20-7e9aa7b6fba7&quot;,
+    &quot;cc16d227-2cb5-5a6a-93bb-4ae23e41d68f&quot;
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;
+}</pre>
+</section>
+
+<section>
+  <h2>Mode: compiled</h2>
+  
+  <div class="grid">
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">0.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">16</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">3.875</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use only the compiled task projection and mandatory citations.
+Return strict JSON with exactly these keys: answer, citations.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+¿Puede este corpus validar LM Studio como proveedor de benchmark de producción?
+
+Context:
+{
+  &quot;injected_blocks&quot;: [
+    {
+      &quot;block_id&quot;: &quot;blk-001&quot;,
+      &quot;role&quot;: &quot;evidence&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-a864e505&quot;,
+      &quot;tokens&quot;: 16
+    }
+  ],
+  &quot;mandatory_citations&quot;: [
+    &quot;a9689704-3109-56da-a449-f97d51df3256&quot;
+  ],
+  &quot;objective&quot;: &quot;\u00bfPuede este corpus validar LM Studio como proveedor de benchmark de producci\u00f3n?&quot;,
+  &quot;output_contract&quot;: {
+    &quot;citation_format&quot;: &quot;evidence_id&quot;,
+    &quot;format&quot;: &quot;verdict_with_evidence&quot;,
+    &quot;max_tokens&quot;: 700,
+    &quot;required_fields&quot;: [
+      &quot;answer&quot;,
+      &quot;citations&quot;
+    ]
+  },
+  &quot;uncertainty_notes&quot;: []
+}
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;No se puede determinar si LM Studio es un proveedor de benchmark de producci\u00f3n v\u00e1lido bas\u00e1ndose en el corpus proporcionado.&quot;,
+  &quot;citations&quot;: [
+    &quot;a9689704-3109-56da-a449-f97d51df3256&quot;
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;
+}</pre>
+</section>
+
+</main>
+</body>
+</html>

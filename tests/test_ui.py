@@ -76,6 +76,47 @@ def seed_reports(root) -> None:
     )
 
 
+def seed_spanish_reports(root) -> None:
+    seed_reports(root)
+    (root / "trace.json").write_text(
+        json.dumps(
+            {
+                "query": "¿Qué se traza?",
+                "provider": "mock",
+                "model": "mock",
+                "retrieval": {"evidence_items": [{"evidence_id": "e1", "text": "evidencia"}]},
+                "mode_traces": [],
+            }
+        ),
+        encoding="utf-8",
+    )
+    (root / "benchmark_traces" / "q1.json").write_text(
+        json.dumps(
+            {
+                "question_id": "q1-es",
+                "query": "¿Qué se traza?",
+                "provider": "mock",
+                "model": "mock",
+                "rows": [
+                    {
+                        "mode": "compiled",
+                        "category": "observability",
+                        "difficulty": "easy",
+                        "prompt": "prompt en español",
+                        "answer": "respuesta en español",
+                        "citations": [],
+                        "citation_validity": 1.0,
+                        "unsupported_claim_rate": 0.0,
+                        "input_token_count": 10,
+                        "context_compression_ratio": 2.0,
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+
+
 def test_write_ui_assets_embeds_reports(tmp_path) -> None:
     seed_reports(tmp_path)
 
@@ -91,6 +132,26 @@ def test_write_ui_assets_embeds_reports(tmp_path) -> None:
     assert "category:" in html
     assert "stored chunk" in html
     assert data["benchmark_traces"][0]["question_id"] == "q1"
+
+
+def test_write_ui_assets_embeds_spanish_variant(tmp_path) -> None:
+    reports = tmp_path / "reports"
+    reports_es = tmp_path / "reports-es"
+    seed_reports(reports)
+    seed_spanish_reports(reports_es)
+
+    target = write_ui_assets(reports)
+    html = target.read_text(encoding="utf-8")
+    data = load_ui_data(reports)
+
+    assert "variantSelect" in html
+    assert "Español" in html
+    assert "Consulta" in html
+    assert "BD / Datos Almacenados" in html
+    assert "Prompt Enviado Al Modelo" in html
+    assert len(data["variants"]) == 2
+    assert data["variants"][1]["locale"] == "es"
+    assert data["variants"][1]["benchmark_traces"][0]["query"] == "¿Qué se traza?"
 
 
 def test_ui_cli_build_only_writes_index(tmp_path) -> None:

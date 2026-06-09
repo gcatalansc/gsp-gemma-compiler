@@ -8,14 +8,23 @@ from typing import Any
 from gspgemma.reports import utc_now
 from gspgemma.retrieval.pipeline import deterministic_uuid
 
-EXTRACTOR_VERSION = "gspgemma-pattern-extractor-v1"
+EXTRACTOR_VERSION = "gspgemma-pattern-extractor-v2"
 COMPILATION_VERSION = "gspgemma-deterministic-compiler-v1"
 SCHEMA_VERSION = "gsp-core"
 ONTOLOGY_VERSION = "core"
-REQUIREMENT_RE = re.compile(
-    r"(?P<subject>.+?)\s+must\s+(?P<negation>not\s+)?(?P<object>.+?)(?:\.|$)",
-    re.IGNORECASE,
-)
+REQUIREMENT_PATTERNS = [
+    re.compile(
+        r"(?P<subject>.+?)\s+must\s+(?P<post_negation>not\s+)?"
+        r"(?P<object>.+?)(?:\.|$)",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"(?P<subject>.+?)\s+(?P<pre_negation>no\s+)?"
+        r"(?:debe(?:n)?|deber[ií]a(?:n)?|tiene(?:n)?\s+que)\s+"
+        r"(?P<post_negation>no\s+)?(?P<object>.+?)(?:\.|$)",
+        re.IGNORECASE,
+    ),
+]
 
 
 @dataclass(frozen=True)
@@ -37,7 +46,7 @@ class ExtractedClaim:
 
 
 def normalize_text(value: str) -> str:
-    return " ".join(re.findall(r"[a-z0-9]+", value.casefold()))
+    return " ".join(re.findall(r"[^\W_]+", value.casefold(), flags=re.UNICODE))
 
 
 def display_name(value: str) -> str:
@@ -48,12 +57,20 @@ def extract_claims(evidence_bundle: dict[str, Any]) -> list[ExtractedClaim]:
     claims: list[ExtractedClaim] = []
     for item in evidence_bundle.get("evidence_items", []):
         text = item["text"]
-        match = REQUIREMENT_RE.search(text)
+        match = next(
+            (candidate for pattern in REQUIREMENT_PATTERNS if (candidate := pattern.search(text))),
+            None,
+        )
         if not match:
             continue
         subject = display_name(match.group("subject"))
         object_text = display_name(match.group("object"))
-        polarity = "negative" if match.group("negation") else "positive"
+        groups = match.groupdict()
+        polarity = (
+            "negative"
+            if groups.get("pre_negation") or groups.get("post_negation")
+            else "positive"
+        )
         span_start = item.get("span_start", 0) + match.start()
         span_end = item.get("span_start", 0) + match.end()
         claim_id = stable_node_id("cand", f"{item['evidence_id']}:{match.group(0)}")

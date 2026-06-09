@@ -23,6 +23,8 @@ reports/ui/index.html
 ```
 
 The report root can be overridden with `GSPGEMMA_REPORTS_DIR` or the global CLI option `--reports-dir`.
+The Spanish demo writes the same report family under `reports-es/` and can be loaded
+from `reports/ui/index.html` through the language selector.
 
 ## Metrics
 
@@ -109,4 +111,11 @@ Whether the provider returned parseable JSON with `answer` and `citations`.
 
 `ui/index.html` is the interactive Trace Explorer. It loads the generated report data embedded by `gspgemma ui` or by the benchmark command and provides mode tabs, prompt/answer panels, metrics, evidence inspection, and corpus chunk search.
 
+When both `reports/` and `reports-es/` exist, `gspgemma ui --reports reports --build-only`
+embeds both variants. The selector changes the benchmark rows, stored corpus chunks,
+retrieved evidence, model prompts, model answers, and metric aggregates.
+
 `metrics_by_category` groups benchmark metrics by question category when the dataset includes a `category` field. The v2 portfolio dataset uses categories such as `direct`, `multi_hop`, `contradiction`, `insufficient_evidence`, `negative_constraint`, and `version_conflict`.
+
+The Spanish v2 dataset keeps the same category taxonomy in `examples/qa_gold_v2_es.json`
+so English and Spanish runs remain comparable.

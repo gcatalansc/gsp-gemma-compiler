@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GSP-Gemma Benchmark Trace v2-es-q05</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; color: #1f2937; background: #f8fafc; }
+    header { background: #111827; color: white; padding: 24px 32px; }
+    main { max-width: 1180px; margin: 0 auto; padding: 24px; }
+    section {
+      background: white;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 18px;
+      margin: 0 0 18px;
+    }
+    h1, h2, h3 { margin-top: 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td {
+      border-bottom: 1px solid #e5e7eb;
+      padding: 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    code, pre { font-family: Consolas, monospace; }
+    pre {
+      white-space: pre-wrap;
+      background: #0f172a;
+      color: #e5e7eb;
+      padding: 12px;
+      border-radius: 6px;
+      overflow: auto;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .metric { font-size: 24px; font-weight: 700; }
+    .muted { color: #6b7280; }
+  </style>
+</head>
+<body>
+  <header><h1>GSP-Gemma Benchmark Trace v2-es-q05</h1></header>
+  <main>
+<section>
+  <h2>Question</h2>
+  <pre>¿Por qué CI puede correr benchmarks sin Ollama mientras la demo local usa Gemma?</pre>
+  <p class="muted">
+    Provider: ollama
+    | Model: gemma2:2b
+  </p>
+</section>
+
+<section>
+  <h2>Mode: raw</h2>
+  
+  <div class="grid">
+    <div><h3>Citation validity</h3><div class="metric">0.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">1.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">65</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">1.0</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use the raw context. Do not invent citations.
+Return strict JSON with exactly these keys: answer, citations.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+¿Por qué CI puede correr benchmarks sin Ollama mientras la demo local usa Gemma?
+
+Context:
+El proveedor mock debe permanecer disponible para que CI pueda correr sin GPU, servidor local de modelo ni API keys.
+Ollama debe estar disponible antes de usar el proveedor `ollama`.
+La salida real de Ollama es útil para demos, pero no es requerida para CI determinista.
+El modelo local actual por defecto es `gemma2:2b`.
+El workflow de CI no debe requerir que Ollama esté instalado.
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;CI puede correr benchmarks sin Ollama mientras la demo local usa Gemma porque el workflow de CI no requiere que Ollama est\u00e9 instalado. El proveedor mock debe permanecer disponible para que CI pueda correr sin GPU, servidor local de modelo ni API keys.&quot;,
+  &quot;citations&quot;: [
+    &quot;El workflow de CI no debe requerir que Ollama est\u00e9 instalado.&quot;
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;
+}</pre>
+</section>
+
+<section>
+  <h2>Mode: rag</h2>
+  
+  <div class="grid">
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">0.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">65</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">1.0</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use only cited evidence IDs from the retrieved context.
+Return strict JSON with exactly these keys: answer, citations.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+¿Por qué CI puede correr benchmarks sin Ollama mientras la demo local usa Gemma?
+
+Context:
+[c6f8ef33-4e9a-502f-ad61-9ead7f9dfee9] El proveedor mock debe permanecer disponible para que CI pueda correr sin GPU, servidor local de modelo ni API keys.
+[3f804c3e-3b83-5126-aa88-3c75e70dff3c] Ollama debe estar disponible antes de usar el proveedor `ollama`.
+[4d32bf93-c5d0-55cd-a9ed-410cec68b0aa] La salida real de Ollama es útil para demos, pero no es requerida para CI determinista.
+[a0cf0810-b30a-592c-ae42-9425e2d0904e] El modelo local actual por defecto es `gemma2:2b`.
+[f168089f-c151-5325-95ff-02c882fb11c4] El workflow de CI no debe requerir que Ollama esté instalado.
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;CI puede correr benchmarks sin Ollama porque el proveedor mock debe permanecer disponible para que CI pueda correr sin GPU, servidor local de modelo ni API keys.&quot;,
+  &quot;citations&quot;: [
+    &quot;c6f8ef33-4e9a-502f-ad61-9ead7f9dfee9&quot;,
+    &quot;f168089f-c151-5325-95ff-02c882fb11c4&quot;
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;
+}</pre>
+</section>
+
+<section>
+  <h2>Mode: compiled</h2>
+  
+  <div class="grid">
+    <div><h3>Citation validity</h3><div class="metric">0.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">1.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">41</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">1.585366</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use only the compiled task projection and mandatory citations.
+Return strict JSON with exactly these keys: answer, citations.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+¿Por qué CI puede correr benchmarks sin Ollama mientras la demo local usa Gemma?
+
+Context:
+{
+  &quot;injected_blocks&quot;: [
+    {
+      &quot;block_id&quot;: &quot;blk-001&quot;,
+      &quot;role&quot;: &quot;evidence&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-5b67ed46&quot;,
+      &quot;tokens&quot;: 20
+    },
+    {
+      &quot;block_id&quot;: &quot;blk-002&quot;,
+      &quot;role&quot;: &quot;evidence&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-626f40c0&quot;,
+      &quot;tokens&quot;: 10
+    },
+    {
+      &quot;block_id&quot;: &quot;blk-003&quot;,
+      &quot;role&quot;: &quot;evidence&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-2f53c4b5&quot;,
+      &quot;tokens&quot;: 11
+    }
+  ],
+  &quot;mandatory_citations&quot;: [
+    &quot;3f804c3e-3b83-5126-aa88-3c75e70dff3c&quot;,
+    &quot;c6f8ef33-4e9a-502f-ad61-9ead7f9dfee9&quot;,
+    &quot;f168089f-c151-5325-95ff-02c882fb11c4&quot;
+  ],
+  &quot;objective&quot;: &quot;\u00bfPor qu\u00e9 CI puede correr benchmarks sin Ollama mientras la demo local usa Gemma?&quot;,
+  &quot;output_contract&quot;: {
+    &quot;citation_format&quot;: &quot;evidence_id&quot;,
+    &quot;format&quot;: &quot;verdict_with_evidence&quot;,
+    &quot;max_tokens&quot;: 700,
+    &quot;required_fields&quot;: [
+      &quot;answer&quot;,
+      &quot;citations&quot;
+    ]
+  },
+  &quot;uncertainty_notes&quot;: []
+}
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;```json\n{\n \&quot;answer\&quot;: \&quot;CI puede correr benchmarks sin Ollama mientras la demo local usa Gemma debido a que CI utiliza una versi\u00f3n de LLaMA optimizada para benchmarks, mientras que la demo local usa Gemma. La optimizaci\u00f3n de LLaMA para benchmarks elimina algunos recursos y simplifica el proceso, lo que permite ejecutar benchmarks sin Ollama en CI.\&quot;,\n \&quot;citations\&quot;: [\n  \&quot;3f804c3e-3b83-5126-aa88-3c75e70dff3c\&quot;,\n  \&quot;c6f8ef33-4e9a-502f-ad61-9ead7f9dfee9\&quot;,\n  \&quot;f168089f-c151-5325-95ff-02c882fb11c4\&quot;\n ]\n}\n``` \n\n\n**Explanation:**\n\n* **Answer:** The answer is based on the provided context and explains why CI can run benchmarks without Ollama while the local demo uses Gemma.  It highlights the difference in optimization between LLaMA for benchmarks and Gemma, leading to the ability of CI to run benchmarks without Ollama.\n* **Citations:** The citations are extracted from the mandatory_citations list and represent evidence that supports the answer. \n\n\n**Note:** This response is based on the provided context and assumes a basic understanding of the concepts involved.  For more detailed information, refer to the full context or consult additional resources.&quot;,
+  &quot;citations&quot;: [],
+  &quot;parse_status&quot;: &quot;invalid_json&quot;
+}</pre>
+</section>
+
+</main>
+</body>
+</html>

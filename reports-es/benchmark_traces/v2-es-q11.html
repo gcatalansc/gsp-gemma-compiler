@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GSP-Gemma Benchmark Trace v2-es-q11</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; color: #1f2937; background: #f8fafc; }
+    header { background: #111827; color: white; padding: 24px 32px; }
+    main { max-width: 1180px; margin: 0 auto; padding: 24px; }
+    section {
+      background: white;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 18px;
+      margin: 0 0 18px;
+    }
+    h1, h2, h3 { margin-top: 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td {
+      border-bottom: 1px solid #e5e7eb;
+      padding: 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    code, pre { font-family: Consolas, monospace; }
+    pre {
+      white-space: pre-wrap;
+      background: #0f172a;
+      color: #e5e7eb;
+      padding: 12px;
+      border-radius: 6px;
+      overflow: auto;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .metric { font-size: 24px; font-weight: 700; }
+    .muted { color: #6b7280; }
+  </style>
+</head>
+<body>
+  <header><h1>GSP-Gemma Benchmark Trace v2-es-q11</h1></header>
+  <main>
+<section>
+  <h2>Question</h2>
+  <pre>¿Qué regla actual reemplaza la nota legacy que permitía ejecutar benchmark antes de terminar fixture replay?</pre>
+  <p class="muted">
+    Provider: ollama
+    | Model: gemma2:2b
+  </p>
+</section>
+
+<section>
+  <h2>Mode: raw</h2>
+  
+  <div class="grid">
+    <div><h3>Citation validity</h3><div class="metric">0.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">1.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">88</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">1.0</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use the raw context. Do not invent citations.
+Return strict JSON with exactly these keys: answer, citations.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+¿Qué regla actual reemplaza la nota legacy que permitía ejecutar benchmark antes de terminar fixture replay?
+
+Context:
+El prototipo interno 2025-12 permitía ejecutar benchmarks antes de que terminara la repetición de fixtures.
+Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones.
+Las notas legacy mencionan a un revisor manual como autoridad final para contradicciones, pero ese proceso está deprecado.
+La documentación actual prevalece sobre este archivo cuando la política de release entra en conflicto con estas notas históricas.
+El nombre de modelo legacy por defecto era `qwen2.5:3b`, pero eso nunca fue adoptado por el slice portfolio actual.
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;No se proporciona informaci\u00f3n sobre una regla actual que reemplaza la nota legacy.&quot;,
+  &quot;citations&quot;: [],
+  &quot;parse_status&quot;: &quot;valid_json&quot;
+}</pre>
+</section>
+
+<section>
+  <h2>Mode: rag</h2>
+  
+  <div class="grid">
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">0.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">88</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">1.0</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use only cited evidence IDs from the retrieved context.
+Return strict JSON with exactly these keys: answer, citations.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+¿Qué regla actual reemplaza la nota legacy que permitía ejecutar benchmark antes de terminar fixture replay?
+
+Context:
+[105509f9-e1b7-53f2-99f4-d13e01a84270] El prototipo interno 2025-12 permitía ejecutar benchmarks antes de que terminara la repetición de fixtures.
+[23386be0-4b84-5d28-b217-4e2f51da6e21] Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones.
+[fc68199a-7a2d-5aab-9339-3f068f47a5ea] Las notas legacy mencionan a un revisor manual como autoridad final para contradicciones, pero ese proceso está deprecado.
+[391f86ac-5525-5fb4-a061-e90e1cb10204] La documentación actual prevalece sobre este archivo cuando la política de release entra en conflicto con estas notas históricas.
+[133a0511-9b08-58c8-908a-c849c37488b8] El nombre de modelo legacy por defecto era `qwen2.5:3b`, pero eso nunca fue adoptado por el slice portfolio actual.
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;El prototipo interno 2025-12 permit\u00eda ejecutar benchmarks antes de que terminara la repetici\u00f3n de fixtures.&quot;,
+  &quot;citations&quot;: [
+    &quot;105509f9-e1b7-53f2-99f4-d13e01a84270&quot;,
+    &quot;23386be0-4b84-5d28-b217-4e2f51da6e21&quot;,
+    &quot;fc68199a-7a2d-5aab-9339-3f068f47a5ea&quot;,
+    &quot;391f86ac-5525-5fb4-a061-e90e1cb10204&quot;,
+    &quot;133a0511-9b08-58c8-908a-c849c37488b8&quot;
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;
+}</pre>
+</section>
+
+<section>
+  <h2>Mode: compiled</h2>
+  
+  <div class="grid">
+    <div><h3>Citation validity</h3><div class="metric">0.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">1.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">1</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">88.0</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use only the compiled task projection and mandatory citations.
+Return strict JSON with exactly these keys: answer, citations.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+¿Qué regla actual reemplaza la nota legacy que permitía ejecutar benchmark antes de terminar fixture replay?
+
+Context:
+{
+  &quot;injected_blocks&quot;: [],
+  &quot;mandatory_citations&quot;: [],
+  &quot;objective&quot;: &quot;\u00bfQu\u00e9 regla actual reemplaza la nota legacy que permit\u00eda ejecutar benchmark antes de terminar fixture replay?&quot;,
+  &quot;output_contract&quot;: {
+    &quot;citation_format&quot;: &quot;evidence_id&quot;,
+    &quot;format&quot;: &quot;verdict_with_evidence&quot;,
+    &quot;max_tokens&quot;: 700,
+    &quot;required_fields&quot;: [
+      &quot;answer&quot;,
+      &quot;citations&quot;
+    ]
+  },
+  &quot;uncertainty_notes&quot;: []
+}
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;```json\n{\n \&quot;answer\&quot;: \&quot;La regla actual que reemplaza la nota legacy para ejecutar benchmark antes de terminar fixture replay es **[evidence_id1]**.\&quot;,\n \&quot;citations\&quot;: [\n  \&quot;evidence_id1\&quot; \n ]\n}\n```\n\n**Please note:** I cannot provide specific evidence without access to the compiled task projection. The answer provided is based on general knowledge and assumptions about how benchmark execution might be handled in a test environment. \n\n\nTo get the exact answer, you need to consult the compiled task projection and its associated citations.&quot;,
+  &quot;citations&quot;: [],
+  &quot;parse_status&quot;: &quot;invalid_json&quot;
+}</pre>
+</section>
+
+</main>
+</body>
+</html>

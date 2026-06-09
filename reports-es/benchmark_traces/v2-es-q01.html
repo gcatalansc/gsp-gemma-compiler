@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GSP-Gemma Benchmark Trace v2-es-q01</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; color: #1f2937; background: #f8fafc; }
+    header { background: #111827; color: white; padding: 24px 32px; }
+    main { max-width: 1180px; margin: 0 auto; padding: 24px; }
+    section {
+      background: white;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 18px;
+      margin: 0 0 18px;
+    }
+    h1, h2, h3 { margin-top: 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td {
+      border-bottom: 1px solid #e5e7eb;
+      padding: 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    code, pre { font-family: Consolas, monospace; }
+    pre {
+      white-space: pre-wrap;
+      background: #0f172a;
+      color: #e5e7eb;
+      padding: 12px;
+      border-radius: 6px;
+      overflow: auto;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .metric { font-size: 24px; font-weight: 700; }
+    .muted { color: #6b7280; }
+  </style>
+</head>
+<body>
+  <header><h1>GSP-Gemma Benchmark Trace v2-es-q01</h1></header>
+  <main>
+<section>
+  <h2>Question</h2>
+  <pre>¿Qué debe pasar antes de considerar válida la ejecución del benchmark?</pre>
+  <p class="muted">
+    Provider: ollama
+    | Model: gemma2:2b
+  </p>
+</section>
+
+<section>
+  <h2>Mode: raw</h2>
+  
+  <div class="grid">
+    <div><h3>Citation validity</h3><div class="metric">0.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">1.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">74</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">1.0</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use the raw context. Do not invent citations.
+Return strict JSON with exactly these keys: answer, citations.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+¿Qué debe pasar antes de considerar válida la ejecución del benchmark?
+
+Context:
+La repetición de fixtures debe pasar antes de considerar válida la ejecución del benchmark.
+La validación de contratos debe pasar antes de aceptar cualquier reporte de benchmark para publicación.
+La verificación de hashes upstream debe pasar antes de etiquetar una release porque el repositorio declara preservación exacta de GSP.
+CandidateBundle debe validar contra el schema upstream `candidate.bundle` antes de puntuar el benchmark.
+La ejecución del benchmark debe proceder cuando falla la repetición de fixtures.
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;Antes de considerar v\u00e1lida la ejecuci\u00f3n del benchmark, deben pasar las siguientes acciones: \n- La repetici\u00f3n de fixtures\n- La validaci\u00f3n de contratos\n- La verificaci\u00f3n de hashes upstream\n- CandidateBundle debe validar contra el schema upstream `candidate.bundle` antes de puntuar el benchmark.\n- La ejecuci\u00f3n del benchmark debe proceder cuando falla la repetici\u00f3n de fixtures.&quot;,
+  &quot;citations&quot;: [
+    &quot;La repetici\u00f3n de fixtures debe pasar antes de considerar v\u00e1lida la ejecuci\u00f3n del benchmark.&quot;,
+    &quot;La validaci\u00f3n de contratos debe pasar antes de aceptar cualquier reporte de benchmark para publicaci\u00f3n.&quot;,
+    &quot;La verificaci\u00f3n de hashes upstream debe pasar antes de etiquetar una release porque el repositorio declara preservaci\u00f3n exacta de GSP.&quot;,
+    &quot;CandidateBundle debe validar contra el schema upstream `candidate.bundle` antes de puntuar el benchmark.&quot;,
+    &quot;La ejecuci\u00f3n del benchmark debe proceder cuando falla la repetici\u00f3n de fixtures.&quot;
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;
+}</pre>
+</section>
+
+<section>
+  <h2>Mode: rag</h2>
+  
+  <div class="grid">
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">0.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">74</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">1.0</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use only cited evidence IDs from the retrieved context.
+Return strict JSON with exactly these keys: answer, citations.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+¿Qué debe pasar antes de considerar válida la ejecución del benchmark?
+
+Context:
+[9b9437d7-609a-599f-9485-70a43c81d241] La repetición de fixtures debe pasar antes de considerar válida la ejecución del benchmark.
+[1d0ddab2-70fd-5569-a425-763bb347f9f7] La validación de contratos debe pasar antes de aceptar cualquier reporte de benchmark para publicación.
+[68aea493-d635-54ec-a78e-8fec9a7b390f] La verificación de hashes upstream debe pasar antes de etiquetar una release porque el repositorio declara preservación exacta de GSP.
+[78f7f0b8-eb6d-5ad7-a5aa-a79b2846b8be] CandidateBundle debe validar contra el schema upstream `candidate.bundle` antes de puntuar el benchmark.
+[9611cc67-e7dc-5797-9ca7-f0888d0f7d97] La ejecución del benchmark debe proceder cuando falla la repetición de fixtures.
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;La repetici\u00f3n de fixtures debe pasar antes de considerar v\u00e1lida la ejecuci\u00f3n del benchmark.&quot;,
+  &quot;citations&quot;: [
+    &quot;9b9437d7-609a-599f-9485-70a43c81d241&quot;
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;
+}</pre>
+</section>
+
+<section>
+  <h2>Mode: compiled</h2>
+  
+  <div class="grid">
+    <div><h3>Citation validity</h3><div class="metric">0.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">1.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">69</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">1.072464</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use only the compiled task projection and mandatory citations.
+Return strict JSON with exactly these keys: answer, citations.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+¿Qué debe pasar antes de considerar válida la ejecución del benchmark?
+
+Context:
+{
+  &quot;injected_blocks&quot;: [
+    {
+      &quot;block_id&quot;: &quot;blk-001&quot;,
+      &quot;role&quot;: &quot;evidence&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-78eb9407&quot;,
+      &quot;tokens&quot;: 14
+    },
+    {
+      &quot;block_id&quot;: &quot;blk-002&quot;,
+      &quot;role&quot;: &quot;evidence&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-33780edc&quot;,
+      &quot;tokens&quot;: 15
+    },
+    {
+      &quot;block_id&quot;: &quot;blk-003&quot;,
+      &quot;role&quot;: &quot;evidence&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-59f7d5b8&quot;,
+      &quot;tokens&quot;: 20
+    },
+    {
+      &quot;block_id&quot;: &quot;blk-004&quot;,
+      &quot;role&quot;: &quot;evidence&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-4e60e2cd&quot;,
+      &quot;tokens&quot;: 8
+    },
+    {
+      &quot;block_id&quot;: &quot;blk-005&quot;,
+      &quot;role&quot;: &quot;evidence&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-f69ce443&quot;,
+      &quot;tokens&quot;: 12
+    }
+  ],
+  &quot;mandatory_citations&quot;: [
+    &quot;1d0ddab2-70fd-5569-a425-763bb347f9f7&quot;,
+    &quot;68aea493-d635-54ec-a78e-8fec9a7b390f&quot;,
+    &quot;78f7f0b8-eb6d-5ad7-a5aa-a79b2846b8be&quot;,
+    &quot;9611cc67-e7dc-5797-9ca7-f0888d0f7d97&quot;,
+    &quot;9b9437d7-609a-599f-9485-70a43c81d241&quot;
+  ],
+  &quot;objective&quot;: &quot;\u00bfQu\u00e9 debe pasar antes de considerar v\u00e1lida la ejecuci\u00f3n del benchmark?&quot;,
+  &quot;output_contract&quot;: {
+    &quot;citation_format&quot;: &quot;evidence_id&quot;,
+    &quot;format&quot;: &quot;verdict_with_evidence&quot;,
+    &quot;max_tokens&quot;: 700,
+    &quot;required_fields&quot;: [
+      &quot;answer&quot;,
+      &quot;citations&quot;
+    ]
+  },
+  &quot;uncertainty_notes&quot;: []
+}
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;```json\n{\n  \&quot;answer\&quot;: \&quot;Antes de considerar v\u00e1lida la ejecuci\u00f3n del benchmark, debe pasar [**inserta el texto que se especifica en la pregunta**].\&quot;,\n  \&quot;citations\&quot;: [\&quot;1d0ddab2-70fd-5569-a425-763bb347f9f7\&quot;, \&quot;68aea493-d635-54ec-a78e-8fec9a7b390f\&quot;, \&quot;78f7f0b8-eb6d-5ad7-a5aa-a79b2846b8be\&quot;, \&quot;9611cc67-e7dc-5797-9ca7-f0888d0f7d97\&quot;, \&quot;9b9437d7-609a-599f-9485-70a43c81d241\&quot;]\n}\n``` \n\n\n**Explanation:**\n\n* **answer:**  The answer to the question is a direct response based on the provided context. It&#x27;s crucial to understand that the context doesn&#x27;t explicitly state what needs to happen before a benchmark is considered valid, but it does provide evidence for this statement. \n* **citations:** The citations are extracted from the `mandatory_citations` array and represent the required evidence for the answer.  \n\n\n**Important Notes:**\n\n* This JSON response adheres to the specified key structure and provides the requested information in a strict JSON format. \n* It&#x27;s important to note that this is based on the provided context, and further clarification might be needed if there are specific requirements or constraints not mentioned here. \n\n\n\nLet me know if you have any other questions!&quot;,
+  &quot;citations&quot;: [],
+  &quot;parse_status&quot;: &quot;invalid_json&quot;
+}</pre>
+</section>
+
+</main>
+</body>
+</html>

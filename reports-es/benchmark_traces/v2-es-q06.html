@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GSP-Gemma Benchmark Trace v2-es-q06</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; color: #1f2937; background: #f8fafc; }
+    header { background: #111827; color: white; padding: 24px 32px; }
+    main { max-width: 1180px; margin: 0 auto; padding: 24px; }
+    section {
+      background: white;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 18px;
+      margin: 0 0 18px;
+    }
+    h1, h2, h3 { margin-top: 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td {
+      border-bottom: 1px solid #e5e7eb;
+      padding: 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    code, pre { font-family: Consolas, monospace; }
+    pre {
+      white-space: pre-wrap;
+      background: #0f172a;
+      color: #e5e7eb;
+      padding: 12px;
+      border-radius: 6px;
+      overflow: auto;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .metric { font-size: 24px; font-weight: 700; }
+    .muted { color: #6b7280; }
+  </style>
+</head>
+<body>
+  <header><h1>GSP-Gemma Benchmark Trace v2-es-q06</h1></header>
+  <main>
+<section>
+  <h2>Question</h2>
+  <pre>¿Cómo conecta un revisor los chunks almacenados, la evidencia recuperada y los prompts finales del modelo?</pre>
+  <p class="muted">
+    Provider: ollama
+    | Model: gemma2:2b
+  </p>
+</section>
+
+<section>
+  <h2>Mode: raw</h2>
+  
+  <div class="grid">
+    <div><h3>Citation validity</h3><div class="metric">0.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">1.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">70</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">1.0</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use the raw context. Do not invent citations.
+Return strict JSON with exactly these keys: answer, citations.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+¿Cómo conecta un revisor los chunks almacenados, la evidencia recuperada y los prompts finales del modelo?
+
+Context:
+Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus.
+La UI debe exponer evidencia recuperada y chunks almacenados del corpus.
+Los reportes de traza deben hacer auditable la provenance enlazando evidencia recuperada con contexto compilado.
+Trace Explorer UI debe mostrar los conteos de BD y datos almacenados.
+Trace Explorer debe mostrar la consulta seleccionada, el resumen de datos almacenados y el prompt enviado al modelo.
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;The provided context describes how to connect the reviewer&#x27;s stored chunks, recovered evidence, and final model prompts.  It emphasizes the need for Trace Explorer to display recovered evidence separately from the corpus chunks. The UI should present both recovered evidence and corpus chunks. Reports should also provide auditable provenance by linking recovered evidence with compiled context. Finally, the Trace Explorer UI should show the selected query, summary of stored data, and the prompt sent to the model.&quot;,
+  &quot;citations&quot;: [],
+  &quot;parse_status&quot;: &quot;valid_json&quot;
+}</pre>
+</section>
+
+<section>
+  <h2>Mode: rag</h2>
+  
+  <div class="grid">
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">0.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">70</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">1.0</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use only cited evidence IDs from the retrieved context.
+Return strict JSON with exactly these keys: answer, citations.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+¿Cómo conecta un revisor los chunks almacenados, la evidencia recuperada y los prompts finales del modelo?
+
+Context:
+[9f9fd69f-6364-5d98-ab86-827247e73a59] Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus.
+[91dff269-4b64-5a7e-ae51-7627cb5508b5] La UI debe exponer evidencia recuperada y chunks almacenados del corpus.
+[83489a02-9aa5-51fe-b211-90e85061461f] Los reportes de traza deben hacer auditable la provenance enlazando evidencia recuperada con contexto compilado.
+[c93cd4d5-5d26-5aab-9187-f62c9d434d70] Trace Explorer UI debe mostrar los conteos de BD y datos almacenados.
+[5b37644b-7075-594e-a8a5-f3540c3926ea] Trace Explorer debe mostrar la consulta seleccionada, el resumen de datos almacenados y el prompt enviado al modelo.
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;Los reportes de traza deben hacer auditable la provenance enlazando evidencia recuperada con contexto compilado.&quot;,
+  &quot;citations&quot;: [
+    &quot;83489a02-9aa5-51fe-b211-90e85061461f&quot;
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;
+}</pre>
+</section>
+
+<section>
+  <h2>Mode: compiled</h2>
+  
+  <div class="grid">
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">0.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">70</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">1.0</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use only the compiled task projection and mandatory citations.
+Return strict JSON with exactly these keys: answer, citations.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+¿Cómo conecta un revisor los chunks almacenados, la evidencia recuperada y los prompts finales del modelo?
+
+Context:
+{
+  &quot;injected_blocks&quot;: [
+    {
+      &quot;block_id&quot;: &quot;blk-001&quot;,
+      &quot;role&quot;: &quot;evidence&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-7ee51fc8&quot;,
+      &quot;tokens&quot;: 14
+    },
+    {
+      &quot;block_id&quot;: &quot;blk-002&quot;,
+      &quot;role&quot;: &quot;evidence&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-9c8f2672&quot;,
+      &quot;tokens&quot;: 11
+    },
+    {
+      &quot;block_id&quot;: &quot;blk-003&quot;,
+      &quot;role&quot;: &quot;evidence&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-2a44291f&quot;,
+      &quot;tokens&quot;: 15
+    },
+    {
+      &quot;block_id&quot;: &quot;blk-004&quot;,
+      &quot;role&quot;: &quot;evidence&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-62f69ee3&quot;,
+      &quot;tokens&quot;: 12
+    },
+    {
+      &quot;block_id&quot;: &quot;blk-005&quot;,
+      &quot;role&quot;: &quot;evidence&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-35eedb26&quot;,
+      &quot;tokens&quot;: 18
+    }
+  ],
+  &quot;mandatory_citations&quot;: [
+    &quot;5b37644b-7075-594e-a8a5-f3540c3926ea&quot;,
+    &quot;83489a02-9aa5-51fe-b211-90e85061461f&quot;,
+    &quot;91dff269-4b64-5a7e-ae51-7627cb5508b5&quot;,
+    &quot;9f9fd69f-6364-5d98-ab86-827247e73a59&quot;,
+    &quot;c93cd4d5-5d26-5aab-9187-f62c9d434d70&quot;
+  ],
+  &quot;objective&quot;: &quot;\u00bfC\u00f3mo conecta un revisor los chunks almacenados, la evidencia recuperada y los prompts finales del modelo?&quot;,
+  &quot;output_contract&quot;: {
+    &quot;citation_format&quot;: &quot;evidence_id&quot;,
+    &quot;format&quot;: &quot;verdict_with_evidence&quot;,
+    &quot;max_tokens&quot;: 700,
+    &quot;required_fields&quot;: [
+      &quot;answer&quot;,
+      &quot;citations&quot;
+    ]
+  },
+  &quot;uncertainty_notes&quot;: []
+}
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;La conexi\u00f3n entre los chunks almacenados, la evidencia recuperada y los prompts finales del modelo se realiza mediante un proceso de inferencia que integra la informaci\u00f3n proporcionada por cada chunk con la evidencia recuperada. El modelo utiliza estos datos para generar una respuesta coherente y relevante al prompt final.&quot;,
+  &quot;citations&quot;: [
+    &quot;5b37644b-7075-594e-a8a5-f3540c3926ea&quot;,
+    &quot;83489a02-9aa5-51fe-b211-90e85061461f&quot;,
+    &quot;91dff269-4b64-5a7e-ae51-7627cb5508b5&quot;,
+    &quot;9f9fd69f-6364-5d98-ab86-827247e73a59&quot;,
+    &quot;c93cd4d5-5d26-5aab-9187-f62c9d434d70&quot;
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;
+}</pre>
+</section>
+
+</main>
+</body>
+</html>

@@ -16,6 +16,18 @@ uv run python -m gspgemma benchmark --dataset examples/qa_gold_v2.json --corpus-
 uv run python -m gspgemma ui --reports reports --port 7860
 ```
 
+Optional Spanish run:
+
+```powershell
+uv run python -m gspgemma --reports-dir reports-es validate-contracts
+uv run python -m gspgemma --reports-dir reports-es fixture-replay
+uv run python -m gspgemma --reports-dir reports-es ingest examples/eval_corpus_v2_es --store sqlite
+uv run python -m gspgemma --reports-dir reports-es inspect-corpus --corpus-dir examples/eval_corpus_v2_es --store sqlite
+uv run python -m gspgemma --reports-dir reports-es trace --query "¿Cómo conecta un revisor los chunks almacenados, la evidencia recuperada y los prompts finales del modelo?" --corpus-dir examples/eval_corpus_v2_es --store sqlite --provider ollama --model gemma2:2b
+uv run python -m gspgemma --reports-dir reports-es benchmark --dataset examples/qa_gold_v2_es.json --corpus-dir examples/eval_corpus_v2_es --store sqlite --provider ollama --model gemma2:2b
+uv run python -m gspgemma ui --reports reports --build-only
+```
+
 ## What To Show
 
 - `reports/benchmark.md`: concise comparison.
@@ -27,8 +39,11 @@ uv run python -m gspgemma ui --reports reports --port 7860
 - `reports/trace.html`: one query shown end to end across raw, RAG, and compiled modes.
 - `reports/index.html`: navigable benchmark report index with per-question traces.
 - `reports/ui/index.html`: interactive Trace Explorer dashboard.
+- `reports-es/`: Spanish reports with the same DB, trace, prompts, answers, and benchmark structure.
 - `examples/eval_corpus_v2`: larger portfolio corpus used for the main demo.
 - `examples/qa_gold_v2.json`: 24 categorized benchmark questions.
+- `examples/eval_corpus_v2_es`: Spanish corpus used by the UI language selector.
+- `examples/qa_gold_v2_es.json`: 24 Spanish categorized benchmark questions.
 
 ## Talking Points
 
@@ -38,6 +53,8 @@ uv run python -m gspgemma ui --reports reports --port 7860
 - `mock` keeps CI deterministic, while `ollama` proves the pipeline against a real local model.
 - The benchmark tests whether compiled packets improve citation validity, unsupported claim rate, and context compression.
 - Semantic compilation does not use hidden LLM prompts; deterministic extraction and validation produce bundles before the final model call.
+- Trace Explorer has an `English` / `Español` selector. In Spanish mode, inspect `Consulta`, `BD / Datos Almacenados`, and `Prompt Enviado Al Modelo`.
+- The deterministic compiler recognizes Spanish modal requirements such as `debe`, `deben`, `no debe`, and `tiene que`.
 
 ## Honest Limits
 

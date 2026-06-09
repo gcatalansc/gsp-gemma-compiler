@@ -7,6 +7,7 @@ The goal is to demonstrate that a small Gemma-class model, or the CI-safe mock p
 This is not the full Plataforma and not a generic RAG chatbot. It is a deterministic semantic-compilation slice with upstream schema validation, fixture replay, reports, tests, and a benchmark comparing `raw`, `rag`, and `compiled` modes.
 
 ![Trace Explorer dashboard](docs/assets/trace-explorer-desktop.png)
+![Trace Explorer Spanish dashboard](docs/assets/trace-explorer-bilingual-es.png)
 
 ## Pipeline
 
@@ -73,7 +74,6 @@ Out of scope:
 - external connectors;
 - long-term memory;
 - auth;
-- UI;
 - distributed runtime;
 - MCP server implementation.
 
@@ -136,6 +136,23 @@ uv run python -m gspgemma trace --query "How does a reviewer connect stored chun
 uv run python -m gspgemma benchmark --dataset examples/qa_gold_v2.json --corpus-dir examples/eval_corpus_v2 --store sqlite --provider ollama --model gemma2:2b
 ```
 
+Run the Spanish variant into `reports-es/`:
+
+```bash
+uv run python -m gspgemma --reports-dir reports-es validate-contracts
+uv run python -m gspgemma --reports-dir reports-es fixture-replay
+uv run python -m gspgemma --reports-dir reports-es ingest examples/eval_corpus_v2_es --store sqlite
+uv run python -m gspgemma --reports-dir reports-es inspect-corpus --corpus-dir examples/eval_corpus_v2_es --store sqlite
+uv run python -m gspgemma --reports-dir reports-es trace --query "¿Cómo conecta un revisor los chunks almacenados, la evidencia recuperada y los prompts finales del modelo?" --corpus-dir examples/eval_corpus_v2_es --store sqlite --provider ollama --model gemma2:2b
+uv run python -m gspgemma --reports-dir reports-es benchmark --dataset examples/qa_gold_v2_es.json --corpus-dir examples/eval_corpus_v2_es --store sqlite --provider ollama --model gemma2:2b
+uv run python -m gspgemma ui --reports reports --build-only
+```
+
+`reports/ui/index.html` embeds both `reports/` and `reports-es/` when both directories
+exist. Use the language selector in Trace Explorer to switch between English and
+Español; the selected variant changes the query, stored DB chunks, retrieved evidence,
+prompt sent to the model, answer payloads, and metrics.
+
 Run local verification:
 
 ```bash
@@ -188,6 +205,8 @@ reports/index.html
 reports/ui/index.html
 ```
 
+The Spanish run writes the same artifact family under `reports-es/`.
+
 Current benchmark behavior with the tiny example corpus:
 
 - `raw` answers without structured citations.
@@ -220,12 +239,21 @@ The top of the Trace Explorer has an explicit audit path:
 - `DB / Stored Data`: document and chunk counts plus a link to corpus inspection.
 - `Prompt Sent To Model`: the exact final prompt preview for the selected mode plus a link to `model_runs.jsonl`.
 
+Use the `English` / `Español` selector before inspecting those cards. In Spanish mode,
+the audit path shows `Consulta`, `BD / Datos Almacenados`, and `Prompt Enviado Al
+Modelo`, backed by `examples/eval_corpus_v2_es`, `examples/qa_gold_v2_es.json`, and
+`reports-es/`.
+
 The compiler stages do not use hidden LLM prompts. Ingestion, retrieval, candidate extraction, compilation, validation, and projection are deterministic code paths. The visible prompt appears only at the final answer step, and the UI shows that prompt for every mode.
 
 The main portfolio benchmark uses `examples/eval_corpus_v2` and `examples/qa_gold_v2.json`.
 That fixture contains 18 documents, more than 80 chunks, and 24 categorized questions covering
 direct lookup, multi-hop, contradiction, insufficient evidence, negative constraints, version
 conflicts, security, and observability.
+
+The Spanish benchmark mirrors the same structure with `examples/eval_corpus_v2_es` and
+`examples/qa_gold_v2_es.json`. The deterministic compiler includes Spanish modal-pattern
+support for requirements such as `debe`, `deben`, `no debe`, and `tiene que`.
 
 ## Non-Degradation Rules
 

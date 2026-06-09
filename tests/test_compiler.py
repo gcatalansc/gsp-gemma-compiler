@@ -100,6 +100,26 @@ def test_compile_evidence_surfaces_basic_contradictions() -> None:
     assert_upstream_valid("compilation.bundle", compilation)
 
 
+def test_compile_evidence_supports_spanish_modal_requirements() -> None:
+    result = compile_evidence(
+        evidence_bundle(
+            [
+                "La validación de contratos debe pasar antes del benchmark.",
+                "El repositorio no debe implementar ejecución de trading MT5 en el MVP.",
+            ]
+        )
+    )
+
+    compilation = result["compilation_bundle"]
+    assert len(compilation["frames"]) == 2
+    assert {frame["polarity"] for frame in compilation["frames"]} == {
+        "positive",
+        "negative",
+    }
+    assert all(frame["provenance"]["support"] for frame in compilation["frames"])
+    assert_upstream_valid("compilation.bundle", compilation)
+
+
 def test_compile_cli_writes_all_phase_3_reports() -> None:
     runner.invoke(app, ["ingest", str(PROJECT_ROOT / "examples" / "corpus")])
     runner.invoke(

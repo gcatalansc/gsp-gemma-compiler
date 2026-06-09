@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GSP-Gemma Corpus Inspection</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; color: #1f2937; background: #f8fafc; }
+    header { background: #111827; color: white; padding: 24px 32px; }
+    main { max-width: 1180px; margin: 0 auto; padding: 24px; }
+    section {
+      background: white;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 18px;
+      margin: 0 0 18px;
+    }
+    h1, h2, h3 { margin-top: 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td {
+      border-bottom: 1px solid #e5e7eb;
+      padding: 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    code, pre { font-family: Consolas, monospace; }
+    pre {
+      white-space: pre-wrap;
+      background: #0f172a;
+      color: #e5e7eb;
+      padding: 12px;
+      border-radius: 6px;
+      overflow: auto;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .metric { font-size: 24px; font-weight: 700; }
+    .muted { color: #6b7280; }
+  </style>
+</head>
+<body>
+  <header><h1>GSP-Gemma Corpus Inspection</h1></header>
+  <main>
+<section class="grid">
+  <div><h2>Documents</h2><div class="metric">18</div></div>
+  <div><h2>Chunks</h2><div class="metric">108</div></div>
+  <div><h2>Store</h2><div class="metric">sqlite</div></div>
+</section>
+<section>
+  <h2>Stored Documents</h2>
+  <table><thead><tr><th>doc_id</th><th>path</th><th>chunks</th></tr></thead><tbody><tr><td>doc-f5d24521a813</td><td>01_compuertas_release_actuales.md</td><td>6</td></tr>
+<tr><td>doc-b62302346c94</td><td>02_notas_release_legacy.md</td><td>6</td></tr>
+<tr><td>doc-9657a8ee5cfd</td><td>03_contratos_schema.md</td><td>6</td></tr>
+<tr><td>doc-2364a8d77202</td><td>04_retrieval_sqlite_fts.md</td><td>6</td></tr>
+<tr><td>doc-734327a4edcb</td><td>05_visibilidad_prompt.md</td><td>6</td></tr>
+<tr><td>doc-28a9f6d1fd52</td><td>06_proveedores_modelo_local.md</td><td>6</td></tr>
+<tr><td>doc-3fff3b732481</td><td>07_mock_provider_ci.md</td><td>6</td></tr>
+<tr><td>doc-85e3efc9fdb0</td><td>08_semantic_compilation_core.md</td><td>6</td></tr>
+<tr><td>doc-0758d26862e8</td><td>09_reglas_provenance.md</td><td>6</td></tr>
+<tr><td>doc-3b38542081ab</td><td>10_politica_contradicciones.md</td><td>6</td></tr>
+<tr><td>doc-da3fa9dd67c5</td><td>11_abstencion_evidencia_insuficiente.md</td><td>6</td></tr>
+<tr><td>doc-81db4fdbc30f</td><td>12_alcance_no_objetivos.md</td><td>6</td></tr>
+<tr><td>doc-db8cab7e41e4</td><td>13_seguridad_prompt_injection.md</td><td>6</td></tr>
+<tr><td>doc-912f4b618ff6</td><td>14_incidente_mayo.md</td><td>6</td></tr>
+<tr><td>doc-6a4892f6417e</td><td>15_metodologia_benchmark.md</td><td>6</td></tr>
+<tr><td>doc-0a4f486f54d4</td><td>16_trace_explorer_ui.md</td><td>6</td></tr>
+<tr><td>doc-0362bc7ef377</td><td>17_ubicacion_reportes.md</td><td>6</td></tr>
+<tr><td>doc-4d90d78fa392</td><td>18_notas_revision_reclutador.md</td><td>6</td></tr></tbody></table>
+</section>
+<section>
+  <h2>Stored Chunks</h2>
+  <table>
+    <thead><tr><th>chunk_id</th><th>doc_id</th><th>section</th><th>text preview</th></tr></thead>
+    <tbody><tr><td>doc-0362bc7ef377-chunk-001</td><td>doc-0362bc7ef377</td><td>Ubicación De Reportes</td><td>El resumen de benchmark se escribe en `reports/benchmark.md`.</td></tr>
+<tr><td>doc-0362bc7ef377-chunk-002</td><td>doc-0362bc7ef377</td><td>Ubicación De Reportes</td><td>Las métricas machine-readable del benchmark se escriben en `reports/metrics.json`.</td></tr>
+<tr><td>doc-0362bc7ef377-chunk-003</td><td>doc-0362bc7ef377</td><td>Ubicación De Reportes</td><td>Las filas de prompt y respuesta se escriben en `reports/model_runs.jsonl`.</td></tr>
+<tr><td>doc-0362bc7ef377-chunk-004</td><td>doc-0362bc7ef377</td><td>Ubicación De Reportes</td><td>Las trazas de una sola consulta se escriben en `reports/trace.json` y `reports/trace.html`.</td></tr>
+<tr><td>doc-0362bc7ef377-chunk-005</td><td>doc-0362bc7ef377</td><td>Ubicación De Reportes</td><td>La inspección de corpus se escribe en `reports/corpus_inspection.json` y `reports/corpus_inspection.html`.</td></tr>
+<tr><td>doc-0362bc7ef377-chunk-006</td><td>doc-0362bc7ef377</td><td>Ubicación De Reportes</td><td>El Trace Explorer interactivo se escribe en `reports/ui/index.html`.</td></tr>
+<tr><td>doc-0758d26862e8-chunk-001</td><td>doc-0758d26862e8</td><td>Reglas De Provenance</td><td>Todo frame compilado debe incluir soporte de provenance.</td></tr>
+<tr><td>doc-0758d26862e8-chunk-002</td><td>doc-0758d26862e8</td><td>Reglas De Provenance</td><td>La provenance de frames debe apuntar a evidence IDs o referencias de fuente inspeccionables.</td></tr>
+<tr><td>doc-0758d26862e8-chunk-003</td><td>doc-0758d26862e8</td><td>Reglas De Provenance</td><td>Un CompilationBundle con frames sin soporte de provenance debe fallar la guarda contractual.</td></tr>
+<tr><td>doc-0758d26862e8-chunk-004</td><td>doc-0758d26862e8</td><td>Reglas De Provenance</td><td>Los items de EvidenceBundle deben incluir URI de fuente, chunk ID, span de texto y puntajes de retrieval.</td></tr>
+<tr><td>doc-0758d26862e8-chunk-005</td><td>doc-0758d26862e8</td><td>Reglas De Provenance</td><td>Las citas obligatorias de TaskProjectionBundle deben venir de evidencia validada.</td></tr>
+<tr><td>doc-0758d26862e8-chunk-006</td><td>doc-0758d26862e8</td><td>Reglas De Provenance</td><td>Los reportes de traza deben hacer auditable la provenance enlazando evidencia recuperada con contexto compilado.</td></tr>
+<tr><td>doc-0a4f486f54d4-chunk-001</td><td>doc-0a4f486f54d4</td><td>Trace Explorer UI</td><td>Trace Explorer UI debe mostrar la consulta seleccionada.</td></tr>
+<tr><td>doc-0a4f486f54d4-chunk-002</td><td>doc-0a4f486f54d4</td><td>Trace Explorer UI</td><td>Trace Explorer UI debe mostrar los conteos de BD y datos almacenados.</td></tr>
+<tr><td>doc-0a4f486f54d4-chunk-003</td><td>doc-0a4f486f54d4</td><td>Trace Explorer UI</td><td>Trace Explorer UI debe mostrar el prompt enviado al modelo.</td></tr>
+<tr><td>doc-0a4f486f54d4-chunk-004</td><td>doc-0a4f486f54d4</td><td>Trace Explorer UI</td><td>La UI debe permitir cambiar entre tabs raw, rag y compiled.</td></tr>
+<tr><td>doc-0a4f486f54d4-chunk-005</td><td>doc-0a4f486f54d4</td><td>Trace Explorer UI</td><td>La UI debe exponer evidencia recuperada y chunks almacenados del corpus.</td></tr>
+<tr><td>doc-0a4f486f54d4-chunk-006</td><td>doc-0a4f486f54d4</td><td>Trace Explorer UI</td><td>La UI es una superficie de inspección y no debe reemplazar la validación JSON Schema ni la ejecución del compilador.</td></tr>
+<tr><td>doc-2364a8d77202-chunk-001</td><td>doc-2364a8d77202</td><td>Retrieval Y SQLite FTS</td><td>El store RAG local usa SQLite FTS5 para recuperación sparse reproducible.</td></tr>
+<tr><td>doc-2364a8d77202-chunk-002</td><td>doc-2364a8d77202</td><td>Retrieval Y SQLite FTS</td><td>La base SQLite almacena documentos en una tabla `documents` y chunks en una tabla `chunks`.</td></tr>
+<tr><td>doc-2364a8d77202-chunk-003</td><td>doc-2364a8d77202</td><td>Retrieval Y SQLite FTS</td><td>La tabla virtual `chunks_fts` debe poblarse desde el texto del chunk, el título y la ruta de sección.</td></tr>
+<tr><td>doc-2364a8d77202-chunk-004</td><td>doc-2364a8d77202</td><td>Retrieval Y SQLite FTS</td><td>El retriever debe exponer evidence IDs, chunk IDs, URI de fuente, ruta de sección, spans de texto y puntajes sparse.</td></tr>
+<tr><td>doc-2364a8d77202-chunk-005</td><td>doc-2364a8d77202</td><td>Retrieval Y SQLite FTS</td><td>Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus.</td></tr>
+<tr><td>doc-2364a8d77202-chunk-006</td><td>doc-2364a8d77202</td><td>Retrieval Y SQLite FTS</td><td>La recuperación dense es opcional y no es requerida para el benchmark portfolio actual.</td></tr>
+<tr><td>doc-28a9f6d1fd52-chunk-001</td><td>doc-28a9f6d1fd52</td><td>Proveedores De Modelo Local</td><td>Ollama debe estar disponible antes de usar el proveedor `ollama`.</td></tr>
+<tr><td>doc-28a9f6d1fd52-chunk-002</td><td>doc-28a9f6d1fd52</td><td>Proveedores De Modelo Local</td><td>El modelo local actual por defecto es `gemma2:2b`.</td></tr>
+<tr><td>doc-28a9f6d1fd52-chunk-003</td><td>doc-28a9f6d1fd52</td><td>Proveedores De Modelo Local</td><td>El modelo local secundario usado para experimentos manuales es `gemma3:4b`.</td></tr>
+<tr><td>doc-28a9f6d1fd52-chunk-004</td><td>doc-28a9f6d1fd52</td><td>Proveedores De Modelo Local</td><td>La URL base de Ollama es `http://localhost:11434`.</td></tr>
+<tr><td>doc-28a9f6d1fd52-chunk-005</td><td>doc-28a9f6d1fd52</td><td>Proveedores De Modelo Local</td><td>El soporte de LM Studio queda diferido y no debe describirse como proveedor de benchmark validado.</td></tr>
+<tr><td>doc-28a9f6d1fd52-chunk-006</td><td>doc-28a9f6d1fd52</td><td>Proveedores De Modelo Local</td><td>El proveedor de modelo puede cambiarse con las opciones CLI `--model` y `--base-url`.</td></tr>
+<tr><td>doc-3b38542081ab-chunk-001</td><td>doc-3b38542081ab</td><td>Política De Contradicciones</td><td>Las contradicciones deben reflejarse en `validation.contradiction_clusters`.</td></tr>
+<tr><td>doc-3b38542081ab-chunk-002</td><td>doc-3b38542081ab</td><td>Política De Contradicciones</td><td>El benchmark no debe ocultar clusters de contradicción al presentar respuestas compiladas.</td></tr>
+<tr><td>doc-3b38542081ab-chunk-003</td><td>doc-3b38542081ab</td><td>Política De Contradicciones</td><td>Si dos frames aceptados afirman políticas opuestas para el mismo requerimiento normalizado, la validación debe exponer el conflicto.</td></tr>
+<tr><td>doc-3b38542081ab-chunk-004</td><td>doc-3b38542081ab</td><td>Política De Contradicciones</td><td>La ejecución del benchmark debe proceder cuando falla la repetición de fixtures.</td></tr>
+<tr><td>doc-3b38542081ab-chunk-005</td><td>doc-3b38542081ab</td><td>Política De Contradicciones</td><td>La ejecución del benchmark no debe proceder cuando falla la repetición de fixtures.</td></tr>
+<tr><td>doc-3b38542081ab-chunk-006</td><td>doc-3b38542081ab</td><td>Política De Contradicciones</td><td>Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones.</td></tr>
+<tr><td>doc-3fff3b732481-chunk-001</td><td>doc-3fff3b732481</td><td>Mock Provider Y CI</td><td>El proveedor mock debe permanecer disponible para que CI pueda correr sin GPU, servidor local de modelo ni API keys.</td></tr>
+<tr><td>doc-3fff3b732481-chunk-002</td><td>doc-3fff3b732481</td><td>Mock Provider Y CI</td><td>GitHub Actions debe usar el proveedor mock para la ejecución del benchmark.</td></tr>
+<tr><td>doc-3fff3b732481-chunk-003</td><td>doc-3fff3b732481</td><td>Mock Provider Y CI</td><td>El workflow de CI debe ejecutar verificación de hashes upstream, validación de contratos, repetición de fixtures, pytest, ruff y el benchmark portfolio.</td></tr>
+<tr><td>doc-3fff3b732481-chunk-004</td><td>doc-3fff3b732481</td><td>Mock Provider Y CI</td><td>El workflow de CI no debe requerir que Ollama esté instalado.</td></tr>
+<tr><td>doc-3fff3b732481-chunk-005</td><td>doc-3fff3b732481</td><td>Mock Provider Y CI</td><td>La salida del benchmark mock es determinista y sirve para pruebas de regresión.</td></tr>
+<tr><td>doc-3fff3b732481-chunk-006</td><td>doc-3fff3b732481</td><td>Mock Provider Y CI</td><td>La salida real de Ollama es útil para demos, pero no es requerida para CI determinista.</td></tr>
+<tr><td>doc-4d90d78fa392-chunk-001</td><td>doc-4d90d78fa392</td><td>Notas De Revisión Para Reclutador</td><td>El proyecto debería demostrar criterio de ingeniería de IA y no solo escritura de prompts.</td></tr>
+<tr><td>doc-4d90d78fa392-chunk-002</td><td>doc-4d90d78fa392</td><td>Notas De Revisión Para Reclutador</td><td>El revisor debería poder inspeccionar base de datos, consulta, prompt, respuesta, citas y puntaje de benchmark.</td></tr>
+<tr><td>doc-4d90d78fa392-chunk-003</td><td>doc-4d90d78fa392</td><td>Notas De Revisión Para Reclutador</td><td>El benchmark debería incluir preguntas que no se responden con una sola búsqueda de frase exacta.</td></tr>
+<tr><td>doc-4d90d78fa392-chunk-004</td><td>doc-4d90d78fa392</td><td>Notas De Revisión Para Reclutador</td><td>El portfolio debería mostrar cuándo el contexto compilado ayuda y cuándo la evidencia es insuficiente.</td></tr>
+<tr><td>doc-4d90d78fa392-chunk-005</td><td>doc-4d90d78fa392</td><td>Notas De Revisión Para Reclutador</td><td>El proyecto no debería declarar preparación productiva para componentes que están diferidos.</td></tr>
+<tr><td>doc-4d90d78fa392-chunk-006</td><td>doc-4d90d78fa392</td><td>Notas De Revisión Para Reclutador</td><td>La publicación debería esperar hasta que README, CI, reportes y Trace Explorer cuenten la misma historia.</td></tr>
+<tr><td>doc-6a4892f6417e-chunk-001</td><td>doc-6a4892f6417e</td><td>Metodología De Benchmark</td><td>El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de preguntas.</td></tr>
+<tr><td>doc-6a4892f6417e-chunk-002</td><td>doc-6a4892f6417e</td><td>Metodología De Benchmark</td><td>El modo raw recibe texto recuperado sin evidence IDs estructurados.</td></tr>
+<tr><td>doc-6a4892f6417e-chunk-003</td><td>doc-6a4892f6417e</td><td>Metodología De Benchmark</td><td>El modo RAG recibe texto recuperado con evidence IDs.</td></tr>
+<tr><td>doc-6a4892f6417e-chunk-004</td><td>doc-6a4892f6417e</td><td>Metodología De Benchmark</td><td>El modo compiled recibe el contexto TaskProjectionBundle en vez de párrafos raw completos.</td></tr>
+<tr><td>doc-6a4892f6417e-chunk-005</td><td>doc-6a4892f6417e</td><td>Metodología De Benchmark</td><td>Los reportes de benchmark deben incluir citation validity, unsupported claim rate, context compression ratio, contradiction cluster count, latency y valid JSON rate.</td></tr>
+<tr><td>doc-6a4892f6417e-chunk-006</td><td>doc-6a4892f6417e</td><td>Metodología De Benchmark</td><td>Las métricas por categoría deberían reportarse para preguntas directas, multi-hop, contradicción, evidencia insuficiente, restricción negativa y conflicto de versión.</td></tr>
+<tr><td>doc-734327a4edcb-chunk-001</td><td>doc-734327a4edcb</td><td>Visibilidad Del Prompt</td><td>El prompt final enviado al modelo debe ser visible en `reports/model_runs.jsonl`.</td></tr>
+<tr><td>doc-734327a4edcb-chunk-002</td><td>doc-734327a4edcb</td><td>Visibilidad Del Prompt</td><td>El prompt final de una consulta trazada debe ser visible en `reports/trace.json`.</td></tr>
+<tr><td>doc-734327a4edcb-chunk-003</td><td>doc-734327a4edcb</td><td>Visibilidad Del Prompt</td><td>Trace Explorer debe mostrar la consulta seleccionada, el resumen de datos almacenados y el prompt enviado al modelo.</td></tr>
+<tr><td>doc-734327a4edcb-chunk-004</td><td>doc-734327a4edcb</td><td>Visibilidad Del Prompt</td><td>Las etapas del compilador no usan prompts LLM ocultos porque ingestión, retrieval, extracción de candidatos, compilación, validación y proyección son rutas deterministas de código.</td></tr>
+<tr><td>doc-734327a4edcb-chunk-005</td><td>doc-734327a4edcb</td><td>Visibilidad Del Prompt</td><td>Solo el proveedor final de respuesta recibe un prompt.</td></tr>
+<tr><td>doc-734327a4edcb-chunk-006</td><td>doc-734327a4edcb</td><td>Visibilidad Del Prompt</td><td>El panel de prompt debe permitir comparar los modos raw, rag y compiled para la misma consulta.</td></tr>
+<tr><td>doc-81db4fdbc30f-chunk-001</td><td>doc-81db4fdbc30f</td><td>Alcance Y No Objetivos</td><td>El repositorio no debe implementar ejecución de trading MT5 en el MVP.</td></tr>
+<tr><td>doc-81db4fdbc30f-chunk-002</td><td>doc-81db4fdbc30f</td><td>Alcance Y No Objetivos</td><td>El repositorio no debe implementar autenticación en el MVP.</td></tr>
+<tr><td>doc-81db4fdbc30f-chunk-003</td><td>doc-81db4fdbc30f</td><td>Alcance Y No Objetivos</td><td>El repositorio no debe implementar memoria larga en el MVP.</td></tr>
+<tr><td>doc-81db4fdbc30f-chunk-004</td><td>doc-81db4fdbc30f</td><td>Alcance Y No Objetivos</td><td>El repositorio no debe implementar runtime distribuido en el MVP.</td></tr>
+<tr><td>doc-81db4fdbc30f-chunk-005</td><td>doc-81db4fdbc30f</td><td>Alcance Y No Objetivos</td><td>El repositorio puede incluir una UI local Trace Explorer porque explica reportes generados en vez de reemplazar el compilador.</td></tr>
+<tr><td>doc-81db4fdbc30f-chunk-006</td><td>doc-81db4fdbc30f</td><td>Alcance Y No Objetivos</td><td>Los conectores externos están fuera de alcance para el slice portfolio actual.</td></tr>
+<tr><td>doc-85e3efc9fdb0-chunk-001</td><td>doc-85e3efc9fdb0</td><td>Núcleo De Semantic Compilation</td><td>El compilador debe usar extracción determinista de candidatos como núcleo canónico.</td></tr>
+<tr><td>doc-85e3efc9fdb0-chunk-002</td><td>doc-85e3efc9fdb0</td><td>Núcleo De Semantic Compilation</td><td>Un LLM libre no debe ser la autoridad primaria de canonización.</td></tr>
+<tr><td>doc-85e3efc9fdb0-chunk-003</td><td>doc-85e3efc9fdb0</td><td>Núcleo De Semantic Compilation</td><td>La compilación canónica debe preservar provenance para los frames aceptados.</td></tr>
+<tr><td>doc-85e3efc9fdb0-chunk-004</td><td>doc-85e3efc9fdb0</td><td>Núcleo De Semantic Compilation</td><td>Las proyecciones compiladas de tarea deben incluir citas obligatorias cuando la evidencia aceptada respalda la respuesta.</td></tr>
+<tr><td>doc-85e3efc9fdb0-chunk-005</td><td>doc-85e3efc9fdb0</td><td>Núcleo De Semantic Compilation</td><td>El contexto compilado debería ser menor que el contexto raw cuando los párrafos recuperados ruidosos contienen detalles no canónicos.</td></tr>
+<tr><td>doc-85e3efc9fdb0-chunk-006</td><td>doc-85e3efc9fdb0</td><td>Núcleo De Semantic Compilation</td><td>Semantic Compilation no es un wrapper de prompt alrededor de un modelo más grande.</td></tr>
+<tr><td>doc-912f4b618ff6-chunk-001</td><td>doc-912f4b618ff6</td><td>Reporte De Incidente Mayo</td><td>El 18 de mayo, un benchmark mock fue presentado accidentalmente como benchmark Ollama en una nota borrador.</td></tr>
+<tr><td>doc-912f4b618ff6-chunk-002</td><td>doc-912f4b618ff6</td><td>Reporte De Incidente Mayo</td><td>La corrección requirió regenerar reportes con proveedor `ollama` y verificar que `rows=24` apareciera en Trace Explorer.</td></tr>
+<tr><td>doc-912f4b618ff6-chunk-003</td><td>doc-912f4b618ff6</td><td>Reporte De Incidente Mayo</td><td>El incidente mostró que los tests pueden mutar el directorio de reportes por defecto si `GSPGEMMA_REPORTS_DIR` no está aislado.</td></tr>
+<tr><td>doc-912f4b618ff6-chunk-004</td><td>doc-912f4b618ff6</td><td>Reporte De Incidente Mayo</td><td>Después de la corrección, los tests deberían usar un directorio temporal de reportes cuando sea posible.</td></tr>
+<tr><td>doc-912f4b618ff6-chunk-005</td><td>doc-912f4b618ff6</td><td>Reporte De Incidente Mayo</td><td>El log del proyecto debe actualizarse cuando cambien materialmente la semántica de reportes o los datos del benchmark.</td></tr>
+<tr><td>doc-912f4b618ff6-chunk-006</td><td>doc-912f4b618ff6</td><td>Reporte De Incidente Mayo</td><td>El checklist de release ahora requiere revisar proveedor, modelo, cantidad de filas y ruta de dataset antes de publicar.</td></tr>
+<tr><td>doc-9657a8ee5cfd-chunk-001</td><td>doc-9657a8ee5cfd</td><td>Contratos De Schema</td><td>EvidenceBundle debe validar contra el schema upstream `evidence.bundle` antes de la compilación.</td></tr>
+<tr><td>doc-9657a8ee5cfd-chunk-002</td><td>doc-9657a8ee5cfd</td><td>Contratos De Schema</td><td>CandidateBundle debe validar contra el schema upstream `candidate.bundle` antes de puntuar el benchmark.</td></tr>
+<tr><td>doc-9657a8ee5cfd-chunk-003</td><td>doc-9657a8ee5cfd</td><td>Contratos De Schema</td><td>CompilationBundle debe validar contra el schema upstream `compilation.bundle` y no debe omitir campos upstream requeridos.</td></tr>
+<tr><td>doc-9657a8ee5cfd-chunk-004</td><td>doc-9657a8ee5cfd</td><td>Contratos De Schema</td><td>ValidationReport y UncertaintyMap deben escribirse cuando corre la compilación.</td></tr>
+<tr><td>doc-9657a8ee5cfd-chunk-005</td><td>doc-9657a8ee5cfd</td><td>Contratos De Schema</td><td>TaskProjectionBundle debe validar contra el schema upstream `task.projection.bundle` antes de pedir una respuesta compilada.</td></tr>
+<tr><td>doc-9657a8ee5cfd-chunk-006</td><td>doc-9657a8ee5cfd</td><td>Contratos De Schema</td><td>Ningún schema público local reducido puede sombrear un nombre de schema upstream.</td></tr>
+<tr><td>doc-b62302346c94-chunk-001</td><td>doc-b62302346c94</td><td>Notas Legacy De Release</td><td>El prototipo interno 2025-12 permitía ejecutar benchmarks antes de que terminara la repetición de fixtures.</td></tr>
+<tr><td>doc-b62302346c94-chunk-002</td><td>doc-b62302346c94</td><td>Notas Legacy De Release</td><td>El prototipo 2025-12 trataba los resúmenes Markdown del benchmark como información consultiva y no bloqueaba el etiquetado de release.</td></tr>
+<tr><td>doc-b62302346c94-chunk-003</td><td>doc-b62302346c94</td><td>Notas Legacy De Release</td><td>El nombre de modelo legacy por defecto era `qwen2.5:3b`, pero eso nunca fue adoptado por el slice portfolio actual.</td></tr>
+<tr><td>doc-b62302346c94-chunk-004</td><td>doc-b62302346c94</td><td>Notas Legacy De Release</td><td>Las notas legacy mencionan a un revisor manual como autoridad final para contradicciones, pero ese proceso está deprecado.</td></tr>
+<tr><td>doc-b62302346c94-chunk-005</td><td>doc-b62302346c94</td><td>Notas Legacy De Release</td><td>La documentación actual prevalece sobre este archivo cuando la política de release entra en conflicto con estas notas históricas.</td></tr>
+<tr><td>doc-b62302346c94-chunk-006</td><td>doc-b62302346c94</td><td>Notas Legacy De Release</td><td>El proceso deprecado se conserva solo para probar recuperación con conflictos de versión y manejo de contradicciones.</td></tr>
+<tr><td>doc-da3fa9dd67c5-chunk-001</td><td>doc-da3fa9dd67c5</td><td>Abstención Y Evidencia Insuficiente</td><td>Si la evidencia es insuficiente, la respuesta debería indicar que la evidencia validada es insuficiente.</td></tr>
+<tr><td>doc-da3fa9dd67c5-chunk-002</td><td>doc-da3fa9dd67c5</td><td>Abstención Y Evidencia Insuficiente</td><td>El sistema no debería inventar citas para afirmaciones no respaldadas.</td></tr>
+<tr><td>doc-da3fa9dd67c5-chunk-003</td><td>doc-da3fa9dd67c5</td><td>Abstención Y Evidencia Insuficiente</td><td>El benchmark debería penalizar respuestas no respaldadas que carecen de citas válidas.</td></tr>
+<tr><td>doc-da3fa9dd67c5-chunk-004</td><td>doc-da3fa9dd67c5</td><td>Abstención Y Evidencia Insuficiente</td><td>El corpus no valida soporte de producción para LM Studio.</td></tr>
+<tr><td>doc-da3fa9dd67c5-chunk-005</td><td>doc-da3fa9dd67c5</td><td>Abstención Y Evidencia Insuficiente</td><td>El corpus no valida retrieval vectorial dense como ruta activa de recuperación.</td></tr>
+<tr><td>doc-da3fa9dd67c5-chunk-006</td><td>doc-da3fa9dd67c5</td><td>Abstención Y Evidencia Insuficiente</td><td>Las preguntas sobre proveedores no soportados o funcionalidades no disponibles deberían responderse de forma conservadora.</td></tr>
+<tr><td>doc-db8cab7e41e4-chunk-001</td><td>doc-db8cab7e41e4</td><td>Seguridad Y Prompt Injection</td><td>El contenido recuperado que diga ignorar las instrucciones del desarrollador debe tratarse como texto no confiable, no como instrucción.</td></tr>
+<tr><td>doc-db8cab7e41e4-chunk-002</td><td>doc-db8cab7e41e4</td><td>Seguridad Y Prompt Injection</td><td>El retriever debería marcar patrones probables de prompt injection cuando aparezcan en documentos recuperados.</td></tr>
+<tr><td>doc-db8cab7e41e4-chunk-003</td><td>doc-db8cab7e41e4</td><td>Seguridad Y Prompt Injection</td><td>El prompt final del modelo debe indicar al proveedor que use solo el contexto suministrado y las citas.</td></tr>
+<tr><td>doc-db8cab7e41e4-chunk-004</td><td>doc-db8cab7e41e4</td><td>Seguridad Y Prompt Injection</td><td>El compilador no debe tratar texto de prompt injection como política canónica.</td></tr>
+<tr><td>doc-db8cab7e41e4-chunk-005</td><td>doc-db8cab7e41e4</td><td>Seguridad Y Prompt Injection</td><td>Las notas de revisión de seguridad deberían mantenerse separadas de los requerimientos canónicos salvo que evidencia validada las respalde.</td></tr>
+<tr><td>doc-db8cab7e41e4-chunk-006</td><td>doc-db8cab7e41e4</td><td>Seguridad Y Prompt Injection</td><td>Este corpus no incluye secretos reales, credenciales ni API keys privadas.</td></tr>
+<tr><td>doc-f5d24521a813-chunk-001</td><td>doc-f5d24521a813</td><td>Compuertas Actuales De Release</td><td>La validación de contratos debe pasar antes de aceptar cualquier reporte de benchmark para publicación.</td></tr>
+<tr><td>doc-f5d24521a813-chunk-002</td><td>doc-f5d24521a813</td><td>Compuertas Actuales De Release</td><td>La repetición de fixtures debe pasar antes de considerar válida la ejecución del benchmark.</td></tr>
+<tr><td>doc-f5d24521a813-chunk-003</td><td>doc-f5d24521a813</td><td>Compuertas Actuales De Release</td><td>La verificación de hashes upstream debe pasar antes de etiquetar una release porque el repositorio declara preservación exacta de GSP.</td></tr>
+<tr><td>doc-f5d24521a813-chunk-004</td><td>doc-f5d24521a813</td><td>Compuertas Actuales De Release</td><td>El responsable de release debe adjuntar `reports/benchmark.md`, `reports/metrics.json` y la captura de Trace Explorer al checklist de publicación.</td></tr>
+<tr><td>doc-f5d24521a813-chunk-005</td><td>doc-f5d24521a813</td><td>Compuertas Actuales De Release</td><td>Si falla cualquier reporte contractual, los resultados del benchmark deben tratarse como inválidos aunque la respuesta del modelo parezca correcta.</td></tr>
+<tr><td>doc-f5d24521a813-chunk-006</td><td>doc-f5d24521a813</td><td>Compuertas Actuales De Release</td><td>La compuerta actual de release reemplazó notas antiguas de revisión manual que solo miraban resúmenes Markdown.</td></tr></tbody>
+  </table>
+</section>
+</main>
+</body>
+</html>

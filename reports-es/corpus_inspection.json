@@ -1,0 +1,1669 @@
+{
+  "chunk_count": 108,
+  "chunks": [
+    {
+      "chunk_id": "doc-0362bc7ef377-chunk-001",
+      "doc_id": "doc-0362bc7ef377",
+      "modality": "text",
+      "section_path": [
+        "Ubicaci\u00f3n De Reportes"
+      ],
+      "section_path_json": "[\"Ubicaci\\u00f3n De Reportes\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/17_ubicacion_reportes.md",
+      "span_end": 87,
+      "span_start": 25,
+      "text": "El resumen de benchmark se escribe en `reports/benchmark.md`.",
+      "title": "Ubicaci\u00f3n De Reportes"
+    },
+    {
+      "chunk_id": "doc-0362bc7ef377-chunk-002",
+      "doc_id": "doc-0362bc7ef377",
+      "modality": "text",
+      "section_path": [
+        "Ubicaci\u00f3n De Reportes"
+      ],
+      "section_path_json": "[\"Ubicaci\\u00f3n De Reportes\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/17_ubicacion_reportes.md",
+      "span_end": 171,
+      "span_start": 88,
+      "text": "Las m\u00e9tricas machine-readable del benchmark se escriben en `reports/metrics.json`.",
+      "title": "Ubicaci\u00f3n De Reportes"
+    },
+    {
+      "chunk_id": "doc-0362bc7ef377-chunk-003",
+      "doc_id": "doc-0362bc7ef377",
+      "modality": "text",
+      "section_path": [
+        "Ubicaci\u00f3n De Reportes"
+      ],
+      "section_path_json": "[\"Ubicaci\\u00f3n De Reportes\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/17_ubicacion_reportes.md",
+      "span_end": 247,
+      "span_start": 172,
+      "text": "Las filas de prompt y respuesta se escriben en `reports/model_runs.jsonl`.",
+      "title": "Ubicaci\u00f3n De Reportes"
+    },
+    {
+      "chunk_id": "doc-0362bc7ef377-chunk-004",
+      "doc_id": "doc-0362bc7ef377",
+      "modality": "text",
+      "section_path": [
+        "Ubicaci\u00f3n De Reportes"
+      ],
+      "section_path_json": "[\"Ubicaci\\u00f3n De Reportes\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/17_ubicacion_reportes.md",
+      "span_end": 340,
+      "span_start": 248,
+      "text": "Las trazas de una sola consulta se escriben en `reports/trace.json` y `reports/trace.html`.",
+      "title": "Ubicaci\u00f3n De Reportes"
+    },
+    {
+      "chunk_id": "doc-0362bc7ef377-chunk-005",
+      "doc_id": "doc-0362bc7ef377",
+      "modality": "text",
+      "section_path": [
+        "Ubicaci\u00f3n De Reportes"
+      ],
+      "section_path_json": "[\"Ubicaci\\u00f3n De Reportes\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/17_ubicacion_reportes.md",
+      "span_end": 448,
+      "span_start": 341,
+      "text": "La inspecci\u00f3n de corpus se escribe en `reports/corpus_inspection.json` y `reports/corpus_inspection.html`.",
+      "title": "Ubicaci\u00f3n De Reportes"
+    },
+    {
+      "chunk_id": "doc-0362bc7ef377-chunk-006",
+      "doc_id": "doc-0362bc7ef377",
+      "modality": "text",
+      "section_path": [
+        "Ubicaci\u00f3n De Reportes"
+      ],
+      "section_path_json": "[\"Ubicaci\\u00f3n De Reportes\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/17_ubicacion_reportes.md",
+      "span_end": 518,
+      "span_start": 449,
+      "text": "El Trace Explorer interactivo se escribe en `reports/ui/index.html`.",
+      "title": "Ubicaci\u00f3n De Reportes"
+    },
+    {
+      "chunk_id": "doc-0758d26862e8-chunk-001",
+      "doc_id": "doc-0758d26862e8",
+      "modality": "text",
+      "section_path": [
+        "Reglas De Provenance"
+      ],
+      "section_path_json": "[\"Reglas De Provenance\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/09_reglas_provenance.md",
+      "span_end": 81,
+      "span_start": 24,
+      "text": "Todo frame compilado debe incluir soporte de provenance.",
+      "title": "Reglas De Provenance"
+    },
+    {
+      "chunk_id": "doc-0758d26862e8-chunk-002",
+      "doc_id": "doc-0758d26862e8",
+      "modality": "text",
+      "section_path": [
+        "Reglas De Provenance"
+      ],
+      "section_path_json": "[\"Reglas De Provenance\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/09_reglas_provenance.md",
+      "span_end": 175,
+      "span_start": 82,
+      "text": "La provenance de frames debe apuntar a evidence IDs o referencias de fuente inspeccionables.",
+      "title": "Reglas De Provenance"
+    },
+    {
+      "chunk_id": "doc-0758d26862e8-chunk-003",
+      "doc_id": "doc-0758d26862e8",
+      "modality": "text",
+      "section_path": [
+        "Reglas De Provenance"
+      ],
+      "section_path_json": "[\"Reglas De Provenance\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/09_reglas_provenance.md",
+      "span_end": 269,
+      "span_start": 176,
+      "text": "Un CompilationBundle con frames sin soporte de provenance debe fallar la guarda contractual.",
+      "title": "Reglas De Provenance"
+    },
+    {
+      "chunk_id": "doc-0758d26862e8-chunk-004",
+      "doc_id": "doc-0758d26862e8",
+      "modality": "text",
+      "section_path": [
+        "Reglas De Provenance"
+      ],
+      "section_path_json": "[\"Reglas De Provenance\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/09_reglas_provenance.md",
+      "span_end": 376,
+      "span_start": 270,
+      "text": "Los items de EvidenceBundle deben incluir URI de fuente, chunk ID, span de texto y puntajes de retrieval.",
+      "title": "Reglas De Provenance"
+    },
+    {
+      "chunk_id": "doc-0758d26862e8-chunk-005",
+      "doc_id": "doc-0758d26862e8",
+      "modality": "text",
+      "section_path": [
+        "Reglas De Provenance"
+      ],
+      "section_path_json": "[\"Reglas De Provenance\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/09_reglas_provenance.md",
+      "span_end": 459,
+      "span_start": 377,
+      "text": "Las citas obligatorias de TaskProjectionBundle deben venir de evidencia validada.",
+      "title": "Reglas De Provenance"
+    },
+    {
+      "chunk_id": "doc-0758d26862e8-chunk-006",
+      "doc_id": "doc-0758d26862e8",
+      "modality": "text",
+      "section_path": [
+        "Reglas De Provenance"
+      ],
+      "section_path_json": "[\"Reglas De Provenance\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/09_reglas_provenance.md",
+      "span_end": 573,
+      "span_start": 460,
+      "text": "Los reportes de traza deben hacer auditable la provenance enlazando evidencia recuperada con contexto compilado.",
+      "title": "Reglas De Provenance"
+    },
+    {
+      "chunk_id": "doc-0a4f486f54d4-chunk-001",
+      "doc_id": "doc-0a4f486f54d4",
+      "modality": "text",
+      "section_path": [
+        "Trace Explorer UI"
+      ],
+      "section_path_json": "[\"Trace Explorer UI\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/16_trace_explorer_ui.md",
+      "span_end": 78,
+      "span_start": 21,
+      "text": "Trace Explorer UI debe mostrar la consulta seleccionada.",
+      "title": "Trace Explorer UI"
+    },
+    {
+      "chunk_id": "doc-0a4f486f54d4-chunk-002",
+      "doc_id": "doc-0a4f486f54d4",
+      "modality": "text",
+      "section_path": [
+        "Trace Explorer UI"
+      ],
+      "section_path_json": "[\"Trace Explorer UI\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/16_trace_explorer_ui.md",
+      "span_end": 149,
+      "span_start": 79,
+      "text": "Trace Explorer UI debe mostrar los conteos de BD y datos almacenados.",
+      "title": "Trace Explorer UI"
+    },
+    {
+      "chunk_id": "doc-0a4f486f54d4-chunk-003",
+      "doc_id": "doc-0a4f486f54d4",
+      "modality": "text",
+      "section_path": [
+        "Trace Explorer UI"
+      ],
+      "section_path_json": "[\"Trace Explorer UI\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/16_trace_explorer_ui.md",
+      "span_end": 210,
+      "span_start": 150,
+      "text": "Trace Explorer UI debe mostrar el prompt enviado al modelo.",
+      "title": "Trace Explorer UI"
+    },
+    {
+      "chunk_id": "doc-0a4f486f54d4-chunk-004",
+      "doc_id": "doc-0a4f486f54d4",
+      "modality": "text",
+      "section_path": [
+        "Trace Explorer UI"
+      ],
+      "section_path_json": "[\"Trace Explorer UI\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/16_trace_explorer_ui.md",
+      "span_end": 271,
+      "span_start": 211,
+      "text": "La UI debe permitir cambiar entre tabs raw, rag y compiled.",
+      "title": "Trace Explorer UI"
+    },
+    {
+      "chunk_id": "doc-0a4f486f54d4-chunk-005",
+      "doc_id": "doc-0a4f486f54d4",
+      "modality": "text",
+      "section_path": [
+        "Trace Explorer UI"
+      ],
+      "section_path_json": "[\"Trace Explorer UI\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/16_trace_explorer_ui.md",
+      "span_end": 345,
+      "span_start": 272,
+      "text": "La UI debe exponer evidencia recuperada y chunks almacenados del corpus.",
+      "title": "Trace Explorer UI"
+    },
+    {
+      "chunk_id": "doc-0a4f486f54d4-chunk-006",
+      "doc_id": "doc-0a4f486f54d4",
+      "modality": "text",
+      "section_path": [
+        "Trace Explorer UI"
+      ],
+      "section_path_json": "[\"Trace Explorer UI\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/16_trace_explorer_ui.md",
+      "span_end": 463,
+      "span_start": 346,
+      "text": "La UI es una superficie de inspecci\u00f3n y no debe reemplazar la validaci\u00f3n JSON Schema ni la ejecuci\u00f3n del compilador.",
+      "title": "Trace Explorer UI"
+    },
+    {
+      "chunk_id": "doc-2364a8d77202-chunk-001",
+      "doc_id": "doc-2364a8d77202",
+      "modality": "text",
+      "section_path": [
+        "Retrieval Y SQLite FTS"
+      ],
+      "section_path_json": "[\"Retrieval Y SQLite FTS\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/04_retrieval_sqlite_fts.md",
+      "span_end": 100,
+      "span_start": 26,
+      "text": "El store RAG local usa SQLite FTS5 para recuperaci\u00f3n sparse reproducible.",
+      "title": "Retrieval Y SQLite FTS"
+    },
+    {
+      "chunk_id": "doc-2364a8d77202-chunk-002",
+      "doc_id": "doc-2364a8d77202",
+      "modality": "text",
+      "section_path": [
+        "Retrieval Y SQLite FTS"
+      ],
+      "section_path_json": "[\"Retrieval Y SQLite FTS\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/04_retrieval_sqlite_fts.md",
+      "span_end": 193,
+      "span_start": 101,
+      "text": "La base SQLite almacena documentos en una tabla `documents` y chunks en una tabla `chunks`.",
+      "title": "Retrieval Y SQLite FTS"
+    },
+    {
+      "chunk_id": "doc-2364a8d77202-chunk-003",
+      "doc_id": "doc-2364a8d77202",
+      "modality": "text",
+      "section_path": [
+        "Retrieval Y SQLite FTS"
+      ],
+      "section_path_json": "[\"Retrieval Y SQLite FTS\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/04_retrieval_sqlite_fts.md",
+      "span_end": 296,
+      "span_start": 194,
+      "text": "La tabla virtual `chunks_fts` debe poblarse desde el texto del chunk, el t\u00edtulo y la ruta de secci\u00f3n.",
+      "title": "Retrieval Y SQLite FTS"
+    },
+    {
+      "chunk_id": "doc-2364a8d77202-chunk-004",
+      "doc_id": "doc-2364a8d77202",
+      "modality": "text",
+      "section_path": [
+        "Retrieval Y SQLite FTS"
+      ],
+      "section_path_json": "[\"Retrieval Y SQLite FTS\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/04_retrieval_sqlite_fts.md",
+      "span_end": 414,
+      "span_start": 297,
+      "text": "El retriever debe exponer evidence IDs, chunk IDs, URI de fuente, ruta de secci\u00f3n, spans de texto y puntajes sparse.",
+      "title": "Retrieval Y SQLite FTS"
+    },
+    {
+      "chunk_id": "doc-2364a8d77202-chunk-005",
+      "doc_id": "doc-2364a8d77202",
+      "modality": "text",
+      "section_path": [
+        "Retrieval Y SQLite FTS"
+      ],
+      "section_path_json": "[\"Retrieval Y SQLite FTS\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/04_retrieval_sqlite_fts.md",
+      "span_end": 514,
+      "span_start": 415,
+      "text": "Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus.",
+      "title": "Retrieval Y SQLite FTS"
+    },
+    {
+      "chunk_id": "doc-2364a8d77202-chunk-006",
+      "doc_id": "doc-2364a8d77202",
+      "modality": "text",
+      "section_path": [
+        "Retrieval Y SQLite FTS"
+      ],
+      "section_path_json": "[\"Retrieval Y SQLite FTS\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/04_retrieval_sqlite_fts.md",
+      "span_end": 603,
+      "span_start": 515,
+      "text": "La recuperaci\u00f3n dense es opcional y no es requerida para el benchmark portfolio actual.",
+      "title": "Retrieval Y SQLite FTS"
+    },
+    {
+      "chunk_id": "doc-28a9f6d1fd52-chunk-001",
+      "doc_id": "doc-28a9f6d1fd52",
+      "modality": "text",
+      "section_path": [
+        "Proveedores De Modelo Local"
+      ],
+      "section_path_json": "[\"Proveedores De Modelo Local\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/06_proveedores_modelo_local.md",
+      "span_end": 97,
+      "span_start": 31,
+      "text": "Ollama debe estar disponible antes de usar el proveedor `ollama`.",
+      "title": "Proveedores De Modelo Local"
+    },
+    {
+      "chunk_id": "doc-28a9f6d1fd52-chunk-002",
+      "doc_id": "doc-28a9f6d1fd52",
+      "modality": "text",
+      "section_path": [
+        "Proveedores De Modelo Local"
+      ],
+      "section_path_json": "[\"Proveedores De Modelo Local\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/06_proveedores_modelo_local.md",
+      "span_end": 149,
+      "span_start": 98,
+      "text": "El modelo local actual por defecto es `gemma2:2b`.",
+      "title": "Proveedores De Modelo Local"
+    },
+    {
+      "chunk_id": "doc-28a9f6d1fd52-chunk-003",
+      "doc_id": "doc-28a9f6d1fd52",
+      "modality": "text",
+      "section_path": [
+        "Proveedores De Modelo Local"
+      ],
+      "section_path_json": "[\"Proveedores De Modelo Local\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/06_proveedores_modelo_local.md",
+      "span_end": 226,
+      "span_start": 150,
+      "text": "El modelo local secundario usado para experimentos manuales es `gemma3:4b`.",
+      "title": "Proveedores De Modelo Local"
+    },
+    {
+      "chunk_id": "doc-28a9f6d1fd52-chunk-004",
+      "doc_id": "doc-28a9f6d1fd52",
+      "modality": "text",
+      "section_path": [
+        "Proveedores De Modelo Local"
+      ],
+      "section_path_json": "[\"Proveedores De Modelo Local\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/06_proveedores_modelo_local.md",
+      "span_end": 278,
+      "span_start": 227,
+      "text": "La URL base de Ollama es `http://localhost:11434`.",
+      "title": "Proveedores De Modelo Local"
+    },
+    {
+      "chunk_id": "doc-28a9f6d1fd52-chunk-005",
+      "doc_id": "doc-28a9f6d1fd52",
+      "modality": "text",
+      "section_path": [
+        "Proveedores De Modelo Local"
+      ],
+      "section_path_json": "[\"Proveedores De Modelo Local\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/06_proveedores_modelo_local.md",
+      "span_end": 378,
+      "span_start": 279,
+      "text": "El soporte de LM Studio queda diferido y no debe describirse como proveedor de benchmark validado.",
+      "title": "Proveedores De Modelo Local"
+    },
+    {
+      "chunk_id": "doc-28a9f6d1fd52-chunk-006",
+      "doc_id": "doc-28a9f6d1fd52",
+      "modality": "text",
+      "section_path": [
+        "Proveedores De Modelo Local"
+      ],
+      "section_path_json": "[\"Proveedores De Modelo Local\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/06_proveedores_modelo_local.md",
+      "span_end": 465,
+      "span_start": 379,
+      "text": "El proveedor de modelo puede cambiarse con las opciones CLI `--model` y `--base-url`.",
+      "title": "Proveedores De Modelo Local"
+    },
+    {
+      "chunk_id": "doc-3b38542081ab-chunk-001",
+      "doc_id": "doc-3b38542081ab",
+      "modality": "text",
+      "section_path": [
+        "Pol\u00edtica De Contradicciones"
+      ],
+      "section_path_json": "[\"Pol\\u00edtica De Contradicciones\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/10_politica_contradicciones.md",
+      "span_end": 108,
+      "span_start": 31,
+      "text": "Las contradicciones deben reflejarse en `validation.contradiction_clusters`.",
+      "title": "Pol\u00edtica De Contradicciones"
+    },
+    {
+      "chunk_id": "doc-3b38542081ab-chunk-002",
+      "doc_id": "doc-3b38542081ab",
+      "modality": "text",
+      "section_path": [
+        "Pol\u00edtica De Contradicciones"
+      ],
+      "section_path_json": "[\"Pol\\u00edtica De Contradicciones\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/10_politica_contradicciones.md",
+      "span_end": 200,
+      "span_start": 109,
+      "text": "El benchmark no debe ocultar clusters de contradicci\u00f3n al presentar respuestas compiladas.",
+      "title": "Pol\u00edtica De Contradicciones"
+    },
+    {
+      "chunk_id": "doc-3b38542081ab-chunk-003",
+      "doc_id": "doc-3b38542081ab",
+      "modality": "text",
+      "section_path": [
+        "Pol\u00edtica De Contradicciones"
+      ],
+      "section_path_json": "[\"Pol\\u00edtica De Contradicciones\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/10_politica_contradicciones.md",
+      "span_end": 334,
+      "span_start": 201,
+      "text": "Si dos frames aceptados afirman pol\u00edticas opuestas para el mismo requerimiento normalizado, la validaci\u00f3n debe exponer el conflicto.",
+      "title": "Pol\u00edtica De Contradicciones"
+    },
+    {
+      "chunk_id": "doc-3b38542081ab-chunk-004",
+      "doc_id": "doc-3b38542081ab",
+      "modality": "text",
+      "section_path": [
+        "Pol\u00edtica De Contradicciones"
+      ],
+      "section_path_json": "[\"Pol\\u00edtica De Contradicciones\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/10_politica_contradicciones.md",
+      "span_end": 416,
+      "span_start": 335,
+      "text": "La ejecuci\u00f3n del benchmark debe proceder cuando falla la repetici\u00f3n de fixtures.",
+      "title": "Pol\u00edtica De Contradicciones"
+    },
+    {
+      "chunk_id": "doc-3b38542081ab-chunk-005",
+      "doc_id": "doc-3b38542081ab",
+      "modality": "text",
+      "section_path": [
+        "Pol\u00edtica De Contradicciones"
+      ],
+      "section_path_json": "[\"Pol\\u00edtica De Contradicciones\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/10_politica_contradicciones.md",
+      "span_end": 501,
+      "span_start": 417,
+      "text": "La ejecuci\u00f3n del benchmark no debe proceder cuando falla la repetici\u00f3n de fixtures.",
+      "title": "Pol\u00edtica De Contradicciones"
+    },
+    {
+      "chunk_id": "doc-3b38542081ab-chunk-006",
+      "doc_id": "doc-3b38542081ab",
+      "modality": "text",
+      "section_path": [
+        "Pol\u00edtica De Contradicciones"
+      ],
+      "section_path_json": "[\"Pol\\u00edtica De Contradicciones\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/10_politica_contradicciones.md",
+      "span_end": 643,
+      "span_start": 502,
+      "text": "Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones.",
+      "title": "Pol\u00edtica De Contradicciones"
+    },
+    {
+      "chunk_id": "doc-3fff3b732481-chunk-001",
+      "doc_id": "doc-3fff3b732481",
+      "modality": "text",
+      "section_path": [
+        "Mock Provider Y CI"
+      ],
+      "section_path_json": "[\"Mock Provider Y CI\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/07_mock_provider_ci.md",
+      "span_end": 139,
+      "span_start": 22,
+      "text": "El proveedor mock debe permanecer disponible para que CI pueda correr sin GPU, servidor local de modelo ni API keys.",
+      "title": "Mock Provider Y CI"
+    },
+    {
+      "chunk_id": "doc-3fff3b732481-chunk-002",
+      "doc_id": "doc-3fff3b732481",
+      "modality": "text",
+      "section_path": [
+        "Mock Provider Y CI"
+      ],
+      "section_path_json": "[\"Mock Provider Y CI\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/07_mock_provider_ci.md",
+      "span_end": 216,
+      "span_start": 140,
+      "text": "GitHub Actions debe usar el proveedor mock para la ejecuci\u00f3n del benchmark.",
+      "title": "Mock Provider Y CI"
+    },
+    {
+      "chunk_id": "doc-3fff3b732481-chunk-003",
+      "doc_id": "doc-3fff3b732481",
+      "modality": "text",
+      "section_path": [
+        "Mock Provider Y CI"
+      ],
+      "section_path_json": "[\"Mock Provider Y CI\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/07_mock_provider_ci.md",
+      "span_end": 370,
+      "span_start": 217,
+      "text": "El workflow de CI debe ejecutar verificaci\u00f3n de hashes upstream, validaci\u00f3n de contratos, repetici\u00f3n de fixtures, pytest, ruff y el benchmark portfolio.",
+      "title": "Mock Provider Y CI"
+    },
+    {
+      "chunk_id": "doc-3fff3b732481-chunk-004",
+      "doc_id": "doc-3fff3b732481",
+      "modality": "text",
+      "section_path": [
+        "Mock Provider Y CI"
+      ],
+      "section_path_json": "[\"Mock Provider Y CI\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/07_mock_provider_ci.md",
+      "span_end": 433,
+      "span_start": 371,
+      "text": "El workflow de CI no debe requerir que Ollama est\u00e9 instalado.",
+      "title": "Mock Provider Y CI"
+    },
+    {
+      "chunk_id": "doc-3fff3b732481-chunk-005",
+      "doc_id": "doc-3fff3b732481",
+      "modality": "text",
+      "section_path": [
+        "Mock Provider Y CI"
+      ],
+      "section_path_json": "[\"Mock Provider Y CI\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/07_mock_provider_ci.md",
+      "span_end": 514,
+      "span_start": 434,
+      "text": "La salida del benchmark mock es determinista y sirve para pruebas de regresi\u00f3n.",
+      "title": "Mock Provider Y CI"
+    },
+    {
+      "chunk_id": "doc-3fff3b732481-chunk-006",
+      "doc_id": "doc-3fff3b732481",
+      "modality": "text",
+      "section_path": [
+        "Mock Provider Y CI"
+      ],
+      "section_path_json": "[\"Mock Provider Y CI\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/07_mock_provider_ci.md",
+      "span_end": 603,
+      "span_start": 515,
+      "text": "La salida real de Ollama es \u00fatil para demos, pero no es requerida para CI determinista.",
+      "title": "Mock Provider Y CI"
+    },
+    {
+      "chunk_id": "doc-4d90d78fa392-chunk-001",
+      "doc_id": "doc-4d90d78fa392",
+      "modality": "text",
+      "section_path": [
+        "Notas De Revisi\u00f3n Para Reclutador"
+      ],
+      "section_path_json": "[\"Notas De Revisi\\u00f3n Para Reclutador\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/18_notas_revision_reclutador.md",
+      "span_end": 128,
+      "span_start": 37,
+      "text": "El proyecto deber\u00eda demostrar criterio de ingenier\u00eda de IA y no solo escritura de prompts.",
+      "title": "Notas De Revisi\u00f3n Para Reclutador"
+    },
+    {
+      "chunk_id": "doc-4d90d78fa392-chunk-002",
+      "doc_id": "doc-4d90d78fa392",
+      "modality": "text",
+      "section_path": [
+        "Notas De Revisi\u00f3n Para Reclutador"
+      ],
+      "section_path_json": "[\"Notas De Revisi\\u00f3n Para Reclutador\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/18_notas_revision_reclutador.md",
+      "span_end": 241,
+      "span_start": 129,
+      "text": "El revisor deber\u00eda poder inspeccionar base de datos, consulta, prompt, respuesta, citas y puntaje de benchmark.",
+      "title": "Notas De Revisi\u00f3n Para Reclutador"
+    },
+    {
+      "chunk_id": "doc-4d90d78fa392-chunk-003",
+      "doc_id": "doc-4d90d78fa392",
+      "modality": "text",
+      "section_path": [
+        "Notas De Revisi\u00f3n Para Reclutador"
+      ],
+      "section_path_json": "[\"Notas De Revisi\\u00f3n Para Reclutador\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/18_notas_revision_reclutador.md",
+      "span_end": 340,
+      "span_start": 242,
+      "text": "El benchmark deber\u00eda incluir preguntas que no se responden con una sola b\u00fasqueda de frase exacta.",
+      "title": "Notas De Revisi\u00f3n Para Reclutador"
+    },
+    {
+      "chunk_id": "doc-4d90d78fa392-chunk-004",
+      "doc_id": "doc-4d90d78fa392",
+      "modality": "text",
+      "section_path": [
+        "Notas De Revisi\u00f3n Para Reclutador"
+      ],
+      "section_path_json": "[\"Notas De Revisi\\u00f3n Para Reclutador\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/18_notas_revision_reclutador.md",
+      "span_end": 444,
+      "span_start": 341,
+      "text": "El portfolio deber\u00eda mostrar cu\u00e1ndo el contexto compilado ayuda y cu\u00e1ndo la evidencia es insuficiente.",
+      "title": "Notas De Revisi\u00f3n Para Reclutador"
+    },
+    {
+      "chunk_id": "doc-4d90d78fa392-chunk-005",
+      "doc_id": "doc-4d90d78fa392",
+      "modality": "text",
+      "section_path": [
+        "Notas De Revisi\u00f3n Para Reclutador"
+      ],
+      "section_path_json": "[\"Notas De Revisi\\u00f3n Para Reclutador\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/18_notas_revision_reclutador.md",
+      "span_end": 538,
+      "span_start": 445,
+      "text": "El proyecto no deber\u00eda declarar preparaci\u00f3n productiva para componentes que est\u00e1n diferidos.",
+      "title": "Notas De Revisi\u00f3n Para Reclutador"
+    },
+    {
+      "chunk_id": "doc-4d90d78fa392-chunk-006",
+      "doc_id": "doc-4d90d78fa392",
+      "modality": "text",
+      "section_path": [
+        "Notas De Revisi\u00f3n Para Reclutador"
+      ],
+      "section_path_json": "[\"Notas De Revisi\\u00f3n Para Reclutador\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/18_notas_revision_reclutador.md",
+      "span_end": 645,
+      "span_start": 539,
+      "text": "La publicaci\u00f3n deber\u00eda esperar hasta que README, CI, reportes y Trace Explorer cuenten la misma historia.",
+      "title": "Notas De Revisi\u00f3n Para Reclutador"
+    },
+    {
+      "chunk_id": "doc-6a4892f6417e-chunk-001",
+      "doc_id": "doc-6a4892f6417e",
+      "modality": "text",
+      "section_path": [
+        "Metodolog\u00eda De Benchmark"
+      ],
+      "section_path_json": "[\"Metodolog\\u00eda De Benchmark\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/15_metodologia_benchmark.md",
+      "span_end": 119,
+      "span_start": 28,
+      "text": "El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de preguntas.",
+      "title": "Metodolog\u00eda De Benchmark"
+    },
+    {
+      "chunk_id": "doc-6a4892f6417e-chunk-002",
+      "doc_id": "doc-6a4892f6417e",
+      "modality": "text",
+      "section_path": [
+        "Metodolog\u00eda De Benchmark"
+      ],
+      "section_path_json": "[\"Metodolog\\u00eda De Benchmark\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/15_metodologia_benchmark.md",
+      "span_end": 188,
+      "span_start": 120,
+      "text": "El modo raw recibe texto recuperado sin evidence IDs estructurados.",
+      "title": "Metodolog\u00eda De Benchmark"
+    },
+    {
+      "chunk_id": "doc-6a4892f6417e-chunk-003",
+      "doc_id": "doc-6a4892f6417e",
+      "modality": "text",
+      "section_path": [
+        "Metodolog\u00eda De Benchmark"
+      ],
+      "section_path_json": "[\"Metodolog\\u00eda De Benchmark\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/15_metodologia_benchmark.md",
+      "span_end": 243,
+      "span_start": 189,
+      "text": "El modo RAG recibe texto recuperado con evidence IDs.",
+      "title": "Metodolog\u00eda De Benchmark"
+    },
+    {
+      "chunk_id": "doc-6a4892f6417e-chunk-004",
+      "doc_id": "doc-6a4892f6417e",
+      "modality": "text",
+      "section_path": [
+        "Metodolog\u00eda De Benchmark"
+      ],
+      "section_path_json": "[\"Metodolog\\u00eda De Benchmark\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/15_metodologia_benchmark.md",
+      "span_end": 335,
+      "span_start": 244,
+      "text": "El modo compiled recibe el contexto TaskProjectionBundle en vez de p\u00e1rrafos raw completos.",
+      "title": "Metodolog\u00eda De Benchmark"
+    },
+    {
+      "chunk_id": "doc-6a4892f6417e-chunk-005",
+      "doc_id": "doc-6a4892f6417e",
+      "modality": "text",
+      "section_path": [
+        "Metodolog\u00eda De Benchmark"
+      ],
+      "section_path_json": "[\"Metodolog\\u00eda De Benchmark\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/15_metodologia_benchmark.md",
+      "span_end": 502,
+      "span_start": 336,
+      "text": "Los reportes de benchmark deben incluir citation validity, unsupported claim rate, context compression ratio, contradiction cluster count, latency y valid JSON rate.",
+      "title": "Metodolog\u00eda De Benchmark"
+    },
+    {
+      "chunk_id": "doc-6a4892f6417e-chunk-006",
+      "doc_id": "doc-6a4892f6417e",
+      "modality": "text",
+      "section_path": [
+        "Metodolog\u00eda De Benchmark"
+      ],
+      "section_path_json": "[\"Metodolog\\u00eda De Benchmark\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/15_metodologia_benchmark.md",
+      "span_end": 670,
+      "span_start": 503,
+      "text": "Las m\u00e9tricas por categor\u00eda deber\u00edan reportarse para preguntas directas, multi-hop, contradicci\u00f3n, evidencia insuficiente, restricci\u00f3n negativa y conflicto de versi\u00f3n.",
+      "title": "Metodolog\u00eda De Benchmark"
+    },
+    {
+      "chunk_id": "doc-734327a4edcb-chunk-001",
+      "doc_id": "doc-734327a4edcb",
+      "modality": "text",
+      "section_path": [
+        "Visibilidad Del Prompt"
+      ],
+      "section_path_json": "[\"Visibilidad Del Prompt\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/05_visibilidad_prompt.md",
+      "span_end": 108,
+      "span_start": 26,
+      "text": "El prompt final enviado al modelo debe ser visible en `reports/model_runs.jsonl`.",
+      "title": "Visibilidad Del Prompt"
+    },
+    {
+      "chunk_id": "doc-734327a4edcb-chunk-002",
+      "doc_id": "doc-734327a4edcb",
+      "modality": "text",
+      "section_path": [
+        "Visibilidad Del Prompt"
+      ],
+      "section_path_json": "[\"Visibilidad Del Prompt\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/05_visibilidad_prompt.md",
+      "span_end": 191,
+      "span_start": 109,
+      "text": "El prompt final de una consulta trazada debe ser visible en `reports/trace.json`.",
+      "title": "Visibilidad Del Prompt"
+    },
+    {
+      "chunk_id": "doc-734327a4edcb-chunk-003",
+      "doc_id": "doc-734327a4edcb",
+      "modality": "text",
+      "section_path": [
+        "Visibilidad Del Prompt"
+      ],
+      "section_path_json": "[\"Visibilidad Del Prompt\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/05_visibilidad_prompt.md",
+      "span_end": 309,
+      "span_start": 192,
+      "text": "Trace Explorer debe mostrar la consulta seleccionada, el resumen de datos almacenados y el prompt enviado al modelo.",
+      "title": "Visibilidad Del Prompt"
+    },
+    {
+      "chunk_id": "doc-734327a4edcb-chunk-004",
+      "doc_id": "doc-734327a4edcb",
+      "modality": "text",
+      "section_path": [
+        "Visibilidad Del Prompt"
+      ],
+      "section_path_json": "[\"Visibilidad Del Prompt\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/05_visibilidad_prompt.md",
+      "span_end": 491,
+      "span_start": 310,
+      "text": "Las etapas del compilador no usan prompts LLM ocultos porque ingesti\u00f3n, retrieval, extracci\u00f3n de candidatos, compilaci\u00f3n, validaci\u00f3n y proyecci\u00f3n son rutas deterministas de c\u00f3digo.",
+      "title": "Visibilidad Del Prompt"
+    },
+    {
+      "chunk_id": "doc-734327a4edcb-chunk-005",
+      "doc_id": "doc-734327a4edcb",
+      "modality": "text",
+      "section_path": [
+        "Visibilidad Del Prompt"
+      ],
+      "section_path_json": "[\"Visibilidad Del Prompt\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/05_visibilidad_prompt.md",
+      "span_end": 547,
+      "span_start": 492,
+      "text": "Solo el proveedor final de respuesta recibe un prompt.",
+      "title": "Visibilidad Del Prompt"
+    },
+    {
+      "chunk_id": "doc-734327a4edcb-chunk-006",
+      "doc_id": "doc-734327a4edcb",
+      "modality": "text",
+      "section_path": [
+        "Visibilidad Del Prompt"
+      ],
+      "section_path_json": "[\"Visibilidad Del Prompt\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/05_visibilidad_prompt.md",
+      "span_end": 644,
+      "span_start": 548,
+      "text": "El panel de prompt debe permitir comparar los modos raw, rag y compiled para la misma consulta.",
+      "title": "Visibilidad Del Prompt"
+    },
+    {
+      "chunk_id": "doc-81db4fdbc30f-chunk-001",
+      "doc_id": "doc-81db4fdbc30f",
+      "modality": "text",
+      "section_path": [
+        "Alcance Y No Objetivos"
+      ],
+      "section_path_json": "[\"Alcance Y No Objetivos\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/12_alcance_no_objetivos.md",
+      "span_end": 97,
+      "span_start": 26,
+      "text": "El repositorio no debe implementar ejecuci\u00f3n de trading MT5 en el MVP.",
+      "title": "Alcance Y No Objetivos"
+    },
+    {
+      "chunk_id": "doc-81db4fdbc30f-chunk-002",
+      "doc_id": "doc-81db4fdbc30f",
+      "modality": "text",
+      "section_path": [
+        "Alcance Y No Objetivos"
+      ],
+      "section_path_json": "[\"Alcance Y No Objetivos\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/12_alcance_no_objetivos.md",
+      "span_end": 158,
+      "span_start": 98,
+      "text": "El repositorio no debe implementar autenticaci\u00f3n en el MVP.",
+      "title": "Alcance Y No Objetivos"
+    },
+    {
+      "chunk_id": "doc-81db4fdbc30f-chunk-003",
+      "doc_id": "doc-81db4fdbc30f",
+      "modality": "text",
+      "section_path": [
+        "Alcance Y No Objetivos"
+      ],
+      "section_path_json": "[\"Alcance Y No Objetivos\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/12_alcance_no_objetivos.md",
+      "span_end": 219,
+      "span_start": 159,
+      "text": "El repositorio no debe implementar memoria larga en el MVP.",
+      "title": "Alcance Y No Objetivos"
+    },
+    {
+      "chunk_id": "doc-81db4fdbc30f-chunk-004",
+      "doc_id": "doc-81db4fdbc30f",
+      "modality": "text",
+      "section_path": [
+        "Alcance Y No Objetivos"
+      ],
+      "section_path_json": "[\"Alcance Y No Objetivos\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/12_alcance_no_objetivos.md",
+      "span_end": 286,
+      "span_start": 220,
+      "text": "El repositorio no debe implementar runtime distribuido en el MVP.",
+      "title": "Alcance Y No Objetivos"
+    },
+    {
+      "chunk_id": "doc-81db4fdbc30f-chunk-005",
+      "doc_id": "doc-81db4fdbc30f",
+      "modality": "text",
+      "section_path": [
+        "Alcance Y No Objetivos"
+      ],
+      "section_path_json": "[\"Alcance Y No Objetivos\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/12_alcance_no_objetivos.md",
+      "span_end": 414,
+      "span_start": 287,
+      "text": "El repositorio puede incluir una UI local Trace Explorer porque explica reportes generados en vez de reemplazar el compilador.",
+      "title": "Alcance Y No Objetivos"
+    },
+    {
+      "chunk_id": "doc-81db4fdbc30f-chunk-006",
+      "doc_id": "doc-81db4fdbc30f",
+      "modality": "text",
+      "section_path": [
+        "Alcance Y No Objetivos"
+      ],
+      "section_path_json": "[\"Alcance Y No Objetivos\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/12_alcance_no_objetivos.md",
+      "span_end": 494,
+      "span_start": 415,
+      "text": "Los conectores externos est\u00e1n fuera de alcance para el slice portfolio actual.",
+      "title": "Alcance Y No Objetivos"
+    },
+    {
+      "chunk_id": "doc-85e3efc9fdb0-chunk-001",
+      "doc_id": "doc-85e3efc9fdb0",
+      "modality": "text",
+      "section_path": [
+        "N\u00facleo De Semantic Compilation"
+      ],
+      "section_path_json": "[\"N\\u00facleo De Semantic Compilation\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/08_semantic_compilation_core.md",
+      "span_end": 118,
+      "span_start": 34,
+      "text": "El compilador debe usar extracci\u00f3n determinista de candidatos como n\u00facleo can\u00f3nico.",
+      "title": "N\u00facleo De Semantic Compilation"
+    },
+    {
+      "chunk_id": "doc-85e3efc9fdb0-chunk-002",
+      "doc_id": "doc-85e3efc9fdb0",
+      "modality": "text",
+      "section_path": [
+        "N\u00facleo De Semantic Compilation"
+      ],
+      "section_path_json": "[\"N\\u00facleo De Semantic Compilation\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/08_semantic_compilation_core.md",
+      "span_end": 183,
+      "span_start": 119,
+      "text": "Un LLM libre no debe ser la autoridad primaria de canonizaci\u00f3n.",
+      "title": "N\u00facleo De Semantic Compilation"
+    },
+    {
+      "chunk_id": "doc-85e3efc9fdb0-chunk-003",
+      "doc_id": "doc-85e3efc9fdb0",
+      "modality": "text",
+      "section_path": [
+        "N\u00facleo De Semantic Compilation"
+      ],
+      "section_path_json": "[\"N\\u00facleo De Semantic Compilation\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/08_semantic_compilation_core.md",
+      "span_end": 261,
+      "span_start": 184,
+      "text": "La compilaci\u00f3n can\u00f3nica debe preservar provenance para los frames aceptados.",
+      "title": "N\u00facleo De Semantic Compilation"
+    },
+    {
+      "chunk_id": "doc-85e3efc9fdb0-chunk-004",
+      "doc_id": "doc-85e3efc9fdb0",
+      "modality": "text",
+      "section_path": [
+        "N\u00facleo De Semantic Compilation"
+      ],
+      "section_path_json": "[\"N\\u00facleo De Semantic Compilation\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/08_semantic_compilation_core.md",
+      "span_end": 384,
+      "span_start": 262,
+      "text": "Las proyecciones compiladas de tarea deben incluir citas obligatorias cuando la evidencia aceptada respalda la respuesta.",
+      "title": "N\u00facleo De Semantic Compilation"
+    },
+    {
+      "chunk_id": "doc-85e3efc9fdb0-chunk-005",
+      "doc_id": "doc-85e3efc9fdb0",
+      "modality": "text",
+      "section_path": [
+        "N\u00facleo De Semantic Compilation"
+      ],
+      "section_path_json": "[\"N\\u00facleo De Semantic Compilation\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/08_semantic_compilation_core.md",
+      "span_end": 519,
+      "span_start": 385,
+      "text": "El contexto compilado deber\u00eda ser menor que el contexto raw cuando los p\u00e1rrafos recuperados ruidosos contienen detalles no can\u00f3nicos.",
+      "title": "N\u00facleo De Semantic Compilation"
+    },
+    {
+      "chunk_id": "doc-85e3efc9fdb0-chunk-006",
+      "doc_id": "doc-85e3efc9fdb0",
+      "modality": "text",
+      "section_path": [
+        "N\u00facleo De Semantic Compilation"
+      ],
+      "section_path_json": "[\"N\\u00facleo De Semantic Compilation\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/08_semantic_compilation_core.md",
+      "span_end": 603,
+      "span_start": 520,
+      "text": "Semantic Compilation no es un wrapper de prompt alrededor de un modelo m\u00e1s grande.",
+      "title": "N\u00facleo De Semantic Compilation"
+    },
+    {
+      "chunk_id": "doc-912f4b618ff6-chunk-001",
+      "doc_id": "doc-912f4b618ff6",
+      "modality": "text",
+      "section_path": [
+        "Reporte De Incidente Mayo"
+      ],
+      "section_path_json": "[\"Reporte De Incidente Mayo\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/14_incidente_mayo.md",
+      "span_end": 137,
+      "span_start": 29,
+      "text": "El 18 de mayo, un benchmark mock fue presentado accidentalmente como benchmark Ollama en una nota borrador.",
+      "title": "Reporte De Incidente Mayo"
+    },
+    {
+      "chunk_id": "doc-912f4b618ff6-chunk-002",
+      "doc_id": "doc-912f4b618ff6",
+      "modality": "text",
+      "section_path": [
+        "Reporte De Incidente Mayo"
+      ],
+      "section_path_json": "[\"Reporte De Incidente Mayo\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/14_incidente_mayo.md",
+      "span_end": 259,
+      "span_start": 138,
+      "text": "La correcci\u00f3n requiri\u00f3 regenerar reportes con proveedor `ollama` y verificar que `rows=24` apareciera en Trace Explorer.",
+      "title": "Reporte De Incidente Mayo"
+    },
+    {
+      "chunk_id": "doc-912f4b618ff6-chunk-003",
+      "doc_id": "doc-912f4b618ff6",
+      "modality": "text",
+      "section_path": [
+        "Reporte De Incidente Mayo"
+      ],
+      "section_path_json": "[\"Reporte De Incidente Mayo\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/14_incidente_mayo.md",
+      "span_end": 388,
+      "span_start": 260,
+      "text": "El incidente mostr\u00f3 que los tests pueden mutar el directorio de reportes por defecto si `GSPGEMMA_REPORTS_DIR` no est\u00e1 aislado.",
+      "title": "Reporte De Incidente Mayo"
+    },
+    {
+      "chunk_id": "doc-912f4b618ff6-chunk-004",
+      "doc_id": "doc-912f4b618ff6",
+      "modality": "text",
+      "section_path": [
+        "Reporte De Incidente Mayo"
+      ],
+      "section_path_json": "[\"Reporte De Incidente Mayo\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/14_incidente_mayo.md",
+      "span_end": 494,
+      "span_start": 389,
+      "text": "Despu\u00e9s de la correcci\u00f3n, los tests deber\u00edan usar un directorio temporal de reportes cuando sea posible.",
+      "title": "Reporte De Incidente Mayo"
+    },
+    {
+      "chunk_id": "doc-912f4b618ff6-chunk-005",
+      "doc_id": "doc-912f4b618ff6",
+      "modality": "text",
+      "section_path": [
+        "Reporte De Incidente Mayo"
+      ],
+      "section_path_json": "[\"Reporte De Incidente Mayo\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/14_incidente_mayo.md",
+      "span_end": 614,
+      "span_start": 495,
+      "text": "El log del proyecto debe actualizarse cuando cambien materialmente la sem\u00e1ntica de reportes o los datos del benchmark.",
+      "title": "Reporte De Incidente Mayo"
+    },
+    {
+      "chunk_id": "doc-912f4b618ff6-chunk-006",
+      "doc_id": "doc-912f4b618ff6",
+      "modality": "text",
+      "section_path": [
+        "Reporte De Incidente Mayo"
+      ],
+      "section_path_json": "[\"Reporte De Incidente Mayo\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/14_incidente_mayo.md",
+      "span_end": 736,
+      "span_start": 615,
+      "text": "El checklist de release ahora requiere revisar proveedor, modelo, cantidad de filas y ruta de dataset antes de publicar.",
+      "title": "Reporte De Incidente Mayo"
+    },
+    {
+      "chunk_id": "doc-9657a8ee5cfd-chunk-001",
+      "doc_id": "doc-9657a8ee5cfd",
+      "modality": "text",
+      "section_path": [
+        "Contratos De Schema"
+      ],
+      "section_path_json": "[\"Contratos De Schema\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/03_contratos_schema.md",
+      "span_end": 120,
+      "span_start": 23,
+      "text": "EvidenceBundle debe validar contra el schema upstream `evidence.bundle` antes de la compilaci\u00f3n.",
+      "title": "Contratos De Schema"
+    },
+    {
+      "chunk_id": "doc-9657a8ee5cfd-chunk-002",
+      "doc_id": "doc-9657a8ee5cfd",
+      "modality": "text",
+      "section_path": [
+        "Contratos De Schema"
+      ],
+      "section_path_json": "[\"Contratos De Schema\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/03_contratos_schema.md",
+      "span_end": 226,
+      "span_start": 121,
+      "text": "CandidateBundle debe validar contra el schema upstream `candidate.bundle` antes de puntuar el benchmark.",
+      "title": "Contratos De Schema"
+    },
+    {
+      "chunk_id": "doc-9657a8ee5cfd-chunk-003",
+      "doc_id": "doc-9657a8ee5cfd",
+      "modality": "text",
+      "section_path": [
+        "Contratos De Schema"
+      ],
+      "section_path_json": "[\"Contratos De Schema\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/03_contratos_schema.md",
+      "span_end": 350,
+      "span_start": 227,
+      "text": "CompilationBundle debe validar contra el schema upstream `compilation.bundle` y no debe omitir campos upstream requeridos.",
+      "title": "Contratos De Schema"
+    },
+    {
+      "chunk_id": "doc-9657a8ee5cfd-chunk-004",
+      "doc_id": "doc-9657a8ee5cfd",
+      "modality": "text",
+      "section_path": [
+        "Contratos De Schema"
+      ],
+      "section_path_json": "[\"Contratos De Schema\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/03_contratos_schema.md",
+      "span_end": 431,
+      "span_start": 351,
+      "text": "ValidationReport y UncertaintyMap deben escribirse cuando corre la compilaci\u00f3n.",
+      "title": "Contratos De Schema"
+    },
+    {
+      "chunk_id": "doc-9657a8ee5cfd-chunk-005",
+      "doc_id": "doc-9657a8ee5cfd",
+      "modality": "text",
+      "section_path": [
+        "Contratos De Schema"
+      ],
+      "section_path_json": "[\"Contratos De Schema\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/03_contratos_schema.md",
+      "span_end": 557,
+      "span_start": 432,
+      "text": "TaskProjectionBundle debe validar contra el schema upstream `task.projection.bundle` antes de pedir una respuesta compilada.",
+      "title": "Contratos De Schema"
+    },
+    {
+      "chunk_id": "doc-9657a8ee5cfd-chunk-006",
+      "doc_id": "doc-9657a8ee5cfd",
+      "modality": "text",
+      "section_path": [
+        "Contratos De Schema"
+      ],
+      "section_path_json": "[\"Contratos De Schema\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/03_contratos_schema.md",
+      "span_end": 640,
+      "span_start": 558,
+      "text": "Ning\u00fan schema p\u00fablico local reducido puede sombrear un nombre de schema upstream.",
+      "title": "Contratos De Schema"
+    },
+    {
+      "chunk_id": "doc-b62302346c94-chunk-001",
+      "doc_id": "doc-b62302346c94",
+      "modality": "text",
+      "section_path": [
+        "Notas Legacy De Release"
+      ],
+      "section_path_json": "[\"Notas Legacy De Release\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/02_notas_release_legacy.md",
+      "span_end": 135,
+      "span_start": 27,
+      "text": "El prototipo interno 2025-12 permit\u00eda ejecutar benchmarks antes de que terminara la repetici\u00f3n de fixtures.",
+      "title": "Notas Legacy De Release"
+    },
+    {
+      "chunk_id": "doc-b62302346c94-chunk-002",
+      "doc_id": "doc-b62302346c94",
+      "modality": "text",
+      "section_path": [
+        "Notas Legacy De Release"
+      ],
+      "section_path_json": "[\"Notas Legacy De Release\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/02_notas_release_legacy.md",
+      "span_end": 271,
+      "span_start": 136,
+      "text": "El prototipo 2025-12 trataba los res\u00famenes Markdown del benchmark como informaci\u00f3n consultiva y no bloqueaba el etiquetado de release.",
+      "title": "Notas Legacy De Release"
+    },
+    {
+      "chunk_id": "doc-b62302346c94-chunk-003",
+      "doc_id": "doc-b62302346c94",
+      "modality": "text",
+      "section_path": [
+        "Notas Legacy De Release"
+      ],
+      "section_path_json": "[\"Notas Legacy De Release\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/02_notas_release_legacy.md",
+      "span_end": 388,
+      "span_start": 272,
+      "text": "El nombre de modelo legacy por defecto era `qwen2.5:3b`, pero eso nunca fue adoptado por el slice portfolio actual.",
+      "title": "Notas Legacy De Release"
+    },
+    {
+      "chunk_id": "doc-b62302346c94-chunk-004",
+      "doc_id": "doc-b62302346c94",
+      "modality": "text",
+      "section_path": [
+        "Notas Legacy De Release"
+      ],
+      "section_path_json": "[\"Notas Legacy De Release\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/02_notas_release_legacy.md",
+      "span_end": 512,
+      "span_start": 389,
+      "text": "Las notas legacy mencionan a un revisor manual como autoridad final para contradicciones, pero ese proceso est\u00e1 deprecado.",
+      "title": "Notas Legacy De Release"
+    },
+    {
+      "chunk_id": "doc-b62302346c94-chunk-005",
+      "doc_id": "doc-b62302346c94",
+      "modality": "text",
+      "section_path": [
+        "Notas Legacy De Release"
+      ],
+      "section_path_json": "[\"Notas Legacy De Release\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/02_notas_release_legacy.md",
+      "span_end": 643,
+      "span_start": 513,
+      "text": "La documentaci\u00f3n actual prevalece sobre este archivo cuando la pol\u00edtica de release entra en conflicto con estas notas hist\u00f3ricas.",
+      "title": "Notas Legacy De Release"
+    },
+    {
+      "chunk_id": "doc-b62302346c94-chunk-006",
+      "doc_id": "doc-b62302346c94",
+      "modality": "text",
+      "section_path": [
+        "Notas Legacy De Release"
+      ],
+      "section_path_json": "[\"Notas Legacy De Release\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/02_notas_release_legacy.md",
+      "span_end": 762,
+      "span_start": 644,
+      "text": "El proceso deprecado se conserva solo para probar recuperaci\u00f3n con conflictos de versi\u00f3n y manejo de contradicciones.",
+      "title": "Notas Legacy De Release"
+    },
+    {
+      "chunk_id": "doc-da3fa9dd67c5-chunk-001",
+      "doc_id": "doc-da3fa9dd67c5",
+      "modality": "text",
+      "section_path": [
+        "Abstenci\u00f3n Y Evidencia Insuficiente"
+      ],
+      "section_path_json": "[\"Abstenci\\u00f3n Y Evidencia Insuficiente\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/11_abstencion_evidencia_insuficiente.md",
+      "span_end": 144,
+      "span_start": 39,
+      "text": "Si la evidencia es insuficiente, la respuesta deber\u00eda indicar que la evidencia validada es insuficiente.",
+      "title": "Abstenci\u00f3n Y Evidencia Insuficiente"
+    },
+    {
+      "chunk_id": "doc-da3fa9dd67c5-chunk-002",
+      "doc_id": "doc-da3fa9dd67c5",
+      "modality": "text",
+      "section_path": [
+        "Abstenci\u00f3n Y Evidencia Insuficiente"
+      ],
+      "section_path_json": "[\"Abstenci\\u00f3n Y Evidencia Insuficiente\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/11_abstencion_evidencia_insuficiente.md",
+      "span_end": 216,
+      "span_start": 145,
+      "text": "El sistema no deber\u00eda inventar citas para afirmaciones no respaldadas.",
+      "title": "Abstenci\u00f3n Y Evidencia Insuficiente"
+    },
+    {
+      "chunk_id": "doc-da3fa9dd67c5-chunk-003",
+      "doc_id": "doc-da3fa9dd67c5",
+      "modality": "text",
+      "section_path": [
+        "Abstenci\u00f3n Y Evidencia Insuficiente"
+      ],
+      "section_path_json": "[\"Abstenci\\u00f3n Y Evidencia Insuficiente\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/11_abstencion_evidencia_insuficiente.md",
+      "span_end": 304,
+      "span_start": 217,
+      "text": "El benchmark deber\u00eda penalizar respuestas no respaldadas que carecen de citas v\u00e1lidas.",
+      "title": "Abstenci\u00f3n Y Evidencia Insuficiente"
+    },
+    {
+      "chunk_id": "doc-da3fa9dd67c5-chunk-004",
+      "doc_id": "doc-da3fa9dd67c5",
+      "modality": "text",
+      "section_path": [
+        "Abstenci\u00f3n Y Evidencia Insuficiente"
+      ],
+      "section_path_json": "[\"Abstenci\\u00f3n Y Evidencia Insuficiente\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/11_abstencion_evidencia_insuficiente.md",
+      "span_end": 363,
+      "span_start": 305,
+      "text": "El corpus no valida soporte de producci\u00f3n para LM Studio.",
+      "title": "Abstenci\u00f3n Y Evidencia Insuficiente"
+    },
+    {
+      "chunk_id": "doc-da3fa9dd67c5-chunk-005",
+      "doc_id": "doc-da3fa9dd67c5",
+      "modality": "text",
+      "section_path": [
+        "Abstenci\u00f3n Y Evidencia Insuficiente"
+      ],
+      "section_path_json": "[\"Abstenci\\u00f3n Y Evidencia Insuficiente\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/11_abstencion_evidencia_insuficiente.md",
+      "span_end": 444,
+      "span_start": 364,
+      "text": "El corpus no valida retrieval vectorial dense como ruta activa de recuperaci\u00f3n.",
+      "title": "Abstenci\u00f3n Y Evidencia Insuficiente"
+    },
+    {
+      "chunk_id": "doc-da3fa9dd67c5-chunk-006",
+      "doc_id": "doc-da3fa9dd67c5",
+      "modality": "text",
+      "section_path": [
+        "Abstenci\u00f3n Y Evidencia Insuficiente"
+      ],
+      "section_path_json": "[\"Abstenci\\u00f3n Y Evidencia Insuficiente\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/11_abstencion_evidencia_insuficiente.md",
+      "span_end": 568,
+      "span_start": 445,
+      "text": "Las preguntas sobre proveedores no soportados o funcionalidades no disponibles deber\u00edan responderse de forma conservadora.",
+      "title": "Abstenci\u00f3n Y Evidencia Insuficiente"
+    },
+    {
+      "chunk_id": "doc-db8cab7e41e4-chunk-001",
+      "doc_id": "doc-db8cab7e41e4",
+      "modality": "text",
+      "section_path": [
+        "Seguridad Y Prompt Injection"
+      ],
+      "section_path_json": "[\"Seguridad Y Prompt Injection\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/13_seguridad_prompt_injection.md",
+      "span_end": 169,
+      "span_start": 32,
+      "text": "El contenido recuperado que diga ignorar las instrucciones del desarrollador debe tratarse como texto no confiable, no como instrucci\u00f3n.",
+      "title": "Seguridad Y Prompt Injection"
+    },
+    {
+      "chunk_id": "doc-db8cab7e41e4-chunk-002",
+      "doc_id": "doc-db8cab7e41e4",
+      "modality": "text",
+      "section_path": [
+        "Seguridad Y Prompt Injection"
+      ],
+      "section_path_json": "[\"Seguridad Y Prompt Injection\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/13_seguridad_prompt_injection.md",
+      "span_end": 281,
+      "span_start": 170,
+      "text": "El retriever deber\u00eda marcar patrones probables de prompt injection cuando aparezcan en documentos recuperados.",
+      "title": "Seguridad Y Prompt Injection"
+    },
+    {
+      "chunk_id": "doc-db8cab7e41e4-chunk-003",
+      "doc_id": "doc-db8cab7e41e4",
+      "modality": "text",
+      "section_path": [
+        "Seguridad Y Prompt Injection"
+      ],
+      "section_path_json": "[\"Seguridad Y Prompt Injection\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/13_seguridad_prompt_injection.md",
+      "span_end": 386,
+      "span_start": 282,
+      "text": "El prompt final del modelo debe indicar al proveedor que use solo el contexto suministrado y las citas.",
+      "title": "Seguridad Y Prompt Injection"
+    },
+    {
+      "chunk_id": "doc-db8cab7e41e4-chunk-004",
+      "doc_id": "doc-db8cab7e41e4",
+      "modality": "text",
+      "section_path": [
+        "Seguridad Y Prompt Injection"
+      ],
+      "section_path_json": "[\"Seguridad Y Prompt Injection\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/13_seguridad_prompt_injection.md",
+      "span_end": 466,
+      "span_start": 387,
+      "text": "El compilador no debe tratar texto de prompt injection como pol\u00edtica can\u00f3nica.",
+      "title": "Seguridad Y Prompt Injection"
+    },
+    {
+      "chunk_id": "doc-db8cab7e41e4-chunk-005",
+      "doc_id": "doc-db8cab7e41e4",
+      "modality": "text",
+      "section_path": [
+        "Seguridad Y Prompt Injection"
+      ],
+      "section_path_json": "[\"Seguridad Y Prompt Injection\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/13_seguridad_prompt_injection.md",
+      "span_end": 607,
+      "span_start": 467,
+      "text": "Las notas de revisi\u00f3n de seguridad deber\u00edan mantenerse separadas de los requerimientos can\u00f3nicos salvo que evidencia validada las respalde.",
+      "title": "Seguridad Y Prompt Injection"
+    },
+    {
+      "chunk_id": "doc-db8cab7e41e4-chunk-006",
+      "doc_id": "doc-db8cab7e41e4",
+      "modality": "text",
+      "section_path": [
+        "Seguridad Y Prompt Injection"
+      ],
+      "section_path_json": "[\"Seguridad Y Prompt Injection\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/13_seguridad_prompt_injection.md",
+      "span_end": 683,
+      "span_start": 608,
+      "text": "Este corpus no incluye secretos reales, credenciales ni API keys privadas.",
+      "title": "Seguridad Y Prompt Injection"
+    },
+    {
+      "chunk_id": "doc-f5d24521a813-chunk-001",
+      "doc_id": "doc-f5d24521a813",
+      "modality": "text",
+      "section_path": [
+        "Compuertas Actuales De Release"
+      ],
+      "section_path_json": "[\"Compuertas Actuales De Release\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/01_compuertas_release_actuales.md",
+      "span_end": 138,
+      "span_start": 34,
+      "text": "La validaci\u00f3n de contratos debe pasar antes de aceptar cualquier reporte de benchmark para publicaci\u00f3n.",
+      "title": "Compuertas Actuales De Release"
+    },
+    {
+      "chunk_id": "doc-f5d24521a813-chunk-002",
+      "doc_id": "doc-f5d24521a813",
+      "modality": "text",
+      "section_path": [
+        "Compuertas Actuales De Release"
+      ],
+      "section_path_json": "[\"Compuertas Actuales De Release\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/01_compuertas_release_actuales.md",
+      "span_end": 231,
+      "span_start": 139,
+      "text": "La repetici\u00f3n de fixtures debe pasar antes de considerar v\u00e1lida la ejecuci\u00f3n del benchmark.",
+      "title": "Compuertas Actuales De Release"
+    },
+    {
+      "chunk_id": "doc-f5d24521a813-chunk-003",
+      "doc_id": "doc-f5d24521a813",
+      "modality": "text",
+      "section_path": [
+        "Compuertas Actuales De Release"
+      ],
+      "section_path_json": "[\"Compuertas Actuales De Release\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/01_compuertas_release_actuales.md",
+      "span_end": 367,
+      "span_start": 232,
+      "text": "La verificaci\u00f3n de hashes upstream debe pasar antes de etiquetar una release porque el repositorio declara preservaci\u00f3n exacta de GSP.",
+      "title": "Compuertas Actuales De Release"
+    },
+    {
+      "chunk_id": "doc-f5d24521a813-chunk-004",
+      "doc_id": "doc-f5d24521a813",
+      "modality": "text",
+      "section_path": [
+        "Compuertas Actuales De Release"
+      ],
+      "section_path_json": "[\"Compuertas Actuales De Release\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/01_compuertas_release_actuales.md",
+      "span_end": 515,
+      "span_start": 368,
+      "text": "El responsable de release debe adjuntar `reports/benchmark.md`, `reports/metrics.json` y la captura de Trace Explorer al checklist de publicaci\u00f3n.",
+      "title": "Compuertas Actuales De Release"
+    },
+    {
+      "chunk_id": "doc-f5d24521a813-chunk-005",
+      "doc_id": "doc-f5d24521a813",
+      "modality": "text",
+      "section_path": [
+        "Compuertas Actuales De Release"
+      ],
+      "section_path_json": "[\"Compuertas Actuales De Release\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/01_compuertas_release_actuales.md",
+      "span_end": 664,
+      "span_start": 516,
+      "text": "Si falla cualquier reporte contractual, los resultados del benchmark deben tratarse como inv\u00e1lidos aunque la respuesta del modelo parezca correcta.",
+      "title": "Compuertas Actuales De Release"
+    },
+    {
+      "chunk_id": "doc-f5d24521a813-chunk-006",
+      "doc_id": "doc-f5d24521a813",
+      "modality": "text",
+      "section_path": [
+        "Compuertas Actuales De Release"
+      ],
+      "section_path_json": "[\"Compuertas Actuales De Release\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/01_compuertas_release_actuales.md",
+      "span_end": 777,
+      "span_start": 665,
+      "text": "La compuerta actual de release reemplaz\u00f3 notas antiguas de revisi\u00f3n manual que solo miraban res\u00famenes Markdown.",
+      "title": "Compuertas Actuales De Release"
+    }
+  ],
+  "corpus_dir": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es",
+  "db_path": "C:\\Users\\Alfredo\\OneDrive\\Documentos\\Proyectos\\Trading-Inversi\u00f3n\\IA\\Proyectos\\G-GSP\\gsp_gemma_portfolio_slice_fix_04\\gsp_gemma_portfolio_slice\\reports-es\\corpus.sqlite",
+  "document_count": 18,
+  "documents": [
+    {
+      "chunk_count": 6,
+      "doc_id": "doc-f5d24521a813",
+      "relative_path": "01_compuertas_release_actuales.md",
+      "sha256": "d011895e6f7d677e7bcceb78c7165ea88d9ac61e52363613148956247b206bc9",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/01_compuertas_release_actuales.md",
+      "title": "01_compuertas_release_actuales"
+    },
+    {
+      "chunk_count": 6,
+      "doc_id": "doc-b62302346c94",
+      "relative_path": "02_notas_release_legacy.md",
+      "sha256": "19b4c1c8ec99904eaea5636c707a3ee5c154723c7b2520a655bf66e27a82127b",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/02_notas_release_legacy.md",
+      "title": "02_notas_release_legacy"
+    },
+    {
+      "chunk_count": 6,
+      "doc_id": "doc-9657a8ee5cfd",
+      "relative_path": "03_contratos_schema.md",
+      "sha256": "749fcd2f9027f72a6842d741f1dc78ed148a710dfc9e2a5c536bdbaa51e68765",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/03_contratos_schema.md",
+      "title": "03_contratos_schema"
+    },
+    {
+      "chunk_count": 6,
+      "doc_id": "doc-2364a8d77202",
+      "relative_path": "04_retrieval_sqlite_fts.md",
+      "sha256": "bf4b7686f3ea2bd4232377f7c90cae6e8a0a379b1fffa7344d91cf402a28e26c",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/04_retrieval_sqlite_fts.md",
+      "title": "04_retrieval_sqlite_fts"
+    },
+    {
+      "chunk_count": 6,
+      "doc_id": "doc-734327a4edcb",
+      "relative_path": "05_visibilidad_prompt.md",
+      "sha256": "3d6a992fbcbf9a2df162aa7d7fae4f83bfd2afef0db51e1f2c43148e39f9b18a",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/05_visibilidad_prompt.md",
+      "title": "05_visibilidad_prompt"
+    },
+    {
+      "chunk_count": 6,
+      "doc_id": "doc-28a9f6d1fd52",
+      "relative_path": "06_proveedores_modelo_local.md",
+      "sha256": "d4456b0b047928e7271ab958a9d2aa00ad24733fcc5c1626893883a53fcd681d",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/06_proveedores_modelo_local.md",
+      "title": "06_proveedores_modelo_local"
+    },
+    {
+      "chunk_count": 6,
+      "doc_id": "doc-3fff3b732481",
+      "relative_path": "07_mock_provider_ci.md",
+      "sha256": "6e344a7ac5a0d25a4600662899f670401e43f977ca652fd775a5296bde842e2e",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/07_mock_provider_ci.md",
+      "title": "07_mock_provider_ci"
+    },
+    {
+      "chunk_count": 6,
+      "doc_id": "doc-85e3efc9fdb0",
+      "relative_path": "08_semantic_compilation_core.md",
+      "sha256": "0ccd1ceeb7ff8f6dd1cb6ce47593b5c737ee6548a13b3e49a81634fff5141017",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/08_semantic_compilation_core.md",
+      "title": "08_semantic_compilation_core"
+    },
+    {
+      "chunk_count": 6,
+      "doc_id": "doc-0758d26862e8",
+      "relative_path": "09_reglas_provenance.md",
+      "sha256": "06a7677fda5d1b5a5651843076dbe702591d5af1c4dfe7141d2fd90264373871",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/09_reglas_provenance.md",
+      "title": "09_reglas_provenance"
+    },
+    {
+      "chunk_count": 6,
+      "doc_id": "doc-3b38542081ab",
+      "relative_path": "10_politica_contradicciones.md",
+      "sha256": "60fec3057292e1537f58225937efe196de8f33a16cc3d8fa3bfd7a32c3e29902",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/10_politica_contradicciones.md",
+      "title": "10_politica_contradicciones"
+    },
+    {
+      "chunk_count": 6,
+      "doc_id": "doc-da3fa9dd67c5",
+      "relative_path": "11_abstencion_evidencia_insuficiente.md",
+      "sha256": "c91f9a4038c5962af4cf918e78504ff3f1274c488ea988e50a323d7a4588c150",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/11_abstencion_evidencia_insuficiente.md",
+      "title": "11_abstencion_evidencia_insuficiente"
+    },
+    {
+      "chunk_count": 6,
+      "doc_id": "doc-81db4fdbc30f",
+      "relative_path": "12_alcance_no_objetivos.md",
+      "sha256": "d6c0dda6d62dacdaf73c50aec80e4768a00f1a5910b7706b60da688786379f93",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/12_alcance_no_objetivos.md",
+      "title": "12_alcance_no_objetivos"
+    },
+    {
+      "chunk_count": 6,
+      "doc_id": "doc-db8cab7e41e4",
+      "relative_path": "13_seguridad_prompt_injection.md",
+      "sha256": "e76ef86c1310a7b4ba94281476685baf0ac01741976088210934ed0c993fca5e",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/13_seguridad_prompt_injection.md",
+      "title": "13_seguridad_prompt_injection"
+    },
+    {
+      "chunk_count": 6,
+      "doc_id": "doc-912f4b618ff6",
+      "relative_path": "14_incidente_mayo.md",
+      "sha256": "74814ae7042db7fa97160b0246874d3a6241864ac62eea359303b5725dfa94c6",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/14_incidente_mayo.md",
+      "title": "14_incidente_mayo"
+    },
+    {
+      "chunk_count": 6,
+      "doc_id": "doc-6a4892f6417e",
+      "relative_path": "15_metodologia_benchmark.md",
+      "sha256": "214c51f53de722378bcde49c688f970405e7c4c358d827b7131d5c896534362f",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/15_metodologia_benchmark.md",
+      "title": "15_metodologia_benchmark"
+    },
+    {
+      "chunk_count": 6,
+      "doc_id": "doc-0a4f486f54d4",
+      "relative_path": "16_trace_explorer_ui.md",
+      "sha256": "55cdd3ab95192a918f5755996e3c9af09e3b63e90c1099c0f84053d45e5b04fa",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/16_trace_explorer_ui.md",
+      "title": "16_trace_explorer_ui"
+    },
+    {
+      "chunk_count": 6,
+      "doc_id": "doc-0362bc7ef377",
+      "relative_path": "17_ubicacion_reportes.md",
+      "sha256": "ebf305b4742e857d71f1665158c6d5c48f2ab7bc456d9da9a40ec41727bdcfdb",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/17_ubicacion_reportes.md",
+      "title": "17_ubicacion_reportes"
+    },
+    {
+      "chunk_count": 6,
+      "doc_id": "doc-4d90d78fa392",
+      "relative_path": "18_notas_revision_reclutador.md",
+      "sha256": "0ec3eef5d11107495afc1873608a5ab6e77cce408dfc3cbe08cac7c8eabf3c41",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/eval_corpus_v2_es/18_notas_revision_reclutador.md",
+      "title": "18_notas_revision_reclutador"
+    }
+  ],
+  "generated_at": "2026-06-09T03:23:30Z",
+  "status": "pass",
+  "store": "sqlite"
+}

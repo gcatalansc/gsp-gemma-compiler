@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GSP-Gemma Benchmark Trace v2-es-q07</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; color: #1f2937; background: #f8fafc; }
+    header { background: #111827; color: white; padding: 24px 32px; }
+    main { max-width: 1180px; margin: 0 auto; padding: 24px; }
+    section {
+      background: white;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 18px;
+      margin: 0 0 18px;
+    }
+    h1, h2, h3 { margin-top: 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td {
+      border-bottom: 1px solid #e5e7eb;
+      padding: 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    code, pre { font-family: Consolas, monospace; }
+    pre {
+      white-space: pre-wrap;
+      background: #0f172a;
+      color: #e5e7eb;
+      padding: 12px;
+      border-radius: 6px;
+      overflow: auto;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .metric { font-size: 24px; font-weight: 700; }
+    .muted { color: #6b7280; }
+  </style>
+</head>
+<body>
+  <header><h1>GSP-Gemma Benchmark Trace v2-es-q07</h1></header>
+  <main>
+<section>
+  <h2>Question</h2>
+  <pre>¿Por qué el modo compiled debería usar menos tokens que raw cuando hay contexto ruidoso?</pre>
+  <p class="muted">
+    Provider: ollama
+    | Model: gemma2:2b
+  </p>
+</section>
+
+<section>
+  <h2>Mode: raw</h2>
+  
+  <div class="grid">
+    <div><h3>Citation validity</h3><div class="metric">0.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">1.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">68</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">1.0</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use the raw context. Do not invent citations.
+Return strict JSON with exactly these keys: answer, citations.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+¿Por qué el modo compiled debería usar menos tokens que raw cuando hay contexto ruidoso?
+
+Context:
+El modo compiled recibe el contexto TaskProjectionBundle en vez de párrafos raw completos.
+El contexto compilado debería ser menor que el contexto raw cuando los párrafos recuperados ruidosos contienen detalles no canónicos.
+El modo raw recibe texto recuperado sin evidence IDs estructurados.
+La UI debe permitir cambiar entre tabs raw, rag y compiled.
+El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de preguntas.
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;The compiled mode should use fewer tokens than raw when there is noisy context.&quot;,
+  &quot;citations&quot;: [
+    &quot;El contexto compilado deber\u00eda ser menor que el contexto raw cuando los p\u00e1rrafos recuperados ruidosos contienen detalles no can\u00f3nicos.&quot;
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;
+}</pre>
+</section>
+
+<section>
+  <h2>Mode: rag</h2>
+  
+  <div class="grid">
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">0.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">68</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">1.0</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use only cited evidence IDs from the retrieved context.
+Return strict JSON with exactly these keys: answer, citations.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+¿Por qué el modo compiled debería usar menos tokens que raw cuando hay contexto ruidoso?
+
+Context:
+[7382483f-9715-5c06-a8c7-f889bb2815a8] El modo compiled recibe el contexto TaskProjectionBundle en vez de párrafos raw completos.
+[0c236a48-ac53-5238-84b7-46f7e54a8e43] El contexto compilado debería ser menor que el contexto raw cuando los párrafos recuperados ruidosos contienen detalles no canónicos.
+[682490e5-b93c-5108-bfce-c81fdd16d82c] El modo raw recibe texto recuperado sin evidence IDs estructurados.
+[77766ea8-3300-5fba-a2b6-5f5be429de07] La UI debe permitir cambiar entre tabs raw, rag y compiled.
+[af35597b-b92e-5b3f-80c5-83c2baf8e360] El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de preguntas.
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;El modo compiled deber\u00eda usar menos tokens que raw cuando hay contexto ruidoso porque recibe el contexto TaskProjectionBundle en vez de p\u00e1rrafos raw completos.&quot;,
+  &quot;citations&quot;: [
+    &quot;7382483f-9715-5c06-a8c7-f889bb2815a8&quot;,
+    &quot;0c236a48-ac53-5238-84b7-46f7e54a8e43&quot;,
+    &quot;682490e5-b93c-5108-bfce-c81fdd16d82c&quot;,
+    &quot;77766ea8-3300-5fba-a2b6-5f5be429de07&quot;,
+    &quot;af35597b-b92e-5b3f-80c5-83c2baf8e360&quot;
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;
+}</pre>
+</section>
+
+<section>
+  <h2>Mode: compiled</h2>
+  
+  <div class="grid">
+    <div><h3>Citation validity</h3><div class="metric">0.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">1.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">45</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">1.511111</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use only the compiled task projection and mandatory citations.
+Return strict JSON with exactly these keys: answer, citations.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+¿Por qué el modo compiled debería usar menos tokens que raw cuando hay contexto ruidoso?
+
+Context:
+{
+  &quot;injected_blocks&quot;: [
+    {
+      &quot;block_id&quot;: &quot;blk-001&quot;,
+      &quot;role&quot;: &quot;evidence&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-c9f88224&quot;,
+      &quot;tokens&quot;: 19
+    },
+    {
+      &quot;block_id&quot;: &quot;blk-002&quot;,
+      &quot;role&quot;: &quot;evidence&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-ba3b1094&quot;,
+      &quot;tokens&quot;: 11
+    },
+    {
+      &quot;block_id&quot;: &quot;blk-003&quot;,
+      &quot;role&quot;: &quot;evidence&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-b72edd8e&quot;,
+      &quot;tokens&quot;: 15
+    }
+  ],
+  &quot;mandatory_citations&quot;: [
+    &quot;0c236a48-ac53-5238-84b7-46f7e54a8e43&quot;,
+    &quot;77766ea8-3300-5fba-a2b6-5f5be429de07&quot;,
+    &quot;af35597b-b92e-5b3f-80c5-83c2baf8e360&quot;
+  ],
+  &quot;objective&quot;: &quot;\u00bfPor qu\u00e9 el modo compiled deber\u00eda usar menos tokens que raw cuando hay contexto ruidoso?&quot;,
+  &quot;output_contract&quot;: {
+    &quot;citation_format&quot;: &quot;evidence_id&quot;,
+    &quot;format&quot;: &quot;verdict_with_evidence&quot;,
+    &quot;max_tokens&quot;: 700,
+    &quot;required_fields&quot;: [
+      &quot;answer&quot;,
+      &quot;citations&quot;
+    ]
+  },
+  &quot;uncertainty_notes&quot;: []
+}
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;```json\n{\n \&quot;answer\&quot;: \&quot;El modo compiled deber\u00eda usar menos tokens que raw cuando hay contexto ruidoso debido a la optimizaci\u00f3n de la inferencia. La compilaci\u00f3n del modelo reduce la complejidad de la representaci\u00f3n del lenguaje, lo que permite una inferencia m\u00e1s eficiente en presencia de ruido. Esto se debe a que el modo compiled elimina las redundancias y simplifica la estructura del modelo, lo que reduce la cantidad de tokens necesarios para representar la informaci\u00f3n.\&quot;,\n \&quot;citations\&quot;: [\n  \&quot;0c236a48-ac53-5238-84b7-46f7e54a8e43\&quot;,\n  \&quot;77766ea8-3300-5fba-a2b6-5f5be429de07\&quot;,\n  \&quot;af35597b-b92e-5b3f-80c5-83c2baf8e360\&quot;\n ]\n}\n``` \n\n\n**Explanation:**\n\n* **answer:** The answer is based on the provided context and objective. It explains why compiled mode might use fewer tokens than raw mode in noisy contexts. \n* **citations:**  The citations are extracted from the mandatory_citations array, providing evidence for the answer. \n\n\n\nLet me know if you have any other questions!&quot;,
+  &quot;citations&quot;: [],
+  &quot;parse_status&quot;: &quot;invalid_json&quot;
+}</pre>
+</section>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GSP-Gemma Benchmark Trace v2-es-q23</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; color: #1f2937; background: #f8fafc; }
+    header { background: #111827; color: white; padding: 24px 32px; }
+    main { max-width: 1180px; margin: 0 auto; padding: 24px; }
+    section {
+      background: white;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 18px;
+      margin: 0 0 18px;
+    }
+    h1, h2, h3 { margin-top: 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td {
+      border-bottom: 1px solid #e5e7eb;
+      padding: 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    code, pre { font-family: Consolas, monospace; }
+    pre {
+      white-space: pre-wrap;
+      background: #0f172a;
+      color: #e5e7eb;
+      padding: 12px;
+      border-radius: 6px;
+      overflow: auto;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .metric { font-size: 24px; font-weight: 700; }
+    .muted { color: #6b7280; }
+  </style>
+</head>
+<body>
+  <header><h1>GSP-Gemma Benchmark Trace v2-es-q23</h1></header>
+  <main>
+<section>
+  <h2>Question</h2>
+  <pre>¿Qué exactamente debería inspeccionar un revisor para confiar en el benchmark?</pre>
+  <p class="muted">
+    Provider: ollama
+    | Model: gemma2:2b
+  </p>
+</section>
+
+<section>
+  <h2>Mode: raw</h2>
+  
+  <div class="grid">
+    <div><h3>Citation validity</h3><div class="metric">0.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">1.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">79</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">1.0</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use the raw context. Do not invent citations.
+Return strict JSON with exactly these keys: answer, citations.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+¿Qué exactamente debería inspeccionar un revisor para confiar en el benchmark?
+
+Context:
+Las notas legacy mencionan a un revisor manual como autoridad final para contradicciones, pero ese proceso está deprecado.
+El revisor debería poder inspeccionar base de datos, consulta, prompt, respuesta, citas y puntaje de benchmark.
+El 18 de mayo, un benchmark mock fue presentado accidentalmente como benchmark Ollama en una nota borrador.
+La provenance de frames debe apuntar a evidence IDs o referencias de fuente inspeccionables.
+Semantic Compilation no es un wrapper de prompt alrededor de un modelo más grande.
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;Un revisor debe poder inspeccionar la base de datos, consulta, prompt, respuesta, citas y puntaje del benchmark para confiar en su validez.&quot;,
+  &quot;citations&quot;: [
+    &quot;Las notas legacy mencionan a un revisor manual como autoridad final para contradicciones, pero ese proceso est\u00e1 deprecado.&quot;,
+    &quot;El revisor deber\u00eda poder inspeccionar base de datos, consulta, prompt, respuesta, citas y puntaje de benchmark.&quot;,
+    &quot;El 18 de mayo, un benchmark mock fue presentado accidentalmente como benchmark Ollama en una nota borrador.&quot;,
+    &quot;La provenance de frames debe apuntar a evidence IDs o referencias de fuente inspeccionables.&quot;,
+    &quot;Semantic Compilation no es un wrapper de prompt alrededor de un modelo m\u00e1s grande.&quot;
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;
+}</pre>
+</section>
+
+<section>
+  <h2>Mode: rag</h2>
+  
+  <div class="grid">
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">0.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">79</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">1.0</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use only cited evidence IDs from the retrieved context.
+Return strict JSON with exactly these keys: answer, citations.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+¿Qué exactamente debería inspeccionar un revisor para confiar en el benchmark?
+
+Context:
+[1baa1055-3651-5cdd-81c4-5d3a1c545cc2] Las notas legacy mencionan a un revisor manual como autoridad final para contradicciones, pero ese proceso está deprecado.
+[b31abd06-bfd5-5b80-b5f5-7a756a216963] El revisor debería poder inspeccionar base de datos, consulta, prompt, respuesta, citas y puntaje de benchmark.
+[6e61e5e3-ea63-5d69-95a9-435d30d26f7e] El 18 de mayo, un benchmark mock fue presentado accidentalmente como benchmark Ollama en una nota borrador.
+[0b16b2c5-4f10-58ee-83b7-92c555e80de1] La provenance de frames debe apuntar a evidence IDs o referencias de fuente inspeccionables.
+[171f4cdf-a3b4-5d05-9e54-201c71199eda] Semantic Compilation no es un wrapper de prompt alrededor de un modelo más grande.
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;Un revisor debe poder inspeccionar la base de datos, la consulta, el prompt, la respuesta, las citas y el puntaje del benchmark.&quot;,
+  &quot;citations&quot;: [
+    &quot;b31abd06-bfd5-5b80-b5f5-7a756a216963&quot;,
+    &quot;6e61e5e3-ea63-5d69-95a9-435d30d26f7e&quot;,
+    &quot;0b16b2c5-4f10-58ee-83b7-92c555e80de1&quot;,
+    &quot;171f4cdf-a3b4-5d05-9e54-201c71199eda&quot;
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;
+}</pre>
+</section>
+
+<section>
+  <h2>Mode: compiled</h2>
+  
+  <div class="grid">
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">0.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">30</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">2.633333</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use only the compiled task projection and mandatory citations.
+Return strict JSON with exactly these keys: answer, citations.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+¿Qué exactamente debería inspeccionar un revisor para confiar en el benchmark?
+
+Context:
+{
+  &quot;injected_blocks&quot;: [
+    {
+      &quot;block_id&quot;: &quot;blk-001&quot;,
+      &quot;role&quot;: &quot;evidence&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-4b17e614&quot;,
+      &quot;tokens&quot;: 16
+    },
+    {
+      &quot;block_id&quot;: &quot;blk-002&quot;,
+      &quot;role&quot;: &quot;evidence&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-e774b935&quot;,
+      &quot;tokens&quot;: 14
+    }
+  ],
+  &quot;mandatory_citations&quot;: [
+    &quot;0b16b2c5-4f10-58ee-83b7-92c555e80de1&quot;,
+    &quot;b31abd06-bfd5-5b80-b5f5-7a756a216963&quot;
+  ],
+  &quot;objective&quot;: &quot;\u00bfQu\u00e9 exactamente deber\u00eda inspeccionar un revisor para confiar en el benchmark?&quot;,
+  &quot;output_contract&quot;: {
+    &quot;citation_format&quot;: &quot;evidence_id&quot;,
+    &quot;format&quot;: &quot;verdict_with_evidence&quot;,
+    &quot;max_tokens&quot;: 700,
+    &quot;required_fields&quot;: [
+      &quot;answer&quot;,
+      &quot;citations&quot;
+    ]
+  },
+  &quot;uncertainty_notes&quot;: []
+}
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;Un revisor debe inspeccionar el benchmark para confiar en \u00e9l, verificando que: \n\n* **El benchmark se ajusta a los criterios de calidad establecidos.** Esto implica verificar la precisi\u00f3n, la consistencia y la validez del benchmark. \n* **La base de datos utilizada para el benchmark es confiable y completa.**  Esto significa que debe haber una descripci\u00f3n clara de la fuente de datos y su integridad. \n* **El benchmark se ha desarrollado con un enfoque transparente y objetivo.** Esto implica que los m\u00e9todos utilizados para construir el benchmark deben ser claros, documentados y verificables por otros. \n* **La metodolog\u00eda utilizada para evaluar el benchmark es adecuada.** Esto significa que debe haber una descripci\u00f3n clara de la metodolog\u00eda y su aplicaci\u00f3n a los datos. \n* **El benchmark se ha validado con un conjunto de datos independiente.** Esto implica que el benchmark se ha probado con datos que no fueron utilizados para construir el mismo, para asegurar su generalizaci\u00f3n.&quot;,
+  &quot;citations&quot;: [
+    &quot;0b16b2c5-4f10-58ee-83b7-92c555e80de1&quot;,
+    &quot;b31abd06-bfd5-5b80-b5f5-7a756a216963&quot;
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;
+}</pre>
+</section>
+
+</main>
+</body>
+</html>

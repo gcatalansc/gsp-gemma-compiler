@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GSP-Gemma Benchmark Trace v2-es-q03</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; color: #1f2937; background: #f8fafc; }
+    header { background: #111827; color: white; padding: 24px 32px; }
+    main { max-width: 1180px; margin: 0 auto; padding: 24px; }
+    section {
+      background: white;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 18px;
+      margin: 0 0 18px;
+    }
+    h1, h2, h3 { margin-top: 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td {
+      border-bottom: 1px solid #e5e7eb;
+      padding: 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    code, pre { font-family: Consolas, monospace; }
+    pre {
+      white-space: pre-wrap;
+      background: #0f172a;
+      color: #e5e7eb;
+      padding: 12px;
+      border-radius: 6px;
+      overflow: auto;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .metric { font-size: 24px; font-weight: 700; }
+    .muted { color: #6b7280; }
+  </style>
+</head>
+<body>
+  <header><h1>GSP-Gemma Benchmark Trace v2-es-q03</h1></header>
+  <main>
+<section>
+  <h2>Question</h2>
+  <pre>¿Qué tablas SQLite guardan documentos, chunks y texto para retrieval sparse?</pre>
+  <p class="muted">
+    Provider: ollama
+    | Model: gemma2:2b
+  </p>
+</section>
+
+<section>
+  <h2>Mode: raw</h2>
+  
+  <div class="grid">
+    <div><h3>Citation validity</h3><div class="metric">0.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">1.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">78</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">1.0</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use the raw context. Do not invent citations.
+Return strict JSON with exactly these keys: answer, citations.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+¿Qué tablas SQLite guardan documentos, chunks y texto para retrieval sparse?
+
+Context:
+La base SQLite almacena documentos en una tabla `documents` y chunks en una tabla `chunks`.
+El store RAG local usa SQLite FTS5 para recuperación sparse reproducible.
+El retriever debe exponer evidence IDs, chunk IDs, URI de fuente, ruta de sección, spans de texto y puntajes sparse.
+La tabla virtual `chunks_fts` debe poblarse desde el texto del chunk, el título y la ruta de sección.
+Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus.
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;Las tablas SQLite que guardan documentos, chunks y texto para retrieval sparse son: \n- `documents` (documentos)\n- `chunks` (chunks)\n&quot;,
+  &quot;citations&quot;: [
+    &quot;La base SQLite almacena documentos en una tabla `documents` y chunks en una tabla `chunks`&quot;
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;
+}</pre>
+</section>
+
+<section>
+  <h2>Mode: rag</h2>
+  
+  <div class="grid">
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">0.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">78</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">1.0</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use only cited evidence IDs from the retrieved context.
+Return strict JSON with exactly these keys: answer, citations.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+¿Qué tablas SQLite guardan documentos, chunks y texto para retrieval sparse?
+
+Context:
+[ea4e4ee5-9f8a-5e43-bf2b-8dd9106c60a3] La base SQLite almacena documentos en una tabla `documents` y chunks en una tabla `chunks`.
+[2aeafb95-b31d-57b7-9c1e-99e40ec3c45f] El store RAG local usa SQLite FTS5 para recuperación sparse reproducible.
+[e4f3168d-caf4-5b01-b218-c91449dd3136] El retriever debe exponer evidence IDs, chunk IDs, URI de fuente, ruta de sección, spans de texto y puntajes sparse.
+[bd774215-31b7-5698-8d45-5ba111eee542] La tabla virtual `chunks_fts` debe poblarse desde el texto del chunk, el título y la ruta de sección.
+[58cf2070-b451-5044-9640-678dacbb8c2a] Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus.
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;Las tablas SQLite que guardan documentos, chunks y texto para retrieval sparse son: \n* `documents` (documentos)\n* `chunks` (chunks)\n&quot;,
+  &quot;citations&quot;: [
+    &quot;ea4e4ee5-9f8a-5e43-bf2b-8dd9106c60a3&quot;,
+    &quot;2aeafb95-b31d-57b7-9c1e-99e40ec3c45f&quot;,
+    &quot;e4f3168d-caf4-5b01-b218-c91449dd3136&quot;,
+    &quot;bd774215-31b7-5698-8d45-5ba111eee542&quot;,
+    &quot;58cf2070-b451-5044-9640-678dacbb8c2a&quot;
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;
+}</pre>
+</section>
+
+<section>
+  <h2>Mode: compiled</h2>
+  
+  <div class="grid">
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">0.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">52</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">1.5</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use only the compiled task projection and mandatory citations.
+Return strict JSON with exactly these keys: answer, citations.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+¿Qué tablas SQLite guardan documentos, chunks y texto para retrieval sparse?
+
+Context:
+{
+  &quot;injected_blocks&quot;: [
+    {
+      &quot;block_id&quot;: &quot;blk-001&quot;,
+      &quot;role&quot;: &quot;evidence&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-fbc06d54&quot;,
+      &quot;tokens&quot;: 20
+    },
+    {
+      &quot;block_id&quot;: &quot;blk-002&quot;,
+      &quot;role&quot;: &quot;evidence&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-5208bee1&quot;,
+      &quot;tokens&quot;: 18
+    },
+    {
+      &quot;block_id&quot;: &quot;blk-003&quot;,
+      &quot;role&quot;: &quot;evidence&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-938f89c0&quot;,
+      &quot;tokens&quot;: 14
+    }
+  ],
+  &quot;mandatory_citations&quot;: [
+    &quot;58cf2070-b451-5044-9640-678dacbb8c2a&quot;,
+    &quot;bd774215-31b7-5698-8d45-5ba111eee542&quot;,
+    &quot;e4f3168d-caf4-5b01-b218-c91449dd3136&quot;
+  ],
+  &quot;objective&quot;: &quot;\u00bfQu\u00e9 tablas SQLite guardan documentos, chunks y texto para retrieval sparse?&quot;,
+  &quot;output_contract&quot;: {
+    &quot;citation_format&quot;: &quot;evidence_id&quot;,
+    &quot;format&quot;: &quot;verdict_with_evidence&quot;,
+    &quot;max_tokens&quot;: 700,
+    &quot;required_fields&quot;: [
+      &quot;answer&quot;,
+      &quot;citations&quot;
+    ]
+  },
+  &quot;uncertainty_notes&quot;: []
+}
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;Las tablas SQLite que guardan documentos, chunks y texto para retrieval sparse son las de la tabla `docs` y la tabla `chunks`. La tabla `docs` guarda los documentos, mientras que la tabla `chunks` guarda los chunks.&quot;,
+  &quot;citations&quot;: [
+    &quot;58cf2070-b451-5044-9640-678dacbb8c2a&quot;,
+    &quot;bd774215-31b7-5698-8d45-5ba111eee542&quot;,
+    &quot;e4f3168d-caf4-5b01-b218-c91449dd3136&quot;
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;
+}</pre>
+</section>
+
+</main>
+</body>
+</html>

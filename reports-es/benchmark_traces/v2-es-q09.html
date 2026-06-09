@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GSP-Gemma Benchmark Trace v2-es-q09</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; color: #1f2937; background: #f8fafc; }
+    header { background: #111827; color: white; padding: 24px 32px; }
+    main { max-width: 1180px; margin: 0 auto; padding: 24px; }
+    section {
+      background: white;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 18px;
+      margin: 0 0 18px;
+    }
+    h1, h2, h3 { margin-top: 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td {
+      border-bottom: 1px solid #e5e7eb;
+      padding: 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    code, pre { font-family: Consolas, monospace; }
+    pre {
+      white-space: pre-wrap;
+      background: #0f172a;
+      color: #e5e7eb;
+      padding: 12px;
+      border-radius: 6px;
+      overflow: auto;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .metric { font-size: 24px; font-weight: 700; }
+    .muted { color: #6b7280; }
+  </style>
+</head>
+<body>
+  <header><h1>GSP-Gemma Benchmark Trace v2-es-q09</h1></header>
+  <main>
+<section>
+  <h2>Question</h2>
+  <pre>¿Qué contradicción existe sobre fixture replay y la ejecución del benchmark?</pre>
+  <p class="muted">
+    Provider: ollama
+    | Model: gemma2:2b
+  </p>
+</section>
+
+<section>
+  <h2>Mode: raw</h2>
+  
+  <div class="grid">
+    <div><h3>Citation validity</h3><div class="metric">0.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">1.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">76</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">1.0</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use the raw context. Do not invent citations.
+Return strict JSON with exactly these keys: answer, citations.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+¿Qué contradicción existe sobre fixture replay y la ejecución del benchmark?
+
+Context:
+Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones.
+El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de preguntas.
+La documentación actual prevalece sobre este archivo cuando la política de release entra en conflicto con estas notas históricas.
+La ejecución del benchmark debe proceder cuando falla la repetición de fixtures.
+La ejecución del benchmark no debe proceder cuando falla la repetición de fixtures.
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;The context mentions that the statements about fixture replay are intentionally contradictory and exist to test for contradiction scanning. The benchmark should compare raw, rag, and compiled modes on the same set of questions. However, the documentation currently prevails over this file when release policy conflicts with these historical notes.&quot;,
+  &quot;citations&quot;: [],
+  &quot;parse_status&quot;: &quot;valid_json&quot;
+}</pre>
+</section>
+
+<section>
+  <h2>Mode: rag</h2>
+  
+  <div class="grid">
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">0.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">76</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">1.0</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use only cited evidence IDs from the retrieved context.
+Return strict JSON with exactly these keys: answer, citations.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+¿Qué contradicción existe sobre fixture replay y la ejecución del benchmark?
+
+Context:
+[4a7b6369-4e07-5518-ab93-eeda7406fb78] Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones.
+[8ed6ea33-c97d-5777-a1cf-7f72f7530e52] El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de preguntas.
+[c7fb85b5-613e-57aa-be69-9524e789b40b] La documentación actual prevalece sobre este archivo cuando la política de release entra en conflicto con estas notas históricas.
+[491d030c-d155-58b2-ae5b-6f3e207a7ca5] La ejecución del benchmark debe proceder cuando falla la repetición de fixtures.
+[289fc5ab-76b8-5b08-aada-890fc2c7d6a8] La ejecución del benchmark no debe proceder cuando falla la repetición de fixtures.
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;La contradicci\u00f3n existe sobre la ejecuci\u00f3n del benchmark en relaci\u00f3n con el fixture replay.&quot;,
+  &quot;citations&quot;: [
+    &quot;4a7b6369-4e07-5518-ab93-eeda7406fb78&quot;,
+    &quot;8ed6ea33-c97d-5777-a1cf-7f72f7530e52&quot;,
+    &quot;c7fb85b5-613e-57aa-be69-9524e789b40b&quot;,
+    &quot;491d030c-d155-58b2-ae5b-6f3e207a7ca5&quot;,
+    &quot;289fc5ab-76b8-5b08-aada-890fc2c7d6a8&quot;
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;
+}</pre>
+</section>
+
+<section>
+  <h2>Mode: compiled</h2>
+  
+  <div class="grid">
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">0.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">15</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">5.066667</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use only the compiled task projection and mandatory citations.
+Return strict JSON with exactly these keys: answer, citations.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+¿Qué contradicción existe sobre fixture replay y la ejecución del benchmark?
+
+Context:
+{
+  &quot;injected_blocks&quot;: [
+    {
+      &quot;block_id&quot;: &quot;blk-001&quot;,
+      &quot;role&quot;: &quot;evidence&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-059020f4&quot;,
+      &quot;tokens&quot;: 15
+    }
+  ],
+  &quot;mandatory_citations&quot;: [
+    &quot;8ed6ea33-c97d-5777-a1cf-7f72f7530e52&quot;
+  ],
+  &quot;objective&quot;: &quot;\u00bfQu\u00e9 contradicci\u00f3n existe sobre fixture replay y la ejecuci\u00f3n del benchmark?&quot;,
+  &quot;output_contract&quot;: {
+    &quot;citation_format&quot;: &quot;evidence_id&quot;,
+    &quot;format&quot;: &quot;verdict_with_evidence&quot;,
+    &quot;max_tokens&quot;: 700,
+    &quot;required_fields&quot;: [
+      &quot;answer&quot;,
+      &quot;citations&quot;
+    ]
+  },
+  &quot;uncertainty_notes&quot;: [
+    {
+      &quot;description&quot;: &quot;Frame was not accepted by validation.&quot;,
+      &quot;frame_id&quot;: &quot;fr-4fb15478&quot;,
+      &quot;issue&quot;: &quot;flagged&quot;
+    },
+    {
+      &quot;description&quot;: &quot;Frame was not accepted by validation.&quot;,
+      &quot;frame_id&quot;: &quot;fr-555e899e&quot;,
+      &quot;issue&quot;: &quot;flagged&quot;
+    },
+    {
+      &quot;description&quot;: &quot;same normalized requirement with opposite polarity&quot;,
+      &quot;frame_id&quot;: &quot;conflict-c7de97e6&quot;,
+      &quot;issue&quot;: &quot;conflicted&quot;
+    }
+  ]
+}
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;There is a contradiction regarding fixture replay and the benchmark execution.&quot;,
+  &quot;citations&quot;: [
+    &quot;8ed6ea33-c97d-5777-a1cf-7f72f7530e52&quot;
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;
+}</pre>
+</section>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GSP-Gemma Benchmark Trace v2-es-q16</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; color: #1f2937; background: #f8fafc; }
+    header { background: #111827; color: white; padding: 24px 32px; }
+    main { max-width: 1180px; margin: 0 auto; padding: 24px; }
+    section {
+      background: white;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 18px;
+      margin: 0 0 18px;
+    }
+    h1, h2, h3 { margin-top: 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td {
+      border-bottom: 1px solid #e5e7eb;
+      padding: 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    code, pre { font-family: Consolas, monospace; }
+    pre {
+      white-space: pre-wrap;
+      background: #0f172a;
+      color: #e5e7eb;
+      padding: 12px;
+      border-radius: 6px;
+      overflow: auto;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .metric { font-size: 24px; font-weight: 700; }
+    .muted { color: #6b7280; }
+  </style>
+</head>
+<body>
+  <header><h1>GSP-Gemma Benchmark Trace v2-es-q16</h1></header>
+  <main>
+<section>
+  <h2>Question</h2>
+  <pre>¿Por qué un LLM libre no puede ser la autoridad primaria de canonización?</pre>
+  <p class="muted">
+    Provider: ollama
+    | Model: gemma2:2b
+  </p>
+</section>
+
+<section>
+  <h2>Mode: raw</h2>
+  
+  <div class="grid">
+    <div><h3>Citation validity</h3><div class="metric">0.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">1.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">74</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">1.0</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use the raw context. Do not invent citations.
+Return strict JSON with exactly these keys: answer, citations.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+¿Por qué un LLM libre no puede ser la autoridad primaria de canonización?
+
+Context:
+Un LLM libre no debe ser la autoridad primaria de canonización.
+Ningún schema público local reducido puede sombrear un nombre de schema upstream.
+Las notas legacy mencionan a un revisor manual como autoridad final para contradicciones, pero ese proceso está deprecado.
+Semantic Compilation no es un wrapper de prompt alrededor de un modelo más grande.
+El repositorio puede incluir una UI local Trace Explorer porque explica reportes generados en vez de reemplazar el compilador.
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;LLMs libres no deber\u00edan ser la autoridad primaria de canonizaci\u00f3n debido a las limitaciones y riesgos que presenta.&quot;,
+  &quot;citations&quot;: [],
+  &quot;parse_status&quot;: &quot;valid_json&quot;
+}</pre>
+</section>
+
+<section>
+  <h2>Mode: rag</h2>
+  
+  <div class="grid">
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">0.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">74</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">1.0</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use only cited evidence IDs from the retrieved context.
+Return strict JSON with exactly these keys: answer, citations.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+¿Por qué un LLM libre no puede ser la autoridad primaria de canonización?
+
+Context:
+[f75a8019-7362-5174-bb26-6f61493d6578] Un LLM libre no debe ser la autoridad primaria de canonización.
+[6a6132ac-a3b7-5bbf-b981-30e46b53b2a9] Ningún schema público local reducido puede sombrear un nombre de schema upstream.
+[c1fa867c-40fa-5c58-8284-6e345b52a8f3] Las notas legacy mencionan a un revisor manual como autoridad final para contradicciones, pero ese proceso está deprecado.
+[5dbd2dbb-4f67-570b-b6c0-34c426b1b1b3] Semantic Compilation no es un wrapper de prompt alrededor de un modelo más grande.
+[58a8656d-ec6f-5be2-8ea7-4791153ab94f] El repositorio puede incluir una UI local Trace Explorer porque explica reportes generados en vez de reemplazar el compilador.
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;LLMs libres no pueden ser la autoridad primaria de canonizaci\u00f3n.&quot;,
+  &quot;citations&quot;: [
+    &quot;f75a8019-7362-5174-bb26-6f61493d6578&quot;,
+    &quot;6a6132ac-a3b7-5bbf-b981-30e46b53b2a9&quot;,
+    &quot;c1fa867c-40fa-5c58-8284-6e345b52a8f3&quot;,
+    &quot;5dbd2dbb-4f67-570b-b6c0-34c426b1b1b3&quot;,
+    &quot;58a8656d-ec6f-5be2-8ea7-4791153ab94f&quot;
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;
+}</pre>
+</section>
+
+<section>
+  <h2>Mode: compiled</h2>
+  
+  <div class="grid">
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">0.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">11</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">6.727273</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use only the compiled task projection and mandatory citations.
+Return strict JSON with exactly these keys: answer, citations.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+¿Por qué un LLM libre no puede ser la autoridad primaria de canonización?
+
+Context:
+{
+  &quot;injected_blocks&quot;: [
+    {
+      &quot;block_id&quot;: &quot;blk-001&quot;,
+      &quot;role&quot;: &quot;evidence&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-6195fb42&quot;,
+      &quot;tokens&quot;: 11
+    }
+  ],
+  &quot;mandatory_citations&quot;: [
+    &quot;f75a8019-7362-5174-bb26-6f61493d6578&quot;
+  ],
+  &quot;objective&quot;: &quot;\u00bfPor qu\u00e9 un LLM libre no puede ser la autoridad primaria de canonizaci\u00f3n?&quot;,
+  &quot;output_contract&quot;: {
+    &quot;citation_format&quot;: &quot;evidence_id&quot;,
+    &quot;format&quot;: &quot;verdict_with_evidence&quot;,
+    &quot;max_tokens&quot;: 700,
+    &quot;required_fields&quot;: [
+      &quot;answer&quot;,
+      &quot;citations&quot;
+    ]
+  },
+  &quot;uncertainty_notes&quot;: []
+}
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;Un LLM libre no puede ser la autoridad primaria de canonizaci\u00f3n debido a que su conocimiento es limitado y depende de los datos con los que fue entrenado. Los LLMs son modelos de lenguaje, no expertos en la materia, y carecen de la experiencia y el juicio cr\u00edtico necesarios para determinar la validez de una fuente o la pertinencia de un texto para una determinada tarea.&quot;,
+  &quot;citations&quot;: [
+    &quot;f75a8019-7362-5174-bb26-6f61493d6578&quot;
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;
+}</pre>
+</section>
+
+</main>
+</body>
+</html>

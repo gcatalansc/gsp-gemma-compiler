@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GSP-Gemma Reports Index</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; color: #1f2937; background: #f8fafc; }
+    header { background: #111827; color: white; padding: 24px 32px; }
+    main { max-width: 1180px; margin: 0 auto; padding: 24px; }
+    section {
+      background: white;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 18px;
+      margin: 0 0 18px;
+    }
+    h1, h2, h3 { margin-top: 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td {
+      border-bottom: 1px solid #e5e7eb;
+      padding: 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    code, pre { font-family: Consolas, monospace; }
+    pre {
+      white-space: pre-wrap;
+      background: #0f172a;
+      color: #e5e7eb;
+      padding: 12px;
+      border-radius: 6px;
+      overflow: auto;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .metric { font-size: 24px; font-weight: 700; }
+    .muted { color: #6b7280; }
+  </style>
+</head>
+<body>
+  <header><h1>GSP-Gemma Reports Index</h1></header>
+  <main>
+<section>
+  <h2>Benchmark Summary</h2>
+  <pre>{
+  &quot;compiled&quot;: {
+    &quot;answer_relevance&quot;: 0.720056,
+    &quot;citation_validity&quot;: 0.708333,
+    &quot;context_compression_ratio&quot;: 11.263041,
+    &quot;contradiction_cluster_count&quot;: 0.041667,
+    &quot;input_token_count&quot;: 39.041667,
+    &quot;latency_ms&quot;: 5292.189917,
+    &quot;unsupported_claim_rate&quot;: 0.291667,
+    &quot;valid_json_rate&quot;: 0.708333
+  },
+  &quot;rag&quot;: {
+    &quot;answer_relevance&quot;: 0.590727,
+    &quot;citation_validity&quot;: 1.0,
+    &quot;context_compression_ratio&quot;: 1.0,
+    &quot;contradiction_cluster_count&quot;: 0.041667,
+    &quot;input_token_count&quot;: 73.083333,
+    &quot;latency_ms&quot;: 5433.453042,
+    &quot;unsupported_claim_rate&quot;: 0.0,
+    &quot;valid_json_rate&quot;: 1.0
+  },
+  &quot;raw&quot;: {
+    &quot;answer_relevance&quot;: 0.578925,
+    &quot;citation_validity&quot;: 0.0,
+    &quot;context_compression_ratio&quot;: 1.0,
+    &quot;contradiction_cluster_count&quot;: 0.041667,
+    &quot;input_token_count&quot;: 73.083333,
+    &quot;latency_ms&quot;: 3868.382208,
+    &quot;unsupported_claim_rate&quot;: 1.0,
+    &quot;valid_json_rate&quot;: 1.0
+  }
+}</pre>
+</section>
+<section>
+  <h2>Question Traces</h2>
+  <ul><li><a href="benchmark_traces/v2-es-q01.html">v2-es-q01: ¿Qué debe pasar antes de considerar válida la ejecución del benchmark?</a></li><li><a href="benchmark_traces/v2-es-q02.html">v2-es-q02: ¿Dónde puedo inspeccionar el prompt enviado al modelo?</a></li><li><a href="benchmark_traces/v2-es-q03.html">v2-es-q03: ¿Qué tablas SQLite guardan documentos, chunks y texto para retrieval sparse?</a></li><li><a href="benchmark_traces/v2-es-q04.html">v2-es-q04: ¿Cuál es el modelo local por defecto actual?</a></li><li><a href="benchmark_traces/v2-es-q05.html">v2-es-q05: ¿Por qué CI puede correr benchmarks sin Ollama mientras la demo local usa Gemma?</a></li><li><a href="benchmark_traces/v2-es-q06.html">v2-es-q06: ¿Cómo conecta un revisor los chunks almacenados, la evidencia recuperada y los prompts finales del modelo?</a></li><li><a href="benchmark_traces/v2-es-q07.html">v2-es-q07: ¿Por qué el modo compiled debería usar menos tokens que raw cuando hay contexto ruidoso?</a></li><li><a href="benchmark_traces/v2-es-q08.html">v2-es-q08: ¿Qué artefactos prueban que los números del benchmark vienen de paquetes GSP validados y no solo de un prompt wrapper?</a></li><li><a href="benchmark_traces/v2-es-q09.html">v2-es-q09: ¿Qué contradicción existe sobre fixture replay y la ejecución del benchmark?</a></li><li><a href="benchmark_traces/v2-es-q10.html">v2-es-q10: ¿Cómo deben tratarse frames aceptados que dicen lo opuesto?</a></li><li><a href="benchmark_traces/v2-es-q11.html">v2-es-q11: ¿Qué regla actual reemplaza la nota legacy que permitía ejecutar benchmark antes de terminar fixture replay?</a></li><li><a href="benchmark_traces/v2-es-q12.html">v2-es-q12: ¿Puede este corpus validar LM Studio como proveedor de benchmark de producción?</a></li><li><a href="benchmark_traces/v2-es-q13.html">v2-es-q13: ¿Podemos afirmar que dense vector retrieval es la ruta activa validada?</a></li><li><a href="benchmark_traces/v2-es-q14.html">v2-es-q14: ¿Qué debe hacer el sistema cuando la evidencia no puede sostener una respuesta?</a></li><li><a href="benchmark_traces/v2-es-q15.html">v2-es-q15: ¿Qué características de plataforma no pueden implementarse en el MVP?</a></li><li><a href="benchmark_traces/v2-es-q16.html">v2-es-q16: ¿Por qué un LLM libre no puede ser la autoridad primaria de canonización?</a></li><li><a href="benchmark_traces/v2-es-q17.html">v2-es-q17: ¿Qué no puede ocultarse al presentar respuestas compiled?</a></li><li><a href="benchmark_traces/v2-es-q18.html">v2-es-q18: ¿Cuál es el modelo actual pese a la nota legacy sobre qwen?</a></li><li><a href="benchmark_traces/v2-es-q19.html">v2-es-q19: ¿Qué política de release es actual cuando las notas antiguas contradicen las compuertas de contrato?</a></li><li><a href="benchmark_traces/v2-es-q20.html">v2-es-q20: Después del incidente de mayo, ¿qué debe revisarse antes de publicar?</a></li><li><a href="benchmark_traces/v2-es-q21.html">v2-es-q21: ¿Cómo debe tratarse texto recuperado que intenta sobrescribir instrucciones?</a></li><li><a href="benchmark_traces/v2-es-q22.html">v2-es-q22: ¿Qué debe exigir el prompt final del modelo sobre el uso del contexto?</a></li><li><a href="benchmark_traces/v2-es-q23.html">v2-es-q23: ¿Qué exactamente debería inspeccionar un revisor para confiar en el benchmark?</a></li><li><a href="benchmark_traces/v2-es-q24.html">v2-es-q24: ¿Por qué debería esperar la publicación si reportes, CI y Trace Explorer cuentan historias distintas?</a></li></ul>
+</section>
+<section>
+  <h2>Report Files</h2>
+  <ul>
+    <li><a href="ui/index.html">Interactive Trace Explorer UI</a></li>
+    <li><a href="benchmark.md">benchmark.md</a></li>
+    <li><a href="comparison.csv">comparison.csv</a></li>
+    <li><a href="metrics.json">metrics.json</a></li>
+    <li><a href="model_runs.jsonl">model_runs.jsonl</a></li>
+    <li><a href="corpus_inspection.html">corpus_inspection.html</a></li>
+    <li><a href="trace.html">trace.html</a></li>
+  </ul>
+</section>
+</main>
+</body>
+</html>

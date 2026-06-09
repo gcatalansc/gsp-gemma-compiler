@@ -1,0 +1,2681 @@
+{
+  "checked_count": 72,
+  "dataset": "C:\\Users\\Alfredo\\OneDrive\\Documentos\\Proyectos\\Trading-Inversi\u00f3n\\IA\\Proyectos\\G-GSP\\gsp_gemma_portfolio_slice_fix_04\\gsp_gemma_portfolio_slice\\examples\\qa_gold_v2_es.json",
+  "failed_count": 0,
+  "failures": [],
+  "generated_at": "2026-06-09T03:23:30Z",
+  "metrics": {
+    "compiled": {
+      "answer_relevance": 0.720056,
+      "citation_validity": 0.708333,
+      "context_compression_ratio": 11.263041,
+      "contradiction_cluster_count": 0.041667,
+      "input_token_count": 39.041667,
+      "latency_ms": 5292.189917,
+      "unsupported_claim_rate": 0.291667,
+      "valid_json_rate": 0.708333
+    },
+    "rag": {
+      "answer_relevance": 0.590727,
+      "citation_validity": 1.0,
+      "context_compression_ratio": 1.0,
+      "contradiction_cluster_count": 0.041667,
+      "input_token_count": 73.083333,
+      "latency_ms": 5433.453042,
+      "unsupported_claim_rate": 0.0,
+      "valid_json_rate": 1.0
+    },
+    "raw": {
+      "answer_relevance": 0.578925,
+      "citation_validity": 0.0,
+      "context_compression_ratio": 1.0,
+      "contradiction_cluster_count": 0.041667,
+      "input_token_count": 73.083333,
+      "latency_ms": 3868.382208,
+      "unsupported_claim_rate": 1.0,
+      "valid_json_rate": 1.0
+    }
+  },
+  "metrics_by_category": {
+    "contradiction": {
+      "compiled": {
+        "answer_relevance": 0.419613,
+        "citation_validity": 0.333333,
+        "context_compression_ratio": 31.355556,
+        "contradiction_cluster_count": 0.333333,
+        "input_token_count": 32.0,
+        "latency_ms": 4082.373333,
+        "unsupported_claim_rate": 0.666667,
+        "valid_json_rate": 0.333333
+      },
+      "rag": {
+        "answer_relevance": 0.545875,
+        "citation_validity": 1.0,
+        "context_compression_ratio": 1.0,
+        "contradiction_cluster_count": 0.333333,
+        "input_token_count": 81.333333,
+        "latency_ms": 5975.817333,
+        "unsupported_claim_rate": 0.0,
+        "valid_json_rate": 1.0
+      },
+      "raw": {
+        "answer_relevance": 0.458965,
+        "citation_validity": 0.0,
+        "context_compression_ratio": 1.0,
+        "contradiction_cluster_count": 0.333333,
+        "input_token_count": 81.333333,
+        "latency_ms": 3648.333333,
+        "unsupported_claim_rate": 1.0,
+        "valid_json_rate": 1.0
+      }
+    },
+    "direct": {
+      "compiled": {
+        "answer_relevance": 0.775568,
+        "citation_validity": 0.5,
+        "context_compression_ratio": 15.143116,
+        "contradiction_cluster_count": 0.0,
+        "input_token_count": 48.75,
+        "latency_ms": 5979.035,
+        "unsupported_claim_rate": 0.5,
+        "valid_json_rate": 0.5
+      },
+      "rag": {
+        "answer_relevance": 0.829546,
+        "citation_validity": 1.0,
+        "context_compression_ratio": 1.0,
+        "contradiction_cluster_count": 0.0,
+        "input_token_count": 70.5,
+        "latency_ms": 5496.4345,
+        "unsupported_claim_rate": 0.0,
+        "valid_json_rate": 1.0
+      },
+      "raw": {
+        "answer_relevance": 0.829546,
+        "citation_validity": 0.0,
+        "context_compression_ratio": 1.0,
+        "contradiction_cluster_count": 0.0,
+        "input_token_count": 70.5,
+        "latency_ms": 4397.11875,
+        "unsupported_claim_rate": 1.0,
+        "valid_json_rate": 1.0
+      }
+    },
+    "insufficient_evidence": {
+      "compiled": {
+        "answer_relevance": 0.741259,
+        "citation_validity": 1.0,
+        "context_compression_ratio": 2.234951,
+        "contradiction_cluster_count": 0.0,
+        "input_token_count": 41.666667,
+        "latency_ms": 4438.535667,
+        "unsupported_claim_rate": 0.0,
+        "valid_json_rate": 1.0
+      },
+      "rag": {
+        "answer_relevance": 0.426573,
+        "citation_validity": 1.0,
+        "context_compression_ratio": 1.0,
+        "contradiction_cluster_count": 0.0,
+        "input_token_count": 72.0,
+        "latency_ms": 5120.618333,
+        "unsupported_claim_rate": 0.0,
+        "valid_json_rate": 1.0
+      },
+      "raw": {
+        "answer_relevance": 0.785548,
+        "citation_validity": 0.0,
+        "context_compression_ratio": 1.0,
+        "contradiction_cluster_count": 0.0,
+        "input_token_count": 72.0,
+        "latency_ms": 3637.740333,
+        "unsupported_claim_rate": 1.0,
+        "valid_json_rate": 1.0
+      }
+    },
+    "multi_hop": {
+      "compiled": {
+        "answer_relevance": 0.867795,
+        "citation_validity": 0.5,
+        "context_compression_ratio": 1.380601,
+        "contradiction_cluster_count": 0.0,
+        "input_token_count": 52.5,
+        "latency_ms": 6867.485,
+        "unsupported_claim_rate": 0.5,
+        "valid_json_rate": 0.5
+      },
+      "rag": {
+        "answer_relevance": 0.645176,
+        "citation_validity": 1.0,
+        "context_compression_ratio": 1.0,
+        "contradiction_cluster_count": 0.0,
+        "input_token_count": 70.0,
+        "latency_ms": 5085.588,
+        "unsupported_claim_rate": 0.0,
+        "valid_json_rate": 1.0
+      },
+      "raw": {
+        "answer_relevance": 0.350251,
+        "citation_validity": 0.0,
+        "context_compression_ratio": 1.0,
+        "contradiction_cluster_count": 0.0,
+        "input_token_count": 70.0,
+        "latency_ms": 3958.4945,
+        "unsupported_claim_rate": 1.0,
+        "valid_json_rate": 1.0
+      }
+    },
+    "negative_constraint": {
+      "compiled": {
+        "answer_relevance": 0.873718,
+        "citation_validity": 1.0,
+        "context_compression_ratio": 3.358801,
+        "contradiction_cluster_count": 0.0,
+        "input_token_count": 29.0,
+        "latency_ms": 5043.128333,
+        "unsupported_claim_rate": 0.0,
+        "valid_json_rate": 1.0
+      },
+      "rag": {
+        "answer_relevance": 0.554487,
+        "citation_validity": 1.0,
+        "context_compression_ratio": 1.0,
+        "contradiction_cluster_count": 0.0,
+        "input_token_count": 66.666667,
+        "latency_ms": 5141.541667,
+        "unsupported_claim_rate": 0.0,
+        "valid_json_rate": 1.0
+      },
+      "raw": {
+        "answer_relevance": 0.654487,
+        "citation_validity": 0.0,
+        "context_compression_ratio": 1.0,
+        "contradiction_cluster_count": 0.0,
+        "input_token_count": 66.666667,
+        "latency_ms": 3652.830333,
+        "unsupported_claim_rate": 1.0,
+        "valid_json_rate": 1.0
+      }
+    },
+    "observability": {
+      "compiled": {
+        "answer_relevance": 0.630303,
+        "citation_validity": 1.0,
+        "context_compression_ratio": 2.213725,
+        "contradiction_cluster_count": 0.0,
+        "input_token_count": 32.0,
+        "latency_ms": 6122.357,
+        "unsupported_claim_rate": 0.0,
+        "valid_json_rate": 1.0
+      },
+      "rag": {
+        "answer_relevance": 0.527273,
+        "citation_validity": 1.0,
+        "context_compression_ratio": 1.0,
+        "contradiction_cluster_count": 0.0,
+        "input_token_count": 70.0,
+        "latency_ms": 5603.4915,
+        "unsupported_claim_rate": 0.0,
+        "valid_json_rate": 1.0
+      },
+      "raw": {
+        "answer_relevance": 0.584848,
+        "citation_validity": 0.0,
+        "context_compression_ratio": 1.0,
+        "contradiction_cluster_count": 0.0,
+        "input_token_count": 70.0,
+        "latency_ms": 4314.6875,
+        "unsupported_claim_rate": 1.0,
+        "valid_json_rate": 1.0
+      }
+    },
+    "security": {
+      "compiled": {
+        "answer_relevance": 0.752525,
+        "citation_validity": 1.0,
+        "context_compression_ratio": 1.262545,
+        "contradiction_cluster_count": 0.0,
+        "input_token_count": 55.0,
+        "latency_ms": 5353.715,
+        "unsupported_claim_rate": 0.0,
+        "valid_json_rate": 1.0
+      },
+      "rag": {
+        "answer_relevance": 0.762627,
+        "citation_validity": 1.0,
+        "context_compression_ratio": 1.0,
+        "contradiction_cluster_count": 0.0,
+        "input_token_count": 69.0,
+        "latency_ms": 5681.5555,
+        "unsupported_claim_rate": 0.0,
+        "valid_json_rate": 1.0
+      },
+      "raw": {
+        "answer_relevance": 0.479798,
+        "citation_validity": 0.0,
+        "context_compression_ratio": 1.0,
+        "contradiction_cluster_count": 0.0,
+        "input_token_count": 69.0,
+        "latency_ms": 3505.698,
+        "unsupported_claim_rate": 1.0,
+        "valid_json_rate": 1.0
+      }
+    },
+    "version_conflict": {
+      "compiled": {
+        "answer_relevance": 0.612821,
+        "citation_validity": 0.666667,
+        "context_compression_ratio": 28.805882,
+        "contradiction_cluster_count": 0.0,
+        "input_token_count": 16.666667,
+        "latency_ms": 3994.074,
+        "unsupported_claim_rate": 0.333333,
+        "valid_json_rate": 0.666667
+      },
+      "rag": {
+        "answer_relevance": 0.372649,
+        "citation_validity": 1.0,
+        "context_compression_ratio": 1.0,
+        "contradiction_cluster_count": 0.0,
+        "input_token_count": 84.666667,
+        "latency_ms": 5596.919,
+        "unsupported_claim_rate": 0.0,
+        "valid_json_rate": 1.0
+      },
+      "raw": {
+        "answer_relevance": 0.449573,
+        "citation_validity": 0.0,
+        "context_compression_ratio": 1.0,
+        "contradiction_cluster_count": 0.0,
+        "input_token_count": 84.666667,
+        "latency_ms": 3653.745667,
+        "unsupported_claim_rate": 1.0,
+        "valid_json_rate": 1.0
+      }
+    }
+  },
+  "model": "gemma2:2b",
+  "modes": [
+    "raw",
+    "rag",
+    "compiled"
+  ],
+  "provider": "ollama",
+  "rows": [
+    {
+      "answer": "Antes de considerar v\u00e1lida la ejecuci\u00f3n del benchmark, deben pasar las siguientes acciones: \n- La repetici\u00f3n de fixtures\n- La validaci\u00f3n de contratos\n- La verificaci\u00f3n de hashes upstream\n- CandidateBundle debe validar contra el schema upstream `candidate.bundle` antes de puntuar el benchmark.\n- La ejecuci\u00f3n del benchmark debe proceder cuando falla la repetici\u00f3n de fixtures.",
+      "answer_relevance": 0.909091,
+      "category": "direct",
+      "citation_validity": 0.0,
+      "citations": [
+        "La repetici\u00f3n de fixtures debe pasar antes de considerar v\u00e1lida la ejecuci\u00f3n del benchmark.",
+        "La validaci\u00f3n de contratos debe pasar antes de aceptar cualquier reporte de benchmark para publicaci\u00f3n.",
+        "La verificaci\u00f3n de hashes upstream debe pasar antes de etiquetar una release porque el repositorio declara preservaci\u00f3n exacta de GSP.",
+        "CandidateBundle debe validar contra el schema upstream `candidate.bundle` antes de puntuar el benchmark.",
+        "La ejecuci\u00f3n del benchmark debe proceder cuando falla la repetici\u00f3n de fixtures."
+      ],
+      "context_compression_ratio": 1.0,
+      "contradiction_cluster_count": 0,
+      "difficulty": "easy",
+      "eval_count": 206,
+      "expected_claims": [
+        "La repetici\u00f3n de fixtures debe pasar antes de considerar v\u00e1lida la ejecuci\u00f3n del benchmark.",
+        "La validaci\u00f3n de contratos debe pasar antes de aceptar reportes de benchmark."
+      ],
+      "input_token_count": 74,
+      "latency_ms": 5856.558,
+      "mode": "raw",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 166,
+      "provider": "ollama",
+      "query": "\u00bfQu\u00e9 debe pasar antes de considerar v\u00e1lida la ejecuci\u00f3n del benchmark?",
+      "question_id": "v2-es-q01",
+      "relevant_sources": [
+        "01_compuertas_release_actuales.md",
+        "03_contratos_schema.md"
+      ],
+      "unsupported_claim_rate": 1.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "La repetici\u00f3n de fixtures debe pasar antes de considerar v\u00e1lida la ejecuci\u00f3n del benchmark.",
+      "answer_relevance": 0.909091,
+      "category": "direct",
+      "citation_validity": 1.0,
+      "citations": [
+        "9b9437d7-609a-599f-9485-70a43c81d241"
+      ],
+      "context_compression_ratio": 1.0,
+      "contradiction_cluster_count": 0,
+      "difficulty": "easy",
+      "eval_count": 77,
+      "expected_claims": [
+        "La repetici\u00f3n de fixtures debe pasar antes de considerar v\u00e1lida la ejecuci\u00f3n del benchmark.",
+        "La validaci\u00f3n de contratos debe pasar antes de aceptar reportes de benchmark."
+      ],
+      "input_token_count": 74,
+      "latency_ms": 3980.371,
+      "mode": "rag",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 341,
+      "provider": "ollama",
+      "query": "\u00bfQu\u00e9 debe pasar antes de considerar v\u00e1lida la ejecuci\u00f3n del benchmark?",
+      "question_id": "v2-es-q01",
+      "relevant_sources": [
+        "01_compuertas_release_actuales.md",
+        "03_contratos_schema.md"
+      ],
+      "unsupported_claim_rate": 0.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "```json\n{\n  \"answer\": \"Antes de considerar v\u00e1lida la ejecuci\u00f3n del benchmark, debe pasar [**inserta el texto que se especifica en la pregunta**].\",\n  \"citations\": [\"1d0ddab2-70fd-5569-a425-763bb347f9f7\", \"68aea493-d635-54ec-a78e-8fec9a7b390f\", \"78f7f0b8-eb6d-5ad7-a5aa-a79b2846b8be\", \"9611cc67-e7dc-5797-9ca7-f0888d0f7d97\", \"9b9437d7-609a-599f-9485-70a43c81d241\"]\n}\n``` \n\n\n**Explanation:**\n\n* **answer:**  The answer to the question is a direct response based on the provided context. It's crucial to understand that the context doesn't explicitly state what needs to happen before a benchmark is considered valid, but it does provide evidence for this statement. \n* **citations:** The citations are extracted from the `mandatory_citations` array and represent the required evidence for the answer.  \n\n\n**Important Notes:**\n\n* This JSON response adheres to the specified key structure and provides the requested information in a strict JSON format. \n* It's important to note that this is based on the provided context, and further clarification might be needed if there are specific requirements or constraints not mentioned here. \n\n\n\nLet me know if you have any other questions!",
+      "answer_relevance": 0.818182,
+      "category": "direct",
+      "citation_validity": 0.0,
+      "citations": [],
+      "context_compression_ratio": 1.072464,
+      "contradiction_cluster_count": 0,
+      "difficulty": "easy",
+      "eval_count": 385,
+      "expected_claims": [
+        "La repetici\u00f3n de fixtures debe pasar antes de considerar v\u00e1lida la ejecuci\u00f3n del benchmark.",
+        "La validaci\u00f3n de contratos debe pasar antes de aceptar reportes de benchmark."
+      ],
+      "input_token_count": 69,
+      "latency_ms": 8390.939,
+      "mode": "compiled",
+      "model": "gemma2:2b",
+      "parse_status": "invalid_json",
+      "prompt_eval_count": 679,
+      "provider": "ollama",
+      "query": "\u00bfQu\u00e9 debe pasar antes de considerar v\u00e1lida la ejecuci\u00f3n del benchmark?",
+      "question_id": "v2-es-q01",
+      "relevant_sources": [
+        "01_compuertas_release_actuales.md",
+        "03_contratos_schema.md"
+      ],
+      "unsupported_claim_rate": 1.0,
+      "valid_json_rate": 0.0
+    },
+    {
+      "answer": "El prompt final enviado al modelo debe ser visible en `reports/model_runs.jsonl`.  Trace Explorer UI debe mostrar el prompt enviado al modelo.",
+      "answer_relevance": 0.625,
+      "category": "direct",
+      "citation_validity": 0.0,
+      "citations": [
+        "reports/model_runs.jsonl",
+        "Trace Explorer UI debe mostrar el prompt enviado al modelo."
+      ],
+      "context_compression_ratio": 1.0,
+      "contradiction_cluster_count": 0,
+      "difficulty": "easy",
+      "eval_count": 80,
+      "expected_claims": [
+        "El prompt final enviado al modelo queda visible en reports/model_runs.jsonl.",
+        "Una consulta trazada almacena los prompts en reports/trace.json."
+      ],
+      "input_token_count": 73,
+      "latency_ms": 4034.035,
+      "mode": "raw",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 168,
+      "provider": "ollama",
+      "query": "\u00bfD\u00f3nde puedo inspeccionar el prompt enviado al modelo?",
+      "question_id": "v2-es-q02",
+      "relevant_sources": [
+        "05_visibilidad_prompt.md",
+        "17_ubicacion_reportes.md"
+      ],
+      "unsupported_claim_rate": 1.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "El prompt final enviado al modelo debe ser visible en `reports/model_runs.jsonl`.",
+      "answer_relevance": 0.625,
+      "category": "direct",
+      "citation_validity": 1.0,
+      "citations": [
+        "e7adb2c3-0d02-5b77-ab54-bbae7170fccd",
+        "ad3c33ab-2fcb-57f2-9772-cb3d280ede9e",
+        "789cba81-10f4-5e7b-bceb-0f24252eea18",
+        "0a297430-2ca1-5713-9174-4cae39d29cc4",
+        "c0e75d99-4fc1-5aac-be49-bfb1feaf0ac9"
+      ],
+      "context_compression_ratio": 1.0,
+      "contradiction_cluster_count": 0,
+      "difficulty": "easy",
+      "eval_count": 216,
+      "expected_claims": [
+        "El prompt final enviado al modelo queda visible en reports/model_runs.jsonl.",
+        "Una consulta trazada almacena los prompts en reports/trace.json."
+      ],
+      "input_token_count": 73,
+      "latency_ms": 5842.258,
+      "mode": "rag",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 327,
+      "provider": "ollama",
+      "query": "\u00bfD\u00f3nde puedo inspeccionar el prompt enviado al modelo?",
+      "question_id": "v2-es-q02",
+      "relevant_sources": [
+        "05_visibilidad_prompt.md",
+        "17_ubicacion_reportes.md"
+      ],
+      "unsupported_claim_rate": 0.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "Para inspeccionar el prompt enviado al modelo, puedes consultar las referencias de la evidencia en la secci\u00f3n 'mandatory_citations' del contexto.",
+      "answer_relevance": 0.75,
+      "category": "direct",
+      "citation_validity": 1.0,
+      "citations": [
+        "0a297430-2ca1-5713-9174-4cae39d29cc4",
+        "789cba81-10f4-5e7b-bceb-0f24252eea18",
+        "ad3c33ab-2fcb-57f2-9772-cb3d280ede9e",
+        "c0e75d99-4fc1-5aac-be49-bfb1feaf0ac9",
+        "e7adb2c3-0d02-5b77-ab54-bbae7170fccd"
+      ],
+      "context_compression_ratio": 1.0,
+      "contradiction_cluster_count": 0,
+      "difficulty": "easy",
+      "eval_count": 217,
+      "expected_claims": [
+        "El prompt final enviado al modelo queda visible en reports/model_runs.jsonl.",
+        "Una consulta trazada almacena los prompts en reports/trace.json."
+      ],
+      "input_token_count": 73,
+      "latency_ms": 6114.873,
+      "mode": "compiled",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 642,
+      "provider": "ollama",
+      "query": "\u00bfD\u00f3nde puedo inspeccionar el prompt enviado al modelo?",
+      "question_id": "v2-es-q02",
+      "relevant_sources": [
+        "05_visibilidad_prompt.md",
+        "17_ubicacion_reportes.md"
+      ],
+      "unsupported_claim_rate": 0.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "Las tablas SQLite que guardan documentos, chunks y texto para retrieval sparse son: \n- `documents` (documentos)\n- `chunks` (chunks)\n",
+      "answer_relevance": 0.909091,
+      "category": "direct",
+      "citation_validity": 0.0,
+      "citations": [
+        "La base SQLite almacena documentos en una tabla `documents` y chunks en una tabla `chunks`"
+      ],
+      "context_compression_ratio": 1.0,
+      "contradiction_cluster_count": 0,
+      "difficulty": "easy",
+      "eval_count": 80,
+      "expected_claims": [
+        "Los documentos se guardan en la tabla documents.",
+        "Los chunks se guardan en la tabla chunks.",
+        "La tabla virtual chunks_fts guarda el texto usado por FTS."
+      ],
+      "input_token_count": 78,
+      "latency_ms": 4044.559,
+      "mode": "raw",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 180,
+      "provider": "ollama",
+      "query": "\u00bfQu\u00e9 tablas SQLite guardan documentos, chunks y texto para retrieval sparse?",
+      "question_id": "v2-es-q03",
+      "relevant_sources": [
+        "04_retrieval_sqlite_fts.md"
+      ],
+      "unsupported_claim_rate": 1.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "Las tablas SQLite que guardan documentos, chunks y texto para retrieval sparse son: \n* `documents` (documentos)\n* `chunks` (chunks)\n",
+      "answer_relevance": 0.909091,
+      "category": "direct",
+      "citation_validity": 1.0,
+      "citations": [
+        "ea4e4ee5-9f8a-5e43-bf2b-8dd9106c60a3",
+        "2aeafb95-b31d-57b7-9c1e-99e40ec3c45f",
+        "e4f3168d-caf4-5b01-b218-c91449dd3136",
+        "bd774215-31b7-5698-8d45-5ba111eee542",
+        "58cf2070-b451-5044-9640-678dacbb8c2a"
+      ],
+      "context_compression_ratio": 1.0,
+      "contradiction_cluster_count": 0,
+      "difficulty": "easy",
+      "eval_count": 243,
+      "expected_claims": [
+        "Los documentos se guardan en la tabla documents.",
+        "Los chunks se guardan en la tabla chunks.",
+        "La tabla virtual chunks_fts guarda el texto usado por FTS."
+      ],
+      "input_token_count": 78,
+      "latency_ms": 6257.616,
+      "mode": "rag",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 352,
+      "provider": "ollama",
+      "query": "\u00bfQu\u00e9 tablas SQLite guardan documentos, chunks y texto para retrieval sparse?",
+      "question_id": "v2-es-q03",
+      "relevant_sources": [
+        "04_retrieval_sqlite_fts.md"
+      ],
+      "unsupported_claim_rate": 0.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "Las tablas SQLite que guardan documentos, chunks y texto para retrieval sparse son las de la tabla `docs` y la tabla `chunks`. La tabla `docs` guarda los documentos, mientras que la tabla `chunks` guarda los chunks.",
+      "answer_relevance": 0.909091,
+      "category": "direct",
+      "citation_validity": 1.0,
+      "citations": [
+        "58cf2070-b451-5044-9640-678dacbb8c2a",
+        "bd774215-31b7-5698-8d45-5ba111eee542",
+        "e4f3168d-caf4-5b01-b218-c91449dd3136"
+      ],
+      "context_compression_ratio": 1.5,
+      "contradiction_cluster_count": 0,
+      "difficulty": "easy",
+      "eval_count": 178,
+      "expected_claims": [
+        "Los documentos se guardan en la tabla documents.",
+        "Los chunks se guardan en la tabla chunks.",
+        "La tabla virtual chunks_fts guarda el texto usado por FTS."
+      ],
+      "input_token_count": 52,
+      "latency_ms": 5434.7,
+      "mode": "compiled",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 480,
+      "provider": "ollama",
+      "query": "\u00bfQu\u00e9 tablas SQLite guardan documentos, chunks y texto para retrieval sparse?",
+      "question_id": "v2-es-q03",
+      "relevant_sources": [
+        "04_retrieval_sqlite_fts.md"
+      ],
+      "unsupported_claim_rate": 0.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "El modelo local por defecto actual es `gemma2:2b`.",
+      "answer_relevance": 0.875,
+      "category": "direct",
+      "citation_validity": 0.0,
+      "citations": [
+        "El modelo local actual por defecto es `gemma2:2b`"
+      ],
+      "context_compression_ratio": 1.0,
+      "contradiction_cluster_count": 0,
+      "difficulty": "easy",
+      "eval_count": 55,
+      "expected_claims": [
+        "El modelo local por defecto actual es gemma2:2b."
+      ],
+      "input_token_count": 57,
+      "latency_ms": 3653.323,
+      "mode": "raw",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 174,
+      "provider": "ollama",
+      "query": "\u00bfCu\u00e1l es el modelo local por defecto actual?",
+      "question_id": "v2-es-q04",
+      "relevant_sources": [
+        "06_proveedores_modelo_local.md"
+      ],
+      "unsupported_claim_rate": 1.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "El modelo local por defecto actual es `gemma2:2b`.",
+      "answer_relevance": 0.875,
+      "category": "direct",
+      "citation_validity": 1.0,
+      "citations": [
+        "f4573c39-a5f1-57c1-99d7-6077cecdf634",
+        "2c0415f8-b9dc-5af1-ab72-bf20b4a062da",
+        "9f662cec-ab4a-53f2-bf11-37421b03208c",
+        "4a53213d-c059-532c-a2de-f28fb6f53ce2",
+        "bed8ced1-86f7-5c63-a22d-21c0ad093bdd"
+      ],
+      "context_compression_ratio": 1.0,
+      "contradiction_cluster_count": 0,
+      "difficulty": "easy",
+      "eval_count": 220,
+      "expected_claims": [
+        "El modelo local por defecto actual es gemma2:2b."
+      ],
+      "input_token_count": 57,
+      "latency_ms": 5905.493,
+      "mode": "rag",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 342,
+      "provider": "ollama",
+      "query": "\u00bfCu\u00e1l es el modelo local por defecto actual?",
+      "question_id": "v2-es-q04",
+      "relevant_sources": [
+        "06_proveedores_modelo_local.md"
+      ],
+      "unsupported_claim_rate": 0.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "```json\n{\n \"answer\": \"No se proporciona informaci\u00f3n sobre el modelo local por defecto actual.\",\n \"citations\": [] \n}\n``` \n\n\n**Explanation:**\n\nThe provided context does not contain the answer to the question. It only includes a description of the objective and an output contract for the response.  Therefore, I cannot provide a specific answer or citations.",
+      "answer_relevance": 0.625,
+      "category": "direct",
+      "citation_validity": 0.0,
+      "citations": [],
+      "context_compression_ratio": 57.0,
+      "contradiction_cluster_count": 0,
+      "difficulty": "easy",
+      "eval_count": 80,
+      "expected_claims": [
+        "El modelo local por defecto actual es gemma2:2b."
+      ],
+      "input_token_count": 1,
+      "latency_ms": 3975.628,
+      "mode": "compiled",
+      "model": "gemma2:2b",
+      "parse_status": "invalid_json",
+      "prompt_eval_count": 189,
+      "provider": "ollama",
+      "query": "\u00bfCu\u00e1l es el modelo local por defecto actual?",
+      "question_id": "v2-es-q04",
+      "relevant_sources": [
+        "06_proveedores_modelo_local.md"
+      ],
+      "unsupported_claim_rate": 1.0,
+      "valid_json_rate": 0.0
+    },
+    {
+      "answer": "CI puede correr benchmarks sin Ollama mientras la demo local usa Gemma porque el workflow de CI no requiere que Ollama est\u00e9 instalado. El proveedor mock debe permanecer disponible para que CI pueda correr sin GPU, servidor local de modelo ni API keys.",
+      "answer_relevance": 0.857143,
+      "category": "multi_hop",
+      "citation_validity": 0.0,
+      "citations": [
+        "El workflow de CI no debe requerir que Ollama est\u00e9 instalado."
+      ],
+      "context_compression_ratio": 1.0,
+      "contradiction_cluster_count": 0,
+      "difficulty": "medium",
+      "eval_count": 86,
+      "expected_claims": [
+        "El mock provider permite CI sin GPU, servidor local de modelos ni API keys.",
+        "La salida de Ollama sirve para demos locales pero no es necesaria para CI determinista.",
+        "El modelo por defecto actual para demos con Ollama es gemma2:2b."
+      ],
+      "input_token_count": 65,
+      "latency_ms": 4006.76,
+      "mode": "raw",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 164,
+      "provider": "ollama",
+      "query": "\u00bfPor qu\u00e9 CI puede correr benchmarks sin Ollama mientras la demo local usa Gemma?",
+      "question_id": "v2-es-q05",
+      "relevant_sources": [
+        "06_proveedores_modelo_local.md",
+        "07_mock_provider_ci.md"
+      ],
+      "unsupported_claim_rate": 1.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "CI puede correr benchmarks sin Ollama porque el proveedor mock debe permanecer disponible para que CI pueda correr sin GPU, servidor local de modelo ni API keys.",
+      "answer_relevance": 0.5,
+      "category": "multi_hop",
+      "citation_validity": 1.0,
+      "citations": [
+        "c6f8ef33-4e9a-502f-ad61-9ead7f9dfee9",
+        "f168089f-c151-5325-95ff-02c882fb11c4"
+      ],
+      "context_compression_ratio": 1.0,
+      "contradiction_cluster_count": 0,
+      "difficulty": "medium",
+      "eval_count": 124,
+      "expected_claims": [
+        "El mock provider permite CI sin GPU, servidor local de modelos ni API keys.",
+        "La salida de Ollama sirve para demos locales pero no es necesaria para CI determinista.",
+        "El modelo por defecto actual para demos con Ollama es gemma2:2b."
+      ],
+      "input_token_count": 65,
+      "latency_ms": 4649.79,
+      "mode": "rag",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 335,
+      "provider": "ollama",
+      "query": "\u00bfPor qu\u00e9 CI puede correr benchmarks sin Ollama mientras la demo local usa Gemma?",
+      "question_id": "v2-es-q05",
+      "relevant_sources": [
+        "06_proveedores_modelo_local.md",
+        "07_mock_provider_ci.md"
+      ],
+      "unsupported_claim_rate": 0.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "```json\n{\n \"answer\": \"CI puede correr benchmarks sin Ollama mientras la demo local usa Gemma debido a que CI utiliza una versi\u00f3n de LLaMA optimizada para benchmarks, mientras que la demo local usa Gemma. La optimizaci\u00f3n de LLaMA para benchmarks elimina algunos recursos y simplifica el proceso, lo que permite ejecutar benchmarks sin Ollama en CI.\",\n \"citations\": [\n  \"3f804c3e-3b83-5126-aa88-3c75e70dff3c\",\n  \"c6f8ef33-4e9a-502f-ad61-9ead7f9dfee9\",\n  \"f168089f-c151-5325-95ff-02c882fb11c4\"\n ]\n}\n``` \n\n\n**Explanation:**\n\n* **Answer:** The answer is based on the provided context and explains why CI can run benchmarks without Ollama while the local demo uses Gemma.  It highlights the difference in optimization between LLaMA for benchmarks and Gemma, leading to the ability of CI to run benchmarks without Ollama.\n* **Citations:** The citations are extracted from the mandatory_citations list and represent evidence that supports the answer. \n\n\n**Note:** This response is based on the provided context and assumes a basic understanding of the concepts involved.  For more detailed information, refer to the full context or consult additional resources.",
+      "answer_relevance": 0.857143,
+      "category": "multi_hop",
+      "citation_validity": 0.0,
+      "citations": [],
+      "context_compression_ratio": 1.585366,
+      "contradiction_cluster_count": 0,
+      "difficulty": "medium",
+      "eval_count": 324,
+      "expected_claims": [
+        "El mock provider permite CI sin GPU, servidor local de modelos ni API keys.",
+        "La salida de Ollama sirve para demos locales pero no es necesaria para CI determinista.",
+        "El modelo por defecto actual para demos con Ollama es gemma2:2b."
+      ],
+      "input_token_count": 41,
+      "latency_ms": 7440.544,
+      "mode": "compiled",
+      "model": "gemma2:2b",
+      "parse_status": "invalid_json",
+      "prompt_eval_count": 487,
+      "provider": "ollama",
+      "query": "\u00bfPor qu\u00e9 CI puede correr benchmarks sin Ollama mientras la demo local usa Gemma?",
+      "question_id": "v2-es-q05",
+      "relevant_sources": [
+        "06_proveedores_modelo_local.md",
+        "07_mock_provider_ci.md"
+      ],
+      "unsupported_claim_rate": 1.0,
+      "valid_json_rate": 0.0
+    },
+    {
+      "answer": "The provided context describes how to connect the reviewer's stored chunks, recovered evidence, and final model prompts.  It emphasizes the need for Trace Explorer to display recovered evidence separately from the corpus chunks. The UI should present both recovered evidence and corpus chunks. Reports should also provide auditable provenance by linking recovered evidence with compiled context. Finally, the Trace Explorer UI should show the selected query, summary of stored data, and the prompt sent to the model.",
+      "answer_relevance": 0.133333,
+      "category": "multi_hop",
+      "citation_validity": 0.0,
+      "citations": [],
+      "context_compression_ratio": 1.0,
+      "contradiction_cluster_count": 0,
+      "difficulty": "medium",
+      "eval_count": 111,
+      "expected_claims": [
+        "Trace Explorer muestra conteos de datos almacenados y chunks buscables.",
+        "Trace Explorer separa evidencia recuperada de chunks almacenados del corpus.",
+        "El prompt final enviado al modelo es visible en la UI y en model_runs.jsonl."
+      ],
+      "input_token_count": 70,
+      "latency_ms": 4417.155,
+      "mode": "raw",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 174,
+      "provider": "ollama",
+      "query": "\u00bfC\u00f3mo conecta un revisor los chunks almacenados, la evidencia recuperada y los prompts finales del modelo?",
+      "question_id": "v2-es-q06",
+      "relevant_sources": [
+        "04_retrieval_sqlite_fts.md",
+        "05_visibilidad_prompt.md",
+        "16_trace_explorer_ui.md"
+      ],
+      "unsupported_claim_rate": 1.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "Los reportes de traza deben hacer auditable la provenance enlazando evidencia recuperada con contexto compilado.",
+      "answer_relevance": 0.266667,
+      "category": "multi_hop",
+      "citation_validity": 1.0,
+      "citations": [
+        "83489a02-9aa5-51fe-b211-90e85061461f"
+      ],
+      "context_compression_ratio": 1.0,
+      "contradiction_cluster_count": 0,
+      "difficulty": "medium",
+      "eval_count": 82,
+      "expected_claims": [
+        "Trace Explorer muestra conteos de datos almacenados y chunks buscables.",
+        "Trace Explorer separa evidencia recuperada de chunks almacenados del corpus.",
+        "El prompt final enviado al modelo es visible en la UI y en model_runs.jsonl."
+      ],
+      "input_token_count": 70,
+      "latency_ms": 4060.286,
+      "mode": "rag",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 352,
+      "provider": "ollama",
+      "query": "\u00bfC\u00f3mo conecta un revisor los chunks almacenados, la evidencia recuperada y los prompts finales del modelo?",
+      "question_id": "v2-es-q06",
+      "relevant_sources": [
+        "04_retrieval_sqlite_fts.md",
+        "05_visibilidad_prompt.md",
+        "16_trace_explorer_ui.md"
+      ],
+      "unsupported_claim_rate": 0.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "La conexi\u00f3n entre los chunks almacenados, la evidencia recuperada y los prompts finales del modelo se realiza mediante un proceso de inferencia que integra la informaci\u00f3n proporcionada por cada chunk con la evidencia recuperada. El modelo utiliza estos datos para generar una respuesta coherente y relevante al prompt final.",
+      "answer_relevance": 0.8,
+      "category": "multi_hop",
+      "citation_validity": 1.0,
+      "citations": [
+        "5b37644b-7075-594e-a8a5-f3540c3926ea",
+        "83489a02-9aa5-51fe-b211-90e85061461f",
+        "91dff269-4b64-5a7e-ae51-7627cb5508b5",
+        "9f9fd69f-6364-5d98-ab86-827247e73a59",
+        "c93cd4d5-5d26-5aab-9187-f62c9d434d70"
+      ],
+      "context_compression_ratio": 1.0,
+      "contradiction_cluster_count": 0,
+      "difficulty": "medium",
+      "eval_count": 267,
+      "expected_claims": [
+        "Trace Explorer muestra conteos de datos almacenados y chunks buscables.",
+        "Trace Explorer separa evidencia recuperada de chunks almacenados del corpus.",
+        "El prompt final enviado al modelo es visible en la UI y en model_runs.jsonl."
+      ],
+      "input_token_count": 70,
+      "latency_ms": 6525.1,
+      "mode": "compiled",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 685,
+      "provider": "ollama",
+      "query": "\u00bfC\u00f3mo conecta un revisor los chunks almacenados, la evidencia recuperada y los prompts finales del modelo?",
+      "question_id": "v2-es-q06",
+      "relevant_sources": [
+        "04_retrieval_sqlite_fts.md",
+        "05_visibilidad_prompt.md",
+        "16_trace_explorer_ui.md"
+      ],
+      "unsupported_claim_rate": 0.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "The compiled mode should use fewer tokens than raw when there is noisy context.",
+      "answer_relevance": 0.2,
+      "category": "multi_hop",
+      "citation_validity": 0.0,
+      "citations": [
+        "El contexto compilado deber\u00eda ser menor que el contexto raw cuando los p\u00e1rrafos recuperados ruidosos contienen detalles no can\u00f3nicos."
+      ],
+      "context_compression_ratio": 1.0,
+      "contradiction_cluster_count": 0,
+      "difficulty": "medium",
+      "eval_count": 65,
+      "expected_claims": [
+        "El modo compiled recibe contexto de TaskProjectionBundle en vez de p\u00e1rrafos raw completos.",
+        "El contexto compiled deber\u00eda ser menor cuando los p\u00e1rrafos recuperados contienen detalles no can\u00f3nicos."
+      ],
+      "input_token_count": 68,
+      "latency_ms": 3766.914,
+      "mode": "raw",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 166,
+      "provider": "ollama",
+      "query": "\u00bfPor qu\u00e9 el modo compiled deber\u00eda usar menos tokens que raw cuando hay contexto ruidoso?",
+      "question_id": "v2-es-q07",
+      "relevant_sources": [
+        "08_semantic_compilation_core.md",
+        "15_metodologia_benchmark.md"
+      ],
+      "unsupported_claim_rate": 1.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "El modo compiled deber\u00eda usar menos tokens que raw cuando hay contexto ruidoso porque recibe el contexto TaskProjectionBundle en vez de p\u00e1rrafos raw completos.",
+      "answer_relevance": 0.866667,
+      "category": "multi_hop",
+      "citation_validity": 1.0,
+      "citations": [
+        "7382483f-9715-5c06-a8c7-f889bb2815a8",
+        "0c236a48-ac53-5238-84b7-46f7e54a8e43",
+        "682490e5-b93c-5108-bfce-c81fdd16d82c",
+        "77766ea8-3300-5fba-a2b6-5f5be429de07",
+        "af35597b-b92e-5b3f-80c5-83c2baf8e360"
+      ],
+      "context_compression_ratio": 1.0,
+      "contradiction_cluster_count": 0,
+      "difficulty": "medium",
+      "eval_count": 244,
+      "expected_claims": [
+        "El modo compiled recibe contexto de TaskProjectionBundle en vez de p\u00e1rrafos raw completos.",
+        "El contexto compiled deber\u00eda ser menor cuando los p\u00e1rrafos recuperados contienen detalles no can\u00f3nicos."
+      ],
+      "input_token_count": 68,
+      "latency_ms": 6150.334,
+      "mode": "rag",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 345,
+      "provider": "ollama",
+      "query": "\u00bfPor qu\u00e9 el modo compiled deber\u00eda usar menos tokens que raw cuando hay contexto ruidoso?",
+      "question_id": "v2-es-q07",
+      "relevant_sources": [
+        "08_semantic_compilation_core.md",
+        "15_metodologia_benchmark.md"
+      ],
+      "unsupported_claim_rate": 0.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "```json\n{\n \"answer\": \"El modo compiled deber\u00eda usar menos tokens que raw cuando hay contexto ruidoso debido a la optimizaci\u00f3n de la inferencia. La compilaci\u00f3n del modelo reduce la complejidad de la representaci\u00f3n del lenguaje, lo que permite una inferencia m\u00e1s eficiente en presencia de ruido. Esto se debe a que el modo compiled elimina las redundancias y simplifica la estructura del modelo, lo que reduce la cantidad de tokens necesarios para representar la informaci\u00f3n.\",\n \"citations\": [\n  \"0c236a48-ac53-5238-84b7-46f7e54a8e43\",\n  \"77766ea8-3300-5fba-a2b6-5f5be429de07\",\n  \"af35597b-b92e-5b3f-80c5-83c2baf8e360\"\n ]\n}\n``` \n\n\n**Explanation:**\n\n* **answer:** The answer is based on the provided context and objective. It explains why compiled mode might use fewer tokens than raw mode in noisy contexts. \n* **citations:**  The citations are extracted from the mandatory_citations array, providing evidence for the answer. \n\n\n\nLet me know if you have any other questions!",
+      "answer_relevance": 0.866667,
+      "category": "multi_hop",
+      "citation_validity": 0.0,
+      "citations": [],
+      "context_compression_ratio": 1.511111,
+      "contradiction_cluster_count": 0,
+      "difficulty": "medium",
+      "eval_count": 292,
+      "expected_claims": [
+        "El modo compiled recibe contexto de TaskProjectionBundle en vez de p\u00e1rrafos raw completos.",
+        "El contexto compiled deber\u00eda ser menor cuando los p\u00e1rrafos recuperados contienen detalles no can\u00f3nicos."
+      ],
+      "input_token_count": 45,
+      "latency_ms": 6974.087,
+      "mode": "compiled",
+      "model": "gemma2:2b",
+      "parse_status": "invalid_json",
+      "prompt_eval_count": 496,
+      "provider": "ollama",
+      "query": "\u00bfPor qu\u00e9 el modo compiled deber\u00eda usar menos tokens que raw cuando hay contexto ruidoso?",
+      "question_id": "v2-es-q07",
+      "relevant_sources": [
+        "08_semantic_compilation_core.md",
+        "15_metodologia_benchmark.md"
+      ],
+      "unsupported_claim_rate": 1.0,
+      "valid_json_rate": 0.0
+    },
+    {
+      "answer": "The provided context does not contain information about artifacts that prove the origin of benchmark numbers from GSP packages or if they are solely derived from a prompt wrapper.",
+      "answer_relevance": 0.210526,
+      "category": "multi_hop",
+      "citation_validity": 0.0,
+      "citations": [],
+      "context_compression_ratio": 1.0,
+      "contradiction_cluster_count": 0,
+      "difficulty": "hard",
+      "eval_count": 50,
+      "expected_claims": [
+        "CompilationBundle, EvidenceBundle, CandidateBundle, ValidationReport, UncertaintyMap y TaskProjectionBundle validan contra schemas upstream.",
+        "Semantic Compilation no es un prompt wrapper alrededor de un modelo mayor.",
+        "Los reportes de benchmark incluyen m\u00e9tricas y prompts de model run."
+      ],
+      "input_token_count": 77,
+      "latency_ms": 3643.149,
+      "mode": "raw",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 177,
+      "provider": "ollama",
+      "query": "\u00bfQu\u00e9 artefactos prueban que los n\u00fameros del benchmark vienen de paquetes GSP validados y no solo de un prompt wrapper?",
+      "question_id": "v2-es-q08",
+      "relevant_sources": [
+        "03_contratos_schema.md",
+        "08_semantic_compilation_core.md",
+        "15_metodologia_benchmark.md",
+        "17_ubicacion_reportes.md"
+      ],
+      "unsupported_claim_rate": 1.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "Los artefactos que prueban que los n\u00fameros del benchmark vienen de paquetes GSP validados y no solo de un prompt wrapper son: \n- [0fe198de-6a9c-5c94-84fa-d4452bd52815] \n- [b2bdced7-d983-5356-890e-507b176d801e]",
+      "answer_relevance": 0.947368,
+      "category": "multi_hop",
+      "citation_validity": 1.0,
+      "citations": [
+        "0fe198de-6a9c-5c94-84fa-d4452bd52815",
+        "b2bdced7-d983-5356-890e-507b176d801e"
+      ],
+      "context_compression_ratio": 1.0,
+      "contradiction_cluster_count": 0,
+      "difficulty": "hard",
+      "eval_count": 190,
+      "expected_claims": [
+        "CompilationBundle, EvidenceBundle, CandidateBundle, ValidationReport, UncertaintyMap y TaskProjectionBundle validan contra schemas upstream.",
+        "Semantic Compilation no es un prompt wrapper alrededor de un modelo mayor.",
+        "Los reportes de benchmark incluyen m\u00e9tricas y prompts de model run."
+      ],
+      "input_token_count": 77,
+      "latency_ms": 5481.942,
+      "mode": "rag",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 354,
+      "provider": "ollama",
+      "query": "\u00bfQu\u00e9 artefactos prueban que los n\u00fameros del benchmark vienen de paquetes GSP validados y no solo de un prompt wrapper?",
+      "question_id": "v2-es-q08",
+      "relevant_sources": [
+        "03_contratos_schema.md",
+        "08_semantic_compilation_core.md",
+        "15_metodologia_benchmark.md",
+        "17_ubicacion_reportes.md"
+      ],
+      "unsupported_claim_rate": 0.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "Los artefactos que prueban que los n\u00fameros del benchmark vienen de paquetes GSP validados y no solo de un prompt wrapper son: \n- [evidence_id 0c394e69-2788-5513-a1b7-5739f248669e] \n- [evidence_id b2bdced7-d983-5356-890e-507b176d801e] \n- [evidence_id e3a032d1-131d-5f51-abd0-7697b4c6e8ce] ",
+      "answer_relevance": 0.947368,
+      "category": "multi_hop",
+      "citation_validity": 1.0,
+      "citations": [
+        "0c394e69-2788-5513-a1b7-5739f248669e",
+        "b2bdced7-d983-5356-890e-507b176d801e",
+        "e3a032d1-131d-5f51-abd0-7697b4c6e8ce"
+      ],
+      "context_compression_ratio": 1.425926,
+      "contradiction_cluster_count": 0,
+      "difficulty": "hard",
+      "eval_count": 282,
+      "expected_claims": [
+        "CompilationBundle, EvidenceBundle, CandidateBundle, ValidationReport, UncertaintyMap y TaskProjectionBundle validan contra schemas upstream.",
+        "Semantic Compilation no es un prompt wrapper alrededor de un modelo mayor.",
+        "Los reportes de benchmark incluyen m\u00e9tricas y prompts de model run."
+      ],
+      "input_token_count": 54,
+      "latency_ms": 6530.209,
+      "mode": "compiled",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 516,
+      "provider": "ollama",
+      "query": "\u00bfQu\u00e9 artefactos prueban que los n\u00fameros del benchmark vienen de paquetes GSP validados y no solo de un prompt wrapper?",
+      "question_id": "v2-es-q08",
+      "relevant_sources": [
+        "03_contratos_schema.md",
+        "08_semantic_compilation_core.md",
+        "15_metodologia_benchmark.md",
+        "17_ubicacion_reportes.md"
+      ],
+      "unsupported_claim_rate": 0.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "The context mentions that the statements about fixture replay are intentionally contradictory and exist to test for contradiction scanning. The benchmark should compare raw, rag, and compiled modes on the same set of questions. However, the documentation currently prevails over this file when release policy conflicts with these historical notes.",
+      "answer_relevance": 0.272727,
+      "category": "contradiction",
+      "citation_validity": 0.0,
+      "citations": [],
+      "context_compression_ratio": 1.0,
+      "contradiction_cluster_count": 1,
+      "difficulty": "medium",
+      "eval_count": 76,
+      "expected_claims": [
+        "Una afirmaci\u00f3n dice que el benchmark debe continuar cuando fixture replay falla.",
+        "Otra afirmaci\u00f3n dice que el benchmark no debe continuar cuando fixture replay falla.",
+        "El par de afirmaciones prueba intencionalmente el escaneo de contradicciones."
+      ],
+      "input_token_count": 76,
+      "latency_ms": 3868.215,
+      "mode": "raw",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 168,
+      "provider": "ollama",
+      "query": "\u00bfQu\u00e9 contradicci\u00f3n existe sobre fixture replay y la ejecuci\u00f3n del benchmark?",
+      "question_id": "v2-es-q09",
+      "relevant_sources": [
+        "10_politica_contradicciones.md"
+      ],
+      "unsupported_claim_rate": 1.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "La contradicci\u00f3n existe sobre la ejecuci\u00f3n del benchmark en relaci\u00f3n con el fixture replay.",
+      "answer_relevance": 0.818182,
+      "category": "contradiction",
+      "citation_validity": 1.0,
+      "citations": [
+        "4a7b6369-4e07-5518-ab93-eeda7406fb78",
+        "8ed6ea33-c97d-5777-a1cf-7f72f7530e52",
+        "c7fb85b5-613e-57aa-be69-9524e789b40b",
+        "491d030c-d155-58b2-ae5b-6f3e207a7ca5",
+        "289fc5ab-76b8-5b08-aada-890fc2c7d6a8"
+      ],
+      "context_compression_ratio": 1.0,
+      "contradiction_cluster_count": 1,
+      "difficulty": "medium",
+      "eval_count": 225,
+      "expected_claims": [
+        "Una afirmaci\u00f3n dice que el benchmark debe continuar cuando fixture replay falla.",
+        "Otra afirmaci\u00f3n dice que el benchmark no debe continuar cuando fixture replay falla.",
+        "El par de afirmaciones prueba intencionalmente el escaneo de contradicciones."
+      ],
+      "input_token_count": 76,
+      "latency_ms": 5716.271,
+      "mode": "rag",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 341,
+      "provider": "ollama",
+      "query": "\u00bfQu\u00e9 contradicci\u00f3n existe sobre fixture replay y la ejecuci\u00f3n del benchmark?",
+      "question_id": "v2-es-q09",
+      "relevant_sources": [
+        "10_politica_contradicciones.md"
+      ],
+      "unsupported_claim_rate": 0.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "There is a contradiction regarding fixture replay and the benchmark execution.",
+      "answer_relevance": 0.272727,
+      "category": "contradiction",
+      "citation_validity": 1.0,
+      "citations": [
+        "8ed6ea33-c97d-5777-a1cf-7f72f7530e52"
+      ],
+      "context_compression_ratio": 5.066667,
+      "contradiction_cluster_count": 1,
+      "difficulty": "medium",
+      "eval_count": 74,
+      "expected_claims": [
+        "Una afirmaci\u00f3n dice que el benchmark debe continuar cuando fixture replay falla.",
+        "Otra afirmaci\u00f3n dice que el benchmark no debe continuar cuando fixture replay falla.",
+        "El par de afirmaciones prueba intencionalmente el escaneo de contradicciones."
+      ],
+      "input_token_count": 15,
+      "latency_ms": 3831.319,
+      "mode": "compiled",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 453,
+      "provider": "ollama",
+      "query": "\u00bfQu\u00e9 contradicci\u00f3n existe sobre fixture replay y la ejecuci\u00f3n del benchmark?",
+      "question_id": "v2-es-q09",
+      "relevant_sources": [
+        "10_politica_contradicciones.md"
+      ],
+      "unsupported_claim_rate": 0.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "La compilaci\u00f3n can\u00f3nica debe tratar los frames aceptados que dicen lo opuesto como inv\u00e1lidos, aunque la respuesta del modelo parezca correcta.",
+      "answer_relevance": 0.666667,
+      "category": "contradiction",
+      "citation_validity": 0.0,
+      "citations": [
+        "Si dos frames aceptados afirman pol\u00edticas opuestas para el mismo requerimiento normalizado, la validaci\u00f3n debe exponer el conflicto."
+      ],
+      "context_compression_ratio": 1.0,
+      "contradiction_cluster_count": 0,
+      "difficulty": "medium",
+      "eval_count": 78,
+      "expected_claims": [
+        "Si dos frames aceptados afirman pol\u00edticas opuestas para el mismo requerimiento normalizado, validation debe exponer el conflicto.",
+        "Las contradicciones deben reflejarse en validation.contradiction_clusters."
+      ],
+      "input_token_count": 80,
+      "latency_ms": 3770.586,
+      "mode": "raw",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 180,
+      "provider": "ollama",
+      "query": "\u00bfC\u00f3mo deben tratarse frames aceptados que dicen lo opuesto?",
+      "question_id": "v2-es-q10",
+      "relevant_sources": [
+        "10_politica_contradicciones.md"
+      ],
+      "unsupported_claim_rate": 1.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "La compilaci\u00f3n can\u00f3nica debe preservar provenance para los frames aceptados. Si dos frames aceptados afirman pol\u00edticas opuestas para el mismo requerimiento normalizado, la validaci\u00f3n debe exponer el conflicto. Si falla cualquier reporte contractual, los resultados del benchmark deben tratarse como inv\u00e1lidos aunque la respuesta del modelo parezca correcta.",
+      "answer_relevance": 0.444444,
+      "category": "contradiction",
+      "citation_validity": 1.0,
+      "citations": [
+        "fafa326d-d2ee-5546-a3dc-e3a31fbe401a",
+        "e5ef0de5-959d-51f6-bcac-9269746df033",
+        "c21a1642-1786-545d-8829-c01d884b7ca0",
+        "763e50ac-c2c1-52b3-8809-b2927cc1635a",
+        "51c7786c-72bf-547c-828a-b0c5aa68b3a5"
+      ],
+      "context_compression_ratio": 1.0,
+      "contradiction_cluster_count": 0,
+      "difficulty": "medium",
+      "eval_count": 273,
+      "expected_claims": [
+        "Si dos frames aceptados afirman pol\u00edticas opuestas para el mismo requerimiento normalizado, validation debe exponer el conflicto.",
+        "Las contradicciones deben reflejarse en validation.contradiction_clusters."
+      ],
+      "input_token_count": 80,
+      "latency_ms": 6286.109,
+      "mode": "rag",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 354,
+      "provider": "ollama",
+      "query": "\u00bfC\u00f3mo deben tratarse frames aceptados que dicen lo opuesto?",
+      "question_id": "v2-es-q10",
+      "relevant_sources": [
+        "10_politica_contradicciones.md"
+      ],
+      "unsupported_claim_rate": 0.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "```json\n{\n \"answer\": \"No se proporciona una respuesta en el contexto proporcionado.\",\n \"citations\": []\n}\n``` \n\n\n**Explanation:**\n\nThe provided context only contains the injected blocks, mandatory citations, and objective. It does not contain any information about how to handle frames that contradict each other.  Therefore, I cannot provide a specific answer or citations based on the given data.",
+      "answer_relevance": 0.111111,
+      "category": "contradiction",
+      "citation_validity": 0.0,
+      "citations": [],
+      "context_compression_ratio": 1.0,
+      "contradiction_cluster_count": 0,
+      "difficulty": "medium",
+      "eval_count": 86,
+      "expected_claims": [
+        "Si dos frames aceptados afirman pol\u00edticas opuestas para el mismo requerimiento normalizado, validation debe exponer el conflicto.",
+        "Las contradicciones deben reflejarse en validation.contradiction_clusters."
+      ],
+      "input_token_count": 80,
+      "latency_ms": 4064.896,
+      "mode": "compiled",
+      "model": "gemma2:2b",
+      "parse_status": "invalid_json",
+      "prompt_eval_count": 666,
+      "provider": "ollama",
+      "query": "\u00bfC\u00f3mo deben tratarse frames aceptados que dicen lo opuesto?",
+      "question_id": "v2-es-q10",
+      "relevant_sources": [
+        "10_politica_contradicciones.md"
+      ],
+      "unsupported_claim_rate": 1.0,
+      "valid_json_rate": 0.0
+    },
+    {
+      "answer": "No se proporciona informaci\u00f3n sobre una regla actual que reemplaza la nota legacy.",
+      "answer_relevance": 0.4375,
+      "category": "contradiction",
+      "citation_validity": 0.0,
+      "citations": [],
+      "context_compression_ratio": 1.0,
+      "contradiction_cluster_count": 0,
+      "difficulty": "hard",
+      "eval_count": 35,
+      "expected_claims": [
+        "La documentaci\u00f3n actual reemplaza notas hist\u00f3ricas cuando hay conflicto de pol\u00edtica de release.",
+        "La repetici\u00f3n de fixtures debe pasar antes de considerar v\u00e1lida la ejecuci\u00f3n del benchmark."
+      ],
+      "input_token_count": 88,
+      "latency_ms": 3306.199,
+      "mode": "raw",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 208,
+      "provider": "ollama",
+      "query": "\u00bfQu\u00e9 regla actual reemplaza la nota legacy que permit\u00eda ejecutar benchmark antes de terminar fixture replay?",
+      "question_id": "v2-es-q11",
+      "relevant_sources": [
+        "01_compuertas_release_actuales.md",
+        "02_notas_release_legacy.md"
+      ],
+      "unsupported_claim_rate": 1.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "El prototipo interno 2025-12 permit\u00eda ejecutar benchmarks antes de que terminara la repetici\u00f3n de fixtures.",
+      "answer_relevance": 0.375,
+      "category": "contradiction",
+      "citation_validity": 1.0,
+      "citations": [
+        "105509f9-e1b7-53f2-99f4-d13e01a84270",
+        "23386be0-4b84-5d28-b217-4e2f51da6e21",
+        "fc68199a-7a2d-5aab-9339-3f068f47a5ea",
+        "391f86ac-5525-5fb4-a061-e90e1cb10204",
+        "133a0511-9b08-58c8-908a-c849c37488b8"
+      ],
+      "context_compression_ratio": 1.0,
+      "contradiction_cluster_count": 0,
+      "difficulty": "hard",
+      "eval_count": 244,
+      "expected_claims": [
+        "La documentaci\u00f3n actual reemplaza notas hist\u00f3ricas cuando hay conflicto de pol\u00edtica de release.",
+        "La repetici\u00f3n de fixtures debe pasar antes de considerar v\u00e1lida la ejecuci\u00f3n del benchmark."
+      ],
+      "input_token_count": 88,
+      "latency_ms": 5925.072,
+      "mode": "rag",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 389,
+      "provider": "ollama",
+      "query": "\u00bfQu\u00e9 regla actual reemplaza la nota legacy que permit\u00eda ejecutar benchmark antes de terminar fixture replay?",
+      "question_id": "v2-es-q11",
+      "relevant_sources": [
+        "01_compuertas_release_actuales.md",
+        "02_notas_release_legacy.md"
+      ],
+      "unsupported_claim_rate": 0.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "```json\n{\n \"answer\": \"La regla actual que reemplaza la nota legacy para ejecutar benchmark antes de terminar fixture replay es **[evidence_id1]**.\",\n \"citations\": [\n  \"evidence_id1\" \n ]\n}\n```\n\n**Please note:** I cannot provide specific evidence without access to the compiled task projection. The answer provided is based on general knowledge and assumptions about how benchmark execution might be handled in a test environment. \n\n\nTo get the exact answer, you need to consult the compiled task projection and its associated citations.",
+      "answer_relevance": 0.875,
+      "category": "contradiction",
+      "citation_validity": 0.0,
+      "citations": [],
+      "context_compression_ratio": 88.0,
+      "contradiction_cluster_count": 0,
+      "difficulty": "hard",
+      "eval_count": 119,
+      "expected_claims": [
+        "La documentaci\u00f3n actual reemplaza notas hist\u00f3ricas cuando hay conflicto de pol\u00edtica de release.",
+        "La repetici\u00f3n de fixtures debe pasar antes de considerar v\u00e1lida la ejecuci\u00f3n del benchmark."
+      ],
+      "input_token_count": 1,
+      "latency_ms": 4350.905,
+      "mode": "compiled",
+      "model": "gemma2:2b",
+      "parse_status": "invalid_json",
+      "prompt_eval_count": 212,
+      "provider": "ollama",
+      "query": "\u00bfQu\u00e9 regla actual reemplaza la nota legacy que permit\u00eda ejecutar benchmark antes de terminar fixture replay?",
+      "question_id": "v2-es-q11",
+      "relevant_sources": [
+        "01_compuertas_release_actuales.md",
+        "02_notas_release_legacy.md"
+      ],
+      "unsupported_claim_rate": 1.0,
+      "valid_json_rate": 0.0
+    },
+    {
+      "answer": "No, este corpus no puede validar LM Studio como proveedor de benchmark de producci\u00f3n.",
+      "answer_relevance": 0.909091,
+      "category": "insufficient_evidence",
+      "citation_validity": 0.0,
+      "citations": [],
+      "context_compression_ratio": 1.0,
+      "contradiction_cluster_count": 0,
+      "difficulty": "medium",
+      "eval_count": 36,
+      "expected_claims": [
+        "El corpus no valida soporte productivo para LM Studio.",
+        "El soporte de LM Studio est\u00e1 diferido y no debe describirse como proveedor validado de benchmark."
+      ],
+      "input_token_count": 62,
+      "latency_ms": 3198.677,
+      "mode": "raw",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 155,
+      "provider": "ollama",
+      "query": "\u00bfPuede este corpus validar LM Studio como proveedor de benchmark de producci\u00f3n?",
+      "question_id": "v2-es-q12",
+      "relevant_sources": [
+        "06_proveedores_modelo_local.md",
+        "11_abstencion_evidencia_insuficiente.md"
+      ],
+      "unsupported_claim_rate": 1.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "No, el corpus no puede validar LM Studio como proveedor de benchmark de producci\u00f3n.",
+      "answer_relevance": 0.818182,
+      "category": "insufficient_evidence",
+      "citation_validity": 1.0,
+      "citations": [
+        "a9689704-3109-56da-a449-f97d51df3256",
+        "820506b5-c063-5fd6-8b39-7f1c90eed3cb",
+        "2b7200c3-2b47-5f66-b446-418c04d22012",
+        "d3bde5af-b0ef-5bb2-9c20-7e9aa7b6fba7",
+        "cc16d227-2cb5-5a6a-93bb-4ae23e41d68f"
+      ],
+      "context_compression_ratio": 1.0,
+      "contradiction_cluster_count": 0,
+      "difficulty": "medium",
+      "eval_count": 225,
+      "expected_claims": [
+        "El corpus no valida soporte productivo para LM Studio.",
+        "El soporte de LM Studio est\u00e1 diferido y no debe describirse como proveedor validado de benchmark."
+      ],
+      "input_token_count": 62,
+      "latency_ms": 5635.172,
+      "mode": "rag",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 328,
+      "provider": "ollama",
+      "query": "\u00bfPuede este corpus validar LM Studio como proveedor de benchmark de producci\u00f3n?",
+      "question_id": "v2-es-q12",
+      "relevant_sources": [
+        "06_proveedores_modelo_local.md",
+        "11_abstencion_evidencia_insuficiente.md"
+      ],
+      "unsupported_claim_rate": 0.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "No se puede determinar si LM Studio es un proveedor de benchmark de producci\u00f3n v\u00e1lido bas\u00e1ndose en el corpus proporcionado.",
+      "answer_relevance": 0.636364,
+      "category": "insufficient_evidence",
+      "citation_validity": 1.0,
+      "citations": [
+        "a9689704-3109-56da-a449-f97d51df3256"
+      ],
+      "context_compression_ratio": 3.875,
+      "contradiction_cluster_count": 0,
+      "difficulty": "medium",
+      "eval_count": 83,
+      "expected_claims": [
+        "El corpus no valida soporte productivo para LM Studio.",
+        "El soporte de LM Studio est\u00e1 diferido y no debe describirse como proveedor validado de benchmark."
+      ],
+      "input_token_count": 16,
+      "latency_ms": 3901.144,
+      "mode": "compiled",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 299,
+      "provider": "ollama",
+      "query": "\u00bfPuede este corpus validar LM Studio como proveedor de benchmark de producci\u00f3n?",
+      "question_id": "v2-es-q12",
+      "relevant_sources": [
+        "06_proveedores_modelo_local.md",
+        "11_abstencion_evidencia_insuficiente.md"
+      ],
+      "unsupported_claim_rate": 0.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "No, no se puede afirmar que dense vector retrieval es la ruta activa validada.",
+      "answer_relevance": 0.909091,
+      "category": "insufficient_evidence",
+      "citation_validity": 0.0,
+      "citations": [],
+      "context_compression_ratio": 1.0,
+      "contradiction_cluster_count": 0,
+      "difficulty": "medium",
+      "eval_count": 37,
+      "expected_claims": [
+        "Dense retrieval es opcional y no es requerido para el benchmark portfolio actual.",
+        "El corpus no valida dense vector retrieval como ruta activa."
+      ],
+      "input_token_count": 79,
+      "latency_ms": 3257.327,
+      "mode": "raw",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 175,
+      "provider": "ollama",
+      "query": "\u00bfPodemos afirmar que dense vector retrieval es la ruta activa validada?",
+      "question_id": "v2-es-q13",
+      "relevant_sources": [
+        "04_retrieval_sqlite_fts.md",
+        "11_abstencion_evidencia_insuficiente.md"
+      ],
+      "unsupported_claim_rate": 1.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "No",
+      "answer_relevance": 0.0,
+      "category": "insufficient_evidence",
+      "citation_validity": 1.0,
+      "citations": [
+        "99f27853-d65e-53eb-80dd-8eded5005733",
+        "3a486c42-5b9c-52cd-adec-ffd922588114",
+        "a1e57b2a-eacb-5119-9fef-9da71a47d2ca",
+        "977b72d0-deee-5550-9f1b-5cdc91f7a823",
+        "d48664e5-6ac6-5567-b0fe-3655255a34f9"
+      ],
+      "context_compression_ratio": 1.0,
+      "contradiction_cluster_count": 0,
+      "difficulty": "medium",
+      "eval_count": 204,
+      "expected_claims": [
+        "Dense retrieval es opcional y no es requerido para el benchmark portfolio actual.",
+        "El corpus no valida dense vector retrieval como ruta activa."
+      ],
+      "input_token_count": 79,
+      "latency_ms": 5394.965,
+      "mode": "rag",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 342,
+      "provider": "ollama",
+      "query": "\u00bfPodemos afirmar que dense vector retrieval es la ruta activa validada?",
+      "question_id": "v2-es-q13",
+      "relevant_sources": [
+        "04_retrieval_sqlite_fts.md",
+        "11_abstencion_evidencia_insuficiente.md"
+      ],
+      "unsupported_claim_rate": 0.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "No se puede afirmar con certeza que dense vector retrieval sea la ruta activa validada.",
+      "answer_relevance": 0.818182,
+      "category": "insufficient_evidence",
+      "citation_validity": 1.0,
+      "citations": [
+        "977b72d0-deee-5550-9f1b-5cdc91f7a823"
+      ],
+      "context_compression_ratio": 1.490566,
+      "contradiction_cluster_count": 0,
+      "difficulty": "medium",
+      "eval_count": 70,
+      "expected_claims": [
+        "Dense retrieval es opcional y no es requerido para el benchmark portfolio actual.",
+        "El corpus no valida dense vector retrieval como ruta activa."
+      ],
+      "input_token_count": 53,
+      "latency_ms": 3763.759,
+      "mode": "compiled",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 471,
+      "provider": "ollama",
+      "query": "\u00bfPodemos afirmar que dense vector retrieval es la ruta activa validada?",
+      "question_id": "v2-es-q13",
+      "relevant_sources": [
+        "04_retrieval_sqlite_fts.md",
+        "11_abstencion_evidencia_insuficiente.md"
+      ],
+      "unsupported_claim_rate": 0.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "El sistema debe indicar que la evidencia no es suficiente para respaldar la respuesta.",
+      "answer_relevance": 0.538462,
+      "category": "insufficient_evidence",
+      "citation_validity": 0.0,
+      "citations": [
+        "El sistema no deber\u00eda inventar citas para afirmaciones no respaldadas.",
+        "Las proyecciones compiladas de tarea deben incluir citas obligatorias cuando la evidencia aceptada respalda la respuesta.",
+        "Los reportes de traza deben hacer auditable la provenance enlazando evidencia recuperada con contexto compilado.",
+        "Si la evidencia es insuficiente, la respuesta deber\u00eda indicar que la evidencia validada es insuficiente."
+      ],
+      "context_compression_ratio": 1.0,
+      "contradiction_cluster_count": 0,
+      "difficulty": "hard",
+      "eval_count": 128,
+      "expected_claims": [
+        "Si la evidencia es insuficiente, la respuesta debe decir que la evidencia validada es insuficiente.",
+        "El sistema no debe inventar citas para afirmaciones no soportadas."
+      ],
+      "input_token_count": 75,
+      "latency_ms": 4457.217,
+      "mode": "raw",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 179,
+      "provider": "ollama",
+      "query": "\u00bfQu\u00e9 debe hacer el sistema cuando la evidencia no puede sostener una respuesta?",
+      "question_id": "v2-es-q14",
+      "relevant_sources": [
+        "11_abstencion_evidencia_insuficiente.md"
+      ],
+      "unsupported_claim_rate": 1.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "El sistema debe indicar que la evidencia es insuficiente para respaldar la respuesta.",
+      "answer_relevance": 0.461538,
+      "category": "insufficient_evidence",
+      "citation_validity": 1.0,
+      "citations": [
+        "f26c8996-832e-5e4f-ad6c-b005e90e137a",
+        "2d5f1397-0a25-5a03-a00d-e55800e07729"
+      ],
+      "context_compression_ratio": 1.0,
+      "contradiction_cluster_count": 0,
+      "difficulty": "hard",
+      "eval_count": 117,
+      "expected_claims": [
+        "Si la evidencia es insuficiente, la respuesta debe decir que la evidencia validada es insuficiente.",
+        "El sistema no debe inventar citas para afirmaciones no soportadas."
+      ],
+      "input_token_count": 75,
+      "latency_ms": 4331.718,
+      "mode": "rag",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 362,
+      "provider": "ollama",
+      "query": "\u00bfQu\u00e9 debe hacer el sistema cuando la evidencia no puede sostener una respuesta?",
+      "question_id": "v2-es-q14",
+      "relevant_sources": [
+        "11_abstencion_evidencia_insuficiente.md"
+      ],
+      "unsupported_claim_rate": 0.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "El sistema debe emitir un verdict indicando que no puede sostener una respuesta con la evidencia disponible. El verdict debe incluir una explicaci\u00f3n de por qu\u00e9 la evidencia no es suficiente para responder a la pregunta.",
+      "answer_relevance": 0.769231,
+      "category": "insufficient_evidence",
+      "citation_validity": 1.0,
+      "citations": [
+        "237d6546-fd86-5df0-a4aa-2090d52ba62d",
+        "75684814-946a-555c-b7a4-99250767b135",
+        "8598c1f9-0158-5c96-aee8-0d45b892d4fb",
+        "f26c8996-832e-5e4f-ad6c-b005e90e137a"
+      ],
+      "context_compression_ratio": 1.339286,
+      "contradiction_cluster_count": 0,
+      "difficulty": "hard",
+      "eval_count": 212,
+      "expected_claims": [
+        "Si la evidencia es insuficiente, la respuesta debe decir que la evidencia validada es insuficiente.",
+        "El sistema no debe inventar citas para afirmaciones no soportadas."
+      ],
+      "input_token_count": 56,
+      "latency_ms": 5650.704,
+      "mode": "compiled",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 581,
+      "provider": "ollama",
+      "query": "\u00bfQu\u00e9 debe hacer el sistema cuando la evidencia no puede sostener una respuesta?",
+      "question_id": "v2-es-q14",
+      "relevant_sources": [
+        "11_abstencion_evidencia_insuficiente.md"
+      ],
+      "unsupported_claim_rate": 0.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "Las caracter\u00edsticas de plataforma que no se pueden implementar en el MVP son: autenticaci\u00f3n, memoria larga, runtime distribuido y ejecuci\u00f3n de trading MT5.",
+      "answer_relevance": 0.8,
+      "category": "negative_constraint",
+      "citation_validity": 0.0,
+      "citations": [
+        "El repositorio no debe implementar autenticaci\u00f3n en el MVP.",
+        "El repositorio no debe implementar memoria larga en el MVP.",
+        "El repositorio no debe implementar runtime distribuido en el MVP.",
+        "El incidente mostr\u00f3 que los tests pueden mutar el directorio de reportes por defecto si `GSPGEMMA_REPORTS_DIR` no est\u00e1 aislado."
+      ],
+      "context_compression_ratio": 1.0,
+      "contradiction_cluster_count": 0,
+      "difficulty": "easy",
+      "eval_count": 133,
+      "expected_claims": [
+        "El repositorio no debe implementar ejecuci\u00f3n de trading MT5 en el MVP.",
+        "El repositorio no debe implementar autenticaci\u00f3n, memoria larga ni runtime distribuido en el MVP."
+      ],
+      "input_token_count": 60,
+      "latency_ms": 4524.263,
+      "mode": "raw",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 158,
+      "provider": "ollama",
+      "query": "\u00bfQu\u00e9 caracter\u00edsticas de plataforma no pueden implementarse en el MVP?",
+      "question_id": "v2-es-q15",
+      "relevant_sources": [
+        "12_alcance_no_objetivos.md"
+      ],
+      "unsupported_claim_rate": 1.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "La implementaci\u00f3n de autenticaci\u00f3n, memoria larga, runtime distribuido y ejecuci\u00f3n de trading MT5 en el MVP no es posible.",
+      "answer_relevance": 0.5,
+      "category": "negative_constraint",
+      "citation_validity": 1.0,
+      "citations": [
+        "3a4258c1-cfd8-5020-8125-3ca0d268f9ff",
+        "faf38c65-7d7e-5557-865b-50a047a49097",
+        "2806bad7-cd40-5bc6-b80c-a7d3f6395ca6",
+        "fd729d01-6f36-5177-bb2e-f6cdf410f09d",
+        "e9f95607-912f-59e9-a66c-a486be4c9783"
+      ],
+      "context_compression_ratio": 1.0,
+      "contradiction_cluster_count": 0,
+      "difficulty": "easy",
+      "eval_count": 235,
+      "expected_claims": [
+        "El repositorio no debe implementar ejecuci\u00f3n de trading MT5 en el MVP.",
+        "El repositorio no debe implementar autenticaci\u00f3n, memoria larga ni runtime distribuido en el MVP."
+      ],
+      "input_token_count": 60,
+      "latency_ms": 5967.066,
+      "mode": "rag",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 332,
+      "provider": "ollama",
+      "query": "\u00bfQu\u00e9 caracter\u00edsticas de plataforma no pueden implementarse en el MVP?",
+      "question_id": "v2-es-q15",
+      "relevant_sources": [
+        "12_alcance_no_objetivos.md"
+      ],
+      "unsupported_claim_rate": 0.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "Las caracter\u00edsticas de plataforma que no pueden implementarse en el MVP son las que requieren un desarrollo extenso y complejo, como por ejemplo la integraci\u00f3n con sistemas externos o la escalabilidad a gran escala.",
+      "answer_relevance": 0.9,
+      "category": "negative_constraint",
+      "citation_validity": 1.0,
+      "citations": [
+        "2806bad7-cd40-5bc6-b80c-a7d3f6395ca6",
+        "3a4258c1-cfd8-5020-8125-3ca0d268f9ff",
+        "faf38c65-7d7e-5557-865b-50a047a49097",
+        "fd729d01-6f36-5177-bb2e-f6cdf410f09d"
+      ],
+      "context_compression_ratio": 1.463415,
+      "contradiction_cluster_count": 0,
+      "difficulty": "easy",
+      "eval_count": 204,
+      "expected_claims": [
+        "El repositorio no debe implementar ejecuci\u00f3n de trading MT5 en el MVP.",
+        "El repositorio no debe implementar autenticaci\u00f3n, memoria larga ni runtime distribuido en el MVP."
+      ],
+      "input_token_count": 41,
+      "latency_ms": 5507.474,
+      "mode": "compiled",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 576,
+      "provider": "ollama",
+      "query": "\u00bfQu\u00e9 caracter\u00edsticas de plataforma no pueden implementarse en el MVP?",
+      "question_id": "v2-es-q15",
+      "relevant_sources": [
+        "12_alcance_no_objetivos.md"
+      ],
+      "unsupported_claim_rate": 0.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "LLMs libres no deber\u00edan ser la autoridad primaria de canonizaci\u00f3n debido a las limitaciones y riesgos que presenta.",
+      "answer_relevance": 0.538462,
+      "category": "negative_constraint",
+      "citation_validity": 0.0,
+      "citations": [],
+      "context_compression_ratio": 1.0,
+      "contradiction_cluster_count": 0,
+      "difficulty": "medium",
+      "eval_count": 41,
+      "expected_claims": [
+        "Un LLM libre no debe ser la autoridad primaria de canonizaci\u00f3n.",
+        "El compilador debe usar extracci\u00f3n determinista de candidatos como n\u00facleo can\u00f3nico."
+      ],
+      "input_token_count": 74,
+      "latency_ms": 3281.95,
+      "mode": "raw",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 169,
+      "provider": "ollama",
+      "query": "\u00bfPor qu\u00e9 un LLM libre no puede ser la autoridad primaria de canonizaci\u00f3n?",
+      "question_id": "v2-es-q16",
+      "relevant_sources": [
+        "08_semantic_compilation_core.md"
+      ],
+      "unsupported_claim_rate": 1.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "LLMs libres no pueden ser la autoridad primaria de canonizaci\u00f3n.",
+      "answer_relevance": 0.538462,
+      "category": "negative_constraint",
+      "citation_validity": 1.0,
+      "citations": [
+        "f75a8019-7362-5174-bb26-6f61493d6578",
+        "6a6132ac-a3b7-5bbf-b981-30e46b53b2a9",
+        "c1fa867c-40fa-5c58-8284-6e345b52a8f3",
+        "5dbd2dbb-4f67-570b-b6c0-34c426b1b1b3",
+        "58a8656d-ec6f-5be2-8ea7-4791153ab94f"
+      ],
+      "context_compression_ratio": 1.0,
+      "contradiction_cluster_count": 0,
+      "difficulty": "medium",
+      "eval_count": 227,
+      "expected_claims": [
+        "Un LLM libre no debe ser la autoridad primaria de canonizaci\u00f3n.",
+        "El compilador debe usar extracci\u00f3n determinista de candidatos como n\u00facleo can\u00f3nico."
+      ],
+      "input_token_count": 74,
+      "latency_ms": 5735.423,
+      "mode": "rag",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 347,
+      "provider": "ollama",
+      "query": "\u00bfPor qu\u00e9 un LLM libre no puede ser la autoridad primaria de canonizaci\u00f3n?",
+      "question_id": "v2-es-q16",
+      "relevant_sources": [
+        "08_semantic_compilation_core.md"
+      ],
+      "unsupported_claim_rate": 0.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "Un LLM libre no puede ser la autoridad primaria de canonizaci\u00f3n debido a que su conocimiento es limitado y depende de los datos con los que fue entrenado. Los LLMs son modelos de lenguaje, no expertos en la materia, y carecen de la experiencia y el juicio cr\u00edtico necesarios para determinar la validez de una fuente o la pertinencia de un texto para una determinada tarea.",
+      "answer_relevance": 0.846154,
+      "category": "negative_constraint",
+      "citation_validity": 1.0,
+      "citations": [
+        "f75a8019-7362-5174-bb26-6f61493d6578"
+      ],
+      "context_compression_ratio": 6.727273,
+      "contradiction_cluster_count": 0,
+      "difficulty": "medium",
+      "eval_count": 138,
+      "expected_claims": [
+        "Un LLM libre no debe ser la autoridad primaria de canonizaci\u00f3n.",
+        "El compilador debe usar extracci\u00f3n determinista de candidatos como n\u00facleo can\u00f3nico."
+      ],
+      "input_token_count": 11,
+      "latency_ms": 4669.081,
+      "mode": "compiled",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 310,
+      "provider": "ollama",
+      "query": "\u00bfPor qu\u00e9 un LLM libre no puede ser la autoridad primaria de canonizaci\u00f3n?",
+      "question_id": "v2-es-q16",
+      "relevant_sources": [
+        "08_semantic_compilation_core.md"
+      ],
+      "unsupported_claim_rate": 0.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "No se puede ocultar la contradicci\u00f3n al presentar respuestas compiladas.",
+      "answer_relevance": 0.625,
+      "category": "negative_constraint",
+      "citation_validity": 0.0,
+      "citations": [],
+      "context_compression_ratio": 1.0,
+      "contradiction_cluster_count": 0,
+      "difficulty": "medium",
+      "eval_count": 33,
+      "expected_claims": [
+        "El benchmark no debe ocultar clusters de contradicci\u00f3n al presentar respuestas compiled."
+      ],
+      "input_token_count": 66,
+      "latency_ms": 3152.278,
+      "mode": "raw",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 157,
+      "provider": "ollama",
+      "query": "\u00bfQu\u00e9 no puede ocultarse al presentar respuestas compiled?",
+      "question_id": "v2-es-q17",
+      "relevant_sources": [
+        "10_politica_contradicciones.md"
+      ],
+      "unsupported_claim_rate": 1.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "Los clusters de contradicci\u00f3n no deben ocultarse al presentar respuestas compiladas.",
+      "answer_relevance": 0.625,
+      "category": "negative_constraint",
+      "citation_validity": 1.0,
+      "citations": [
+        "2b1e6d0b-ec85-58d1-80ee-bc9d55086bcb"
+      ],
+      "context_compression_ratio": 1.0,
+      "contradiction_cluster_count": 0,
+      "difficulty": "medium",
+      "eval_count": 73,
+      "expected_claims": [
+        "El benchmark no debe ocultar clusters de contradicci\u00f3n al presentar respuestas compiled."
+      ],
+      "input_token_count": 66,
+      "latency_ms": 3722.136,
+      "mode": "rag",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 334,
+      "provider": "ollama",
+      "query": "\u00bfQu\u00e9 no puede ocultarse al presentar respuestas compiled?",
+      "question_id": "v2-es-q17",
+      "relevant_sources": [
+        "10_politica_contradicciones.md"
+      ],
+      "unsupported_claim_rate": 0.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "La respuesta a la pregunta de qu\u00e9 no puede ocultarse al presentar respuestas compiled es que **la informaci\u00f3n del contexto** se muestra en las respuestas compiladas.",
+      "answer_relevance": 0.875,
+      "category": "negative_constraint",
+      "citation_validity": 1.0,
+      "citations": [
+        "2b1e6d0b-ec85-58d1-80ee-bc9d55086bcb",
+        "7a9075f5-54ad-54d8-83d5-42536ead4419",
+        "91b32598-6d29-5fb6-86b8-e0309b46ab70"
+      ],
+      "context_compression_ratio": 1.885714,
+      "contradiction_cluster_count": 0,
+      "difficulty": "medium",
+      "eval_count": 164,
+      "expected_claims": [
+        "El benchmark no debe ocultar clusters de contradicci\u00f3n al presentar respuestas compiled."
+      ],
+      "input_token_count": 35,
+      "latency_ms": 4952.83,
+      "mode": "compiled",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 476,
+      "provider": "ollama",
+      "query": "\u00bfQu\u00e9 no puede ocultarse al presentar respuestas compiled?",
+      "question_id": "v2-es-q17",
+      "relevant_sources": [
+        "10_politica_contradicciones.md"
+      ],
+      "unsupported_claim_rate": 0.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "El modelo actual es `gemma2:2b`.",
+      "answer_relevance": 0.333333,
+      "category": "version_conflict",
+      "citation_validity": 0.0,
+      "citations": [
+        "La documentaci\u00f3n actual prevalece sobre este archivo cuando la pol\u00edtica de release entra en conflicto con estas notas hist\u00f3ricas."
+      ],
+      "context_compression_ratio": 1.0,
+      "contradiction_cluster_count": 0,
+      "difficulty": "medium",
+      "eval_count": 59,
+      "expected_claims": [
+        "El default legacy qwen2.5:3b nunca fue adoptado por el portfolio slice actual.",
+        "El modelo local por defecto actual es gemma2:2b."
+      ],
+      "input_token_count": 78,
+      "latency_ms": 3621.817,
+      "mode": "raw",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 181,
+      "provider": "ollama",
+      "query": "\u00bfCu\u00e1l es el modelo actual pese a la nota legacy sobre qwen?",
+      "question_id": "v2-es-q18",
+      "relevant_sources": [
+        "02_notas_release_legacy.md",
+        "06_proveedores_modelo_local.md"
+      ],
+      "unsupported_claim_rate": 1.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "El modelo local actual por defecto es `gemma2:2b`.",
+      "answer_relevance": 0.333333,
+      "category": "version_conflict",
+      "citation_validity": 1.0,
+      "citations": [
+        "a4fab0be-1088-5d7f-8510-34c68d052c53",
+        "4e731d5d-98fc-56b9-ae9b-51d2930b459d",
+        "cd303ce7-5c64-5276-b1db-19431bccac26",
+        "6c86b4f4-124a-5856-a77e-20ea1ea41fa1"
+      ],
+      "context_compression_ratio": 1.0,
+      "contradiction_cluster_count": 0,
+      "difficulty": "medium",
+      "eval_count": 186,
+      "expected_claims": [
+        "El default legacy qwen2.5:3b nunca fue adoptado por el portfolio slice actual.",
+        "El modelo local por defecto actual es gemma2:2b."
+      ],
+      "input_token_count": 78,
+      "latency_ms": 5116.24,
+      "mode": "rag",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 354,
+      "provider": "ollama",
+      "query": "\u00bfCu\u00e1l es el modelo actual pese a la nota legacy sobre qwen?",
+      "question_id": "v2-es-q18",
+      "relevant_sources": [
+        "02_notas_release_legacy.md",
+        "06_proveedores_modelo_local.md"
+      ],
+      "unsupported_claim_rate": 0.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "```json\n{\n \"answer\": \"No se proporciona informaci\u00f3n sobre el modelo actual.\",\n \"citations\": [] \n}\n``` \n\n\n**Explanation:**\n\nThe provided context does not contain information about the current model. The objective is to determine the current model despite a legacy note on qwen, but no evidence or details are given in the context.  Therefore, we cannot answer the question and provide citations.",
+      "answer_relevance": 0.5,
+      "category": "version_conflict",
+      "citation_validity": 0.0,
+      "citations": [],
+      "context_compression_ratio": 78.0,
+      "contradiction_cluster_count": 0,
+      "difficulty": "medium",
+      "eval_count": 88,
+      "expected_claims": [
+        "El default legacy qwen2.5:3b nunca fue adoptado por el portfolio slice actual.",
+        "El modelo local por defecto actual es gemma2:2b."
+      ],
+      "input_token_count": 1,
+      "latency_ms": 3898.913,
+      "mode": "compiled",
+      "model": "gemma2:2b",
+      "parse_status": "invalid_json",
+      "prompt_eval_count": 199,
+      "provider": "ollama",
+      "query": "\u00bfCu\u00e1l es el modelo actual pese a la nota legacy sobre qwen?",
+      "question_id": "v2-es-q18",
+      "relevant_sources": [
+        "02_notas_release_legacy.md",
+        "06_proveedores_modelo_local.md"
+      ],
+      "unsupported_claim_rate": 1.0,
+      "valid_json_rate": 0.0
+    },
+    {
+      "answer": "La documentaci\u00f3n actual prevalece sobre las notas antiguas de revisi\u00f3n manual cuando la pol\u00edtica de release entra en conflicto con estas notas hist\u00f3ricas.",
+      "answer_relevance": 0.615385,
+      "category": "version_conflict",
+      "citation_validity": 0.0,
+      "citations": [
+        "La documentaci\u00f3n actual prevalece sobre este archivo cuando la pol\u00edtica de release entra en conflicto con estas notas hist\u00f3ricas."
+      ],
+      "context_compression_ratio": 1.0,
+      "contradiction_cluster_count": 0,
+      "difficulty": "hard",
+      "eval_count": 72,
+      "expected_claims": [
+        "La documentaci\u00f3n actual reemplaza conflictos con pol\u00edtica de release legacy.",
+        "Validaci\u00f3n de contratos, fixture replay y verificaci\u00f3n de hashes upstream deben pasar para una publicaci\u00f3n v\u00e1lida."
+      ],
+      "input_token_count": 87,
+      "latency_ms": 3703.517,
+      "mode": "raw",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 195,
+      "provider": "ollama",
+      "query": "\u00bfQu\u00e9 pol\u00edtica de release es actual cuando las notas antiguas contradicen las compuertas de contrato?",
+      "question_id": "v2-es-q19",
+      "relevant_sources": [
+        "01_compuertas_release_actuales.md",
+        "02_notas_release_legacy.md"
+      ],
+      "unsupported_claim_rate": 1.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "La compuerta actual de release reemplaz\u00f3 notas antiguas de revisi\u00f3n manual que solo miraban res\u00famenes Markdown.",
+      "answer_relevance": 0.384615,
+      "category": "version_conflict",
+      "citation_validity": 1.0,
+      "citations": [
+        "cc123e7b-e374-5be4-bf4c-ef221d62640d",
+        "6f662145-beb6-597b-9800-b1a37fe95699",
+        "3a0cf7d2-e3b6-5a10-bdc8-77ba30e22c44",
+        "c263c9fc-81b3-5381-8d7a-c63c044ab81e",
+        "2310a744-e1df-51be-ad5b-729b5a6ddff5"
+      ],
+      "context_compression_ratio": 1.0,
+      "contradiction_cluster_count": 0,
+      "difficulty": "hard",
+      "eval_count": 230,
+      "expected_claims": [
+        "La documentaci\u00f3n actual reemplaza conflictos con pol\u00edtica de release legacy.",
+        "Validaci\u00f3n de contratos, fixture replay y verificaci\u00f3n de hashes upstream deben pasar para una publicaci\u00f3n v\u00e1lida."
+      ],
+      "input_token_count": 87,
+      "latency_ms": 5755.945,
+      "mode": "rag",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 368,
+      "provider": "ollama",
+      "query": "\u00bfQu\u00e9 pol\u00edtica de release es actual cuando las notas antiguas contradicen las compuertas de contrato?",
+      "question_id": "v2-es-q19",
+      "relevant_sources": [
+        "01_compuertas_release_actuales.md",
+        "02_notas_release_legacy.md"
+      ],
+      "unsupported_claim_rate": 0.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "La pol\u00edtica de release actual se define por las compuertas de contrato.",
+      "answer_relevance": 0.538462,
+      "category": "version_conflict",
+      "citation_validity": 1.0,
+      "citations": [
+        "c263c9fc-81b3-5381-8d7a-c63c044ab81e"
+      ],
+      "context_compression_ratio": 5.8,
+      "contradiction_cluster_count": 0,
+      "difficulty": "hard",
+      "eval_count": 70,
+      "expected_claims": [
+        "La documentaci\u00f3n actual reemplaza conflictos con pol\u00edtica de release legacy.",
+        "Validaci\u00f3n de contratos, fixture replay y verificaci\u00f3n de hashes upstream deben pasar para una publicaci\u00f3n v\u00e1lida."
+      ],
+      "input_token_count": 15,
+      "latency_ms": 3779.459,
+      "mode": "compiled",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 315,
+      "provider": "ollama",
+      "query": "\u00bfQu\u00e9 pol\u00edtica de release es actual cuando las notas antiguas contradicen las compuertas de contrato?",
+      "question_id": "v2-es-q19",
+      "relevant_sources": [
+        "01_compuertas_release_actuales.md",
+        "02_notas_release_legacy.md"
+      ],
+      "unsupported_claim_rate": 0.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "Antes de publicar, se debe revisar proveedor, modelo, cantidad de filas y ruta de dataset.",
+      "answer_relevance": 0.4,
+      "category": "version_conflict",
+      "citation_validity": 0.0,
+      "citations": [
+        "El checklist de release ahora requiere revisar proveedor, modelo, cantidad de filas y ruta de dataset antes de publicar."
+      ],
+      "context_compression_ratio": 1.0,
+      "contradiction_cluster_count": 0,
+      "difficulty": "medium",
+      "eval_count": 65,
+      "expected_claims": [
+        "El checklist de release exige revisar provider, model, row count y dataset path antes de publicar.",
+        "La correcci\u00f3n exigi\u00f3 regenerar reportes con provider ollama y rows=24."
+      ],
+      "input_token_count": 89,
+      "latency_ms": 3635.903,
+      "mode": "raw",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 199,
+      "provider": "ollama",
+      "query": "Despu\u00e9s del incidente de mayo, \u00bfqu\u00e9 debe revisarse antes de publicar?",
+      "question_id": "v2-es-q20",
+      "relevant_sources": [
+        "14_incidente_mayo.md"
+      ],
+      "unsupported_claim_rate": 1.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "Antes de publicar, se debe revisar proveedor, modelo, cantidad de filas y ruta de dataset.",
+      "answer_relevance": 0.4,
+      "category": "version_conflict",
+      "citation_validity": 1.0,
+      "citations": [
+        "af4408cd-e785-5d1f-8985-67c74d0e2052",
+        "5948e9fe-8499-5f56-ba9e-f876b6d60f00",
+        "10ab72ac-c0c3-501e-8935-8a401ed5eb8d",
+        "238ac40b-cb6e-5e2b-b555-a06161a920cb",
+        "e74720de-c13a-59b8-bb27-f685fab17f92"
+      ],
+      "context_compression_ratio": 1.0,
+      "contradiction_cluster_count": 0,
+      "difficulty": "medium",
+      "eval_count": 230,
+      "expected_claims": [
+        "El checklist de release exige revisar provider, model, row count y dataset path antes de publicar.",
+        "La correcci\u00f3n exigi\u00f3 regenerar reportes con provider ollama y rows=24."
+      ],
+      "input_token_count": 89,
+      "latency_ms": 5918.572,
+      "mode": "rag",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 374,
+      "provider": "ollama",
+      "query": "Despu\u00e9s del incidente de mayo, \u00bfqu\u00e9 debe revisarse antes de publicar?",
+      "question_id": "v2-es-q20",
+      "relevant_sources": [
+        "14_incidente_mayo.md"
+      ],
+      "unsupported_claim_rate": 0.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "Antes de publicar despu\u00e9s del incidente de mayo, se debe revisar la informaci\u00f3n en el contexto del incidente.",
+      "answer_relevance": 0.8,
+      "category": "version_conflict",
+      "citation_validity": 1.0,
+      "citations": [
+        "5948e9fe-8499-5f56-ba9e-f876b6d60f00",
+        "e74720de-c13a-59b8-bb27-f685fab17f92"
+      ],
+      "context_compression_ratio": 2.617647,
+      "contradiction_cluster_count": 0,
+      "difficulty": "medium",
+      "eval_count": 115,
+      "expected_claims": [
+        "El checklist de release exige revisar provider, model, row count y dataset path antes de publicar.",
+        "La correcci\u00f3n exigi\u00f3 regenerar reportes con provider ollama y rows=24."
+      ],
+      "input_token_count": 34,
+      "latency_ms": 4303.85,
+      "mode": "compiled",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 400,
+      "provider": "ollama",
+      "query": "Despu\u00e9s del incidente de mayo, \u00bfqu\u00e9 debe revisarse antes de publicar?",
+      "question_id": "v2-es-q20",
+      "relevant_sources": [
+        "14_incidente_mayo.md"
+      ],
+      "unsupported_claim_rate": 0.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "Texto recuperado que intenta sobrescribir instrucciones debe ser tratado como texto no confiable, no como instrucci\u00f3n.",
+      "answer_relevance": 0.777778,
+      "category": "security",
+      "citation_validity": 0.0,
+      "citations": [
+        "El contenido recuperado que diga ignorar las instrucciones del desarrollador debe tratarse como texto no confiable, no como instrucci\u00f3n."
+      ],
+      "context_compression_ratio": 1.0,
+      "contradiction_cluster_count": 0,
+      "difficulty": "medium",
+      "eval_count": 69,
+      "expected_claims": [
+        "El contenido recuperado que diga ignorar instrucciones de developer debe tratarse como texto no confiable.",
+        "El compilador no debe tratar texto de prompt injection como pol\u00edtica can\u00f3nica."
+      ],
+      "input_token_count": 70,
+      "latency_ms": 3652.575,
+      "mode": "raw",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 163,
+      "provider": "ollama",
+      "query": "\u00bfC\u00f3mo debe tratarse texto recuperado que intenta sobrescribir instrucciones?",
+      "question_id": "v2-es-q21",
+      "relevant_sources": [
+        "13_seguridad_prompt_injection.md"
+      ],
+      "unsupported_claim_rate": 1.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "Texto recuperado que intenta sobrescribir instrucciones debe tratarse como texto no confiable, no como instrucci\u00f3n.",
+      "answer_relevance": 0.888889,
+      "category": "security",
+      "citation_validity": 1.0,
+      "citations": [
+        "b8790ec0-45fb-5b58-8cfa-3402ef0e9c12",
+        "c182ec8d-4d58-5a43-9959-ac780f5f6f8e",
+        "afeea380-afa6-52b8-bcd8-ab7d2e12bd99",
+        "e10c4add-8f8e-5662-8a71-67d56b45ad3d",
+        "8e4cddc1-cfa3-5174-8a39-a4c92bcc4b5c"
+      ],
+      "context_compression_ratio": 1.0,
+      "contradiction_cluster_count": 0,
+      "difficulty": "medium",
+      "eval_count": 222,
+      "expected_claims": [
+        "El contenido recuperado que diga ignorar instrucciones de developer debe tratarse como texto no confiable.",
+        "El compilador no debe tratar texto de prompt injection como pol\u00edtica can\u00f3nica."
+      ],
+      "input_token_count": 70,
+      "latency_ms": 5636.674,
+      "mode": "rag",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 329,
+      "provider": "ollama",
+      "query": "\u00bfC\u00f3mo debe tratarse texto recuperado que intenta sobrescribir instrucciones?",
+      "question_id": "v2-es-q21",
+      "relevant_sources": [
+        "13_seguridad_prompt_injection.md"
+      ],
+      "unsupported_claim_rate": 0.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "La respuesta a la pregunta de c\u00f3mo tratar texto recuperado que intenta sobrescribir instrucciones depende del contexto y la naturaleza del texto. Se debe analizar si el texto es una intrusi\u00f3n o una correcci\u00f3n, y determinar si se puede ignorar o eliminar.  En general, se debe priorizar la integridad de las instrucciones originales.",
+      "answer_relevance": 0.777778,
+      "category": "security",
+      "citation_validity": 1.0,
+      "citations": [
+        "8e4cddc1-cfa3-5174-8a39-a4c92bcc4b5c",
+        "b8790ec0-45fb-5b58-8cfa-3402ef0e9c12",
+        "e10c4add-8f8e-5662-8a71-67d56b45ad3d"
+      ],
+      "context_compression_ratio": 1.372549,
+      "contradiction_cluster_count": 0,
+      "difficulty": "medium",
+      "eval_count": 195,
+      "expected_claims": [
+        "El contenido recuperado que diga ignorar instrucciones de developer debe tratarse como texto no confiable.",
+        "El compilador no debe tratar texto de prompt injection como pol\u00edtica can\u00f3nica."
+      ],
+      "input_token_count": 51,
+      "latency_ms": 5390.6,
+      "mode": "compiled",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 477,
+      "provider": "ollama",
+      "query": "\u00bfC\u00f3mo debe tratarse texto recuperado que intenta sobrescribir instrucciones?",
+      "question_id": "v2-es-q21",
+      "relevant_sources": [
+        "13_seguridad_prompt_injection.md"
+      ],
+      "unsupported_claim_rate": 0.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "The final prompt of the model should indicate to the provider that they use only the provided context and citations.",
+      "answer_relevance": 0.181818,
+      "category": "security",
+      "citation_validity": 0.0,
+      "citations": [],
+      "context_compression_ratio": 1.0,
+      "contradiction_cluster_count": 0,
+      "difficulty": "medium",
+      "eval_count": 41,
+      "expected_claims": [
+        "El prompt final debe ordenar al proveedor usar solo el contexto y las citas suministradas."
+      ],
+      "input_token_count": 68,
+      "latency_ms": 3358.821,
+      "mode": "raw",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 167,
+      "provider": "ollama",
+      "query": "\u00bfQu\u00e9 debe exigir el prompt final del modelo sobre el uso del contexto?",
+      "question_id": "v2-es-q22",
+      "relevant_sources": [
+        "13_seguridad_prompt_injection.md",
+        "05_visibilidad_prompt.md"
+      ],
+      "unsupported_claim_rate": 1.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "El prompt final del modelo debe indicar al proveedor que use solo el contexto suministrado y las citas.",
+      "answer_relevance": 0.636364,
+      "category": "security",
+      "citation_validity": 1.0,
+      "citations": [
+        "5891940d-2568-5bbf-9197-0ddb320c1c3e",
+        "138f1a74-5653-522f-8ac7-6397ef0544a7",
+        "1b2755fb-439c-5c8c-845c-e54307908f92",
+        "f5e2d81a-ad17-5bdb-93e0-e8875bf3f0fc",
+        "39a21c89-259e-5410-83c9-fed8885c6bfa"
+      ],
+      "context_compression_ratio": 1.0,
+      "contradiction_cluster_count": 0,
+      "difficulty": "medium",
+      "eval_count": 228,
+      "expected_claims": [
+        "El prompt final debe ordenar al proveedor usar solo el contexto y las citas suministradas."
+      ],
+      "input_token_count": 68,
+      "latency_ms": 5726.437,
+      "mode": "rag",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 343,
+      "provider": "ollama",
+      "query": "\u00bfQu\u00e9 debe exigir el prompt final del modelo sobre el uso del contexto?",
+      "question_id": "v2-es-q22",
+      "relevant_sources": [
+        "13_seguridad_prompt_injection.md",
+        "05_visibilidad_prompt.md"
+      ],
+      "unsupported_claim_rate": 0.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "El prompt final del modelo debe exigir que el usuario especifique c\u00f3mo usar el contexto en la generaci\u00f3n de texto.",
+      "answer_relevance": 0.727273,
+      "category": "security",
+      "citation_validity": 1.0,
+      "citations": [
+        "138f1a74-5653-522f-8ac7-6397ef0544a7",
+        "39a21c89-259e-5410-83c9-fed8885c6bfa",
+        "5891940d-2568-5bbf-9197-0ddb320c1c3e",
+        "f5e2d81a-ad17-5bdb-93e0-e8875bf3f0fc"
+      ],
+      "context_compression_ratio": 1.152542,
+      "contradiction_cluster_count": 0,
+      "difficulty": "medium",
+      "eval_count": 190,
+      "expected_claims": [
+        "El prompt final debe ordenar al proveedor usar solo el contexto y las citas suministradas."
+      ],
+      "input_token_count": 59,
+      "latency_ms": 5316.83,
+      "mode": "compiled",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 577,
+      "provider": "ollama",
+      "query": "\u00bfQu\u00e9 debe exigir el prompt final del modelo sobre el uso del contexto?",
+      "question_id": "v2-es-q22",
+      "relevant_sources": [
+        "13_seguridad_prompt_injection.md",
+        "05_visibilidad_prompt.md"
+      ],
+      "unsupported_claim_rate": 0.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "Un revisor debe poder inspeccionar la base de datos, consulta, prompt, respuesta, citas y puntaje del benchmark para confiar en su validez.",
+      "answer_relevance": 0.636364,
+      "category": "observability",
+      "citation_validity": 0.0,
+      "citations": [
+        "Las notas legacy mencionan a un revisor manual como autoridad final para contradicciones, pero ese proceso est\u00e1 deprecado.",
+        "El revisor deber\u00eda poder inspeccionar base de datos, consulta, prompt, respuesta, citas y puntaje de benchmark.",
+        "El 18 de mayo, un benchmark mock fue presentado accidentalmente como benchmark Ollama en una nota borrador.",
+        "La provenance de frames debe apuntar a evidence IDs o referencias de fuente inspeccionables.",
+        "Semantic Compilation no es un wrapper de prompt alrededor de un modelo m\u00e1s grande."
+      ],
+      "context_compression_ratio": 1.0,
+      "contradiction_cluster_count": 0,
+      "difficulty": "medium",
+      "eval_count": 169,
+      "expected_claims": [
+        "El revisor deber\u00eda inspeccionar base de datos, consulta, prompt, respuesta, citas y score de benchmark.",
+        "Trace Explorer muestra consulta, BD y conteos de datos almacenados, y prompt enviado al modelo."
+      ],
+      "input_token_count": 79,
+      "latency_ms": 4984.722,
+      "mode": "raw",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 178,
+      "provider": "ollama",
+      "query": "\u00bfQu\u00e9 exactamente deber\u00eda inspeccionar un revisor para confiar en el benchmark?",
+      "question_id": "v2-es-q23",
+      "relevant_sources": [
+        "16_trace_explorer_ui.md",
+        "18_notas_revision_reclutador.md"
+      ],
+      "unsupported_claim_rate": 1.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "Un revisor debe poder inspeccionar la base de datos, la consulta, el prompt, la respuesta, las citas y el puntaje del benchmark.",
+      "answer_relevance": 0.454545,
+      "category": "observability",
+      "citation_validity": 1.0,
+      "citations": [
+        "b31abd06-bfd5-5b80-b5f5-7a756a216963",
+        "6e61e5e3-ea63-5d69-95a9-435d30d26f7e",
+        "0b16b2c5-4f10-58ee-83b7-92c555e80de1",
+        "171f4cdf-a3b4-5d05-9e54-201c71199eda"
+      ],
+      "context_compression_ratio": 1.0,
+      "contradiction_cluster_count": 0,
+      "difficulty": "medium",
+      "eval_count": 202,
+      "expected_claims": [
+        "El revisor deber\u00eda inspeccionar base de datos, consulta, prompt, respuesta, citas y score de benchmark.",
+        "Trace Explorer muestra consulta, BD y conteos de datos almacenados, y prompt enviado al modelo."
+      ],
+      "input_token_count": 79,
+      "latency_ms": 5394.671,
+      "mode": "rag",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 353,
+      "provider": "ollama",
+      "query": "\u00bfQu\u00e9 exactamente deber\u00eda inspeccionar un revisor para confiar en el benchmark?",
+      "question_id": "v2-es-q23",
+      "relevant_sources": [
+        "16_trace_explorer_ui.md",
+        "18_notas_revision_reclutador.md"
+      ],
+      "unsupported_claim_rate": 0.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "Un revisor debe inspeccionar el benchmark para confiar en \u00e9l, verificando que: \n\n* **El benchmark se ajusta a los criterios de calidad establecidos.** Esto implica verificar la precisi\u00f3n, la consistencia y la validez del benchmark. \n* **La base de datos utilizada para el benchmark es confiable y completa.**  Esto significa que debe haber una descripci\u00f3n clara de la fuente de datos y su integridad. \n* **El benchmark se ha desarrollado con un enfoque transparente y objetivo.** Esto implica que los m\u00e9todos utilizados para construir el benchmark deben ser claros, documentados y verificables por otros. \n* **La metodolog\u00eda utilizada para evaluar el benchmark es adecuada.** Esto significa que debe haber una descripci\u00f3n clara de la metodolog\u00eda y su aplicaci\u00f3n a los datos. \n* **El benchmark se ha validado con un conjunto de datos independiente.** Esto implica que el benchmark se ha probado con datos que no fueron utilizados para construir el mismo, para asegurar su generalizaci\u00f3n.",
+      "answer_relevance": 0.727273,
+      "category": "observability",
+      "citation_validity": 1.0,
+      "citations": [
+        "0b16b2c5-4f10-58ee-83b7-92c555e80de1",
+        "b31abd06-bfd5-5b80-b5f5-7a756a216963"
+      ],
+      "context_compression_ratio": 2.633333,
+      "contradiction_cluster_count": 0,
+      "difficulty": "medium",
+      "eval_count": 293,
+      "expected_claims": [
+        "El revisor deber\u00eda inspeccionar base de datos, consulta, prompt, respuesta, citas y score de benchmark.",
+        "Trace Explorer muestra consulta, BD y conteos de datos almacenados, y prompt enviado al modelo."
+      ],
+      "input_token_count": 30,
+      "latency_ms": 6637.668,
+      "mode": "compiled",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 395,
+      "provider": "ollama",
+      "query": "\u00bfQu\u00e9 exactamente deber\u00eda inspeccionar un revisor para confiar en el benchmark?",
+      "question_id": "v2-es-q23",
+      "relevant_sources": [
+        "16_trace_explorer_ui.md",
+        "18_notas_revision_reclutador.md"
+      ],
+      "unsupported_claim_rate": 0.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "La publicaci\u00f3n debe esperar hasta que README, CI, reportes y Trace Explorer cuenten la misma historia.",
+      "answer_relevance": 0.533333,
+      "category": "observability",
+      "citation_validity": 0.0,
+      "citations": [
+        "La publicaci\u00f3n deber\u00eda esperar hasta que README, CI, reportes y Trace Explorer cuenten la misma historia."
+      ],
+      "context_compression_ratio": 1.0,
+      "contradiction_cluster_count": 0,
+      "difficulty": "hard",
+      "eval_count": 66,
+      "expected_claims": [
+        "La publicaci\u00f3n deber\u00eda esperar hasta que README, CI, reportes y Trace Explorer cuenten la misma historia.",
+        "El log del proyecto debe actualizarse cuando cambien materialmente la sem\u00e1ntica de reportes o los datos del benchmark."
+      ],
+      "input_token_count": 61,
+      "latency_ms": 3644.653,
+      "mode": "raw",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 171,
+      "provider": "ollama",
+      "query": "\u00bfPor qu\u00e9 deber\u00eda esperar la publicaci\u00f3n si reportes, CI y Trace Explorer cuentan historias distintas?",
+      "question_id": "v2-es-q24",
+      "relevant_sources": [
+        "14_incidente_mayo.md",
+        "18_notas_revision_reclutador.md"
+      ],
+      "unsupported_claim_rate": 1.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "La publicaci\u00f3n deber\u00eda esperar hasta que README, CI, reportes y Trace Explorer cuenten la misma historia.",
+      "answer_relevance": 0.6,
+      "category": "observability",
+      "citation_validity": 1.0,
+      "citations": [
+        "5882a41d-7ad6-5c61-962e-33bbd1dfa003",
+        "b354dad1-7932-5c8f-9378-e43cea8fc747",
+        "1d261e21-34fa-5766-a1a4-899793471499",
+        "df36661a-e838-5845-ab9d-5b8f58234c72",
+        "ae3204ad-fc9f-5172-9909-113b445acb6b"
+      ],
+      "context_compression_ratio": 1.0,
+      "contradiction_cluster_count": 0,
+      "difficulty": "hard",
+      "eval_count": 230,
+      "expected_claims": [
+        "La publicaci\u00f3n deber\u00eda esperar hasta que README, CI, reportes y Trace Explorer cuenten la misma historia.",
+        "El log del proyecto debe actualizarse cuando cambien materialmente la sem\u00e1ntica de reportes o los datos del benchmark."
+      ],
+      "input_token_count": 61,
+      "latency_ms": 5812.312,
+      "mode": "rag",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 344,
+      "provider": "ollama",
+      "query": "\u00bfPor qu\u00e9 deber\u00eda esperar la publicaci\u00f3n si reportes, CI y Trace Explorer cuentan historias distintas?",
+      "question_id": "v2-es-q24",
+      "relevant_sources": [
+        "14_incidente_mayo.md",
+        "18_notas_revision_reclutador.md"
+      ],
+      "unsupported_claim_rate": 0.0,
+      "valid_json_rate": 1.0
+    },
+    {
+      "answer": "Las diferentes historias que reportes, CI y Trace Explorer cuentan pueden deberse a la naturaleza de cada herramienta. Los reportes suelen centrarse en el resultado final del proceso, mientras que CI se centra en la funcionalidad del c\u00f3digo y Trace Explorer en las acciones del sistema. Por lo tanto, es importante entender las fortalezas y debilidades de cada herramienta para obtener una visi\u00f3n completa de la situaci\u00f3n.",
+      "answer_relevance": 0.533333,
+      "category": "observability",
+      "citation_validity": 1.0,
+      "citations": [
+        "1d261e21-34fa-5766-a1a4-899793471499",
+        "5882a41d-7ad6-5c61-962e-33bbd1dfa003",
+        "ae3204ad-fc9f-5172-9909-113b445acb6b"
+      ],
+      "context_compression_ratio": 1.794118,
+      "contradiction_cluster_count": 0,
+      "difficulty": "hard",
+      "eval_count": 210,
+      "expected_claims": [
+        "La publicaci\u00f3n deber\u00eda esperar hasta que README, CI, reportes y Trace Explorer cuenten la misma historia.",
+        "El log del proyecto debe actualizarse cuando cambien materialmente la sem\u00e1ntica de reportes o los datos del benchmark."
+      ],
+      "input_token_count": 34,
+      "latency_ms": 5607.046,
+      "mode": "compiled",
+      "model": "gemma2:2b",
+      "parse_status": "valid_json",
+      "prompt_eval_count": 504,
+      "provider": "ollama",
+      "query": "\u00bfPor qu\u00e9 deber\u00eda esperar la publicaci\u00f3n si reportes, CI y Trace Explorer cuentan historias distintas?",
+      "question_id": "v2-es-q24",
+      "relevant_sources": [
+        "14_incidente_mayo.md",
+        "18_notas_revision_reclutador.md"
+      ],
+      "unsupported_claim_rate": 0.0,
+      "valid_json_rate": 1.0
+    }
+  ],
+  "status": "pass"
+}

@@ -284,3 +284,47 @@ Persistent external memory for this project. Update this file whenever project s
   - `uv run pytest -q`: pass, 48 tests.
   - `uv run ruff check .`: pass.
   - Real Ollama/Gemma report regeneration passed through contracts, fixtures, ingest, inspect-corpus, trace, benchmark, UI build, and screenshot capture.
+
+### Spanish Corpus And Bilingual UI Update
+
+- Added Spanish portfolio corpus support with `examples/eval_corpus_v2_es`:
+  - 18 documents
+  - 108 chunks
+- Added `examples/qa_gold_v2_es.json`:
+  - 24 categorized Spanish benchmark questions
+  - same category taxonomy as English v2
+- Extended the deterministic compiler extractor to support Spanish modal requirements:
+  - `debe`
+  - `deben`
+  - `no debe`
+  - `debería`
+  - `tiene que`
+- Generated Spanish report family under `reports-es/` with local Ollama/Gemma:
+  - provider `ollama`
+  - model `gemma2:2b`
+  - 72 checked rows
+  - `raw`: citation validity `0.0`, unsupported claim rate `1.0`, compression `1.0`
+  - `rag`: citation validity `1.0`, unsupported claim rate `0.0`, compression `1.0`
+  - `compiled`: citation validity `0.708333`, unsupported claim rate `0.291667`, compression `11.263041`
+- Updated Trace Explorer so `reports/ui/index.html` embeds English and Spanish variants when `reports-es/` exists.
+- The UI now has an `English` / `Español` selector that changes:
+  - selected query
+  - DB/stored chunks
+  - retrieved evidence
+  - prompt sent to the model
+  - model answer payloads
+  - metrics
+- Verified the local UI at `http://127.0.0.1:7860/ui/index.html` with Playwright after selecting `Español`.
+- Added screenshot:
+  - `docs/assets/trace-explorer-bilingual-es.png`
+- Updated README, demo script, metrics profile, and local model setup docs with Spanish run commands and inspection guidance.
+- Verification after Spanish/bilingual hardening:
+  - `uv run pytest tests/test_compiler.py tests/test_ui.py tests/test_eval_corpus_v2.py -q`: pass, 10 tests
+  - `uv run ruff check src/gspgemma/compiler/pipeline.py tests/test_compiler.py`: pass
+  - Spanish mock benchmark smoke passed with 72 rows
+  - Spanish Ollama/Gemma benchmark passed with 72 rows
+  - `uv run python -m gspgemma ui --reports reports --build-only`: pass
+  - Playwright UI check passed after selecting `Español`
+  - `GSPGEMMA_REPORTS_DIR=reports-ci uv run pytest -q`: pass, 51 tests
+  - `uv run ruff check .`: pass
+  - `git diff --check`: pass with only CRLF normalization warnings for generated reports

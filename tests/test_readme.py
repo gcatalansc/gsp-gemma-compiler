@@ -56,6 +56,8 @@ def test_readme_cli_commands_execute_with_temp_reports(tmp_path, monkeypatch) ->
     for command in commands:
         if "--provider" in command and command[command.index("--provider") + 1] == "ollama":
             continue
+        if "--reports-dir" in command:
+            command[command.index("--reports-dir") + 1] = str(reports_dir)
         if command and command[0] == "ui":
             command = ["ui", "--reports", str(reports_dir), "--build-only"]
         result = runner.invoke(app, command)

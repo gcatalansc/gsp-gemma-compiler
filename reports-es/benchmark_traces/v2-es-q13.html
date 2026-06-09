@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -46,18 +46,18 @@
   <main>
 <section>
   <h2>Question</h2>
-  <pre>¿Podemos afirmar que dense vector retrieval es la ruta activa validada?</pre>
+  <pre>Â¿Podemos afirmar que dense vector retrieval es la ruta activa validada?</pre>
   <p class="muted">
-    Provider: ollama
-    | Model: gemma2:2b
+    Provider: mock
+    | Model: mock
   </p>
 </section>
 
 <section>
   <h2>Mode: raw</h2>
-  
+
   <div class="grid">
-    <div><h3>Quality</h3><div class="metric">0.25</div></div>
+    <div><h3>Quality</h3><div class="metric">0.2</div></div>
     <div><h3>Certainty</h3><div class="metric">0.0</div></div>
     <div><h3>Citation validity</h3><div class="metric">0.0</div></div>
     <div>
@@ -85,21 +85,22 @@ Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
-¿Podemos afirmar que dense vector retrieval es la ruta activa validada?
+Â¿Podemos afirmar que dense vector retrieval es la ruta activa validada?
 
 Context:
-El corpus no valida retrieval vectorial dense como ruta activa de recuperación.
-La recuperación dense es opcional y no es requerida para el benchmark portfolio actual.
-Si la evidencia es insuficiente, la respuesta debería indicar que la evidencia validada es insuficiente.
-La tabla virtual `chunks_fts` debe poblarse desde el texto del chunk, el título y la ruta de sección.
-El retriever debe exponer evidence IDs, chunk IDs, URI de fuente, ruta de sección, spans de texto y puntajes sparse.
+El corpus no valida retrieval vectorial dense como ruta activa de recuperaciÃ³n.
+La recuperaciÃ³n dense es opcional y no es requerida para el benchmark portfolio actual.
+Si la evidencia es insuficiente, la respuesta deberÃ­a indicar que la evidencia validada es insuficiente.
+La tabla virtual `chunks_fts` debe poblarse desde el texto del chunk, el tÃ­tulo y la ruta de secciÃ³n.
+El retriever debe exponer evidence IDs, chunk IDs, URI de fuente, ruta de secciÃ³n, spans de texto y puntajes sparse.
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;No se puede afirmar que dense vector retrieval es la ruta activa validada.&quot;,
+  &quot;answer&quot;: &quot;Raw context answer placeholder for: \u00bfPodemos afirmar que dense vector retrieval es la ruta activa validada?.&quot;,
   &quot;citations&quot;: [],
   &quot;claim_cards&quot;: [],
   &quot;coverage_summary&quot;: {},
+  &quot;graph_task_packet&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -107,14 +108,14 @@ El retriever debe exponer evidence IDs, chunk IDs, URI de fuente, ruta de secci�
 
 <section>
   <h2>Mode: rag</h2>
-  
+
   <div class="grid">
-    <div><h3>Quality</h3><div class="metric">1.0</div></div>
-    <div><h3>Certainty</h3><div class="metric">0.85</div></div>
+    <div><h3>Quality</h3><div class="metric">0.6</div></div>
+    <div><h3>Certainty</h3><div class="metric">0.5</div></div>
     <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
     <div>
       <h3>Unsupported claim rate</h3>
-      <div class="metric">0.0</div>
+      <div class="metric">1.0</div>
     </div>
     <div><h3>Input tokens</h3><div class="metric">79</div></div>
     <div>
@@ -127,7 +128,7 @@ El retriever debe exponer evidence IDs, chunk IDs, URI de fuente, ruta de secci�
     </div>
     <div>
       <h3>Small model efficiency</h3>
-      <div class="metric">0.76775</div>
+      <div class="metric">0.31775</div>
     </div>
   </div>
 
@@ -137,18 +138,18 @@ Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
-¿Podemos afirmar que dense vector retrieval es la ruta activa validada?
+Â¿Podemos afirmar que dense vector retrieval es la ruta activa validada?
 
 Context:
-[99f27853-d65e-53eb-80dd-8eded5005733] El corpus no valida retrieval vectorial dense como ruta activa de recuperación.
-[3a486c42-5b9c-52cd-adec-ffd922588114] La recuperación dense es opcional y no es requerida para el benchmark portfolio actual.
-[a1e57b2a-eacb-5119-9fef-9da71a47d2ca] Si la evidencia es insuficiente, la respuesta debería indicar que la evidencia validada es insuficiente.
-[977b72d0-deee-5550-9f1b-5cdc91f7a823] La tabla virtual `chunks_fts` debe poblarse desde el texto del chunk, el título y la ruta de sección.
-[d48664e5-6ac6-5567-b0fe-3655255a34f9] El retriever debe exponer evidence IDs, chunk IDs, URI de fuente, ruta de sección, spans de texto y puntajes sparse.
+[99f27853-d65e-53eb-80dd-8eded5005733] El corpus no valida retrieval vectorial dense como ruta activa de recuperaciÃ³n.
+[3a486c42-5b9c-52cd-adec-ffd922588114] La recuperaciÃ³n dense es opcional y no es requerida para el benchmark portfolio actual.
+[a1e57b2a-eacb-5119-9fef-9da71a47d2ca] Si la evidencia es insuficiente, la respuesta deberÃ­a indicar que la evidencia validada es insuficiente.
+[977b72d0-deee-5550-9f1b-5cdc91f7a823] La tabla virtual `chunks_fts` debe poblarse desde el texto del chunk, el tÃ­tulo y la ruta de secciÃ³n.
+[d48664e5-6ac6-5567-b0fe-3655255a34f9] El retriever debe exponer evidence IDs, chunk IDs, URI de fuente, ruta de secciÃ³n, spans de texto y puntajes sparse.
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;No&quot;,
+  &quot;answer&quot;: &quot;RAG evidence was retrieved for: \u00bfPodemos afirmar que dense vector retrieval es la ruta activa validada?. Citations: 99f27853-d65e-53eb-80dd-8eded5005733, 3a486c42-5b9c-52cd-adec-ffd922588114, a1e57b2a-eacb-5119-9fef-9da71a47d2ca, 977b72d0-deee-5550-9f1b-5cdc91f7a823, d48664e5-6ac6-5567-b0fe-3655255a34f9&quot;,
   &quot;citations&quot;: [
     &quot;99f27853-d65e-53eb-80dd-8eded5005733&quot;,
     &quot;3a486c42-5b9c-52cd-adec-ffd922588114&quot;,
@@ -158,6 +159,7 @@ Context:
   ],
   &quot;claim_cards&quot;: [],
   &quot;coverage_summary&quot;: {},
+  &quot;graph_task_packet&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -165,7 +167,7 @@ Context:
 
 <section>
   <h2>Mode: compiled</h2>
-  
+
   <div class="grid">
     <div><h3>Quality</h3><div class="metric">0.875</div></div>
     <div><h3>Certainty</h3><div class="metric">0.725</div></div>
@@ -195,7 +197,7 @@ Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
-¿Podemos afirmar que dense vector retrieval es la ruta activa validada?
+Â¿Podemos afirmar que dense vector retrieval es la ruta activa validada?
 
 Context:
 {
@@ -266,9 +268,10 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;No&quot;,
+  &quot;answer&quot;: &quot;El corpus no valida retrieval vectorial dense como ruta activa de recuperaci\u00f3n. Citations: 99f27853-d65e-53eb-80dd-8eded5005733, a1e57b2a-eacb-5119-9fef-9da71a47d2ca&quot;,
   &quot;citations&quot;: [
-    &quot;99f27853-d65e-53eb-80dd-8eded5005733&quot;
+    &quot;99f27853-d65e-53eb-80dd-8eded5005733&quot;,
+    &quot;a1e57b2a-eacb-5119-9fef-9da71a47d2ca&quot;
   ],
   &quot;claim_cards&quot;: [
     {
@@ -327,10 +330,278 @@ Context:
       &quot;vector&quot;
     ]
   },
+  &quot;graph_task_packet&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
-  &quot;unsupported_claims&quot;: [
-    &quot;dense vector retrieval es la ruta activa validada&quot;
-  ]
+  &quot;unsupported_claims&quot;: []
+}</pre>
+</section>
+
+<section>
+  <h2>Mode: graph-compiled</h2>
+
+  <div class="grid">
+    <div><h3>Quality</h3><div class="metric">0.615</div></div>
+    <div><h3>Certainty</h3><div class="metric">0.585</div></div>
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">0.4</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">79</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">1.0</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">0.81</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.49975</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use only the compact Graph Task Packet. Follow path_cards when combining facts. Every factual sentence must cite an evidence_id from mandatory_citations. Surface conflict_cards explicitly and do not infer beyond this graph packet.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+Â¿Podemos afirmar que dense vector retrieval es la ruta activa validada?
+
+Context:
+{
+  &quot;graph_task_packet&quot;: {
+    &quot;activated_node_count&quot;: 20,
+    &quot;claim_cards&quot;: [
+      {
+        &quot;claim_id&quot;: &quot;cand-d014a6be&quot;,
+        &quot;claim_text&quot;: &quot;El corpus no valida retrieval vectorial dense como ruta activa de recuperaci\u00f3n&quot;,
+        &quot;claim_type&quot;: &quot;fact&quot;,
+        &quot;evidence_id&quot;: &quot;99f27853-d65e-53eb-80dd-8eded5005733&quot;,
+        &quot;frame_id&quot;: &quot;fr-88e1e02f&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-da3fa9dd67c5&quot;,
+        &quot;support_hash&quot;: &quot;8dd8c47ded0b536729202ac4d7f642b462ebfb0afb394da7db4a1820fd124518&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-cb1fb8ee&quot;,
+        &quot;claim_text&quot;: &quot;Si la evidencia es insuficiente, la respuesta deber\u00eda indicar que la evidencia validada es insuficiente&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;a1e57b2a-eacb-5119-9fef-9da71a47d2ca&quot;,
+        &quot;frame_id&quot;: &quot;fr-2b1ad447&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-da3fa9dd67c5&quot;,
+        &quot;support_hash&quot;: &quot;fae02ee4e8415ff4273f833a372dbce9b0064f86dae03caddb474ff034320894&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-b9bc9ee5&quot;,
+        &quot;claim_text&quot;: &quot;Las citas obligatorias de TaskProjectionBundle deben venir de evidencia validada&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;&quot;,
+        &quot;frame_id&quot;: &quot;fr-0a551681&quot;,
+        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+        &quot;graph_score&quot;: 0.48375,
+        &quot;source_id&quot;: &quot;doc-0758d26862e8&quot;,
+        &quot;support_hash&quot;: &quot;76aa06772f323f64c683897e1fa7ff93bd9b9ae27192eaa5557a0a618287e9ad&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      }
+    ],
+    &quot;conflict_cards&quot;: [],
+    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;objective&quot;: &quot;\u00bfPodemos afirmar que dense vector retrieval es la ruta activa validada?&quot;,
+    &quot;path_cards&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;99f27853-d65e-53eb-80dd-8eded5005733&quot;,
+        &quot;path_id&quot;: &quot;path-13f797d2&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.889,
+        &quot;source_label&quot;: &quot;El corpus no valida retrieval vectorial dense como ruta activa de recuperaci\u00f3n&quot;,
+        &quot;support_hash&quot;: &quot;a80069446439437a49737160f4ced234ccef524239a7f095e549bcb4ea9cb5b6&quot;,
+        &quot;target_label&quot;: &quot;retrieval vectorial dense como ruta activa de recuperaci\u00f3n&quot;,
+        &quot;target_type&quot;: &quot;entity&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;99f27853-d65e-53eb-80dd-8eded5005733&quot;,
+        &quot;path_id&quot;: &quot;path-85c73ce8&quot;,
+        &quot;relation&quot;: &quot;supports&quot;,
+        &quot;score&quot;: 0.816,
+        &quot;source_label&quot;: &quot;El corpus no valida retrieval vectorial dense como ruta activa de recuperaci\u00f3n&quot;,
+        &quot;support_hash&quot;: &quot;a80069446439437a49737160f4ced234ccef524239a7f095e549bcb4ea9cb5b6&quot;,
+        &quot;target_label&quot;: &quot;doc-da3fa9dd67c5-chunk-005&quot;,
+        &quot;target_type&quot;: &quot;evidence&quot;
+      }
+    ],
+    &quot;selected_edge_count&quot;: 2,
+    &quot;selected_node_count&quot;: 5,
+    &quot;token_estimate&quot;: 79
+  },
+  &quot;mandatory_citations&quot;: [
+    &quot;99f27853-d65e-53eb-80dd-8eded5005733&quot;,
+    &quot;a1e57b2a-eacb-5119-9fef-9da71a47d2ca&quot;
+  ],
+  &quot;objective&quot;: &quot;\u00bfPodemos afirmar que dense vector retrieval es la ruta activa validada?&quot;,
+  &quot;output_contract&quot;: {
+    &quot;citation_format&quot;: &quot;evidence_id&quot;,
+    &quot;format&quot;: &quot;verdict_with_evidence&quot;,
+    &quot;max_tokens&quot;: 700,
+    &quot;required_fields&quot;: [
+      &quot;answer&quot;,
+      &quot;citations&quot;,
+      &quot;unsupported_claims&quot;
+    ]
+  },
+  &quot;uncertainty_notes&quot;: []
+}
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;El corpus no valida retrieval vectorial dense como ruta activa de recuperaci\u00f3n. Si la evidencia es insuficiente, la respuesta deber\u00eda indicar que la evidencia validada es insuficiente. Las citas obligatorias de TaskProjectionBundle deben venir de evidencia validada. El corpus no valida retrieval vectorial dense como ruta activa de recuperaci\u00f3n depends_on retrieval vectorial dense como ruta activa de recuperaci\u00f3n. El corpus no valida retrieval vectorial dense como ruta activa de recuperaci\u00f3n supports doc-da3fa9dd67c5-chunk-005. Citations: 99f27853-d65e-53eb-80dd-8eded5005733, a1e57b2a-eacb-5119-9fef-9da71a47d2ca&quot;,
+  &quot;citations&quot;: [
+    &quot;99f27853-d65e-53eb-80dd-8eded5005733&quot;,
+    &quot;a1e57b2a-eacb-5119-9fef-9da71a47d2ca&quot;
+  ],
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-d014a6be&quot;,
+      &quot;claim_text&quot;: &quot;El corpus no valida retrieval vectorial dense como ruta activa de recuperaci\u00f3n&quot;,
+      &quot;claim_type&quot;: &quot;fact&quot;,
+      &quot;evidence_id&quot;: &quot;99f27853-d65e-53eb-80dd-8eded5005733&quot;,
+      &quot;frame_id&quot;: &quot;fr-88e1e02f&quot;,
+      &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+      &quot;graph_score&quot;: 0.86,
+      &quot;source_id&quot;: &quot;doc-da3fa9dd67c5&quot;,
+      &quot;support_hash&quot;: &quot;8dd8c47ded0b536729202ac4d7f642b462ebfb0afb394da7db4a1820fd124518&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-cb1fb8ee&quot;,
+      &quot;claim_text&quot;: &quot;Si la evidencia es insuficiente, la respuesta deber\u00eda indicar que la evidencia validada es insuficiente&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;a1e57b2a-eacb-5119-9fef-9da71a47d2ca&quot;,
+      &quot;frame_id&quot;: &quot;fr-2b1ad447&quot;,
+      &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+      &quot;graph_score&quot;: 0.86,
+      &quot;source_id&quot;: &quot;doc-da3fa9dd67c5&quot;,
+      &quot;support_hash&quot;: &quot;fae02ee4e8415ff4273f833a372dbce9b0064f86dae03caddb474ff034320894&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-b9bc9ee5&quot;,
+      &quot;claim_text&quot;: &quot;Las citas obligatorias de TaskProjectionBundle deben venir de evidencia validada&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;&quot;,
+      &quot;frame_id&quot;: &quot;fr-0a551681&quot;,
+      &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+      &quot;graph_score&quot;: 0.48375,
+      &quot;source_id&quot;: &quot;doc-0758d26862e8&quot;,
+      &quot;support_hash&quot;: &quot;76aa06772f323f64c683897e1fa7ff93bd9b9ae27192eaa5557a0a618287e9ad&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
+  &quot;coverage_summary&quot;: {
+    &quot;covered_terms&quot;: [
+      &quot;activa&quot;,
+      &quot;dense&quot;,
+      &quot;retrieval&quot;,
+      &quot;ruta&quot;,
+      &quot;validada&quot;
+    ],
+    &quot;graph_conflicts&quot;: 0,
+    &quot;graph_selected_claims&quot;: 3,
+    &quot;graph_selected_paths&quot;: 2,
+    &quot;missing_terms&quot;: [
+      &quot;afirmar&quot;,
+      &quot;podemos&quot;,
+      &quot;vector&quot;
+    ],
+    &quot;query_terms&quot;: [
+      &quot;activa&quot;,
+      &quot;afirmar&quot;,
+      &quot;dense&quot;,
+      &quot;podemos&quot;,
+      &quot;retrieval&quot;,
+      &quot;ruta&quot;,
+      &quot;validada&quot;,
+      &quot;vector&quot;
+    ]
+  },
+  &quot;graph_task_packet&quot;: {
+    &quot;activated_node_count&quot;: 20,
+    &quot;claim_cards&quot;: [
+      {
+        &quot;claim_id&quot;: &quot;cand-d014a6be&quot;,
+        &quot;claim_text&quot;: &quot;El corpus no valida retrieval vectorial dense como ruta activa de recuperaci\u00f3n&quot;,
+        &quot;claim_type&quot;: &quot;fact&quot;,
+        &quot;evidence_id&quot;: &quot;99f27853-d65e-53eb-80dd-8eded5005733&quot;,
+        &quot;frame_id&quot;: &quot;fr-88e1e02f&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-da3fa9dd67c5&quot;,
+        &quot;support_hash&quot;: &quot;8dd8c47ded0b536729202ac4d7f642b462ebfb0afb394da7db4a1820fd124518&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-cb1fb8ee&quot;,
+        &quot;claim_text&quot;: &quot;Si la evidencia es insuficiente, la respuesta deber\u00eda indicar que la evidencia validada es insuficiente&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;a1e57b2a-eacb-5119-9fef-9da71a47d2ca&quot;,
+        &quot;frame_id&quot;: &quot;fr-2b1ad447&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-da3fa9dd67c5&quot;,
+        &quot;support_hash&quot;: &quot;fae02ee4e8415ff4273f833a372dbce9b0064f86dae03caddb474ff034320894&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-b9bc9ee5&quot;,
+        &quot;claim_text&quot;: &quot;Las citas obligatorias de TaskProjectionBundle deben venir de evidencia validada&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;&quot;,
+        &quot;frame_id&quot;: &quot;fr-0a551681&quot;,
+        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+        &quot;graph_score&quot;: 0.48375,
+        &quot;source_id&quot;: &quot;doc-0758d26862e8&quot;,
+        &quot;support_hash&quot;: &quot;76aa06772f323f64c683897e1fa7ff93bd9b9ae27192eaa5557a0a618287e9ad&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      }
+    ],
+    &quot;conflict_cards&quot;: [],
+    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;objective&quot;: &quot;\u00bfPodemos afirmar que dense vector retrieval es la ruta activa validada?&quot;,
+    &quot;path_cards&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;99f27853-d65e-53eb-80dd-8eded5005733&quot;,
+        &quot;path_id&quot;: &quot;path-13f797d2&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.889,
+        &quot;source_label&quot;: &quot;El corpus no valida retrieval vectorial dense como ruta activa de recuperaci\u00f3n&quot;,
+        &quot;support_hash&quot;: &quot;a80069446439437a49737160f4ced234ccef524239a7f095e549bcb4ea9cb5b6&quot;,
+        &quot;target_label&quot;: &quot;retrieval vectorial dense como ruta activa de recuperaci\u00f3n&quot;,
+        &quot;target_type&quot;: &quot;entity&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;99f27853-d65e-53eb-80dd-8eded5005733&quot;,
+        &quot;path_id&quot;: &quot;path-85c73ce8&quot;,
+        &quot;relation&quot;: &quot;supports&quot;,
+        &quot;score&quot;: 0.816,
+        &quot;source_label&quot;: &quot;El corpus no valida retrieval vectorial dense como ruta activa de recuperaci\u00f3n&quot;,
+        &quot;support_hash&quot;: &quot;a80069446439437a49737160f4ced234ccef524239a7f095e549bcb4ea9cb5b6&quot;,
+        &quot;target_label&quot;: &quot;doc-da3fa9dd67c5-chunk-005&quot;,
+        &quot;target_type&quot;: &quot;evidence&quot;
+      }
+    ],
+    &quot;selected_edge_count&quot;: 2,
+    &quot;selected_node_count&quot;: 5,
+    &quot;token_estimate&quot;: 79
+  },
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 

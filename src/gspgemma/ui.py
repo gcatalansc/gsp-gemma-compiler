@@ -307,7 +307,7 @@ UI_HTML = r"""<!doctype html>
       color: var(--ink);
     }
     .mode-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       align-items: start;
     }
     .mode-card {
@@ -518,7 +518,7 @@ UI_HTML = r"""<!doctype html>
       activeTab: {},
       filters: { category: "all", difficulty: "all", model: "all", thinking: "all" },
     };
-    const modes = ["raw", "rag", "compiled"];
+    const modes = ["raw", "rag", "compiled", "graph-compiled"];
     const UI_TEXT = {
       en: {
         appSubtitle: "Trace Explorer",
@@ -849,6 +849,13 @@ UI_HTML = r"""<!doctype html>
           thinking_tokens_estimate: row.thinking_tokens_estimate,
           thinking_overhead_ratio: row.thinking_overhead_ratio,
           thinking_quality_gain: row.thinking_quality_gain,
+          graph_node_recall: row.graph_node_recall,
+          graph_edge_support_rate: row.graph_edge_support_rate,
+          path_coverage: row.path_coverage,
+          multi_hop_path_success: row.multi_hop_path_success,
+          quality_per_1k_input_tokens: row.quality_per_1k_input_tokens,
+          hard_question_retention: row.hard_question_retention,
+          contradiction_surface_rate: row.contradiction_surface_rate,
         })}</pre>`;
       }
       if (tab === "claims") {
@@ -858,6 +865,9 @@ UI_HTML = r"""<!doctype html>
           unsupported_claims: row.unsupported_claims || [],
         })}</pre>`;
       }
+      if (tab === "graph") {
+        return `<pre>${json(row.graph_task_packet || {})}</pre>`;
+      }
       return `<pre>${json(row.raw_provider_response || row)}</pre>`;
     }
 
@@ -865,7 +875,10 @@ UI_HTML = r"""<!doctype html>
       document.getElementById("modeGrid").innerHTML = modes.map((mode) => {
         const row = question.rows.find((item) => item.mode === mode) || { mode };
         const tab = state.activeTab[mode] || "prompt";
-        const tabs = ["prompt", "answer", "claims", "metrics", "raw"].map((item) => {
+        const tabNames = mode === "graph-compiled"
+          ? ["prompt", "answer", "graph", "claims", "metrics", "raw"]
+          : ["prompt", "answer", "claims", "metrics", "raw"];
+        const tabs = tabNames.map((item) => {
           const active = tab === item ? "active" : "";
           return [
             `<button class="tab ${active}" data-mode="${mode}" data-tab="${item}">`,

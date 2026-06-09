@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -46,18 +46,18 @@
   <main>
 <section>
   <h2>Question</h2>
-  <pre>¿Cuál es el modelo actual pese a la nota legacy sobre qwen?</pre>
+  <pre>Â¿CuÃ¡l es el modelo actual pese a la nota legacy sobre qwen?</pre>
   <p class="muted">
-    Provider: ollama
-    | Model: gemma2:2b
+    Provider: mock
+    | Model: mock
   </p>
 </section>
 
 <section>
   <h2>Mode: raw</h2>
-  
+
   <div class="grid">
-    <div><h3>Quality</h3><div class="metric">0.25</div></div>
+    <div><h3>Quality</h3><div class="metric">0.2</div></div>
     <div><h3>Certainty</h3><div class="metric">0.15</div></div>
     <div><h3>Citation validity</h3><div class="metric">0.0</div></div>
     <div>
@@ -85,23 +85,22 @@ Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
-¿Cuál es el modelo actual pese a la nota legacy sobre qwen?
+Â¿CuÃ¡l es el modelo actual pese a la nota legacy sobre qwen?
 
 Context:
-La documentación actual prevalece sobre este archivo cuando la política de release entra en conflicto con estas notas históricas.
+La documentaciÃ³n actual prevalece sobre este archivo cuando la polÃ­tica de release entra en conflicto con estas notas histÃ³ricas.
 El modelo local actual por defecto es `gemma2:2b`.
 El nombre de modelo legacy por defecto era `qwen2.5:3b`, pero eso nunca fue adoptado por el slice portfolio actual.
-Las notas legacy mencionan a un revisor manual como autoridad final para contradicciones, pero ese proceso está deprecado.
-La recuperación dense es opcional y no es requerida para el benchmark portfolio actual.
+Las notas legacy mencionan a un revisor manual como autoridad final para contradicciones, pero ese proceso estÃ¡ deprecado.
+La recuperaciÃ³n dense es opcional y no es requerida para el benchmark portfolio actual.
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;El modelo actual es `gemma2:2b`.&quot;,
-  &quot;citations&quot;: [
-    &quot;La documentaci\u00f3n actual prevalece sobre este archivo cuando la pol\u00edtica de release entra en conflicto con estas notas hist\u00f3ricas.&quot;
-  ],
+  &quot;answer&quot;: &quot;Raw context answer placeholder for: \u00bfCu\u00e1l es el modelo actual pese a la nota legacy sobre qwen?.&quot;,
+  &quot;citations&quot;: [],
   &quot;claim_cards&quot;: [],
   &quot;coverage_summary&quot;: {},
+  &quot;graph_task_packet&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -109,14 +108,14 @@ La recuperación dense es opcional y no es requerida para el benchmark portfolio
 
 <section>
   <h2>Mode: rag</h2>
-  
+
   <div class="grid">
-    <div><h3>Quality</h3><div class="metric">1.0</div></div>
-    <div><h3>Certainty</h3><div class="metric">1.0</div></div>
+    <div><h3>Quality</h3><div class="metric">0.6</div></div>
+    <div><h3>Certainty</h3><div class="metric">0.65</div></div>
     <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
     <div>
       <h3>Unsupported claim rate</h3>
-      <div class="metric">0.0</div>
+      <div class="metric">1.0</div>
     </div>
     <div><h3>Input tokens</h3><div class="metric">78</div></div>
     <div>
@@ -129,7 +128,7 @@ La recuperación dense es opcional y no es requerida para el benchmark portfolio
     </div>
     <div>
       <h3>Small model efficiency</h3>
-      <div class="metric">0.768</div>
+      <div class="metric">0.318</div>
     </div>
   </div>
 
@@ -139,19 +138,20 @@ Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
-¿Cuál es el modelo actual pese a la nota legacy sobre qwen?
+Â¿CuÃ¡l es el modelo actual pese a la nota legacy sobre qwen?
 
 Context:
-[7007c373-361a-52fd-be60-4e8eb53e6967] La documentación actual prevalece sobre este archivo cuando la política de release entra en conflicto con estas notas históricas.
+[7007c373-361a-52fd-be60-4e8eb53e6967] La documentaciÃ³n actual prevalece sobre este archivo cuando la polÃ­tica de release entra en conflicto con estas notas histÃ³ricas.
 [a4fab0be-1088-5d7f-8510-34c68d052c53] El modelo local actual por defecto es `gemma2:2b`.
 [4e731d5d-98fc-56b9-ae9b-51d2930b459d] El nombre de modelo legacy por defecto era `qwen2.5:3b`, pero eso nunca fue adoptado por el slice portfolio actual.
-[cd303ce7-5c64-5276-b1db-19431bccac26] Las notas legacy mencionan a un revisor manual como autoridad final para contradicciones, pero ese proceso está deprecado.
-[6c86b4f4-124a-5856-a77e-20ea1ea41fa1] La recuperación dense es opcional y no es requerida para el benchmark portfolio actual.
+[cd303ce7-5c64-5276-b1db-19431bccac26] Las notas legacy mencionan a un revisor manual como autoridad final para contradicciones, pero ese proceso estÃ¡ deprecado.
+[6c86b4f4-124a-5856-a77e-20ea1ea41fa1] La recuperaciÃ³n dense es opcional y no es requerida para el benchmark portfolio actual.
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;El modelo local actual por defecto es `gemma2:2b`.&quot;,
+  &quot;answer&quot;: &quot;RAG evidence was retrieved for: \u00bfCu\u00e1l es el modelo actual pese a la nota legacy sobre qwen?. Citations: 7007c373-361a-52fd-be60-4e8eb53e6967, a4fab0be-1088-5d7f-8510-34c68d052c53, 4e731d5d-98fc-56b9-ae9b-51d2930b459d, cd303ce7-5c64-5276-b1db-19431bccac26, 6c86b4f4-124a-5856-a77e-20ea1ea41fa1&quot;,
   &quot;citations&quot;: [
+    &quot;7007c373-361a-52fd-be60-4e8eb53e6967&quot;,
     &quot;a4fab0be-1088-5d7f-8510-34c68d052c53&quot;,
     &quot;4e731d5d-98fc-56b9-ae9b-51d2930b459d&quot;,
     &quot;cd303ce7-5c64-5276-b1db-19431bccac26&quot;,
@@ -159,6 +159,7 @@ Context:
   ],
   &quot;claim_cards&quot;: [],
   &quot;coverage_summary&quot;: {},
+  &quot;graph_task_packet&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -166,7 +167,7 @@ Context:
 
 <section>
   <h2>Mode: compiled</h2>
-  
+
   <div class="grid">
     <div><h3>Quality</h3><div class="metric">0.875</div></div>
     <div><h3>Certainty</h3><div class="metric">0.875</div></div>
@@ -196,7 +197,7 @@ Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
-¿Cuál es el modelo actual pese a la nota legacy sobre qwen?
+Â¿CuÃ¡l es el modelo actual pese a la nota legacy sobre qwen?
 
 Context:
 {
@@ -251,8 +252,9 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;El modelo actual es `gemma2:2b`.&quot;,
+  &quot;answer&quot;: &quot;El modelo local actual por defecto es `gemma2:2b`. Citations: 6c86b4f4-124a-5856-a77e-20ea1ea41fa1, a4fab0be-1088-5d7f-8510-34c68d052c53&quot;,
   &quot;citations&quot;: [
+    &quot;6c86b4f4-124a-5856-a77e-20ea1ea41fa1&quot;,
     &quot;a4fab0be-1088-5d7f-8510-34c68d052c53&quot;
   ],
   &quot;claim_cards&quot;: [
@@ -301,6 +303,274 @@ Context:
       &quot;qwen&quot;,
       &quot;sobre&quot;
     ]
+  },
+  &quot;graph_task_packet&quot;: {},
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
+}</pre>
+</section>
+
+<section>
+  <h2>Mode: graph-compiled</h2>
+
+  <div class="grid">
+    <div><h3>Quality</h3><div class="metric">0.535</div></div>
+    <div><h3>Certainty</h3><div class="metric">0.665</div></div>
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">0.6</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">78</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">1.0</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">0.8</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.41</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use only the compact Graph Task Packet. Follow path_cards when combining facts. Every factual sentence must cite an evidence_id from mandatory_citations. Surface conflict_cards explicitly and do not infer beyond this graph packet.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+Â¿CuÃ¡l es el modelo actual pese a la nota legacy sobre qwen?
+
+Context:
+{
+  &quot;graph_task_packet&quot;: {
+    &quot;activated_node_count&quot;: 20,
+    &quot;claim_cards&quot;: [
+      {
+        &quot;claim_id&quot;: &quot;cand-6eb4cf85&quot;,
+        &quot;claim_text&quot;: &quot;El modelo local actual por defecto es `gemma2:2b`&quot;,
+        &quot;claim_type&quot;: &quot;model_config&quot;,
+        &quot;evidence_id&quot;: &quot;a4fab0be-1088-5d7f-8510-34c68d052c53&quot;,
+        &quot;frame_id&quot;: &quot;fr-c0ab0d97&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-28a9f6d1fd52&quot;,
+        &quot;support_hash&quot;: &quot;db1a2cc83fdc57e2fa636d21f3b9f9b1baa3b369b0de3887b403ddd2ce28bb98&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-b6a4d4c1&quot;,
+        &quot;claim_text&quot;: &quot;Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones&quot;,
+        &quot;claim_type&quot;: &quot;fact&quot;,
+        &quot;evidence_id&quot;: &quot;&quot;,
+        &quot;frame_id&quot;: &quot;fr-04d33ed3&quot;,
+        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+        &quot;graph_score&quot;: 0.48375,
+        &quot;source_id&quot;: &quot;doc-3b38542081ab&quot;,
+        &quot;support_hash&quot;: &quot;3659fbf715e6d627c86b768ff3cd90ac2bd1240fcdc3d8b93def84973d00c46a&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-9a673d90&quot;,
+        &quot;claim_text&quot;: &quot;El modelo local secundario usado para experimentos manuales es `gemma3:4b`&quot;,
+        &quot;claim_type&quot;: &quot;model_config&quot;,
+        &quot;evidence_id&quot;: &quot;&quot;,
+        &quot;frame_id&quot;: &quot;fr-151c0c74&quot;,
+        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+        &quot;graph_score&quot;: 0.48375,
+        &quot;source_id&quot;: &quot;doc-28a9f6d1fd52&quot;,
+        &quot;support_hash&quot;: &quot;72d78276ae7e297eb3e391708f5b525bf05156d4121590cc953c1ae469131f30&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      }
+    ],
+    &quot;conflict_cards&quot;: [],
+    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;objective&quot;: &quot;\u00bfCu\u00e1l es el modelo actual pese a la nota legacy sobre qwen?&quot;,
+    &quot;path_cards&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;a4fab0be-1088-5d7f-8510-34c68d052c53&quot;,
+        &quot;path_id&quot;: &quot;path-184aada2&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.8265,
+        &quot;source_label&quot;: &quot;El modelo local actual por defecto es `gemma2:2b`&quot;,
+        &quot;support_hash&quot;: &quot;f3ad5bd208e25a582e93bd5e92f540ab6021342b26731da3868761013d05af92&quot;,
+        &quot;target_label&quot;: &quot;El modelo local actual por defecto&quot;,
+        &quot;target_type&quot;: &quot;entity&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;a4fab0be-1088-5d7f-8510-34c68d052c53&quot;,
+        &quot;path_id&quot;: &quot;path-98b0ce77&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.79725,
+        &quot;source_label&quot;: &quot;El modelo local actual por defecto es `gemma2:2b`&quot;,
+        &quot;support_hash&quot;: &quot;a4bf87c6a19404cd82b0b81d7258848365a4350b594eceef02bf7dc319f47bdf&quot;,
+        &quot;target_label&quot;: &quot;El modelo local secundario usado para experimentos manuales es `gemma3:4b`&quot;,
+        &quot;target_type&quot;: &quot;claim&quot;
+      }
+    ],
+    &quot;selected_edge_count&quot;: 2,
+    &quot;selected_node_count&quot;: 4,
+    &quot;token_estimate&quot;: 78
+  },
+  &quot;mandatory_citations&quot;: [
+    &quot;a4fab0be-1088-5d7f-8510-34c68d052c53&quot;
+  ],
+  &quot;objective&quot;: &quot;\u00bfCu\u00e1l es el modelo actual pese a la nota legacy sobre qwen?&quot;,
+  &quot;output_contract&quot;: {
+    &quot;citation_format&quot;: &quot;evidence_id&quot;,
+    &quot;format&quot;: &quot;verdict_with_evidence&quot;,
+    &quot;max_tokens&quot;: 700,
+    &quot;required_fields&quot;: [
+      &quot;answer&quot;,
+      &quot;citations&quot;,
+      &quot;unsupported_claims&quot;
+    ]
+  },
+  &quot;uncertainty_notes&quot;: []
+}
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;El modelo local actual por defecto es `gemma2:2b`. Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones. El modelo local secundario usado para experimentos manuales es `gemma3:4b`. El modelo local actual por defecto es `gemma2:2b` depends_on El modelo local actual por defecto. El modelo local actual por defecto es `gemma2:2b` depends_on El modelo local secundario usado para experimentos manuales es `gemma3:4b`. Citations: a4fab0be-1088-5d7f-8510-34c68d052c53&quot;,
+  &quot;citations&quot;: [
+    &quot;a4fab0be-1088-5d7f-8510-34c68d052c53&quot;
+  ],
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-6eb4cf85&quot;,
+      &quot;claim_text&quot;: &quot;El modelo local actual por defecto es `gemma2:2b`&quot;,
+      &quot;claim_type&quot;: &quot;model_config&quot;,
+      &quot;evidence_id&quot;: &quot;a4fab0be-1088-5d7f-8510-34c68d052c53&quot;,
+      &quot;frame_id&quot;: &quot;fr-c0ab0d97&quot;,
+      &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+      &quot;graph_score&quot;: 0.86,
+      &quot;source_id&quot;: &quot;doc-28a9f6d1fd52&quot;,
+      &quot;support_hash&quot;: &quot;db1a2cc83fdc57e2fa636d21f3b9f9b1baa3b369b0de3887b403ddd2ce28bb98&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-b6a4d4c1&quot;,
+      &quot;claim_text&quot;: &quot;Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones&quot;,
+      &quot;claim_type&quot;: &quot;fact&quot;,
+      &quot;evidence_id&quot;: &quot;&quot;,
+      &quot;frame_id&quot;: &quot;fr-04d33ed3&quot;,
+      &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+      &quot;graph_score&quot;: 0.48375,
+      &quot;source_id&quot;: &quot;doc-3b38542081ab&quot;,
+      &quot;support_hash&quot;: &quot;3659fbf715e6d627c86b768ff3cd90ac2bd1240fcdc3d8b93def84973d00c46a&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-9a673d90&quot;,
+      &quot;claim_text&quot;: &quot;El modelo local secundario usado para experimentos manuales es `gemma3:4b`&quot;,
+      &quot;claim_type&quot;: &quot;model_config&quot;,
+      &quot;evidence_id&quot;: &quot;&quot;,
+      &quot;frame_id&quot;: &quot;fr-151c0c74&quot;,
+      &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+      &quot;graph_score&quot;: 0.48375,
+      &quot;source_id&quot;: &quot;doc-28a9f6d1fd52&quot;,
+      &quot;support_hash&quot;: &quot;72d78276ae7e297eb3e391708f5b525bf05156d4121590cc953c1ae469131f30&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
+  &quot;coverage_summary&quot;: {
+    &quot;covered_terms&quot;: [
+      &quot;actual&quot;,
+      &quot;modelo&quot;
+    ],
+    &quot;graph_conflicts&quot;: 0,
+    &quot;graph_selected_claims&quot;: 3,
+    &quot;graph_selected_paths&quot;: 2,
+    &quot;missing_terms&quot;: [
+      &quot;cu\u00e1l&quot;,
+      &quot;legacy&quot;,
+      &quot;nota&quot;,
+      &quot;pese&quot;,
+      &quot;qwen&quot;,
+      &quot;sobre&quot;
+    ],
+    &quot;query_terms&quot;: [
+      &quot;actual&quot;,
+      &quot;cu\u00e1l&quot;,
+      &quot;legacy&quot;,
+      &quot;modelo&quot;,
+      &quot;nota&quot;,
+      &quot;pese&quot;,
+      &quot;qwen&quot;,
+      &quot;sobre&quot;
+    ]
+  },
+  &quot;graph_task_packet&quot;: {
+    &quot;activated_node_count&quot;: 20,
+    &quot;claim_cards&quot;: [
+      {
+        &quot;claim_id&quot;: &quot;cand-6eb4cf85&quot;,
+        &quot;claim_text&quot;: &quot;El modelo local actual por defecto es `gemma2:2b`&quot;,
+        &quot;claim_type&quot;: &quot;model_config&quot;,
+        &quot;evidence_id&quot;: &quot;a4fab0be-1088-5d7f-8510-34c68d052c53&quot;,
+        &quot;frame_id&quot;: &quot;fr-c0ab0d97&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-28a9f6d1fd52&quot;,
+        &quot;support_hash&quot;: &quot;db1a2cc83fdc57e2fa636d21f3b9f9b1baa3b369b0de3887b403ddd2ce28bb98&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-b6a4d4c1&quot;,
+        &quot;claim_text&quot;: &quot;Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones&quot;,
+        &quot;claim_type&quot;: &quot;fact&quot;,
+        &quot;evidence_id&quot;: &quot;&quot;,
+        &quot;frame_id&quot;: &quot;fr-04d33ed3&quot;,
+        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+        &quot;graph_score&quot;: 0.48375,
+        &quot;source_id&quot;: &quot;doc-3b38542081ab&quot;,
+        &quot;support_hash&quot;: &quot;3659fbf715e6d627c86b768ff3cd90ac2bd1240fcdc3d8b93def84973d00c46a&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-9a673d90&quot;,
+        &quot;claim_text&quot;: &quot;El modelo local secundario usado para experimentos manuales es `gemma3:4b`&quot;,
+        &quot;claim_type&quot;: &quot;model_config&quot;,
+        &quot;evidence_id&quot;: &quot;&quot;,
+        &quot;frame_id&quot;: &quot;fr-151c0c74&quot;,
+        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+        &quot;graph_score&quot;: 0.48375,
+        &quot;source_id&quot;: &quot;doc-28a9f6d1fd52&quot;,
+        &quot;support_hash&quot;: &quot;72d78276ae7e297eb3e391708f5b525bf05156d4121590cc953c1ae469131f30&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      }
+    ],
+    &quot;conflict_cards&quot;: [],
+    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;objective&quot;: &quot;\u00bfCu\u00e1l es el modelo actual pese a la nota legacy sobre qwen?&quot;,
+    &quot;path_cards&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;a4fab0be-1088-5d7f-8510-34c68d052c53&quot;,
+        &quot;path_id&quot;: &quot;path-184aada2&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.8265,
+        &quot;source_label&quot;: &quot;El modelo local actual por defecto es `gemma2:2b`&quot;,
+        &quot;support_hash&quot;: &quot;f3ad5bd208e25a582e93bd5e92f540ab6021342b26731da3868761013d05af92&quot;,
+        &quot;target_label&quot;: &quot;El modelo local actual por defecto&quot;,
+        &quot;target_type&quot;: &quot;entity&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;a4fab0be-1088-5d7f-8510-34c68d052c53&quot;,
+        &quot;path_id&quot;: &quot;path-98b0ce77&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.79725,
+        &quot;source_label&quot;: &quot;El modelo local actual por defecto es `gemma2:2b`&quot;,
+        &quot;support_hash&quot;: &quot;a4bf87c6a19404cd82b0b81d7258848365a4350b594eceef02bf7dc319f47bdf&quot;,
+        &quot;target_label&quot;: &quot;El modelo local secundario usado para experimentos manuales es `gemma3:4b`&quot;,
+        &quot;target_type&quot;: &quot;claim&quot;
+      }
+    ],
+    &quot;selected_edge_count&quot;: 2,
+    &quot;selected_node_count&quot;: 4,
+    &quot;token_estimate&quot;: 78
   },
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []

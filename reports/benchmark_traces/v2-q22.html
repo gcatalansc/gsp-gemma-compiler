@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -55,7 +55,7 @@
 
 <section>
   <h2>Mode: raw</h2>
-  
+
   <div class="grid">
     <div><h3>Quality</h3><div class="metric">0.25</div></div>
     <div><h3>Certainty</h3><div class="metric">0.15</div></div>
@@ -103,6 +103,7 @@ The compiled context should be smaller than raw context when noisy retrieved par
   ],
   &quot;claim_cards&quot;: [],
   &quot;coverage_summary&quot;: {},
+  &quot;graph_task_packet&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -110,7 +111,7 @@ The compiled context should be smaller than raw context when noisy retrieved par
 
 <section>
   <h2>Mode: rag</h2>
-  
+
   <div class="grid">
     <div><h3>Quality</h3><div class="metric">1.0</div></div>
     <div><h3>Certainty</h3><div class="metric">1.0</div></div>
@@ -161,6 +162,7 @@ Context:
   ],
   &quot;claim_cards&quot;: [],
   &quot;coverage_summary&quot;: {},
+  &quot;graph_task_packet&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -168,7 +170,7 @@ Context:
 
 <section>
   <h2>Mode: compiled</h2>
-  
+
   <div class="grid">
     <div><h3>Quality</h3><div class="metric">1.0</div></div>
     <div><h3>Certainty</h3><div class="metric">1.0</div></div>
@@ -296,6 +298,275 @@ Context:
       &quot;use&quot;,
       &quot;what&quot;
     ]
+  },
+  &quot;graph_task_packet&quot;: {},
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
+}</pre>
+</section>
+
+<section>
+  <h2>Mode: graph-compiled</h2>
+
+  <div class="grid">
+    <div><h3>Quality</h3><div class="metric">1.0</div></div>
+    <div><h3>Certainty</h3><div class="metric">1.0</div></div>
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">0.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">91</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">0.703297</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">0.93</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.761915</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use only the compact Graph Task Packet. Follow path_cards when combining facts. Every factual sentence must cite an evidence_id from mandatory_citations. Surface conflict_cards explicitly and do not infer beyond this graph packet.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+What should the final model prompt require for context use?
+
+Context:
+{
+  &quot;graph_task_packet&quot;: {
+    &quot;activated_node_count&quot;: 20,
+    &quot;claim_cards&quot;: [
+      {
+        &quot;claim_id&quot;: &quot;cand-18d8443d&quot;,
+        &quot;claim_text&quot;: &quot;The final model prompt must tell the provider to use only supplied context and citations&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;947b663c-043f-5162-bf7d-5d3325ebe40a&quot;,
+        &quot;frame_id&quot;: &quot;fr-6f483468&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-9caf33b22530&quot;,
+        &quot;support_hash&quot;: &quot;beaf41394ec832a4c6f8cb7a27111bd4dc99c1d291650b87ff69d0b55763c206&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-6499b9d2&quot;,
+        &quot;claim_text&quot;: &quot;The final prompt sent to the model must be visible in `reports/model_runs.jsonl`&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;dad8508a-b872-533a-9c7a-ad8063ed15f6&quot;,
+        &quot;frame_id&quot;: &quot;fr-b00ccfa6&quot;,
+        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+        &quot;graph_score&quot;: 0.62125,
+        &quot;source_id&quot;: &quot;doc-e2719a1f20e4&quot;,
+        &quot;support_hash&quot;: &quot;799235060b5f14ec9853552fe4f485b5c3a7908a36e7b930df48975fb620112b&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-c50eea30&quot;,
+        &quot;claim_text&quot;: &quot;The portfolio should show when compiled context helps and when evidence is insufficient&quot;,
+        &quot;claim_type&quot;: &quot;fact&quot;,
+        &quot;evidence_id&quot;: &quot;&quot;,
+        &quot;frame_id&quot;: &quot;fr-12038883&quot;,
+        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+        &quot;graph_score&quot;: 0.5525,
+        &quot;source_id&quot;: &quot;doc-d0bfc79efc32&quot;,
+        &quot;support_hash&quot;: &quot;4c8e31c9a876ed77f9bcab91407dc0982c226ec8a2e51d2cdae517f4386d7761&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      }
+    ],
+    &quot;conflict_cards&quot;: [],
+    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;objective&quot;: &quot;What should the final model prompt require for context use?&quot;,
+    &quot;path_cards&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;947b663c-043f-5162-bf7d-5d3325ebe40a&quot;,
+        &quot;path_id&quot;: &quot;path-6470bb97&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.87775,
+        &quot;source_label&quot;: &quot;The final model prompt must tell the provider to use only supplied context and&quot;,
+        &quot;support_hash&quot;: &quot;078e67cc4a213e70e6ce1e708b6d50195335f56b04e7f963e8c43e1bf3ff2981&quot;,
+        &quot;target_label&quot;: &quot;The final model prompt&quot;,
+        &quot;target_type&quot;: &quot;entity&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;dad8508a-b872-533a-9c7a-ad8063ed15f6&quot;,
+        &quot;path_id&quot;: &quot;path-f3444aae&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.87775,
+        &quot;source_label&quot;: &quot;The final model prompt must tell the provider to use only supplied context and&quot;,
+        &quot;support_hash&quot;: &quot;d70b3633be2281ec18d0a300eaca3f277692aa63876e39d2797871492143a739&quot;,
+        &quot;target_label&quot;: &quot;The final prompt sent to the model must be visible in `reports/model_runs.jsonl`&quot;,
+        &quot;target_type&quot;: &quot;claim&quot;
+      }
+    ],
+    &quot;selected_edge_count&quot;: 2,
+    &quot;selected_node_count&quot;: 4,
+    &quot;token_estimate&quot;: 91
+  },
+  &quot;mandatory_citations&quot;: [
+    &quot;947b663c-043f-5162-bf7d-5d3325ebe40a&quot;,
+    &quot;dad8508a-b872-533a-9c7a-ad8063ed15f6&quot;
+  ],
+  &quot;objective&quot;: &quot;What should the final model prompt require for context use?&quot;,
+  &quot;output_contract&quot;: {
+    &quot;citation_format&quot;: &quot;evidence_id&quot;,
+    &quot;format&quot;: &quot;verdict_with_evidence&quot;,
+    &quot;max_tokens&quot;: 700,
+    &quot;required_fields&quot;: [
+      &quot;answer&quot;,
+      &quot;citations&quot;,
+      &quot;unsupported_claims&quot;
+    ]
+  },
+  &quot;uncertainty_notes&quot;: []
+}
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;The final model prompt should require the provider to use only supplied context and citations.&quot;,
+  &quot;citations&quot;: [
+    &quot;947b663c-043f-5162-bf7d-5d3325ebe40a&quot;
+  ],
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-18d8443d&quot;,
+      &quot;claim_text&quot;: &quot;The final model prompt must tell the provider to use only supplied context and citations&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;947b663c-043f-5162-bf7d-5d3325ebe40a&quot;,
+      &quot;frame_id&quot;: &quot;fr-6f483468&quot;,
+      &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+      &quot;graph_score&quot;: 0.86,
+      &quot;source_id&quot;: &quot;doc-9caf33b22530&quot;,
+      &quot;support_hash&quot;: &quot;beaf41394ec832a4c6f8cb7a27111bd4dc99c1d291650b87ff69d0b55763c206&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-6499b9d2&quot;,
+      &quot;claim_text&quot;: &quot;The final prompt sent to the model must be visible in `reports/model_runs.jsonl`&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;dad8508a-b872-533a-9c7a-ad8063ed15f6&quot;,
+      &quot;frame_id&quot;: &quot;fr-b00ccfa6&quot;,
+      &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+      &quot;graph_score&quot;: 0.62125,
+      &quot;source_id&quot;: &quot;doc-e2719a1f20e4&quot;,
+      &quot;support_hash&quot;: &quot;799235060b5f14ec9853552fe4f485b5c3a7908a36e7b930df48975fb620112b&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-c50eea30&quot;,
+      &quot;claim_text&quot;: &quot;The portfolio should show when compiled context helps and when evidence is insufficient&quot;,
+      &quot;claim_type&quot;: &quot;fact&quot;,
+      &quot;evidence_id&quot;: &quot;&quot;,
+      &quot;frame_id&quot;: &quot;fr-12038883&quot;,
+      &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+      &quot;graph_score&quot;: 0.5525,
+      &quot;source_id&quot;: &quot;doc-d0bfc79efc32&quot;,
+      &quot;support_hash&quot;: &quot;4c8e31c9a876ed77f9bcab91407dc0982c226ec8a2e51d2cdae517f4386d7761&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
+  &quot;coverage_summary&quot;: {
+    &quot;covered_terms&quot;: [
+      &quot;context&quot;,
+      &quot;final&quot;,
+      &quot;model&quot;,
+      &quot;prompt&quot;,
+      &quot;use&quot;
+    ],
+    &quot;graph_conflicts&quot;: 0,
+    &quot;graph_selected_claims&quot;: 3,
+    &quot;graph_selected_paths&quot;: 2,
+    &quot;missing_terms&quot;: [
+      &quot;require&quot;,
+      &quot;should&quot;,
+      &quot;what&quot;
+    ],
+    &quot;query_terms&quot;: [
+      &quot;context&quot;,
+      &quot;final&quot;,
+      &quot;model&quot;,
+      &quot;prompt&quot;,
+      &quot;require&quot;,
+      &quot;should&quot;,
+      &quot;use&quot;,
+      &quot;what&quot;
+    ]
+  },
+  &quot;graph_task_packet&quot;: {
+    &quot;activated_node_count&quot;: 20,
+    &quot;claim_cards&quot;: [
+      {
+        &quot;claim_id&quot;: &quot;cand-18d8443d&quot;,
+        &quot;claim_text&quot;: &quot;The final model prompt must tell the provider to use only supplied context and citations&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;947b663c-043f-5162-bf7d-5d3325ebe40a&quot;,
+        &quot;frame_id&quot;: &quot;fr-6f483468&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-9caf33b22530&quot;,
+        &quot;support_hash&quot;: &quot;beaf41394ec832a4c6f8cb7a27111bd4dc99c1d291650b87ff69d0b55763c206&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-6499b9d2&quot;,
+        &quot;claim_text&quot;: &quot;The final prompt sent to the model must be visible in `reports/model_runs.jsonl`&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;dad8508a-b872-533a-9c7a-ad8063ed15f6&quot;,
+        &quot;frame_id&quot;: &quot;fr-b00ccfa6&quot;,
+        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+        &quot;graph_score&quot;: 0.62125,
+        &quot;source_id&quot;: &quot;doc-e2719a1f20e4&quot;,
+        &quot;support_hash&quot;: &quot;799235060b5f14ec9853552fe4f485b5c3a7908a36e7b930df48975fb620112b&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-c50eea30&quot;,
+        &quot;claim_text&quot;: &quot;The portfolio should show when compiled context helps and when evidence is insufficient&quot;,
+        &quot;claim_type&quot;: &quot;fact&quot;,
+        &quot;evidence_id&quot;: &quot;&quot;,
+        &quot;frame_id&quot;: &quot;fr-12038883&quot;,
+        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+        &quot;graph_score&quot;: 0.5525,
+        &quot;source_id&quot;: &quot;doc-d0bfc79efc32&quot;,
+        &quot;support_hash&quot;: &quot;4c8e31c9a876ed77f9bcab91407dc0982c226ec8a2e51d2cdae517f4386d7761&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      }
+    ],
+    &quot;conflict_cards&quot;: [],
+    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;objective&quot;: &quot;What should the final model prompt require for context use?&quot;,
+    &quot;path_cards&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;947b663c-043f-5162-bf7d-5d3325ebe40a&quot;,
+        &quot;path_id&quot;: &quot;path-6470bb97&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.87775,
+        &quot;source_label&quot;: &quot;The final model prompt must tell the provider to use only supplied context and&quot;,
+        &quot;support_hash&quot;: &quot;078e67cc4a213e70e6ce1e708b6d50195335f56b04e7f963e8c43e1bf3ff2981&quot;,
+        &quot;target_label&quot;: &quot;The final model prompt&quot;,
+        &quot;target_type&quot;: &quot;entity&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;dad8508a-b872-533a-9c7a-ad8063ed15f6&quot;,
+        &quot;path_id&quot;: &quot;path-f3444aae&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.87775,
+        &quot;source_label&quot;: &quot;The final model prompt must tell the provider to use only supplied context and&quot;,
+        &quot;support_hash&quot;: &quot;d70b3633be2281ec18d0a300eaca3f277692aa63876e39d2797871492143a739&quot;,
+        &quot;target_label&quot;: &quot;The final prompt sent to the model must be visible in `reports/model_runs.jsonl`&quot;,
+        &quot;target_type&quot;: &quot;claim&quot;
+      }
+    ],
+    &quot;selected_edge_count&quot;: 2,
+    &quot;selected_node_count&quot;: 4,
+    &quot;token_estimate&quot;: 91
   },
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []

@@ -498,3 +498,50 @@ Persistent external memory for this project. Update this file whenever project s
   - `uv run ruff check .`: pass;
   - Playwright UI check passed with difficulty filter `hard` and compiled metrics;
   - screenshot added at `docs/assets/trace-explorer-complexity-filters.png`.
+
+### Graph-Compiled RAG v1 Implementation
+
+- Implemented the first GSP graph-compiled slice:
+  - new `graph-compiled` benchmark/answer/trace mode;
+  - new `graph-build` CLI command;
+  - new `graph-retrieve` CLI command;
+  - offline SQLite graph tables for provenance-backed nodes and edges;
+  - compact Graph Task Packet with claim cards, path cards, conflict cards, citations, and a strict no-extra-inference instruction.
+- Design decision:
+  - the rich graph stays offline;
+  - the LLM receives only a small query-specific packet;
+  - graph artifacts remain derived from upstream-valid `CompilationBundle` and `TaskProjectionBundle`, not reduced public schemas.
+- Added graph metrics:
+  - `graph_node_recall`;
+  - `graph_edge_support_rate`;
+  - `path_coverage`;
+  - `multi_hop_path_success`;
+  - `quality_per_1k_input_tokens`;
+  - `hard_question_retention`;
+  - `contradiction_surface_rate`.
+- Updated UI:
+  - four modes: `raw`, `rag`, `compiled`, `graph-compiled`;
+  - graph-compiled mode exposes a `graph` tab with the Graph Task Packet.
+- Updated tests:
+  - graph nodes/edges must carry provenance support and support hashes;
+  - graph retrieval must return compact supported paths;
+  - CLI graph-build/graph-retrieve/answer graph-compiled must write reports and answers.
+- Verification before report regeneration:
+  - `uv run ruff check src tests`: pass;
+  - `GSPGEMMA_REPORTS_DIR=reports-ci uv run pytest -q`: pass, 66 tests.
+- Final regenerated English report:
+  - provider `ollama`;
+  - model `gemma2:2b`;
+  - rows `96`;
+  - `raw`: quality `0.239236`, certainty `0.152083`, claim support `0.041667`, expected support `0.0`, compression `1.0`, workload `1.394167`;
+  - `rag`: quality `0.804861`, certainty `0.807465`, claim support `0.677083`, expected support `0.756944`, compression `1.0`, workload `1.144167`;
+  - `compiled`: quality `0.763542`, certainty `0.760417`, claim support `0.770833`, expected support `0.4375`, compression `1.615971`, workload `0.601667`;
+  - `graph-compiled`: quality `0.705208`, certainty `0.711458`, claim support `0.583333`, expected support `0.479167`, compression `0.71991`, workload `0.9275`, graph edge support `0.875`, path coverage `0.4816`, quality per 1k input tokens `8.092287`.
+- Final regenerated Spanish report:
+  - provider `mock`;
+  - rows `96`;
+  - `graph-compiled`: quality `0.633403`, certainty `0.744236`, claim support `0.675`, expected support `0.506944`, compression `0.806839`, workload `0.936667`, graph edge support `0.916667`, path coverage `0.433968`.
+- Interpretation:
+  - `graph-compiled` is now a working GSP graph layer and exposes compact graph paths with supported edges;
+  - it improves expected-claim support over `compiled` in the English Ollama run (`0.479167` vs `0.4375`) but does not yet beat `compiled` in total quality, support, compression, or quality per token;
+  - this is a useful v1 because it makes the next target measurable: graph paths must increase multi-hop coverage without adding enough packet overhead to reduce small-model efficiency.

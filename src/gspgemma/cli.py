@@ -23,6 +23,13 @@ from gspgemma.evaluation.benchmark import (
     write_benchmark_matrix_reports,
     write_benchmark_reports,
 )
+from gspgemma.graph.pipeline import (
+    build_graph_index,
+    build_graph_task_projection,
+    graph_retrieve,
+    write_graph_index_reports,
+    write_graph_retrieval_report,
+)
 from gspgemma.ingest.pipeline import build_corpus_index
 from gspgemma.models.mock import answer_with_mock
 from gspgemma.models.ollama import (
@@ -171,6 +178,41 @@ def retrieve(
     )
 
 
+@app.command("graph-build")
+def graph_build(
+    corpus_dir: Path,
+    store: Annotated[str, typer.Option("--store")] = "sqlite",
+) -> None:
+    validate_store(store)
+    if store != "sqlite":
+        console.print("[red]graph-build currently requires --store sqlite.[/red]")
+        raise typer.Exit(1)
+    payload = build_graph_index(corpus_dir, db_path=reports_root() / "corpus.sqlite")
+    write_graph_index_reports(payload, reports_root())
+    console.print(
+        f"[green]GSP graph index written.[/green] "
+        f"nodes={payload['node_count']} edges={payload['edge_count']} reports={reports_root()}"
+    )
+
+
+@app.command("graph-retrieve")
+def graph_retrieve_command(
+    query: Annotated[str, typer.Option("--query")],
+    token_budget: Annotated[int, typer.Option("--token-budget", min=80)] = 420,
+) -> None:
+    db_path = reports_root() / "corpus.sqlite"
+    if not db_path.exists():
+        console.print("[yellow]graph-retrieve requires reports/corpus.sqlite.[/yellow]")
+        raise typer.Exit(2)
+    report = graph_retrieve(query, db_path=db_path, token_budget=token_budget)
+    report_path = write_graph_retrieval_report(report, reports_root())
+    console.print(
+        f"[green]Graph retrieval written.[/green] "
+        f"claims={len(report['claim_nodes'])} paths={len(report['path_cards'])} "
+        f"report={report_path}"
+    )
+
+
 @app.command("inspect-corpus")
 def inspect_corpus_command(
     corpus_dir: Annotated[
@@ -257,8 +299,8 @@ def answer(
     if provider not in {"mock", "ollama"}:
         console.print("[red]provider must be mock or ollama.[/red]")
         raise typer.Exit(1)
-    if mode not in {"raw", "rag", "compiled"}:
-        console.print("[red]mode must be raw, rag, or compiled.[/red]")
+    if mode not in {"raw", "rag", "compiled", "graph-compiled"}:
+        console.print("[red]mode must be raw, rag, compiled, or graph-compiled.[/red]")
         raise typer.Exit(1)
     try:
         validate_thinking_mode(think)
@@ -271,6 +313,7 @@ def answer(
     root = reports_root()
     evidence_path = root / "evidence_bundle.json"
     projection_path = root / "task_projection_bundle.json"
+    graph_retrieval_path = root / "graph_retrieval.json"
     if evidence_path.exists():
         evidence_bundle = json.loads(evidence_path.read_text(encoding="utf-8"))
     if projection_path.exists():
@@ -279,11 +322,24 @@ def answer(
     if mode in {"raw", "rag"} and evidence_bundle is None:
         console.print("[yellow]answer raw/rag requires reports/evidence_bundle.json.[/yellow]")
         raise typer.Exit(2)
-    if mode == "compiled" and projection_bundle is None:
+    if mode in {"compiled", "graph-compiled"} and projection_bundle is None:
         console.print(
-            "[yellow]answer compiled requires reports/task_projection_bundle.json.[/yellow]"
+            "[yellow]answer compiled modes require reports/task_projection_bundle.json.[/yellow]"
         )
         raise typer.Exit(2)
+    if mode == "graph-compiled":
+        if not graph_retrieval_path.exists():
+            console.print(
+                "[yellow]answer graph-compiled requires reports/graph_retrieval.json.[/yellow]"
+            )
+            raise typer.Exit(2)
+        graph_report = json.loads(graph_retrieval_path.read_text(encoding="utf-8"))
+        projection_bundle = build_graph_task_projection(
+            query=query,
+            graph_retrieval=graph_report,
+            base_projection=projection_bundle or {},
+            evidence_bundle=evidence_bundle,
+        )
 
     if provider == "ollama":
         from gspgemma.evaluation.benchmark import build_prompt

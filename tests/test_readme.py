@@ -101,11 +101,19 @@ def test_metrics_profile_documents_report_fields() -> None:
         "thinking_tokens_estimate",
         "thinking_overhead_ratio",
         "thinking_quality_gain",
+        "graph_node_recall",
+        "graph_edge_support_rate",
+        "path_coverage",
+        "multi_hop_path_success",
+        "quality_per_1k_input_tokens",
+        "hard_question_retention",
+        "contradiction_surface_rate",
     ]:
         assert field in profile
     assert "raw" in profile
     assert "rag" in profile
     assert "compiled" in profile
+    assert "graph-compiled" in profile
 
 
 def test_local_demo_docs_reference_ollama_sqlite_and_portfolio_dataset() -> None:

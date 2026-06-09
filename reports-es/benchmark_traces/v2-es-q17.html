@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -46,18 +46,18 @@
   <main>
 <section>
   <h2>Question</h2>
-  <pre>¿Qué no puede ocultarse al presentar respuestas compiled?</pre>
+  <pre>Â¿QuÃ© no puede ocultarse al presentar respuestas compiled?</pre>
   <p class="muted">
-    Provider: ollama
-    | Model: gemma2:2b
+    Provider: mock
+    | Model: mock
   </p>
 </section>
 
 <section>
   <h2>Mode: raw</h2>
-  
+
   <div class="grid">
-    <div><h3>Quality</h3><div class="metric">0.25</div></div>
+    <div><h3>Quality</h3><div class="metric">0.2</div></div>
     <div><h3>Certainty</h3><div class="metric">0.15</div></div>
     <div><h3>Citation validity</h3><div class="metric">0.0</div></div>
     <div>
@@ -85,21 +85,22 @@ Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
-¿Qué no puede ocultarse al presentar respuestas compiled?
+Â¿QuÃ© no puede ocultarse al presentar respuestas compiled?
 
 Context:
-El benchmark no debe ocultar clusters de contradicción al presentar respuestas compiladas.
-El benchmark debería penalizar respuestas no respaldadas que carecen de citas válidas.
+El benchmark no debe ocultar clusters de contradicciÃ³n al presentar respuestas compiladas.
+El benchmark deberÃ­a penalizar respuestas no respaldadas que carecen de citas vÃ¡lidas.
 El repositorio puede incluir una UI local Trace Explorer porque explica reportes generados en vez de reemplazar el compilador.
-Ningún schema público local reducido puede sombrear un nombre de schema upstream.
+NingÃºn schema pÃºblico local reducido puede sombrear un nombre de schema upstream.
 La UI debe permitir cambiar entre tabs raw, rag y compiled.
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;No se puede ocultar al presentar respuestas compiladas.&quot;,
+  &quot;answer&quot;: &quot;Raw context answer placeholder for: \u00bfQu\u00e9 no puede ocultarse al presentar respuestas compiled?.&quot;,
   &quot;citations&quot;: [],
   &quot;claim_cards&quot;: [],
   &quot;coverage_summary&quot;: {},
+  &quot;graph_task_packet&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -107,14 +108,14 @@ La UI debe permitir cambiar entre tabs raw, rag y compiled.
 
 <section>
   <h2>Mode: rag</h2>
-  
+
   <div class="grid">
-    <div><h3>Quality</h3><div class="metric">1.0</div></div>
-    <div><h3>Certainty</h3><div class="metric">1.0</div></div>
+    <div><h3>Quality</h3><div class="metric">0.6</div></div>
+    <div><h3>Certainty</h3><div class="metric">0.65</div></div>
     <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
     <div>
       <h3>Unsupported claim rate</h3>
-      <div class="metric">0.0</div>
+      <div class="metric">1.0</div>
     </div>
     <div><h3>Input tokens</h3><div class="metric">66</div></div>
     <div>
@@ -127,7 +128,7 @@ La UI debe permitir cambiar entre tabs raw, rag y compiled.
     </div>
     <div>
       <h3>Small model efficiency</h3>
-      <div class="metric">0.771</div>
+      <div class="metric">0.321</div>
     </div>
   </div>
 
@@ -137,23 +138,28 @@ Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
-¿Qué no puede ocultarse al presentar respuestas compiled?
+Â¿QuÃ© no puede ocultarse al presentar respuestas compiled?
 
 Context:
-[2b1e6d0b-ec85-58d1-80ee-bc9d55086bcb] El benchmark no debe ocultar clusters de contradicción al presentar respuestas compiladas.
-[91b32598-6d29-5fb6-86b8-e0309b46ab70] El benchmark debería penalizar respuestas no respaldadas que carecen de citas válidas.
+[2b1e6d0b-ec85-58d1-80ee-bc9d55086bcb] El benchmark no debe ocultar clusters de contradicciÃ³n al presentar respuestas compiladas.
+[91b32598-6d29-5fb6-86b8-e0309b46ab70] El benchmark deberÃ­a penalizar respuestas no respaldadas que carecen de citas vÃ¡lidas.
 [e028b4b6-2584-57e0-8575-9cc7339e3b64] El repositorio puede incluir una UI local Trace Explorer porque explica reportes generados en vez de reemplazar el compilador.
-[f201927e-3d43-54f9-92b0-ac791cae99e9] Ningún schema público local reducido puede sombrear un nombre de schema upstream.
+[f201927e-3d43-54f9-92b0-ac791cae99e9] NingÃºn schema pÃºblico local reducido puede sombrear un nombre de schema upstream.
 [7a9075f5-54ad-54d8-83d5-42536ead4419] La UI debe permitir cambiar entre tabs raw, rag y compiled.
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;Los benchmarks no deben ocultar clusters de contradicci\u00f3n al presentar respuestas compiladas.&quot;,
+  &quot;answer&quot;: &quot;RAG evidence was retrieved for: \u00bfQu\u00e9 no puede ocultarse al presentar respuestas compiled?. Citations: 2b1e6d0b-ec85-58d1-80ee-bc9d55086bcb, 91b32598-6d29-5fb6-86b8-e0309b46ab70, e028b4b6-2584-57e0-8575-9cc7339e3b64, f201927e-3d43-54f9-92b0-ac791cae99e9, 7a9075f5-54ad-54d8-83d5-42536ead4419&quot;,
   &quot;citations&quot;: [
-    &quot;2b1e6d0b-ec85-58d1-80ee-bc9d55086bcb&quot;
+    &quot;2b1e6d0b-ec85-58d1-80ee-bc9d55086bcb&quot;,
+    &quot;91b32598-6d29-5fb6-86b8-e0309b46ab70&quot;,
+    &quot;e028b4b6-2584-57e0-8575-9cc7339e3b64&quot;,
+    &quot;f201927e-3d43-54f9-92b0-ac791cae99e9&quot;,
+    &quot;7a9075f5-54ad-54d8-83d5-42536ead4419&quot;
   ],
   &quot;claim_cards&quot;: [],
   &quot;coverage_summary&quot;: {},
+  &quot;graph_task_packet&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -161,7 +167,7 @@ Context:
 
 <section>
   <h2>Mode: compiled</h2>
-  
+
   <div class="grid">
     <div><h3>Quality</h3><div class="metric">1.0</div></div>
     <div><h3>Certainty</h3><div class="metric">1.0</div></div>
@@ -191,7 +197,7 @@ Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
-¿Qué no puede ocultarse al presentar respuestas compiled?
+Â¿QuÃ© no puede ocultarse al presentar respuestas compiled?
 
 Context:
 {
@@ -260,9 +266,10 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;El benchmark no debe ocultar clusters de contradicci\u00f3n al presentar respuestas compiladas.&quot;,
+  &quot;answer&quot;: &quot;El benchmark no debe ocultar clusters de contradicci\u00f3n al presentar respuestas compiladas. Citations: 2b1e6d0b-ec85-58d1-80ee-bc9d55086bcb, 7a9075f5-54ad-54d8-83d5-42536ead4419&quot;,
   &quot;citations&quot;: [
-    &quot;2b1e6d0b-ec85-58d1-80ee-bc9d55086bcb&quot;
+    &quot;2b1e6d0b-ec85-58d1-80ee-bc9d55086bcb&quot;,
+    &quot;7a9075f5-54ad-54d8-83d5-42536ead4419&quot;
   ],
   &quot;claim_cards&quot;: [
     {
@@ -314,6 +321,272 @@ Context:
       &quot;qu\u00e9&quot;,
       &quot;respuestas&quot;
     ]
+  },
+  &quot;graph_task_packet&quot;: {},
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
+}</pre>
+</section>
+
+<section>
+  <h2>Mode: graph-compiled</h2>
+
+  <div class="grid">
+    <div><h3>Quality</h3><div class="metric">0.81</div></div>
+    <div><h3>Certainty</h3><div class="metric">0.93</div></div>
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">0.2</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">80</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">0.825</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">0.82</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.58075</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use only the compact Graph Task Packet. Follow path_cards when combining facts. Every factual sentence must cite an evidence_id from mandatory_citations. Surface conflict_cards explicitly and do not infer beyond this graph packet.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+Â¿QuÃ© no puede ocultarse al presentar respuestas compiled?
+
+Context:
+{
+  &quot;graph_task_packet&quot;: {
+    &quot;activated_node_count&quot;: 19,
+    &quot;claim_cards&quot;: [
+      {
+        &quot;claim_id&quot;: &quot;cand-487f86f8&quot;,
+        &quot;claim_text&quot;: &quot;El benchmark no debe ocultar clusters de contradicci\u00f3n al presentar respuestas compiladas&quot;,
+        &quot;claim_type&quot;: &quot;negative_constraint&quot;,
+        &quot;evidence_id&quot;: &quot;2b1e6d0b-ec85-58d1-80ee-bc9d55086bcb&quot;,
+        &quot;frame_id&quot;: &quot;fr-c3e5265b&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-3b38542081ab&quot;,
+        &quot;support_hash&quot;: &quot;8cfa9f34699b5633bdf5c35fae277ab9807902fbc8d9b8a4c9be764aa2175688&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-321a69c9&quot;,
+        &quot;claim_text&quot;: &quot;La UI debe permitir cambiar entre tabs raw, rag y compiled&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;7a9075f5-54ad-54d8-83d5-42536ead4419&quot;,
+        &quot;frame_id&quot;: &quot;fr-877450b2&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-0a4f486f54d4&quot;,
+        &quot;support_hash&quot;: &quot;e1d34e6b63d84d97349dbef1c0d1b51adf0d7bcc24511cbdc95f49ec1698d9b7&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-6f3083b9&quot;,
+        &quot;claim_text&quot;: &quot;El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de preguntas&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;&quot;,
+        &quot;frame_id&quot;: &quot;fr-40036016&quot;,
+        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+        &quot;graph_score&quot;: 0.506667,
+        &quot;source_id&quot;: &quot;doc-6a4892f6417e&quot;,
+        &quot;support_hash&quot;: &quot;d3780cf87e6fc446f8a265d5d9437818002ada469bd6d93ff191aa2c4e460db0&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      }
+    ],
+    &quot;conflict_cards&quot;: [],
+    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;objective&quot;: &quot;\u00bfQu\u00e9 no puede ocultarse al presentar respuestas compiled?&quot;,
+    &quot;path_cards&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;2b1e6d0b-ec85-58d1-80ee-bc9d55086bcb&quot;,
+        &quot;path_id&quot;: &quot;path-4d69d8ac&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.867333,
+        &quot;source_label&quot;: &quot;El benchmark no debe ocultar clusters de contradicci\u00f3n al presentar respuestas compiladas&quot;,
+        &quot;support_hash&quot;: &quot;30873e08e4fa4b56e020651f720cbf17388fb23753841f8868936f4e6651f36a&quot;,
+        &quot;target_label&quot;: &quot;ocultar clusters de contradicci\u00f3n al presentar respuestas compiladas&quot;,
+        &quot;target_type&quot;: &quot;entity&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;2b1e6d0b-ec85-58d1-80ee-bc9d55086bcb&quot;,
+        &quot;path_id&quot;: &quot;path-469a156b&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.784,
+        &quot;source_label&quot;: &quot;El benchmark no debe ocultar clusters de contradicci\u00f3n al presentar respuestas compiladas&quot;,
+        &quot;support_hash&quot;: &quot;30873e08e4fa4b56e020651f720cbf17388fb23753841f8868936f4e6651f36a&quot;,
+        &quot;target_label&quot;: &quot;El benchmark&quot;,
+        &quot;target_type&quot;: &quot;entity&quot;
+      }
+    ],
+    &quot;selected_edge_count&quot;: 2,
+    &quot;selected_node_count&quot;: 5,
+    &quot;token_estimate&quot;: 80
+  },
+  &quot;mandatory_citations&quot;: [
+    &quot;2b1e6d0b-ec85-58d1-80ee-bc9d55086bcb&quot;,
+    &quot;7a9075f5-54ad-54d8-83d5-42536ead4419&quot;
+  ],
+  &quot;objective&quot;: &quot;\u00bfQu\u00e9 no puede ocultarse al presentar respuestas compiled?&quot;,
+  &quot;output_contract&quot;: {
+    &quot;citation_format&quot;: &quot;evidence_id&quot;,
+    &quot;format&quot;: &quot;verdict_with_evidence&quot;,
+    &quot;max_tokens&quot;: 700,
+    &quot;required_fields&quot;: [
+      &quot;answer&quot;,
+      &quot;citations&quot;,
+      &quot;unsupported_claims&quot;
+    ]
+  },
+  &quot;uncertainty_notes&quot;: []
+}
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;El benchmark no debe ocultar clusters de contradicci\u00f3n al presentar respuestas compiladas. La UI debe permitir cambiar entre tabs raw, rag y compiled. El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de preguntas. El benchmark no debe ocultar clusters de contradicci\u00f3n al presentar respuestas compiladas depends_on ocultar clusters de contradicci\u00f3n al presentar respuestas compiladas. El benchmark no debe ocultar clusters de contradicci\u00f3n al presentar respuestas compiladas depends_on El benchmark. Citations: 2b1e6d0b-ec85-58d1-80ee-bc9d55086bcb, 7a9075f5-54ad-54d8-83d5-42536ead4419&quot;,
+  &quot;citations&quot;: [
+    &quot;2b1e6d0b-ec85-58d1-80ee-bc9d55086bcb&quot;,
+    &quot;7a9075f5-54ad-54d8-83d5-42536ead4419&quot;
+  ],
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-487f86f8&quot;,
+      &quot;claim_text&quot;: &quot;El benchmark no debe ocultar clusters de contradicci\u00f3n al presentar respuestas compiladas&quot;,
+      &quot;claim_type&quot;: &quot;negative_constraint&quot;,
+      &quot;evidence_id&quot;: &quot;2b1e6d0b-ec85-58d1-80ee-bc9d55086bcb&quot;,
+      &quot;frame_id&quot;: &quot;fr-c3e5265b&quot;,
+      &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+      &quot;graph_score&quot;: 0.86,
+      &quot;source_id&quot;: &quot;doc-3b38542081ab&quot;,
+      &quot;support_hash&quot;: &quot;8cfa9f34699b5633bdf5c35fae277ab9807902fbc8d9b8a4c9be764aa2175688&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-321a69c9&quot;,
+      &quot;claim_text&quot;: &quot;La UI debe permitir cambiar entre tabs raw, rag y compiled&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;7a9075f5-54ad-54d8-83d5-42536ead4419&quot;,
+      &quot;frame_id&quot;: &quot;fr-877450b2&quot;,
+      &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+      &quot;graph_score&quot;: 0.86,
+      &quot;source_id&quot;: &quot;doc-0a4f486f54d4&quot;,
+      &quot;support_hash&quot;: &quot;e1d34e6b63d84d97349dbef1c0d1b51adf0d7bcc24511cbdc95f49ec1698d9b7&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-6f3083b9&quot;,
+      &quot;claim_text&quot;: &quot;El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de preguntas&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;&quot;,
+      &quot;frame_id&quot;: &quot;fr-40036016&quot;,
+      &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+      &quot;graph_score&quot;: 0.506667,
+      &quot;source_id&quot;: &quot;doc-6a4892f6417e&quot;,
+      &quot;support_hash&quot;: &quot;d3780cf87e6fc446f8a265d5d9437818002ada469bd6d93ff191aa2c4e460db0&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
+  &quot;coverage_summary&quot;: {
+    &quot;covered_terms&quot;: [
+      &quot;compiled&quot;,
+      &quot;presentar&quot;,
+      &quot;respuestas&quot;
+    ],
+    &quot;graph_conflicts&quot;: 0,
+    &quot;graph_selected_claims&quot;: 3,
+    &quot;graph_selected_paths&quot;: 2,
+    &quot;missing_terms&quot;: [
+      &quot;ocultarse&quot;,
+      &quot;puede&quot;,
+      &quot;qu\u00e9&quot;
+    ],
+    &quot;query_terms&quot;: [
+      &quot;compiled&quot;,
+      &quot;ocultarse&quot;,
+      &quot;presentar&quot;,
+      &quot;puede&quot;,
+      &quot;qu\u00e9&quot;,
+      &quot;respuestas&quot;
+    ]
+  },
+  &quot;graph_task_packet&quot;: {
+    &quot;activated_node_count&quot;: 19,
+    &quot;claim_cards&quot;: [
+      {
+        &quot;claim_id&quot;: &quot;cand-487f86f8&quot;,
+        &quot;claim_text&quot;: &quot;El benchmark no debe ocultar clusters de contradicci\u00f3n al presentar respuestas compiladas&quot;,
+        &quot;claim_type&quot;: &quot;negative_constraint&quot;,
+        &quot;evidence_id&quot;: &quot;2b1e6d0b-ec85-58d1-80ee-bc9d55086bcb&quot;,
+        &quot;frame_id&quot;: &quot;fr-c3e5265b&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-3b38542081ab&quot;,
+        &quot;support_hash&quot;: &quot;8cfa9f34699b5633bdf5c35fae277ab9807902fbc8d9b8a4c9be764aa2175688&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-321a69c9&quot;,
+        &quot;claim_text&quot;: &quot;La UI debe permitir cambiar entre tabs raw, rag y compiled&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;7a9075f5-54ad-54d8-83d5-42536ead4419&quot;,
+        &quot;frame_id&quot;: &quot;fr-877450b2&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-0a4f486f54d4&quot;,
+        &quot;support_hash&quot;: &quot;e1d34e6b63d84d97349dbef1c0d1b51adf0d7bcc24511cbdc95f49ec1698d9b7&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-6f3083b9&quot;,
+        &quot;claim_text&quot;: &quot;El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de preguntas&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;&quot;,
+        &quot;frame_id&quot;: &quot;fr-40036016&quot;,
+        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+        &quot;graph_score&quot;: 0.506667,
+        &quot;source_id&quot;: &quot;doc-6a4892f6417e&quot;,
+        &quot;support_hash&quot;: &quot;d3780cf87e6fc446f8a265d5d9437818002ada469bd6d93ff191aa2c4e460db0&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      }
+    ],
+    &quot;conflict_cards&quot;: [],
+    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;objective&quot;: &quot;\u00bfQu\u00e9 no puede ocultarse al presentar respuestas compiled?&quot;,
+    &quot;path_cards&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;2b1e6d0b-ec85-58d1-80ee-bc9d55086bcb&quot;,
+        &quot;path_id&quot;: &quot;path-4d69d8ac&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.867333,
+        &quot;source_label&quot;: &quot;El benchmark no debe ocultar clusters de contradicci\u00f3n al presentar respuestas compiladas&quot;,
+        &quot;support_hash&quot;: &quot;30873e08e4fa4b56e020651f720cbf17388fb23753841f8868936f4e6651f36a&quot;,
+        &quot;target_label&quot;: &quot;ocultar clusters de contradicci\u00f3n al presentar respuestas compiladas&quot;,
+        &quot;target_type&quot;: &quot;entity&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;2b1e6d0b-ec85-58d1-80ee-bc9d55086bcb&quot;,
+        &quot;path_id&quot;: &quot;path-469a156b&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.784,
+        &quot;source_label&quot;: &quot;El benchmark no debe ocultar clusters de contradicci\u00f3n al presentar respuestas compiladas&quot;,
+        &quot;support_hash&quot;: &quot;30873e08e4fa4b56e020651f720cbf17388fb23753841f8868936f4e6651f36a&quot;,
+        &quot;target_label&quot;: &quot;El benchmark&quot;,
+        &quot;target_type&quot;: &quot;entity&quot;
+      }
+    ],
+    &quot;selected_edge_count&quot;: 2,
+    &quot;selected_node_count&quot;: 5,
+    &quot;token_estimate&quot;: 80
   },
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []

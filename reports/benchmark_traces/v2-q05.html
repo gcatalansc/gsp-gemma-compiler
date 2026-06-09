@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -55,7 +55,7 @@
 
 <section>
   <h2>Mode: raw</h2>
-  
+
   <div class="grid">
     <div><h3>Quality</h3><div class="metric">0.2</div></div>
     <div><h3>Certainty</h3><div class="metric">0.15</div></div>
@@ -100,6 +100,7 @@ The CI workflow must not require Ollama to be installed.
   &quot;citations&quot;: [],
   &quot;claim_cards&quot;: [],
   &quot;coverage_summary&quot;: {},
+  &quot;graph_task_packet&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -107,7 +108,7 @@ The CI workflow must not require Ollama to be installed.
 
 <section>
   <h2>Mode: rag</h2>
-  
+
   <div class="grid">
     <div><h3>Quality</h3><div class="metric">0.716667</div></div>
     <div><h3>Certainty</h3><div class="metric">0.741667</div></div>
@@ -158,6 +159,7 @@ Context:
   ],
   &quot;claim_cards&quot;: [],
   &quot;coverage_summary&quot;: {},
+  &quot;graph_task_packet&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -165,7 +167,7 @@ Context:
 
 <section>
   <h2>Mode: compiled</h2>
-  
+
   <div class="grid">
     <div><h3>Quality</h3><div class="metric">0.716667</div></div>
     <div><h3>Certainty</h3><div class="metric">0.741667</div></div>
@@ -362,6 +364,288 @@ Context:
       &quot;why&quot;,
       &quot;without&quot;
     ]
+  },
+  &quot;graph_task_packet&quot;: {},
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
+}</pre>
+</section>
+
+<section>
+  <h2>Mode: graph-compiled</h2>
+
+  <div class="grid">
+    <div><h3>Quality</h3><div class="metric">0.516667</div></div>
+    <div><h3>Certainty</h3><div class="metric">0.566667</div></div>
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">1.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">98</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">0.693878</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.0</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.309694</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use only the compact Graph Task Packet. Follow path_cards when combining facts. Every factual sentence must cite an evidence_id from mandatory_citations. Surface conflict_cards explicitly and do not infer beyond this graph packet.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+Why can CI run benchmarks without Ollama while local demos still use Gemma?
+
+Context:
+{
+  &quot;graph_task_packet&quot;: {
+    &quot;activated_node_count&quot;: 20,
+    &quot;claim_cards&quot;: [
+      {
+        &quot;claim_id&quot;: &quot;cand-a3328e01&quot;,
+        &quot;claim_text&quot;: &quot;The mock provider must remain available so CI can run without GPU, local model server, or API keys&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;6ca3ad7e-89b9-5f44-b51b-7c1db03e73e6&quot;,
+        &quot;frame_id&quot;: &quot;fr-345aa18c&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-3fff3b732481&quot;,
+        &quot;support_hash&quot;: &quot;fa6cafc15680a7198c5136ed0fbf14e05ca7d0fa76b8d4c8da6a2a2f02023296&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-f243546c&quot;,
+        &quot;claim_text&quot;: &quot;Real Ollama output is useful for demos but is not required for deterministic CI&quot;,
+        &quot;claim_type&quot;: &quot;fact&quot;,
+        &quot;evidence_id&quot;: &quot;c19b8196-67d6-5f63-b3a0-c9153f00a224&quot;,
+        &quot;frame_id&quot;: &quot;fr-c771015f&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-3fff3b732481&quot;,
+        &quot;support_hash&quot;: &quot;d282b452267a427690b8cc658840211db1513d3a6c5b7caea0e906b08f3a383d&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-8a32e77b&quot;,
+        &quot;claim_text&quot;: &quot;The CI workflow must not require Ollama to be installed&quot;,
+        &quot;claim_type&quot;: &quot;negative_constraint&quot;,
+        &quot;evidence_id&quot;: &quot;21261b44-26a8-59db-8f53-edeb894a031e&quot;,
+        &quot;frame_id&quot;: &quot;fr-092bb7e7&quot;,
+        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+        &quot;graph_score&quot;: 0.460833,
+        &quot;source_id&quot;: &quot;doc-3fff3b732481&quot;,
+        &quot;support_hash&quot;: &quot;a6061a978c0272d61982b6d5af301588b962133347a6925f7fa721b9b45ab848&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      }
+    ],
+    &quot;conflict_cards&quot;: [],
+    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;objective&quot;: &quot;Why can CI run benchmarks without Ollama while local demos still use Gemma?&quot;,
+    &quot;path_cards&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;6ca3ad7e-89b9-5f44-b51b-7c1db03e73e6&quot;,
+        &quot;path_id&quot;: &quot;path-e70460f0&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.867333,
+        &quot;source_label&quot;: &quot;The mock provider must remain available so CI can run without GPU, local model&quot;,
+        &quot;support_hash&quot;: &quot;535c19015d3fb2b34533395b1717a005b6ed7aa11bf2c18b66debbd74e8e712d&quot;,
+        &quot;target_label&quot;: &quot;remain available so CI can run without GPU, local model server, or API keys&quot;,
+        &quot;target_type&quot;: &quot;entity&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;20934ab2-9ded-5b9c-a736-8137774f0d0b&quot;,
+        &quot;path_id&quot;: &quot;path-00b5b3ea&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.831833,
+        &quot;source_label&quot;: &quot;The mock provider must remain available so CI can run without GPU, local model&quot;,
+        &quot;support_hash&quot;: &quot;0687ba812e3a2c65586efaee3a24c86a94624a42f89b75b1062b21eda0b1adf8&quot;,
+        &quot;target_label&quot;: &quot;Ollama must be available before using provider `ollama`&quot;,
+        &quot;target_type&quot;: &quot;claim&quot;
+      }
+    ],
+    &quot;selected_edge_count&quot;: 2,
+    &quot;selected_node_count&quot;: 5,
+    &quot;token_estimate&quot;: 98
+  },
+  &quot;mandatory_citations&quot;: [
+    &quot;20934ab2-9ded-5b9c-a736-8137774f0d0b&quot;,
+    &quot;21261b44-26a8-59db-8f53-edeb894a031e&quot;,
+    &quot;6ca3ad7e-89b9-5f44-b51b-7c1db03e73e6&quot;,
+    &quot;c19b8196-67d6-5f63-b3a0-c9153f00a224&quot;
+  ],
+  &quot;objective&quot;: &quot;Why can CI run benchmarks without Ollama while local demos still use Gemma?&quot;,
+  &quot;output_contract&quot;: {
+    &quot;citation_format&quot;: &quot;evidence_id&quot;,
+    &quot;format&quot;: &quot;verdict_with_evidence&quot;,
+    &quot;max_tokens&quot;: 700,
+    &quot;required_fields&quot;: [
+      &quot;answer&quot;,
+      &quot;citations&quot;,
+      &quot;unsupported_claims&quot;
+    ]
+  },
+  &quot;uncertainty_notes&quot;: []
+}
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;CI can run benchmarks without Ollama while local demos still use Gemma because CI requires a deterministic workflow that doesn&#x27;t rely on the output of Ollama. Local demos, however, benefit from the real-world outputs of Ollama for their demonstrations.&quot;,
+  &quot;citations&quot;: [
+    &quot;20934ab2-9ded-5b9c-a736-8137774f0d0b&quot;,
+    &quot;21261b44-26a8-59db-8f53-edeb894a031e&quot;,
+    &quot;6ca3ad7e-89b9-5f44-b51b-7c1db03e73e6&quot;,
+    &quot;c19b8196-67d6-5f63-b3a0-c9153f00a224&quot;
+  ],
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-a3328e01&quot;,
+      &quot;claim_text&quot;: &quot;The mock provider must remain available so CI can run without GPU, local model server, or API keys&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;6ca3ad7e-89b9-5f44-b51b-7c1db03e73e6&quot;,
+      &quot;frame_id&quot;: &quot;fr-345aa18c&quot;,
+      &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+      &quot;graph_score&quot;: 0.86,
+      &quot;source_id&quot;: &quot;doc-3fff3b732481&quot;,
+      &quot;support_hash&quot;: &quot;fa6cafc15680a7198c5136ed0fbf14e05ca7d0fa76b8d4c8da6a2a2f02023296&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-f243546c&quot;,
+      &quot;claim_text&quot;: &quot;Real Ollama output is useful for demos but is not required for deterministic CI&quot;,
+      &quot;claim_type&quot;: &quot;fact&quot;,
+      &quot;evidence_id&quot;: &quot;c19b8196-67d6-5f63-b3a0-c9153f00a224&quot;,
+      &quot;frame_id&quot;: &quot;fr-c771015f&quot;,
+      &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+      &quot;graph_score&quot;: 0.86,
+      &quot;source_id&quot;: &quot;doc-3fff3b732481&quot;,
+      &quot;support_hash&quot;: &quot;d282b452267a427690b8cc658840211db1513d3a6c5b7caea0e906b08f3a383d&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-8a32e77b&quot;,
+      &quot;claim_text&quot;: &quot;The CI workflow must not require Ollama to be installed&quot;,
+      &quot;claim_type&quot;: &quot;negative_constraint&quot;,
+      &quot;evidence_id&quot;: &quot;21261b44-26a8-59db-8f53-edeb894a031e&quot;,
+      &quot;frame_id&quot;: &quot;fr-092bb7e7&quot;,
+      &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+      &quot;graph_score&quot;: 0.460833,
+      &quot;source_id&quot;: &quot;doc-3fff3b732481&quot;,
+      &quot;support_hash&quot;: &quot;a6061a978c0272d61982b6d5af301588b962133347a6925f7fa721b9b45ab848&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
+  &quot;coverage_summary&quot;: {
+    &quot;covered_terms&quot;: [
+      &quot;can&quot;,
+      &quot;demos&quot;,
+      &quot;local&quot;,
+      &quot;ollama&quot;,
+      &quot;run&quot;,
+      &quot;without&quot;
+    ],
+    &quot;graph_conflicts&quot;: 0,
+    &quot;graph_selected_claims&quot;: 3,
+    &quot;graph_selected_paths&quot;: 2,
+    &quot;missing_terms&quot;: [
+      &quot;benchmarks&quot;,
+      &quot;gemma&quot;,
+      &quot;still&quot;,
+      &quot;use&quot;,
+      &quot;while&quot;,
+      &quot;why&quot;
+    ],
+    &quot;query_terms&quot;: [
+      &quot;benchmarks&quot;,
+      &quot;can&quot;,
+      &quot;demos&quot;,
+      &quot;gemma&quot;,
+      &quot;local&quot;,
+      &quot;ollama&quot;,
+      &quot;run&quot;,
+      &quot;still&quot;,
+      &quot;use&quot;,
+      &quot;while&quot;,
+      &quot;why&quot;,
+      &quot;without&quot;
+    ]
+  },
+  &quot;graph_task_packet&quot;: {
+    &quot;activated_node_count&quot;: 20,
+    &quot;claim_cards&quot;: [
+      {
+        &quot;claim_id&quot;: &quot;cand-a3328e01&quot;,
+        &quot;claim_text&quot;: &quot;The mock provider must remain available so CI can run without GPU, local model server, or API keys&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;6ca3ad7e-89b9-5f44-b51b-7c1db03e73e6&quot;,
+        &quot;frame_id&quot;: &quot;fr-345aa18c&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-3fff3b732481&quot;,
+        &quot;support_hash&quot;: &quot;fa6cafc15680a7198c5136ed0fbf14e05ca7d0fa76b8d4c8da6a2a2f02023296&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-f243546c&quot;,
+        &quot;claim_text&quot;: &quot;Real Ollama output is useful for demos but is not required for deterministic CI&quot;,
+        &quot;claim_type&quot;: &quot;fact&quot;,
+        &quot;evidence_id&quot;: &quot;c19b8196-67d6-5f63-b3a0-c9153f00a224&quot;,
+        &quot;frame_id&quot;: &quot;fr-c771015f&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-3fff3b732481&quot;,
+        &quot;support_hash&quot;: &quot;d282b452267a427690b8cc658840211db1513d3a6c5b7caea0e906b08f3a383d&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-8a32e77b&quot;,
+        &quot;claim_text&quot;: &quot;The CI workflow must not require Ollama to be installed&quot;,
+        &quot;claim_type&quot;: &quot;negative_constraint&quot;,
+        &quot;evidence_id&quot;: &quot;21261b44-26a8-59db-8f53-edeb894a031e&quot;,
+        &quot;frame_id&quot;: &quot;fr-092bb7e7&quot;,
+        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+        &quot;graph_score&quot;: 0.460833,
+        &quot;source_id&quot;: &quot;doc-3fff3b732481&quot;,
+        &quot;support_hash&quot;: &quot;a6061a978c0272d61982b6d5af301588b962133347a6925f7fa721b9b45ab848&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      }
+    ],
+    &quot;conflict_cards&quot;: [],
+    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;objective&quot;: &quot;Why can CI run benchmarks without Ollama while local demos still use Gemma?&quot;,
+    &quot;path_cards&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;6ca3ad7e-89b9-5f44-b51b-7c1db03e73e6&quot;,
+        &quot;path_id&quot;: &quot;path-e70460f0&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.867333,
+        &quot;source_label&quot;: &quot;The mock provider must remain available so CI can run without GPU, local model&quot;,
+        &quot;support_hash&quot;: &quot;535c19015d3fb2b34533395b1717a005b6ed7aa11bf2c18b66debbd74e8e712d&quot;,
+        &quot;target_label&quot;: &quot;remain available so CI can run without GPU, local model server, or API keys&quot;,
+        &quot;target_type&quot;: &quot;entity&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;20934ab2-9ded-5b9c-a736-8137774f0d0b&quot;,
+        &quot;path_id&quot;: &quot;path-00b5b3ea&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.831833,
+        &quot;source_label&quot;: &quot;The mock provider must remain available so CI can run without GPU, local model&quot;,
+        &quot;support_hash&quot;: &quot;0687ba812e3a2c65586efaee3a24c86a94624a42f89b75b1062b21eda0b1adf8&quot;,
+        &quot;target_label&quot;: &quot;Ollama must be available before using provider `ollama`&quot;,
+        &quot;target_type&quot;: &quot;claim&quot;
+      }
+    ],
+    &quot;selected_edge_count&quot;: 2,
+    &quot;selected_node_count&quot;: 5,
+    &quot;token_estimate&quot;: 98
   },
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []

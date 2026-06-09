@@ -11,12 +11,36 @@ def answer_with_mock(
     evidence_bundle: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     citations: list[str] = []
-    if mode == "compiled" and projection_bundle:
+    if mode in {"compiled", "graph-compiled"} and projection_bundle:
         citations = list(projection_bundle.get("mandatory_citations", []))
     elif mode == "rag" and evidence_bundle:
         citations = [item["evidence_id"] for item in evidence_bundle.get("evidence_items", [])]
 
-    if mode == "compiled" and projection_bundle:
+    if mode == "graph-compiled" and projection_bundle:
+        if projection_bundle["abstention_policy"]["should_abstain"]:
+            answer = "Insufficient validated graph evidence to answer confidently."
+        else:
+            packet = projection_bundle.get("profile", {}).get("graph_task_packet", {})
+            claim_cards = packet.get("claim_cards", [])
+            path_cards = packet.get("path_cards", [])
+            claim_texts = [
+                str(card.get("claim_text", "")).rstrip(".")
+                for card in claim_cards[:3]
+                if card.get("claim_text")
+            ]
+            path_texts = [
+                (
+                    f"{path.get('source_label', '')} {path.get('relation', '')} "
+                    f"{path.get('target_label', '')}"
+                ).strip()
+                for path in path_cards[:2]
+            ]
+            evidence_text = ". ".join(claim_texts + path_texts)
+            if not evidence_text:
+                evidence_text = f"Graph-compiled evidence supports the answer to: {query}"
+            citation_text = ", ".join(citations)
+            answer = f"{evidence_text}. Citations: {citation_text}"
+    elif mode == "compiled" and projection_bundle:
         if projection_bundle["abstention_policy"]["should_abstain"]:
             answer = "Insufficient validated compiled evidence to answer confidently."
         else:

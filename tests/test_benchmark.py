@@ -21,9 +21,14 @@ def test_run_benchmark_compares_all_modes() -> None:
     result = run_benchmark(PROJECT_ROOT / "examples" / "qa_gold.json", provider="mock")
     dataset = json.loads((PROJECT_ROOT / "examples" / "qa_gold.json").read_text(encoding="utf-8"))
 
-    assert result["modes"] == ["raw", "rag", "compiled"]
-    assert len(result["rows"]) == len(dataset) * 3
-    assert {row["mode"] for row in result["rows"]} == {"raw", "rag", "compiled"}
+    assert result["modes"] == ["raw", "rag", "compiled", "graph-compiled"]
+    assert len(result["rows"]) == len(dataset) * 4
+    assert {row["mode"] for row in result["rows"]} == {
+        "raw",
+        "rag",
+        "compiled",
+        "graph-compiled",
+    }
     assert all(row["input_token_count"] > 0 for row in result["rows"])
     assert all("citation_id_validity" in row for row in result["rows"])
     assert all("claim_support_rate" in row for row in result["rows"])
@@ -33,6 +38,8 @@ def test_run_benchmark_compares_all_modes() -> None:
     assert all("quality_score" in row for row in result["rows"])
     assert all("certainty_score" in row for row in result["rows"])
     assert all("complexity_score" in row for row in result["rows"])
+    assert all("path_coverage" in row for row in result["rows"])
+    assert result["metrics"]["graph-compiled"]["graph_edge_support_rate"] >= 0.0
     assert result["metrics"]["compiled"]["citation_validity"] > result["metrics"]["raw"][
         "citation_validity"
     ]
@@ -61,7 +68,7 @@ def test_benchmark_cli_writes_reports(tmp_path) -> None:
 
     assert result.exit_code == 0
     metrics = json.loads((tmp_path / "metrics.json").read_text(encoding="utf-8"))
-    assert set(metrics["metrics"]) == {"raw", "rag", "compiled"}
+    assert set(metrics["metrics"]) == {"raw", "rag", "compiled", "graph-compiled"}
     assert "metrics_by_category" in metrics
     assert "metrics_by_difficulty" in metrics
     assert "complexity_stress" in metrics
@@ -77,6 +84,8 @@ def test_benchmark_cli_writes_reports(tmp_path) -> None:
     assert "## Aggregate By Difficulty" in markdown
     assert "## Small Model Efficiency" in markdown
     assert "| compiled |" in markdown
+    assert "| graph-compiled |" in markdown
+    assert "Graph-compiled quality delta vs compiled" in markdown
     assert "contradictions" in markdown
     assert "claim support" in markdown
     assert "semantic support" in markdown
@@ -138,7 +147,7 @@ def test_benchmark_cli_accepts_portfolio_corpus_and_sqlite_store(tmp_path) -> No
     dataset = json.loads(
         (PROJECT_ROOT / "examples" / "portfolio_qa_gold.json").read_text(encoding="utf-8")
     )
-    assert metrics["checked_count"] == len(dataset) * 3
+    assert metrics["checked_count"] == len(dataset) * 4
     assert (tmp_path / "corpus.sqlite").exists()
 
 

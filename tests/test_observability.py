@@ -70,15 +70,19 @@ def test_trace_writes_query_prompts_answers_bundles_and_html(tmp_path, monkeypat
     assert "evidence_bundle" in trace["bundles"]
     assert "compilation_bundle" in trace["bundles"]
     assert "task_projection_bundle" in trace["bundles"]
+    assert "graph_retrieval" in trace["bundles"]
+    assert "graph_task_projection_bundle" in trace["bundles"]
 
     modes = {mode_trace["mode"]: mode_trace for mode_trace in trace["mode_traces"]}
-    assert set(modes) == {"raw", "rag", "compiled"}
+    assert set(modes) == {"raw", "rag", "compiled", "graph-compiled"}
     for mode_trace in modes.values():
         assert "Final Prompt Sent To Provider" in html
         assert "Return strict JSON" in mode_trace["prompt"]
         assert mode_trace["answer"]["text"]
         assert "citation_validity" in mode_trace["metrics"]
     assert modes["compiled"]["input_context"]["kind"] == "task_projection_bundle"
+    assert modes["graph-compiled"]["input_context"]["kind"] == "graph_task_packet"
+    assert trace["bundles"]["graph_retrieval"]["path_cards"]
 
 
 def test_benchmark_writes_navigable_trace_index(tmp_path, monkeypatch) -> None:

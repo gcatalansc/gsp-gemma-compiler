@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -55,7 +55,7 @@
 
 <section>
   <h2>Mode: raw</h2>
-  
+
   <div class="grid">
     <div><h3>Quality</h3><div class="metric">0.25</div></div>
     <div><h3>Certainty</h3><div class="metric">0.15</div></div>
@@ -103,6 +103,7 @@ The deprecated process is kept only to test version conflict retrieval and contr
   ],
   &quot;claim_cards&quot;: [],
   &quot;coverage_summary&quot;: {},
+  &quot;graph_task_packet&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -110,7 +111,7 @@ The deprecated process is kept only to test version conflict retrieval and contr
 
 <section>
   <h2>Mode: rag</h2>
-  
+
   <div class="grid">
     <div><h3>Quality</h3><div class="metric">1.0</div></div>
     <div><h3>Certainty</h3><div class="metric">1.0</div></div>
@@ -161,6 +162,7 @@ Context:
   ],
   &quot;claim_cards&quot;: [],
   &quot;coverage_summary&quot;: {},
+  &quot;graph_task_packet&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -168,7 +170,7 @@ Context:
 
 <section>
   <h2>Mode: compiled</h2>
-  
+
   <div class="grid">
     <div><h3>Quality</h3><div class="metric">0.875</div></div>
     <div><h3>Certainty</h3><div class="metric">0.875</div></div>
@@ -348,6 +350,273 @@ Context:
       &quot;qwen&quot;,
       &quot;what&quot;
     ]
+  },
+  &quot;graph_task_packet&quot;: {},
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
+}</pre>
+</section>
+
+<section>
+  <h2>Mode: graph-compiled</h2>
+
+  <div class="grid">
+    <div><h3>Quality</h3><div class="metric">0.875</div></div>
+    <div><h3>Certainty</h3><div class="metric">0.875</div></div>
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">0.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">74</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">0.918919</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">0.76</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.776946</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use only the compact Graph Task Packet. Follow path_cards when combining facts. Every factual sentence must cite an evidence_id from mandatory_citations. Surface conflict_cards explicitly and do not infer beyond this graph packet.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+What is the current model despite the legacy qwen note?
+
+Context:
+{
+  &quot;graph_task_packet&quot;: {
+    &quot;activated_node_count&quot;: 20,
+    &quot;claim_cards&quot;: [
+      {
+        &quot;claim_id&quot;: &quot;cand-a20bb474&quot;,
+        &quot;claim_text&quot;: &quot;The current default local model is `gemma2:2b`&quot;,
+        &quot;claim_type&quot;: &quot;model_config&quot;,
+        &quot;evidence_id&quot;: &quot;ae4c7466-0e8b-5c83-b576-f175b30d5055&quot;,
+        &quot;frame_id&quot;: &quot;fr-6e060744&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-ee14ff2603a1&quot;,
+        &quot;support_hash&quot;: &quot;6ddafe14c504d8f86f1a36c9a53613af68d48b58d2e9cc75c37b4adb574dc130&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-7f57d516&quot;,
+        &quot;claim_text&quot;: &quot;Legacy notes mention a manual reviewer as the final authority for contradictions, but that process is deprecated&quot;,
+        &quot;claim_type&quot;: &quot;version_policy&quot;,
+        &quot;evidence_id&quot;: &quot;fe1a3c8d-db36-54c1-8227-def238f45212&quot;,
+        &quot;frame_id&quot;: &quot;fr-4fd1a60e&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-4e0886d11f6b&quot;,
+        &quot;support_hash&quot;: &quot;ce2e5ca29b7cac16f1eb7a4d374dab105261b0521e0bd4d2e48e92afb646feda&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-19f4763e&quot;,
+        &quot;claim_text&quot;: &quot;The mock provider must remain available so CI can run without GPU, local model server, or API keys&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;&quot;,
+        &quot;frame_id&quot;: &quot;fr-094f7ebb&quot;,
+        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+        &quot;graph_score&quot;: 0.493571,
+        &quot;source_id&quot;: &quot;doc-3fff3b732481&quot;,
+        &quot;support_hash&quot;: &quot;535c19015d3fb2b34533395b1717a005b6ed7aa11bf2c18b66debbd74e8e712d&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      }
+    ],
+    &quot;conflict_cards&quot;: [],
+    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;objective&quot;: &quot;What is the current model despite the legacy qwen note?&quot;,
+    &quot;path_cards&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;ae4c7466-0e8b-5c83-b576-f175b30d5055&quot;,
+        &quot;path_id&quot;: &quot;path-22256480&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.835429,
+        &quot;source_label&quot;: &quot;The current default local model is `gemma2:2b`&quot;,
+        &quot;support_hash&quot;: &quot;a5e957c41d110ddb2e119635aff1c6c534bc8d0ef4d67fde8eebc5ea6143785d&quot;,
+        &quot;target_label&quot;: &quot;The current default local model&quot;,
+        &quot;target_type&quot;: &quot;entity&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;ae4c7466-0e8b-5c83-b576-f175b30d5055&quot;,
+        &quot;path_id&quot;: &quot;path-db665f24&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.801714,
+        &quot;source_label&quot;: &quot;The current default local model is `gemma2:2b`&quot;,
+        &quot;support_hash&quot;: &quot;85f9b14b62cbbd8efedc1144798188b308f362c7ff68ad69bcb3283690fc1624&quot;,
+        &quot;target_label&quot;: &quot;The secondary local model used for manual experiments is `gemma3:4b`&quot;,
+        &quot;target_type&quot;: &quot;claim&quot;
+      }
+    ],
+    &quot;selected_edge_count&quot;: 2,
+    &quot;selected_node_count&quot;: 5,
+    &quot;token_estimate&quot;: 74
+  },
+  &quot;mandatory_citations&quot;: [
+    &quot;ae4c7466-0e8b-5c83-b576-f175b30d5055&quot;,
+    &quot;fe1a3c8d-db36-54c1-8227-def238f45212&quot;
+  ],
+  &quot;objective&quot;: &quot;What is the current model despite the legacy qwen note?&quot;,
+  &quot;output_contract&quot;: {
+    &quot;citation_format&quot;: &quot;evidence_id&quot;,
+    &quot;format&quot;: &quot;verdict_with_evidence&quot;,
+    &quot;max_tokens&quot;: 700,
+    &quot;required_fields&quot;: [
+      &quot;answer&quot;,
+      &quot;citations&quot;,
+      &quot;unsupported_claims&quot;
+    ]
+  },
+  &quot;uncertainty_notes&quot;: []
+}
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;The current default local model is `gemma2:2b`&quot;,
+  &quot;citations&quot;: [
+    &quot;ae4c7466-0e8b-5c83-b576-f175b30d5055&quot;
+  ],
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-a20bb474&quot;,
+      &quot;claim_text&quot;: &quot;The current default local model is `gemma2:2b`&quot;,
+      &quot;claim_type&quot;: &quot;model_config&quot;,
+      &quot;evidence_id&quot;: &quot;ae4c7466-0e8b-5c83-b576-f175b30d5055&quot;,
+      &quot;frame_id&quot;: &quot;fr-6e060744&quot;,
+      &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+      &quot;graph_score&quot;: 0.86,
+      &quot;source_id&quot;: &quot;doc-ee14ff2603a1&quot;,
+      &quot;support_hash&quot;: &quot;6ddafe14c504d8f86f1a36c9a53613af68d48b58d2e9cc75c37b4adb574dc130&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-7f57d516&quot;,
+      &quot;claim_text&quot;: &quot;Legacy notes mention a manual reviewer as the final authority for contradictions, but that process is deprecated&quot;,
+      &quot;claim_type&quot;: &quot;version_policy&quot;,
+      &quot;evidence_id&quot;: &quot;fe1a3c8d-db36-54c1-8227-def238f45212&quot;,
+      &quot;frame_id&quot;: &quot;fr-4fd1a60e&quot;,
+      &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+      &quot;graph_score&quot;: 0.86,
+      &quot;source_id&quot;: &quot;doc-4e0886d11f6b&quot;,
+      &quot;support_hash&quot;: &quot;ce2e5ca29b7cac16f1eb7a4d374dab105261b0521e0bd4d2e48e92afb646feda&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-19f4763e&quot;,
+      &quot;claim_text&quot;: &quot;The mock provider must remain available so CI can run without GPU, local model server, or API keys&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;&quot;,
+      &quot;frame_id&quot;: &quot;fr-094f7ebb&quot;,
+      &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+      &quot;graph_score&quot;: 0.493571,
+      &quot;source_id&quot;: &quot;doc-3fff3b732481&quot;,
+      &quot;support_hash&quot;: &quot;535c19015d3fb2b34533395b1717a005b6ed7aa11bf2c18b66debbd74e8e712d&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
+  &quot;coverage_summary&quot;: {
+    &quot;covered_terms&quot;: [
+      &quot;current&quot;,
+      &quot;legacy&quot;,
+      &quot;model&quot;
+    ],
+    &quot;graph_conflicts&quot;: 0,
+    &quot;graph_selected_claims&quot;: 3,
+    &quot;graph_selected_paths&quot;: 2,
+    &quot;missing_terms&quot;: [
+      &quot;despite&quot;,
+      &quot;note&quot;,
+      &quot;qwen&quot;,
+      &quot;what&quot;
+    ],
+    &quot;query_terms&quot;: [
+      &quot;current&quot;,
+      &quot;despite&quot;,
+      &quot;legacy&quot;,
+      &quot;model&quot;,
+      &quot;note&quot;,
+      &quot;qwen&quot;,
+      &quot;what&quot;
+    ]
+  },
+  &quot;graph_task_packet&quot;: {
+    &quot;activated_node_count&quot;: 20,
+    &quot;claim_cards&quot;: [
+      {
+        &quot;claim_id&quot;: &quot;cand-a20bb474&quot;,
+        &quot;claim_text&quot;: &quot;The current default local model is `gemma2:2b`&quot;,
+        &quot;claim_type&quot;: &quot;model_config&quot;,
+        &quot;evidence_id&quot;: &quot;ae4c7466-0e8b-5c83-b576-f175b30d5055&quot;,
+        &quot;frame_id&quot;: &quot;fr-6e060744&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-ee14ff2603a1&quot;,
+        &quot;support_hash&quot;: &quot;6ddafe14c504d8f86f1a36c9a53613af68d48b58d2e9cc75c37b4adb574dc130&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-7f57d516&quot;,
+        &quot;claim_text&quot;: &quot;Legacy notes mention a manual reviewer as the final authority for contradictions, but that process is deprecated&quot;,
+        &quot;claim_type&quot;: &quot;version_policy&quot;,
+        &quot;evidence_id&quot;: &quot;fe1a3c8d-db36-54c1-8227-def238f45212&quot;,
+        &quot;frame_id&quot;: &quot;fr-4fd1a60e&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-4e0886d11f6b&quot;,
+        &quot;support_hash&quot;: &quot;ce2e5ca29b7cac16f1eb7a4d374dab105261b0521e0bd4d2e48e92afb646feda&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-19f4763e&quot;,
+        &quot;claim_text&quot;: &quot;The mock provider must remain available so CI can run without GPU, local model server, or API keys&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;&quot;,
+        &quot;frame_id&quot;: &quot;fr-094f7ebb&quot;,
+        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+        &quot;graph_score&quot;: 0.493571,
+        &quot;source_id&quot;: &quot;doc-3fff3b732481&quot;,
+        &quot;support_hash&quot;: &quot;535c19015d3fb2b34533395b1717a005b6ed7aa11bf2c18b66debbd74e8e712d&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      }
+    ],
+    &quot;conflict_cards&quot;: [],
+    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;objective&quot;: &quot;What is the current model despite the legacy qwen note?&quot;,
+    &quot;path_cards&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;ae4c7466-0e8b-5c83-b576-f175b30d5055&quot;,
+        &quot;path_id&quot;: &quot;path-22256480&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.835429,
+        &quot;source_label&quot;: &quot;The current default local model is `gemma2:2b`&quot;,
+        &quot;support_hash&quot;: &quot;a5e957c41d110ddb2e119635aff1c6c534bc8d0ef4d67fde8eebc5ea6143785d&quot;,
+        &quot;target_label&quot;: &quot;The current default local model&quot;,
+        &quot;target_type&quot;: &quot;entity&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;ae4c7466-0e8b-5c83-b576-f175b30d5055&quot;,
+        &quot;path_id&quot;: &quot;path-db665f24&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.801714,
+        &quot;source_label&quot;: &quot;The current default local model is `gemma2:2b`&quot;,
+        &quot;support_hash&quot;: &quot;85f9b14b62cbbd8efedc1144798188b308f362c7ff68ad69bcb3283690fc1624&quot;,
+        &quot;target_label&quot;: &quot;The secondary local model used for manual experiments is `gemma3:4b`&quot;,
+        &quot;target_type&quot;: &quot;claim&quot;
+      }
+    ],
+    &quot;selected_edge_count&quot;: 2,
+    &quot;selected_node_count&quot;: 5,
+    &quot;token_estimate&quot;: 74
   },
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []

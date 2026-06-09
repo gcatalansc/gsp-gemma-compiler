@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -55,7 +55,7 @@
 
 <section>
   <h2>Mode: raw</h2>
-  
+
   <div class="grid">
     <div><h3>Quality</h3><div class="metric">0.2</div></div>
     <div><h3>Certainty</h3><div class="metric">0.15</div></div>
@@ -100,6 +100,7 @@ LM Studio support is deferred and must not be described as a validated benchmark
   &quot;citations&quot;: [],
   &quot;claim_cards&quot;: [],
   &quot;coverage_summary&quot;: {},
+  &quot;graph_task_packet&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -107,7 +108,7 @@ LM Studio support is deferred and must not be described as a validated benchmark
 
 <section>
   <h2>Mode: rag</h2>
-  
+
   <div class="grid">
     <div><h3>Quality</h3><div class="metric">0.6</div></div>
     <div><h3>Certainty</h3><div class="metric">0.65</div></div>
@@ -158,6 +159,7 @@ Context:
   ],
   &quot;claim_cards&quot;: [],
   &quot;coverage_summary&quot;: {},
+  &quot;graph_task_packet&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -165,7 +167,7 @@ Context:
 
 <section>
   <h2>Mode: compiled</h2>
-  
+
   <div class="grid">
     <div><h3>Quality</h3><div class="metric">0.525</div></div>
     <div><h3>Certainty</h3><div class="metric">0.525</div></div>
@@ -304,6 +306,276 @@ Context:
       &quot;primary&quot;,
       &quot;why&quot;
     ]
+  },
+  &quot;graph_task_packet&quot;: {},
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
+}</pre>
+</section>
+
+<section>
+  <h2>Mode: graph-compiled</h2>
+
+  <div class="grid">
+    <div><h3>Quality</h3><div class="metric">0.6</div></div>
+    <div><h3>Certainty</h3><div class="metric">0.65</div></div>
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">1.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">71</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">1.070423</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">0.73</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.335271</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use only the compact Graph Task Packet. Follow path_cards when combining facts. Every factual sentence must cite an evidence_id from mandatory_citations. Surface conflict_cards explicitly and do not infer beyond this graph packet.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+Why cannot a free LLM be the primary canonization authority?
+
+Context:
+{
+  &quot;graph_task_packet&quot;: {
+    &quot;activated_node_count&quot;: 10,
+    &quot;claim_cards&quot;: [
+      {
+        &quot;claim_id&quot;: &quot;cand-5e12ea4e&quot;,
+        &quot;claim_text&quot;: &quot;A free LLM must not be the primary canonization authority&quot;,
+        &quot;claim_type&quot;: &quot;negative_constraint&quot;,
+        &quot;evidence_id&quot;: &quot;ad47582c-d819-599e-8ef7-114ada2b94fe&quot;,
+        &quot;frame_id&quot;: &quot;fr-d3b86f54&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-85e3efc9fdb0&quot;,
+        &quot;support_hash&quot;: &quot;fcfa7569d0e107eef2ca21db5dd2323d9c378ffc96ed6a2f48d5e28c78f40846&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-36413d2c&quot;,
+        &quot;claim_text&quot;: &quot;Compiler stages do not use hidden LLM prompts because ingestion, retrieval, candidate extraction, compilation, validation, and projection are deterministic code paths&quot;,
+        &quot;claim_type&quot;: &quot;fact&quot;,
+        &quot;evidence_id&quot;: &quot;00d00c0b-f50a-52f9-a10e-f8d922e5cd2b&quot;,
+        &quot;frame_id&quot;: &quot;fr-2107a57b&quot;,
+        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+        &quot;graph_score&quot;: 0.493571,
+        &quot;source_id&quot;: &quot;doc-e2719a1f20e4&quot;,
+        &quot;support_hash&quot;: &quot;c7846f822544cecc3f97cb939920d94570be607e0543eda72ecb78b59af00260&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-7df7e6c2&quot;,
+        &quot;claim_text&quot;: &quot;Legacy notes mention a manual reviewer as the final authority for contradictions, but that process is deprecated&quot;,
+        &quot;claim_type&quot;: &quot;version_policy&quot;,
+        &quot;evidence_id&quot;: &quot;92b17928-3410-507e-99cd-76f5ff2b1765&quot;,
+        &quot;frame_id&quot;: &quot;fr-9ad55a6f&quot;,
+        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+        &quot;graph_score&quot;: 0.418571,
+        &quot;source_id&quot;: &quot;doc-4e0886d11f6b&quot;,
+        &quot;support_hash&quot;: &quot;92e792e13780f02094940e2babd91f5c2d9a7e73528ceaf74b87c6450509401b&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      }
+    ],
+    &quot;conflict_cards&quot;: [],
+    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;objective&quot;: &quot;Why cannot a free LLM be the primary canonization authority?&quot;,
+    &quot;path_cards&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;ad47582c-d819-599e-8ef7-114ada2b94fe&quot;,
+        &quot;path_id&quot;: &quot;path-dd00287c&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.891143,
+        &quot;source_label&quot;: &quot;A free LLM must not be the primary canonization authority&quot;,
+        &quot;support_hash&quot;: &quot;789015fd0dc8a74a97bf90a7f8fdacce60617fa284758f9a3b7b25f83ee93cfd&quot;,
+        &quot;target_label&quot;: &quot;be the primary canonization authority&quot;,
+        &quot;target_type&quot;: &quot;entity&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;ad47582c-d819-599e-8ef7-114ada2b94fe&quot;,
+        &quot;path_id&quot;: &quot;path-5a865a46&quot;,
+        &quot;relation&quot;: &quot;supports&quot;,
+        &quot;score&quot;: 0.869572,
+        &quot;source_label&quot;: &quot;A free LLM must not be the primary canonization authority&quot;,
+        &quot;support_hash&quot;: &quot;789015fd0dc8a74a97bf90a7f8fdacce60617fa284758f9a3b7b25f83ee93cfd&quot;,
+        &quot;target_label&quot;: &quot;doc-85e3efc9fdb0-chunk-002&quot;,
+        &quot;target_type&quot;: &quot;evidence&quot;
+      }
+    ],
+    &quot;selected_edge_count&quot;: 2,
+    &quot;selected_node_count&quot;: 5,
+    &quot;token_estimate&quot;: 71
+  },
+  &quot;mandatory_citations&quot;: [
+    &quot;00d00c0b-f50a-52f9-a10e-f8d922e5cd2b&quot;,
+    &quot;92b17928-3410-507e-99cd-76f5ff2b1765&quot;,
+    &quot;ad47582c-d819-599e-8ef7-114ada2b94fe&quot;
+  ],
+  &quot;objective&quot;: &quot;Why cannot a free LLM be the primary canonization authority?&quot;,
+  &quot;output_contract&quot;: {
+    &quot;citation_format&quot;: &quot;evidence_id&quot;,
+    &quot;format&quot;: &quot;verdict_with_evidence&quot;,
+    &quot;max_tokens&quot;: 700,
+    &quot;required_fields&quot;: [
+      &quot;answer&quot;,
+      &quot;citations&quot;,
+      &quot;unsupported_claims&quot;
+    ]
+  },
+  &quot;uncertainty_notes&quot;: []
+}
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;A free LLM cannot be the primary canonization authority because it is not deterministic and relies on complex language models. This means that a free LLM&#x27;s output can vary, leading to inconsistencies in its responses. Additionally, the process of canonization requires human oversight and judgment to ensure accuracy and consistency.&quot;,
+  &quot;citations&quot;: [
+    &quot;00d00c0b-f50a-52f9-a10e-f8d922e5cd2b&quot;,
+    &quot;92b17928-3410-507e-99cd-76f5ff2b1765&quot;,
+    &quot;ad47582c-d819-599e-8ef7-114ada2b94fe&quot;
+  ],
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-5e12ea4e&quot;,
+      &quot;claim_text&quot;: &quot;A free LLM must not be the primary canonization authority&quot;,
+      &quot;claim_type&quot;: &quot;negative_constraint&quot;,
+      &quot;evidence_id&quot;: &quot;ad47582c-d819-599e-8ef7-114ada2b94fe&quot;,
+      &quot;frame_id&quot;: &quot;fr-d3b86f54&quot;,
+      &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+      &quot;graph_score&quot;: 0.86,
+      &quot;source_id&quot;: &quot;doc-85e3efc9fdb0&quot;,
+      &quot;support_hash&quot;: &quot;fcfa7569d0e107eef2ca21db5dd2323d9c378ffc96ed6a2f48d5e28c78f40846&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-36413d2c&quot;,
+      &quot;claim_text&quot;: &quot;Compiler stages do not use hidden LLM prompts because ingestion, retrieval, candidate extraction, compilation, validation, and projection are deterministic code paths&quot;,
+      &quot;claim_type&quot;: &quot;fact&quot;,
+      &quot;evidence_id&quot;: &quot;00d00c0b-f50a-52f9-a10e-f8d922e5cd2b&quot;,
+      &quot;frame_id&quot;: &quot;fr-2107a57b&quot;,
+      &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+      &quot;graph_score&quot;: 0.493571,
+      &quot;source_id&quot;: &quot;doc-e2719a1f20e4&quot;,
+      &quot;support_hash&quot;: &quot;c7846f822544cecc3f97cb939920d94570be607e0543eda72ecb78b59af00260&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-7df7e6c2&quot;,
+      &quot;claim_text&quot;: &quot;Legacy notes mention a manual reviewer as the final authority for contradictions, but that process is deprecated&quot;,
+      &quot;claim_type&quot;: &quot;version_policy&quot;,
+      &quot;evidence_id&quot;: &quot;92b17928-3410-507e-99cd-76f5ff2b1765&quot;,
+      &quot;frame_id&quot;: &quot;fr-9ad55a6f&quot;,
+      &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+      &quot;graph_score&quot;: 0.418571,
+      &quot;source_id&quot;: &quot;doc-4e0886d11f6b&quot;,
+      &quot;support_hash&quot;: &quot;92e792e13780f02094940e2babd91f5c2d9a7e73528ceaf74b87c6450509401b&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
+  &quot;coverage_summary&quot;: {
+    &quot;covered_terms&quot;: [
+      &quot;authority&quot;,
+      &quot;canonization&quot;,
+      &quot;free&quot;,
+      &quot;llm&quot;,
+      &quot;primary&quot;
+    ],
+    &quot;graph_conflicts&quot;: 0,
+    &quot;graph_selected_claims&quot;: 3,
+    &quot;graph_selected_paths&quot;: 2,
+    &quot;missing_terms&quot;: [
+      &quot;cannot&quot;,
+      &quot;why&quot;
+    ],
+    &quot;query_terms&quot;: [
+      &quot;authority&quot;,
+      &quot;cannot&quot;,
+      &quot;canonization&quot;,
+      &quot;free&quot;,
+      &quot;llm&quot;,
+      &quot;primary&quot;,
+      &quot;why&quot;
+    ]
+  },
+  &quot;graph_task_packet&quot;: {
+    &quot;activated_node_count&quot;: 10,
+    &quot;claim_cards&quot;: [
+      {
+        &quot;claim_id&quot;: &quot;cand-5e12ea4e&quot;,
+        &quot;claim_text&quot;: &quot;A free LLM must not be the primary canonization authority&quot;,
+        &quot;claim_type&quot;: &quot;negative_constraint&quot;,
+        &quot;evidence_id&quot;: &quot;ad47582c-d819-599e-8ef7-114ada2b94fe&quot;,
+        &quot;frame_id&quot;: &quot;fr-d3b86f54&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-85e3efc9fdb0&quot;,
+        &quot;support_hash&quot;: &quot;fcfa7569d0e107eef2ca21db5dd2323d9c378ffc96ed6a2f48d5e28c78f40846&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-36413d2c&quot;,
+        &quot;claim_text&quot;: &quot;Compiler stages do not use hidden LLM prompts because ingestion, retrieval, candidate extraction, compilation, validation, and projection are deterministic code paths&quot;,
+        &quot;claim_type&quot;: &quot;fact&quot;,
+        &quot;evidence_id&quot;: &quot;00d00c0b-f50a-52f9-a10e-f8d922e5cd2b&quot;,
+        &quot;frame_id&quot;: &quot;fr-2107a57b&quot;,
+        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+        &quot;graph_score&quot;: 0.493571,
+        &quot;source_id&quot;: &quot;doc-e2719a1f20e4&quot;,
+        &quot;support_hash&quot;: &quot;c7846f822544cecc3f97cb939920d94570be607e0543eda72ecb78b59af00260&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-7df7e6c2&quot;,
+        &quot;claim_text&quot;: &quot;Legacy notes mention a manual reviewer as the final authority for contradictions, but that process is deprecated&quot;,
+        &quot;claim_type&quot;: &quot;version_policy&quot;,
+        &quot;evidence_id&quot;: &quot;92b17928-3410-507e-99cd-76f5ff2b1765&quot;,
+        &quot;frame_id&quot;: &quot;fr-9ad55a6f&quot;,
+        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+        &quot;graph_score&quot;: 0.418571,
+        &quot;source_id&quot;: &quot;doc-4e0886d11f6b&quot;,
+        &quot;support_hash&quot;: &quot;92e792e13780f02094940e2babd91f5c2d9a7e73528ceaf74b87c6450509401b&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      }
+    ],
+    &quot;conflict_cards&quot;: [],
+    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;objective&quot;: &quot;Why cannot a free LLM be the primary canonization authority?&quot;,
+    &quot;path_cards&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;ad47582c-d819-599e-8ef7-114ada2b94fe&quot;,
+        &quot;path_id&quot;: &quot;path-dd00287c&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.891143,
+        &quot;source_label&quot;: &quot;A free LLM must not be the primary canonization authority&quot;,
+        &quot;support_hash&quot;: &quot;789015fd0dc8a74a97bf90a7f8fdacce60617fa284758f9a3b7b25f83ee93cfd&quot;,
+        &quot;target_label&quot;: &quot;be the primary canonization authority&quot;,
+        &quot;target_type&quot;: &quot;entity&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;ad47582c-d819-599e-8ef7-114ada2b94fe&quot;,
+        &quot;path_id&quot;: &quot;path-5a865a46&quot;,
+        &quot;relation&quot;: &quot;supports&quot;,
+        &quot;score&quot;: 0.869572,
+        &quot;source_label&quot;: &quot;A free LLM must not be the primary canonization authority&quot;,
+        &quot;support_hash&quot;: &quot;789015fd0dc8a74a97bf90a7f8fdacce60617fa284758f9a3b7b25f83ee93cfd&quot;,
+        &quot;target_label&quot;: &quot;doc-85e3efc9fdb0-chunk-002&quot;,
+        &quot;target_type&quot;: &quot;evidence&quot;
+      }
+    ],
+    &quot;selected_edge_count&quot;: 2,
+    &quot;selected_node_count&quot;: 5,
+    &quot;token_estimate&quot;: 71
   },
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []

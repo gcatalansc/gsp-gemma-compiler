@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -55,7 +55,7 @@
 
 <section>
   <h2>Mode: raw</h2>
-  
+
   <div class="grid">
     <div><h3>Quality</h3><div class="metric">0.216667</div></div>
     <div><h3>Certainty</h3><div class="metric">0.15</div></div>
@@ -96,10 +96,11 @@ The corpus does not validate production support for LM Studio.
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;Reviewers connect stored chunks, retrieved evidence, and final model prompts through the UI, which exposes both retrieved evidence and stored corpus chunks. The Trace Explorer displays retrieved evidence separately from stored corpus chunks.  A manual reviewer process is deprecated, and the SQLite database stores documents in a `documents` table and chunks in a `chunks` table.&quot;,
+  &quot;answer&quot;: &quot;Reviewers connect stored chunks, retrieved evidence, and final model prompts through the UI, which exposes both retrieved evidence and stored corpus chunks. The Trace Explorer displays retrieved evidence separately from stored corpus chunks.  Contradictions are resolved by a reviewer, but this process is deprecated.&quot;,
   &quot;citations&quot;: [],
   &quot;claim_cards&quot;: [],
   &quot;coverage_summary&quot;: {},
+  &quot;graph_task_packet&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -107,11 +108,11 @@ The corpus does not validate production support for LM Studio.
 
 <section>
   <h2>Mode: rag</h2>
-  
+
   <div class="grid">
-    <div><h3>Quality</h3><div class="metric">0.2</div></div>
-    <div><h3>Certainty</h3><div class="metric">0.15</div></div>
-    <div><h3>Citation validity</h3><div class="metric">0.0</div></div>
+    <div><h3>Quality</h3><div class="metric">0.433333</div></div>
+    <div><h3>Certainty</h3><div class="metric">0.483333</div></div>
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
     <div>
       <h3>Unsupported claim rate</h3>
       <div class="metric">1.0</div>
@@ -148,10 +149,17 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;The process of connecting stored chunks, retrieved evidence, and final model prompts is not explicitly described in the provided context.&quot;,
-  &quot;citations&quot;: [],
+  &quot;answer&quot;: &quot;The provided context describes how the UI exposes retrieved evidence and stored corpus chunks, but it doesn&#x27;t detail the process of connecting these elements to final model prompts.&quot;,
+  &quot;citations&quot;: [
+    &quot;1c7eaa79-85e4-5810-82fe-919c46fb1f44&quot;,
+    &quot;f6b037e3-9cf5-5846-a524-c93c68f987d9&quot;,
+    &quot;9ce2a419-e4e0-5237-9567-df50d251577e&quot;,
+    &quot;660c6e42-83b9-57c5-8f62-54c4e5edd389&quot;,
+    &quot;c78bcdca-fb7f-577d-8357-32f1de0d23ff&quot;
+  ],
   &quot;claim_cards&quot;: [],
   &quot;coverage_summary&quot;: {},
+  &quot;graph_task_packet&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -159,7 +167,7 @@ Context:
 
 <section>
   <h2>Mode: compiled</h2>
-  
+
   <div class="grid">
     <div><h3>Quality</h3><div class="metric">0.55</div></div>
     <div><h3>Certainty</h3><div class="metric">0.575</div></div>
@@ -301,7 +309,7 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;The UI must expose retrieved evidence and stored corpus chunks. The process of connecting these elements is not explicitly described in the provided context, but it&#x27;s implied that reviewers use the UI to connect these elements.&quot;,
+  &quot;answer&quot;: &quot;The UI must expose retrieved evidence and stored corpus chunks. The process of connecting these elements is not explicitly described in the provided context, but it&#x27;s implied that reviewers use the UI to connect these elements for their review.&quot;,
   &quot;citations&quot;: [
     &quot;1c7eaa79-85e4-5810-82fe-919c46fb1f44&quot;
   ],
@@ -401,10 +409,287 @@ Context:
       &quot;stored&quot;
     ]
   },
+  &quot;graph_task_packet&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: [
     &quot;Legacy notes mention a manual reviewer as the final authority for contradictions, but that process is deprecated.&quot;
   ]
+}</pre>
+</section>
+
+<section>
+  <h2>Mode: graph-compiled</h2>
+
+  <div class="grid">
+    <div><h3>Quality</h3><div class="metric">0.55</div></div>
+    <div><h3>Certainty</h3><div class="metric">0.575</div></div>
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">0.5</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">86</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">0.744186</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">0.88</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.540209</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use only the compact Graph Task Packet. Follow path_cards when combining facts. Every factual sentence must cite an evidence_id from mandatory_citations. Surface conflict_cards explicitly and do not infer beyond this graph packet.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+How does a reviewer connect stored chunks, retrieved evidence, and final model prompts?
+
+Context:
+{
+  &quot;graph_task_packet&quot;: {
+    &quot;activated_node_count&quot;: 20,
+    &quot;claim_cards&quot;: [
+      {
+        &quot;claim_id&quot;: &quot;cand-ab556b50&quot;,
+        &quot;claim_text&quot;: &quot;The UI must expose retrieved evidence and stored corpus chunks&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;1c7eaa79-85e4-5810-82fe-919c46fb1f44&quot;,
+        &quot;frame_id&quot;: &quot;fr-324409f4&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-0a4f486f54d4&quot;,
+        &quot;support_hash&quot;: &quot;493644cd41fe43c0b28065b2a8b593a200a2b378a8bf1614d49f3d56bf1c05dd&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-4c2b741b&quot;,
+        &quot;claim_text&quot;: &quot;Legacy notes mention a manual reviewer as the final authority for contradictions, but that process is deprecated&quot;,
+        &quot;claim_type&quot;: &quot;version_policy&quot;,
+        &quot;evidence_id&quot;: &quot;9ce2a419-e4e0-5237-9567-df50d251577e&quot;,
+        &quot;frame_id&quot;: &quot;fr-8ca4ba95&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-4e0886d11f6b&quot;,
+        &quot;support_hash&quot;: &quot;983095fff535888a6250fe21a31763a446541a5a89b58375be46f36d290a8042&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-2c2262e8&quot;,
+        &quot;claim_text&quot;: &quot;The corpus does not validate production support for LM Studio&quot;,
+        &quot;claim_type&quot;: &quot;fact&quot;,
+        &quot;evidence_id&quot;: &quot;c78bcdca-fb7f-577d-8357-32f1de0d23ff&quot;,
+        &quot;frame_id&quot;: &quot;fr-79dbf05d&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-13f134c69ea9&quot;,
+        &quot;support_hash&quot;: &quot;afede803339a2ad8f6a0a9d16fd3932334f3feca8df72fb7f741f7e19046fa42&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      }
+    ],
+    &quot;conflict_cards&quot;: [],
+    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;objective&quot;: &quot;How does a reviewer connect stored chunks, retrieved evidence, and final model prompts?&quot;,
+    &quot;path_cards&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;f6b037e3-9cf5-5846-a524-c93c68f987d9&quot;,
+        &quot;path_id&quot;: &quot;path-47a307c7&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.901909,
+        &quot;source_label&quot;: &quot;The UI must expose retrieved evidence and stored corpus chunks&quot;,
+        &quot;support_hash&quot;: &quot;d704e6236ade9c0ff4771073665f5d1274d4a46ce6131773b1c38e4c3c2245a0&quot;,
+        &quot;target_label&quot;: &quot;The Trace Explorer must show retrieved evidence separately from stored corpus chunks&quot;,
+        &quot;target_type&quot;: &quot;claim&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;1c7eaa79-85e4-5810-82fe-919c46fb1f44&quot;,
+        &quot;path_id&quot;: &quot;path-184ebe3f&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.874909,
+        &quot;source_label&quot;: &quot;The UI must expose retrieved evidence and stored corpus chunks&quot;,
+        &quot;support_hash&quot;: &quot;b164054d25e233a4aea24a2a54623ba84b3361f4c8c1c3a728f6bd14257fa60b&quot;,
+        &quot;target_label&quot;: &quot;expose retrieved evidence and stored corpus chunks&quot;,
+        &quot;target_type&quot;: &quot;entity&quot;
+      }
+    ],
+    &quot;selected_edge_count&quot;: 2,
+    &quot;selected_node_count&quot;: 4,
+    &quot;token_estimate&quot;: 86
+  },
+  &quot;mandatory_citations&quot;: [
+    &quot;1c7eaa79-85e4-5810-82fe-919c46fb1f44&quot;,
+    &quot;9ce2a419-e4e0-5237-9567-df50d251577e&quot;,
+    &quot;c78bcdca-fb7f-577d-8357-32f1de0d23ff&quot;,
+    &quot;f6b037e3-9cf5-5846-a524-c93c68f987d9&quot;
+  ],
+  &quot;objective&quot;: &quot;How does a reviewer connect stored chunks, retrieved evidence, and final model prompts?&quot;,
+  &quot;output_contract&quot;: {
+    &quot;citation_format&quot;: &quot;evidence_id&quot;,
+    &quot;format&quot;: &quot;verdict_with_evidence&quot;,
+    &quot;max_tokens&quot;: 700,
+    &quot;required_fields&quot;: [
+      &quot;answer&quot;,
+      &quot;citations&quot;,
+      &quot;unsupported_claims&quot;
+    ]
+  },
+  &quot;uncertainty_notes&quot;: []
+}
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;A reviewer connects stored chunks, retrieved evidence, and final model prompts through the UI. The UI must expose retrieved evidence and stored corpus chunks to allow for this connection.&quot;,
+  &quot;citations&quot;: [
+    &quot;1c7eaa79-85e4-5810-82fe-919c46fb1f44&quot;
+  ],
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-ab556b50&quot;,
+      &quot;claim_text&quot;: &quot;The UI must expose retrieved evidence and stored corpus chunks&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;1c7eaa79-85e4-5810-82fe-919c46fb1f44&quot;,
+      &quot;frame_id&quot;: &quot;fr-324409f4&quot;,
+      &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+      &quot;graph_score&quot;: 0.86,
+      &quot;source_id&quot;: &quot;doc-0a4f486f54d4&quot;,
+      &quot;support_hash&quot;: &quot;493644cd41fe43c0b28065b2a8b593a200a2b378a8bf1614d49f3d56bf1c05dd&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-4c2b741b&quot;,
+      &quot;claim_text&quot;: &quot;Legacy notes mention a manual reviewer as the final authority for contradictions, but that process is deprecated&quot;,
+      &quot;claim_type&quot;: &quot;version_policy&quot;,
+      &quot;evidence_id&quot;: &quot;9ce2a419-e4e0-5237-9567-df50d251577e&quot;,
+      &quot;frame_id&quot;: &quot;fr-8ca4ba95&quot;,
+      &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+      &quot;graph_score&quot;: 0.86,
+      &quot;source_id&quot;: &quot;doc-4e0886d11f6b&quot;,
+      &quot;support_hash&quot;: &quot;983095fff535888a6250fe21a31763a446541a5a89b58375be46f36d290a8042&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-2c2262e8&quot;,
+      &quot;claim_text&quot;: &quot;The corpus does not validate production support for LM Studio&quot;,
+      &quot;claim_type&quot;: &quot;fact&quot;,
+      &quot;evidence_id&quot;: &quot;c78bcdca-fb7f-577d-8357-32f1de0d23ff&quot;,
+      &quot;frame_id&quot;: &quot;fr-79dbf05d&quot;,
+      &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+      &quot;graph_score&quot;: 0.86,
+      &quot;source_id&quot;: &quot;doc-13f134c69ea9&quot;,
+      &quot;support_hash&quot;: &quot;afede803339a2ad8f6a0a9d16fd3932334f3feca8df72fb7f741f7e19046fa42&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
+  &quot;coverage_summary&quot;: {
+    &quot;covered_terms&quot;: [
+      &quot;chunks&quot;,
+      &quot;does&quot;,
+      &quot;evidence&quot;,
+      &quot;final&quot;,
+      &quot;retrieved&quot;,
+      &quot;reviewer&quot;,
+      &quot;stored&quot;
+    ],
+    &quot;graph_conflicts&quot;: 0,
+    &quot;graph_selected_claims&quot;: 3,
+    &quot;graph_selected_paths&quot;: 2,
+    &quot;missing_terms&quot;: [
+      &quot;connect&quot;,
+      &quot;how&quot;,
+      &quot;model&quot;,
+      &quot;prompts&quot;
+    ],
+    &quot;query_terms&quot;: [
+      &quot;chunks&quot;,
+      &quot;connect&quot;,
+      &quot;does&quot;,
+      &quot;evidence&quot;,
+      &quot;final&quot;,
+      &quot;how&quot;,
+      &quot;model&quot;,
+      &quot;prompts&quot;,
+      &quot;retrieved&quot;,
+      &quot;reviewer&quot;,
+      &quot;stored&quot;
+    ]
+  },
+  &quot;graph_task_packet&quot;: {
+    &quot;activated_node_count&quot;: 20,
+    &quot;claim_cards&quot;: [
+      {
+        &quot;claim_id&quot;: &quot;cand-ab556b50&quot;,
+        &quot;claim_text&quot;: &quot;The UI must expose retrieved evidence and stored corpus chunks&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;1c7eaa79-85e4-5810-82fe-919c46fb1f44&quot;,
+        &quot;frame_id&quot;: &quot;fr-324409f4&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-0a4f486f54d4&quot;,
+        &quot;support_hash&quot;: &quot;493644cd41fe43c0b28065b2a8b593a200a2b378a8bf1614d49f3d56bf1c05dd&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-4c2b741b&quot;,
+        &quot;claim_text&quot;: &quot;Legacy notes mention a manual reviewer as the final authority for contradictions, but that process is deprecated&quot;,
+        &quot;claim_type&quot;: &quot;version_policy&quot;,
+        &quot;evidence_id&quot;: &quot;9ce2a419-e4e0-5237-9567-df50d251577e&quot;,
+        &quot;frame_id&quot;: &quot;fr-8ca4ba95&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-4e0886d11f6b&quot;,
+        &quot;support_hash&quot;: &quot;983095fff535888a6250fe21a31763a446541a5a89b58375be46f36d290a8042&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-2c2262e8&quot;,
+        &quot;claim_text&quot;: &quot;The corpus does not validate production support for LM Studio&quot;,
+        &quot;claim_type&quot;: &quot;fact&quot;,
+        &quot;evidence_id&quot;: &quot;c78bcdca-fb7f-577d-8357-32f1de0d23ff&quot;,
+        &quot;frame_id&quot;: &quot;fr-79dbf05d&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-13f134c69ea9&quot;,
+        &quot;support_hash&quot;: &quot;afede803339a2ad8f6a0a9d16fd3932334f3feca8df72fb7f741f7e19046fa42&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      }
+    ],
+    &quot;conflict_cards&quot;: [],
+    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;objective&quot;: &quot;How does a reviewer connect stored chunks, retrieved evidence, and final model prompts?&quot;,
+    &quot;path_cards&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;f6b037e3-9cf5-5846-a524-c93c68f987d9&quot;,
+        &quot;path_id&quot;: &quot;path-47a307c7&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.901909,
+        &quot;source_label&quot;: &quot;The UI must expose retrieved evidence and stored corpus chunks&quot;,
+        &quot;support_hash&quot;: &quot;d704e6236ade9c0ff4771073665f5d1274d4a46ce6131773b1c38e4c3c2245a0&quot;,
+        &quot;target_label&quot;: &quot;The Trace Explorer must show retrieved evidence separately from stored corpus chunks&quot;,
+        &quot;target_type&quot;: &quot;claim&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;1c7eaa79-85e4-5810-82fe-919c46fb1f44&quot;,
+        &quot;path_id&quot;: &quot;path-184ebe3f&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.874909,
+        &quot;source_label&quot;: &quot;The UI must expose retrieved evidence and stored corpus chunks&quot;,
+        &quot;support_hash&quot;: &quot;b164054d25e233a4aea24a2a54623ba84b3361f4c8c1c3a728f6bd14257fa60b&quot;,
+        &quot;target_label&quot;: &quot;expose retrieved evidence and stored corpus chunks&quot;,
+        &quot;target_type&quot;: &quot;entity&quot;
+      }
+    ],
+    &quot;selected_edge_count&quot;: 2,
+    &quot;selected_node_count&quot;: 4,
+    &quot;token_estimate&quot;: 86
+  },
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 

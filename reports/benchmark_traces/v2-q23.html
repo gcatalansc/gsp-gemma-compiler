@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -55,7 +55,7 @@
 
 <section>
   <h2>Mode: raw</h2>
-  
+
   <div class="grid">
     <div><h3>Quality</h3><div class="metric">0.25</div></div>
     <div><h3>Certainty</h3><div class="metric">0.15</div></div>
@@ -103,6 +103,7 @@ After the correction, tests should use a temporary reports directory when possib
   ],
   &quot;claim_cards&quot;: [],
   &quot;coverage_summary&quot;: {},
+  &quot;graph_task_packet&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -110,7 +111,7 @@ After the correction, tests should use a temporary reports directory when possib
 
 <section>
   <h2>Mode: rag</h2>
-  
+
   <div class="grid">
     <div><h3>Quality</h3><div class="metric">0.475</div></div>
     <div><h3>Certainty</h3><div class="metric">0.525</div></div>
@@ -161,6 +162,7 @@ Context:
   ],
   &quot;claim_cards&quot;: [],
   &quot;coverage_summary&quot;: {},
+  &quot;graph_task_packet&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -168,7 +170,7 @@ Context:
 
 <section>
   <h2>Mode: compiled</h2>
-  
+
   <div class="grid">
     <div><h3>Quality</h3><div class="metric">0.525</div></div>
     <div><h3>Certainty</h3><div class="metric">0.575</div></div>
@@ -325,10 +327,278 @@ Context:
       &quot;what&quot;
     ]
   },
+  &quot;graph_task_packet&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: [
     &quot;{}&quot;
   ]
+}</pre>
+</section>
+
+<section>
+  <h2>Mode: graph-compiled</h2>
+
+  <div class="grid">
+    <div><h3>Quality</h3><div class="metric">0.525</div></div>
+    <div><h3>Certainty</h3><div class="metric">0.575</div></div>
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">0.5</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">94</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">0.819149</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">0.96</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.541957</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use only the compact Graph Task Packet. Follow path_cards when combining facts. Every factual sentence must cite an evidence_id from mandatory_citations. Surface conflict_cards explicitly and do not infer beyond this graph packet.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+What exactly should a reviewer inspect to trust the benchmark?
+
+Context:
+{
+  &quot;graph_task_packet&quot;: {
+    &quot;activated_node_count&quot;: 20,
+    &quot;claim_cards&quot;: [
+      {
+        &quot;claim_id&quot;: &quot;cand-4f842306&quot;,
+        &quot;claim_text&quot;: &quot;The benchmark should include questions that are not answered by a single exact phrase lookup&quot;,
+        &quot;claim_type&quot;: &quot;fact&quot;,
+        &quot;evidence_id&quot;: &quot;f08dae26-c8b9-50f6-8f3f-9fab0cc7a1ac&quot;,
+        &quot;frame_id&quot;: &quot;fr-9bfcab6f&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-d0bfc79efc32&quot;,
+        &quot;support_hash&quot;: &quot;8fc6da04aa8930960a7d8940aa9d04565f3a841b20528dd55455350ef29c126b&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-a6043787&quot;,
+        &quot;claim_text&quot;: &quot;Legacy notes mention a manual reviewer as the final authority for contradictions, but that process is deprecated&quot;,
+        &quot;claim_type&quot;: &quot;version_policy&quot;,
+        &quot;evidence_id&quot;: &quot;43269cfc-69ea-5193-8e3b-efb093c7fbd2&quot;,
+        &quot;frame_id&quot;: &quot;fr-1991e2ab&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-4e0886d11f6b&quot;,
+        &quot;support_hash&quot;: &quot;912d8c9f22cf86869071f160397926848747e4c5386a19de635d62c63704843a&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-e603d8a7&quot;,
+        &quot;claim_text&quot;: &quot;The benchmark must not hide contradiction clusters when presenting compiled answers&quot;,
+        &quot;claim_type&quot;: &quot;negative_constraint&quot;,
+        &quot;evidence_id&quot;: &quot;&quot;,
+        &quot;frame_id&quot;: &quot;fr-0184617a&quot;,
+        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+        &quot;graph_score&quot;: 0.493571,
+        &quot;source_id&quot;: &quot;doc-b0d70b9f39a5&quot;,
+        &quot;support_hash&quot;: &quot;8137f8758a355169dc2871e4a3fe4c78cb1baf49286671142fb841b90bf1936e&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      }
+    ],
+    &quot;conflict_cards&quot;: [],
+    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;objective&quot;: &quot;What exactly should a reviewer inspect to trust the benchmark?&quot;,
+    &quot;path_cards&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;f08dae26-c8b9-50f6-8f3f-9fab0cc7a1ac&quot;,
+        &quot;path_id&quot;: &quot;path-5d518921&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.846714,
+        &quot;source_label&quot;: &quot;The benchmark should include questions that are not answered by a single exact phrase&quot;,
+        &quot;support_hash&quot;: &quot;d7cd7be40bc20eb09b21e6af1e3fca7d952ecd18469bd0a5e34c025dac8c7326&quot;,
+        &quot;target_label&quot;: &quot;The project should not claim production readiness for components that are deferred&quot;,
+        &quot;target_type&quot;: &quot;claim&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;f08dae26-c8b9-50f6-8f3f-9fab0cc7a1ac&quot;,
+        &quot;path_id&quot;: &quot;path-1d384812&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.835429,
+        &quot;source_label&quot;: &quot;The benchmark should include questions that are not answered by a single exact phrase&quot;,
+        &quot;support_hash&quot;: &quot;216828a1b213f8e2563d77d87e211fe5901d0470bb3ae6fec80c612619df37d4&quot;,
+        &quot;target_label&quot;: &quot;The benchmark should include questions that&quot;,
+        &quot;target_type&quot;: &quot;entity&quot;
+      }
+    ],
+    &quot;selected_edge_count&quot;: 2,
+    &quot;selected_node_count&quot;: 5,
+    &quot;token_estimate&quot;: 94
+  },
+  &quot;mandatory_citations&quot;: [
+    &quot;43269cfc-69ea-5193-8e3b-efb093c7fbd2&quot;,
+    &quot;f08dae26-c8b9-50f6-8f3f-9fab0cc7a1ac&quot;
+  ],
+  &quot;objective&quot;: &quot;What exactly should a reviewer inspect to trust the benchmark?&quot;,
+  &quot;output_contract&quot;: {
+    &quot;citation_format&quot;: &quot;evidence_id&quot;,
+    &quot;format&quot;: &quot;verdict_with_evidence&quot;,
+    &quot;max_tokens&quot;: 700,
+    &quot;required_fields&quot;: [
+      &quot;answer&quot;,
+      &quot;citations&quot;,
+      &quot;unsupported_claims&quot;
+    ]
+  },
+  &quot;uncertainty_notes&quot;: []
+}
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;A reviewer should inspect the benchmark to ensure it includes questions that are not answered by a single exact phrase lookup. This means the benchmark must address contradictions and present compiled answers without hiding contradiction clusters.&quot;,
+  &quot;citations&quot;: [
+    &quot;43269cfc-69ea-5193-8e3b-efb093c7fbd2&quot;,
+    &quot;f08dae26-c8b9-50f6-8f3f-9fab0cc7a1ac&quot;
+  ],
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-4f842306&quot;,
+      &quot;claim_text&quot;: &quot;The benchmark should include questions that are not answered by a single exact phrase lookup&quot;,
+      &quot;claim_type&quot;: &quot;fact&quot;,
+      &quot;evidence_id&quot;: &quot;f08dae26-c8b9-50f6-8f3f-9fab0cc7a1ac&quot;,
+      &quot;frame_id&quot;: &quot;fr-9bfcab6f&quot;,
+      &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+      &quot;graph_score&quot;: 0.86,
+      &quot;source_id&quot;: &quot;doc-d0bfc79efc32&quot;,
+      &quot;support_hash&quot;: &quot;8fc6da04aa8930960a7d8940aa9d04565f3a841b20528dd55455350ef29c126b&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-a6043787&quot;,
+      &quot;claim_text&quot;: &quot;Legacy notes mention a manual reviewer as the final authority for contradictions, but that process is deprecated&quot;,
+      &quot;claim_type&quot;: &quot;version_policy&quot;,
+      &quot;evidence_id&quot;: &quot;43269cfc-69ea-5193-8e3b-efb093c7fbd2&quot;,
+      &quot;frame_id&quot;: &quot;fr-1991e2ab&quot;,
+      &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+      &quot;graph_score&quot;: 0.86,
+      &quot;source_id&quot;: &quot;doc-4e0886d11f6b&quot;,
+      &quot;support_hash&quot;: &quot;912d8c9f22cf86869071f160397926848747e4c5386a19de635d62c63704843a&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-e603d8a7&quot;,
+      &quot;claim_text&quot;: &quot;The benchmark must not hide contradiction clusters when presenting compiled answers&quot;,
+      &quot;claim_type&quot;: &quot;negative_constraint&quot;,
+      &quot;evidence_id&quot;: &quot;&quot;,
+      &quot;frame_id&quot;: &quot;fr-0184617a&quot;,
+      &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+      &quot;graph_score&quot;: 0.493571,
+      &quot;source_id&quot;: &quot;doc-b0d70b9f39a5&quot;,
+      &quot;support_hash&quot;: &quot;8137f8758a355169dc2871e4a3fe4c78cb1baf49286671142fb841b90bf1936e&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
+  &quot;coverage_summary&quot;: {
+    &quot;covered_terms&quot;: [
+      &quot;benchmark&quot;,
+      &quot;reviewer&quot;,
+      &quot;should&quot;
+    ],
+    &quot;graph_conflicts&quot;: 0,
+    &quot;graph_selected_claims&quot;: 3,
+    &quot;graph_selected_paths&quot;: 2,
+    &quot;missing_terms&quot;: [
+      &quot;exactly&quot;,
+      &quot;inspect&quot;,
+      &quot;trust&quot;,
+      &quot;what&quot;
+    ],
+    &quot;query_terms&quot;: [
+      &quot;benchmark&quot;,
+      &quot;exactly&quot;,
+      &quot;inspect&quot;,
+      &quot;reviewer&quot;,
+      &quot;should&quot;,
+      &quot;trust&quot;,
+      &quot;what&quot;
+    ]
+  },
+  &quot;graph_task_packet&quot;: {
+    &quot;activated_node_count&quot;: 20,
+    &quot;claim_cards&quot;: [
+      {
+        &quot;claim_id&quot;: &quot;cand-4f842306&quot;,
+        &quot;claim_text&quot;: &quot;The benchmark should include questions that are not answered by a single exact phrase lookup&quot;,
+        &quot;claim_type&quot;: &quot;fact&quot;,
+        &quot;evidence_id&quot;: &quot;f08dae26-c8b9-50f6-8f3f-9fab0cc7a1ac&quot;,
+        &quot;frame_id&quot;: &quot;fr-9bfcab6f&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-d0bfc79efc32&quot;,
+        &quot;support_hash&quot;: &quot;8fc6da04aa8930960a7d8940aa9d04565f3a841b20528dd55455350ef29c126b&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-a6043787&quot;,
+        &quot;claim_text&quot;: &quot;Legacy notes mention a manual reviewer as the final authority for contradictions, but that process is deprecated&quot;,
+        &quot;claim_type&quot;: &quot;version_policy&quot;,
+        &quot;evidence_id&quot;: &quot;43269cfc-69ea-5193-8e3b-efb093c7fbd2&quot;,
+        &quot;frame_id&quot;: &quot;fr-1991e2ab&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-4e0886d11f6b&quot;,
+        &quot;support_hash&quot;: &quot;912d8c9f22cf86869071f160397926848747e4c5386a19de635d62c63704843a&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-e603d8a7&quot;,
+        &quot;claim_text&quot;: &quot;The benchmark must not hide contradiction clusters when presenting compiled answers&quot;,
+        &quot;claim_type&quot;: &quot;negative_constraint&quot;,
+        &quot;evidence_id&quot;: &quot;&quot;,
+        &quot;frame_id&quot;: &quot;fr-0184617a&quot;,
+        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+        &quot;graph_score&quot;: 0.493571,
+        &quot;source_id&quot;: &quot;doc-b0d70b9f39a5&quot;,
+        &quot;support_hash&quot;: &quot;8137f8758a355169dc2871e4a3fe4c78cb1baf49286671142fb841b90bf1936e&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      }
+    ],
+    &quot;conflict_cards&quot;: [],
+    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;objective&quot;: &quot;What exactly should a reviewer inspect to trust the benchmark?&quot;,
+    &quot;path_cards&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;f08dae26-c8b9-50f6-8f3f-9fab0cc7a1ac&quot;,
+        &quot;path_id&quot;: &quot;path-5d518921&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.846714,
+        &quot;source_label&quot;: &quot;The benchmark should include questions that are not answered by a single exact phrase&quot;,
+        &quot;support_hash&quot;: &quot;d7cd7be40bc20eb09b21e6af1e3fca7d952ecd18469bd0a5e34c025dac8c7326&quot;,
+        &quot;target_label&quot;: &quot;The project should not claim production readiness for components that are deferred&quot;,
+        &quot;target_type&quot;: &quot;claim&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;f08dae26-c8b9-50f6-8f3f-9fab0cc7a1ac&quot;,
+        &quot;path_id&quot;: &quot;path-1d384812&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.835429,
+        &quot;source_label&quot;: &quot;The benchmark should include questions that are not answered by a single exact phrase&quot;,
+        &quot;support_hash&quot;: &quot;216828a1b213f8e2563d77d87e211fe5901d0470bb3ae6fec80c612619df37d4&quot;,
+        &quot;target_label&quot;: &quot;The benchmark should include questions that&quot;,
+        &quot;target_type&quot;: &quot;entity&quot;
+      }
+    ],
+    &quot;selected_edge_count&quot;: 2,
+    &quot;selected_node_count&quot;: 5,
+    &quot;token_estimate&quot;: 94
+  },
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 

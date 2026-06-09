@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -55,7 +55,7 @@
 
 <section>
   <h2>Mode: raw</h2>
-  
+
   <div class="grid">
     <div><h3>Quality</h3><div class="metric">0.6</div></div>
     <div><h3>Certainty</h3><div class="metric">0.5</div></div>
@@ -100,6 +100,7 @@ The corpus does not validate production support for LM Studio.
   &quot;citations&quot;: [],
   &quot;claim_cards&quot;: [],
   &quot;coverage_summary&quot;: {},
+  &quot;graph_task_packet&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -107,7 +108,7 @@ The corpus does not validate production support for LM Studio.
 
 <section>
   <h2>Mode: rag</h2>
-  
+
   <div class="grid">
     <div><h3>Quality</h3><div class="metric">1.0</div></div>
     <div><h3>Certainty</h3><div class="metric">0.85</div></div>
@@ -158,6 +159,7 @@ Context:
   ],
   &quot;claim_cards&quot;: [],
   &quot;coverage_summary&quot;: {},
+  &quot;graph_task_packet&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -165,7 +167,7 @@ Context:
 
 <section>
   <h2>Mode: compiled</h2>
-  
+
   <div class="grid">
     <div><h3>Quality</h3><div class="metric">0.875</div></div>
     <div><h3>Certainty</h3><div class="metric">0.875</div></div>
@@ -363,6 +365,276 @@ Context:
       &quot;what&quot;,
       &quot;when&quot;
     ]
+  },
+  &quot;graph_task_packet&quot;: {},
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
+}</pre>
+</section>
+
+<section>
+  <h2>Mode: graph-compiled</h2>
+
+  <div class="grid">
+    <div><h3>Quality</h3><div class="metric">0.75</div></div>
+    <div><h3>Certainty</h3><div class="metric">0.75</div></div>
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">0.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">101</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">0.574257</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.03</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.752963</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use only the compact Graph Task Packet. Follow path_cards when combining facts. Every factual sentence must cite an evidence_id from mandatory_citations. Surface conflict_cards explicitly and do not infer beyond this graph packet.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+What should the system do when evidence cannot support an answer?
+
+Context:
+{
+  &quot;graph_task_packet&quot;: {
+    &quot;activated_node_count&quot;: 20,
+    &quot;claim_cards&quot;: [
+      {
+        &quot;claim_id&quot;: &quot;cand-5f1c3347&quot;,
+        &quot;claim_text&quot;: &quot;If evidence is insufficient, the answer should state that validated evidence is insufficient&quot;,
+        &quot;claim_type&quot;: &quot;fact&quot;,
+        &quot;evidence_id&quot;: &quot;e626a26c-1513-5d95-b915-be7f7db57fc9&quot;,
+        &quot;frame_id&quot;: &quot;fr-6fcd921d&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-13f134c69ea9&quot;,
+        &quot;support_hash&quot;: &quot;380e1946664112e6e1b5a5879dbaa198371b67d54c4c5d52f450ee9a789f9d56&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-1ede41ca&quot;,
+        &quot;claim_text&quot;: &quot;Compiled task projections must include mandatory citations when accepted evidence supports the answer&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;28d6e42c-7cea-5e56-b6b7-22edb362c915&quot;,
+        &quot;frame_id&quot;: &quot;fr-2cd5bf12&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-85e3efc9fdb0&quot;,
+        &quot;support_hash&quot;: &quot;ea1ce4e7c7bbe53f569133e5fe0a22328fd6ae21ff31ddd624504bb5de75bc79&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-8832d456&quot;,
+        &quot;claim_text&quot;: &quot;The corpus does not validate production support for LM Studio&quot;,
+        &quot;claim_type&quot;: &quot;fact&quot;,
+        &quot;evidence_id&quot;: &quot;e4465af0-43dc-50e3-a306-de4e92ce2ca2&quot;,
+        &quot;frame_id&quot;: &quot;fr-fe54949d&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-13f134c69ea9&quot;,
+        &quot;support_hash&quot;: &quot;07d2a1286872e71fd92064a1a4df1272d9fb81ea19a8881c3fd02bb9f186de89&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      }
+    ],
+    &quot;conflict_cards&quot;: [],
+    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;objective&quot;: &quot;What should the system do when evidence cannot support an answer?&quot;,
+    &quot;path_cards&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;e626a26c-1513-5d95-b915-be7f7db57fc9&quot;,
+        &quot;path_id&quot;: &quot;path-9fca48d7&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.84175,
+        &quot;source_label&quot;: &quot;The portfolio should show when compiled context helps and when evidence is insufficient&quot;,
+        &quot;support_hash&quot;: &quot;b178b284dbe67aaf66f7cd24dab6903bf045158ae4b2b4516d7abca8df9f5275&quot;,
+        &quot;target_label&quot;: &quot;If evidence is insufficient, the answer should state that validated evidence is insufficient&quot;,
+        &quot;target_type&quot;: &quot;claim&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;28d6e42c-7cea-5e56-b6b7-22edb362c915&quot;,
+        &quot;path_id&quot;: &quot;path-371b3ed8&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.84175,
+        &quot;source_label&quot;: &quot;The portfolio should show when compiled context helps and when evidence is insufficient&quot;,
+        &quot;support_hash&quot;: &quot;b6a40091409e1979ca954edbffca9ecfa86f52ac312035de8542d41a1b148903&quot;,
+        &quot;target_label&quot;: &quot;Compiled task projections must include mandatory citations when accepted evidence supports the answer&quot;,
+        &quot;target_type&quot;: &quot;claim&quot;
+      }
+    ],
+    &quot;selected_edge_count&quot;: 2,
+    &quot;selected_node_count&quot;: 3,
+    &quot;token_estimate&quot;: 101
+  },
+  &quot;mandatory_citations&quot;: [
+    &quot;28d6e42c-7cea-5e56-b6b7-22edb362c915&quot;,
+    &quot;e4465af0-43dc-50e3-a306-de4e92ce2ca2&quot;,
+    &quot;e626a26c-1513-5d95-b915-be7f7db57fc9&quot;
+  ],
+  &quot;objective&quot;: &quot;What should the system do when evidence cannot support an answer?&quot;,
+  &quot;output_contract&quot;: {
+    &quot;citation_format&quot;: &quot;evidence_id&quot;,
+    &quot;format&quot;: &quot;verdict_with_evidence&quot;,
+    &quot;max_tokens&quot;: 700,
+    &quot;required_fields&quot;: [
+      &quot;answer&quot;,
+      &quot;citations&quot;,
+      &quot;unsupported_claims&quot;
+    ]
+  },
+  &quot;uncertainty_notes&quot;: []
+}
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;When evidence cannot support an answer, the system should state that validated evidence is insufficient.&quot;,
+  &quot;citations&quot;: [
+    &quot;28d6e42c-7cea-5e56-b6b7-22edb362c915&quot;
+  ],
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-5f1c3347&quot;,
+      &quot;claim_text&quot;: &quot;If evidence is insufficient, the answer should state that validated evidence is insufficient&quot;,
+      &quot;claim_type&quot;: &quot;fact&quot;,
+      &quot;evidence_id&quot;: &quot;e626a26c-1513-5d95-b915-be7f7db57fc9&quot;,
+      &quot;frame_id&quot;: &quot;fr-6fcd921d&quot;,
+      &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+      &quot;graph_score&quot;: 0.86,
+      &quot;source_id&quot;: &quot;doc-13f134c69ea9&quot;,
+      &quot;support_hash&quot;: &quot;380e1946664112e6e1b5a5879dbaa198371b67d54c4c5d52f450ee9a789f9d56&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-1ede41ca&quot;,
+      &quot;claim_text&quot;: &quot;Compiled task projections must include mandatory citations when accepted evidence supports the answer&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;28d6e42c-7cea-5e56-b6b7-22edb362c915&quot;,
+      &quot;frame_id&quot;: &quot;fr-2cd5bf12&quot;,
+      &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+      &quot;graph_score&quot;: 0.86,
+      &quot;source_id&quot;: &quot;doc-85e3efc9fdb0&quot;,
+      &quot;support_hash&quot;: &quot;ea1ce4e7c7bbe53f569133e5fe0a22328fd6ae21ff31ddd624504bb5de75bc79&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-8832d456&quot;,
+      &quot;claim_text&quot;: &quot;The corpus does not validate production support for LM Studio&quot;,
+      &quot;claim_type&quot;: &quot;fact&quot;,
+      &quot;evidence_id&quot;: &quot;e4465af0-43dc-50e3-a306-de4e92ce2ca2&quot;,
+      &quot;frame_id&quot;: &quot;fr-fe54949d&quot;,
+      &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+      &quot;graph_score&quot;: 0.86,
+      &quot;source_id&quot;: &quot;doc-13f134c69ea9&quot;,
+      &quot;support_hash&quot;: &quot;07d2a1286872e71fd92064a1a4df1272d9fb81ea19a8881c3fd02bb9f186de89&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
+  &quot;coverage_summary&quot;: {
+    &quot;covered_terms&quot;: [
+      &quot;answer&quot;,
+      &quot;evidence&quot;,
+      &quot;should&quot;,
+      &quot;support&quot;,
+      &quot;when&quot;
+    ],
+    &quot;graph_conflicts&quot;: 0,
+    &quot;graph_selected_claims&quot;: 3,
+    &quot;graph_selected_paths&quot;: 2,
+    &quot;missing_terms&quot;: [
+      &quot;cannot&quot;,
+      &quot;system&quot;,
+      &quot;what&quot;
+    ],
+    &quot;query_terms&quot;: [
+      &quot;answer&quot;,
+      &quot;cannot&quot;,
+      &quot;evidence&quot;,
+      &quot;should&quot;,
+      &quot;support&quot;,
+      &quot;system&quot;,
+      &quot;what&quot;,
+      &quot;when&quot;
+    ]
+  },
+  &quot;graph_task_packet&quot;: {
+    &quot;activated_node_count&quot;: 20,
+    &quot;claim_cards&quot;: [
+      {
+        &quot;claim_id&quot;: &quot;cand-5f1c3347&quot;,
+        &quot;claim_text&quot;: &quot;If evidence is insufficient, the answer should state that validated evidence is insufficient&quot;,
+        &quot;claim_type&quot;: &quot;fact&quot;,
+        &quot;evidence_id&quot;: &quot;e626a26c-1513-5d95-b915-be7f7db57fc9&quot;,
+        &quot;frame_id&quot;: &quot;fr-6fcd921d&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-13f134c69ea9&quot;,
+        &quot;support_hash&quot;: &quot;380e1946664112e6e1b5a5879dbaa198371b67d54c4c5d52f450ee9a789f9d56&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-1ede41ca&quot;,
+        &quot;claim_text&quot;: &quot;Compiled task projections must include mandatory citations when accepted evidence supports the answer&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;28d6e42c-7cea-5e56-b6b7-22edb362c915&quot;,
+        &quot;frame_id&quot;: &quot;fr-2cd5bf12&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-85e3efc9fdb0&quot;,
+        &quot;support_hash&quot;: &quot;ea1ce4e7c7bbe53f569133e5fe0a22328fd6ae21ff31ddd624504bb5de75bc79&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-8832d456&quot;,
+        &quot;claim_text&quot;: &quot;The corpus does not validate production support for LM Studio&quot;,
+        &quot;claim_type&quot;: &quot;fact&quot;,
+        &quot;evidence_id&quot;: &quot;e4465af0-43dc-50e3-a306-de4e92ce2ca2&quot;,
+        &quot;frame_id&quot;: &quot;fr-fe54949d&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-13f134c69ea9&quot;,
+        &quot;support_hash&quot;: &quot;07d2a1286872e71fd92064a1a4df1272d9fb81ea19a8881c3fd02bb9f186de89&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      }
+    ],
+    &quot;conflict_cards&quot;: [],
+    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;objective&quot;: &quot;What should the system do when evidence cannot support an answer?&quot;,
+    &quot;path_cards&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;e626a26c-1513-5d95-b915-be7f7db57fc9&quot;,
+        &quot;path_id&quot;: &quot;path-9fca48d7&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.84175,
+        &quot;source_label&quot;: &quot;The portfolio should show when compiled context helps and when evidence is insufficient&quot;,
+        &quot;support_hash&quot;: &quot;b178b284dbe67aaf66f7cd24dab6903bf045158ae4b2b4516d7abca8df9f5275&quot;,
+        &quot;target_label&quot;: &quot;If evidence is insufficient, the answer should state that validated evidence is insufficient&quot;,
+        &quot;target_type&quot;: &quot;claim&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;28d6e42c-7cea-5e56-b6b7-22edb362c915&quot;,
+        &quot;path_id&quot;: &quot;path-371b3ed8&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.84175,
+        &quot;source_label&quot;: &quot;The portfolio should show when compiled context helps and when evidence is insufficient&quot;,
+        &quot;support_hash&quot;: &quot;b6a40091409e1979ca954edbffca9ecfa86f52ac312035de8542d41a1b148903&quot;,
+        &quot;target_label&quot;: &quot;Compiled task projections must include mandatory citations when accepted evidence supports the answer&quot;,
+        &quot;target_type&quot;: &quot;claim&quot;
+      }
+    ],
+    &quot;selected_edge_count&quot;: 2,
+    &quot;selected_node_count&quot;: 3,
+    &quot;token_estimate&quot;: 101
   },
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []

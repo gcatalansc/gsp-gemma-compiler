@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -55,7 +55,7 @@
 
 <section>
   <h2>Mode: raw</h2>
-  
+
   <div class="grid">
     <div><h3>Quality</h3><div class="metric">0.2</div></div>
     <div><h3>Certainty</h3><div class="metric">0.15</div></div>
@@ -100,6 +100,7 @@ Contract validation must pass before any benchmark report is accepted for public
   &quot;citations&quot;: [],
   &quot;claim_cards&quot;: [],
   &quot;coverage_summary&quot;: {},
+  &quot;graph_task_packet&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -107,7 +108,7 @@ Contract validation must pass before any benchmark report is accepted for public
 
 <section>
   <h2>Mode: rag</h2>
-  
+
   <div class="grid">
     <div><h3>Quality</h3><div class="metric">0.475</div></div>
     <div><h3>Certainty</h3><div class="metric">0.525</div></div>
@@ -158,6 +159,7 @@ Context:
   ],
   &quot;claim_cards&quot;: [],
   &quot;coverage_summary&quot;: {},
+  &quot;graph_task_packet&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -165,7 +167,7 @@ Context:
 
 <section>
   <h2>Mode: compiled</h2>
-  
+
   <div class="grid">
     <div><h3>Quality</h3><div class="metric">0.875</div></div>
     <div><h3>Certainty</h3><div class="metric">0.875</div></div>
@@ -298,6 +300,271 @@ Context:
       &quot;opposite&quot;,
       &quot;should&quot;
     ]
+  },
+  &quot;graph_task_packet&quot;: {},
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
+}</pre>
+</section>
+
+<section>
+  <h2>Mode: graph-compiled</h2>
+
+  <div class="grid">
+    <div><h3>Quality</h3><div class="metric">0.875</div></div>
+    <div><h3>Certainty</h3><div class="metric">0.875</div></div>
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">0.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">97</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">0.628866</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">0.99</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.756693</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use only the compact Graph Task Packet. Follow path_cards when combining facts. Every factual sentence must cite an evidence_id from mandatory_citations. Surface conflict_cards explicitly and do not infer beyond this graph packet.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+How should opposite accepted frames be handled?
+
+Context:
+{
+  &quot;graph_task_packet&quot;: {
+    &quot;activated_node_count&quot;: 20,
+    &quot;claim_cards&quot;: [
+      {
+        &quot;claim_id&quot;: &quot;cand-806997d9&quot;,
+        &quot;claim_text&quot;: &quot;If two accepted frames assert opposite policy for the same normalized requirement, validation must surface the conflict&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;713f95ca-2582-5522-8107-099109ec143e&quot;,
+        &quot;frame_id&quot;: &quot;fr-81391e22&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-b0d70b9f39a5&quot;,
+        &quot;support_hash&quot;: &quot;45e1ba4dd93875430c988207c0720f338cb1d089cd870de724dcd4824f38c546&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-9774d904&quot;,
+        &quot;claim_text&quot;: &quot;Canonical compilation must preserve provenance for accepted frames&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;d53b6a5f-e98e-553d-be00-e09a226954ce&quot;,
+        &quot;frame_id&quot;: &quot;fr-17519f4a&quot;,
+        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+        &quot;graph_score&quot;: 0.598333,
+        &quot;source_id&quot;: &quot;doc-85e3efc9fdb0&quot;,
+        &quot;support_hash&quot;: &quot;8e989151f4452cfcd3a8eaaae29fd61118d14ea0f3e916703104160f9e34f1ab&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-c50eea30&quot;,
+        &quot;claim_text&quot;: &quot;The portfolio should show when compiled context helps and when evidence is insufficient&quot;,
+        &quot;claim_type&quot;: &quot;fact&quot;,
+        &quot;evidence_id&quot;: &quot;&quot;,
+        &quot;frame_id&quot;: &quot;fr-12038883&quot;,
+        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+        &quot;graph_score&quot;: 0.506667,
+        &quot;source_id&quot;: &quot;doc-d0bfc79efc32&quot;,
+        &quot;support_hash&quot;: &quot;4c8e31c9a876ed77f9bcab91407dc0982c226ec8a2e51d2cdae517f4386d7761&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      }
+    ],
+    &quot;conflict_cards&quot;: [],
+    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;objective&quot;: &quot;How should opposite accepted frames be handled?&quot;,
+    &quot;path_cards&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;713f95ca-2582-5522-8107-099109ec143e&quot;,
+        &quot;path_id&quot;: &quot;path-e5269d9d&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.909,
+        &quot;source_label&quot;: &quot;If two accepted frames assert opposite policy for the same normalized requirement, validation must&quot;,
+        &quot;support_hash&quot;: &quot;1e4c5b42e03bd4be64de75a34bcfcc1885d01927800145c90b5e23a63d0c0836&quot;,
+        &quot;target_label&quot;: &quot;If two accepted frames assert opposite policy for the same normalized requirement, validation&quot;,
+        &quot;target_type&quot;: &quot;entity&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;d53b6a5f-e98e-553d-be00-e09a226954ce&quot;,
+        &quot;path_id&quot;: &quot;path-4bf656e1&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.831333,
+        &quot;source_label&quot;: &quot;If two accepted frames assert opposite policy for the same normalized requirement, validation must&quot;,
+        &quot;support_hash&quot;: &quot;97104b044dc417444c76adc8e94b0865a92546c1db987c6d44fa2c626912d214&quot;,
+        &quot;target_label&quot;: &quot;Canonical compilation must preserve provenance for accepted frames&quot;,
+        &quot;target_type&quot;: &quot;claim&quot;
+      }
+    ],
+    &quot;selected_edge_count&quot;: 2,
+    &quot;selected_node_count&quot;: 4,
+    &quot;token_estimate&quot;: 97
+  },
+  &quot;mandatory_citations&quot;: [
+    &quot;713f95ca-2582-5522-8107-099109ec143e&quot;,
+    &quot;d53b6a5f-e98e-553d-be00-e09a226954ce&quot;
+  ],
+  &quot;objective&quot;: &quot;How should opposite accepted frames be handled?&quot;,
+  &quot;output_contract&quot;: {
+    &quot;citation_format&quot;: &quot;evidence_id&quot;,
+    &quot;format&quot;: &quot;verdict_with_evidence&quot;,
+    &quot;max_tokens&quot;: 700,
+    &quot;required_fields&quot;: [
+      &quot;answer&quot;,
+      &quot;citations&quot;,
+      &quot;unsupported_claims&quot;
+    ]
+  },
+  &quot;uncertainty_notes&quot;: []
+}
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;Opposite accepted frames should surface conflict. &quot;,
+  &quot;citations&quot;: [
+    &quot;713f95ca-2582-5522-8107-099109ec143e&quot;
+  ],
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-806997d9&quot;,
+      &quot;claim_text&quot;: &quot;If two accepted frames assert opposite policy for the same normalized requirement, validation must surface the conflict&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;713f95ca-2582-5522-8107-099109ec143e&quot;,
+      &quot;frame_id&quot;: &quot;fr-81391e22&quot;,
+      &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+      &quot;graph_score&quot;: 0.86,
+      &quot;source_id&quot;: &quot;doc-b0d70b9f39a5&quot;,
+      &quot;support_hash&quot;: &quot;45e1ba4dd93875430c988207c0720f338cb1d089cd870de724dcd4824f38c546&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-9774d904&quot;,
+      &quot;claim_text&quot;: &quot;Canonical compilation must preserve provenance for accepted frames&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;d53b6a5f-e98e-553d-be00-e09a226954ce&quot;,
+      &quot;frame_id&quot;: &quot;fr-17519f4a&quot;,
+      &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+      &quot;graph_score&quot;: 0.598333,
+      &quot;source_id&quot;: &quot;doc-85e3efc9fdb0&quot;,
+      &quot;support_hash&quot;: &quot;8e989151f4452cfcd3a8eaaae29fd61118d14ea0f3e916703104160f9e34f1ab&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-c50eea30&quot;,
+      &quot;claim_text&quot;: &quot;The portfolio should show when compiled context helps and when evidence is insufficient&quot;,
+      &quot;claim_type&quot;: &quot;fact&quot;,
+      &quot;evidence_id&quot;: &quot;&quot;,
+      &quot;frame_id&quot;: &quot;fr-12038883&quot;,
+      &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+      &quot;graph_score&quot;: 0.506667,
+      &quot;source_id&quot;: &quot;doc-d0bfc79efc32&quot;,
+      &quot;support_hash&quot;: &quot;4c8e31c9a876ed77f9bcab91407dc0982c226ec8a2e51d2cdae517f4386d7761&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
+  &quot;coverage_summary&quot;: {
+    &quot;covered_terms&quot;: [
+      &quot;accepted&quot;,
+      &quot;frames&quot;,
+      &quot;opposite&quot;
+    ],
+    &quot;graph_conflicts&quot;: 0,
+    &quot;graph_selected_claims&quot;: 3,
+    &quot;graph_selected_paths&quot;: 2,
+    &quot;missing_terms&quot;: [
+      &quot;handled&quot;,
+      &quot;how&quot;,
+      &quot;should&quot;
+    ],
+    &quot;query_terms&quot;: [
+      &quot;accepted&quot;,
+      &quot;frames&quot;,
+      &quot;handled&quot;,
+      &quot;how&quot;,
+      &quot;opposite&quot;,
+      &quot;should&quot;
+    ]
+  },
+  &quot;graph_task_packet&quot;: {
+    &quot;activated_node_count&quot;: 20,
+    &quot;claim_cards&quot;: [
+      {
+        &quot;claim_id&quot;: &quot;cand-806997d9&quot;,
+        &quot;claim_text&quot;: &quot;If two accepted frames assert opposite policy for the same normalized requirement, validation must surface the conflict&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;713f95ca-2582-5522-8107-099109ec143e&quot;,
+        &quot;frame_id&quot;: &quot;fr-81391e22&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-b0d70b9f39a5&quot;,
+        &quot;support_hash&quot;: &quot;45e1ba4dd93875430c988207c0720f338cb1d089cd870de724dcd4824f38c546&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-9774d904&quot;,
+        &quot;claim_text&quot;: &quot;Canonical compilation must preserve provenance for accepted frames&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;d53b6a5f-e98e-553d-be00-e09a226954ce&quot;,
+        &quot;frame_id&quot;: &quot;fr-17519f4a&quot;,
+        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+        &quot;graph_score&quot;: 0.598333,
+        &quot;source_id&quot;: &quot;doc-85e3efc9fdb0&quot;,
+        &quot;support_hash&quot;: &quot;8e989151f4452cfcd3a8eaaae29fd61118d14ea0f3e916703104160f9e34f1ab&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-c50eea30&quot;,
+        &quot;claim_text&quot;: &quot;The portfolio should show when compiled context helps and when evidence is insufficient&quot;,
+        &quot;claim_type&quot;: &quot;fact&quot;,
+        &quot;evidence_id&quot;: &quot;&quot;,
+        &quot;frame_id&quot;: &quot;fr-12038883&quot;,
+        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+        &quot;graph_score&quot;: 0.506667,
+        &quot;source_id&quot;: &quot;doc-d0bfc79efc32&quot;,
+        &quot;support_hash&quot;: &quot;4c8e31c9a876ed77f9bcab91407dc0982c226ec8a2e51d2cdae517f4386d7761&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      }
+    ],
+    &quot;conflict_cards&quot;: [],
+    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;objective&quot;: &quot;How should opposite accepted frames be handled?&quot;,
+    &quot;path_cards&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;713f95ca-2582-5522-8107-099109ec143e&quot;,
+        &quot;path_id&quot;: &quot;path-e5269d9d&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.909,
+        &quot;source_label&quot;: &quot;If two accepted frames assert opposite policy for the same normalized requirement, validation must&quot;,
+        &quot;support_hash&quot;: &quot;1e4c5b42e03bd4be64de75a34bcfcc1885d01927800145c90b5e23a63d0c0836&quot;,
+        &quot;target_label&quot;: &quot;If two accepted frames assert opposite policy for the same normalized requirement, validation&quot;,
+        &quot;target_type&quot;: &quot;entity&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;d53b6a5f-e98e-553d-be00-e09a226954ce&quot;,
+        &quot;path_id&quot;: &quot;path-4bf656e1&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.831333,
+        &quot;source_label&quot;: &quot;If two accepted frames assert opposite policy for the same normalized requirement, validation must&quot;,
+        &quot;support_hash&quot;: &quot;97104b044dc417444c76adc8e94b0865a92546c1db987c6d44fa2c626912d214&quot;,
+        &quot;target_label&quot;: &quot;Canonical compilation must preserve provenance for accepted frames&quot;,
+        &quot;target_type&quot;: &quot;claim&quot;
+      }
+    ],
+    &quot;selected_edge_count&quot;: 2,
+    &quot;selected_node_count&quot;: 4,
+    &quot;token_estimate&quot;: 97
   },
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []

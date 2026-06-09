@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -46,18 +46,18 @@
   <main>
 <section>
   <h2>Question</h2>
-  <pre>¿Dónde puedo inspeccionar el prompt enviado al modelo?</pre>
+  <pre>Â¿DÃ³nde puedo inspeccionar el prompt enviado al modelo?</pre>
   <p class="muted">
-    Provider: ollama
-    | Model: gemma2:2b
+    Provider: mock
+    | Model: mock
   </p>
 </section>
 
 <section>
   <h2>Mode: raw</h2>
-  
+
   <div class="grid">
-    <div><h3>Quality</h3><div class="metric">0.25</div></div>
+    <div><h3>Quality</h3><div class="metric">0.2</div></div>
     <div><h3>Certainty</h3><div class="metric">0.15</div></div>
     <div><h3>Citation validity</h3><div class="metric">0.0</div></div>
     <div>
@@ -85,24 +85,22 @@ Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
-¿Dónde puedo inspeccionar el prompt enviado al modelo?
+Â¿DÃ³nde puedo inspeccionar el prompt enviado al modelo?
 
 Context:
 El prompt final enviado al modelo debe ser visible en `reports/model_runs.jsonl`.
 Trace Explorer UI debe mostrar el prompt enviado al modelo.
 Trace Explorer debe mostrar la consulta seleccionada, el resumen de datos almacenados y el prompt enviado al modelo.
 El prompt final del modelo debe indicar al proveedor que use solo el contexto suministrado y las citas.
-El revisor debería poder inspeccionar base de datos, consulta, prompt, respuesta, citas y puntaje de benchmark.
+El revisor deberÃ­a poder inspeccionar base de datos, consulta, prompt, respuesta, citas y puntaje de benchmark.
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;Puedes inspeccionar el prompt enviado al modelo en `reports/model_runs.jsonl` y la Trace Explorer UI mostrar\u00e1 el prompt.&quot;,
-  &quot;citations&quot;: [
-    &quot;reports/model_runs.jsonl&quot;,
-    &quot;Trace Explorer UI&quot;
-  ],
+  &quot;answer&quot;: &quot;Raw context answer placeholder for: \u00bfD\u00f3nde puedo inspeccionar el prompt enviado al modelo?.&quot;,
+  &quot;citations&quot;: [],
   &quot;claim_cards&quot;: [],
   &quot;coverage_summary&quot;: {},
+  &quot;graph_task_packet&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -110,14 +108,14 @@ El revisor debería poder inspeccionar base de datos, consulta, prompt, respuest
 
 <section>
   <h2>Mode: rag</h2>
-  
+
   <div class="grid">
-    <div><h3>Quality</h3><div class="metric">0.875</div></div>
-    <div><h3>Certainty</h3><div class="metric">0.875</div></div>
+    <div><h3>Quality</h3><div class="metric">0.475</div></div>
+    <div><h3>Certainty</h3><div class="metric">0.525</div></div>
     <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
     <div>
       <h3>Unsupported claim rate</h3>
-      <div class="metric">0.0</div>
+      <div class="metric">1.0</div>
     </div>
     <div><h3>Input tokens</h3><div class="metric">73</div></div>
     <div>
@@ -130,7 +128,7 @@ El revisor debería poder inspeccionar base de datos, consulta, prompt, respuest
     </div>
     <div>
       <h3>Small model efficiency</h3>
-      <div class="metric">0.76925</div>
+      <div class="metric">0.31925</div>
     </div>
   </div>
 
@@ -140,18 +138,18 @@ Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
-¿Dónde puedo inspeccionar el prompt enviado al modelo?
+Â¿DÃ³nde puedo inspeccionar el prompt enviado al modelo?
 
 Context:
 [e7adb2c3-0d02-5b77-ab54-bbae7170fccd] El prompt final enviado al modelo debe ser visible en `reports/model_runs.jsonl`.
 [ad3c33ab-2fcb-57f2-9772-cb3d280ede9e] Trace Explorer UI debe mostrar el prompt enviado al modelo.
 [789cba81-10f4-5e7b-bceb-0f24252eea18] Trace Explorer debe mostrar la consulta seleccionada, el resumen de datos almacenados y el prompt enviado al modelo.
 [0a297430-2ca1-5713-9174-4cae39d29cc4] El prompt final del modelo debe indicar al proveedor que use solo el contexto suministrado y las citas.
-[c0e75d99-4fc1-5aac-be49-bfb1feaf0ac9] El revisor debería poder inspeccionar base de datos, consulta, prompt, respuesta, citas y puntaje de benchmark.
+[c0e75d99-4fc1-5aac-be49-bfb1feaf0ac9] El revisor deberÃ­a poder inspeccionar base de datos, consulta, prompt, respuesta, citas y puntaje de benchmark.
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;El prompt final enviado al modelo debe ser visible en `reports/model_runs.jsonl`.&quot;,
+  &quot;answer&quot;: &quot;RAG evidence was retrieved for: \u00bfD\u00f3nde puedo inspeccionar el prompt enviado al modelo?. Citations: e7adb2c3-0d02-5b77-ab54-bbae7170fccd, ad3c33ab-2fcb-57f2-9772-cb3d280ede9e, 789cba81-10f4-5e7b-bceb-0f24252eea18, 0a297430-2ca1-5713-9174-4cae39d29cc4, c0e75d99-4fc1-5aac-be49-bfb1feaf0ac9&quot;,
   &quot;citations&quot;: [
     &quot;e7adb2c3-0d02-5b77-ab54-bbae7170fccd&quot;,
     &quot;ad3c33ab-2fcb-57f2-9772-cb3d280ede9e&quot;,
@@ -161,6 +159,7 @@ Context:
   ],
   &quot;claim_cards&quot;: [],
   &quot;coverage_summary&quot;: {},
+  &quot;graph_task_packet&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -168,7 +167,7 @@ Context:
 
 <section>
   <h2>Mode: compiled</h2>
-  
+
   <div class="grid">
     <div><h3>Quality</h3><div class="metric">0.7</div></div>
     <div><h3>Certainty</h3><div class="metric">0.75</div></div>
@@ -198,7 +197,7 @@ Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
-¿Dónde puedo inspeccionar el prompt enviado al modelo?
+Â¿DÃ³nde puedo inspeccionar el prompt enviado al modelo?
 
 Context:
 {
@@ -269,9 +268,10 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;S\u00ed, el Trace Explorer UI debe mostrar el prompt enviado al modelo.&quot;,
+  &quot;answer&quot;: &quot;Trace Explorer UI debe mostrar el prompt enviado al modelo. Citations: ad3c33ab-2fcb-57f2-9772-cb3d280ede9e, c0e75d99-4fc1-5aac-be49-bfb1feaf0ac9&quot;,
   &quot;citations&quot;: [
-    &quot;ad3c33ab-2fcb-57f2-9772-cb3d280ede9e&quot;
+    &quot;ad3c33ab-2fcb-57f2-9772-cb3d280ede9e&quot;,
+    &quot;c0e75d99-4fc1-5aac-be49-bfb1feaf0ac9&quot;
   ],
   &quot;claim_cards&quot;: [
     {
@@ -325,6 +325,274 @@ Context:
       &quot;prompt&quot;,
       &quot;puedo&quot;
     ]
+  },
+  &quot;graph_task_packet&quot;: {},
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
+}</pre>
+</section>
+
+<section>
+  <h2>Mode: graph-compiled</h2>
+
+  <div class="grid">
+    <div><h3>Quality</h3><div class="metric">0.6</div></div>
+    <div><h3>Certainty</h3><div class="metric">0.75</div></div>
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">0.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">87</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">0.83908</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">0.89</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.669704</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use only the compact Graph Task Packet. Follow path_cards when combining facts. Every factual sentence must cite an evidence_id from mandatory_citations. Surface conflict_cards explicitly and do not infer beyond this graph packet.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+Â¿DÃ³nde puedo inspeccionar el prompt enviado al modelo?
+
+Context:
+{
+  &quot;graph_task_packet&quot;: {
+    &quot;activated_node_count&quot;: 20,
+    &quot;claim_cards&quot;: [
+      {
+        &quot;claim_id&quot;: &quot;cand-2bf8bd48&quot;,
+        &quot;claim_text&quot;: &quot;Trace Explorer UI debe mostrar el prompt enviado al modelo&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;ad3c33ab-2fcb-57f2-9772-cb3d280ede9e&quot;,
+        &quot;frame_id&quot;: &quot;fr-528b5d37&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-0a4f486f54d4&quot;,
+        &quot;support_hash&quot;: &quot;91626a401aed5dcd7fec2e5e72d1af9966b3e6a4440124f56eb82b3b575403da&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-a805d1de&quot;,
+        &quot;claim_text&quot;: &quot;El revisor deber\u00eda poder inspeccionar base de datos, consulta, prompt, respuesta, citas y puntaje de benchmark&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;c0e75d99-4fc1-5aac-be49-bfb1feaf0ac9&quot;,
+        &quot;frame_id&quot;: &quot;fr-723d003b&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-4d90d78fa392&quot;,
+        &quot;support_hash&quot;: &quot;39314be45a641258ed2cd8f21f32618214759e79c65cdd268deba8e49852f4de&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-24d06e93&quot;,
+        &quot;claim_text&quot;: &quot;Trace Explorer debe mostrar la consulta seleccionada, el resumen de datos almacenados y el prompt enviado al modelo&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;789cba81-10f4-5e7b-bceb-0f24252eea18&quot;,
+        &quot;frame_id&quot;: &quot;fr-55044899&quot;,
+        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+        &quot;graph_score&quot;: 0.69,
+        &quot;source_id&quot;: &quot;doc-734327a4edcb&quot;,
+        &quot;support_hash&quot;: &quot;ad12755647c8d9dca77848f1aab2ba73ede2c19a5ebc67868d41627d796edb6e&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      }
+    ],
+    &quot;conflict_cards&quot;: [],
+    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;objective&quot;: &quot;\u00bfD\u00f3nde puedo inspeccionar el prompt enviado al modelo?&quot;,
+    &quot;path_cards&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;789cba81-10f4-5e7b-bceb-0f24252eea18&quot;,
+        &quot;path_id&quot;: &quot;path-4e1d38c3&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.936,
+        &quot;source_label&quot;: &quot;Trace Explorer UI debe mostrar el prompt enviado al modelo&quot;,
+        &quot;support_hash&quot;: &quot;e16a28d45c1ef0162b501735d259ef80eda9e64ce004862f1338830a636baf56&quot;,
+        &quot;target_label&quot;: &quot;Trace Explorer debe mostrar la consulta seleccionada, el resumen de datos almacenados y el&quot;,
+        &quot;target_type&quot;: &quot;claim&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;ad3c33ab-2fcb-57f2-9772-cb3d280ede9e&quot;,
+        &quot;path_id&quot;: &quot;path-04dbc087&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.909,
+        &quot;source_label&quot;: &quot;Trace Explorer UI debe mostrar el prompt enviado al modelo&quot;,
+        &quot;support_hash&quot;: &quot;9c433b8c0c5ed8433b1c8a6c4abac511bcdc33505c9982195f646b81a4a94c79&quot;,
+        &quot;target_label&quot;: &quot;mostrar el prompt enviado al modelo&quot;,
+        &quot;target_type&quot;: &quot;entity&quot;
+      }
+    ],
+    &quot;selected_edge_count&quot;: 2,
+    &quot;selected_node_count&quot;: 4,
+    &quot;token_estimate&quot;: 87
+  },
+  &quot;mandatory_citations&quot;: [
+    &quot;789cba81-10f4-5e7b-bceb-0f24252eea18&quot;,
+    &quot;ad3c33ab-2fcb-57f2-9772-cb3d280ede9e&quot;,
+    &quot;c0e75d99-4fc1-5aac-be49-bfb1feaf0ac9&quot;
+  ],
+  &quot;objective&quot;: &quot;\u00bfD\u00f3nde puedo inspeccionar el prompt enviado al modelo?&quot;,
+  &quot;output_contract&quot;: {
+    &quot;citation_format&quot;: &quot;evidence_id&quot;,
+    &quot;format&quot;: &quot;verdict_with_evidence&quot;,
+    &quot;max_tokens&quot;: 700,
+    &quot;required_fields&quot;: [
+      &quot;answer&quot;,
+      &quot;citations&quot;,
+      &quot;unsupported_claims&quot;
+    ]
+  },
+  &quot;uncertainty_notes&quot;: []
+}
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;Trace Explorer UI debe mostrar el prompt enviado al modelo. El revisor deber\u00eda poder inspeccionar base de datos, consulta, prompt, respuesta, citas y puntaje de benchmark. Trace Explorer debe mostrar la consulta seleccionada, el resumen de datos almacenados y el prompt enviado al modelo. Trace Explorer UI debe mostrar el prompt enviado al modelo depends_on Trace Explorer debe mostrar la consulta seleccionada, el resumen de datos almacenados y el. Trace Explorer UI debe mostrar el prompt enviado al modelo depends_on mostrar el prompt enviado al modelo. Citations: 789cba81-10f4-5e7b-bceb-0f24252eea18, ad3c33ab-2fcb-57f2-9772-cb3d280ede9e, c0e75d99-4fc1-5aac-be49-bfb1feaf0ac9&quot;,
+  &quot;citations&quot;: [
+    &quot;789cba81-10f4-5e7b-bceb-0f24252eea18&quot;,
+    &quot;ad3c33ab-2fcb-57f2-9772-cb3d280ede9e&quot;,
+    &quot;c0e75d99-4fc1-5aac-be49-bfb1feaf0ac9&quot;
+  ],
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-2bf8bd48&quot;,
+      &quot;claim_text&quot;: &quot;Trace Explorer UI debe mostrar el prompt enviado al modelo&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;ad3c33ab-2fcb-57f2-9772-cb3d280ede9e&quot;,
+      &quot;frame_id&quot;: &quot;fr-528b5d37&quot;,
+      &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+      &quot;graph_score&quot;: 0.86,
+      &quot;source_id&quot;: &quot;doc-0a4f486f54d4&quot;,
+      &quot;support_hash&quot;: &quot;91626a401aed5dcd7fec2e5e72d1af9966b3e6a4440124f56eb82b3b575403da&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-a805d1de&quot;,
+      &quot;claim_text&quot;: &quot;El revisor deber\u00eda poder inspeccionar base de datos, consulta, prompt, respuesta, citas y puntaje de benchmark&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;c0e75d99-4fc1-5aac-be49-bfb1feaf0ac9&quot;,
+      &quot;frame_id&quot;: &quot;fr-723d003b&quot;,
+      &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+      &quot;graph_score&quot;: 0.86,
+      &quot;source_id&quot;: &quot;doc-4d90d78fa392&quot;,
+      &quot;support_hash&quot;: &quot;39314be45a641258ed2cd8f21f32618214759e79c65cdd268deba8e49852f4de&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-24d06e93&quot;,
+      &quot;claim_text&quot;: &quot;Trace Explorer debe mostrar la consulta seleccionada, el resumen de datos almacenados y el prompt enviado al modelo&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;789cba81-10f4-5e7b-bceb-0f24252eea18&quot;,
+      &quot;frame_id&quot;: &quot;fr-55044899&quot;,
+      &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+      &quot;graph_score&quot;: 0.69,
+      &quot;source_id&quot;: &quot;doc-734327a4edcb&quot;,
+      &quot;support_hash&quot;: &quot;ad12755647c8d9dca77848f1aab2ba73ede2c19a5ebc67868d41627d796edb6e&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
+  &quot;coverage_summary&quot;: {
+    &quot;covered_terms&quot;: [
+      &quot;enviado&quot;,
+      &quot;inspeccionar&quot;,
+      &quot;modelo&quot;,
+      &quot;prompt&quot;
+    ],
+    &quot;graph_conflicts&quot;: 0,
+    &quot;graph_selected_claims&quot;: 3,
+    &quot;graph_selected_paths&quot;: 2,
+    &quot;missing_terms&quot;: [
+      &quot;d\u00f3nde&quot;,
+      &quot;puedo&quot;
+    ],
+    &quot;query_terms&quot;: [
+      &quot;d\u00f3nde&quot;,
+      &quot;enviado&quot;,
+      &quot;inspeccionar&quot;,
+      &quot;modelo&quot;,
+      &quot;prompt&quot;,
+      &quot;puedo&quot;
+    ]
+  },
+  &quot;graph_task_packet&quot;: {
+    &quot;activated_node_count&quot;: 20,
+    &quot;claim_cards&quot;: [
+      {
+        &quot;claim_id&quot;: &quot;cand-2bf8bd48&quot;,
+        &quot;claim_text&quot;: &quot;Trace Explorer UI debe mostrar el prompt enviado al modelo&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;ad3c33ab-2fcb-57f2-9772-cb3d280ede9e&quot;,
+        &quot;frame_id&quot;: &quot;fr-528b5d37&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-0a4f486f54d4&quot;,
+        &quot;support_hash&quot;: &quot;91626a401aed5dcd7fec2e5e72d1af9966b3e6a4440124f56eb82b3b575403da&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-a805d1de&quot;,
+        &quot;claim_text&quot;: &quot;El revisor deber\u00eda poder inspeccionar base de datos, consulta, prompt, respuesta, citas y puntaje de benchmark&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;c0e75d99-4fc1-5aac-be49-bfb1feaf0ac9&quot;,
+        &quot;frame_id&quot;: &quot;fr-723d003b&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-4d90d78fa392&quot;,
+        &quot;support_hash&quot;: &quot;39314be45a641258ed2cd8f21f32618214759e79c65cdd268deba8e49852f4de&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-24d06e93&quot;,
+        &quot;claim_text&quot;: &quot;Trace Explorer debe mostrar la consulta seleccionada, el resumen de datos almacenados y el prompt enviado al modelo&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;789cba81-10f4-5e7b-bceb-0f24252eea18&quot;,
+        &quot;frame_id&quot;: &quot;fr-55044899&quot;,
+        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+        &quot;graph_score&quot;: 0.69,
+        &quot;source_id&quot;: &quot;doc-734327a4edcb&quot;,
+        &quot;support_hash&quot;: &quot;ad12755647c8d9dca77848f1aab2ba73ede2c19a5ebc67868d41627d796edb6e&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      }
+    ],
+    &quot;conflict_cards&quot;: [],
+    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;objective&quot;: &quot;\u00bfD\u00f3nde puedo inspeccionar el prompt enviado al modelo?&quot;,
+    &quot;path_cards&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;789cba81-10f4-5e7b-bceb-0f24252eea18&quot;,
+        &quot;path_id&quot;: &quot;path-4e1d38c3&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.936,
+        &quot;source_label&quot;: &quot;Trace Explorer UI debe mostrar el prompt enviado al modelo&quot;,
+        &quot;support_hash&quot;: &quot;e16a28d45c1ef0162b501735d259ef80eda9e64ce004862f1338830a636baf56&quot;,
+        &quot;target_label&quot;: &quot;Trace Explorer debe mostrar la consulta seleccionada, el resumen de datos almacenados y el&quot;,
+        &quot;target_type&quot;: &quot;claim&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;ad3c33ab-2fcb-57f2-9772-cb3d280ede9e&quot;,
+        &quot;path_id&quot;: &quot;path-04dbc087&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.909,
+        &quot;source_label&quot;: &quot;Trace Explorer UI debe mostrar el prompt enviado al modelo&quot;,
+        &quot;support_hash&quot;: &quot;9c433b8c0c5ed8433b1c8a6c4abac511bcdc33505c9982195f646b81a4a94c79&quot;,
+        &quot;target_label&quot;: &quot;mostrar el prompt enviado al modelo&quot;,
+        &quot;target_type&quot;: &quot;entity&quot;
+      }
+    ],
+    &quot;selected_edge_count&quot;: 2,
+    &quot;selected_node_count&quot;: 4,
+    &quot;token_estimate&quot;: 87
   },
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []

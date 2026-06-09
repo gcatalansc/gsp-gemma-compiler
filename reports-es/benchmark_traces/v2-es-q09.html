@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -46,16 +46,16 @@
   <main>
 <section>
   <h2>Question</h2>
-  <pre>¿Qué contradicción existe sobre fixture replay y la ejecución del benchmark?</pre>
+  <pre>Â¿QuÃ© contradicciÃ³n existe sobre fixture replay y la ejecuciÃ³n del benchmark?</pre>
   <p class="muted">
-    Provider: ollama
-    | Model: gemma2:2b
+    Provider: mock
+    | Model: mock
   </p>
 </section>
 
 <section>
   <h2>Mode: raw</h2>
-  
+
   <div class="grid">
     <div><h3>Quality</h3><div class="metric">0.2</div></div>
     <div><h3>Certainty</h3><div class="metric">0.15</div></div>
@@ -85,21 +85,22 @@ Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
-¿Qué contradicción existe sobre fixture replay y la ejecución del benchmark?
+Â¿QuÃ© contradicciÃ³n existe sobre fixture replay y la ejecuciÃ³n del benchmark?
 
 Context:
 Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones.
 El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de preguntas.
-La documentación actual prevalece sobre este archivo cuando la política de release entra en conflicto con estas notas históricas.
-La ejecución del benchmark debe proceder cuando falla la repetición de fixtures.
-La ejecución del benchmark no debe proceder cuando falla la repetición de fixtures.
+La documentaciÃ³n actual prevalece sobre este archivo cuando la polÃ­tica de release entra en conflicto con estas notas histÃ³ricas.
+La ejecuciÃ³n del benchmark debe proceder cuando falla la repeticiÃ³n de fixtures.
+La ejecuciÃ³n del benchmark no debe proceder cuando falla la repeticiÃ³n de fixtures.
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;The context mentions that the statements about fixture replay are intentionally contradictory and exist to test for contradiction scanning. The benchmark should compare raw, rag, and compiled modes on the same set of questions.  However, the documentation currently prevails over this file when release policy conflicts with these historical notes.&quot;,
+  &quot;answer&quot;: &quot;Raw context answer placeholder for: \u00bfQu\u00e9 contradicci\u00f3n existe sobre fixture replay y la ejecuci\u00f3n del benchmark?.&quot;,
   &quot;citations&quot;: [],
   &quot;claim_cards&quot;: [],
   &quot;coverage_summary&quot;: {},
+  &quot;graph_task_packet&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -107,7 +108,7 @@ La ejecución del benchmark no debe proceder cuando falla la repetición de fixt
 
 <section>
   <h2>Mode: rag</h2>
-  
+
   <div class="grid">
     <div><h3>Quality</h3><div class="metric">0.35</div></div>
     <div><h3>Certainty</h3><div class="metric">0.4</div></div>
@@ -137,18 +138,18 @@ Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
-¿Qué contradicción existe sobre fixture replay y la ejecución del benchmark?
+Â¿QuÃ© contradicciÃ³n existe sobre fixture replay y la ejecuciÃ³n del benchmark?
 
 Context:
 [4a7b6369-4e07-5518-ab93-eeda7406fb78] Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones.
 [8ed6ea33-c97d-5777-a1cf-7f72f7530e52] El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de preguntas.
-[c7fb85b5-613e-57aa-be69-9524e789b40b] La documentación actual prevalece sobre este archivo cuando la política de release entra en conflicto con estas notas históricas.
-[491d030c-d155-58b2-ae5b-6f3e207a7ca5] La ejecución del benchmark debe proceder cuando falla la repetición de fixtures.
-[289fc5ab-76b8-5b08-aada-890fc2c7d6a8] La ejecución del benchmark no debe proceder cuando falla la repetición de fixtures.
+[c7fb85b5-613e-57aa-be69-9524e789b40b] La documentaciÃ³n actual prevalece sobre este archivo cuando la polÃ­tica de release entra en conflicto con estas notas histÃ³ricas.
+[491d030c-d155-58b2-ae5b-6f3e207a7ca5] La ejecuciÃ³n del benchmark debe proceder cuando falla la repeticiÃ³n de fixtures.
+[289fc5ab-76b8-5b08-aada-890fc2c7d6a8] La ejecuciÃ³n del benchmark no debe proceder cuando falla la repeticiÃ³n de fixtures.
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;La contradicci\u00f3n existe sobre la ejecuci\u00f3n del benchmark en relaci\u00f3n con el fixture replay.&quot;,
+  &quot;answer&quot;: &quot;RAG evidence was retrieved for: \u00bfQu\u00e9 contradicci\u00f3n existe sobre fixture replay y la ejecuci\u00f3n del benchmark?. Citations: 4a7b6369-4e07-5518-ab93-eeda7406fb78, 8ed6ea33-c97d-5777-a1cf-7f72f7530e52, c7fb85b5-613e-57aa-be69-9524e789b40b, 491d030c-d155-58b2-ae5b-6f3e207a7ca5, 289fc5ab-76b8-5b08-aada-890fc2c7d6a8&quot;,
   &quot;citations&quot;: [
     &quot;4a7b6369-4e07-5518-ab93-eeda7406fb78&quot;,
     &quot;8ed6ea33-c97d-5777-a1cf-7f72f7530e52&quot;,
@@ -158,6 +159,7 @@ Context:
   ],
   &quot;claim_cards&quot;: [],
   &quot;coverage_summary&quot;: {},
+  &quot;graph_task_packet&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -165,7 +167,7 @@ Context:
 
 <section>
   <h2>Mode: compiled</h2>
-  
+
   <div class="grid">
     <div><h3>Quality</h3><div class="metric">0.7</div></div>
     <div><h3>Certainty</h3><div class="metric">0.75</div></div>
@@ -195,7 +197,7 @@ Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
-¿Qué contradicción existe sobre fixture replay y la ejecución del benchmark?
+Â¿QuÃ© contradicciÃ³n existe sobre fixture replay y la ejecuciÃ³n del benchmark?
 
 Context:
 {
@@ -282,9 +284,10 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones.&quot;,
+  &quot;answer&quot;: &quot;Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones. Citations: 4a7b6369-4e07-5518-ab93-eeda7406fb78, 8ed6ea33-c97d-5777-a1cf-7f72f7530e52&quot;,
   &quot;citations&quot;: [
-    &quot;4a7b6369-4e07-5518-ab93-eeda7406fb78&quot;
+    &quot;4a7b6369-4e07-5518-ab93-eeda7406fb78&quot;,
+    &quot;8ed6ea33-c97d-5777-a1cf-7f72f7530e52&quot;
   ],
   &quot;claim_cards&quot;: [
     {
@@ -342,6 +345,292 @@ Context:
       &quot;replay&quot;,
       &quot;sobre&quot;
     ]
+  },
+  &quot;graph_task_packet&quot;: {},
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
+}</pre>
+</section>
+
+<section>
+  <h2>Mode: graph-compiled</h2>
+
+  <div class="grid">
+    <div><h3>Quality</h3><div class="metric">0.46</div></div>
+    <div><h3>Certainty</h3><div class="metric">0.61</div></div>
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">0.4</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">94</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">0.808511</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.06</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.483926</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use only the compact Graph Task Packet. Follow path_cards when combining facts. Every factual sentence must cite an evidence_id from mandatory_citations. Surface conflict_cards explicitly and do not infer beyond this graph packet.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+Â¿QuÃ© contradicciÃ³n existe sobre fixture replay y la ejecuciÃ³n del benchmark?
+
+Context:
+{
+  &quot;graph_task_packet&quot;: {
+    &quot;activated_node_count&quot;: 20,
+    &quot;claim_cards&quot;: [
+      {
+        &quot;claim_id&quot;: &quot;cand-9eecc545&quot;,
+        &quot;claim_text&quot;: &quot;Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones&quot;,
+        &quot;claim_type&quot;: &quot;fact&quot;,
+        &quot;evidence_id&quot;: &quot;4a7b6369-4e07-5518-ab93-eeda7406fb78&quot;,
+        &quot;frame_id&quot;: &quot;fr-aad6a84c&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-3b38542081ab&quot;,
+        &quot;support_hash&quot;: &quot;a80fa4c97f46b58025b0f1b3a67ed45988b65ac6807daf159aae679ea43b8747&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-f1c47d5d&quot;,
+        &quot;claim_text&quot;: &quot;El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de preguntas&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;8ed6ea33-c97d-5777-a1cf-7f72f7530e52&quot;,
+        &quot;frame_id&quot;: &quot;fr-a0cad7a3&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-6a4892f6417e&quot;,
+        &quot;support_hash&quot;: &quot;9ada6d1995631bd07c0f796a2a7f0bda7ca237493bcebacb5d4b6ff7885b15da&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-0ea7a82e&quot;,
+        &quot;claim_text&quot;: &quot;La repetici\u00f3n de fixtures debe pasar antes de considerar v\u00e1lida la ejecuci\u00f3n del benchmark&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;&quot;,
+        &quot;frame_id&quot;: &quot;fr-17486f7a&quot;,
+        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+        &quot;graph_score&quot;: 0.5525,
+        &quot;source_id&quot;: &quot;doc-f5d24521a813&quot;,
+        &quot;support_hash&quot;: &quot;a9380b3ccf5ed68714adbb56a60d8d2772b34499aa0e241e2da0e5988f3ef87a&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      }
+    ],
+    &quot;conflict_cards&quot;: [],
+    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;objective&quot;: &quot;\u00bfQu\u00e9 contradicci\u00f3n existe sobre fixture replay y la ejecuci\u00f3n del benchmark?&quot;,
+    &quot;path_cards&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;4a7b6369-4e07-5518-ab93-eeda7406fb78&quot;,
+        &quot;path_id&quot;: &quot;path-2135282a&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.85775,
+        &quot;source_label&quot;: &quot;Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el&quot;,
+        &quot;support_hash&quot;: &quot;3659fbf715e6d627c86b768ff3cd90ac2bd1240fcdc3d8b93def84973d00c46a&quot;,
+        &quot;target_label&quot;: &quot;Las declaraciones emparejadas sobre fixture replay&quot;,
+        &quot;target_type&quot;: &quot;entity&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;4a7b6369-4e07-5518-ab93-eeda7406fb78&quot;,
+        &quot;path_id&quot;: &quot;path-7f679861&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.7925,
+        &quot;source_label&quot;: &quot;Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el&quot;,
+        &quot;support_hash&quot;: &quot;aa9b06f045e3a2506b198bacbe2f95b759a98083253d581f6048df8314230f2c&quot;,
+        &quot;target_label&quot;: &quot;El benchmark no debe ocultar clusters de contradicci\u00f3n al presentar respuestas compiladas&quot;,
+        &quot;target_type&quot;: &quot;claim&quot;
+      }
+    ],
+    &quot;selected_edge_count&quot;: 2,
+    &quot;selected_node_count&quot;: 4,
+    &quot;token_estimate&quot;: 94
+  },
+  &quot;mandatory_citations&quot;: [
+    &quot;4a7b6369-4e07-5518-ab93-eeda7406fb78&quot;,
+    &quot;8ed6ea33-c97d-5777-a1cf-7f72f7530e52&quot;
+  ],
+  &quot;objective&quot;: &quot;\u00bfQu\u00e9 contradicci\u00f3n existe sobre fixture replay y la ejecuci\u00f3n del benchmark?&quot;,
+  &quot;output_contract&quot;: {
+    &quot;citation_format&quot;: &quot;evidence_id&quot;,
+    &quot;format&quot;: &quot;verdict_with_evidence&quot;,
+    &quot;max_tokens&quot;: 700,
+    &quot;required_fields&quot;: [
+      &quot;answer&quot;,
+      &quot;citations&quot;,
+      &quot;unsupported_claims&quot;
+    ]
+  },
+  &quot;uncertainty_notes&quot;: [
+    {
+      &quot;description&quot;: &quot;Frame was not accepted by validation.&quot;,
+      &quot;frame_id&quot;: &quot;fr-e707bc86&quot;,
+      &quot;issue&quot;: &quot;flagged&quot;
+    },
+    {
+      &quot;description&quot;: &quot;Frame was not accepted by validation.&quot;,
+      &quot;frame_id&quot;: &quot;fr-8c596860&quot;,
+      &quot;issue&quot;: &quot;flagged&quot;
+    },
+    {
+      &quot;description&quot;: &quot;same normalized requirement with opposite polarity&quot;,
+      &quot;frame_id&quot;: &quot;conflict-e30ac5e0&quot;,
+      &quot;issue&quot;: &quot;conflicted&quot;
+    }
+  ]
+}
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones. El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de preguntas. La repetici\u00f3n de fixtures debe pasar antes de considerar v\u00e1lida la ejecuci\u00f3n del benchmark. Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el depends_on Las declaraciones emparejadas sobre fixture replay. Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el depends_on El benchmark no debe ocultar clusters de contradicci\u00f3n al presentar respuestas compiladas. Citations: 4a7b6369-4e07-5518-ab93-eeda7406fb78, 8ed6ea33-c97d-5777-a1cf-7f72f7530e52&quot;,
+  &quot;citations&quot;: [
+    &quot;4a7b6369-4e07-5518-ab93-eeda7406fb78&quot;,
+    &quot;8ed6ea33-c97d-5777-a1cf-7f72f7530e52&quot;
+  ],
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-9eecc545&quot;,
+      &quot;claim_text&quot;: &quot;Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones&quot;,
+      &quot;claim_type&quot;: &quot;fact&quot;,
+      &quot;evidence_id&quot;: &quot;4a7b6369-4e07-5518-ab93-eeda7406fb78&quot;,
+      &quot;frame_id&quot;: &quot;fr-aad6a84c&quot;,
+      &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+      &quot;graph_score&quot;: 0.86,
+      &quot;source_id&quot;: &quot;doc-3b38542081ab&quot;,
+      &quot;support_hash&quot;: &quot;a80fa4c97f46b58025b0f1b3a67ed45988b65ac6807daf159aae679ea43b8747&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-f1c47d5d&quot;,
+      &quot;claim_text&quot;: &quot;El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de preguntas&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;8ed6ea33-c97d-5777-a1cf-7f72f7530e52&quot;,
+      &quot;frame_id&quot;: &quot;fr-a0cad7a3&quot;,
+      &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+      &quot;graph_score&quot;: 0.86,
+      &quot;source_id&quot;: &quot;doc-6a4892f6417e&quot;,
+      &quot;support_hash&quot;: &quot;9ada6d1995631bd07c0f796a2a7f0bda7ca237493bcebacb5d4b6ff7885b15da&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-0ea7a82e&quot;,
+      &quot;claim_text&quot;: &quot;La repetici\u00f3n de fixtures debe pasar antes de considerar v\u00e1lida la ejecuci\u00f3n del benchmark&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;&quot;,
+      &quot;frame_id&quot;: &quot;fr-17486f7a&quot;,
+      &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+      &quot;graph_score&quot;: 0.5525,
+      &quot;source_id&quot;: &quot;doc-f5d24521a813&quot;,
+      &quot;support_hash&quot;: &quot;a9380b3ccf5ed68714adbb56a60d8d2772b34499aa0e241e2da0e5988f3ef87a&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
+  &quot;coverage_summary&quot;: {
+    &quot;covered_terms&quot;: [
+      &quot;benchmark&quot;,
+      &quot;fixture&quot;,
+      &quot;replay&quot;,
+      &quot;sobre&quot;
+    ],
+    &quot;graph_conflicts&quot;: 0,
+    &quot;graph_selected_claims&quot;: 3,
+    &quot;graph_selected_paths&quot;: 2,
+    &quot;missing_terms&quot;: [
+      &quot;contradicci\u00f3n&quot;,
+      &quot;ejecuci\u00f3n&quot;,
+      &quot;existe&quot;,
+      &quot;qu\u00e9&quot;
+    ],
+    &quot;query_terms&quot;: [
+      &quot;benchmark&quot;,
+      &quot;contradicci\u00f3n&quot;,
+      &quot;ejecuci\u00f3n&quot;,
+      &quot;existe&quot;,
+      &quot;fixture&quot;,
+      &quot;qu\u00e9&quot;,
+      &quot;replay&quot;,
+      &quot;sobre&quot;
+    ]
+  },
+  &quot;graph_task_packet&quot;: {
+    &quot;activated_node_count&quot;: 20,
+    &quot;claim_cards&quot;: [
+      {
+        &quot;claim_id&quot;: &quot;cand-9eecc545&quot;,
+        &quot;claim_text&quot;: &quot;Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones&quot;,
+        &quot;claim_type&quot;: &quot;fact&quot;,
+        &quot;evidence_id&quot;: &quot;4a7b6369-4e07-5518-ab93-eeda7406fb78&quot;,
+        &quot;frame_id&quot;: &quot;fr-aad6a84c&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-3b38542081ab&quot;,
+        &quot;support_hash&quot;: &quot;a80fa4c97f46b58025b0f1b3a67ed45988b65ac6807daf159aae679ea43b8747&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-f1c47d5d&quot;,
+        &quot;claim_text&quot;: &quot;El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de preguntas&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;8ed6ea33-c97d-5777-a1cf-7f72f7530e52&quot;,
+        &quot;frame_id&quot;: &quot;fr-a0cad7a3&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-6a4892f6417e&quot;,
+        &quot;support_hash&quot;: &quot;9ada6d1995631bd07c0f796a2a7f0bda7ca237493bcebacb5d4b6ff7885b15da&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-0ea7a82e&quot;,
+        &quot;claim_text&quot;: &quot;La repetici\u00f3n de fixtures debe pasar antes de considerar v\u00e1lida la ejecuci\u00f3n del benchmark&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;&quot;,
+        &quot;frame_id&quot;: &quot;fr-17486f7a&quot;,
+        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+        &quot;graph_score&quot;: 0.5525,
+        &quot;source_id&quot;: &quot;doc-f5d24521a813&quot;,
+        &quot;support_hash&quot;: &quot;a9380b3ccf5ed68714adbb56a60d8d2772b34499aa0e241e2da0e5988f3ef87a&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      }
+    ],
+    &quot;conflict_cards&quot;: [],
+    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;objective&quot;: &quot;\u00bfQu\u00e9 contradicci\u00f3n existe sobre fixture replay y la ejecuci\u00f3n del benchmark?&quot;,
+    &quot;path_cards&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;4a7b6369-4e07-5518-ab93-eeda7406fb78&quot;,
+        &quot;path_id&quot;: &quot;path-2135282a&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.85775,
+        &quot;source_label&quot;: &quot;Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el&quot;,
+        &quot;support_hash&quot;: &quot;3659fbf715e6d627c86b768ff3cd90ac2bd1240fcdc3d8b93def84973d00c46a&quot;,
+        &quot;target_label&quot;: &quot;Las declaraciones emparejadas sobre fixture replay&quot;,
+        &quot;target_type&quot;: &quot;entity&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;4a7b6369-4e07-5518-ab93-eeda7406fb78&quot;,
+        &quot;path_id&quot;: &quot;path-7f679861&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.7925,
+        &quot;source_label&quot;: &quot;Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el&quot;,
+        &quot;support_hash&quot;: &quot;aa9b06f045e3a2506b198bacbe2f95b759a98083253d581f6048df8314230f2c&quot;,
+        &quot;target_label&quot;: &quot;El benchmark no debe ocultar clusters de contradicci\u00f3n al presentar respuestas compiladas&quot;,
+        &quot;target_type&quot;: &quot;claim&quot;
+      }
+    ],
+    &quot;selected_edge_count&quot;: 2,
+    &quot;selected_node_count&quot;: 4,
+    &quot;token_estimate&quot;: 94
   },
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []

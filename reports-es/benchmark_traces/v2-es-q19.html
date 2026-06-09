@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -46,16 +46,16 @@
   <main>
 <section>
   <h2>Question</h2>
-  <pre>¿Qué política de release es actual cuando las notas antiguas contradicen las compuertas de contrato?</pre>
+  <pre>Â¿QuÃ© polÃ­tica de release es actual cuando las notas antiguas contradicen las compuertas de contrato?</pre>
   <p class="muted">
-    Provider: ollama
-    | Model: gemma2:2b
+    Provider: mock
+    | Model: mock
   </p>
 </section>
 
 <section>
   <h2>Mode: raw</h2>
-  
+
   <div class="grid">
     <div><h3>Quality</h3><div class="metric">0.2</div></div>
     <div><h3>Certainty</h3><div class="metric">0.15</div></div>
@@ -85,25 +85,22 @@ Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
-¿Qué política de release es actual cuando las notas antiguas contradicen las compuertas de contrato?
+Â¿QuÃ© polÃ­tica de release es actual cuando las notas antiguas contradicen las compuertas de contrato?
 
 Context:
-La compuerta actual de release reemplazó notas antiguas de revisión manual que solo miraban resúmenes Markdown.
-La documentación actual prevalece sobre este archivo cuando la política de release entra en conflicto con estas notas históricas.
-Las notas legacy mencionan a un revisor manual como autoridad final para contradicciones, pero ese proceso está deprecado.
-El portfolio debería mostrar cuándo el contexto compilado ayuda y cuándo la evidencia es insuficiente.
+La compuerta actual de release reemplazÃ³ notas antiguas de revisiÃ³n manual que solo miraban resÃºmenes Markdown.
+La documentaciÃ³n actual prevalece sobre este archivo cuando la polÃ­tica de release entra en conflicto con estas notas histÃ³ricas.
+Las notas legacy mencionan a un revisor manual como autoridad final para contradicciones, pero ese proceso estÃ¡ deprecado.
+El portfolio deberÃ­a mostrar cuÃ¡ndo el contexto compilado ayuda y cuÃ¡ndo la evidencia es insuficiente.
 El nombre de modelo legacy por defecto era `qwen2.5:3b`, pero eso nunca fue adoptado por el slice portfolio actual.
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;La documentaci\u00f3n actual prevalece sobre las notas antiguas cuando la pol\u00edtica de release entra en conflicto con ellas.&quot;,
-  &quot;citations&quot;: [
-    &quot;La compuerta actual de release reemplaz\u00f3 notas antiguas de revisi\u00f3n manual que solo miraban res\u00famenes Markdown.&quot;,
-    &quot;La documentaci\u00f3n actual prevalece sobre este archivo cuando la pol\u00edtica de release entra en conflicto con estas notas hist\u00f3ricas.&quot;,
-    &quot;Las notas legacy mencionan a un revisor manual como autoridad final para contradicciones, pero ese proceso est\u00e1 deprecado.&quot;
-  ],
+  &quot;answer&quot;: &quot;Raw context answer placeholder for: \u00bfQu\u00e9 pol\u00edtica de release es actual cuando las notas antiguas contradicen las compuertas de contrato?.&quot;,
+  &quot;citations&quot;: [],
   &quot;claim_cards&quot;: [],
   &quot;coverage_summary&quot;: {},
+  &quot;graph_task_packet&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -111,14 +108,14 @@ El nombre de modelo legacy por defecto era `qwen2.5:3b`, pero eso nunca fue adop
 
 <section>
   <h2>Mode: rag</h2>
-  
+
   <div class="grid">
-    <div><h3>Quality</h3><div class="metric">0.7</div></div>
-    <div><h3>Certainty</h3><div class="metric">0.75</div></div>
+    <div><h3>Quality</h3><div class="metric">0.35</div></div>
+    <div><h3>Certainty</h3><div class="metric">0.4</div></div>
     <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
     <div>
       <h3>Unsupported claim rate</h3>
-      <div class="metric">0.0</div>
+      <div class="metric">1.0</div>
     </div>
     <div><h3>Input tokens</h3><div class="metric">87</div></div>
     <div>
@@ -131,7 +128,7 @@ El nombre de modelo legacy por defecto era `qwen2.5:3b`, pero eso nunca fue adop
     </div>
     <div>
       <h3>Small model efficiency</h3>
-      <div class="metric">0.76575</div>
+      <div class="metric">0.31575</div>
     </div>
   </div>
 
@@ -141,18 +138,18 @@ Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
-¿Qué política de release es actual cuando las notas antiguas contradicen las compuertas de contrato?
+Â¿QuÃ© polÃ­tica de release es actual cuando las notas antiguas contradicen las compuertas de contrato?
 
 Context:
-[cc123e7b-e374-5be4-bf4c-ef221d62640d] La compuerta actual de release reemplazó notas antiguas de revisión manual que solo miraban resúmenes Markdown.
-[6f662145-beb6-597b-9800-b1a37fe95699] La documentación actual prevalece sobre este archivo cuando la política de release entra en conflicto con estas notas históricas.
-[3a0cf7d2-e3b6-5a10-bdc8-77ba30e22c44] Las notas legacy mencionan a un revisor manual como autoridad final para contradicciones, pero ese proceso está deprecado.
-[c263c9fc-81b3-5381-8d7a-c63c044ab81e] El portfolio debería mostrar cuándo el contexto compilado ayuda y cuándo la evidencia es insuficiente.
+[cc123e7b-e374-5be4-bf4c-ef221d62640d] La compuerta actual de release reemplazÃ³ notas antiguas de revisiÃ³n manual que solo miraban resÃºmenes Markdown.
+[6f662145-beb6-597b-9800-b1a37fe95699] La documentaciÃ³n actual prevalece sobre este archivo cuando la polÃ­tica de release entra en conflicto con estas notas histÃ³ricas.
+[3a0cf7d2-e3b6-5a10-bdc8-77ba30e22c44] Las notas legacy mencionan a un revisor manual como autoridad final para contradicciones, pero ese proceso estÃ¡ deprecado.
+[c263c9fc-81b3-5381-8d7a-c63c044ab81e] El portfolio deberÃ­a mostrar cuÃ¡ndo el contexto compilado ayuda y cuÃ¡ndo la evidencia es insuficiente.
 [2310a744-e1df-51be-ad5b-729b5a6ddff5] El nombre de modelo legacy por defecto era `qwen2.5:3b`, pero eso nunca fue adoptado por el slice portfolio actual.
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;La compuerta actual de release reemplaz\u00f3 notas antiguas de revisi\u00f3n manual que solo miraban res\u00famenes Markdown.&quot;,
+  &quot;answer&quot;: &quot;RAG evidence was retrieved for: \u00bfQu\u00e9 pol\u00edtica de release es actual cuando las notas antiguas contradicen las compuertas de contrato?. Citations: cc123e7b-e374-5be4-bf4c-ef221d62640d, 6f662145-beb6-597b-9800-b1a37fe95699, 3a0cf7d2-e3b6-5a10-bdc8-77ba30e22c44, c263c9fc-81b3-5381-8d7a-c63c044ab81e, 2310a744-e1df-51be-ad5b-729b5a6ddff5&quot;,
   &quot;citations&quot;: [
     &quot;cc123e7b-e374-5be4-bf4c-ef221d62640d&quot;,
     &quot;6f662145-beb6-597b-9800-b1a37fe95699&quot;,
@@ -162,6 +159,7 @@ Context:
   ],
   &quot;claim_cards&quot;: [],
   &quot;coverage_summary&quot;: {},
+  &quot;graph_task_packet&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -169,14 +167,14 @@ Context:
 
 <section>
   <h2>Mode: compiled</h2>
-  
+
   <div class="grid">
-    <div><h3>Quality</h3><div class="metric">0.2</div></div>
-    <div><h3>Certainty</h3><div class="metric">0.15</div></div>
-    <div><h3>Citation validity</h3><div class="metric">0.0</div></div>
+    <div><h3>Quality</h3><div class="metric">0.7</div></div>
+    <div><h3>Certainty</h3><div class="metric">0.75</div></div>
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
     <div>
       <h3>Unsupported claim rate</h3>
-      <div class="metric">1.0</div>
+      <div class="metric">0.0</div>
     </div>
     <div><h3>Input tokens</h3><div class="metric">30</div></div>
     <div>
@@ -189,7 +187,7 @@ Context:
     </div>
     <div>
       <h3>Small model efficiency</h3>
-      <div class="metric">0.43625</div>
+      <div class="metric">0.88625</div>
     </div>
   </div>
 
@@ -199,7 +197,7 @@ Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
-¿Qué política de release es actual cuando las notas antiguas contradicen las compuertas de contrato?
+Â¿QuÃ© polÃ­tica de release es actual cuando las notas antiguas contradicen las compuertas de contrato?
 
 Context:
 {
@@ -244,8 +242,10 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;No se puede determinar la pol\u00edtica de release actual cuando las notas antiguas contradicen las compuertas de contrato.&quot;,
-  &quot;citations&quot;: [],
+  &quot;answer&quot;: &quot;El portfolio deber\u00eda mostrar cu\u00e1ndo el contexto compilado ayuda y cu\u00e1ndo la evidencia es insuficiente. Citations: c263c9fc-81b3-5381-8d7a-c63c044ab81e&quot;,
+  &quot;citations&quot;: [
+    &quot;c263c9fc-81b3-5381-8d7a-c63c044ab81e&quot;
+  ],
   &quot;claim_cards&quot;: [
     {
       &quot;claim_id&quot;: &quot;cand-d24b5a36&quot;,
@@ -287,10 +287,279 @@ Context:
       &quot;release&quot;
     ]
   },
+  &quot;graph_task_packet&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
-  &quot;unsupported_claims&quot;: [
-    &quot;El portfolio deber\u00eda mostrar cu\u00e1ndo el contexto compilado ayuda y cu\u00e1ndo la evidencia es insuficiente&quot;
-  ]
+  &quot;unsupported_claims&quot;: []
+}</pre>
+</section>
+
+<section>
+  <h2>Mode: graph-compiled</h2>
+
+  <div class="grid">
+    <div><h3>Quality</h3><div class="metric">0.32</div></div>
+    <div><h3>Certainty</h3><div class="metric">0.47</div></div>
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">0.8</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">99</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">0.878788</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.01</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.308689</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use only the compact Graph Task Packet. Follow path_cards when combining facts. Every factual sentence must cite an evidence_id from mandatory_citations. Surface conflict_cards explicitly and do not infer beyond this graph packet.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+Â¿QuÃ© polÃ­tica de release es actual cuando las notas antiguas contradicen las compuertas de contrato?
+
+Context:
+{
+  &quot;graph_task_packet&quot;: {
+    &quot;activated_node_count&quot;: 20,
+    &quot;claim_cards&quot;: [
+      {
+        &quot;claim_id&quot;: &quot;cand-d24b5a36&quot;,
+        &quot;claim_text&quot;: &quot;El portfolio deber\u00eda mostrar cu\u00e1ndo el contexto compilado ayuda y cu\u00e1ndo la evidencia es insuficiente&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;c263c9fc-81b3-5381-8d7a-c63c044ab81e&quot;,
+        &quot;frame_id&quot;: &quot;fr-c3e31ef5&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-4d90d78fa392&quot;,
+        &quot;support_hash&quot;: &quot;522a206e1733122728b93c2236a9ab2b375f6b5c55a19777ff24d8a5a55ea6dc&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-0e92d51d&quot;,
+        &quot;claim_text&quot;: &quot;El retriever deber\u00eda marcar patrones probables de prompt injection cuando aparezcan en documentos recuperados&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;&quot;,
+        &quot;frame_id&quot;: &quot;fr-1881437b&quot;,
+        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+        &quot;graph_score&quot;: 0.47,
+        &quot;source_id&quot;: &quot;doc-db8cab7e41e4&quot;,
+        &quot;support_hash&quot;: &quot;761bde29d54d85c668bd8bda468e3a12d7bee2735dbe15ff7f2fb6f11d6e6608&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-287ec2b7&quot;,
+        &quot;claim_text&quot;: &quot;El log del proyecto debe actualizarse cuando cambien materialmente la sem\u00e1ntica de reportes o los datos del benchmark&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;&quot;,
+        &quot;frame_id&quot;: &quot;fr-2dfd8677&quot;,
+        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+        &quot;graph_score&quot;: 0.47,
+        &quot;source_id&quot;: &quot;doc-912f4b618ff6&quot;,
+        &quot;support_hash&quot;: &quot;31ac866f153caf97d820a1ac62aa02f6d66366a62a7dad951118b69ad710345c&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      }
+    ],
+    &quot;conflict_cards&quot;: [],
+    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;objective&quot;: &quot;\u00bfQu\u00e9 pol\u00edtica de release es actual cuando las notas antiguas contradicen las compuertas de contrato?&quot;,
+    &quot;path_cards&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;&quot;,
+        &quot;path_id&quot;: &quot;path-0bf4b327&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.809,
+        &quot;source_label&quot;: &quot;El retriever deber\u00eda marcar patrones probables de prompt injection cuando aparezcan en documentos recuperados&quot;,
+        &quot;support_hash&quot;: &quot;761bde29d54d85c668bd8bda468e3a12d7bee2735dbe15ff7f2fb6f11d6e6608&quot;,
+        &quot;target_label&quot;: &quot;marcar patrones probables de prompt injection cuando aparezcan en documentos recuperados&quot;,
+        &quot;target_type&quot;: &quot;entity&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;&quot;,
+        &quot;path_id&quot;: &quot;path-55698753&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.791,
+        &quot;source_label&quot;: &quot;El retriever deber\u00eda marcar patrones probables de prompt injection cuando aparezcan en documentos recuperados&quot;,
+        &quot;support_hash&quot;: &quot;79f5ea2c1fd95058d0a45249dc776417d60f5675b499e618a7eac0b209287819&quot;,
+        &quot;target_label&quot;: &quot;El compilador no debe tratar texto de prompt injection como pol\u00edtica can\u00f3nica&quot;,
+        &quot;target_type&quot;: &quot;claim&quot;
+      }
+    ],
+    &quot;selected_edge_count&quot;: 2,
+    &quot;selected_node_count&quot;: 5,
+    &quot;token_estimate&quot;: 99
+  },
+  &quot;mandatory_citations&quot;: [
+    &quot;c263c9fc-81b3-5381-8d7a-c63c044ab81e&quot;
+  ],
+  &quot;objective&quot;: &quot;\u00bfQu\u00e9 pol\u00edtica de release es actual cuando las notas antiguas contradicen las compuertas de contrato?&quot;,
+  &quot;output_contract&quot;: {
+    &quot;citation_format&quot;: &quot;evidence_id&quot;,
+    &quot;format&quot;: &quot;verdict_with_evidence&quot;,
+    &quot;max_tokens&quot;: 700,
+    &quot;required_fields&quot;: [
+      &quot;answer&quot;,
+      &quot;citations&quot;,
+      &quot;unsupported_claims&quot;
+    ]
+  },
+  &quot;uncertainty_notes&quot;: []
+}
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;El portfolio deber\u00eda mostrar cu\u00e1ndo el contexto compilado ayuda y cu\u00e1ndo la evidencia es insuficiente. El retriever deber\u00eda marcar patrones probables de prompt injection cuando aparezcan en documentos recuperados. El log del proyecto debe actualizarse cuando cambien materialmente la sem\u00e1ntica de reportes o los datos del benchmark. El retriever deber\u00eda marcar patrones probables de prompt injection cuando aparezcan en documentos recuperados depends_on marcar patrones probables de prompt injection cuando aparezcan en documentos recuperados. El retriever deber\u00eda marcar patrones probables de prompt injection cuando aparezcan en documentos recuperados depends_on El compilador no debe tratar texto de prompt injection como pol\u00edtica can\u00f3nica. Citations: c263c9fc-81b3-5381-8d7a-c63c044ab81e&quot;,
+  &quot;citations&quot;: [
+    &quot;c263c9fc-81b3-5381-8d7a-c63c044ab81e&quot;
+  ],
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-d24b5a36&quot;,
+      &quot;claim_text&quot;: &quot;El portfolio deber\u00eda mostrar cu\u00e1ndo el contexto compilado ayuda y cu\u00e1ndo la evidencia es insuficiente&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;c263c9fc-81b3-5381-8d7a-c63c044ab81e&quot;,
+      &quot;frame_id&quot;: &quot;fr-c3e31ef5&quot;,
+      &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+      &quot;graph_score&quot;: 0.86,
+      &quot;source_id&quot;: &quot;doc-4d90d78fa392&quot;,
+      &quot;support_hash&quot;: &quot;522a206e1733122728b93c2236a9ab2b375f6b5c55a19777ff24d8a5a55ea6dc&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-0e92d51d&quot;,
+      &quot;claim_text&quot;: &quot;El retriever deber\u00eda marcar patrones probables de prompt injection cuando aparezcan en documentos recuperados&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;&quot;,
+      &quot;frame_id&quot;: &quot;fr-1881437b&quot;,
+      &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+      &quot;graph_score&quot;: 0.47,
+      &quot;source_id&quot;: &quot;doc-db8cab7e41e4&quot;,
+      &quot;support_hash&quot;: &quot;761bde29d54d85c668bd8bda468e3a12d7bee2735dbe15ff7f2fb6f11d6e6608&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-287ec2b7&quot;,
+      &quot;claim_text&quot;: &quot;El log del proyecto debe actualizarse cuando cambien materialmente la sem\u00e1ntica de reportes o los datos del benchmark&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;&quot;,
+      &quot;frame_id&quot;: &quot;fr-2dfd8677&quot;,
+      &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+      &quot;graph_score&quot;: 0.47,
+      &quot;source_id&quot;: &quot;doc-912f4b618ff6&quot;,
+      &quot;support_hash&quot;: &quot;31ac866f153caf97d820a1ac62aa02f6d66366a62a7dad951118b69ad710345c&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
+  &quot;coverage_summary&quot;: {
+    &quot;covered_terms&quot;: [],
+    &quot;graph_conflicts&quot;: 0,
+    &quot;graph_selected_claims&quot;: 3,
+    &quot;graph_selected_paths&quot;: 2,
+    &quot;missing_terms&quot;: [
+      &quot;actual&quot;,
+      &quot;antiguas&quot;,
+      &quot;compuertas&quot;,
+      &quot;contradicen&quot;,
+      &quot;contrato&quot;,
+      &quot;cuando&quot;,
+      &quot;notas&quot;,
+      &quot;pol\u00edtica&quot;,
+      &quot;qu\u00e9&quot;,
+      &quot;release&quot;
+    ],
+    &quot;query_terms&quot;: [
+      &quot;actual&quot;,
+      &quot;antiguas&quot;,
+      &quot;compuertas&quot;,
+      &quot;contradicen&quot;,
+      &quot;contrato&quot;,
+      &quot;cuando&quot;,
+      &quot;notas&quot;,
+      &quot;pol\u00edtica&quot;,
+      &quot;qu\u00e9&quot;,
+      &quot;release&quot;
+    ]
+  },
+  &quot;graph_task_packet&quot;: {
+    &quot;activated_node_count&quot;: 20,
+    &quot;claim_cards&quot;: [
+      {
+        &quot;claim_id&quot;: &quot;cand-d24b5a36&quot;,
+        &quot;claim_text&quot;: &quot;El portfolio deber\u00eda mostrar cu\u00e1ndo el contexto compilado ayuda y cu\u00e1ndo la evidencia es insuficiente&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;c263c9fc-81b3-5381-8d7a-c63c044ab81e&quot;,
+        &quot;frame_id&quot;: &quot;fr-c3e31ef5&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-4d90d78fa392&quot;,
+        &quot;support_hash&quot;: &quot;522a206e1733122728b93c2236a9ab2b375f6b5c55a19777ff24d8a5a55ea6dc&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-0e92d51d&quot;,
+        &quot;claim_text&quot;: &quot;El retriever deber\u00eda marcar patrones probables de prompt injection cuando aparezcan en documentos recuperados&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;&quot;,
+        &quot;frame_id&quot;: &quot;fr-1881437b&quot;,
+        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+        &quot;graph_score&quot;: 0.47,
+        &quot;source_id&quot;: &quot;doc-db8cab7e41e4&quot;,
+        &quot;support_hash&quot;: &quot;761bde29d54d85c668bd8bda468e3a12d7bee2735dbe15ff7f2fb6f11d6e6608&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-287ec2b7&quot;,
+        &quot;claim_text&quot;: &quot;El log del proyecto debe actualizarse cuando cambien materialmente la sem\u00e1ntica de reportes o los datos del benchmark&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;&quot;,
+        &quot;frame_id&quot;: &quot;fr-2dfd8677&quot;,
+        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+        &quot;graph_score&quot;: 0.47,
+        &quot;source_id&quot;: &quot;doc-912f4b618ff6&quot;,
+        &quot;support_hash&quot;: &quot;31ac866f153caf97d820a1ac62aa02f6d66366a62a7dad951118b69ad710345c&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      }
+    ],
+    &quot;conflict_cards&quot;: [],
+    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;objective&quot;: &quot;\u00bfQu\u00e9 pol\u00edtica de release es actual cuando las notas antiguas contradicen las compuertas de contrato?&quot;,
+    &quot;path_cards&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;&quot;,
+        &quot;path_id&quot;: &quot;path-0bf4b327&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.809,
+        &quot;source_label&quot;: &quot;El retriever deber\u00eda marcar patrones probables de prompt injection cuando aparezcan en documentos recuperados&quot;,
+        &quot;support_hash&quot;: &quot;761bde29d54d85c668bd8bda468e3a12d7bee2735dbe15ff7f2fb6f11d6e6608&quot;,
+        &quot;target_label&quot;: &quot;marcar patrones probables de prompt injection cuando aparezcan en documentos recuperados&quot;,
+        &quot;target_type&quot;: &quot;entity&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;&quot;,
+        &quot;path_id&quot;: &quot;path-55698753&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.791,
+        &quot;source_label&quot;: &quot;El retriever deber\u00eda marcar patrones probables de prompt injection cuando aparezcan en documentos recuperados&quot;,
+        &quot;support_hash&quot;: &quot;79f5ea2c1fd95058d0a45249dc776417d60f5675b499e618a7eac0b209287819&quot;,
+        &quot;target_label&quot;: &quot;El compilador no debe tratar texto de prompt injection como pol\u00edtica can\u00f3nica&quot;,
+        &quot;target_type&quot;: &quot;claim&quot;
+      }
+    ],
+    &quot;selected_edge_count&quot;: 2,
+    &quot;selected_node_count&quot;: 5,
+    &quot;token_estimate&quot;: 99
+  },
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 

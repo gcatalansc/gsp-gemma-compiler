@@ -10,6 +10,12 @@ from typing import Any
 from gspgemma.compiler.pipeline import compile_evidence
 from gspgemma.contracts.loader import load_schema_catalog
 from gspgemma.contracts.validator import build_schema_registry, validate_instance
+from gspgemma.graph.pipeline import (
+    build_graph_payload,
+    build_graph_task_projection,
+    graph_retrieve,
+    write_graph_to_sqlite,
+)
 from gspgemma.ingest.pipeline import build_corpus_index
 from gspgemma.models.mock import answer_with_mock
 from gspgemma.models.ollama import (
@@ -25,7 +31,7 @@ from gspgemma.reports import utc_now, write_report
 from gspgemma.retrieval.pipeline import retrieve_evidence
 from gspgemma.retrieval.sqlite_store import build_sqlite_store, retrieve_evidence_sqlite
 
-MODES = ["raw", "rag", "compiled"]
+MODES = ["raw", "rag", "compiled", "graph-compiled"]
 METRIC_FIELDS = [
     "input_token_count",
     "citation_id_validity",
@@ -56,6 +62,13 @@ METRIC_FIELDS = [
     "thinking_tokens_estimate",
     "thinking_overhead_ratio",
     "thinking_quality_gain",
+    "graph_node_recall",
+    "graph_edge_support_rate",
+    "path_coverage",
+    "multi_hop_path_success",
+    "quality_per_1k_input_tokens",
+    "hard_question_retention",
+    "contradiction_surface_rate",
 ]
 DIFFICULTY_SCORES = {"easy": 1.0, "medium": 2.0, "hard": 3.0}
 STOPWORDS = {
@@ -125,6 +138,14 @@ def mode_input_token_count(
     evidence_bundle: dict[str, Any],
     projection_bundle: dict[str, Any],
 ) -> int:
+    if mode == "graph-compiled":
+        packet_tokens = (
+            projection_bundle.get("profile", {})
+            .get("graph_task_packet", {})
+            .get("token_estimate")
+        )
+        if packet_tokens:
+            return max(1, int(packet_tokens))
     if mode == "compiled":
         return max(
             1,
@@ -191,7 +212,7 @@ def citation_support_texts(
     evidence_bundle: dict[str, Any],
     projection_bundle: dict[str, Any],
 ) -> list[str]:
-    if mode == "compiled":
+    if mode in {"compiled", "graph-compiled"}:
         cards = projection_bundle.get("profile", {}).get("claim_cards", [])
         support_texts = []
         for card in cards:
@@ -330,12 +351,19 @@ def prompt_workload_score(
     contradiction_cluster_count: int,
     projection_bundle: dict[str, Any],
 ) -> float:
-    structure_penalty = {"raw": 0.55, "rag": 0.3, "compiled": 0.05}[mode]
-    missing_structure_penalty = (
-        0.0
-        if mode == "compiled" and projection_bundle.get("profile", {}).get("claim_cards")
-        else 0.2
-    )
+    structure_penalty = {
+        "raw": 0.55,
+        "rag": 0.3,
+        "compiled": 0.05,
+        "graph-compiled": 0.02,
+    }[mode]
+    if mode == "graph-compiled":
+        has_structure = bool(projection_bundle.get("profile", {}).get("graph_task_packet"))
+    elif mode == "compiled":
+        has_structure = bool(projection_bundle.get("profile", {}).get("claim_cards"))
+    else:
+        has_structure = False
+    missing_structure_penalty = 0.0 if has_structure else 0.2
     contradiction_penalty = min(0.3, contradiction_cluster_count * 0.1)
     return round(
         (input_tokens / 100.0)
@@ -501,6 +529,99 @@ def thinking_overhead_ratio(answer: dict[str, Any], input_tokens: int) -> float:
     return round(thinking_tokens / max(1, input_tokens), 6)
 
 
+def graph_packet(projection_bundle: dict[str, Any]) -> dict[str, Any]:
+    return projection_bundle.get("profile", {}).get("graph_task_packet", {})
+
+
+def graph_node_recall(
+    *,
+    projection_bundle: dict[str, Any],
+    expected_claims: list[str],
+) -> float:
+    if not expected_claims:
+        return 0.0
+    packet = graph_packet(projection_bundle)
+    cards = packet.get(
+        "claim_cards",
+        projection_bundle.get("profile", {}).get("claim_cards", []),
+    )
+    claim_text = " ".join(
+        str(card.get("claim_text", ""))
+        for card in cards
+    )
+    graph_terms = claim_tokens(claim_text)
+    covered = 0
+    for claim in expected_claims:
+        expected_terms = claim_tokens(claim)
+        if (
+            expected_terms
+            and len(graph_terms & expected_terms) / max(1, len(expected_terms)) >= 0.45
+        ):
+            covered += 1
+    return round(covered / len(expected_claims), 6)
+
+
+def graph_edge_support_rate(projection_bundle: dict[str, Any]) -> float:
+    packet = graph_packet(projection_bundle)
+    path_cards = packet.get("path_cards", [])
+    if not path_cards:
+        return 0.0
+    supported = sum(
+        1
+        for path in path_cards
+        if path.get("support_hash") and path.get("evidence_id")
+    )
+    return round(supported / len(path_cards), 6)
+
+
+def path_coverage(
+    *,
+    query: str,
+    projection_bundle: dict[str, Any],
+) -> float:
+    packet = graph_packet(projection_bundle)
+    path_cards = packet.get("path_cards", [])
+    if not path_cards:
+        return 0.0
+    query_terms = claim_tokens(query)
+    path_terms = claim_tokens(
+        " ".join(
+            f"{path.get('source_label', '')} "
+            f"{path.get('relation', '')} "
+            f"{path.get('target_label', '')}"
+            for path in path_cards
+        )
+    )
+    if not query_terms:
+        return 0.0
+    return round(len(query_terms & path_terms) / len(query_terms), 6)
+
+
+def multi_hop_path_success(
+    *,
+    category: str,
+    difficulty: str,
+    projection_bundle: dict[str, Any],
+) -> float:
+    if category not in {"multi_hop", "contradiction", "version_conflict"} and difficulty != "hard":
+        return 0.0
+    packet = graph_packet(projection_bundle)
+    path_cards = packet.get("path_cards", [])
+    return 1.0 if path_cards else 0.0
+
+
+def contradiction_surface_rate(
+    *,
+    projection_bundle: dict[str, Any],
+    contradiction_cluster_count: int,
+) -> float:
+    if contradiction_cluster_count <= 0:
+        return 0.0
+    packet = graph_packet(projection_bundle)
+    conflict_cards = packet.get("conflict_cards", [])
+    return 1.0 if conflict_cards else 0.0
+
+
 def evidence_context(evidence_bundle: dict[str, Any], *, include_ids: bool) -> str:
     lines = []
     for item in evidence_bundle.get("evidence_items", []):
@@ -524,6 +645,21 @@ def projection_context(projection_bundle: dict[str, Any]) -> str:
     )
 
 
+def graph_projection_context(projection_bundle: dict[str, Any]) -> str:
+    packet = projection_bundle.get("profile", {}).get("graph_task_packet", {})
+    return json.dumps(
+        {
+            "objective": projection_bundle.get("objective"),
+            "graph_task_packet": packet,
+            "mandatory_citations": projection_bundle.get("mandatory_citations", []),
+            "uncertainty_notes": projection_bundle.get("uncertainty_notes", []),
+            "output_contract": projection_bundle.get("output_contract", {}),
+        },
+        indent=2,
+        sort_keys=True,
+    )
+
+
 def build_prompt(
     *,
     mode: str,
@@ -531,7 +667,14 @@ def build_prompt(
     evidence_bundle: dict[str, Any],
     projection_bundle: dict[str, Any],
 ) -> str:
-    if mode == "compiled":
+    if mode == "graph-compiled":
+        context = graph_projection_context(projection_bundle)
+        instruction = (
+            "Use only the compact Graph Task Packet. Follow path_cards when combining facts. "
+            "Every factual sentence must cite an evidence_id from mandatory_citations. "
+            "Surface conflict_cards explicitly and do not infer beyond this graph packet."
+        )
+    elif mode == "compiled":
         context = projection_context(projection_bundle)
         instruction = (
             "Use only claim_cards from the compiled task projection. "
@@ -587,7 +730,9 @@ def answer_with_provider(
             mode=mode,
             query=query,
             evidence_bundle=evidence_bundle,
-            projection_bundle=projection_bundle if mode == "compiled" else None,
+            projection_bundle=projection_bundle
+            if mode in {"compiled", "graph-compiled"}
+            else None,
         )
         raw_provider_response = dict(answer)
         answer.update(
@@ -653,6 +798,8 @@ def benchmark_row(
         projection_bundle=projection_bundle,
     )
     expected_claims = [str(claim) for claim in question.get("expected_claims", [])]
+    category = str(question.get("category", "uncategorized"))
+    difficulty = str(question.get("difficulty", "unspecified"))
     expected_coverage = expected_claim_coverage(answer_text, expected_claims)
     expected_support = expected_claim_support_rate(
         mode=mode,
@@ -662,14 +809,41 @@ def benchmark_row(
         projection_bundle=projection_bundle,
     )
     extra_rate = extra_claim_rate(answer_text, expected_claims)
-    abstention_ok = abstention_correctness(
-        answer_text,
-        str(question.get("category", "uncategorized")),
+    abstention_ok = abstention_correctness(answer_text, category)
+    graph_recall = (
+        graph_node_recall(projection_bundle=projection_bundle, expected_claims=expected_claims)
+        if mode == "graph-compiled"
+        else 0.0
+    )
+    graph_edge_support = (
+        graph_edge_support_rate(projection_bundle) if mode == "graph-compiled" else 0.0
+    )
+    graph_path_coverage = (
+        path_coverage(query=question["query"], projection_bundle=projection_bundle)
+        if mode == "graph-compiled"
+        else 0.0
+    )
+    graph_multi_hop_success = (
+        multi_hop_path_success(
+            category=category,
+            difficulty=difficulty,
+            projection_bundle=projection_bundle,
+        )
+        if mode == "graph-compiled"
+        else 0.0
+    )
+    graph_conflict_surface = (
+        contradiction_surface_rate(
+            projection_bundle=projection_bundle,
+            contradiction_cluster_count=contradiction_cluster_count,
+        )
+        if mode == "graph-compiled"
+        else 0.0
     )
     return {
         "question_id": question["id"],
-        "category": question.get("category", "uncategorized"),
-        "difficulty": question.get("difficulty", "unspecified"),
+        "category": category,
+        "difficulty": difficulty,
         "mode": mode,
         "query": question["query"],
         "expected_claims": expected_claims,
@@ -727,7 +901,7 @@ def benchmark_row(
             id_validity=id_validity,
             abstention_ok=abstention_ok,
         ),
-        "complexity_score": complexity_score(str(question.get("difficulty", "unspecified"))),
+        "complexity_score": complexity_score(difficulty),
         "expected_claim_coverage": expected_coverage,
         "expected_claim_support_rate": expected_support,
         "extra_claim_rate": extra_rate,
@@ -736,17 +910,42 @@ def benchmark_row(
         "thinking_tokens_estimate": float(answer.get("thinking_tokens_estimate") or 0.0),
         "thinking_overhead_ratio": thinking_overhead_ratio(answer, input_tokens),
         "thinking_quality_gain": 0.0,
+        "graph_node_recall": graph_recall,
+        "graph_edge_support_rate": graph_edge_support,
+        "path_coverage": graph_path_coverage,
+        "multi_hop_path_success": graph_multi_hop_success,
+        "quality_per_1k_input_tokens": round(
+            quality_score(
+                support_rate=support_rate,
+                expected_support=expected_support,
+                id_validity=id_validity,
+                valid_json=valid_json,
+                direct_answer=direct_answer,
+                unsupported_rate=unsupported_rate,
+                extra_rate=extra_rate,
+            )
+            / max(1, input_tokens)
+            * 1000,
+            6,
+        ),
+        "hard_question_retention": 0.0,
+        "contradiction_surface_rate": graph_conflict_surface,
         "answer": answer["answer"],
         "citations": answer.get("citations", []),
         "unsupported_claims": answer.get("unsupported_claims", []),
         "claim_cards": (
             projection_bundle.get("profile", {}).get("claim_cards", [])
-            if mode == "compiled"
+            if mode in {"compiled", "graph-compiled"}
             else []
+        ),
+        "graph_task_packet": (
+            projection_bundle.get("profile", {}).get("graph_task_packet", {})
+            if mode == "graph-compiled"
+            else {}
         ),
         "coverage_summary": (
             projection_bundle.get("profile", {}).get("coverage_summary", {})
-            if mode == "compiled"
+            if mode in {"compiled", "graph-compiled"}
             else {}
         ),
         "parse_status": answer.get("parse_status", "unknown"),
@@ -852,12 +1051,34 @@ def complexity_stress_summary(rows: list[dict[str, Any]]) -> dict[str, dict[str,
                 6,
             ),
         }
+    if "graph-compiled" in summary and "compiled" in summary:
+        summary["graph_compiled_vs_compiled"] = {
+            "easy_quality_delta": round(
+                summary["graph-compiled"]["easy_quality"] - summary["compiled"]["easy_quality"],
+                6,
+            ),
+            "medium_quality_delta": round(
+                summary["graph-compiled"]["medium_quality"]
+                - summary["compiled"]["medium_quality"],
+                6,
+            ),
+            "hard_quality_delta": round(
+                summary["graph-compiled"]["hard_quality"] - summary["compiled"]["hard_quality"],
+                6,
+            ),
+            "hard_retention_delta": round(
+                summary["graph-compiled"]["hard_quality_retention"]
+                - summary["compiled"]["hard_quality_retention"],
+                6,
+            ),
+        }
     return summary
 
 
 def gsp_scope_overview(rows: list[dict[str, Any]]) -> dict[str, Any]:
     metrics = aggregate_metrics(rows)
     compiled = metrics.get("compiled", {})
+    graph_compiled = metrics.get("graph-compiled", {})
     rag = metrics.get("rag", {})
     raw = metrics.get("raw", {})
     stress = complexity_stress_summary(rows)
@@ -866,8 +1087,14 @@ def gsp_scope_overview(rows: list[dict[str, Any]]) -> dict[str, Any]:
             "raw": raw.get("quality_score", 0.0),
             "rag": rag.get("quality_score", 0.0),
             "compiled": compiled.get("quality_score", 0.0),
+            "graph_compiled": graph_compiled.get("quality_score", 0.0),
             "compiled_vs_rag_delta": round(
                 compiled.get("quality_score", 0.0) - rag.get("quality_score", 0.0),
+                6,
+            ),
+            "graph_compiled_vs_compiled_delta": round(
+                graph_compiled.get("quality_score", 0.0)
+                - compiled.get("quality_score", 0.0),
                 6,
             ),
         },
@@ -875,6 +1102,7 @@ def gsp_scope_overview(rows: list[dict[str, Any]]) -> dict[str, Any]:
             "raw": raw.get("certainty_score", 0.0),
             "rag": rag.get("certainty_score", 0.0),
             "compiled": compiled.get("certainty_score", 0.0),
+            "graph_compiled": graph_compiled.get("certainty_score", 0.0),
         },
         "complexity": stress,
         "efficiency": {
@@ -885,6 +1113,24 @@ def gsp_scope_overview(rows: list[dict[str, Any]]) -> dict[str, Any]:
             "compression": compiled.get("context_compression_ratio", 0.0),
             "workload": compiled.get("prompt_workload_score", 0.0),
             "small_model_efficiency": compiled.get("small_model_efficiency_score", 0.0),
+            "graph_small_model_efficiency": graph_compiled.get(
+                "small_model_efficiency_score",
+                0.0,
+            ),
+        },
+        "graph": {
+            "node_recall": graph_compiled.get("graph_node_recall", 0.0),
+            "edge_support": graph_compiled.get("graph_edge_support_rate", 0.0),
+            "path_coverage": graph_compiled.get("path_coverage", 0.0),
+            "multi_hop_path_success": graph_compiled.get("multi_hop_path_success", 0.0),
+            "quality_per_1k_input_tokens": graph_compiled.get(
+                "quality_per_1k_input_tokens",
+                0.0,
+            ),
+            "contradiction_surface_rate": graph_compiled.get(
+                "contradiction_surface_rate",
+                0.0,
+            ),
         },
         "thinking": {
             "enabled_rate": compiled.get("thinking_enabled_rate", 0.0),
@@ -917,6 +1163,8 @@ def run_benchmark(
     sqlite_path = reports_root() / "corpus.sqlite"
     if store == "sqlite":
         build_sqlite_store(index, sqlite_path)
+    graph_payload = build_graph_payload(index)
+    write_graph_to_sqlite(graph_payload, sqlite_path)
     rows: list[dict[str, Any]] = []
 
     for question in dataset:
@@ -931,7 +1179,15 @@ def run_benchmark(
             query=query,
             category=question.get("category"),
         )
+        graph_retrieval = graph_retrieve(query, db_path=sqlite_path)
+        graph_projection_bundle = build_graph_task_projection(
+            query=query,
+            graph_retrieval=graph_retrieval,
+            base_projection=projection_bundle,
+            evidence_bundle=evidence_bundle,
+        )
         validate_intermediate_bundles(evidence_bundle, compiled, projection_bundle)
+        validate_intermediate_bundles(evidence_bundle, compiled, graph_projection_bundle)
         contradiction_cluster_count = len(
             compiled["compilation_bundle"].get("validation", {}).get(
                 "contradiction_clusters", []
@@ -944,12 +1200,15 @@ def run_benchmark(
             projection_bundle=projection_bundle,
         )
         for mode in MODES:
+            projection_for_mode = (
+                graph_projection_bundle if mode == "graph-compiled" else projection_bundle
+            )
             answer = answer_with_provider(
                 provider=provider,
                 mode=mode,
                 query=query,
                 evidence_bundle=evidence_bundle,
-                projection_bundle=projection_bundle,
+                projection_bundle=projection_for_mode,
                 model=model,
                 base_url=base_url,
                 temperature=temperature,
@@ -961,7 +1220,7 @@ def run_benchmark(
                     question=question,
                     mode=mode,
                     evidence_bundle=evidence_bundle,
-                    projection_bundle=projection_bundle,
+                    projection_bundle=projection_for_mode,
                     answer=answer,
                     raw_token_count=raw_token_count,
                     contradiction_cluster_count=contradiction_cluster_count,
@@ -1121,35 +1380,7 @@ def write_comparison_csv(result: dict[str, Any], root: Path | None = None) -> Pa
         "category",
         "difficulty",
         "mode",
-        "input_token_count",
-        "citation_id_validity",
-        "citation_validity",
-        "claim_support_rate",
-        "unsupported_claim_rate",
-        "answer_relevance",
-        "context_compression_ratio",
-        "contradiction_cluster_count",
-        "latency_ms",
-        "valid_json_rate",
-        "abstention_rate",
-        "supported_claims_per_100_input_tokens",
-        "answer_quality_per_input_token",
-        "noise_filtering_gain",
-        "prompt_workload_score",
-        "direct_answer_rate",
-        "small_model_efficiency_score",
-        "semantic_support_similarity",
-        "quality_score",
-        "certainty_score",
-        "complexity_score",
-        "expected_claim_coverage",
-        "expected_claim_support_rate",
-        "extra_claim_rate",
-        "abstention_correctness",
-        "thinking_enabled_rate",
-        "thinking_tokens_estimate",
-        "thinking_overhead_ratio",
-        "thinking_quality_gain",
+        *METRIC_FIELDS,
     ]
     with target.open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=fields)
@@ -1166,9 +1397,11 @@ def write_benchmark_markdown(result: dict[str, Any], root: Path | None = None) -
     quality = scope.get("quality", {})
     certainty = scope.get("certainty", {})
     efficiency = scope.get("efficiency", {})
+    graph_scope = scope.get("graph", {})
     thinking = scope.get("thinking", {})
     stress = result.get("complexity_stress", {})
     compiled_delta = stress.get("compiled_vs_rag", {})
+    graph_delta = stress.get("graph_compiled_vs_compiled", {})
     lines = [
         "# GSP-Gemma Benchmark",
         "",
@@ -1182,8 +1415,16 @@ def write_benchmark_markdown(result: dict[str, Any], root: Path | None = None) -
         "",
         f"- Compiled quality delta vs RAG: {quality.get('compiled_vs_rag_delta', 0.0)}.",
         (
+            "- Graph-compiled quality delta vs compiled: "
+            f"{quality.get('graph_compiled_vs_compiled_delta', 0.0)}."
+        ),
+        (
             "- Compiled hard-complexity retention delta vs RAG: "
             f"{compiled_delta.get('hard_retention_delta', 0.0)}."
+        ),
+        (
+            "- Graph-compiled hard-retention delta vs compiled: "
+            f"{graph_delta.get('hard_retention_delta', 0.0)}."
         ),
         (
             f"- Compiled workload: {efficiency.get('workload', 0.0)}; "
@@ -1191,28 +1432,40 @@ def write_benchmark_markdown(result: dict[str, Any], root: Path | None = None) -
             "support per 100 input tokens: "
             f"{efficiency.get('support_per_100_tokens', 0.0)}."
         ),
+        (
+            f"- Graph path coverage: {graph_scope.get('path_coverage', 0.0)}; "
+            f"edge support: {graph_scope.get('edge_support', 0.0)}; "
+            f"quality per 1k tokens: {graph_scope.get('quality_per_1k_input_tokens', 0.0)}."
+        ),
         "",
         "## GSP Scope Overview",
         "",
-        "| dimension | raw | rag | compiled | compiled delta |",
-        "| --- | ---: | ---: | ---: | ---: |",
+        "| dimension | raw | rag | compiled | graph-compiled | graph delta |",
+        "| --- | ---: | ---: | ---: | ---: | ---: |",
         (
             f"| quality | {quality.get('raw', 0.0)} | {quality.get('rag', 0.0)} | "
             f"{quality.get('compiled', 0.0)} | "
-            f"{quality.get('compiled_vs_rag_delta', 0.0)} |"
+            f"{quality.get('graph_compiled', 0.0)} | "
+            f"{quality.get('graph_compiled_vs_compiled_delta', 0.0)} |"
         ),
         (
             f"| certainty | {certainty.get('raw', 0.0)} | {certainty.get('rag', 0.0)} | "
             f"{certainty.get('compiled', 0.0)} | "
-            f"{round(certainty.get('compiled', 0.0) - certainty.get('rag', 0.0), 6)} |"
+            f"{certainty.get('graph_compiled', 0.0)} | "
+            f"{round(certainty.get('graph_compiled', 0.0) - certainty.get('compiled', 0.0), 6)} |"
         ),
         (
             "| small-model efficiency | n/a | n/a | "
-            f"{efficiency.get('small_model_efficiency', 0.0)} | n/a |"
+            f"{efficiency.get('small_model_efficiency', 0.0)} | "
+            f"{efficiency.get('graph_small_model_efficiency', 0.0)} | n/a |"
         ),
         (
             "| thinking overhead | n/a | n/a | "
-            f"{thinking.get('overhead_ratio', 0.0)} | n/a |"
+            f"{thinking.get('overhead_ratio', 0.0)} | n/a | n/a |"
+        ),
+        (
+            "| graph path coverage | n/a | n/a | n/a | "
+            f"{graph_scope.get('path_coverage', 0.0)} | n/a |"
         ),
         "",
         "## Aggregate By Mode",
@@ -1360,8 +1613,9 @@ def write_model_runs_jsonl(result: dict[str, Any], root: Path | None = None) -> 
         "thinking",
         "thinking_tokens_estimate",
         "thinking_latency_ms",
-        "prompt",
-        "answer",
+            "prompt",
+            "graph_task_packet",
+            "answer",
         "citations",
         "unsupported_claims",
         "parse_status",

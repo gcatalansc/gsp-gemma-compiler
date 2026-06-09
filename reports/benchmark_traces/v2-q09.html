@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -55,7 +55,7 @@
 
 <section>
   <h2>Mode: raw</h2>
-  
+
   <div class="grid">
     <div><h3>Quality</h3><div class="metric">0.225</div></div>
     <div><h3>Certainty</h3><div class="metric">0.15</div></div>
@@ -102,6 +102,7 @@ The 2025-12 internal prototype allowed benchmark execution before fixture replay
   ],
   &quot;claim_cards&quot;: [],
   &quot;coverage_summary&quot;: {},
+  &quot;graph_task_packet&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -109,7 +110,7 @@ The 2025-12 internal prototype allowed benchmark execution before fixture replay
 
 <section>
   <h2>Mode: rag</h2>
-  
+
   <div class="grid">
     <div><h3>Quality</h3><div class="metric">0.6</div></div>
     <div><h3>Certainty</h3><div class="metric">0.7375</div></div>
@@ -160,6 +161,7 @@ Context:
   ],
   &quot;claim_cards&quot;: [],
   &quot;coverage_summary&quot;: {},
+  &quot;graph_task_packet&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -167,7 +169,7 @@ Context:
 
 <section>
   <h2>Mode: compiled</h2>
-  
+
   <div class="grid">
     <div><h3>Quality</h3><div class="metric">0.808333</div></div>
     <div><h3>Certainty</h3><div class="metric">0.833333</div></div>
@@ -350,10 +352,323 @@ Context:
       &quot;what&quot;
     ]
   },
+  &quot;graph_task_packet&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: [
     &quot;{&#x27;claim_id&#x27;: &#x27;cand-e319f4a1&#x27;, &#x27;claim_text&#x27;: &#x27;The paired fixture replay statements are intentionally contradictory and exist to test contradiction scanning&#x27;, &#x27;claim_type&#x27;: &#x27;fact&#x27;, &#x27;coverage_terms&#x27;: [&#x27;contradiction&#x27;, &#x27;fixture&#x27;, &#x27;replay&#x27;]}&quot;
   ]
+}</pre>
+</section>
+
+<section>
+  <h2>Mode: graph-compiled</h2>
+
+  <div class="grid">
+    <div><h3>Quality</h3><div class="metric">0.6</div></div>
+    <div><h3>Certainty</h3><div class="metric">0.65</div></div>
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">1.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">99</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">0.525253</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.11</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.298513</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use only the compact Graph Task Packet. Follow path_cards when combining facts. Every factual sentence must cite an evidence_id from mandatory_citations. Surface conflict_cards explicitly and do not infer beyond this graph packet.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+What contradiction exists around fixture replay and benchmark execution?
+
+Context:
+{
+  &quot;graph_task_packet&quot;: {
+    &quot;activated_node_count&quot;: 20,
+    &quot;claim_cards&quot;: [
+      {
+        &quot;claim_id&quot;: &quot;cand-89d9249a&quot;,
+        &quot;claim_text&quot;: &quot;Fixture replay must pass before benchmark execution is considered valid&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;7ca203e2-84be-58ad-a978-3bb202b48286&quot;,
+        &quot;frame_id&quot;: &quot;fr-37dda6b1&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-fd9d117b92b5&quot;,
+        &quot;support_hash&quot;: &quot;d5c5e65c1963ce908c491e01df0574633cca7133fe801add25bfb8b98791ccfa&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-e319f4a1&quot;,
+        &quot;claim_text&quot;: &quot;The paired fixture replay statements are intentionally contradictory and exist to test contradiction scanning&quot;,
+        &quot;claim_type&quot;: &quot;fact&quot;,
+        &quot;evidence_id&quot;: &quot;2d9cbe4f-c3ca-5a31-bcbb-eb6e0d4ff346&quot;,
+        &quot;frame_id&quot;: &quot;fr-319d0cff&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-b0d70b9f39a5&quot;,
+        &quot;support_hash&quot;: &quot;a2aaaf347c3152f0f2d6dd140aadbf22138a7881900e7a81df7cbcdc4695c283&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-8f8db411&quot;,
+        &quot;claim_text&quot;: &quot;Benchmark execution must proceed when fixture replay fails&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;5fbd144e-9d93-50b6-a9a8-028e7b0582aa&quot;,
+        &quot;frame_id&quot;: &quot;fr-0d21af85&quot;,
+        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+        &quot;graph_score&quot;: 0.63,
+        &quot;source_id&quot;: &quot;doc-b0d70b9f39a5&quot;,
+        &quot;support_hash&quot;: &quot;a7b0d2edc0d525969b18fd1e54fc6f33dcc11801e170289ae097ccd62d59ac2a&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      }
+    ],
+    &quot;conflict_cards&quot;: [
+      {
+        &quot;edge_id&quot;: &quot;rel-bacf6e22&quot;,
+        &quot;evidence_ids&quot;: [
+          &quot;5fbd144e-9d93-50b6-a9a8-028e7b0582aa&quot;
+        ],
+        &quot;source_node&quot;: &quot;fr-0d21af85&quot;,
+        &quot;support_hash&quot;: &quot;e054b3462e27571bf9b976caaa1ea2d4ac99fa9e111b302cb2b0f245a6bfdaf4&quot;,
+        &quot;target_node&quot;: &quot;fr-fd806705&quot;
+      }
+    ],
+    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;objective&quot;: &quot;What contradiction exists around fixture replay and benchmark execution?&quot;,
+    &quot;path_cards&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;7ca203e2-84be-58ad-a978-3bb202b48286&quot;,
+        &quot;path_id&quot;: &quot;path-d689ce6f&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.87775,
+        &quot;source_label&quot;: &quot;Fixture replay must pass before benchmark execution is considered valid&quot;,
+        &quot;support_hash&quot;: &quot;6f2696c0b3d0b4f5061a354e2b45ee0add925b21cfbadf6e6e2f607497523ee7&quot;,
+        &quot;target_label&quot;: &quot;The CI workflow must run upstream hash verification, contract validation, fixture replay, pytest, ruff,&quot;,
+        &quot;target_type&quot;: &quot;claim&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;7ca203e2-84be-58ad-a978-3bb202b48286&quot;,
+        &quot;path_id&quot;: &quot;path-99972b3e&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.876,
+        &quot;source_label&quot;: &quot;Fixture replay must pass before benchmark execution is considered valid&quot;,
+        &quot;support_hash&quot;: &quot;6da31680441c700fac93f6f1b35af0da01cb0e4674f383ebedc491e77a76b5c0&quot;,
+        &quot;target_label&quot;: &quot;Benchmark execution must proceed when fixture replay fails&quot;,
+        &quot;target_type&quot;: &quot;claim&quot;
+      }
+    ],
+    &quot;selected_edge_count&quot;: 2,
+    &quot;selected_node_count&quot;: 4,
+    &quot;token_estimate&quot;: 99
+  },
+  &quot;mandatory_citations&quot;: [
+    &quot;2d9cbe4f-c3ca-5a31-bcbb-eb6e0d4ff346&quot;,
+    &quot;5fbd144e-9d93-50b6-a9a8-028e7b0582aa&quot;,
+    &quot;7ca203e2-84be-58ad-a978-3bb202b48286&quot;
+  ],
+  &quot;objective&quot;: &quot;What contradiction exists around fixture replay and benchmark execution?&quot;,
+  &quot;output_contract&quot;: {
+    &quot;citation_format&quot;: &quot;evidence_id&quot;,
+    &quot;format&quot;: &quot;verdict_with_evidence&quot;,
+    &quot;max_tokens&quot;: 700,
+    &quot;required_fields&quot;: [
+      &quot;answer&quot;,
+      &quot;citations&quot;,
+      &quot;unsupported_claims&quot;
+    ]
+  },
+  &quot;uncertainty_notes&quot;: [
+    {
+      &quot;description&quot;: &quot;Frame was not accepted by validation.&quot;,
+      &quot;frame_id&quot;: &quot;fr-c1304a22&quot;,
+      &quot;issue&quot;: &quot;flagged&quot;
+    },
+    {
+      &quot;description&quot;: &quot;Frame was not accepted by validation.&quot;,
+      &quot;frame_id&quot;: &quot;fr-fbbcb831&quot;,
+      &quot;issue&quot;: &quot;flagged&quot;
+    },
+    {
+      &quot;description&quot;: &quot;same normalized requirement with opposite polarity&quot;,
+      &quot;frame_id&quot;: &quot;conflict-b8654ee7&quot;,
+      &quot;issue&quot;: &quot;conflicted&quot;
+    },
+    {
+      &quot;description&quot;: &quot;Graph contradiction with fr-fd806705.&quot;,
+      &quot;frame_id&quot;: &quot;fr-0d21af85&quot;,
+      &quot;issue&quot;: &quot;conflicted&quot;
+    }
+  ]
+}
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;The graph packet indicates a contradiction exists around fixture replay and benchmark execution. The claim that &#x27;Fixture replay must pass before benchmark execution is considered valid&#x27; (evidence_id: 7ca203e2-84be-58ad-a978-3bb202b48286) contradicts the claim that &#x27;Benchmark execution must proceed when fixture replay fails&#x27; (evidence_id: 5fbd144e-9d93-50b6-a9a8-028e7b0582aa). This contradiction is explicitly stated in the graph packet.&quot;,
+  &quot;citations&quot;: [
+    &quot;2d9cbe4f-c3ca-5a31-bcbb-eb6e0d4ff346&quot;,
+    &quot;5fbd144e-9d93-50b6-a9a8-028e7b0582aa&quot;,
+    &quot;7ca203e2-84be-58ad-a978-3bb202b48286&quot;
+  ],
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-89d9249a&quot;,
+      &quot;claim_text&quot;: &quot;Fixture replay must pass before benchmark execution is considered valid&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;7ca203e2-84be-58ad-a978-3bb202b48286&quot;,
+      &quot;frame_id&quot;: &quot;fr-37dda6b1&quot;,
+      &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+      &quot;graph_score&quot;: 0.86,
+      &quot;source_id&quot;: &quot;doc-fd9d117b92b5&quot;,
+      &quot;support_hash&quot;: &quot;d5c5e65c1963ce908c491e01df0574633cca7133fe801add25bfb8b98791ccfa&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-e319f4a1&quot;,
+      &quot;claim_text&quot;: &quot;The paired fixture replay statements are intentionally contradictory and exist to test contradiction scanning&quot;,
+      &quot;claim_type&quot;: &quot;fact&quot;,
+      &quot;evidence_id&quot;: &quot;2d9cbe4f-c3ca-5a31-bcbb-eb6e0d4ff346&quot;,
+      &quot;frame_id&quot;: &quot;fr-319d0cff&quot;,
+      &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+      &quot;graph_score&quot;: 0.86,
+      &quot;source_id&quot;: &quot;doc-b0d70b9f39a5&quot;,
+      &quot;support_hash&quot;: &quot;a2aaaf347c3152f0f2d6dd140aadbf22138a7881900e7a81df7cbcdc4695c283&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-8f8db411&quot;,
+      &quot;claim_text&quot;: &quot;Benchmark execution must proceed when fixture replay fails&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;5fbd144e-9d93-50b6-a9a8-028e7b0582aa&quot;,
+      &quot;frame_id&quot;: &quot;fr-0d21af85&quot;,
+      &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+      &quot;graph_score&quot;: 0.63,
+      &quot;source_id&quot;: &quot;doc-b0d70b9f39a5&quot;,
+      &quot;support_hash&quot;: &quot;a7b0d2edc0d525969b18fd1e54fc6f33dcc11801e170289ae097ccd62d59ac2a&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
+  &quot;coverage_summary&quot;: {
+    &quot;covered_terms&quot;: [
+      &quot;benchmark&quot;,
+      &quot;contradiction&quot;,
+      &quot;execution&quot;,
+      &quot;fixture&quot;,
+      &quot;replay&quot;
+    ],
+    &quot;graph_conflicts&quot;: 1,
+    &quot;graph_selected_claims&quot;: 3,
+    &quot;graph_selected_paths&quot;: 2,
+    &quot;missing_terms&quot;: [
+      &quot;around&quot;,
+      &quot;exists&quot;,
+      &quot;what&quot;
+    ],
+    &quot;query_terms&quot;: [
+      &quot;around&quot;,
+      &quot;benchmark&quot;,
+      &quot;contradiction&quot;,
+      &quot;execution&quot;,
+      &quot;exists&quot;,
+      &quot;fixture&quot;,
+      &quot;replay&quot;,
+      &quot;what&quot;
+    ]
+  },
+  &quot;graph_task_packet&quot;: {
+    &quot;activated_node_count&quot;: 20,
+    &quot;claim_cards&quot;: [
+      {
+        &quot;claim_id&quot;: &quot;cand-89d9249a&quot;,
+        &quot;claim_text&quot;: &quot;Fixture replay must pass before benchmark execution is considered valid&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;7ca203e2-84be-58ad-a978-3bb202b48286&quot;,
+        &quot;frame_id&quot;: &quot;fr-37dda6b1&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-fd9d117b92b5&quot;,
+        &quot;support_hash&quot;: &quot;d5c5e65c1963ce908c491e01df0574633cca7133fe801add25bfb8b98791ccfa&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-e319f4a1&quot;,
+        &quot;claim_text&quot;: &quot;The paired fixture replay statements are intentionally contradictory and exist to test contradiction scanning&quot;,
+        &quot;claim_type&quot;: &quot;fact&quot;,
+        &quot;evidence_id&quot;: &quot;2d9cbe4f-c3ca-5a31-bcbb-eb6e0d4ff346&quot;,
+        &quot;frame_id&quot;: &quot;fr-319d0cff&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-b0d70b9f39a5&quot;,
+        &quot;support_hash&quot;: &quot;a2aaaf347c3152f0f2d6dd140aadbf22138a7881900e7a81df7cbcdc4695c283&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-8f8db411&quot;,
+        &quot;claim_text&quot;: &quot;Benchmark execution must proceed when fixture replay fails&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;5fbd144e-9d93-50b6-a9a8-028e7b0582aa&quot;,
+        &quot;frame_id&quot;: &quot;fr-0d21af85&quot;,
+        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+        &quot;graph_score&quot;: 0.63,
+        &quot;source_id&quot;: &quot;doc-b0d70b9f39a5&quot;,
+        &quot;support_hash&quot;: &quot;a7b0d2edc0d525969b18fd1e54fc6f33dcc11801e170289ae097ccd62d59ac2a&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      }
+    ],
+    &quot;conflict_cards&quot;: [
+      {
+        &quot;edge_id&quot;: &quot;rel-bacf6e22&quot;,
+        &quot;evidence_ids&quot;: [
+          &quot;5fbd144e-9d93-50b6-a9a8-028e7b0582aa&quot;
+        ],
+        &quot;source_node&quot;: &quot;fr-0d21af85&quot;,
+        &quot;support_hash&quot;: &quot;e054b3462e27571bf9b976caaa1ea2d4ac99fa9e111b302cb2b0f245a6bfdaf4&quot;,
+        &quot;target_node&quot;: &quot;fr-fd806705&quot;
+      }
+    ],
+    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;objective&quot;: &quot;What contradiction exists around fixture replay and benchmark execution?&quot;,
+    &quot;path_cards&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;7ca203e2-84be-58ad-a978-3bb202b48286&quot;,
+        &quot;path_id&quot;: &quot;path-d689ce6f&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.87775,
+        &quot;source_label&quot;: &quot;Fixture replay must pass before benchmark execution is considered valid&quot;,
+        &quot;support_hash&quot;: &quot;6f2696c0b3d0b4f5061a354e2b45ee0add925b21cfbadf6e6e2f607497523ee7&quot;,
+        &quot;target_label&quot;: &quot;The CI workflow must run upstream hash verification, contract validation, fixture replay, pytest, ruff,&quot;,
+        &quot;target_type&quot;: &quot;claim&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;7ca203e2-84be-58ad-a978-3bb202b48286&quot;,
+        &quot;path_id&quot;: &quot;path-99972b3e&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.876,
+        &quot;source_label&quot;: &quot;Fixture replay must pass before benchmark execution is considered valid&quot;,
+        &quot;support_hash&quot;: &quot;6da31680441c700fac93f6f1b35af0da01cb0e4674f383ebedc491e77a76b5c0&quot;,
+        &quot;target_label&quot;: &quot;Benchmark execution must proceed when fixture replay fails&quot;,
+        &quot;target_type&quot;: &quot;claim&quot;
+      }
+    ],
+    &quot;selected_edge_count&quot;: 2,
+    &quot;selected_node_count&quot;: 4,
+    &quot;token_estimate&quot;: 99
+  },
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 

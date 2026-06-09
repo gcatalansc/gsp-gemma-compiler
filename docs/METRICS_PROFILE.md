@@ -2,11 +2,12 @@
 
 This profile defines the deterministic metrics emitted by `python -m gspgemma benchmark`.
 
-The benchmark compares three modes:
+The benchmark compares four modes:
 
 - `raw`: mock answer over unstructured context with no structured citations.
 - `rag`: mock answer over retrieved evidence items with evidence citations.
 - `compiled`: mock answer over `TaskProjectionBundle` mandatory citations after deterministic semantic compilation.
+- `graph-compiled`: mock answer over a compact Graph Task Packet projected from an offline semantic graph.
 
 Reports are written to:
 
@@ -34,6 +35,7 @@ Estimated input token count for the mode.
 
 - `raw` and `rag`: tokens in retrieved evidence text.
 - `compiled`: tokens in projected injected blocks.
+- `graph-compiled`: tokens in graph-projected injected blocks.
 
 The estimator is intentionally deterministic and local: whitespace token count with a lower bound of 1.
 
@@ -44,7 +46,8 @@ Whether answer citations resolve to retrieved evidence IDs.
 - `1.0`: all emitted citations exist in the `EvidenceBundle`.
 - `0.0`: no citations were emitted or at least one citation does not resolve.
 
-This makes `raw` directly comparable to `rag` and `compiled` without relying on an LLM judge.
+This makes `raw` directly comparable to `rag`, `compiled`, and `graph-compiled` without
+relying on an LLM judge.
 
 ### citation_id_validity
 
@@ -219,6 +222,40 @@ Thinking tokens divided by input tokens. Lower is better for equal quality.
 Quality delta between `thinking=on` and the matching `thinking=off` run for the same model,
 question, and mode. It is `0.0` outside `benchmark-matrix`.
 
+### graph_node_recall
+
+Fraction of expected claims whose terms are covered by claim nodes selected into the Graph Task
+Packet. This measures whether the offline graph helped preserve answer coverage.
+
+### graph_edge_support_rate
+
+Fraction of selected graph path edges that carry both `support_hash` and evidence provenance.
+This should remain high; unsupported edges invalidate the GSP graph thesis.
+
+### path_coverage
+
+Lexical overlap between the query and selected path cards. It measures whether the runtime
+subgraph includes useful traversal routes instead of isolated facts.
+
+### multi_hop_path_success
+
+Whether hard, contradiction, version-conflict, or multi-hop questions received at least one
+selected path card.
+
+### quality_per_1k_input_tokens
+
+`quality_score` normalized by prompt size and scaled to 1,000 input tokens. This is the main
+efficiency-facing quality metric for small local models.
+
+### hard_question_retention
+
+Reserved row-level field for hard-question retention diagnostics. The aggregate retention view
+is reported in `complexity_stress`.
+
+### contradiction_surface_rate
+
+Whether a graph-compiled row surfaced conflict cards when contradiction clusters exist.
+
 ## Aggregation
 
 `metrics.json` stores:
@@ -227,7 +264,7 @@ question, and mode. It is `0.0` outside `benchmark-matrix`.
 - `metrics`: arithmetic mean per mode for each metric.
 - `metrics_by_difficulty`: arithmetic mean per difficulty and mode.
 - `complexity_stress`: quality retention and degradation by difficulty.
-- `gsp_scope_overview`: compact view of quality, certainty, complexity, efficiency, and thinking.
+- `gsp_scope_overview`: compact view of quality, certainty, complexity, efficiency, graph, and thinking.
 - `checked_count`: number of benchmark rows.
 - `failed_count` and `failures`: report-compatible failure fields.
 
@@ -242,6 +279,10 @@ card is the compact compiled unit sent to the model: claim text, evidence ID, su
 source ID, support hash, and support status.
 For multi-hop, contradiction, and version-conflict questions, compiled rows may include one
 `secondary_quote` per claim card plus a `coverage_summary` with query terms covered and missing.
+
+Graph-compiled rows also include `graph_task_packet`: selected claim cards, path cards,
+conflict cards, mandatory citations, selected node/edge counts, and the explicit instruction
+not to infer beyond the packet. The offline graph remains richer than what the LLM sees.
 
 `trace.html` stores a human-auditable single-query path: stored evidence, canonical bundles, the final prompt sent to the model for each mode, model output, citations, and row metrics.
 

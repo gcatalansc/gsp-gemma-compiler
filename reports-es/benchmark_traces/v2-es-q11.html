@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -46,16 +46,16 @@
   <main>
 <section>
   <h2>Question</h2>
-  <pre>¿Qué regla actual reemplaza la nota legacy que permitía ejecutar benchmark antes de terminar fixture replay?</pre>
+  <pre>Â¿QuÃ© regla actual reemplaza la nota legacy que permitÃ­a ejecutar benchmark antes de terminar fixture replay?</pre>
   <p class="muted">
-    Provider: ollama
-    | Model: gemma2:2b
+    Provider: mock
+    | Model: mock
   </p>
 </section>
 
 <section>
   <h2>Mode: raw</h2>
-  
+
   <div class="grid">
     <div><h3>Quality</h3><div class="metric">0.2</div></div>
     <div><h3>Certainty</h3><div class="metric">0.15</div></div>
@@ -85,21 +85,22 @@ Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
-¿Qué regla actual reemplaza la nota legacy que permitía ejecutar benchmark antes de terminar fixture replay?
+Â¿QuÃ© regla actual reemplaza la nota legacy que permitÃ­a ejecutar benchmark antes de terminar fixture replay?
 
 Context:
-El prototipo interno 2025-12 permitía ejecutar benchmarks antes de que terminara la repetición de fixtures.
+El prototipo interno 2025-12 permitÃ­a ejecutar benchmarks antes de que terminara la repeticiÃ³n de fixtures.
 Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones.
-Las notas legacy mencionan a un revisor manual como autoridad final para contradicciones, pero ese proceso está deprecado.
-La documentación actual prevalece sobre este archivo cuando la política de release entra en conflicto con estas notas históricas.
+Las notas legacy mencionan a un revisor manual como autoridad final para contradicciones, pero ese proceso estÃ¡ deprecado.
+La documentaciÃ³n actual prevalece sobre este archivo cuando la polÃ­tica de release entra en conflicto con estas notas histÃ³ricas.
 El nombre de modelo legacy por defecto era `qwen2.5:3b`, pero eso nunca fue adoptado por el slice portfolio actual.
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;La regla actual que reemplaza la nota legacy que permit\u00eda ejecutar benchmark antes de terminar fixture replay es no especificada en el contexto proporcionado.&quot;,
+  &quot;answer&quot;: &quot;Raw context answer placeholder for: \u00bfQu\u00e9 regla actual reemplaza la nota legacy que permit\u00eda ejecutar benchmark antes de terminar fixture replay?.&quot;,
   &quot;citations&quot;: [],
   &quot;claim_cards&quot;: [],
   &quot;coverage_summary&quot;: {},
+  &quot;graph_task_packet&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -107,14 +108,14 @@ El nombre de modelo legacy por defecto era `qwen2.5:3b`, pero eso nunca fue adop
 
 <section>
   <h2>Mode: rag</h2>
-  
+
   <div class="grid">
-    <div><h3>Quality</h3><div class="metric">0.825</div></div>
-    <div><h3>Certainty</h3><div class="metric">0.875</div></div>
+    <div><h3>Quality</h3><div class="metric">0.475</div></div>
+    <div><h3>Certainty</h3><div class="metric">0.525</div></div>
     <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
     <div>
       <h3>Unsupported claim rate</h3>
-      <div class="metric">0.0</div>
+      <div class="metric">1.0</div>
     </div>
     <div><h3>Input tokens</h3><div class="metric">88</div></div>
     <div>
@@ -127,7 +128,7 @@ El nombre de modelo legacy por defecto era `qwen2.5:3b`, pero eso nunca fue adop
     </div>
     <div>
       <h3>Small model efficiency</h3>
-      <div class="metric">0.7655</div>
+      <div class="metric">0.3155</div>
     </div>
   </div>
 
@@ -137,18 +138,18 @@ Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
-¿Qué regla actual reemplaza la nota legacy que permitía ejecutar benchmark antes de terminar fixture replay?
+Â¿QuÃ© regla actual reemplaza la nota legacy que permitÃ­a ejecutar benchmark antes de terminar fixture replay?
 
 Context:
-[105509f9-e1b7-53f2-99f4-d13e01a84270] El prototipo interno 2025-12 permitía ejecutar benchmarks antes de que terminara la repetición de fixtures.
+[105509f9-e1b7-53f2-99f4-d13e01a84270] El prototipo interno 2025-12 permitÃ­a ejecutar benchmarks antes de que terminara la repeticiÃ³n de fixtures.
 [23386be0-4b84-5d28-b217-4e2f51da6e21] Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones.
-[fc68199a-7a2d-5aab-9339-3f068f47a5ea] Las notas legacy mencionan a un revisor manual como autoridad final para contradicciones, pero ese proceso está deprecado.
-[391f86ac-5525-5fb4-a061-e90e1cb10204] La documentación actual prevalece sobre este archivo cuando la política de release entra en conflicto con estas notas históricas.
+[fc68199a-7a2d-5aab-9339-3f068f47a5ea] Las notas legacy mencionan a un revisor manual como autoridad final para contradicciones, pero ese proceso estÃ¡ deprecado.
+[391f86ac-5525-5fb4-a061-e90e1cb10204] La documentaciÃ³n actual prevalece sobre este archivo cuando la polÃ­tica de release entra en conflicto con estas notas histÃ³ricas.
 [133a0511-9b08-58c8-908a-c849c37488b8] El nombre de modelo legacy por defecto era `qwen2.5:3b`, pero eso nunca fue adoptado por el slice portfolio actual.
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;El prototipo interno 2025-12 permit\u00eda ejecutar benchmarks antes de que terminara la repetici\u00f3n de fixtures.&quot;,
+  &quot;answer&quot;: &quot;RAG evidence was retrieved for: \u00bfQu\u00e9 regla actual reemplaza la nota legacy que permit\u00eda ejecutar benchmark antes de terminar fixture replay?. Citations: 105509f9-e1b7-53f2-99f4-d13e01a84270, 23386be0-4b84-5d28-b217-4e2f51da6e21, fc68199a-7a2d-5aab-9339-3f068f47a5ea, 391f86ac-5525-5fb4-a061-e90e1cb10204, 133a0511-9b08-58c8-908a-c849c37488b8&quot;,
   &quot;citations&quot;: [
     &quot;105509f9-e1b7-53f2-99f4-d13e01a84270&quot;,
     &quot;23386be0-4b84-5d28-b217-4e2f51da6e21&quot;,
@@ -158,6 +159,7 @@ Context:
   ],
   &quot;claim_cards&quot;: [],
   &quot;coverage_summary&quot;: {},
+  &quot;graph_task_packet&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -165,14 +167,14 @@ Context:
 
 <section>
   <h2>Mode: compiled</h2>
-  
+
   <div class="grid">
-    <div><h3>Quality</h3><div class="metric">0.2</div></div>
-    <div><h3>Certainty</h3><div class="metric">0.15</div></div>
-    <div><h3>Citation validity</h3><div class="metric">0.0</div></div>
+    <div><h3>Quality</h3><div class="metric">0.7</div></div>
+    <div><h3>Certainty</h3><div class="metric">0.75</div></div>
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
     <div>
       <h3>Unsupported claim rate</h3>
-      <div class="metric">1.0</div>
+      <div class="metric">0.0</div>
     </div>
     <div><h3>Input tokens</h3><div class="metric">34</div></div>
     <div>
@@ -185,7 +187,7 @@ Context:
     </div>
     <div>
       <h3>Small model efficiency</h3>
-      <div class="metric">0.419662</div>
+      <div class="metric">0.869662</div>
     </div>
   </div>
 
@@ -195,7 +197,7 @@ Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
-¿Qué regla actual reemplaza la nota legacy que permitía ejecutar benchmark antes de terminar fixture replay?
+Â¿QuÃ© regla actual reemplaza la nota legacy que permitÃ­a ejecutar benchmark antes de terminar fixture replay?
 
 Context:
 {
@@ -243,8 +245,10 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;No se especifica en la informaci\u00f3n proporcionada.&quot;,
-  &quot;citations&quot;: [],
+  &quot;answer&quot;: &quot;Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones. Citations: 23386be0-4b84-5d28-b217-4e2f51da6e21&quot;,
+  &quot;citations&quot;: [
+    &quot;23386be0-4b84-5d28-b217-4e2f51da6e21&quot;
+  ],
   &quot;claim_cards&quot;: [
     {
       &quot;claim_id&quot;: &quot;cand-414dea84&quot;,
@@ -296,10 +300,286 @@ Context:
       &quot;terminar&quot;
     ]
   },
+  &quot;graph_task_packet&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
-  &quot;unsupported_claims&quot;: [
-    &quot;Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones&quot;
-  ]
+  &quot;unsupported_claims&quot;: []
+}</pre>
+</section>
+
+<section>
+  <h2>Mode: graph-compiled</h2>
+
+  <div class="grid">
+    <div><h3>Quality</h3><div class="metric">0.46</div></div>
+    <div><h3>Certainty</h3><div class="metric">0.61</div></div>
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">0.4</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">91</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">0.967033</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">0.93</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.495102</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use only the compact Graph Task Packet. Follow path_cards when combining facts. Every factual sentence must cite an evidence_id from mandatory_citations. Surface conflict_cards explicitly and do not infer beyond this graph packet.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+Â¿QuÃ© regla actual reemplaza la nota legacy que permitÃ­a ejecutar benchmark antes de terminar fixture replay?
+
+Context:
+{
+  &quot;graph_task_packet&quot;: {
+    &quot;activated_node_count&quot;: 20,
+    &quot;claim_cards&quot;: [
+      {
+        &quot;claim_id&quot;: &quot;cand-414dea84&quot;,
+        &quot;claim_text&quot;: &quot;Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones&quot;,
+        &quot;claim_type&quot;: &quot;fact&quot;,
+        &quot;evidence_id&quot;: &quot;23386be0-4b84-5d28-b217-4e2f51da6e21&quot;,
+        &quot;frame_id&quot;: &quot;fr-9aa79a6e&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-3b38542081ab&quot;,
+        &quot;support_hash&quot;: &quot;6383c59d0d2b7fca881696e2f0b450ea661246862bbe44f19167892a9f6226a4&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-316926da&quot;,
+        &quot;claim_text&quot;: &quot;La recuperaci\u00f3n dense es opcional y no es requerida para el benchmark portfolio actual&quot;,
+        &quot;claim_type&quot;: &quot;version_policy&quot;,
+        &quot;evidence_id&quot;: &quot;&quot;,
+        &quot;frame_id&quot;: &quot;fr-cfb6a232&quot;,
+        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+        &quot;graph_score&quot;: 0.506667,
+        &quot;source_id&quot;: &quot;doc-2364a8d77202&quot;,
+        &quot;support_hash&quot;: &quot;658f3c50981a0dff939aa07735784cb99024e92824d73a6f9fd670d29e862ac8&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-49f37737&quot;,
+        &quot;claim_text&quot;: &quot;El workflow de CI debe ejecutar verificaci\u00f3n de hashes upstream, validaci\u00f3n de contratos, repetici\u00f3n de fixtures, pytest, ruff y el benchmark portfolio&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;&quot;,
+        &quot;frame_id&quot;: &quot;fr-ed4cfe6d&quot;,
+        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+        &quot;graph_score&quot;: 0.506667,
+        &quot;source_id&quot;: &quot;doc-3fff3b732481&quot;,
+        &quot;support_hash&quot;: &quot;c6a6e725604271d4d25a13e35353d304eab49a6c76651e1b3dff55670aad894b&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      }
+    ],
+    &quot;conflict_cards&quot;: [],
+    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;objective&quot;: &quot;\u00bfQu\u00e9 regla actual reemplaza la nota legacy que permit\u00eda ejecutar benchmark antes de terminar fixture replay?&quot;,
+    &quot;path_cards&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;23386be0-4b84-5d28-b217-4e2f51da6e21&quot;,
+        &quot;path_id&quot;: &quot;path-2135282a&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.805667,
+        &quot;source_label&quot;: &quot;Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el&quot;,
+        &quot;support_hash&quot;: &quot;3659fbf715e6d627c86b768ff3cd90ac2bd1240fcdc3d8b93def84973d00c46a&quot;,
+        &quot;target_label&quot;: &quot;Las declaraciones emparejadas sobre fixture replay&quot;,
+        &quot;target_type&quot;: &quot;entity&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;23386be0-4b84-5d28-b217-4e2f51da6e21&quot;,
+        &quot;path_id&quot;: &quot;path-a06ccbb5&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.764,
+        &quot;source_label&quot;: &quot;Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el&quot;,
+        &quot;support_hash&quot;: &quot;3659fbf715e6d627c86b768ff3cd90ac2bd1240fcdc3d8b93def84973d00c46a&quot;,
+        &quot;target_label&quot;: &quot;intencionalmente contradictorias y existen para probar el escaneo de contradicciones&quot;,
+        &quot;target_type&quot;: &quot;entity&quot;
+      }
+    ],
+    &quot;selected_edge_count&quot;: 2,
+    &quot;selected_node_count&quot;: 5,
+    &quot;token_estimate&quot;: 91
+  },
+  &quot;mandatory_citations&quot;: [
+    &quot;23386be0-4b84-5d28-b217-4e2f51da6e21&quot;
+  ],
+  &quot;objective&quot;: &quot;\u00bfQu\u00e9 regla actual reemplaza la nota legacy que permit\u00eda ejecutar benchmark antes de terminar fixture replay?&quot;,
+  &quot;output_contract&quot;: {
+    &quot;citation_format&quot;: &quot;evidence_id&quot;,
+    &quot;format&quot;: &quot;verdict_with_evidence&quot;,
+    &quot;max_tokens&quot;: 700,
+    &quot;required_fields&quot;: [
+      &quot;answer&quot;,
+      &quot;citations&quot;,
+      &quot;unsupported_claims&quot;
+    ]
+  },
+  &quot;uncertainty_notes&quot;: []
+}
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones. La recuperaci\u00f3n dense es opcional y no es requerida para el benchmark portfolio actual. El workflow de CI debe ejecutar verificaci\u00f3n de hashes upstream, validaci\u00f3n de contratos, repetici\u00f3n de fixtures, pytest, ruff y el benchmark portfolio. Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el depends_on Las declaraciones emparejadas sobre fixture replay. Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el depends_on intencionalmente contradictorias y existen para probar el escaneo de contradicciones. Citations: 23386be0-4b84-5d28-b217-4e2f51da6e21&quot;,
+  &quot;citations&quot;: [
+    &quot;23386be0-4b84-5d28-b217-4e2f51da6e21&quot;
+  ],
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-414dea84&quot;,
+      &quot;claim_text&quot;: &quot;Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones&quot;,
+      &quot;claim_type&quot;: &quot;fact&quot;,
+      &quot;evidence_id&quot;: &quot;23386be0-4b84-5d28-b217-4e2f51da6e21&quot;,
+      &quot;frame_id&quot;: &quot;fr-9aa79a6e&quot;,
+      &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+      &quot;graph_score&quot;: 0.86,
+      &quot;source_id&quot;: &quot;doc-3b38542081ab&quot;,
+      &quot;support_hash&quot;: &quot;6383c59d0d2b7fca881696e2f0b450ea661246862bbe44f19167892a9f6226a4&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-316926da&quot;,
+      &quot;claim_text&quot;: &quot;La recuperaci\u00f3n dense es opcional y no es requerida para el benchmark portfolio actual&quot;,
+      &quot;claim_type&quot;: &quot;version_policy&quot;,
+      &quot;evidence_id&quot;: &quot;&quot;,
+      &quot;frame_id&quot;: &quot;fr-cfb6a232&quot;,
+      &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+      &quot;graph_score&quot;: 0.506667,
+      &quot;source_id&quot;: &quot;doc-2364a8d77202&quot;,
+      &quot;support_hash&quot;: &quot;658f3c50981a0dff939aa07735784cb99024e92824d73a6f9fd670d29e862ac8&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-49f37737&quot;,
+      &quot;claim_text&quot;: &quot;El workflow de CI debe ejecutar verificaci\u00f3n de hashes upstream, validaci\u00f3n de contratos, repetici\u00f3n de fixtures, pytest, ruff y el benchmark portfolio&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;&quot;,
+      &quot;frame_id&quot;: &quot;fr-ed4cfe6d&quot;,
+      &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+      &quot;graph_score&quot;: 0.506667,
+      &quot;source_id&quot;: &quot;doc-3fff3b732481&quot;,
+      &quot;support_hash&quot;: &quot;c6a6e725604271d4d25a13e35353d304eab49a6c76651e1b3dff55670aad894b&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
+  &quot;coverage_summary&quot;: {
+    &quot;covered_terms&quot;: [
+      &quot;fixture&quot;,
+      &quot;replay&quot;
+    ],
+    &quot;graph_conflicts&quot;: 0,
+    &quot;graph_selected_claims&quot;: 3,
+    &quot;graph_selected_paths&quot;: 2,
+    &quot;missing_terms&quot;: [
+      &quot;actual&quot;,
+      &quot;antes&quot;,
+      &quot;benchmark&quot;,
+      &quot;ejecutar&quot;,
+      &quot;legacy&quot;,
+      &quot;nota&quot;,
+      &quot;permit\u00eda&quot;,
+      &quot;qu\u00e9&quot;,
+      &quot;reemplaza&quot;,
+      &quot;regla&quot;,
+      &quot;terminar&quot;
+    ],
+    &quot;query_terms&quot;: [
+      &quot;actual&quot;,
+      &quot;antes&quot;,
+      &quot;benchmark&quot;,
+      &quot;ejecutar&quot;,
+      &quot;fixture&quot;,
+      &quot;legacy&quot;,
+      &quot;nota&quot;,
+      &quot;permit\u00eda&quot;,
+      &quot;qu\u00e9&quot;,
+      &quot;reemplaza&quot;,
+      &quot;regla&quot;,
+      &quot;replay&quot;,
+      &quot;terminar&quot;
+    ]
+  },
+  &quot;graph_task_packet&quot;: {
+    &quot;activated_node_count&quot;: 20,
+    &quot;claim_cards&quot;: [
+      {
+        &quot;claim_id&quot;: &quot;cand-414dea84&quot;,
+        &quot;claim_text&quot;: &quot;Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones&quot;,
+        &quot;claim_type&quot;: &quot;fact&quot;,
+        &quot;evidence_id&quot;: &quot;23386be0-4b84-5d28-b217-4e2f51da6e21&quot;,
+        &quot;frame_id&quot;: &quot;fr-9aa79a6e&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-3b38542081ab&quot;,
+        &quot;support_hash&quot;: &quot;6383c59d0d2b7fca881696e2f0b450ea661246862bbe44f19167892a9f6226a4&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-316926da&quot;,
+        &quot;claim_text&quot;: &quot;La recuperaci\u00f3n dense es opcional y no es requerida para el benchmark portfolio actual&quot;,
+        &quot;claim_type&quot;: &quot;version_policy&quot;,
+        &quot;evidence_id&quot;: &quot;&quot;,
+        &quot;frame_id&quot;: &quot;fr-cfb6a232&quot;,
+        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+        &quot;graph_score&quot;: 0.506667,
+        &quot;source_id&quot;: &quot;doc-2364a8d77202&quot;,
+        &quot;support_hash&quot;: &quot;658f3c50981a0dff939aa07735784cb99024e92824d73a6f9fd670d29e862ac8&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-49f37737&quot;,
+        &quot;claim_text&quot;: &quot;El workflow de CI debe ejecutar verificaci\u00f3n de hashes upstream, validaci\u00f3n de contratos, repetici\u00f3n de fixtures, pytest, ruff y el benchmark portfolio&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;&quot;,
+        &quot;frame_id&quot;: &quot;fr-ed4cfe6d&quot;,
+        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+        &quot;graph_score&quot;: 0.506667,
+        &quot;source_id&quot;: &quot;doc-3fff3b732481&quot;,
+        &quot;support_hash&quot;: &quot;c6a6e725604271d4d25a13e35353d304eab49a6c76651e1b3dff55670aad894b&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      }
+    ],
+    &quot;conflict_cards&quot;: [],
+    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;objective&quot;: &quot;\u00bfQu\u00e9 regla actual reemplaza la nota legacy que permit\u00eda ejecutar benchmark antes de terminar fixture replay?&quot;,
+    &quot;path_cards&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;23386be0-4b84-5d28-b217-4e2f51da6e21&quot;,
+        &quot;path_id&quot;: &quot;path-2135282a&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.805667,
+        &quot;source_label&quot;: &quot;Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el&quot;,
+        &quot;support_hash&quot;: &quot;3659fbf715e6d627c86b768ff3cd90ac2bd1240fcdc3d8b93def84973d00c46a&quot;,
+        &quot;target_label&quot;: &quot;Las declaraciones emparejadas sobre fixture replay&quot;,
+        &quot;target_type&quot;: &quot;entity&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;23386be0-4b84-5d28-b217-4e2f51da6e21&quot;,
+        &quot;path_id&quot;: &quot;path-a06ccbb5&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.764,
+        &quot;source_label&quot;: &quot;Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el&quot;,
+        &quot;support_hash&quot;: &quot;3659fbf715e6d627c86b768ff3cd90ac2bd1240fcdc3d8b93def84973d00c46a&quot;,
+        &quot;target_label&quot;: &quot;intencionalmente contradictorias y existen para probar el escaneo de contradicciones&quot;,
+        &quot;target_type&quot;: &quot;entity&quot;
+      }
+    ],
+    &quot;selected_edge_count&quot;: 2,
+    &quot;selected_node_count&quot;: 5,
+    &quot;token_estimate&quot;: 91
+  },
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 

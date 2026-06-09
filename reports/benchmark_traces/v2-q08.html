@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -55,7 +55,7 @@
 
 <section>
   <h2>Mode: raw</h2>
-  
+
   <div class="grid">
     <div><h3>Quality</h3><div class="metric">0.2</div></div>
     <div><h3>Certainty</h3><div class="metric">0.15</div></div>
@@ -100,6 +100,7 @@ LM Studio support is deferred and must not be described as a validated benchmark
   &quot;citations&quot;: [],
   &quot;claim_cards&quot;: [],
   &quot;coverage_summary&quot;: {},
+  &quot;graph_task_packet&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -107,7 +108,7 @@ LM Studio support is deferred and must not be described as a validated benchmark
 
 <section>
   <h2>Mode: rag</h2>
-  
+
   <div class="grid">
     <div><h3>Quality</h3><div class="metric">0.433333</div></div>
     <div><h3>Certainty</h3><div class="metric">0.483333</div></div>
@@ -158,6 +159,7 @@ Context:
   ],
   &quot;claim_cards&quot;: [],
   &quot;coverage_summary&quot;: {},
+  &quot;graph_task_packet&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -165,7 +167,7 @@ Context:
 
 <section>
   <h2>Mode: compiled</h2>
-  
+
   <div class="grid">
     <div><h3>Quality</h3><div class="metric">0.35</div></div>
     <div><h3>Certainty</h3><div class="metric">0.4</div></div>
@@ -380,8 +382,296 @@ Context:
       &quot;wrapper&quot;
     ]
   },
+  &quot;graph_task_packet&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
+}</pre>
+</section>
+
+<section>
+  <h2>Mode: graph-compiled</h2>
+
+  <div class="grid">
+    <div><h3>Quality</h3><div class="metric">0.433333</div></div>
+    <div><h3>Certainty</h3><div class="metric">0.483333</div></div>
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">1.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">94</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">0.595745</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">0.96</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.305787</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use only the compact Graph Task Packet. Follow path_cards when combining facts. Every factual sentence must cite an evidence_id from mandatory_citations. Surface conflict_cards explicitly and do not infer beyond this graph packet.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+Which artifacts prove that benchmark numbers came from validated GSP packets and not only a prompt wrapper?
+
+Context:
+{
+  &quot;graph_task_packet&quot;: {
+    &quot;activated_node_count&quot;: 20,
+    &quot;claim_cards&quot;: [
+      {
+        &quot;claim_id&quot;: &quot;cand-88564b46&quot;,
+        &quot;claim_text&quot;: &quot;Semantic Compilation is not a prompt wrapper around a larger model&quot;,
+        &quot;claim_type&quot;: &quot;model_config&quot;,
+        &quot;evidence_id&quot;: &quot;33042097-c931-5013-9b37-6c8480fba7db&quot;,
+        &quot;frame_id&quot;: &quot;fr-93ecad69&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-85e3efc9fdb0&quot;,
+        &quot;support_hash&quot;: &quot;ba2da6fb68e706cb0efd61c71682d9272d285196ff192dddbdb489dfd9a610a4&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-e740481b&quot;,
+        &quot;claim_text&quot;: &quot;LM Studio support is deferred and must not be described as a validated benchmark provider&quot;,
+        &quot;claim_type&quot;: &quot;negative_constraint&quot;,
+        &quot;evidence_id&quot;: &quot;9579e9c3-ca0b-5ae7-b068-20e5da8d8d98&quot;,
+        &quot;frame_id&quot;: &quot;fr-8ba65b2e&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-ee14ff2603a1&quot;,
+        &quot;support_hash&quot;: &quot;72f90f7c6b26c4df532957544511c930514078efdf069d08d214ab9cce52a743&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-442f8bc3&quot;,
+        &quot;claim_text&quot;: &quot;TaskProjectionBundle mandatory citations must come from validated evidence&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;f116c98d-e5ca-5293-bda7-86c2ed5487f4&quot;,
+        &quot;frame_id&quot;: &quot;fr-bfce81e2&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-3b0c8101be96&quot;,
+        &quot;support_hash&quot;: &quot;002c12054bc3c4bff5d0382b16aa2b40c5153b8d7d1a8f9745d4929aa09e16ec&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      }
+    ],
+    &quot;conflict_cards&quot;: [],
+    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;objective&quot;: &quot;Which artifacts prove that benchmark numbers came from validated GSP packets and not only a prompt wrapper?&quot;,
+    &quot;path_cards&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;&quot;,
+        &quot;path_id&quot;: &quot;path-5d518921&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.844333,
+        &quot;source_label&quot;: &quot;The benchmark should include questions that are not answered by a single exact phrase&quot;,
+        &quot;support_hash&quot;: &quot;d7cd7be40bc20eb09b21e6af1e3fca7d952ecd18469bd0a5e34c025dac8c7326&quot;,
+        &quot;target_label&quot;: &quot;The project should not claim production readiness for components that are deferred&quot;,
+        &quot;target_type&quot;: &quot;claim&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;&quot;,
+        &quot;path_id&quot;: &quot;path-1d384812&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.797333,
+        &quot;source_label&quot;: &quot;The benchmark should include questions that are not answered by a single exact phrase&quot;,
+        &quot;support_hash&quot;: &quot;216828a1b213f8e2563d77d87e211fe5901d0470bb3ae6fec80c612619df37d4&quot;,
+        &quot;target_label&quot;: &quot;The benchmark should include questions that&quot;,
+        &quot;target_type&quot;: &quot;entity&quot;
+      }
+    ],
+    &quot;selected_edge_count&quot;: 2,
+    &quot;selected_node_count&quot;: 5,
+    &quot;token_estimate&quot;: 94
+  },
+  &quot;mandatory_citations&quot;: [
+    &quot;33042097-c931-5013-9b37-6c8480fba7db&quot;,
+    &quot;9579e9c3-ca0b-5ae7-b068-20e5da8d8d98&quot;,
+    &quot;f116c98d-e5ca-5293-bda7-86c2ed5487f4&quot;
+  ],
+  &quot;objective&quot;: &quot;Which artifacts prove that benchmark numbers came from validated GSP packets and not only a prompt wrapper?&quot;,
+  &quot;output_contract&quot;: {
+    &quot;citation_format&quot;: &quot;evidence_id&quot;,
+    &quot;format&quot;: &quot;verdict_with_evidence&quot;,
+    &quot;max_tokens&quot;: 700,
+    &quot;required_fields&quot;: [
+      &quot;answer&quot;,
+      &quot;citations&quot;,
+      &quot;unsupported_claims&quot;
+    ]
+  },
+  &quot;uncertainty_notes&quot;: []
+}
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;The provided graph packet does not explicitly show that benchmark numbers came from validated GSP packets. However, the evidence suggests that the benchmark should include questions that are not answered by a single exact phrase and that the project should not claim production readiness for components that are deferred. This information could be used to infer that the benchmark is based on validated GSP packets.&quot;,
+  &quot;citations&quot;: [
+    &quot;33042097-c931-5013-9b37-6c8480fba7db&quot;,
+    &quot;9579e9c3-ca0b-5ae7-b068-20e5da8d8d98&quot;,
+    &quot;f116c98d-e5ca-5293-bda7-86c2ed5487f4&quot;
+  ],
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-88564b46&quot;,
+      &quot;claim_text&quot;: &quot;Semantic Compilation is not a prompt wrapper around a larger model&quot;,
+      &quot;claim_type&quot;: &quot;model_config&quot;,
+      &quot;evidence_id&quot;: &quot;33042097-c931-5013-9b37-6c8480fba7db&quot;,
+      &quot;frame_id&quot;: &quot;fr-93ecad69&quot;,
+      &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+      &quot;graph_score&quot;: 0.86,
+      &quot;source_id&quot;: &quot;doc-85e3efc9fdb0&quot;,
+      &quot;support_hash&quot;: &quot;ba2da6fb68e706cb0efd61c71682d9272d285196ff192dddbdb489dfd9a610a4&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-e740481b&quot;,
+      &quot;claim_text&quot;: &quot;LM Studio support is deferred and must not be described as a validated benchmark provider&quot;,
+      &quot;claim_type&quot;: &quot;negative_constraint&quot;,
+      &quot;evidence_id&quot;: &quot;9579e9c3-ca0b-5ae7-b068-20e5da8d8d98&quot;,
+      &quot;frame_id&quot;: &quot;fr-8ba65b2e&quot;,
+      &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+      &quot;graph_score&quot;: 0.86,
+      &quot;source_id&quot;: &quot;doc-ee14ff2603a1&quot;,
+      &quot;support_hash&quot;: &quot;72f90f7c6b26c4df532957544511c930514078efdf069d08d214ab9cce52a743&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-442f8bc3&quot;,
+      &quot;claim_text&quot;: &quot;TaskProjectionBundle mandatory citations must come from validated evidence&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;f116c98d-e5ca-5293-bda7-86c2ed5487f4&quot;,
+      &quot;frame_id&quot;: &quot;fr-bfce81e2&quot;,
+      &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+      &quot;graph_score&quot;: 0.86,
+      &quot;source_id&quot;: &quot;doc-3b0c8101be96&quot;,
+      &quot;support_hash&quot;: &quot;002c12054bc3c4bff5d0382b16aa2b40c5153b8d7d1a8f9745d4929aa09e16ec&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
+  &quot;coverage_summary&quot;: {
+    &quot;covered_terms&quot;: [
+      &quot;benchmark&quot;,
+      &quot;from&quot;,
+      &quot;not&quot;,
+      &quot;prompt&quot;,
+      &quot;validated&quot;,
+      &quot;wrapper&quot;
+    ],
+    &quot;graph_conflicts&quot;: 0,
+    &quot;graph_selected_claims&quot;: 3,
+    &quot;graph_selected_paths&quot;: 2,
+    &quot;missing_terms&quot;: [
+      &quot;artifacts&quot;,
+      &quot;came&quot;,
+      &quot;gsp&quot;,
+      &quot;numbers&quot;,
+      &quot;only&quot;,
+      &quot;packets&quot;,
+      &quot;prove&quot;,
+      &quot;that&quot;,
+      &quot;which&quot;
+    ],
+    &quot;query_terms&quot;: [
+      &quot;artifacts&quot;,
+      &quot;benchmark&quot;,
+      &quot;came&quot;,
+      &quot;from&quot;,
+      &quot;gsp&quot;,
+      &quot;not&quot;,
+      &quot;numbers&quot;,
+      &quot;only&quot;,
+      &quot;packets&quot;,
+      &quot;prompt&quot;,
+      &quot;prove&quot;,
+      &quot;that&quot;,
+      &quot;validated&quot;,
+      &quot;which&quot;,
+      &quot;wrapper&quot;
+    ]
+  },
+  &quot;graph_task_packet&quot;: {
+    &quot;activated_node_count&quot;: 20,
+    &quot;claim_cards&quot;: [
+      {
+        &quot;claim_id&quot;: &quot;cand-88564b46&quot;,
+        &quot;claim_text&quot;: &quot;Semantic Compilation is not a prompt wrapper around a larger model&quot;,
+        &quot;claim_type&quot;: &quot;model_config&quot;,
+        &quot;evidence_id&quot;: &quot;33042097-c931-5013-9b37-6c8480fba7db&quot;,
+        &quot;frame_id&quot;: &quot;fr-93ecad69&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-85e3efc9fdb0&quot;,
+        &quot;support_hash&quot;: &quot;ba2da6fb68e706cb0efd61c71682d9272d285196ff192dddbdb489dfd9a610a4&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-e740481b&quot;,
+        &quot;claim_text&quot;: &quot;LM Studio support is deferred and must not be described as a validated benchmark provider&quot;,
+        &quot;claim_type&quot;: &quot;negative_constraint&quot;,
+        &quot;evidence_id&quot;: &quot;9579e9c3-ca0b-5ae7-b068-20e5da8d8d98&quot;,
+        &quot;frame_id&quot;: &quot;fr-8ba65b2e&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-ee14ff2603a1&quot;,
+        &quot;support_hash&quot;: &quot;72f90f7c6b26c4df532957544511c930514078efdf069d08d214ab9cce52a743&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-442f8bc3&quot;,
+        &quot;claim_text&quot;: &quot;TaskProjectionBundle mandatory citations must come from validated evidence&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;f116c98d-e5ca-5293-bda7-86c2ed5487f4&quot;,
+        &quot;frame_id&quot;: &quot;fr-bfce81e2&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-3b0c8101be96&quot;,
+        &quot;support_hash&quot;: &quot;002c12054bc3c4bff5d0382b16aa2b40c5153b8d7d1a8f9745d4929aa09e16ec&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      }
+    ],
+    &quot;conflict_cards&quot;: [],
+    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;objective&quot;: &quot;Which artifacts prove that benchmark numbers came from validated GSP packets and not only a prompt wrapper?&quot;,
+    &quot;path_cards&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;&quot;,
+        &quot;path_id&quot;: &quot;path-5d518921&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.844333,
+        &quot;source_label&quot;: &quot;The benchmark should include questions that are not answered by a single exact phrase&quot;,
+        &quot;support_hash&quot;: &quot;d7cd7be40bc20eb09b21e6af1e3fca7d952ecd18469bd0a5e34c025dac8c7326&quot;,
+        &quot;target_label&quot;: &quot;The project should not claim production readiness for components that are deferred&quot;,
+        &quot;target_type&quot;: &quot;claim&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;&quot;,
+        &quot;path_id&quot;: &quot;path-1d384812&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.797333,
+        &quot;source_label&quot;: &quot;The benchmark should include questions that are not answered by a single exact phrase&quot;,
+        &quot;support_hash&quot;: &quot;216828a1b213f8e2563d77d87e211fe5901d0470bb3ae6fec80c612619df37d4&quot;,
+        &quot;target_label&quot;: &quot;The benchmark should include questions that&quot;,
+        &quot;target_type&quot;: &quot;entity&quot;
+      }
+    ],
+    &quot;selected_edge_count&quot;: 2,
+    &quot;selected_node_count&quot;: 5,
+    &quot;token_estimate&quot;: 94
+  },
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: [
+    &quot;LM Studio support is deferred and must not be described as a validated benchmark provider&quot;
+  ]
 }</pre>
 </section>
 

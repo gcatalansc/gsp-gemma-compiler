@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -46,16 +46,16 @@
   <main>
 <section>
   <h2>Question</h2>
-  <pre>Después del incidente de mayo, ¿qué debe revisarse antes de publicar?</pre>
+  <pre>DespuÃ©s del incidente de mayo, Â¿quÃ© debe revisarse antes de publicar?</pre>
   <p class="muted">
-    Provider: ollama
-    | Model: gemma2:2b
+    Provider: mock
+    | Model: mock
   </p>
 </section>
 
 <section>
   <h2>Mode: raw</h2>
-  
+
   <div class="grid">
     <div><h3>Quality</h3><div class="metric">0.2</div></div>
     <div><h3>Certainty</h3><div class="metric">0.15</div></div>
@@ -85,23 +85,22 @@ Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
-Después del incidente de mayo, ¿qué debe revisarse antes de publicar?
+DespuÃ©s del incidente de mayo, Â¿quÃ© debe revisarse antes de publicar?
 
 Context:
 El checklist de release ahora requiere revisar proveedor, modelo, cantidad de filas y ruta de dataset antes de publicar.
-El log del proyecto debe actualizarse cuando cambien materialmente la semántica de reportes o los datos del benchmark.
+El log del proyecto debe actualizarse cuando cambien materialmente la semÃ¡ntica de reportes o los datos del benchmark.
 El 18 de mayo, un benchmark mock fue presentado accidentalmente como benchmark Ollama en una nota borrador.
-El incidente mostró que los tests pueden mutar el directorio de reportes por defecto si `GSPGEMMA_REPORTS_DIR` no está aislado.
-Después de la corrección, los tests deberían usar un directorio temporal de reportes cuando sea posible.
+El incidente mostrÃ³ que los tests pueden mutar el directorio de reportes por defecto si `GSPGEMMA_REPORTS_DIR` no estÃ¡ aislado.
+DespuÃ©s de la correcciÃ³n, los tests deberÃ­an usar un directorio temporal de reportes cuando sea posible.
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;Antes de publicar, se debe revisar proveedor, modelo, cantidad de filas y ruta de dataset.&quot;,
-  &quot;citations&quot;: [
-    &quot;El checklist de release ahora requiere revisar proveedor, modelo, cantidad de filas y ruta de dataset antes de publicar.&quot;
-  ],
+  &quot;answer&quot;: &quot;Raw context answer placeholder for: Despu\u00e9s del incidente de mayo, \u00bfqu\u00e9 debe revisarse antes de publicar?.&quot;,
+  &quot;citations&quot;: [],
   &quot;claim_cards&quot;: [],
   &quot;coverage_summary&quot;: {},
+  &quot;graph_task_packet&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -109,14 +108,14 @@ Después de la corrección, los tests deberían usar un directorio temporal de r
 
 <section>
   <h2>Mode: rag</h2>
-  
+
   <div class="grid">
-    <div><h3>Quality</h3><div class="metric">0.7</div></div>
-    <div><h3>Certainty</h3><div class="metric">0.75</div></div>
+    <div><h3>Quality</h3><div class="metric">0.35</div></div>
+    <div><h3>Certainty</h3><div class="metric">0.4</div></div>
     <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
     <div>
       <h3>Unsupported claim rate</h3>
-      <div class="metric">0.0</div>
+      <div class="metric">1.0</div>
     </div>
     <div><h3>Input tokens</h3><div class="metric">89</div></div>
     <div>
@@ -129,7 +128,7 @@ Después de la corrección, los tests deberían usar un directorio temporal de r
     </div>
     <div>
       <h3>Small model efficiency</h3>
-      <div class="metric">0.76525</div>
+      <div class="metric">0.31525</div>
     </div>
   </div>
 
@@ -139,18 +138,18 @@ Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
-Después del incidente de mayo, ¿qué debe revisarse antes de publicar?
+DespuÃ©s del incidente de mayo, Â¿quÃ© debe revisarse antes de publicar?
 
 Context:
 [af4408cd-e785-5d1f-8985-67c74d0e2052] El checklist de release ahora requiere revisar proveedor, modelo, cantidad de filas y ruta de dataset antes de publicar.
-[5948e9fe-8499-5f56-ba9e-f876b6d60f00] El log del proyecto debe actualizarse cuando cambien materialmente la semántica de reportes o los datos del benchmark.
+[5948e9fe-8499-5f56-ba9e-f876b6d60f00] El log del proyecto debe actualizarse cuando cambien materialmente la semÃ¡ntica de reportes o los datos del benchmark.
 [10ab72ac-c0c3-501e-8935-8a401ed5eb8d] El 18 de mayo, un benchmark mock fue presentado accidentalmente como benchmark Ollama en una nota borrador.
-[238ac40b-cb6e-5e2b-b555-a06161a920cb] El incidente mostró que los tests pueden mutar el directorio de reportes por defecto si `GSPGEMMA_REPORTS_DIR` no está aislado.
-[e74720de-c13a-59b8-bb27-f685fab17f92] Después de la corrección, los tests deberían usar un directorio temporal de reportes cuando sea posible.
+[238ac40b-cb6e-5e2b-b555-a06161a920cb] El incidente mostrÃ³ que los tests pueden mutar el directorio de reportes por defecto si `GSPGEMMA_REPORTS_DIR` no estÃ¡ aislado.
+[e74720de-c13a-59b8-bb27-f685fab17f92] DespuÃ©s de la correcciÃ³n, los tests deberÃ­an usar un directorio temporal de reportes cuando sea posible.
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;Antes de publicar, se debe revisar proveedor, modelo, cantidad de filas y ruta de dataset.&quot;,
+  &quot;answer&quot;: &quot;RAG evidence was retrieved for: Despu\u00e9s del incidente de mayo, \u00bfqu\u00e9 debe revisarse antes de publicar?. Citations: af4408cd-e785-5d1f-8985-67c74d0e2052, 5948e9fe-8499-5f56-ba9e-f876b6d60f00, 10ab72ac-c0c3-501e-8935-8a401ed5eb8d, 238ac40b-cb6e-5e2b-b555-a06161a920cb, e74720de-c13a-59b8-bb27-f685fab17f92&quot;,
   &quot;citations&quot;: [
     &quot;af4408cd-e785-5d1f-8985-67c74d0e2052&quot;,
     &quot;5948e9fe-8499-5f56-ba9e-f876b6d60f00&quot;,
@@ -160,6 +159,7 @@ Context:
   ],
   &quot;claim_cards&quot;: [],
   &quot;coverage_summary&quot;: {},
+  &quot;graph_task_packet&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -167,7 +167,7 @@ Context:
 
 <section>
   <h2>Mode: compiled</h2>
-  
+
   <div class="grid">
     <div><h3>Quality</h3><div class="metric">0.7</div></div>
     <div><h3>Certainty</h3><div class="metric">0.75</div></div>
@@ -197,7 +197,7 @@ Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
-Después del incidente de mayo, ¿qué debe revisarse antes de publicar?
+DespuÃ©s del incidente de mayo, Â¿quÃ© debe revisarse antes de publicar?
 
 Context:
 {
@@ -287,9 +287,11 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;Antes de publicar, se debe revisar proveedor, modelo, cantidad de filas y ruta de dataset.&quot;,
+  &quot;answer&quot;: &quot;El checklist de release ahora requiere revisar proveedor, modelo, cantidad de filas y ruta de dataset antes de publicar. Citations: 5948e9fe-8499-5f56-ba9e-f876b6d60f00, af4408cd-e785-5d1f-8985-67c74d0e2052, e74720de-c13a-59b8-bb27-f685fab17f92&quot;,
   &quot;citations&quot;: [
-    &quot;af4408cd-e785-5d1f-8985-67c74d0e2052&quot;
+    &quot;5948e9fe-8499-5f56-ba9e-f876b6d60f00&quot;,
+    &quot;af4408cd-e785-5d1f-8985-67c74d0e2052&quot;,
+    &quot;e74720de-c13a-59b8-bb27-f685fab17f92&quot;
   ],
   &quot;claim_cards&quot;: [
     {
@@ -359,6 +361,278 @@ Context:
       &quot;qu\u00e9&quot;,
       &quot;revisarse&quot;
     ]
+  },
+  &quot;graph_task_packet&quot;: {},
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
+}</pre>
+</section>
+
+<section>
+  <h2>Mode: graph-compiled</h2>
+
+  <div class="grid">
+    <div><h3>Quality</h3><div class="metric">0.46</div></div>
+    <div><h3>Certainty</h3><div class="metric">0.61</div></div>
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">0.4</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">97</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">0.917526</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">0.99</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.491126</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use only the compact Graph Task Packet. Follow path_cards when combining facts. Every factual sentence must cite an evidence_id from mandatory_citations. Surface conflict_cards explicitly and do not infer beyond this graph packet.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+DespuÃ©s del incidente de mayo, Â¿quÃ© debe revisarse antes de publicar?
+
+Context:
+{
+  &quot;graph_task_packet&quot;: {
+    &quot;activated_node_count&quot;: 20,
+    &quot;claim_cards&quot;: [
+      {
+        &quot;claim_id&quot;: &quot;cand-80c24d10&quot;,
+        &quot;claim_text&quot;: &quot;El checklist de release ahora requiere revisar proveedor, modelo, cantidad de filas y ruta de dataset antes de publicar&quot;,
+        &quot;claim_type&quot;: &quot;model_config&quot;,
+        &quot;evidence_id&quot;: &quot;af4408cd-e785-5d1f-8985-67c74d0e2052&quot;,
+        &quot;frame_id&quot;: &quot;fr-0d095245&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-912f4b618ff6&quot;,
+        &quot;support_hash&quot;: &quot;9b8f970ee91ba3a601b552e7e1142102a47adee87fcccbcd30272b2223d70209&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-d4ef58ce&quot;,
+        &quot;claim_text&quot;: &quot;Despu\u00e9s de la correcci\u00f3n, los tests deber\u00edan usar un directorio temporal de reportes cuando sea posible&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;e74720de-c13a-59b8-bb27-f685fab17f92&quot;,
+        &quot;frame_id&quot;: &quot;fr-27efc716&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-912f4b618ff6&quot;,
+        &quot;support_hash&quot;: &quot;1e2df3cadaec120eebf1328b6b8de8cc88605907971d33c6eb7a16047e6c905c&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-784e2622&quot;,
+        &quot;claim_text&quot;: &quot;El log del proyecto debe actualizarse cuando cambien materialmente la sem\u00e1ntica de reportes o los datos del benchmark&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;5948e9fe-8499-5f56-ba9e-f876b6d60f00&quot;,
+        &quot;frame_id&quot;: &quot;fr-4eebdcf1&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-912f4b618ff6&quot;,
+        &quot;support_hash&quot;: &quot;dc0f94c1a92d8851bdb6d4dc22fb0d7c325aded3631ecb77d71691946218c707&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      }
+    ],
+    &quot;conflict_cards&quot;: [],
+    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;objective&quot;: &quot;Despu\u00e9s del incidente de mayo, \u00bfqu\u00e9 debe revisarse antes de publicar?&quot;,
+    &quot;path_cards&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;&quot;,
+        &quot;path_id&quot;: &quot;path-f01ce29a&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.846714,
+        &quot;source_label&quot;: &quot;El prompt final de una consulta trazada debe ser visible en `reports/trace.json`&quot;,
+        &quot;support_hash&quot;: &quot;029165561f3cf0a3511efe1ec4d77d120e4026744eced03ee0635c74ad4074c8&quot;,
+        &quot;target_label&quot;: &quot;El prompt final enviado al modelo debe ser visible en `reports/model_runs.jsonl`&quot;,
+        &quot;target_type&quot;: &quot;claim&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;&quot;,
+        &quot;path_id&quot;: &quot;path-e204dbf8&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.846714,
+        &quot;source_label&quot;: &quot;El prompt final de una consulta trazada debe ser visible en `reports/trace.json`&quot;,
+        &quot;support_hash&quot;: &quot;a9bbbcba06d2690fd9daaa2a67e5490c3547312d68f435e0e0644824e2dec46e&quot;,
+        &quot;target_label&quot;: &quot;Trace Explorer debe mostrar la consulta seleccionada, el resumen de datos almacenados y el&quot;,
+        &quot;target_type&quot;: &quot;claim&quot;
+      }
+    ],
+    &quot;selected_edge_count&quot;: 2,
+    &quot;selected_node_count&quot;: 5,
+    &quot;token_estimate&quot;: 97
+  },
+  &quot;mandatory_citations&quot;: [
+    &quot;5948e9fe-8499-5f56-ba9e-f876b6d60f00&quot;,
+    &quot;af4408cd-e785-5d1f-8985-67c74d0e2052&quot;,
+    &quot;e74720de-c13a-59b8-bb27-f685fab17f92&quot;
+  ],
+  &quot;objective&quot;: &quot;Despu\u00e9s del incidente de mayo, \u00bfqu\u00e9 debe revisarse antes de publicar?&quot;,
+  &quot;output_contract&quot;: {
+    &quot;citation_format&quot;: &quot;evidence_id&quot;,
+    &quot;format&quot;: &quot;verdict_with_evidence&quot;,
+    &quot;max_tokens&quot;: 700,
+    &quot;required_fields&quot;: [
+      &quot;answer&quot;,
+      &quot;citations&quot;,
+      &quot;unsupported_claims&quot;
+    ]
+  },
+  &quot;uncertainty_notes&quot;: []
+}
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;El checklist de release ahora requiere revisar proveedor, modelo, cantidad de filas y ruta de dataset antes de publicar. Despu\u00e9s de la correcci\u00f3n, los tests deber\u00edan usar un directorio temporal de reportes cuando sea posible. El log del proyecto debe actualizarse cuando cambien materialmente la sem\u00e1ntica de reportes o los datos del benchmark. El prompt final de una consulta trazada debe ser visible en `reports/trace.json` depends_on El prompt final enviado al modelo debe ser visible en `reports/model_runs.jsonl`. El prompt final de una consulta trazada debe ser visible en `reports/trace.json` depends_on Trace Explorer debe mostrar la consulta seleccionada, el resumen de datos almacenados y el. Citations: 5948e9fe-8499-5f56-ba9e-f876b6d60f00, af4408cd-e785-5d1f-8985-67c74d0e2052, e74720de-c13a-59b8-bb27-f685fab17f92&quot;,
+  &quot;citations&quot;: [
+    &quot;5948e9fe-8499-5f56-ba9e-f876b6d60f00&quot;,
+    &quot;af4408cd-e785-5d1f-8985-67c74d0e2052&quot;,
+    &quot;e74720de-c13a-59b8-bb27-f685fab17f92&quot;
+  ],
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-80c24d10&quot;,
+      &quot;claim_text&quot;: &quot;El checklist de release ahora requiere revisar proveedor, modelo, cantidad de filas y ruta de dataset antes de publicar&quot;,
+      &quot;claim_type&quot;: &quot;model_config&quot;,
+      &quot;evidence_id&quot;: &quot;af4408cd-e785-5d1f-8985-67c74d0e2052&quot;,
+      &quot;frame_id&quot;: &quot;fr-0d095245&quot;,
+      &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+      &quot;graph_score&quot;: 0.86,
+      &quot;source_id&quot;: &quot;doc-912f4b618ff6&quot;,
+      &quot;support_hash&quot;: &quot;9b8f970ee91ba3a601b552e7e1142102a47adee87fcccbcd30272b2223d70209&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-d4ef58ce&quot;,
+      &quot;claim_text&quot;: &quot;Despu\u00e9s de la correcci\u00f3n, los tests deber\u00edan usar un directorio temporal de reportes cuando sea posible&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;e74720de-c13a-59b8-bb27-f685fab17f92&quot;,
+      &quot;frame_id&quot;: &quot;fr-27efc716&quot;,
+      &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+      &quot;graph_score&quot;: 0.86,
+      &quot;source_id&quot;: &quot;doc-912f4b618ff6&quot;,
+      &quot;support_hash&quot;: &quot;1e2df3cadaec120eebf1328b6b8de8cc88605907971d33c6eb7a16047e6c905c&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-784e2622&quot;,
+      &quot;claim_text&quot;: &quot;El log del proyecto debe actualizarse cuando cambien materialmente la sem\u00e1ntica de reportes o los datos del benchmark&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;5948e9fe-8499-5f56-ba9e-f876b6d60f00&quot;,
+      &quot;frame_id&quot;: &quot;fr-4eebdcf1&quot;,
+      &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+      &quot;graph_score&quot;: 0.86,
+      &quot;source_id&quot;: &quot;doc-912f4b618ff6&quot;,
+      &quot;support_hash&quot;: &quot;dc0f94c1a92d8851bdb6d4dc22fb0d7c325aded3631ecb77d71691946218c707&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
+  &quot;coverage_summary&quot;: {
+    &quot;covered_terms&quot;: [
+      &quot;antes&quot;,
+      &quot;debe&quot;,
+      &quot;despu\u00e9s&quot;,
+      &quot;publicar&quot;
+    ],
+    &quot;graph_conflicts&quot;: 0,
+    &quot;graph_selected_claims&quot;: 3,
+    &quot;graph_selected_paths&quot;: 2,
+    &quot;missing_terms&quot;: [
+      &quot;incidente&quot;,
+      &quot;mayo&quot;,
+      &quot;qu\u00e9&quot;,
+      &quot;revisarse&quot;
+    ],
+    &quot;query_terms&quot;: [
+      &quot;antes&quot;,
+      &quot;debe&quot;,
+      &quot;despu\u00e9s&quot;,
+      &quot;incidente&quot;,
+      &quot;mayo&quot;,
+      &quot;publicar&quot;,
+      &quot;qu\u00e9&quot;,
+      &quot;revisarse&quot;
+    ]
+  },
+  &quot;graph_task_packet&quot;: {
+    &quot;activated_node_count&quot;: 20,
+    &quot;claim_cards&quot;: [
+      {
+        &quot;claim_id&quot;: &quot;cand-80c24d10&quot;,
+        &quot;claim_text&quot;: &quot;El checklist de release ahora requiere revisar proveedor, modelo, cantidad de filas y ruta de dataset antes de publicar&quot;,
+        &quot;claim_type&quot;: &quot;model_config&quot;,
+        &quot;evidence_id&quot;: &quot;af4408cd-e785-5d1f-8985-67c74d0e2052&quot;,
+        &quot;frame_id&quot;: &quot;fr-0d095245&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-912f4b618ff6&quot;,
+        &quot;support_hash&quot;: &quot;9b8f970ee91ba3a601b552e7e1142102a47adee87fcccbcd30272b2223d70209&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-d4ef58ce&quot;,
+        &quot;claim_text&quot;: &quot;Despu\u00e9s de la correcci\u00f3n, los tests deber\u00edan usar un directorio temporal de reportes cuando sea posible&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;e74720de-c13a-59b8-bb27-f685fab17f92&quot;,
+        &quot;frame_id&quot;: &quot;fr-27efc716&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-912f4b618ff6&quot;,
+        &quot;support_hash&quot;: &quot;1e2df3cadaec120eebf1328b6b8de8cc88605907971d33c6eb7a16047e6c905c&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-784e2622&quot;,
+        &quot;claim_text&quot;: &quot;El log del proyecto debe actualizarse cuando cambien materialmente la sem\u00e1ntica de reportes o los datos del benchmark&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;5948e9fe-8499-5f56-ba9e-f876b6d60f00&quot;,
+        &quot;frame_id&quot;: &quot;fr-4eebdcf1&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-912f4b618ff6&quot;,
+        &quot;support_hash&quot;: &quot;dc0f94c1a92d8851bdb6d4dc22fb0d7c325aded3631ecb77d71691946218c707&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      }
+    ],
+    &quot;conflict_cards&quot;: [],
+    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;objective&quot;: &quot;Despu\u00e9s del incidente de mayo, \u00bfqu\u00e9 debe revisarse antes de publicar?&quot;,
+    &quot;path_cards&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;&quot;,
+        &quot;path_id&quot;: &quot;path-f01ce29a&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.846714,
+        &quot;source_label&quot;: &quot;El prompt final de una consulta trazada debe ser visible en `reports/trace.json`&quot;,
+        &quot;support_hash&quot;: &quot;029165561f3cf0a3511efe1ec4d77d120e4026744eced03ee0635c74ad4074c8&quot;,
+        &quot;target_label&quot;: &quot;El prompt final enviado al modelo debe ser visible en `reports/model_runs.jsonl`&quot;,
+        &quot;target_type&quot;: &quot;claim&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;&quot;,
+        &quot;path_id&quot;: &quot;path-e204dbf8&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.846714,
+        &quot;source_label&quot;: &quot;El prompt final de una consulta trazada debe ser visible en `reports/trace.json`&quot;,
+        &quot;support_hash&quot;: &quot;a9bbbcba06d2690fd9daaa2a67e5490c3547312d68f435e0e0644824e2dec46e&quot;,
+        &quot;target_label&quot;: &quot;Trace Explorer debe mostrar la consulta seleccionada, el resumen de datos almacenados y el&quot;,
+        &quot;target_type&quot;: &quot;claim&quot;
+      }
+    ],
+    &quot;selected_edge_count&quot;: 2,
+    &quot;selected_node_count&quot;: 5,
+    &quot;token_estimate&quot;: 97
   },
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []

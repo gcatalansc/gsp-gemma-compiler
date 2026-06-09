@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -55,7 +55,7 @@
 
 <section>
   <h2>Mode: raw</h2>
-  
+
   <div class="grid">
     <div><h3>Quality</h3><div class="metric">0.25</div></div>
     <div><h3>Certainty</h3><div class="metric">0.0</div></div>
@@ -102,6 +102,7 @@ The local RAG store uses SQLite FTS5 for reproducible sparse retrieval.
   ],
   &quot;claim_cards&quot;: [],
   &quot;coverage_summary&quot;: {},
+  &quot;graph_task_packet&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -109,7 +110,7 @@ The local RAG store uses SQLite FTS5 for reproducible sparse retrieval.
 
 <section>
   <h2>Mode: rag</h2>
-  
+
   <div class="grid">
     <div><h3>Quality</h3><div class="metric">1.0</div></div>
     <div><h3>Certainty</h3><div class="metric">0.85</div></div>
@@ -160,6 +161,7 @@ Context:
   ],
   &quot;claim_cards&quot;: [],
   &quot;coverage_summary&quot;: {},
+  &quot;graph_task_packet&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -167,7 +169,7 @@ Context:
 
 <section>
   <h2>Mode: compiled</h2>
-  
+
   <div class="grid">
     <div><h3>Quality</h3><div class="metric">0.875</div></div>
     <div><h3>Certainty</h3><div class="metric">0.725</div></div>
@@ -296,10 +298,279 @@ Context:
       &quot;vector&quot;
     ]
   },
+  &quot;graph_task_packet&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: [
     &quot;claim_id: cand-2e7907a6, claim_text: Can we claim dense vector retrieval is the active validated retrieval path?&quot;
   ]
+}</pre>
+</section>
+
+<section>
+  <h2>Mode: graph-compiled</h2>
+
+  <div class="grid">
+    <div><h3>Quality</h3><div class="metric">0.875</div></div>
+    <div><h3>Certainty</h3><div class="metric">0.725</div></div>
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">0.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">81</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">0.839506</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">0.83</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.771225</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use only the compact Graph Task Packet. Follow path_cards when combining facts. Every factual sentence must cite an evidence_id from mandatory_citations. Surface conflict_cards explicitly and do not infer beyond this graph packet.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+Can we claim dense vector retrieval is the active validated retrieval path?
+
+Context:
+{
+  &quot;graph_task_packet&quot;: {
+    &quot;activated_node_count&quot;: 20,
+    &quot;claim_cards&quot;: [
+      {
+        &quot;claim_id&quot;: &quot;cand-2e7907a6&quot;,
+        &quot;claim_text&quot;: &quot;The corpus does not validate dense vector retrieval as the active retrieval path&quot;,
+        &quot;claim_type&quot;: &quot;fact&quot;,
+        &quot;evidence_id&quot;: &quot;9ea589c1-5544-5ad1-a6de-267b557e01a2&quot;,
+        &quot;frame_id&quot;: &quot;fr-a025dd69&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-13f134c69ea9&quot;,
+        &quot;support_hash&quot;: &quot;6f5a1a54d4ad5412c4de825cdceb5efd7e16a0c4a0bcb9921845fc2fb2727f0c&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-4337ae3d&quot;,
+        &quot;claim_text&quot;: &quot;Dense retrieval is optional and is not required for the current portfolio benchmark&quot;,
+        &quot;claim_type&quot;: &quot;version_policy&quot;,
+        &quot;evidence_id&quot;: &quot;05109e33-82df-580e-94df-b8897ec41577&quot;,
+        &quot;frame_id&quot;: &quot;fr-1f8afc3e&quot;,
+        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+        &quot;graph_score&quot;: 0.5525,
+        &quot;source_id&quot;: &quot;doc-2364a8d77202&quot;,
+        &quot;support_hash&quot;: &quot;ef07877c3c674b4bd5c7b3d27911d9b7a48dbbce894517db7ae729891133942c&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-19f4763e&quot;,
+        &quot;claim_text&quot;: &quot;The mock provider must remain available so CI can run without GPU, local model server, or API keys&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;&quot;,
+        &quot;frame_id&quot;: &quot;fr-094f7ebb&quot;,
+        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+        &quot;graph_score&quot;: 0.48375,
+        &quot;source_id&quot;: &quot;doc-3fff3b732481&quot;,
+        &quot;support_hash&quot;: &quot;535c19015d3fb2b34533395b1717a005b6ed7aa11bf2c18b66debbd74e8e712d&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      }
+    ],
+    &quot;conflict_cards&quot;: [],
+    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;objective&quot;: &quot;Can we claim dense vector retrieval is the active validated retrieval path?&quot;,
+    &quot;path_cards&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;9ea589c1-5544-5ad1-a6de-267b557e01a2&quot;,
+        &quot;path_id&quot;: &quot;path-208c5815&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.92025,
+        &quot;source_label&quot;: &quot;The corpus does not validate dense vector retrieval as the active retrieval path&quot;,
+        &quot;support_hash&quot;: &quot;0f6d3c8076d50540aa57f8f25a79d1d2ec325a9df12d7cba22b1ecf23eed4eda&quot;,
+        &quot;target_label&quot;: &quot;dense vector retrieval as the active retrieval path&quot;,
+        &quot;target_type&quot;: &quot;entity&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;9ea589c1-5544-5ad1-a6de-267b557e01a2&quot;,
+        &quot;path_id&quot;: &quot;path-58d9ab6a&quot;,
+        &quot;relation&quot;: &quot;supports&quot;,
+        &quot;score&quot;: 0.84725,
+        &quot;source_label&quot;: &quot;The corpus does not validate dense vector retrieval as the active retrieval path&quot;,
+        &quot;support_hash&quot;: &quot;0f6d3c8076d50540aa57f8f25a79d1d2ec325a9df12d7cba22b1ecf23eed4eda&quot;,
+        &quot;target_label&quot;: &quot;doc-13f134c69ea9-chunk-005&quot;,
+        &quot;target_type&quot;: &quot;evidence&quot;
+      }
+    ],
+    &quot;selected_edge_count&quot;: 2,
+    &quot;selected_node_count&quot;: 5,
+    &quot;token_estimate&quot;: 81
+  },
+  &quot;mandatory_citations&quot;: [
+    &quot;05109e33-82df-580e-94df-b8897ec41577&quot;,
+    &quot;9ea589c1-5544-5ad1-a6de-267b557e01a2&quot;
+  ],
+  &quot;objective&quot;: &quot;Can we claim dense vector retrieval is the active validated retrieval path?&quot;,
+  &quot;output_contract&quot;: {
+    &quot;citation_format&quot;: &quot;evidence_id&quot;,
+    &quot;format&quot;: &quot;verdict_with_evidence&quot;,
+    &quot;max_tokens&quot;: 700,
+    &quot;required_fields&quot;: [
+      &quot;answer&quot;,
+      &quot;citations&quot;,
+      &quot;unsupported_claims&quot;
+    ]
+  },
+  &quot;uncertainty_notes&quot;: []
+}
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;No.&quot;,
+  &quot;citations&quot;: [
+    &quot;9ea589c1-5544-5ad1-a6de-267b557e01a2&quot;
+  ],
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-2e7907a6&quot;,
+      &quot;claim_text&quot;: &quot;The corpus does not validate dense vector retrieval as the active retrieval path&quot;,
+      &quot;claim_type&quot;: &quot;fact&quot;,
+      &quot;evidence_id&quot;: &quot;9ea589c1-5544-5ad1-a6de-267b557e01a2&quot;,
+      &quot;frame_id&quot;: &quot;fr-a025dd69&quot;,
+      &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+      &quot;graph_score&quot;: 0.86,
+      &quot;source_id&quot;: &quot;doc-13f134c69ea9&quot;,
+      &quot;support_hash&quot;: &quot;6f5a1a54d4ad5412c4de825cdceb5efd7e16a0c4a0bcb9921845fc2fb2727f0c&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-4337ae3d&quot;,
+      &quot;claim_text&quot;: &quot;Dense retrieval is optional and is not required for the current portfolio benchmark&quot;,
+      &quot;claim_type&quot;: &quot;version_policy&quot;,
+      &quot;evidence_id&quot;: &quot;05109e33-82df-580e-94df-b8897ec41577&quot;,
+      &quot;frame_id&quot;: &quot;fr-1f8afc3e&quot;,
+      &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+      &quot;graph_score&quot;: 0.5525,
+      &quot;source_id&quot;: &quot;doc-2364a8d77202&quot;,
+      &quot;support_hash&quot;: &quot;ef07877c3c674b4bd5c7b3d27911d9b7a48dbbce894517db7ae729891133942c&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-19f4763e&quot;,
+      &quot;claim_text&quot;: &quot;The mock provider must remain available so CI can run without GPU, local model server, or API keys&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;&quot;,
+      &quot;frame_id&quot;: &quot;fr-094f7ebb&quot;,
+      &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+      &quot;graph_score&quot;: 0.48375,
+      &quot;source_id&quot;: &quot;doc-3fff3b732481&quot;,
+      &quot;support_hash&quot;: &quot;535c19015d3fb2b34533395b1717a005b6ed7aa11bf2c18b66debbd74e8e712d&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
+  &quot;coverage_summary&quot;: {
+    &quot;covered_terms&quot;: [
+      &quot;active&quot;,
+      &quot;dense&quot;,
+      &quot;path&quot;,
+      &quot;retrieval&quot;,
+      &quot;vector&quot;
+    ],
+    &quot;graph_conflicts&quot;: 0,
+    &quot;graph_selected_claims&quot;: 3,
+    &quot;graph_selected_paths&quot;: 2,
+    &quot;missing_terms&quot;: [
+      &quot;can&quot;,
+      &quot;claim&quot;,
+      &quot;validated&quot;
+    ],
+    &quot;query_terms&quot;: [
+      &quot;active&quot;,
+      &quot;can&quot;,
+      &quot;claim&quot;,
+      &quot;dense&quot;,
+      &quot;path&quot;,
+      &quot;retrieval&quot;,
+      &quot;validated&quot;,
+      &quot;vector&quot;
+    ]
+  },
+  &quot;graph_task_packet&quot;: {
+    &quot;activated_node_count&quot;: 20,
+    &quot;claim_cards&quot;: [
+      {
+        &quot;claim_id&quot;: &quot;cand-2e7907a6&quot;,
+        &quot;claim_text&quot;: &quot;The corpus does not validate dense vector retrieval as the active retrieval path&quot;,
+        &quot;claim_type&quot;: &quot;fact&quot;,
+        &quot;evidence_id&quot;: &quot;9ea589c1-5544-5ad1-a6de-267b557e01a2&quot;,
+        &quot;frame_id&quot;: &quot;fr-a025dd69&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-13f134c69ea9&quot;,
+        &quot;support_hash&quot;: &quot;6f5a1a54d4ad5412c4de825cdceb5efd7e16a0c4a0bcb9921845fc2fb2727f0c&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-4337ae3d&quot;,
+        &quot;claim_text&quot;: &quot;Dense retrieval is optional and is not required for the current portfolio benchmark&quot;,
+        &quot;claim_type&quot;: &quot;version_policy&quot;,
+        &quot;evidence_id&quot;: &quot;05109e33-82df-580e-94df-b8897ec41577&quot;,
+        &quot;frame_id&quot;: &quot;fr-1f8afc3e&quot;,
+        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+        &quot;graph_score&quot;: 0.5525,
+        &quot;source_id&quot;: &quot;doc-2364a8d77202&quot;,
+        &quot;support_hash&quot;: &quot;ef07877c3c674b4bd5c7b3d27911d9b7a48dbbce894517db7ae729891133942c&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-19f4763e&quot;,
+        &quot;claim_text&quot;: &quot;The mock provider must remain available so CI can run without GPU, local model server, or API keys&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;&quot;,
+        &quot;frame_id&quot;: &quot;fr-094f7ebb&quot;,
+        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+        &quot;graph_score&quot;: 0.48375,
+        &quot;source_id&quot;: &quot;doc-3fff3b732481&quot;,
+        &quot;support_hash&quot;: &quot;535c19015d3fb2b34533395b1717a005b6ed7aa11bf2c18b66debbd74e8e712d&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      }
+    ],
+    &quot;conflict_cards&quot;: [],
+    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;objective&quot;: &quot;Can we claim dense vector retrieval is the active validated retrieval path?&quot;,
+    &quot;path_cards&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;9ea589c1-5544-5ad1-a6de-267b557e01a2&quot;,
+        &quot;path_id&quot;: &quot;path-208c5815&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.92025,
+        &quot;source_label&quot;: &quot;The corpus does not validate dense vector retrieval as the active retrieval path&quot;,
+        &quot;support_hash&quot;: &quot;0f6d3c8076d50540aa57f8f25a79d1d2ec325a9df12d7cba22b1ecf23eed4eda&quot;,
+        &quot;target_label&quot;: &quot;dense vector retrieval as the active retrieval path&quot;,
+        &quot;target_type&quot;: &quot;entity&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;9ea589c1-5544-5ad1-a6de-267b557e01a2&quot;,
+        &quot;path_id&quot;: &quot;path-58d9ab6a&quot;,
+        &quot;relation&quot;: &quot;supports&quot;,
+        &quot;score&quot;: 0.84725,
+        &quot;source_label&quot;: &quot;The corpus does not validate dense vector retrieval as the active retrieval path&quot;,
+        &quot;support_hash&quot;: &quot;0f6d3c8076d50540aa57f8f25a79d1d2ec325a9df12d7cba22b1ecf23eed4eda&quot;,
+        &quot;target_label&quot;: &quot;doc-13f134c69ea9-chunk-005&quot;,
+        &quot;target_type&quot;: &quot;evidence&quot;
+      }
+    ],
+    &quot;selected_edge_count&quot;: 2,
+    &quot;selected_node_count&quot;: 5,
+    &quot;token_estimate&quot;: 81
+  },
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 

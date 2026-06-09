@@ -4,7 +4,7 @@ Executable portfolio slice derived from the canonical GSP contracts.
 
 The goal is to demonstrate that a small Gemma-class model, or the CI-safe mock provider in this repository, can answer more traceably when raw context is first converted into validated semantic packets.
 
-This is not the full Plataforma and not a generic RAG chatbot. It is a deterministic semantic-compilation slice with upstream schema validation, fixture replay, reports, tests, and a benchmark comparing `raw`, `rag`, and `compiled` modes.
+This is not the full Plataforma and not a generic RAG chatbot. It is a deterministic semantic-compilation slice with upstream schema validation, fixture replay, reports, tests, and a benchmark comparing `raw`, `rag`, `compiled`, and `graph-compiled` modes.
 
 ![Trace Explorer dashboard](docs/assets/trace-explorer-desktop.png)
 ![Trace Explorer Spanish dashboard](docs/assets/trace-explorer-bilingual-es.png)
@@ -62,10 +62,11 @@ Implemented:
 - provenance and basic contradiction guards;
 - upstream-valid `TaskProjectionBundle`;
 - compiled claim cards with supporting quotes, evidence IDs, and support hashes;
+- offline graph index with provenance-backed nodes, edges, and compact graph task packets;
 - CI-safe mock answer provider;
 - Ollama local model provider for recruiter demos;
 - SQLite FTS5 local RAG store;
-- benchmark reports for `raw`, `rag`, and `compiled`;
+- benchmark reports for `raw`, `rag`, `compiled`, and `graph-compiled`;
 - pytest and ruff gates.
 
 Out of scope:
@@ -107,12 +108,15 @@ Run the executable pipeline on the example corpus:
 
 ```bash
 uv run python -m gspgemma ingest examples/corpus
+uv run python -m gspgemma graph-build examples/corpus
 uv run python -m gspgemma retrieve --query "What must pass before benchmark execution?"
 uv run python -m gspgemma compile --query "What must pass before benchmark execution?"
 uv run python -m gspgemma project --query "What must pass before benchmark execution?"
+uv run python -m gspgemma graph-retrieve --query "What must pass before benchmark execution?"
 uv run python -m gspgemma answer --mode raw --provider mock --query "What must pass before benchmark execution?"
 uv run python -m gspgemma answer --mode rag --provider mock --query "What must pass before benchmark execution?"
 uv run python -m gspgemma answer --mode compiled --provider mock --query "What must pass before benchmark execution?"
+uv run python -m gspgemma answer --mode graph-compiled --provider mock --query "What must pass before benchmark execution?"
 uv run python -m gspgemma benchmark --dataset examples/qa_gold.json --provider mock
 ```
 
@@ -132,6 +136,7 @@ Run the recruiter demo with SQLite RAG and Ollama:
 uv run python -m gspgemma validate-contracts
 uv run python -m gspgemma fixture-replay
 uv run python -m gspgemma ingest examples/eval_corpus_v2 --store sqlite
+uv run python -m gspgemma graph-build examples/eval_corpus_v2 --store sqlite
 uv run python -m gspgemma inspect-corpus --corpus-dir examples/eval_corpus_v2 --store sqlite
 uv run python -m gspgemma trace --query "How does a reviewer connect stored chunks, retrieved evidence, and final model prompts?" --corpus-dir examples/eval_corpus_v2 --store sqlite --provider ollama --model gemma2:2b
 uv run python -m gspgemma benchmark --dataset examples/qa_gold_v2.json --corpus-dir examples/eval_corpus_v2 --store sqlite --provider ollama --model gemma2:2b
@@ -144,6 +149,7 @@ Run the Spanish variant into `reports-es/`:
 uv run python -m gspgemma --reports-dir reports-es validate-contracts
 uv run python -m gspgemma --reports-dir reports-es fixture-replay
 uv run python -m gspgemma --reports-dir reports-es ingest examples/eval_corpus_v2_es --store sqlite
+uv run python -m gspgemma --reports-dir reports-es graph-build examples/eval_corpus_v2_es --store sqlite
 uv run python -m gspgemma --reports-dir reports-es inspect-corpus --corpus-dir examples/eval_corpus_v2_es --store sqlite
 uv run python -m gspgemma --reports-dir reports-es trace --query "¿Cómo conecta un revisor los chunks almacenados, la evidencia recuperada y los prompts finales del modelo?" --corpus-dir examples/eval_corpus_v2_es --store sqlite --provider ollama --model gemma2:2b
 uv run python -m gspgemma --reports-dir reports-es benchmark --dataset examples/qa_gold_v2_es.json --corpus-dir examples/eval_corpus_v2_es --store sqlite --provider ollama --model gemma2:2b
@@ -191,9 +197,13 @@ reports/compilation_bundle.json
 reports/validation_report.json
 reports/uncertainty_map.json
 reports/task_projection_bundle.json
+reports/graph_index.json
+reports/graph_index.md
+reports/graph_retrieval.json
 reports/answers_raw.json
 reports/answers_rag.json
 reports/answers_compiled.json
+reports/answers_graph-compiled.json
 reports/metrics.json
 reports/comparison.csv
 reports/benchmark.md
@@ -214,19 +224,22 @@ Current benchmark behavior with the tiny example corpus:
 - `raw` answers without structured citations.
 - `rag` answers with retrieved evidence citations.
 - `compiled` answers from `TaskProjectionBundle` mandatory citations.
+- `graph-compiled` answers from a compact Graph Task Packet with claim cards, path cards, conflict cards, and mandatory citations.
 - `compiled` carries fewer input tokens than raw/RAG by sending claim cards instead of full chunks.
+- `graph-compiled` keeps the rich graph offline and sends only the query-specific subgraph packet to the model.
 - `compiled` claim cards expose the claim text, supporting quote, evidence ID, source ID, and support hash.
 - multi-hop `compiled` claim cards are selected by query coverage and may include a secondary supporting quote.
 - `small_model_efficiency_score`, `supported_claims_per_100_input_tokens`, `noise_filtering_gain`, and `prompt_workload_score` measure whether GSP helps a small model spend less prompt budget on cleanup and more on supported answers.
 - `quality_score`, `certainty_score`, `metrics_by_difficulty`, and `complexity_stress` measure whether answer quality is preserved as questions move from easy to medium and hard.
 - `benchmark-matrix` can compare Gemma 2/3/4 and thinking on/off under `reports/matrix/`.
+- graph metrics measure node recall, edge support, path coverage, multi-hop path success, contradiction surfacing, and quality per 1k input tokens.
 - contradiction clusters are counted in `metrics.json`, `comparison.csv`, and `benchmark.md`.
 
 The benchmark metric definitions are documented in `docs/METRICS_PROFILE.md`.
 The interview walkthrough is documented in `docs/DEMO_SCRIPT.md`.
 
 `trace.html` is the main audit artifact for one question. It shows the retrieved chunks,
-canonical bundles, prompt sent to the final model for `raw`, `rag`, and `compiled`, provider
+canonical bundles, prompt sent to the final model for `raw`, `rag`, `compiled`, and `graph-compiled`, provider
 responses, citations, and row-level metrics.
 
 ## What To Inspect
@@ -235,10 +248,11 @@ For a recruiter walkthrough, inspect these artifacts in order:
 
 1. `reports/ui/index.html`: interactive Trace Explorer for benchmark questions, mode tabs, prompts, answers, metrics, retrieved evidence, and stored chunks.
 2. `reports/corpus_inspection.html`: documents and chunks stored in the local SQLite RAG database.
-3. `reports/trace.html`: one query expanded end to end across `raw`, `rag`, and `compiled`.
+3. `reports/trace.html`: one query expanded end to end across `raw`, `rag`, `compiled`, and `graph-compiled`.
 4. `reports/benchmark.md`: compact benchmark summary.
 5. `reports/benchmark_traces/p1.html`: one benchmark question with the final prompt and answer per mode.
 6. `reports/compilation_bundle.json`: upstream-valid semantic frames, provenance, validation, and contradiction clusters.
+7. `reports/graph_index.json` and `reports/graph_retrieval.json`: offline graph nodes/edges and the selected compact subgraph.
 
 The top of the Trace Explorer has an explicit audit path:
 
@@ -246,6 +260,7 @@ The top of the Trace Explorer has an explicit audit path:
 - `DB / Stored Data`: document and chunk counts plus a link to corpus inspection.
 - `Prompt Sent To Model`: the exact final prompt preview for the selected mode plus a link to `model_runs.jsonl`.
 - `Claims`: the compiled claim cards and unsupported claims for the selected `compiled` row.
+- `Graph`: the compact Graph Task Packet for the selected `graph-compiled` row.
 - `Metrics`: support, compression, workload, direct answer rate, and small-model efficiency for each mode.
 - `Complexity`: filter by category, difficulty, model, and thinking mode in Trace Explorer.
 

@@ -53,6 +53,7 @@ curl.exe http://localhost:11434/api/generate `
 uv run python -m gspgemma validate-contracts
 uv run python -m gspgemma fixture-replay
 uv run python -m gspgemma ingest examples/eval_corpus_v2 --store sqlite
+uv run python -m gspgemma graph-build examples/eval_corpus_v2 --store sqlite
 uv run python -m gspgemma benchmark --dataset examples/qa_gold_v2.json --corpus-dir examples/eval_corpus_v2 --store sqlite --provider ollama --model gemma2:2b
 ```
 

@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -55,7 +55,7 @@
 
 <section>
   <h2>Mode: raw</h2>
-  
+
   <div class="grid">
     <div><h3>Quality</h3><div class="metric">0.225</div></div>
     <div><h3>Certainty</h3><div class="metric">0.15</div></div>
@@ -102,6 +102,7 @@ The portfolio should show when compiled context helps and when evidence is insuf
   ],
   &quot;claim_cards&quot;: [],
   &quot;coverage_summary&quot;: {},
+  &quot;graph_task_packet&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -109,7 +110,7 @@ The portfolio should show when compiled context helps and when evidence is insuf
 
 <section>
   <h2>Mode: rag</h2>
-  
+
   <div class="grid">
     <div><h3>Quality</h3><div class="metric">0.825</div></div>
     <div><h3>Certainty</h3><div class="metric">0.825</div></div>
@@ -160,6 +161,7 @@ Context:
   ],
   &quot;claim_cards&quot;: [],
   &quot;coverage_summary&quot;: {},
+  &quot;graph_task_packet&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -167,7 +169,7 @@ Context:
 
 <section>
   <h2>Mode: compiled</h2>
-  
+
   <div class="grid">
     <div><h3>Quality</h3><div class="metric">0.7</div></div>
     <div><h3>Certainty</h3><div class="metric">0.6</div></div>
@@ -297,6 +299,280 @@ Context:
       &quot;use&quot;,
       &quot;why&quot;
     ]
+  },
+  &quot;graph_task_packet&quot;: {},
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
+}</pre>
+</section>
+
+<section>
+  <h2>Mode: graph-compiled</h2>
+
+  <div class="grid">
+    <div><h3>Quality</h3><div class="metric">0.35</div></div>
+    <div><h3>Certainty</h3><div class="metric">0.4</div></div>
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">1.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">96</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">0.59375</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">0.98</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.305188</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use only the compact Graph Task Packet. Follow path_cards when combining facts. Every factual sentence must cite an evidence_id from mandatory_citations. Surface conflict_cards explicitly and do not infer beyond this graph packet.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+Why should compiled mode use fewer tokens than raw mode on noisy context?
+
+Context:
+{
+  &quot;graph_task_packet&quot;: {
+    &quot;activated_node_count&quot;: 20,
+    &quot;claim_cards&quot;: [
+      {
+        &quot;claim_id&quot;: &quot;cand-2e410943&quot;,
+        &quot;claim_text&quot;: &quot;The portfolio should show when compiled context helps and when evidence is insufficient&quot;,
+        &quot;claim_type&quot;: &quot;fact&quot;,
+        &quot;evidence_id&quot;: &quot;4cd0c7b9-9459-590b-9749-f58fd578ae50&quot;,
+        &quot;frame_id&quot;: &quot;fr-56b5a81d&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-d0bfc79efc32&quot;,
+        &quot;support_hash&quot;: &quot;e0b9efafdfc1cf4ef3aa42e32136591a90534afe4e57805624b404bb4c9b80d9&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-554282ab&quot;,
+        &quot;claim_text&quot;: &quot;The benchmark must compare raw, rag, and compiled modes for the same question set&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;&quot;,
+        &quot;frame_id&quot;: &quot;fr-0a51d7d0&quot;,
+        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+        &quot;graph_score&quot;: 0.515,
+        &quot;source_id&quot;: &quot;doc-797a26195c5a&quot;,
+        &quot;support_hash&quot;: &quot;a6ac12f218472e5323d630705ac1e8e9243d45510e2c117dc8587433f8126460&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-2a943a5f&quot;,
+        &quot;claim_text&quot;: &quot;Trace reports must make provenance auditable by linking retrieved evidence to compiled context&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;&quot;,
+        &quot;frame_id&quot;: &quot;fr-0bd4e39f&quot;,
+        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+        &quot;graph_score&quot;: 0.515,
+        &quot;source_id&quot;: &quot;doc-3b0c8101be96&quot;,
+        &quot;support_hash&quot;: &quot;871a7de8d2ca0f1251a5183fc2d004bfced186eecd9b26eb8943e03df5bb1329&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      }
+    ],
+    &quot;conflict_cards&quot;: [],
+    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;objective&quot;: &quot;Why should compiled mode use fewer tokens than raw mode on noisy context?&quot;,
+    &quot;path_cards&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;4cd0c7b9-9459-590b-9749-f58fd578ae50&quot;,
+        &quot;path_id&quot;: &quot;path-4fbda647&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.809454,
+        &quot;source_label&quot;: &quot;The portfolio should show when compiled context helps and when evidence is insufficient&quot;,
+        &quot;support_hash&quot;: &quot;4c8e31c9a876ed77f9bcab91407dc0982c226ec8a2e51d2cdae517f4386d7761&quot;,
+        &quot;target_label&quot;: &quot;when compiled context helps and when evidence is insufficient&quot;,
+        &quot;target_type&quot;: &quot;entity&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;4cd0c7b9-9459-590b-9749-f58fd578ae50&quot;,
+        &quot;path_id&quot;: &quot;path-2e1acac7&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.793454,
+        &quot;source_label&quot;: &quot;The portfolio should show when compiled context helps and when evidence is insufficient&quot;,
+        &quot;support_hash&quot;: &quot;a4b47842f12e623ad965ef6ad63455ae536c486b93a85e7e6fc69ae743c927a7&quot;,
+        &quot;target_label&quot;: &quot;Trace reports must make provenance auditable by linking retrieved evidence to compiled context&quot;,
+        &quot;target_type&quot;: &quot;claim&quot;
+      }
+    ],
+    &quot;selected_edge_count&quot;: 2,
+    &quot;selected_node_count&quot;: 4,
+    &quot;token_estimate&quot;: 96
+  },
+  &quot;mandatory_citations&quot;: [
+    &quot;4cd0c7b9-9459-590b-9749-f58fd578ae50&quot;
+  ],
+  &quot;objective&quot;: &quot;Why should compiled mode use fewer tokens than raw mode on noisy context?&quot;,
+  &quot;output_contract&quot;: {
+    &quot;citation_format&quot;: &quot;evidence_id&quot;,
+    &quot;format&quot;: &quot;verdict_with_evidence&quot;,
+    &quot;max_tokens&quot;: 700,
+    &quot;required_fields&quot;: [
+      &quot;answer&quot;,
+      &quot;citations&quot;,
+      &quot;unsupported_claims&quot;
+    ]
+  },
+  &quot;uncertainty_notes&quot;: []
+}
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;Compiled mode uses fewer tokens than raw mode on noisy context because it helps to reduce noise and improve performance.&quot;,
+  &quot;citations&quot;: [
+    &quot;4cd0c7b9-9459-590b-9749-f58fd578ae50&quot;
+  ],
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-2e410943&quot;,
+      &quot;claim_text&quot;: &quot;The portfolio should show when compiled context helps and when evidence is insufficient&quot;,
+      &quot;claim_type&quot;: &quot;fact&quot;,
+      &quot;evidence_id&quot;: &quot;4cd0c7b9-9459-590b-9749-f58fd578ae50&quot;,
+      &quot;frame_id&quot;: &quot;fr-56b5a81d&quot;,
+      &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+      &quot;graph_score&quot;: 0.86,
+      &quot;source_id&quot;: &quot;doc-d0bfc79efc32&quot;,
+      &quot;support_hash&quot;: &quot;e0b9efafdfc1cf4ef3aa42e32136591a90534afe4e57805624b404bb4c9b80d9&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-554282ab&quot;,
+      &quot;claim_text&quot;: &quot;The benchmark must compare raw, rag, and compiled modes for the same question set&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;&quot;,
+      &quot;frame_id&quot;: &quot;fr-0a51d7d0&quot;,
+      &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+      &quot;graph_score&quot;: 0.515,
+      &quot;source_id&quot;: &quot;doc-797a26195c5a&quot;,
+      &quot;support_hash&quot;: &quot;a6ac12f218472e5323d630705ac1e8e9243d45510e2c117dc8587433f8126460&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-2a943a5f&quot;,
+      &quot;claim_text&quot;: &quot;Trace reports must make provenance auditable by linking retrieved evidence to compiled context&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;&quot;,
+      &quot;frame_id&quot;: &quot;fr-0bd4e39f&quot;,
+      &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+      &quot;graph_score&quot;: 0.515,
+      &quot;source_id&quot;: &quot;doc-3b0c8101be96&quot;,
+      &quot;support_hash&quot;: &quot;871a7de8d2ca0f1251a5183fc2d004bfced186eecd9b26eb8943e03df5bb1329&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
+  &quot;coverage_summary&quot;: {
+    &quot;covered_terms&quot;: [
+      &quot;compiled&quot;,
+      &quot;context&quot;,
+      &quot;should&quot;
+    ],
+    &quot;graph_conflicts&quot;: 0,
+    &quot;graph_selected_claims&quot;: 3,
+    &quot;graph_selected_paths&quot;: 2,
+    &quot;missing_terms&quot;: [
+      &quot;fewer&quot;,
+      &quot;mode&quot;,
+      &quot;noisy&quot;,
+      &quot;raw&quot;,
+      &quot;than&quot;,
+      &quot;tokens&quot;,
+      &quot;use&quot;,
+      &quot;why&quot;
+    ],
+    &quot;query_terms&quot;: [
+      &quot;compiled&quot;,
+      &quot;context&quot;,
+      &quot;fewer&quot;,
+      &quot;mode&quot;,
+      &quot;noisy&quot;,
+      &quot;raw&quot;,
+      &quot;should&quot;,
+      &quot;than&quot;,
+      &quot;tokens&quot;,
+      &quot;use&quot;,
+      &quot;why&quot;
+    ]
+  },
+  &quot;graph_task_packet&quot;: {
+    &quot;activated_node_count&quot;: 20,
+    &quot;claim_cards&quot;: [
+      {
+        &quot;claim_id&quot;: &quot;cand-2e410943&quot;,
+        &quot;claim_text&quot;: &quot;The portfolio should show when compiled context helps and when evidence is insufficient&quot;,
+        &quot;claim_type&quot;: &quot;fact&quot;,
+        &quot;evidence_id&quot;: &quot;4cd0c7b9-9459-590b-9749-f58fd578ae50&quot;,
+        &quot;frame_id&quot;: &quot;fr-56b5a81d&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-d0bfc79efc32&quot;,
+        &quot;support_hash&quot;: &quot;e0b9efafdfc1cf4ef3aa42e32136591a90534afe4e57805624b404bb4c9b80d9&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-554282ab&quot;,
+        &quot;claim_text&quot;: &quot;The benchmark must compare raw, rag, and compiled modes for the same question set&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;&quot;,
+        &quot;frame_id&quot;: &quot;fr-0a51d7d0&quot;,
+        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+        &quot;graph_score&quot;: 0.515,
+        &quot;source_id&quot;: &quot;doc-797a26195c5a&quot;,
+        &quot;support_hash&quot;: &quot;a6ac12f218472e5323d630705ac1e8e9243d45510e2c117dc8587433f8126460&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-2a943a5f&quot;,
+        &quot;claim_text&quot;: &quot;Trace reports must make provenance auditable by linking retrieved evidence to compiled context&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;&quot;,
+        &quot;frame_id&quot;: &quot;fr-0bd4e39f&quot;,
+        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+        &quot;graph_score&quot;: 0.515,
+        &quot;source_id&quot;: &quot;doc-3b0c8101be96&quot;,
+        &quot;support_hash&quot;: &quot;871a7de8d2ca0f1251a5183fc2d004bfced186eecd9b26eb8943e03df5bb1329&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      }
+    ],
+    &quot;conflict_cards&quot;: [],
+    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;objective&quot;: &quot;Why should compiled mode use fewer tokens than raw mode on noisy context?&quot;,
+    &quot;path_cards&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;4cd0c7b9-9459-590b-9749-f58fd578ae50&quot;,
+        &quot;path_id&quot;: &quot;path-4fbda647&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.809454,
+        &quot;source_label&quot;: &quot;The portfolio should show when compiled context helps and when evidence is insufficient&quot;,
+        &quot;support_hash&quot;: &quot;4c8e31c9a876ed77f9bcab91407dc0982c226ec8a2e51d2cdae517f4386d7761&quot;,
+        &quot;target_label&quot;: &quot;when compiled context helps and when evidence is insufficient&quot;,
+        &quot;target_type&quot;: &quot;entity&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;4cd0c7b9-9459-590b-9749-f58fd578ae50&quot;,
+        &quot;path_id&quot;: &quot;path-2e1acac7&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.793454,
+        &quot;source_label&quot;: &quot;The portfolio should show when compiled context helps and when evidence is insufficient&quot;,
+        &quot;support_hash&quot;: &quot;a4b47842f12e623ad965ef6ad63455ae536c486b93a85e7e6fc69ae743c927a7&quot;,
+        &quot;target_label&quot;: &quot;Trace reports must make provenance auditable by linking retrieved evidence to compiled context&quot;,
+        &quot;target_type&quot;: &quot;claim&quot;
+      }
+    ],
+    &quot;selected_edge_count&quot;: 2,
+    &quot;selected_node_count&quot;: 4,
+    &quot;token_estimate&quot;: 96
   },
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []

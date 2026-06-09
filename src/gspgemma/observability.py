@@ -16,8 +16,15 @@ from gspgemma.evaluation.benchmark import (
     benchmark_row,
     build_prompt,
     evidence_context,
+    graph_projection_context,
     mode_input_token_count,
     projection_context,
+)
+from gspgemma.graph.pipeline import (
+    build_graph_payload,
+    build_graph_task_projection,
+    graph_retrieve,
+    write_graph_to_sqlite,
 )
 from gspgemma.ingest.pipeline import build_corpus_index, default_corpus_index_path
 from gspgemma.models.ollama import DEFAULT_OLLAMA_BASE_URL, DEFAULT_OLLAMA_MODEL
@@ -125,6 +132,11 @@ def context_for_mode(
     evidence_bundle: dict[str, Any],
     projection_bundle: dict[str, Any],
 ) -> dict[str, Any]:
+    if mode == "graph-compiled":
+        return {
+            "kind": "graph_task_packet",
+            "content": json.loads(graph_projection_context(projection_bundle)),
+        }
     if mode == "compiled":
         return {
             "kind": "task_projection_bundle",
@@ -159,7 +171,17 @@ def run_trace(
 
     compiled = compile_evidence(evidence_bundle)
     projection_bundle = build_task_projection(compiled["compilation_bundle"], query=query)
+    graph_payload = build_graph_payload(index)
+    write_graph_to_sqlite(graph_payload, sqlite_path)
+    graph_report = graph_retrieve(query, db_path=sqlite_path)
+    graph_projection_bundle = build_graph_task_projection(
+        query=query,
+        graph_retrieval=graph_report,
+        base_projection=projection_bundle,
+        evidence_bundle=evidence_bundle,
+    )
     validate_trace_bundles(evidence_bundle, compiled, projection_bundle)
+    validate_trace_bundles(evidence_bundle, compiled, graph_projection_bundle)
 
     raw_token_count = mode_input_token_count(
         mode="raw",
@@ -172,18 +194,21 @@ def run_trace(
 
     mode_traces = []
     for mode in MODES:
+        projection_for_mode = (
+            graph_projection_bundle if mode == "graph-compiled" else projection_bundle
+        )
         prompt = build_prompt(
             mode=mode,
             query=query,
             evidence_bundle=evidence_bundle,
-            projection_bundle=projection_bundle,
+            projection_bundle=projection_for_mode,
         )
         answer = answer_with_provider(
             provider=provider,
             mode=mode,
             query=query,
             evidence_bundle=evidence_bundle,
-            projection_bundle=projection_bundle,
+            projection_bundle=projection_for_mode,
             model=model,
             base_url=base_url,
             temperature=temperature,
@@ -194,7 +219,7 @@ def run_trace(
             question={"id": "trace", "query": query},
             mode=mode,
             evidence_bundle=evidence_bundle,
-            projection_bundle=projection_bundle,
+            projection_bundle=projection_for_mode,
             answer=answer,
             raw_token_count=raw_token_count,
             contradiction_cluster_count=contradiction_cluster_count,
@@ -205,7 +230,7 @@ def run_trace(
                 "input_context": context_for_mode(
                     mode=mode,
                     evidence_bundle=evidence_bundle,
-                    projection_bundle=projection_bundle,
+                    projection_bundle=projection_for_mode,
                 ),
                 "prompt": answer.get("prompt", prompt),
                 "answer": {
@@ -252,6 +277,8 @@ def run_trace(
             "validation_report": compiled["validation_report"],
             "uncertainty_map": compiled["uncertainty_map"],
             "task_projection_bundle": projection_bundle,
+            "graph_retrieval": graph_report,
+            "graph_task_projection_bundle": graph_projection_bundle,
         },
         "mode_traces": mode_traces,
     }
@@ -307,6 +334,10 @@ def html_page(title: str, body: str) -> str:
 </body>
 </html>
 """
+
+
+def clean_html(document: str) -> str:
+    return "\n".join(line.rstrip() for line in document.splitlines()) + "\n"
 
 
 def json_block(payload: Any) -> str:
@@ -450,7 +481,7 @@ def write_corpus_inspection_reports(report: dict[str, Any], root: Path | None = 
     target_root = root or reports_root()
     write_report("corpus_inspection.json", report, target_root)
     (target_root / "corpus_inspection.html").write_text(
-        render_corpus_inspection_html(report),
+        clean_html(render_corpus_inspection_html(report)),
         encoding="utf-8",
     )
 
@@ -458,7 +489,10 @@ def write_corpus_inspection_reports(report: dict[str, Any], root: Path | None = 
 def write_trace_reports(trace: dict[str, Any], root: Path | None = None) -> None:
     target_root = root or reports_root()
     write_report("trace.json", trace, target_root)
-    (target_root / "trace.html").write_text(render_trace_html(trace), encoding="utf-8")
+    (target_root / "trace.html").write_text(
+        clean_html(render_trace_html(trace)),
+        encoding="utf-8",
+    )
 
 
 def write_benchmark_trace_reports(result: dict[str, Any], root: Path | None = None) -> None:
@@ -489,7 +523,10 @@ def write_benchmark_trace_reports(result: dict[str, Any], root: Path | None = No
             json.dumps(trace_payload, indent=2, sort_keys=True) + "\n",
             encoding="utf-8",
         )
-        html_path.write_text(render_benchmark_trace_html(trace_payload), encoding="utf-8")
+        html_path.write_text(
+            clean_html(render_benchmark_trace_html(trace_payload)),
+            encoding="utf-8",
+        )
         cards.append(
             f"<li><a href=\"benchmark_traces/{html.escape(question_id)}.html\">"
             f"{html.escape(question_id)}: {html.escape(rows[0]['query'])}</a></li>"
@@ -518,7 +555,7 @@ def write_benchmark_trace_reports(result: dict[str, Any], root: Path | None = No
 </section>
 """
     (target_root / "index.html").write_text(
-        html_page("GSP-Gemma Reports Index", index_body),
+        clean_html(html_page("GSP-Gemma Reports Index", index_body)),
         encoding="utf-8",
     )
 
@@ -532,6 +569,7 @@ def render_benchmark_trace_html(trace_payload: dict[str, Any]) -> str:
             "unsupported_claims": row.get("unsupported_claims", []),
             "coverage_summary": row.get("coverage_summary", {}),
             "claim_cards": row.get("claim_cards", []),
+            "graph_task_packet": row.get("graph_task_packet", {}),
             "parse_status": row.get("parse_status"),
         }
         sections.append(

@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -55,7 +55,7 @@
 
 <section>
   <h2>Mode: raw</h2>
-  
+
   <div class="grid">
     <div><h3>Quality</h3><div class="metric">0.125</div></div>
     <div><h3>Certainty</h3><div class="metric">0.15</div></div>
@@ -103,6 +103,7 @@ The model provider can be changed with the CLI `--model` and `--base-url` option
   ],
   &quot;claim_cards&quot;: [],
   &quot;coverage_summary&quot;: {},
+  &quot;graph_task_packet&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -110,7 +111,7 @@ The model provider can be changed with the CLI `--model` and `--base-url` option
 
 <section>
   <h2>Mode: rag</h2>
-  
+
   <div class="grid">
     <div><h3>Quality</h3><div class="metric">0.875</div></div>
     <div><h3>Certainty</h3><div class="metric">0.875</div></div>
@@ -161,6 +162,7 @@ Context:
   ],
   &quot;claim_cards&quot;: [],
   &quot;coverage_summary&quot;: {},
+  &quot;graph_task_packet&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []
 }</pre>
@@ -168,7 +170,7 @@ Context:
 
 <section>
   <h2>Mode: compiled</h2>
-  
+
   <div class="grid">
     <div><h3>Quality</h3><div class="metric">0.875</div></div>
     <div><h3>Certainty</h3><div class="metric">0.875</div></div>
@@ -288,6 +290,274 @@ Context:
       &quot;sent&quot;,
       &quot;where&quot;
     ]
+  },
+  &quot;graph_task_packet&quot;: {},
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
+}</pre>
+</section>
+
+<section>
+  <h2>Mode: graph-compiled</h2>
+
+  <div class="grid">
+    <div><h3>Quality</h3><div class="metric">0.875</div></div>
+    <div><h3>Certainty</h3><div class="metric">0.875</div></div>
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">0.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">98</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">0.714286</div>
+    </div>
+    <div>
+      <h3>Workload</h3>
+      <div class="metric">1.0</div>
+    </div>
+    <div>
+      <h3>Small model efficiency</h3>
+      <div class="metric">0.760714</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use only the compact Graph Task Packet. Follow path_cards when combining facts. Every factual sentence must cite an evidence_id from mandatory_citations. Surface conflict_cards explicitly and do not infer beyond this graph packet.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+Where can I inspect the prompt sent to the model?
+
+Context:
+{
+  &quot;graph_task_packet&quot;: {
+    &quot;activated_node_count&quot;: 20,
+    &quot;claim_cards&quot;: [
+      {
+        &quot;claim_id&quot;: &quot;cand-592ad91d&quot;,
+        &quot;claim_text&quot;: &quot;The final prompt sent to the model must be visible in `reports/model_runs.jsonl`&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;ef0eda36-81a4-51d6-ba90-b89482b8946f&quot;,
+        &quot;frame_id&quot;: &quot;fr-0cdbefcf&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-e2719a1f20e4&quot;,
+        &quot;support_hash&quot;: &quot;6f8978e632b51fdc63c0140cfaa076fdc9ffdb770f760bea753dbb55d469b54e&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-17bd442b&quot;,
+        &quot;claim_text&quot;: &quot;The Trace Explorer must show the selected query, stored data summary, and prompt sent to the model&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;53b7200c-56ae-5a5c-880f-e39ffc6237f7&quot;,
+        &quot;frame_id&quot;: &quot;fr-d06630ce&quot;,
+        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+        &quot;graph_score&quot;: 0.69,
+        &quot;source_id&quot;: &quot;doc-e2719a1f20e4&quot;,
+        &quot;support_hash&quot;: &quot;3fe2446179c0df586ac3533ca820d5529863ce67ef6d9edf350ad6d32f751533&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-f0649ef3&quot;,
+        &quot;claim_text&quot;: &quot;The Trace Explorer UI must show the prompt sent to the model&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;4a0ed539-28c2-50b7-888b-5a5dc2c26d7f&quot;,
+        &quot;frame_id&quot;: &quot;fr-f4f7cbde&quot;,
+        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+        &quot;graph_score&quot;: 0.69,
+        &quot;source_id&quot;: &quot;doc-0a4f486f54d4&quot;,
+        &quot;support_hash&quot;: &quot;cc07b651d860883866c1f6eb85663ef725b04be8e177c561b45f19fe320b6656&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      }
+    ],
+    &quot;conflict_cards&quot;: [],
+    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;objective&quot;: &quot;Where can I inspect the prompt sent to the model?&quot;,
+    &quot;path_cards&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;ef0eda36-81a4-51d6-ba90-b89482b8946f&quot;,
+        &quot;path_id&quot;: &quot;path-4c4b7e5c&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.936,
+        &quot;source_label&quot;: &quot;The final prompt sent to the model must be visible in `reports/model_runs.jsonl`&quot;,
+        &quot;support_hash&quot;: &quot;d06bb0c4f173048f6c52490d609a5fa6d0fd0e9e12cef361b3f2e393f1dd7862&quot;,
+        &quot;target_label&quot;: &quot;The Trace Explorer must show the selected query, stored data summary, and prompt sent&quot;,
+        &quot;target_type&quot;: &quot;claim&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;ef0eda36-81a4-51d6-ba90-b89482b8946f&quot;,
+        &quot;path_id&quot;: &quot;path-11e69b97&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.909,
+        &quot;source_label&quot;: &quot;The final prompt sent to the model must be visible in `reports/model_runs.jsonl`&quot;,
+        &quot;support_hash&quot;: &quot;681ef1229071c4b15e653eaa6b5ae8aec84e22f3ef97a237517d28cf16fa7d18&quot;,
+        &quot;target_label&quot;: &quot;The Trace Explorer UI must show the prompt sent to the model&quot;,
+        &quot;target_type&quot;: &quot;claim&quot;
+      }
+    ],
+    &quot;selected_edge_count&quot;: 2,
+    &quot;selected_node_count&quot;: 3,
+    &quot;token_estimate&quot;: 98
+  },
+  &quot;mandatory_citations&quot;: [
+    &quot;4a0ed539-28c2-50b7-888b-5a5dc2c26d7f&quot;,
+    &quot;53b7200c-56ae-5a5c-880f-e39ffc6237f7&quot;,
+    &quot;ef0eda36-81a4-51d6-ba90-b89482b8946f&quot;
+  ],
+  &quot;objective&quot;: &quot;Where can I inspect the prompt sent to the model?&quot;,
+  &quot;output_contract&quot;: {
+    &quot;citation_format&quot;: &quot;evidence_id&quot;,
+    &quot;format&quot;: &quot;verdict_with_evidence&quot;,
+    &quot;max_tokens&quot;: 700,
+    &quot;required_fields&quot;: [
+      &quot;answer&quot;,
+      &quot;citations&quot;,
+      &quot;unsupported_claims&quot;
+    ]
+  },
+  &quot;uncertainty_notes&quot;: []
+}
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;The prompt sent to the model can be inspected in `reports/model_runs.jsonl` and the Trace Explorer UI.&quot;,
+  &quot;citations&quot;: [
+    &quot;ef0eda36-81a4-51d6-ba90-b89482b8946f&quot;,
+    &quot;53b7200c-56ae-5a5c-880f-e39ffc6237f7&quot;,
+    &quot;ef0eda36-81a4-51d6-ba90-b89482b8946f&quot;
+  ],
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-592ad91d&quot;,
+      &quot;claim_text&quot;: &quot;The final prompt sent to the model must be visible in `reports/model_runs.jsonl`&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;ef0eda36-81a4-51d6-ba90-b89482b8946f&quot;,
+      &quot;frame_id&quot;: &quot;fr-0cdbefcf&quot;,
+      &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+      &quot;graph_score&quot;: 0.86,
+      &quot;source_id&quot;: &quot;doc-e2719a1f20e4&quot;,
+      &quot;support_hash&quot;: &quot;6f8978e632b51fdc63c0140cfaa076fdc9ffdb770f760bea753dbb55d469b54e&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-17bd442b&quot;,
+      &quot;claim_text&quot;: &quot;The Trace Explorer must show the selected query, stored data summary, and prompt sent to the model&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;53b7200c-56ae-5a5c-880f-e39ffc6237f7&quot;,
+      &quot;frame_id&quot;: &quot;fr-d06630ce&quot;,
+      &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+      &quot;graph_score&quot;: 0.69,
+      &quot;source_id&quot;: &quot;doc-e2719a1f20e4&quot;,
+      &quot;support_hash&quot;: &quot;3fe2446179c0df586ac3533ca820d5529863ce67ef6d9edf350ad6d32f751533&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-f0649ef3&quot;,
+      &quot;claim_text&quot;: &quot;The Trace Explorer UI must show the prompt sent to the model&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;4a0ed539-28c2-50b7-888b-5a5dc2c26d7f&quot;,
+      &quot;frame_id&quot;: &quot;fr-f4f7cbde&quot;,
+      &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+      &quot;graph_score&quot;: 0.69,
+      &quot;source_id&quot;: &quot;doc-0a4f486f54d4&quot;,
+      &quot;support_hash&quot;: &quot;cc07b651d860883866c1f6eb85663ef725b04be8e177c561b45f19fe320b6656&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
+  &quot;coverage_summary&quot;: {
+    &quot;covered_terms&quot;: [
+      &quot;model&quot;,
+      &quot;prompt&quot;,
+      &quot;sent&quot;
+    ],
+    &quot;graph_conflicts&quot;: 0,
+    &quot;graph_selected_claims&quot;: 3,
+    &quot;graph_selected_paths&quot;: 2,
+    &quot;missing_terms&quot;: [
+      &quot;can&quot;,
+      &quot;inspect&quot;,
+      &quot;where&quot;
+    ],
+    &quot;query_terms&quot;: [
+      &quot;can&quot;,
+      &quot;inspect&quot;,
+      &quot;model&quot;,
+      &quot;prompt&quot;,
+      &quot;sent&quot;,
+      &quot;where&quot;
+    ]
+  },
+  &quot;graph_task_packet&quot;: {
+    &quot;activated_node_count&quot;: 20,
+    &quot;claim_cards&quot;: [
+      {
+        &quot;claim_id&quot;: &quot;cand-592ad91d&quot;,
+        &quot;claim_text&quot;: &quot;The final prompt sent to the model must be visible in `reports/model_runs.jsonl`&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;ef0eda36-81a4-51d6-ba90-b89482b8946f&quot;,
+        &quot;frame_id&quot;: &quot;fr-0cdbefcf&quot;,
+        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+        &quot;graph_score&quot;: 0.86,
+        &quot;source_id&quot;: &quot;doc-e2719a1f20e4&quot;,
+        &quot;support_hash&quot;: &quot;6f8978e632b51fdc63c0140cfaa076fdc9ffdb770f760bea753dbb55d469b54e&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-17bd442b&quot;,
+        &quot;claim_text&quot;: &quot;The Trace Explorer must show the selected query, stored data summary, and prompt sent to the model&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;53b7200c-56ae-5a5c-880f-e39ffc6237f7&quot;,
+        &quot;frame_id&quot;: &quot;fr-d06630ce&quot;,
+        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+        &quot;graph_score&quot;: 0.69,
+        &quot;source_id&quot;: &quot;doc-e2719a1f20e4&quot;,
+        &quot;support_hash&quot;: &quot;3fe2446179c0df586ac3533ca820d5529863ce67ef6d9edf350ad6d32f751533&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      },
+      {
+        &quot;claim_id&quot;: &quot;cand-f0649ef3&quot;,
+        &quot;claim_text&quot;: &quot;The Trace Explorer UI must show the prompt sent to the model&quot;,
+        &quot;claim_type&quot;: &quot;requirement&quot;,
+        &quot;evidence_id&quot;: &quot;4a0ed539-28c2-50b7-888b-5a5dc2c26d7f&quot;,
+        &quot;frame_id&quot;: &quot;fr-f4f7cbde&quot;,
+        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+        &quot;graph_score&quot;: 0.69,
+        &quot;source_id&quot;: &quot;doc-0a4f486f54d4&quot;,
+        &quot;support_hash&quot;: &quot;cc07b651d860883866c1f6eb85663ef725b04be8e177c561b45f19fe320b6656&quot;,
+        &quot;support_status&quot;: &quot;supported&quot;
+      }
+    ],
+    &quot;conflict_cards&quot;: [],
+    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;objective&quot;: &quot;Where can I inspect the prompt sent to the model?&quot;,
+    &quot;path_cards&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;ef0eda36-81a4-51d6-ba90-b89482b8946f&quot;,
+        &quot;path_id&quot;: &quot;path-4c4b7e5c&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.936,
+        &quot;source_label&quot;: &quot;The final prompt sent to the model must be visible in `reports/model_runs.jsonl`&quot;,
+        &quot;support_hash&quot;: &quot;d06bb0c4f173048f6c52490d609a5fa6d0fd0e9e12cef361b3f2e393f1dd7862&quot;,
+        &quot;target_label&quot;: &quot;The Trace Explorer must show the selected query, stored data summary, and prompt sent&quot;,
+        &quot;target_type&quot;: &quot;claim&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;ef0eda36-81a4-51d6-ba90-b89482b8946f&quot;,
+        &quot;path_id&quot;: &quot;path-11e69b97&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;score&quot;: 0.909,
+        &quot;source_label&quot;: &quot;The final prompt sent to the model must be visible in `reports/model_runs.jsonl`&quot;,
+        &quot;support_hash&quot;: &quot;681ef1229071c4b15e653eaa6b5ae8aec84e22f3ef97a237517d28cf16fa7d18&quot;,
+        &quot;target_label&quot;: &quot;The Trace Explorer UI must show the prompt sent to the model&quot;,
+        &quot;target_type&quot;: &quot;claim&quot;
+      }
+    ],
+    &quot;selected_edge_count&quot;: 2,
+    &quot;selected_node_count&quot;: 3,
+    &quot;token_estimate&quot;: 98
   },
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []

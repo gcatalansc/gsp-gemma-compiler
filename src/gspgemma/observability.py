@@ -212,19 +212,23 @@ def run_trace(
                     "latency_ms": answer.get("latency_ms"),
                     "text": answer.get("answer"),
                     "citations": answer.get("citations", []),
+                    "unsupported_claims": answer.get("unsupported_claims", []),
                     "raw_provider_response": answer.get("raw_provider_response"),
                 },
                 "metrics": {
                     key: row[key]
                     for key in [
                         "input_token_count",
+                        "citation_id_validity",
                         "citation_validity",
+                        "claim_support_rate",
                         "unsupported_claim_rate",
                         "answer_relevance",
                         "context_compression_ratio",
                         "contradiction_cluster_count",
                         "latency_ms",
                         "valid_json_rate",
+                        "abstention_rate",
                     ]
                 },
             }
@@ -514,6 +518,8 @@ def render_benchmark_trace_html(trace_payload: dict[str, Any]) -> str:
         answer_payload = {
             "answer": row.get("answer"),
             "citations": row.get("citations", []),
+            "unsupported_claims": row.get("unsupported_claims", []),
+            "claim_cards": row.get("claim_cards", []),
             "parse_status": row.get("parse_status"),
         }
         sections.append(

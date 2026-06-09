@@ -71,7 +71,7 @@
 
   <h3>Prompt</h3>
   <pre>Use the raw context. Do not invent citations.
-Return strict JSON with exactly these keys: answer, citations.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -86,9 +86,11 @@ Trace Explorer debe mostrar la consulta seleccionada, el resumen de datos almace
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;The provided context describes how to connect the reviewer&#x27;s stored chunks, recovered evidence, and final model prompts.  It emphasizes the need for Trace Explorer to display recovered evidence separately from the corpus chunks. The UI should present both recovered evidence and corpus chunks. Reports should also provide auditable provenance by linking recovered evidence with compiled context. Finally, the Trace Explorer UI should show the selected query, summary of stored data, and the prompt sent to the model.&quot;,
+  &quot;answer&quot;: &quot;The provided context describes how to connect the reviewer&#x27;s stored chunks, recovered evidence, and final model prompts. It outlines the Trace Explorer interface for displaying evidence, chunks, and reports, emphasizing provenance linking between recovered evidence and compiled context.&quot;,
   &quot;citations&quot;: [],
-  &quot;parse_status&quot;: &quot;valid_json&quot;
+  &quot;claim_cards&quot;: [],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 
@@ -110,7 +112,7 @@ Trace Explorer debe mostrar la consulta seleccionada, el resumen de datos almace
 
   <h3>Prompt</h3>
   <pre>Use only cited evidence IDs from the retrieved context.
-Return strict JSON with exactly these keys: answer, citations.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -129,7 +131,9 @@ Context:
   &quot;citations&quot;: [
     &quot;83489a02-9aa5-51fe-b211-90e85061461f&quot;
   ],
-  &quot;parse_status&quot;: &quot;valid_json&quot;
+  &quot;claim_cards&quot;: [],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 
@@ -142,16 +146,16 @@ Context:
       <h3>Unsupported claim rate</h3>
       <div class="metric">0.0</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">70</div></div>
+    <div><h3>Input tokens</h3><div class="metric">43</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">1.0</div>
+      <div class="metric">1.627907</div>
     </div>
   </div>
 
   <h3>Prompt</h3>
-  <pre>Use only the compiled task projection and mandatory citations.
-Return strict JSON with exactly these keys: answer, citations.
+  <pre>Use only claim_cards from the compiled task projection. Every factual sentence must be supported by a cited evidence_id from mandatory_citations. If no claim_card supports the answer, abstain.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -159,44 +163,65 @@ Question:
 
 Context:
 {
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-8a043a9e&quot;,
+      &quot;claim_text&quot;: &quot;Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;9f9fd69f-6364-5d98-ab86-827247e73a59&quot;,
+      &quot;frame_id&quot;: &quot;fr-0a3b4d63&quot;,
+      &quot;quote&quot;: &quot;Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus&quot;,
+      &quot;source_id&quot;: &quot;doc-2364a8d77202&quot;,
+      &quot;support_hash&quot;: &quot;eb7f5de98253841bfd889d6cd9845d3eccec2f3ca4f94abf35761d79656def0e&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-cd91e247&quot;,
+      &quot;claim_text&quot;: &quot;La UI debe exponer evidencia recuperada y chunks almacenados del corpus&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;91dff269-4b64-5a7e-ae51-7627cb5508b5&quot;,
+      &quot;frame_id&quot;: &quot;fr-93c348cd&quot;,
+      &quot;quote&quot;: &quot;La UI debe exponer evidencia recuperada y chunks almacenados del corpus&quot;,
+      &quot;source_id&quot;: &quot;doc-0a4f486f54d4&quot;,
+      &quot;support_hash&quot;: &quot;334c28dd2586a55c1a3aab9f2e9c3a85f4c8da8af36a9bf187ada224e02ea8e3&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-72c883f2&quot;,
+      &quot;claim_text&quot;: &quot;Trace Explorer debe mostrar la consulta seleccionada, el resumen de datos almacenados y el prompt enviado al modelo&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;5b37644b-7075-594e-a8a5-f3540c3926ea&quot;,
+      &quot;frame_id&quot;: &quot;fr-ecbbe87e&quot;,
+      &quot;quote&quot;: &quot;Trace Explorer debe mostrar la consulta seleccionada, el resumen de datos almacenados y el prompt enviado al modelo&quot;,
+      &quot;source_id&quot;: &quot;doc-734327a4edcb&quot;,
+      &quot;support_hash&quot;: &quot;7305649f4f6df7c9da5b680c9572c31dfc4cbf16ebefea51db15ab1269a1ba90&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
   &quot;injected_blocks&quot;: [
     {
       &quot;block_id&quot;: &quot;blk-001&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-7ee51fc8&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-0a3b4d63&quot;,
       &quot;tokens&quot;: 14
     },
     {
       &quot;block_id&quot;: &quot;blk-002&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-9c8f2672&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-93c348cd&quot;,
       &quot;tokens&quot;: 11
     },
     {
       &quot;block_id&quot;: &quot;blk-003&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-2a44291f&quot;,
-      &quot;tokens&quot;: 15
-    },
-    {
-      &quot;block_id&quot;: &quot;blk-004&quot;,
-      &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-62f69ee3&quot;,
-      &quot;tokens&quot;: 12
-    },
-    {
-      &quot;block_id&quot;: &quot;blk-005&quot;,
-      &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-35eedb26&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-ecbbe87e&quot;,
       &quot;tokens&quot;: 18
     }
   ],
   &quot;mandatory_citations&quot;: [
     &quot;5b37644b-7075-594e-a8a5-f3540c3926ea&quot;,
-    &quot;83489a02-9aa5-51fe-b211-90e85061461f&quot;,
     &quot;91dff269-4b64-5a7e-ae51-7627cb5508b5&quot;,
-    &quot;9f9fd69f-6364-5d98-ab86-827247e73a59&quot;,
-    &quot;c93cd4d5-5d26-5aab-9187-f62c9d434d70&quot;
+    &quot;9f9fd69f-6364-5d98-ab86-827247e73a59&quot;
   ],
   &quot;objective&quot;: &quot;\u00bfC\u00f3mo conecta un revisor los chunks almacenados, la evidencia recuperada y los prompts finales del modelo?&quot;,
   &quot;output_contract&quot;: {
@@ -205,7 +230,8 @@ Context:
     &quot;max_tokens&quot;: 700,
     &quot;required_fields&quot;: [
       &quot;answer&quot;,
-      &quot;citations&quot;
+      &quot;citations&quot;,
+      &quot;unsupported_claims&quot;
     ]
   },
   &quot;uncertainty_notes&quot;: []
@@ -213,15 +239,47 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;La conexi\u00f3n entre los chunks almacenados, la evidencia recuperada y los prompts finales del modelo se realiza mediante un proceso de inferencia que integra la informaci\u00f3n proporcionada por cada chunk con la evidencia recuperada. El modelo utiliza estos datos para generar una respuesta coherente y relevante al prompt final.&quot;,
+  &quot;answer&quot;: &quot;La UI debe exponer evidencia recuperada y chunks almacenados del corpus.&quot;,
   &quot;citations&quot;: [
-    &quot;5b37644b-7075-594e-a8a5-f3540c3926ea&quot;,
-    &quot;83489a02-9aa5-51fe-b211-90e85061461f&quot;,
-    &quot;91dff269-4b64-5a7e-ae51-7627cb5508b5&quot;,
-    &quot;9f9fd69f-6364-5d98-ab86-827247e73a59&quot;,
-    &quot;c93cd4d5-5d26-5aab-9187-f62c9d434d70&quot;
+    &quot;91dff269-4b64-5a7e-ae51-7627cb5508b5&quot;
   ],
-  &quot;parse_status&quot;: &quot;valid_json&quot;
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-8a043a9e&quot;,
+      &quot;claim_text&quot;: &quot;Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;9f9fd69f-6364-5d98-ab86-827247e73a59&quot;,
+      &quot;frame_id&quot;: &quot;fr-0a3b4d63&quot;,
+      &quot;quote&quot;: &quot;Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus&quot;,
+      &quot;source_id&quot;: &quot;doc-2364a8d77202&quot;,
+      &quot;support_hash&quot;: &quot;eb7f5de98253841bfd889d6cd9845d3eccec2f3ca4f94abf35761d79656def0e&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-cd91e247&quot;,
+      &quot;claim_text&quot;: &quot;La UI debe exponer evidencia recuperada y chunks almacenados del corpus&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;91dff269-4b64-5a7e-ae51-7627cb5508b5&quot;,
+      &quot;frame_id&quot;: &quot;fr-93c348cd&quot;,
+      &quot;quote&quot;: &quot;La UI debe exponer evidencia recuperada y chunks almacenados del corpus&quot;,
+      &quot;source_id&quot;: &quot;doc-0a4f486f54d4&quot;,
+      &quot;support_hash&quot;: &quot;334c28dd2586a55c1a3aab9f2e9c3a85f4c8da8af36a9bf187ada224e02ea8e3&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-72c883f2&quot;,
+      &quot;claim_text&quot;: &quot;Trace Explorer debe mostrar la consulta seleccionada, el resumen de datos almacenados y el prompt enviado al modelo&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;5b37644b-7075-594e-a8a5-f3540c3926ea&quot;,
+      &quot;frame_id&quot;: &quot;fr-ecbbe87e&quot;,
+      &quot;quote&quot;: &quot;Trace Explorer debe mostrar la consulta seleccionada, el resumen de datos almacenados y el prompt enviado al modelo&quot;,
+      &quot;source_id&quot;: &quot;doc-734327a4edcb&quot;,
+      &quot;support_hash&quot;: &quot;7305649f4f6df7c9da5b680c9572c31dfc4cbf16ebefea51db15ab1269a1ba90&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 

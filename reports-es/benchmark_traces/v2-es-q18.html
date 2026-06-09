@@ -71,7 +71,7 @@
 
   <h3>Prompt</h3>
   <pre>Use the raw context. Do not invent citations.
-Return strict JSON with exactly these keys: answer, citations.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -90,7 +90,9 @@ La recuperación dense es opcional y no es requerida para el benchmark portfolio
   &quot;citations&quot;: [
     &quot;La documentaci\u00f3n actual prevalece sobre este archivo cuando la pol\u00edtica de release entra en conflicto con estas notas hist\u00f3ricas.&quot;
   ],
-  &quot;parse_status&quot;: &quot;valid_json&quot;
+  &quot;claim_cards&quot;: [],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 
@@ -112,7 +114,7 @@ La recuperación dense es opcional y no es requerida para el benchmark portfolio
 
   <h3>Prompt</h3>
   <pre>Use only cited evidence IDs from the retrieved context.
-Return strict JSON with exactly these keys: answer, citations.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -134,7 +136,9 @@ Context:
     &quot;cd303ce7-5c64-5276-b1db-19431bccac26&quot;,
     &quot;6c86b4f4-124a-5856-a77e-20ea1ea41fa1&quot;
   ],
-  &quot;parse_status&quot;: &quot;valid_json&quot;
+  &quot;claim_cards&quot;: [],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 
@@ -142,21 +146,21 @@ Context:
   <h2>Mode: compiled</h2>
   
   <div class="grid">
-    <div><h3>Citation validity</h3><div class="metric">0.0</div></div>
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
     <div>
       <h3>Unsupported claim rate</h3>
-      <div class="metric">1.0</div>
+      <div class="metric">0.0</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">1</div></div>
+    <div><h3>Input tokens</h3><div class="metric">22</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">78.0</div>
+      <div class="metric">3.545455</div>
     </div>
   </div>
 
   <h3>Prompt</h3>
-  <pre>Use only the compiled task projection and mandatory citations.
-Return strict JSON with exactly these keys: answer, citations.
+  <pre>Use only claim_cards from the compiled task projection. Every factual sentence must be supported by a cited evidence_id from mandatory_citations. If no claim_card supports the answer, abstain.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -164,8 +168,48 @@ Question:
 
 Context:
 {
-  &quot;injected_blocks&quot;: [],
-  &quot;mandatory_citations&quot;: [],
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-6eb4cf85&quot;,
+      &quot;claim_text&quot;: &quot;El modelo local actual por defecto es `gemma2:2b`&quot;,
+      &quot;claim_type&quot;: &quot;model_config&quot;,
+      &quot;evidence_id&quot;: &quot;a4fab0be-1088-5d7f-8510-34c68d052c53&quot;,
+      &quot;frame_id&quot;: &quot;fr-c0ab0d97&quot;,
+      &quot;quote&quot;: &quot;El modelo local actual por defecto es `gemma2:2b`&quot;,
+      &quot;source_id&quot;: &quot;doc-28a9f6d1fd52&quot;,
+      &quot;support_hash&quot;: &quot;db1a2cc83fdc57e2fa636d21f3b9f9b1baa3b369b0de3887b403ddd2ce28bb98&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-79539715&quot;,
+      &quot;claim_text&quot;: &quot;La recuperaci\u00f3n dense es opcional y no es requerida para el benchmark portfolio actual&quot;,
+      &quot;claim_type&quot;: &quot;version_policy&quot;,
+      &quot;evidence_id&quot;: &quot;6c86b4f4-124a-5856-a77e-20ea1ea41fa1&quot;,
+      &quot;frame_id&quot;: &quot;fr-a79579c4&quot;,
+      &quot;quote&quot;: &quot;La recuperaci\u00f3n dense es opcional y no es requerida para el benchmark portfolio actual&quot;,
+      &quot;source_id&quot;: &quot;doc-2364a8d77202&quot;,
+      &quot;support_hash&quot;: &quot;84c45086c9d6aa9685f0ae136abe7d6c9462b633c9f365d66b9948329f98dfb3&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
+  &quot;injected_blocks&quot;: [
+    {
+      &quot;block_id&quot;: &quot;blk-001&quot;,
+      &quot;role&quot;: &quot;evidence&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-c0ab0d97&quot;,
+      &quot;tokens&quot;: 8
+    },
+    {
+      &quot;block_id&quot;: &quot;blk-002&quot;,
+      &quot;role&quot;: &quot;evidence&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-a79579c4&quot;,
+      &quot;tokens&quot;: 14
+    }
+  ],
+  &quot;mandatory_citations&quot;: [
+    &quot;6c86b4f4-124a-5856-a77e-20ea1ea41fa1&quot;,
+    &quot;a4fab0be-1088-5d7f-8510-34c68d052c53&quot;
+  ],
   &quot;objective&quot;: &quot;\u00bfCu\u00e1l es el modelo actual pese a la nota legacy sobre qwen?&quot;,
   &quot;output_contract&quot;: {
     &quot;citation_format&quot;: &quot;evidence_id&quot;,
@@ -173,7 +217,8 @@ Context:
     &quot;max_tokens&quot;: 700,
     &quot;required_fields&quot;: [
       &quot;answer&quot;,
-      &quot;citations&quot;
+      &quot;citations&quot;,
+      &quot;unsupported_claims&quot;
     ]
   },
   &quot;uncertainty_notes&quot;: []
@@ -181,9 +226,36 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;```json\n{\n \&quot;answer\&quot;: \&quot;No se proporciona informaci\u00f3n sobre el modelo actual.\&quot;,\n \&quot;citations\&quot;: [] \n}\n``` \n\n\n**Explanation:**\n\nThe provided context does not contain information about the current model. The objective is to determine the current model despite a legacy note on qwen, but no evidence or details are given in the context.  Therefore, we cannot answer the question and provide citations.&quot;,
-  &quot;citations&quot;: [],
-  &quot;parse_status&quot;: &quot;invalid_json&quot;
+  &quot;answer&quot;: &quot;El modelo actual es `gemma2:2b`.&quot;,
+  &quot;citations&quot;: [
+    &quot;a4fab0be-1088-5d7f-8510-34c68d052c53&quot;
+  ],
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-6eb4cf85&quot;,
+      &quot;claim_text&quot;: &quot;El modelo local actual por defecto es `gemma2:2b`&quot;,
+      &quot;claim_type&quot;: &quot;model_config&quot;,
+      &quot;evidence_id&quot;: &quot;a4fab0be-1088-5d7f-8510-34c68d052c53&quot;,
+      &quot;frame_id&quot;: &quot;fr-c0ab0d97&quot;,
+      &quot;quote&quot;: &quot;El modelo local actual por defecto es `gemma2:2b`&quot;,
+      &quot;source_id&quot;: &quot;doc-28a9f6d1fd52&quot;,
+      &quot;support_hash&quot;: &quot;db1a2cc83fdc57e2fa636d21f3b9f9b1baa3b369b0de3887b403ddd2ce28bb98&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-79539715&quot;,
+      &quot;claim_text&quot;: &quot;La recuperaci\u00f3n dense es opcional y no es requerida para el benchmark portfolio actual&quot;,
+      &quot;claim_type&quot;: &quot;version_policy&quot;,
+      &quot;evidence_id&quot;: &quot;6c86b4f4-124a-5856-a77e-20ea1ea41fa1&quot;,
+      &quot;frame_id&quot;: &quot;fr-a79579c4&quot;,
+      &quot;quote&quot;: &quot;La recuperaci\u00f3n dense es opcional y no es requerida para el benchmark portfolio actual&quot;,
+      &quot;source_id&quot;: &quot;doc-2364a8d77202&quot;,
+      &quot;support_hash&quot;: &quot;84c45086c9d6aa9685f0ae136abe7d6c9462b633c9f365d66b9948329f98dfb3&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 

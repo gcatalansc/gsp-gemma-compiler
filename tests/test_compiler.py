@@ -70,6 +70,9 @@ def test_compile_evidence_emits_valid_candidate_and_compilation_bundles() -> Non
     frame = compilation["frames"][0]
     assert frame["frame_type"] == "requirement"
     assert frame["predicate_id"] == "requires"
+    assert frame["qualifiers"]["claim_text"]
+    assert frame["qualifiers"]["quote"]
+    assert frame["qualifiers"]["support_hash"]
     assert frame["provenance"]["support"]
     assert frame["validation_state"]["final_status"] == "accepted"
 
@@ -117,6 +120,20 @@ def test_compile_evidence_supports_spanish_modal_requirements() -> None:
         "negative",
     }
     assert all(frame["provenance"]["support"] for frame in compilation["frames"])
+    assert_upstream_valid("compilation.bundle", compilation)
+
+
+def test_compile_evidence_extracts_declarative_claim_cards() -> None:
+    result = compile_evidence(evidence_bundle(["The current default local model is gemma2:2b."]))
+
+    compilation = result["compilation_bundle"]
+    frame = compilation["frames"][0]
+
+    assert frame["frame_type"] == "claim"
+    assert frame["qualifiers"]["claim_type"] == "model_config"
+    assert frame["qualifiers"]["claim_text"] == "The current default local model is gemma2:2b"
+    assert frame["qualifiers"]["evidence_id"]
+    assert frame["qualifiers"]["support_hash"]
     assert_upstream_valid("compilation.bundle", compilation)
 
 

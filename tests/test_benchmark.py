@@ -5,7 +5,7 @@ import json
 from typer.testing import CliRunner
 
 from gspgemma.cli import app
-from gspgemma.evaluation.benchmark import run_benchmark
+from gspgemma.evaluation.benchmark import claim_support_rate, run_benchmark
 from gspgemma.paths import PROJECT_ROOT
 
 runner = CliRunner()
@@ -19,6 +19,8 @@ def test_run_benchmark_compares_all_modes() -> None:
     assert len(result["rows"]) == len(dataset) * 3
     assert {row["mode"] for row in result["rows"]} == {"raw", "rag", "compiled"}
     assert all(row["input_token_count"] > 0 for row in result["rows"])
+    assert all("citation_id_validity" in row for row in result["rows"])
+    assert all("claim_support_rate" in row for row in result["rows"])
     assert result["metrics"]["compiled"]["citation_validity"] > result["metrics"]["raw"][
         "citation_validity"
     ]
@@ -57,6 +59,7 @@ def test_benchmark_cli_writes_reports(tmp_path) -> None:
     assert "## Aggregate By Category" in markdown
     assert "| compiled |" in markdown
     assert "contradictions" in markdown
+    assert "claim support" in markdown
 
 
 def test_benchmark_writes_model_runs_jsonl(tmp_path) -> None:
@@ -152,3 +155,47 @@ def test_benchmark_reports_category_metrics_for_eval_corpus_v2(tmp_path) -> None
         "version_conflict",
     } <= categories
     assert metrics["checked_count"] >= 72
+
+
+def test_claim_support_rate_requires_cited_supporting_text() -> None:
+    evidence_bundle = {
+        "evidence_items": [
+            {
+                "evidence_id": "e1",
+                "text": "The current default local model is gemma2:2b.",
+            }
+        ]
+    }
+    projection_bundle = {
+        "profile": {
+            "claim_cards": [
+                {
+                    "evidence_id": "e1",
+                    "claim_text": "The current default local model is gemma2:2b.",
+                    "quote": "The current default local model is gemma2:2b.",
+                }
+            ]
+        }
+    }
+
+    supported = claim_support_rate(
+        mode="compiled",
+        answer={
+            "answer": "The current default local model is gemma2:2b.",
+            "citations": ["e1"],
+        },
+        evidence_bundle=evidence_bundle,
+        projection_bundle=projection_bundle,
+    )
+    unsupported = claim_support_rate(
+        mode="compiled",
+        answer={
+            "answer": "The current default local model is qwen2.5:3b.",
+            "citations": ["e1"],
+        },
+        evidence_bundle=evidence_bundle,
+        projection_bundle=projection_bundle,
+    )
+
+    assert supported == 1.0
+    assert unsupported == 0.0

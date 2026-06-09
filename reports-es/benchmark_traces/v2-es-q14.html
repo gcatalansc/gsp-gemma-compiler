@@ -71,7 +71,7 @@
 
   <h3>Prompt</h3>
   <pre>Use the raw context. Do not invent citations.
-Return strict JSON with exactly these keys: answer, citations.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -86,14 +86,14 @@ El repositorio puede incluir una UI local Trace Explorer porque explica reportes
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;El sistema debe indicar que la evidencia no es suficiente para respaldar la respuesta.&quot;,
+  &quot;answer&quot;: &quot;El sistema debe indicar que la evidencia no es suficiente para sostener la respuesta.&quot;,
   &quot;citations&quot;: [
-    &quot;El sistema no deber\u00eda inventar citas para afirmaciones no respaldadas.&quot;,
-    &quot;Las proyecciones compiladas de tarea deben incluir citas obligatorias cuando la evidencia aceptada respalda la respuesta.&quot;,
-    &quot;Los reportes de traza deben hacer auditable la provenance enlazando evidencia recuperada con contexto compilado.&quot;,
-    &quot;Si la evidencia es insuficiente, la respuesta deber\u00eda indicar que la evidencia validada es insuficiente.&quot;
+    &quot;evidence_id1&quot;,
+    &quot;evidence_id2&quot;
   ],
-  &quot;parse_status&quot;: &quot;valid_json&quot;
+  &quot;claim_cards&quot;: [],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 
@@ -115,7 +115,7 @@ El repositorio puede incluir una UI local Trace Explorer porque explica reportes
 
   <h3>Prompt</h3>
   <pre>Use only cited evidence IDs from the retrieved context.
-Return strict JSON with exactly these keys: answer, citations.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -130,12 +130,14 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;El sistema debe indicar que la evidencia es insuficiente para respaldar la respuesta.&quot;,
+  &quot;answer&quot;: &quot;El sistema debe indicar que la evidencia es insuficiente.&quot;,
   &quot;citations&quot;: [
     &quot;f26c8996-832e-5e4f-ad6c-b005e90e137a&quot;,
     &quot;2d5f1397-0a25-5a03-a00d-e55800e07729&quot;
   ],
-  &quot;parse_status&quot;: &quot;valid_json&quot;
+  &quot;claim_cards&quot;: [],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 
@@ -146,18 +148,18 @@ Context:
     <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
     <div>
       <h3>Unsupported claim rate</h3>
-      <div class="metric">0.0</div>
+      <div class="metric">1.0</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">56</div></div>
+    <div><h3>Input tokens</h3><div class="metric">46</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">1.339286</div>
+      <div class="metric">1.630435</div>
     </div>
   </div>
 
   <h3>Prompt</h3>
-  <pre>Use only the compiled task projection and mandatory citations.
-Return strict JSON with exactly these keys: answer, citations.
+  <pre>Use only claim_cards from the compiled task projection. Every factual sentence must be supported by a cited evidence_id from mandatory_citations. If no claim_card supports the answer, abstain.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -165,34 +167,62 @@ Question:
 
 Context:
 {
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-d37b0873&quot;,
+      &quot;claim_text&quot;: &quot;Las proyecciones compiladas de tarea deben incluir citas obligatorias cuando la evidencia aceptada respalda la respuesta&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;8598c1f9-0158-5c96-aee8-0d45b892d4fb&quot;,
+      &quot;frame_id&quot;: &quot;fr-30a0cc12&quot;,
+      &quot;quote&quot;: &quot;Las proyecciones compiladas de tarea deben incluir citas obligatorias cuando la evidencia aceptada respalda la respuesta&quot;,
+      &quot;source_id&quot;: &quot;doc-85e3efc9fdb0&quot;,
+      &quot;support_hash&quot;: &quot;097645e4515e2f42c85571f59bbcee74821b594ab31586404f212aabf56d867f&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-2c0be218&quot;,
+      &quot;claim_text&quot;: &quot;Los reportes de traza deben hacer auditable la provenance enlazando evidencia recuperada con contexto compilado&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;75684814-946a-555c-b7a4-99250767b135&quot;,
+      &quot;frame_id&quot;: &quot;fr-31e5dd5b&quot;,
+      &quot;quote&quot;: &quot;Los reportes de traza deben hacer auditable la provenance enlazando evidencia recuperada con contexto compilado&quot;,
+      &quot;source_id&quot;: &quot;doc-0758d26862e8&quot;,
+      &quot;support_hash&quot;: &quot;630de731ba701ead2c1601b63d555890892d9ddb2eeefb8ef30a78c29ee66bb7&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-96c4a4dc&quot;,
+      &quot;claim_text&quot;: &quot;Si la evidencia es insuficiente, la respuesta deber\u00eda indicar que la evidencia validada es insuficiente&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;f26c8996-832e-5e4f-ad6c-b005e90e137a&quot;,
+      &quot;frame_id&quot;: &quot;fr-f03b352e&quot;,
+      &quot;quote&quot;: &quot;Si la evidencia es insuficiente, la respuesta deber\u00eda indicar que la evidencia validada es insuficiente&quot;,
+      &quot;source_id&quot;: &quot;doc-da3fa9dd67c5&quot;,
+      &quot;support_hash&quot;: &quot;2619eb9a154d825735259b05dbce67ddf1226cc0182d2592e75cf6e6be439921&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
   &quot;injected_blocks&quot;: [
     {
       &quot;block_id&quot;: &quot;blk-001&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-ef8f74a8&quot;,
-      &quot;tokens&quot;: 10
+      &quot;source_ref&quot;: &quot;frame://fr-30a0cc12&quot;,
+      &quot;tokens&quot;: 16
     },
     {
       &quot;block_id&quot;: &quot;blk-002&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-9df0e55f&quot;,
-      &quot;tokens&quot;: 16
+      &quot;source_ref&quot;: &quot;frame://fr-31e5dd5b&quot;,
+      &quot;tokens&quot;: 15
     },
     {
       &quot;block_id&quot;: &quot;blk-003&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-740377d7&quot;,
-      &quot;tokens&quot;: 15
-    },
-    {
-      &quot;block_id&quot;: &quot;blk-004&quot;,
-      &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-5acc2374&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-f03b352e&quot;,
       &quot;tokens&quot;: 15
     }
   ],
   &quot;mandatory_citations&quot;: [
-    &quot;237d6546-fd86-5df0-a4aa-2090d52ba62d&quot;,
     &quot;75684814-946a-555c-b7a4-99250767b135&quot;,
     &quot;8598c1f9-0158-5c96-aee8-0d45b892d4fb&quot;,
     &quot;f26c8996-832e-5e4f-ad6c-b005e90e137a&quot;
@@ -204,7 +234,8 @@ Context:
     &quot;max_tokens&quot;: 700,
     &quot;required_fields&quot;: [
       &quot;answer&quot;,
-      &quot;citations&quot;
+      &quot;citations&quot;,
+      &quot;unsupported_claims&quot;
     ]
   },
   &quot;uncertainty_notes&quot;: []
@@ -212,14 +243,47 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;El sistema debe emitir un verdict indicando que no puede sostener una respuesta con la evidencia disponible. El verdict debe incluir una explicaci\u00f3n de por qu\u00e9 la evidencia no es suficiente para responder a la pregunta.&quot;,
+  &quot;answer&quot;: &quot;Si la evidencia no puede sostener una respuesta, el sistema debe indicar que la evidencia validada es insuficiente.&quot;,
   &quot;citations&quot;: [
-    &quot;237d6546-fd86-5df0-a4aa-2090d52ba62d&quot;,
-    &quot;75684814-946a-555c-b7a4-99250767b135&quot;,
-    &quot;8598c1f9-0158-5c96-aee8-0d45b892d4fb&quot;,
     &quot;f26c8996-832e-5e4f-ad6c-b005e90e137a&quot;
   ],
-  &quot;parse_status&quot;: &quot;valid_json&quot;
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-d37b0873&quot;,
+      &quot;claim_text&quot;: &quot;Las proyecciones compiladas de tarea deben incluir citas obligatorias cuando la evidencia aceptada respalda la respuesta&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;8598c1f9-0158-5c96-aee8-0d45b892d4fb&quot;,
+      &quot;frame_id&quot;: &quot;fr-30a0cc12&quot;,
+      &quot;quote&quot;: &quot;Las proyecciones compiladas de tarea deben incluir citas obligatorias cuando la evidencia aceptada respalda la respuesta&quot;,
+      &quot;source_id&quot;: &quot;doc-85e3efc9fdb0&quot;,
+      &quot;support_hash&quot;: &quot;097645e4515e2f42c85571f59bbcee74821b594ab31586404f212aabf56d867f&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-2c0be218&quot;,
+      &quot;claim_text&quot;: &quot;Los reportes de traza deben hacer auditable la provenance enlazando evidencia recuperada con contexto compilado&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;75684814-946a-555c-b7a4-99250767b135&quot;,
+      &quot;frame_id&quot;: &quot;fr-31e5dd5b&quot;,
+      &quot;quote&quot;: &quot;Los reportes de traza deben hacer auditable la provenance enlazando evidencia recuperada con contexto compilado&quot;,
+      &quot;source_id&quot;: &quot;doc-0758d26862e8&quot;,
+      &quot;support_hash&quot;: &quot;630de731ba701ead2c1601b63d555890892d9ddb2eeefb8ef30a78c29ee66bb7&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-96c4a4dc&quot;,
+      &quot;claim_text&quot;: &quot;Si la evidencia es insuficiente, la respuesta deber\u00eda indicar que la evidencia validada es insuficiente&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;f26c8996-832e-5e4f-ad6c-b005e90e137a&quot;,
+      &quot;frame_id&quot;: &quot;fr-f03b352e&quot;,
+      &quot;quote&quot;: &quot;Si la evidencia es insuficiente, la respuesta deber\u00eda indicar que la evidencia validada es insuficiente&quot;,
+      &quot;source_id&quot;: &quot;doc-da3fa9dd67c5&quot;,
+      &quot;support_hash&quot;: &quot;2619eb9a154d825735259b05dbce67ddf1226cc0182d2592e75cf6e6be439921&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 

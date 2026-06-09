@@ -71,7 +71,7 @@
 
   <h3>Prompt</h3>
   <pre>Use the raw context. Do not invent citations.
-Return strict JSON with exactly these keys: answer, citations.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -90,7 +90,9 @@ Trace Explorer UI debe mostrar el prompt enviado al modelo.
   &quot;citations&quot;: [
     &quot;La publicaci\u00f3n deber\u00eda esperar hasta que README, CI, reportes y Trace Explorer cuenten la misma historia.&quot;
   ],
-  &quot;parse_status&quot;: &quot;valid_json&quot;
+  &quot;claim_cards&quot;: [],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 
@@ -112,7 +114,7 @@ Trace Explorer UI debe mostrar el prompt enviado al modelo.
 
   <h3>Prompt</h3>
   <pre>Use only cited evidence IDs from the retrieved context.
-Return strict JSON with exactly these keys: answer, citations.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -135,7 +137,9 @@ Context:
     &quot;df36661a-e838-5845-ab9d-5b8f58234c72&quot;,
     &quot;ae3204ad-fc9f-5172-9909-113b445acb6b&quot;
   ],
-  &quot;parse_status&quot;: &quot;valid_json&quot;
+  &quot;claim_cards&quot;: [],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 
@@ -156,8 +160,8 @@ Context:
   </div>
 
   <h3>Prompt</h3>
-  <pre>Use only the compiled task projection and mandatory citations.
-Return strict JSON with exactly these keys: answer, citations.
+  <pre>Use only claim_cards from the compiled task projection. Every factual sentence must be supported by a cited evidence_id from mandatory_citations. If no claim_card supports the answer, abstain.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -165,30 +169,65 @@ Question:
 
 Context:
 {
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-deb03435&quot;,
+      &quot;claim_text&quot;: &quot;La publicaci\u00f3n deber\u00eda esperar hasta que README, CI, reportes y Trace Explorer cuenten la misma historia&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;5882a41d-7ad6-5c61-962e-33bbd1dfa003&quot;,
+      &quot;frame_id&quot;: &quot;fr-ab55a0be&quot;,
+      &quot;quote&quot;: &quot;La publicaci\u00f3n deber\u00eda esperar hasta que README, CI, reportes y Trace Explorer cuenten la misma historia&quot;,
+      &quot;source_id&quot;: &quot;doc-4d90d78fa392&quot;,
+      &quot;support_hash&quot;: &quot;e6685440d92a4c3c62cab0666ec564504863936af5fc8eeb475a63141e4ce827&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-db423bab&quot;,
+      &quot;claim_text&quot;: &quot;El Trace Explorer interactivo se escribe en `reports/ui/index&quot;,
+      &quot;claim_type&quot;: &quot;location&quot;,
+      &quot;evidence_id&quot;: &quot;df36661a-e838-5845-ab9d-5b8f58234c72&quot;,
+      &quot;frame_id&quot;: &quot;fr-74d27f4e&quot;,
+      &quot;quote&quot;: &quot;El Trace Explorer interactivo se escribe en `reports/ui/index&quot;,
+      &quot;source_id&quot;: &quot;doc-0362bc7ef377&quot;,
+      &quot;support_hash&quot;: &quot;2d302f255d83d16b95d7fabc3f3c43d00cca5cd488f845334ca817c088bdb526&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-7571e4d2&quot;,
+      &quot;claim_text&quot;: &quot;Trace Explorer UI debe mostrar el prompt enviado al modelo&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;ae3204ad-fc9f-5172-9909-113b445acb6b&quot;,
+      &quot;frame_id&quot;: &quot;fr-c426f441&quot;,
+      &quot;quote&quot;: &quot;Trace Explorer UI debe mostrar el prompt enviado al modelo&quot;,
+      &quot;source_id&quot;: &quot;doc-0a4f486f54d4&quot;,
+      &quot;support_hash&quot;: &quot;06d021f3fe24263a061265354dd57cec1c2e9cbccfdf933d1b2b54567cd74902&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
   &quot;injected_blocks&quot;: [
     {
       &quot;block_id&quot;: &quot;blk-001&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-22230256&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-ab55a0be&quot;,
       &quot;tokens&quot;: 16
     },
     {
       &quot;block_id&quot;: &quot;blk-002&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-44a06f21&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-74d27f4e&quot;,
       &quot;tokens&quot;: 8
     },
     {
       &quot;block_id&quot;: &quot;blk-003&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-0e526be9&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-c426f441&quot;,
       &quot;tokens&quot;: 10
     }
   ],
   &quot;mandatory_citations&quot;: [
-    &quot;1d261e21-34fa-5766-a1a4-899793471499&quot;,
     &quot;5882a41d-7ad6-5c61-962e-33bbd1dfa003&quot;,
-    &quot;ae3204ad-fc9f-5172-9909-113b445acb6b&quot;
+    &quot;ae3204ad-fc9f-5172-9909-113b445acb6b&quot;,
+    &quot;df36661a-e838-5845-ab9d-5b8f58234c72&quot;
   ],
   &quot;objective&quot;: &quot;\u00bfPor qu\u00e9 deber\u00eda esperar la publicaci\u00f3n si reportes, CI y Trace Explorer cuentan historias distintas?&quot;,
   &quot;output_contract&quot;: {
@@ -197,7 +236,8 @@ Context:
     &quot;max_tokens&quot;: 700,
     &quot;required_fields&quot;: [
       &quot;answer&quot;,
-      &quot;citations&quot;
+      &quot;citations&quot;,
+      &quot;unsupported_claims&quot;
     ]
   },
   &quot;uncertainty_notes&quot;: []
@@ -205,13 +245,47 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;Las diferentes historias que reportes, CI y Trace Explorer cuentan pueden deberse a la naturaleza de cada herramienta. Los reportes suelen centrarse en el resultado final del proceso, mientras que CI se centra en la funcionalidad del c\u00f3digo y Trace Explorer en las acciones del sistema. Por lo tanto, es importante entender las fortalezas y debilidades de cada herramienta para obtener una visi\u00f3n completa de la situaci\u00f3n.&quot;,
+  &quot;answer&quot;: &quot;La publicaci\u00f3n debe esperar hasta que README, CI, reportes y Trace Explorer cuenten la misma historia.&quot;,
   &quot;citations&quot;: [
-    &quot;1d261e21-34fa-5766-a1a4-899793471499&quot;,
-    &quot;5882a41d-7ad6-5c61-962e-33bbd1dfa003&quot;,
-    &quot;ae3204ad-fc9f-5172-9909-113b445acb6b&quot;
+    &quot;5882a41d-7ad6-5c61-962e-33bbd1dfa003&quot;
   ],
-  &quot;parse_status&quot;: &quot;valid_json&quot;
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-deb03435&quot;,
+      &quot;claim_text&quot;: &quot;La publicaci\u00f3n deber\u00eda esperar hasta que README, CI, reportes y Trace Explorer cuenten la misma historia&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;5882a41d-7ad6-5c61-962e-33bbd1dfa003&quot;,
+      &quot;frame_id&quot;: &quot;fr-ab55a0be&quot;,
+      &quot;quote&quot;: &quot;La publicaci\u00f3n deber\u00eda esperar hasta que README, CI, reportes y Trace Explorer cuenten la misma historia&quot;,
+      &quot;source_id&quot;: &quot;doc-4d90d78fa392&quot;,
+      &quot;support_hash&quot;: &quot;e6685440d92a4c3c62cab0666ec564504863936af5fc8eeb475a63141e4ce827&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-db423bab&quot;,
+      &quot;claim_text&quot;: &quot;El Trace Explorer interactivo se escribe en `reports/ui/index&quot;,
+      &quot;claim_type&quot;: &quot;location&quot;,
+      &quot;evidence_id&quot;: &quot;df36661a-e838-5845-ab9d-5b8f58234c72&quot;,
+      &quot;frame_id&quot;: &quot;fr-74d27f4e&quot;,
+      &quot;quote&quot;: &quot;El Trace Explorer interactivo se escribe en `reports/ui/index&quot;,
+      &quot;source_id&quot;: &quot;doc-0362bc7ef377&quot;,
+      &quot;support_hash&quot;: &quot;2d302f255d83d16b95d7fabc3f3c43d00cca5cd488f845334ca817c088bdb526&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-7571e4d2&quot;,
+      &quot;claim_text&quot;: &quot;Trace Explorer UI debe mostrar el prompt enviado al modelo&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;ae3204ad-fc9f-5172-9909-113b445acb6b&quot;,
+      &quot;frame_id&quot;: &quot;fr-c426f441&quot;,
+      &quot;quote&quot;: &quot;Trace Explorer UI debe mostrar el prompt enviado al modelo&quot;,
+      &quot;source_id&quot;: &quot;doc-0a4f486f54d4&quot;,
+      &quot;support_hash&quot;: &quot;06d021f3fe24263a061265354dd57cec1c2e9cbccfdf933d1b2b54567cd74902&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 

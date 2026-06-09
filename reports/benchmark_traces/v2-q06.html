@@ -71,7 +71,7 @@
 
   <h3>Prompt</h3>
   <pre>Use the raw context. Do not invent citations.
-Return strict JSON with exactly these keys: answer, citations.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -86,9 +86,11 @@ The corpus does not validate production support for LM Studio.
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;Reviewers connect stored chunks, retrieved evidence, and final model prompts through the UI, which exposes both retrieved evidence and stored corpus chunks. The Trace Explorer displays retrieved evidence separately from stored corpus chunks.  The process of connecting these elements is not explicitly detailed in the provided context.&quot;,
+  &quot;answer&quot;: &quot;Reviewers connect stored chunks, retrieved evidence, and final model prompts through the UI, which exposes both retrieved evidence and stored corpus chunks. The Trace Explorer displays retrieved evidence separately from stored corpus chunks.  A manual reviewer process is deprecated, and the SQLite database stores documents in a `documents` table and chunks in a `chunks` table.&quot;,
   &quot;citations&quot;: [],
-  &quot;parse_status&quot;: &quot;valid_json&quot;
+  &quot;claim_cards&quot;: [],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 
@@ -99,7 +101,7 @@ The corpus does not validate production support for LM Studio.
     <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
     <div>
       <h3>Unsupported claim rate</h3>
-      <div class="metric">0.0</div>
+      <div class="metric">1.0</div>
     </div>
     <div><h3>Input tokens</h3><div class="metric">64</div></div>
     <div>
@@ -110,7 +112,7 @@ The corpus does not validate production support for LM Studio.
 
   <h3>Prompt</h3>
   <pre>Use only cited evidence IDs from the retrieved context.
-Return strict JSON with exactly these keys: answer, citations.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -125,7 +127,7 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;The provided context describes how the UI exposes retrieved evidence and stored corpus chunks, but it doesn&#x27;t detail the exact process of connecting these elements to final model prompts.&quot;,
+  &quot;answer&quot;: &quot;The provided context describes the UI&#x27;s responsibility to expose retrieved evidence and stored corpus chunks, but it doesn&#x27;t detail the process of connecting these elements to final model prompts.&quot;,
   &quot;citations&quot;: [
     &quot;1c7eaa79-85e4-5810-82fe-919c46fb1f44&quot;,
     &quot;f6b037e3-9cf5-5846-a524-c93c68f987d9&quot;,
@@ -133,7 +135,9 @@ Context:
     &quot;660c6e42-83b9-57c5-8f62-54c4e5edd389&quot;,
     &quot;c78bcdca-fb7f-577d-8357-32f1de0d23ff&quot;
   ],
-  &quot;parse_status&quot;: &quot;valid_json&quot;
+  &quot;claim_cards&quot;: [],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 
@@ -141,21 +145,21 @@ Context:
   <h2>Mode: compiled</h2>
   
   <div class="grid">
-    <div><h3>Citation validity</h3><div class="metric">0.0</div></div>
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
     <div>
       <h3>Unsupported claim rate</h3>
-      <div class="metric">1.0</div>
+      <div class="metric">0.0</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">22</div></div>
+    <div><h3>Input tokens</h3><div class="metric">39</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">2.909091</div>
+      <div class="metric">1.641026</div>
     </div>
   </div>
 
   <h3>Prompt</h3>
-  <pre>Use only the compiled task projection and mandatory citations.
-Return strict JSON with exactly these keys: answer, citations.
+  <pre>Use only claim_cards from the compiled task projection. Every factual sentence must be supported by a cited evidence_id from mandatory_citations. If no claim_card supports the answer, abstain.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -163,22 +167,64 @@ How does a reviewer connect stored chunks, retrieved evidence, and final model p
 
 Context:
 {
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-dde02894&quot;,
+      &quot;claim_text&quot;: &quot;The Trace Explorer must show retrieved evidence separately from stored corpus chunks&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;f6b037e3-9cf5-5846-a524-c93c68f987d9&quot;,
+      &quot;frame_id&quot;: &quot;fr-7a2677a4&quot;,
+      &quot;quote&quot;: &quot;The Trace Explorer must show retrieved evidence separately from stored corpus chunks&quot;,
+      &quot;source_id&quot;: &quot;doc-2364a8d77202&quot;,
+      &quot;support_hash&quot;: &quot;f3a1d04dd1e37b8fb31afe1ef44ba92d5dfabaa02169aa1311a582307ebf8af9&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-ab556b50&quot;,
+      &quot;claim_text&quot;: &quot;The UI must expose retrieved evidence and stored corpus chunks&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;1c7eaa79-85e4-5810-82fe-919c46fb1f44&quot;,
+      &quot;frame_id&quot;: &quot;fr-324409f4&quot;,
+      &quot;quote&quot;: &quot;The UI must expose retrieved evidence and stored corpus chunks&quot;,
+      &quot;source_id&quot;: &quot;doc-0a4f486f54d4&quot;,
+      &quot;support_hash&quot;: &quot;493644cd41fe43c0b28065b2a8b593a200a2b378a8bf1614d49f3d56bf1c05dd&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-4c2b741b&quot;,
+      &quot;claim_text&quot;: &quot;Legacy notes mention a manual reviewer as the final authority for contradictions, but that process is deprecated&quot;,
+      &quot;claim_type&quot;: &quot;version_policy&quot;,
+      &quot;evidence_id&quot;: &quot;9ce2a419-e4e0-5237-9567-df50d251577e&quot;,
+      &quot;frame_id&quot;: &quot;fr-8ca4ba95&quot;,
+      &quot;quote&quot;: &quot;Legacy notes mention a manual reviewer as the final authority for contradictions, but that process is deprecated&quot;,
+      &quot;source_id&quot;: &quot;doc-4e0886d11f6b&quot;,
+      &quot;support_hash&quot;: &quot;983095fff535888a6250fe21a31763a446541a5a89b58375be46f36d290a8042&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
   &quot;injected_blocks&quot;: [
     {
       &quot;block_id&quot;: &quot;blk-001&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-0fe1ce2b&quot;,
-      &quot;tokens&quot;: 10
+      &quot;source_ref&quot;: &quot;frame://fr-7a2677a4&quot;,
+      &quot;tokens&quot;: 12
     },
     {
       &quot;block_id&quot;: &quot;blk-002&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-a2b53805&quot;,
-      &quot;tokens&quot;: 12
+      &quot;source_ref&quot;: &quot;frame://fr-324409f4&quot;,
+      &quot;tokens&quot;: 10
+    },
+    {
+      &quot;block_id&quot;: &quot;blk-003&quot;,
+      &quot;role&quot;: &quot;evidence&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-8ca4ba95&quot;,
+      &quot;tokens&quot;: 17
     }
   ],
   &quot;mandatory_citations&quot;: [
     &quot;1c7eaa79-85e4-5810-82fe-919c46fb1f44&quot;,
+    &quot;9ce2a419-e4e0-5237-9567-df50d251577e&quot;,
     &quot;f6b037e3-9cf5-5846-a524-c93c68f987d9&quot;
   ],
   &quot;objective&quot;: &quot;How does a reviewer connect stored chunks, retrieved evidence, and final model prompts?&quot;,
@@ -188,7 +234,8 @@ Context:
     &quot;max_tokens&quot;: 700,
     &quot;required_fields&quot;: [
       &quot;answer&quot;,
-      &quot;citations&quot;
+      &quot;citations&quot;,
+      &quot;unsupported_claims&quot;
     ]
   },
   &quot;uncertainty_notes&quot;: []
@@ -196,9 +243,49 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;```json\n{\n \&quot;answer\&quot;: \&quot;A reviewer connects stored chunks, retrieved evidence, and final model prompts by leveraging the context provided by the stored chunks to retrieve relevant evidence from the retrieved evidence. This process involves: 1) **Retrieving Evidence:** The reviewer accesses specific chunks of information (stored chunks) based on the prompt or query. 2) **Connecting Evidence:**  The retrieved evidence is then connected to the final model prompts, allowing for a deeper understanding and analysis of the context. 3) **Final Model Prompts:** These prompts are used to generate responses that incorporate the retrieved evidence and stored chunks into a coherent narrative.\&quot;,\n \&quot;citations\&quot;: [\n  \&quot;1c7eaa79-85e4-5810-82fe-919c46fb1f44\&quot;,\n  \&quot;f6b037e3-9cf5-5846-a524-c93c68f987d9\&quot;\n ]\n}\n``` \n\n\n**Explanation:**\n\n* **Answer:** The answer provides a concise explanation of how the reviewer connects stored chunks, retrieved evidence, and final model prompts. It highlights the key steps involved in this process: retrieving evidence, connecting it to prompts, and generating responses based on the combined information.\n* **Citations:**  The JSON output includes the `citations` array containing the `evidence_id` strings from the mandatory citations provided in the context. \n\n\n**Note:** The answer is based solely on the provided context and does not include any additional information or assumptions.&quot;,
-  &quot;citations&quot;: [],
-  &quot;parse_status&quot;: &quot;invalid_json&quot;
+  &quot;answer&quot;: &quot;The UI must expose retrieved evidence and stored corpus chunks. The Trace Explorer must show retrieved evidence separately from stored corpus chunks.&quot;,
+  &quot;citations&quot;: [
+    &quot;1c7eaa79-85e4-5810-82fe-919c46fb1f44&quot;,
+    &quot;9ce2a419-e4e0-5237-9567-df50d251577e&quot;,
+    &quot;f6b037e3-9cf5-5846-a524-c93c68f987d9&quot;
+  ],
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-dde02894&quot;,
+      &quot;claim_text&quot;: &quot;The Trace Explorer must show retrieved evidence separately from stored corpus chunks&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;f6b037e3-9cf5-5846-a524-c93c68f987d9&quot;,
+      &quot;frame_id&quot;: &quot;fr-7a2677a4&quot;,
+      &quot;quote&quot;: &quot;The Trace Explorer must show retrieved evidence separately from stored corpus chunks&quot;,
+      &quot;source_id&quot;: &quot;doc-2364a8d77202&quot;,
+      &quot;support_hash&quot;: &quot;f3a1d04dd1e37b8fb31afe1ef44ba92d5dfabaa02169aa1311a582307ebf8af9&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-ab556b50&quot;,
+      &quot;claim_text&quot;: &quot;The UI must expose retrieved evidence and stored corpus chunks&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;1c7eaa79-85e4-5810-82fe-919c46fb1f44&quot;,
+      &quot;frame_id&quot;: &quot;fr-324409f4&quot;,
+      &quot;quote&quot;: &quot;The UI must expose retrieved evidence and stored corpus chunks&quot;,
+      &quot;source_id&quot;: &quot;doc-0a4f486f54d4&quot;,
+      &quot;support_hash&quot;: &quot;493644cd41fe43c0b28065b2a8b593a200a2b378a8bf1614d49f3d56bf1c05dd&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-4c2b741b&quot;,
+      &quot;claim_text&quot;: &quot;Legacy notes mention a manual reviewer as the final authority for contradictions, but that process is deprecated&quot;,
+      &quot;claim_type&quot;: &quot;version_policy&quot;,
+      &quot;evidence_id&quot;: &quot;9ce2a419-e4e0-5237-9567-df50d251577e&quot;,
+      &quot;frame_id&quot;: &quot;fr-8ca4ba95&quot;,
+      &quot;quote&quot;: &quot;Legacy notes mention a manual reviewer as the final authority for contradictions, but that process is deprecated&quot;,
+      &quot;source_id&quot;: &quot;doc-4e0886d11f6b&quot;,
+      &quot;support_hash&quot;: &quot;983095fff535888a6250fe21a31763a446541a5a89b58375be46f36d290a8042&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 

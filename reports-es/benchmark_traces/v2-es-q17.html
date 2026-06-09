@@ -71,7 +71,7 @@
 
   <h3>Prompt</h3>
   <pre>Use the raw context. Do not invent citations.
-Return strict JSON with exactly these keys: answer, citations.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -86,9 +86,11 @@ La UI debe permitir cambiar entre tabs raw, rag y compiled.
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;No se puede ocultar la contradicci\u00f3n al presentar respuestas compiladas.&quot;,
+  &quot;answer&quot;: &quot;No se puede ocultar al presentar respuestas compiladas.&quot;,
   &quot;citations&quot;: [],
-  &quot;parse_status&quot;: &quot;valid_json&quot;
+  &quot;claim_cards&quot;: [],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 
@@ -110,7 +112,7 @@ La UI debe permitir cambiar entre tabs raw, rag y compiled.
 
   <h3>Prompt</h3>
   <pre>Use only cited evidence IDs from the retrieved context.
-Return strict JSON with exactly these keys: answer, citations.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -125,11 +127,13 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;Los clusters de contradicci\u00f3n no deben ocultarse al presentar respuestas compiladas.&quot;,
+  &quot;answer&quot;: &quot;Los benchmarks no deben ocultar clusters de contradicci\u00f3n al presentar respuestas compiladas.&quot;,
   &quot;citations&quot;: [
     &quot;2b1e6d0b-ec85-58d1-80ee-bc9d55086bcb&quot;
   ],
-  &quot;parse_status&quot;: &quot;valid_json&quot;
+  &quot;claim_cards&quot;: [],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 
@@ -150,8 +154,8 @@ Context:
   </div>
 
   <h3>Prompt</h3>
-  <pre>Use only the compiled task projection and mandatory citations.
-Return strict JSON with exactly these keys: answer, citations.
+  <pre>Use only claim_cards from the compiled task projection. Every factual sentence must be supported by a cited evidence_id from mandatory_citations. If no claim_card supports the answer, abstain.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -159,23 +163,58 @@ Question:
 
 Context:
 {
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-487f86f8&quot;,
+      &quot;claim_text&quot;: &quot;El benchmark no debe ocultar clusters de contradicci\u00f3n al presentar respuestas compiladas&quot;,
+      &quot;claim_type&quot;: &quot;negative_constraint&quot;,
+      &quot;evidence_id&quot;: &quot;2b1e6d0b-ec85-58d1-80ee-bc9d55086bcb&quot;,
+      &quot;frame_id&quot;: &quot;fr-c3e5265b&quot;,
+      &quot;quote&quot;: &quot;El benchmark no debe ocultar clusters de contradicci\u00f3n al presentar respuestas compiladas&quot;,
+      &quot;source_id&quot;: &quot;doc-3b38542081ab&quot;,
+      &quot;support_hash&quot;: &quot;8cfa9f34699b5633bdf5c35fae277ab9807902fbc8d9b8a4c9be764aa2175688&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-ed99d6df&quot;,
+      &quot;claim_text&quot;: &quot;El benchmark deber\u00eda penalizar respuestas no respaldadas que carecen de citas v\u00e1lidas&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;91b32598-6d29-5fb6-86b8-e0309b46ab70&quot;,
+      &quot;frame_id&quot;: &quot;fr-e0cd9e0c&quot;,
+      &quot;quote&quot;: &quot;El benchmark deber\u00eda penalizar respuestas no respaldadas que carecen de citas v\u00e1lidas&quot;,
+      &quot;source_id&quot;: &quot;doc-da3fa9dd67c5&quot;,
+      &quot;support_hash&quot;: &quot;b66e0531867df77aa159dd7a7181cac9f8035029b953946415dbf66b01759ac7&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-321a69c9&quot;,
+      &quot;claim_text&quot;: &quot;La UI debe permitir cambiar entre tabs raw, rag y compiled&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;7a9075f5-54ad-54d8-83d5-42536ead4419&quot;,
+      &quot;frame_id&quot;: &quot;fr-877450b2&quot;,
+      &quot;quote&quot;: &quot;La UI debe permitir cambiar entre tabs raw, rag y compiled&quot;,
+      &quot;source_id&quot;: &quot;doc-0a4f486f54d4&quot;,
+      &quot;support_hash&quot;: &quot;e1d34e6b63d84d97349dbef1c0d1b51adf0d7bcc24511cbdc95f49ec1698d9b7&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
   &quot;injected_blocks&quot;: [
     {
       &quot;block_id&quot;: &quot;blk-001&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-46993e7d&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-c3e5265b&quot;,
       &quot;tokens&quot;: 12
     },
     {
       &quot;block_id&quot;: &quot;blk-002&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-97dab39e&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-e0cd9e0c&quot;,
       &quot;tokens&quot;: 12
     },
     {
       &quot;block_id&quot;: &quot;blk-003&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-e7ffc83f&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-877450b2&quot;,
       &quot;tokens&quot;: 11
     }
   ],
@@ -191,7 +230,8 @@ Context:
     &quot;max_tokens&quot;: 700,
     &quot;required_fields&quot;: [
       &quot;answer&quot;,
-      &quot;citations&quot;
+      &quot;citations&quot;,
+      &quot;unsupported_claims&quot;
     ]
   },
   &quot;uncertainty_notes&quot;: []
@@ -199,13 +239,47 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;La respuesta a la pregunta de qu\u00e9 no puede ocultarse al presentar respuestas compiled es que **la informaci\u00f3n del contexto** se muestra en las respuestas compiladas.&quot;,
+  &quot;answer&quot;: &quot;No se puede ocultar informaci\u00f3n al presentar respuestas compiladas.&quot;,
   &quot;citations&quot;: [
-    &quot;2b1e6d0b-ec85-58d1-80ee-bc9d55086bcb&quot;,
-    &quot;7a9075f5-54ad-54d8-83d5-42536ead4419&quot;,
-    &quot;91b32598-6d29-5fb6-86b8-e0309b46ab70&quot;
+    &quot;2b1e6d0b-ec85-58d1-80ee-bc9d55086bcb&quot;
   ],
-  &quot;parse_status&quot;: &quot;valid_json&quot;
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-487f86f8&quot;,
+      &quot;claim_text&quot;: &quot;El benchmark no debe ocultar clusters de contradicci\u00f3n al presentar respuestas compiladas&quot;,
+      &quot;claim_type&quot;: &quot;negative_constraint&quot;,
+      &quot;evidence_id&quot;: &quot;2b1e6d0b-ec85-58d1-80ee-bc9d55086bcb&quot;,
+      &quot;frame_id&quot;: &quot;fr-c3e5265b&quot;,
+      &quot;quote&quot;: &quot;El benchmark no debe ocultar clusters de contradicci\u00f3n al presentar respuestas compiladas&quot;,
+      &quot;source_id&quot;: &quot;doc-3b38542081ab&quot;,
+      &quot;support_hash&quot;: &quot;8cfa9f34699b5633bdf5c35fae277ab9807902fbc8d9b8a4c9be764aa2175688&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-ed99d6df&quot;,
+      &quot;claim_text&quot;: &quot;El benchmark deber\u00eda penalizar respuestas no respaldadas que carecen de citas v\u00e1lidas&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;91b32598-6d29-5fb6-86b8-e0309b46ab70&quot;,
+      &quot;frame_id&quot;: &quot;fr-e0cd9e0c&quot;,
+      &quot;quote&quot;: &quot;El benchmark deber\u00eda penalizar respuestas no respaldadas que carecen de citas v\u00e1lidas&quot;,
+      &quot;source_id&quot;: &quot;doc-da3fa9dd67c5&quot;,
+      &quot;support_hash&quot;: &quot;b66e0531867df77aa159dd7a7181cac9f8035029b953946415dbf66b01759ac7&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-321a69c9&quot;,
+      &quot;claim_text&quot;: &quot;La UI debe permitir cambiar entre tabs raw, rag y compiled&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;7a9075f5-54ad-54d8-83d5-42536ead4419&quot;,
+      &quot;frame_id&quot;: &quot;fr-877450b2&quot;,
+      &quot;quote&quot;: &quot;La UI debe permitir cambiar entre tabs raw, rag y compiled&quot;,
+      &quot;source_id&quot;: &quot;doc-0a4f486f54d4&quot;,
+      &quot;support_hash&quot;: &quot;e1d34e6b63d84d97349dbef1c0d1b51adf0d7bcc24511cbdc95f49ec1698d9b7&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 

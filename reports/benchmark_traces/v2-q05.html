@@ -71,7 +71,7 @@
 
   <h3>Prompt</h3>
   <pre>Use the raw context. Do not invent citations.
-Return strict JSON with exactly these keys: answer, citations.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -86,9 +86,11 @@ The CI workflow must not require Ollama to be installed.
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;CI can run benchmarks without Ollama because it doesn&#x27;t need the full functionality of Ollama for deterministic testing.  While real Ollama output is useful for demos, it&#x27;s not necessary for CI. The CI workflow focuses on running upstream hash verification, contract validation, fixture replay, pytest, ruff, and the portfolio benchmark, which can be done without Ollama.&quot;,
+  &quot;answer&quot;: &quot;CI can run benchmarks without Ollama because it doesn&#x27;t need the full functionality of Ollama for deterministic testing.  Ollama is useful for demos but isn&#x27;t necessary for CI, which focuses on ensuring code quality and consistency.&quot;,
   &quot;citations&quot;: [],
-  &quot;parse_status&quot;: &quot;valid_json&quot;
+  &quot;claim_cards&quot;: [],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 
@@ -99,7 +101,7 @@ The CI workflow must not require Ollama to be installed.
     <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
     <div>
       <h3>Unsupported claim rate</h3>
-      <div class="metric">0.0</div>
+      <div class="metric">0.5</div>
     </div>
     <div><h3>Input tokens</h3><div class="metric">68</div></div>
     <div>
@@ -110,7 +112,7 @@ The CI workflow must not require Ollama to be installed.
 
   <h3>Prompt</h3>
   <pre>Use only cited evidence IDs from the retrieved context.
-Return strict JSON with exactly these keys: answer, citations.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -125,7 +127,7 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;CI can run benchmarks without Ollama because it doesn&#x27;t need the real Ollama output for deterministic testing, while local demos still use Gemma.&quot;,
+  &quot;answer&quot;: &quot;CI can run benchmarks without Ollama because the mock provider remains available, allowing for deterministic execution even without GPU, local model server, or API keys. This contrasts with local demos which rely on real Ollama output for their functionality.&quot;,
   &quot;citations&quot;: [
     &quot;6ca3ad7e-89b9-5f44-b51b-7c1db03e73e6&quot;,
     &quot;c19b8196-67d6-5f63-b3a0-c9153f00a224&quot;,
@@ -133,7 +135,9 @@ Context:
     &quot;c95a3016-6e07-54d6-a8ed-8930f48b91a4&quot;,
     &quot;21261b44-26a8-59db-8f53-edeb894a031e&quot;
   ],
-  &quot;parse_status&quot;: &quot;valid_json&quot;
+  &quot;claim_cards&quot;: [],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 
@@ -144,18 +148,18 @@ Context:
     <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
     <div>
       <h3>Unsupported claim rate</h3>
-      <div class="metric">0.0</div>
+      <div class="metric">1.0</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">54</div></div>
+    <div><h3>Input tokens</h3><div class="metric">50</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">1.259259</div>
+      <div class="metric">1.36</div>
     </div>
   </div>
 
   <h3>Prompt</h3>
-  <pre>Use only the compiled task projection and mandatory citations.
-Return strict JSON with exactly these keys: answer, citations.
+  <pre>Use only claim_cards from the compiled task projection. Every factual sentence must be supported by a cited evidence_id from mandatory_citations. If no claim_card supports the answer, abstain.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -163,36 +167,64 @@ Why can CI run benchmarks without Ollama while local demos still use Gemma?
 
 Context:
 {
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-a3328e01&quot;,
+      &quot;claim_text&quot;: &quot;The mock provider must remain available so CI can run without GPU, local model server, or API keys&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;6ca3ad7e-89b9-5f44-b51b-7c1db03e73e6&quot;,
+      &quot;frame_id&quot;: &quot;fr-345aa18c&quot;,
+      &quot;quote&quot;: &quot;The mock provider must remain available so CI can run without GPU, local model server, or API keys&quot;,
+      &quot;source_id&quot;: &quot;doc-3fff3b732481&quot;,
+      &quot;support_hash&quot;: &quot;fa6cafc15680a7198c5136ed0fbf14e05ca7d0fa76b8d4c8da6a2a2f02023296&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-f243546c&quot;,
+      &quot;claim_text&quot;: &quot;Real Ollama output is useful for demos but is not required for deterministic CI&quot;,
+      &quot;claim_type&quot;: &quot;fact&quot;,
+      &quot;evidence_id&quot;: &quot;c19b8196-67d6-5f63-b3a0-c9153f00a224&quot;,
+      &quot;frame_id&quot;: &quot;fr-c771015f&quot;,
+      &quot;quote&quot;: &quot;Real Ollama output is useful for demos but is not required for deterministic CI&quot;,
+      &quot;source_id&quot;: &quot;doc-3fff3b732481&quot;,
+      &quot;support_hash&quot;: &quot;d282b452267a427690b8cc658840211db1513d3a6c5b7caea0e906b08f3a383d&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-ff6636a2&quot;,
+      &quot;claim_text&quot;: &quot;The CI workflow must run upstream hash verification, contract validation, fixture replay, pytest, ruff, and the portfolio benchmark&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;c95a3016-6e07-54d6-a8ed-8930f48b91a4&quot;,
+      &quot;frame_id&quot;: &quot;fr-32ef294f&quot;,
+      &quot;quote&quot;: &quot;The CI workflow must run upstream hash verification, contract validation, fixture replay, pytest, ruff, and the portfolio benchmark&quot;,
+      &quot;source_id&quot;: &quot;doc-3fff3b732481&quot;,
+      &quot;support_hash&quot;: &quot;8848167f2c61c64bd20096be9f2f260b8bf16bb863f06e98129ac846855651d4&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
   &quot;injected_blocks&quot;: [
     {
       &quot;block_id&quot;: &quot;blk-001&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-69c6037c&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-345aa18c&quot;,
       &quot;tokens&quot;: 18
     },
     {
       &quot;block_id&quot;: &quot;blk-002&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-db8f0d93&quot;,
-      &quot;tokens&quot;: 8
+      &quot;source_ref&quot;: &quot;frame://fr-c771015f&quot;,
+      &quot;tokens&quot;: 14
     },
     {
       &quot;block_id&quot;: &quot;blk-003&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-66fb3946&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-32ef294f&quot;,
       &quot;tokens&quot;: 18
-    },
-    {
-      &quot;block_id&quot;: &quot;blk-004&quot;,
-      &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-47387f4c&quot;,
-      &quot;tokens&quot;: 10
     }
   ],
   &quot;mandatory_citations&quot;: [
-    &quot;20934ab2-9ded-5b9c-a736-8137774f0d0b&quot;,
-    &quot;21261b44-26a8-59db-8f53-edeb894a031e&quot;,
     &quot;6ca3ad7e-89b9-5f44-b51b-7c1db03e73e6&quot;,
+    &quot;c19b8196-67d6-5f63-b3a0-c9153f00a224&quot;,
     &quot;c95a3016-6e07-54d6-a8ed-8930f48b91a4&quot;
   ],
   &quot;objective&quot;: &quot;Why can CI run benchmarks without Ollama while local demos still use Gemma?&quot;,
@@ -202,7 +234,8 @@ Context:
     &quot;max_tokens&quot;: 700,
     &quot;required_fields&quot;: [
       &quot;answer&quot;,
-      &quot;citations&quot;
+      &quot;citations&quot;,
+      &quot;unsupported_claims&quot;
     ]
   },
   &quot;uncertainty_notes&quot;: []
@@ -210,14 +243,48 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;The provided context does not explicitly explain why CI runs benchmarks without Ollama while local demos still use Gemma. However, the citations suggest that this might be due to differences in how these systems are deployed and used. For example, CI environments often require more efficient models for faster execution times, which may lead to a preference for smaller models like Gemma.  Further investigation into the specific deployment configurations of CI and local demos is needed to understand the exact reasons behind this difference.&quot;,
+  &quot;answer&quot;: &quot;CI can run benchmarks without Ollama because the CI workflow requires deterministic execution, and real Ollama output is not necessary for this. Local demos still use Gemma because it&#x27;s useful for interactive testing and demonstration purposes.&quot;,
   &quot;citations&quot;: [
-    &quot;20934ab2-9ded-5b9c-a736-8137774f0d0b&quot;,
-    &quot;21261b44-26a8-59db-8f53-edeb894a031e&quot;,
     &quot;6ca3ad7e-89b9-5f44-b51b-7c1db03e73e6&quot;,
-    &quot;c95a3016-6e07-54d6-a8ed-8930f48b91a4&quot;
+    &quot;c19b8196-67d6-5f63-b3a0-c9153f00a224&quot;
   ],
-  &quot;parse_status&quot;: &quot;valid_json&quot;
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-a3328e01&quot;,
+      &quot;claim_text&quot;: &quot;The mock provider must remain available so CI can run without GPU, local model server, or API keys&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;6ca3ad7e-89b9-5f44-b51b-7c1db03e73e6&quot;,
+      &quot;frame_id&quot;: &quot;fr-345aa18c&quot;,
+      &quot;quote&quot;: &quot;The mock provider must remain available so CI can run without GPU, local model server, or API keys&quot;,
+      &quot;source_id&quot;: &quot;doc-3fff3b732481&quot;,
+      &quot;support_hash&quot;: &quot;fa6cafc15680a7198c5136ed0fbf14e05ca7d0fa76b8d4c8da6a2a2f02023296&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-f243546c&quot;,
+      &quot;claim_text&quot;: &quot;Real Ollama output is useful for demos but is not required for deterministic CI&quot;,
+      &quot;claim_type&quot;: &quot;fact&quot;,
+      &quot;evidence_id&quot;: &quot;c19b8196-67d6-5f63-b3a0-c9153f00a224&quot;,
+      &quot;frame_id&quot;: &quot;fr-c771015f&quot;,
+      &quot;quote&quot;: &quot;Real Ollama output is useful for demos but is not required for deterministic CI&quot;,
+      &quot;source_id&quot;: &quot;doc-3fff3b732481&quot;,
+      &quot;support_hash&quot;: &quot;d282b452267a427690b8cc658840211db1513d3a6c5b7caea0e906b08f3a383d&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-ff6636a2&quot;,
+      &quot;claim_text&quot;: &quot;The CI workflow must run upstream hash verification, contract validation, fixture replay, pytest, ruff, and the portfolio benchmark&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;c95a3016-6e07-54d6-a8ed-8930f48b91a4&quot;,
+      &quot;frame_id&quot;: &quot;fr-32ef294f&quot;,
+      &quot;quote&quot;: &quot;The CI workflow must run upstream hash verification, contract validation, fixture replay, pytest, ruff, and the portfolio benchmark&quot;,
+      &quot;source_id&quot;: &quot;doc-3fff3b732481&quot;,
+      &quot;support_hash&quot;: &quot;8848167f2c61c64bd20096be9f2f260b8bf16bb863f06e98129ac846855651d4&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 

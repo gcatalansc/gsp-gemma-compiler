@@ -71,7 +71,7 @@
 
   <h3>Prompt</h3>
   <pre>Use the raw context. Do not invent citations.
-Return strict JSON with exactly these keys: answer, citations.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -93,7 +93,9 @@ El incidente mostró que los tests pueden mutar el directorio de reportes por de
     &quot;El repositorio no debe implementar runtime distribuido en el MVP.&quot;,
     &quot;El incidente mostr\u00f3 que los tests pueden mutar el directorio de reportes por defecto si `GSPGEMMA_REPORTS_DIR` no est\u00e1 aislado.&quot;
   ],
-  &quot;parse_status&quot;: &quot;valid_json&quot;
+  &quot;claim_cards&quot;: [],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 
@@ -104,7 +106,7 @@ El incidente mostró que los tests pueden mutar el directorio de reportes por de
     <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
     <div>
       <h3>Unsupported claim rate</h3>
-      <div class="metric">0.0</div>
+      <div class="metric">1.0</div>
     </div>
     <div><h3>Input tokens</h3><div class="metric">60</div></div>
     <div>
@@ -115,7 +117,7 @@ El incidente mostró que los tests pueden mutar el directorio de reportes por de
 
   <h3>Prompt</h3>
   <pre>Use only cited evidence IDs from the retrieved context.
-Return strict JSON with exactly these keys: answer, citations.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -130,7 +132,7 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;La implementaci\u00f3n de autenticaci\u00f3n, memoria larga, runtime distribuido y ejecuci\u00f3n de trading MT5 en el MVP no es posible.&quot;,
+  &quot;answer&quot;: &quot;No se puede implementar autenticaci\u00f3n, memoria larga, runtime distribuido ni ejecuci\u00f3n de trading MT5 en el MVP.&quot;,
   &quot;citations&quot;: [
     &quot;3a4258c1-cfd8-5020-8125-3ca0d268f9ff&quot;,
     &quot;faf38c65-7d7e-5557-865b-50a047a49097&quot;,
@@ -138,7 +140,9 @@ Context:
     &quot;fd729d01-6f36-5177-bb2e-f6cdf410f09d&quot;,
     &quot;e9f95607-912f-59e9-a66c-a486be4c9783&quot;
   ],
-  &quot;parse_status&quot;: &quot;valid_json&quot;
+  &quot;claim_cards&quot;: [],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 
@@ -151,16 +155,16 @@ Context:
       <h3>Unsupported claim rate</h3>
       <div class="metric">0.0</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">41</div></div>
+    <div><h3>Input tokens</h3><div class="metric">31</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">1.463415</div>
+      <div class="metric">1.935484</div>
     </div>
   </div>
 
   <h3>Prompt</h3>
-  <pre>Use only the compiled task projection and mandatory citations.
-Return strict JSON with exactly these keys: answer, citations.
+  <pre>Use only claim_cards from the compiled task projection. Every factual sentence must be supported by a cited evidence_id from mandatory_citations. If no claim_card supports the answer, abstain.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -168,36 +172,64 @@ Question:
 
 Context:
 {
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-641174ca&quot;,
+      &quot;claim_text&quot;: &quot;El repositorio no debe implementar ejecuci\u00f3n de trading MT5 en el MVP&quot;,
+      &quot;claim_type&quot;: &quot;negative_constraint&quot;,
+      &quot;evidence_id&quot;: &quot;fd729d01-6f36-5177-bb2e-f6cdf410f09d&quot;,
+      &quot;frame_id&quot;: &quot;fr-972cd502&quot;,
+      &quot;quote&quot;: &quot;El repositorio no debe implementar ejecuci\u00f3n de trading MT5 en el MVP&quot;,
+      &quot;source_id&quot;: &quot;doc-81db4fdbc30f&quot;,
+      &quot;support_hash&quot;: &quot;edc14474c3488719aaebf9ec6da79c35bb193fc007b84013cf215a5f294e926b&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-4a7a56e2&quot;,
+      &quot;claim_text&quot;: &quot;El repositorio no debe implementar runtime distribuido en el MVP&quot;,
+      &quot;claim_type&quot;: &quot;negative_constraint&quot;,
+      &quot;evidence_id&quot;: &quot;2806bad7-cd40-5bc6-b80c-a7d3f6395ca6&quot;,
+      &quot;frame_id&quot;: &quot;fr-65f2acf2&quot;,
+      &quot;quote&quot;: &quot;El repositorio no debe implementar runtime distribuido en el MVP&quot;,
+      &quot;source_id&quot;: &quot;doc-81db4fdbc30f&quot;,
+      &quot;support_hash&quot;: &quot;3caad89e08dc35e5be6a3a3f2adde3058ce82a9cce6722efece9baeea85dec6d&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-76d116de&quot;,
+      &quot;claim_text&quot;: &quot;El repositorio no debe implementar autenticaci\u00f3n en el MVP&quot;,
+      &quot;claim_type&quot;: &quot;negative_constraint&quot;,
+      &quot;evidence_id&quot;: &quot;3a4258c1-cfd8-5020-8125-3ca0d268f9ff&quot;,
+      &quot;frame_id&quot;: &quot;fr-67cb0b53&quot;,
+      &quot;quote&quot;: &quot;El repositorio no debe implementar autenticaci\u00f3n en el MVP&quot;,
+      &quot;source_id&quot;: &quot;doc-81db4fdbc30f&quot;,
+      &quot;support_hash&quot;: &quot;739cc4f49a1eab16e6686039a57a6f051056e1d0729045c1731c4e06830c6eb3&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
   &quot;injected_blocks&quot;: [
     {
       &quot;block_id&quot;: &quot;blk-001&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-d879c256&quot;,
-      &quot;tokens&quot;: 9
+      &quot;source_ref&quot;: &quot;frame://fr-972cd502&quot;,
+      &quot;tokens&quot;: 12
     },
     {
       &quot;block_id&quot;: &quot;blk-002&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-d127833e&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-65f2acf2&quot;,
       &quot;tokens&quot;: 10
     },
     {
       &quot;block_id&quot;: &quot;blk-003&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-627fdf98&quot;,
-      &quot;tokens&quot;: 10
-    },
-    {
-      &quot;block_id&quot;: &quot;blk-004&quot;,
-      &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-45e2a891&quot;,
-      &quot;tokens&quot;: 12
+      &quot;source_ref&quot;: &quot;frame://fr-67cb0b53&quot;,
+      &quot;tokens&quot;: 9
     }
   ],
   &quot;mandatory_citations&quot;: [
     &quot;2806bad7-cd40-5bc6-b80c-a7d3f6395ca6&quot;,
     &quot;3a4258c1-cfd8-5020-8125-3ca0d268f9ff&quot;,
-    &quot;faf38c65-7d7e-5557-865b-50a047a49097&quot;,
     &quot;fd729d01-6f36-5177-bb2e-f6cdf410f09d&quot;
   ],
   &quot;objective&quot;: &quot;\u00bfQu\u00e9 caracter\u00edsticas de plataforma no pueden implementarse en el MVP?&quot;,
@@ -207,7 +239,8 @@ Context:
     &quot;max_tokens&quot;: 700,
     &quot;required_fields&quot;: [
       &quot;answer&quot;,
-      &quot;citations&quot;
+      &quot;citations&quot;,
+      &quot;unsupported_claims&quot;
     ]
   },
   &quot;uncertainty_notes&quot;: []
@@ -215,14 +248,49 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;Las caracter\u00edsticas de plataforma que no pueden implementarse en el MVP son las que requieren un desarrollo extenso y complejo, como por ejemplo la integraci\u00f3n con sistemas externos o la escalabilidad a gran escala.&quot;,
+  &quot;answer&quot;: &quot;El repositorio no debe implementar ejecuci\u00f3n de trading MT5 en el MVP, ni runtime distribuido en el MVP, ni autenticaci\u00f3n en el MVP.&quot;,
   &quot;citations&quot;: [
+    &quot;fd729d01-6f36-5177-bb2e-f6cdf410f09d&quot;,
     &quot;2806bad7-cd40-5bc6-b80c-a7d3f6395ca6&quot;,
-    &quot;3a4258c1-cfd8-5020-8125-3ca0d268f9ff&quot;,
-    &quot;faf38c65-7d7e-5557-865b-50a047a49097&quot;,
-    &quot;fd729d01-6f36-5177-bb2e-f6cdf410f09d&quot;
+    &quot;3a4258c1-cfd8-5020-8125-3ca0d268f9ff&quot;
   ],
-  &quot;parse_status&quot;: &quot;valid_json&quot;
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-641174ca&quot;,
+      &quot;claim_text&quot;: &quot;El repositorio no debe implementar ejecuci\u00f3n de trading MT5 en el MVP&quot;,
+      &quot;claim_type&quot;: &quot;negative_constraint&quot;,
+      &quot;evidence_id&quot;: &quot;fd729d01-6f36-5177-bb2e-f6cdf410f09d&quot;,
+      &quot;frame_id&quot;: &quot;fr-972cd502&quot;,
+      &quot;quote&quot;: &quot;El repositorio no debe implementar ejecuci\u00f3n de trading MT5 en el MVP&quot;,
+      &quot;source_id&quot;: &quot;doc-81db4fdbc30f&quot;,
+      &quot;support_hash&quot;: &quot;edc14474c3488719aaebf9ec6da79c35bb193fc007b84013cf215a5f294e926b&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-4a7a56e2&quot;,
+      &quot;claim_text&quot;: &quot;El repositorio no debe implementar runtime distribuido en el MVP&quot;,
+      &quot;claim_type&quot;: &quot;negative_constraint&quot;,
+      &quot;evidence_id&quot;: &quot;2806bad7-cd40-5bc6-b80c-a7d3f6395ca6&quot;,
+      &quot;frame_id&quot;: &quot;fr-65f2acf2&quot;,
+      &quot;quote&quot;: &quot;El repositorio no debe implementar runtime distribuido en el MVP&quot;,
+      &quot;source_id&quot;: &quot;doc-81db4fdbc30f&quot;,
+      &quot;support_hash&quot;: &quot;3caad89e08dc35e5be6a3a3f2adde3058ce82a9cce6722efece9baeea85dec6d&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-76d116de&quot;,
+      &quot;claim_text&quot;: &quot;El repositorio no debe implementar autenticaci\u00f3n en el MVP&quot;,
+      &quot;claim_type&quot;: &quot;negative_constraint&quot;,
+      &quot;evidence_id&quot;: &quot;3a4258c1-cfd8-5020-8125-3ca0d268f9ff&quot;,
+      &quot;frame_id&quot;: &quot;fr-67cb0b53&quot;,
+      &quot;quote&quot;: &quot;El repositorio no debe implementar autenticaci\u00f3n en el MVP&quot;,
+      &quot;source_id&quot;: &quot;doc-81db4fdbc30f&quot;,
+      &quot;support_hash&quot;: &quot;739cc4f49a1eab16e6686039a57a6f051056e1d0729045c1731c4e06830c6eb3&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 

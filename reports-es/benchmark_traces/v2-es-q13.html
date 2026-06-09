@@ -71,7 +71,7 @@
 
   <h3>Prompt</h3>
   <pre>Use the raw context. Do not invent citations.
-Return strict JSON with exactly these keys: answer, citations.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -86,9 +86,11 @@ El retriever debe exponer evidence IDs, chunk IDs, URI de fuente, ruta de secci√
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;No, no se puede afirmar que dense vector retrieval es la ruta activa validada.&quot;,
+  &quot;answer&quot;: &quot;No se puede afirmar que dense vector retrieval es la ruta activa validada.&quot;,
   &quot;citations&quot;: [],
-  &quot;parse_status&quot;: &quot;valid_json&quot;
+  &quot;claim_cards&quot;: [],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 
@@ -110,7 +112,7 @@ El retriever debe exponer evidence IDs, chunk IDs, URI de fuente, ruta de secci√
 
   <h3>Prompt</h3>
   <pre>Use only cited evidence IDs from the retrieved context.
-Return strict JSON with exactly these keys: answer, citations.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -133,7 +135,9 @@ Context:
     &quot;977b72d0-deee-5550-9f1b-5cdc91f7a823&quot;,
     &quot;d48664e5-6ac6-5567-b0fe-3655255a34f9&quot;
   ],
-  &quot;parse_status&quot;: &quot;valid_json&quot;
+  &quot;claim_cards&quot;: [],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 
@@ -146,16 +150,16 @@ Context:
       <h3>Unsupported claim rate</h3>
       <div class="metric">0.0</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">53</div></div>
+    <div><h3>Input tokens</h3><div class="metric">47</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">1.490566</div>
+      <div class="metric">1.680851</div>
     </div>
   </div>
 
   <h3>Prompt</h3>
-  <pre>Use only the compiled task projection and mandatory citations.
-Return strict JSON with exactly these keys: answer, citations.
+  <pre>Use only claim_cards from the compiled task projection. Every factual sentence must be supported by a cited evidence_id from mandatory_citations. If no claim_card supports the answer, abstain.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -163,28 +167,63 @@ Question:
 
 Context:
 {
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-d014a6be&quot;,
+      &quot;claim_text&quot;: &quot;El corpus no valida retrieval vectorial dense como ruta activa de recuperaci\u00f3n&quot;,
+      &quot;claim_type&quot;: &quot;fact&quot;,
+      &quot;evidence_id&quot;: &quot;99f27853-d65e-53eb-80dd-8eded5005733&quot;,
+      &quot;frame_id&quot;: &quot;fr-88e1e02f&quot;,
+      &quot;quote&quot;: &quot;El corpus no valida retrieval vectorial dense como ruta activa de recuperaci\u00f3n&quot;,
+      &quot;source_id&quot;: &quot;doc-da3fa9dd67c5&quot;,
+      &quot;support_hash&quot;: &quot;8dd8c47ded0b536729202ac4d7f642b462ebfb0afb394da7db4a1820fd124518&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-ca36a82d&quot;,
+      &quot;claim_text&quot;: &quot;El retriever debe exponer evidence IDs, chunk IDs, URI de fuente, ruta de secci\u00f3n, spans de texto y puntajes sparse&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;d48664e5-6ac6-5567-b0fe-3655255a34f9&quot;,
+      &quot;frame_id&quot;: &quot;fr-02a032d6&quot;,
+      &quot;quote&quot;: &quot;El retriever debe exponer evidence IDs, chunk IDs, URI de fuente, ruta de secci\u00f3n, spans de texto y puntajes sparse&quot;,
+      &quot;source_id&quot;: &quot;doc-2364a8d77202&quot;,
+      &quot;support_hash&quot;: &quot;1a448bd1eac64234398a6cb1f9abf3da14cad905df2c7f021124889a406970e1&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-cb1fb8ee&quot;,
+      &quot;claim_text&quot;: &quot;Si la evidencia es insuficiente, la respuesta deber\u00eda indicar que la evidencia validada es insuficiente&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;a1e57b2a-eacb-5119-9fef-9da71a47d2ca&quot;,
+      &quot;frame_id&quot;: &quot;fr-2b1ad447&quot;,
+      &quot;quote&quot;: &quot;Si la evidencia es insuficiente, la respuesta deber\u00eda indicar que la evidencia validada es insuficiente&quot;,
+      &quot;source_id&quot;: &quot;doc-da3fa9dd67c5&quot;,
+      &quot;support_hash&quot;: &quot;fae02ee4e8415ff4273f833a372dbce9b0064f86dae03caddb474ff034320894&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
   &quot;injected_blocks&quot;: [
     {
       &quot;block_id&quot;: &quot;blk-001&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-716d7ab9&quot;,
-      &quot;tokens&quot;: 15
+      &quot;source_ref&quot;: &quot;frame://fr-88e1e02f&quot;,
+      &quot;tokens&quot;: 12
     },
     {
       &quot;block_id&quot;: &quot;blk-002&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-12c1bfca&quot;,
-      &quot;tokens&quot;: 18
+      &quot;source_ref&quot;: &quot;frame://fr-02a032d6&quot;,
+      &quot;tokens&quot;: 20
     },
     {
       &quot;block_id&quot;: &quot;blk-003&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-074ea086&quot;,
-      &quot;tokens&quot;: 20
+      &quot;source_ref&quot;: &quot;frame://fr-2b1ad447&quot;,
+      &quot;tokens&quot;: 15
     }
   ],
   &quot;mandatory_citations&quot;: [
-    &quot;977b72d0-deee-5550-9f1b-5cdc91f7a823&quot;,
+    &quot;99f27853-d65e-53eb-80dd-8eded5005733&quot;,
     &quot;a1e57b2a-eacb-5119-9fef-9da71a47d2ca&quot;,
     &quot;d48664e5-6ac6-5567-b0fe-3655255a34f9&quot;
   ],
@@ -195,7 +234,8 @@ Context:
     &quot;max_tokens&quot;: 700,
     &quot;required_fields&quot;: [
       &quot;answer&quot;,
-      &quot;citations&quot;
+      &quot;citations&quot;,
+      &quot;unsupported_claims&quot;
     ]
   },
   &quot;uncertainty_notes&quot;: []
@@ -203,11 +243,49 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;No se puede afirmar con certeza que dense vector retrieval sea la ruta activa validada.&quot;,
+  &quot;answer&quot;: &quot;No&quot;,
   &quot;citations&quot;: [
-    &quot;977b72d0-deee-5550-9f1b-5cdc91f7a823&quot;
+    &quot;99f27853-d65e-53eb-80dd-8eded5005733&quot;
   ],
-  &quot;parse_status&quot;: &quot;valid_json&quot;
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-d014a6be&quot;,
+      &quot;claim_text&quot;: &quot;El corpus no valida retrieval vectorial dense como ruta activa de recuperaci\u00f3n&quot;,
+      &quot;claim_type&quot;: &quot;fact&quot;,
+      &quot;evidence_id&quot;: &quot;99f27853-d65e-53eb-80dd-8eded5005733&quot;,
+      &quot;frame_id&quot;: &quot;fr-88e1e02f&quot;,
+      &quot;quote&quot;: &quot;El corpus no valida retrieval vectorial dense como ruta activa de recuperaci\u00f3n&quot;,
+      &quot;source_id&quot;: &quot;doc-da3fa9dd67c5&quot;,
+      &quot;support_hash&quot;: &quot;8dd8c47ded0b536729202ac4d7f642b462ebfb0afb394da7db4a1820fd124518&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-ca36a82d&quot;,
+      &quot;claim_text&quot;: &quot;El retriever debe exponer evidence IDs, chunk IDs, URI de fuente, ruta de secci\u00f3n, spans de texto y puntajes sparse&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;d48664e5-6ac6-5567-b0fe-3655255a34f9&quot;,
+      &quot;frame_id&quot;: &quot;fr-02a032d6&quot;,
+      &quot;quote&quot;: &quot;El retriever debe exponer evidence IDs, chunk IDs, URI de fuente, ruta de secci\u00f3n, spans de texto y puntajes sparse&quot;,
+      &quot;source_id&quot;: &quot;doc-2364a8d77202&quot;,
+      &quot;support_hash&quot;: &quot;1a448bd1eac64234398a6cb1f9abf3da14cad905df2c7f021124889a406970e1&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-cb1fb8ee&quot;,
+      &quot;claim_text&quot;: &quot;Si la evidencia es insuficiente, la respuesta deber\u00eda indicar que la evidencia validada es insuficiente&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;a1e57b2a-eacb-5119-9fef-9da71a47d2ca&quot;,
+      &quot;frame_id&quot;: &quot;fr-2b1ad447&quot;,
+      &quot;quote&quot;: &quot;Si la evidencia es insuficiente, la respuesta deber\u00eda indicar que la evidencia validada es insuficiente&quot;,
+      &quot;source_id&quot;: &quot;doc-da3fa9dd67c5&quot;,
+      &quot;support_hash&quot;: &quot;fae02ee4e8415ff4273f833a372dbce9b0064f86dae03caddb474ff034320894&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: [
+    &quot;cand-ca36a82d&quot;
+  ]
 }</pre>
 </section>
 

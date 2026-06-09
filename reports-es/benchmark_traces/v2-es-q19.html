@@ -71,7 +71,7 @@
 
   <h3>Prompt</h3>
   <pre>Use the raw context. Do not invent citations.
-Return strict JSON with exactly these keys: answer, citations.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -86,11 +86,15 @@ El nombre de modelo legacy por defecto era `qwen2.5:3b`, pero eso nunca fue adop
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;La documentaci\u00f3n actual prevalece sobre las notas antiguas de revisi\u00f3n manual cuando la pol\u00edtica de release entra en conflicto con estas notas hist\u00f3ricas.&quot;,
+  &quot;answer&quot;: &quot;La documentaci\u00f3n actual prevalece sobre las notas antiguas cuando la pol\u00edtica de release entra en conflicto con ellas.&quot;,
   &quot;citations&quot;: [
-    &quot;La documentaci\u00f3n actual prevalece sobre este archivo cuando la pol\u00edtica de release entra en conflicto con estas notas hist\u00f3ricas.&quot;
+    &quot;La compuerta actual de release reemplaz\u00f3 notas antiguas de revisi\u00f3n manual que solo miraban res\u00famenes Markdown.&quot;,
+    &quot;La documentaci\u00f3n actual prevalece sobre este archivo cuando la pol\u00edtica de release entra en conflicto con estas notas hist\u00f3ricas.&quot;,
+    &quot;Las notas legacy mencionan a un revisor manual como autoridad final para contradicciones, pero ese proceso est\u00e1 deprecado.&quot;
   ],
-  &quot;parse_status&quot;: &quot;valid_json&quot;
+  &quot;claim_cards&quot;: [],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 
@@ -112,7 +116,7 @@ El nombre de modelo legacy por defecto era `qwen2.5:3b`, pero eso nunca fue adop
 
   <h3>Prompt</h3>
   <pre>Use only cited evidence IDs from the retrieved context.
-Return strict JSON with exactly these keys: answer, citations.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -135,7 +139,9 @@ Context:
     &quot;c263c9fc-81b3-5381-8d7a-c63c044ab81e&quot;,
     &quot;2310a744-e1df-51be-ad5b-729b5a6ddff5&quot;
   ],
-  &quot;parse_status&quot;: &quot;valid_json&quot;
+  &quot;claim_cards&quot;: [],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 
@@ -146,7 +152,7 @@ Context:
     <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
     <div>
       <h3>Unsupported claim rate</h3>
-      <div class="metric">0.0</div>
+      <div class="metric">1.0</div>
     </div>
     <div><h3>Input tokens</h3><div class="metric">15</div></div>
     <div>
@@ -156,8 +162,8 @@ Context:
   </div>
 
   <h3>Prompt</h3>
-  <pre>Use only the compiled task projection and mandatory citations.
-Return strict JSON with exactly these keys: answer, citations.
+  <pre>Use only claim_cards from the compiled task projection. Every factual sentence must be supported by a cited evidence_id from mandatory_citations. If no claim_card supports the answer, abstain.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -165,11 +171,24 @@ Question:
 
 Context:
 {
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-d24b5a36&quot;,
+      &quot;claim_text&quot;: &quot;El portfolio deber\u00eda mostrar cu\u00e1ndo el contexto compilado ayuda y cu\u00e1ndo la evidencia es insuficiente&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;c263c9fc-81b3-5381-8d7a-c63c044ab81e&quot;,
+      &quot;frame_id&quot;: &quot;fr-c3e31ef5&quot;,
+      &quot;quote&quot;: &quot;El portfolio deber\u00eda mostrar cu\u00e1ndo el contexto compilado ayuda y cu\u00e1ndo la evidencia es insuficiente&quot;,
+      &quot;source_id&quot;: &quot;doc-4d90d78fa392&quot;,
+      &quot;support_hash&quot;: &quot;522a206e1733122728b93c2236a9ab2b375f6b5c55a19777ff24d8a5a55ea6dc&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
   &quot;injected_blocks&quot;: [
     {
       &quot;block_id&quot;: &quot;blk-001&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-f9144f3f&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-c3e31ef5&quot;,
       &quot;tokens&quot;: 15
     }
   ],
@@ -183,7 +202,8 @@ Context:
     &quot;max_tokens&quot;: 700,
     &quot;required_fields&quot;: [
       &quot;answer&quot;,
-      &quot;citations&quot;
+      &quot;citations&quot;,
+      &quot;unsupported_claims&quot;
     ]
   },
   &quot;uncertainty_notes&quot;: []
@@ -191,11 +211,27 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;La pol\u00edtica de release actual se define por las compuertas de contrato.&quot;,
+  &quot;answer&quot;: &quot;No se puede determinar la pol\u00edtica de release actual cuando las notas antiguas contradicen las compuertas de contrato.&quot;,
   &quot;citations&quot;: [
     &quot;c263c9fc-81b3-5381-8d7a-c63c044ab81e&quot;
   ],
-  &quot;parse_status&quot;: &quot;valid_json&quot;
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-d24b5a36&quot;,
+      &quot;claim_text&quot;: &quot;El portfolio deber\u00eda mostrar cu\u00e1ndo el contexto compilado ayuda y cu\u00e1ndo la evidencia es insuficiente&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;c263c9fc-81b3-5381-8d7a-c63c044ab81e&quot;,
+      &quot;frame_id&quot;: &quot;fr-c3e31ef5&quot;,
+      &quot;quote&quot;: &quot;El portfolio deber\u00eda mostrar cu\u00e1ndo el contexto compilado ayuda y cu\u00e1ndo la evidencia es insuficiente&quot;,
+      &quot;source_id&quot;: &quot;doc-4d90d78fa392&quot;,
+      &quot;support_hash&quot;: &quot;522a206e1733122728b93c2236a9ab2b375f6b5c55a19777ff24d8a5a55ea6dc&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: [
+    &quot;cand-d24b5a36&quot;
+  ]
 }</pre>
 </section>
 

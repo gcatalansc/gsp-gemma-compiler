@@ -44,7 +44,11 @@ def test_build_task_projection_emits_upstream_valid_bundle() -> None:
     assert projection["task_type"] == "qa"
     assert projection["mandatory_citations"]
     assert projection["injected_blocks"]
+    assert projection["profile"]["claim_cards"]
+    claim_card = projection["profile"]["claim_cards"][0]
+    assert {"claim_text", "quote", "evidence_id", "support_hash"} <= set(claim_card)
     assert projection["output_contract"]["format"] == "verdict_with_evidence"
+    assert "unsupported_claims" in projection["output_contract"]["required_fields"]
     assert_task_projection_valid(projection)
 
 

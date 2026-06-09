@@ -21,14 +21,45 @@ from gspgemma.retrieval.sqlite_store import build_sqlite_store, retrieve_evidenc
 MODES = ["raw", "rag", "compiled"]
 METRIC_FIELDS = [
     "input_token_count",
+    "citation_id_validity",
     "citation_validity",
+    "claim_support_rate",
     "unsupported_claim_rate",
     "answer_relevance",
     "context_compression_ratio",
     "contradiction_cluster_count",
     "latency_ms",
     "valid_json_rate",
+    "abstention_rate",
 ]
+STOPWORDS = {
+    "a",
+    "al",
+    "and",
+    "antes",
+    "by",
+    "con",
+    "de",
+    "del",
+    "el",
+    "en",
+    "for",
+    "is",
+    "la",
+    "las",
+    "lo",
+    "los",
+    "of",
+    "or",
+    "para",
+    "por",
+    "que",
+    "the",
+    "to",
+    "un",
+    "una",
+    "y",
+}
 
 
 def token_count(text: str) -> int:
@@ -77,12 +108,16 @@ def mode_input_token_count(
     return token_count(evidence_text)
 
 
-def citation_validity(answer: dict[str, Any], evidence_bundle: dict[str, Any]) -> float:
+def citation_id_validity(answer: dict[str, Any], evidence_bundle: dict[str, Any]) -> float:
     valid_ids = {item["evidence_id"] for item in evidence_bundle.get("evidence_items", [])}
     citations = answer.get("citations", [])
     if not citations:
         return 0.0
     return 1.0 if all(citation in valid_ids for citation in citations) else 0.0
+
+
+def citation_validity(answer: dict[str, Any], evidence_bundle: dict[str, Any]) -> float:
+    return citation_id_validity(answer, evidence_bundle)
 
 
 def lexical_relevance(query: str, answer_text: str) -> float:
@@ -94,8 +129,128 @@ def lexical_relevance(query: str, answer_text: str) -> float:
     return round(len(query_tokens & answer_tokens) / len(query_tokens), 6)
 
 
-def unsupported_claim_rate(answer: dict[str, Any], evidence_bundle: dict[str, Any]) -> float:
-    return 0.0 if citation_validity(answer, evidence_bundle) == 1.0 else 1.0
+def claim_tokens(text: str) -> set[str]:
+    tokens = {
+        token
+        for token in re_split_words(text)
+        if len(token) > 2 and token not in STOPWORDS
+    }
+    return tokens
+
+
+def re_split_words(text: str) -> list[str]:
+    import re
+
+    return re.findall(r"[^\W_]+", text.casefold())
+
+
+def answer_claims(answer_text: str) -> list[str]:
+    import re
+
+    claims = []
+    for part in re.split(r"(?<=[.!?])\s+", answer_text):
+        normalized = part.strip()
+        if not normalized:
+            continue
+        if normalized.casefold().startswith("citations:"):
+            continue
+        claims.append(normalized)
+    return claims or ([answer_text.strip()] if answer_text.strip() else [])
+
+
+def citation_support_texts(
+    *,
+    mode: str,
+    citations: list[str],
+    evidence_bundle: dict[str, Any],
+    projection_bundle: dict[str, Any],
+) -> list[str]:
+    if mode == "compiled":
+        cards = projection_bundle.get("profile", {}).get("claim_cards", [])
+        return [
+            f"{card.get('claim_text', '')} {card.get('quote', '')}"
+            for card in cards
+            if card.get("evidence_id") in citations
+        ]
+    evidence_by_id = {
+        item["evidence_id"]: item["text"] for item in evidence_bundle.get("evidence_items", [])
+    }
+    return [evidence_by_id[citation] for citation in citations if citation in evidence_by_id]
+
+
+def claim_supported_by_text(claim: str, support_texts: list[str]) -> bool:
+    claim_terms = claim_tokens(claim)
+    if not claim_terms:
+        return True
+    digit_terms = {term for term in claim_terms if any(character.isdigit() for character in term)}
+    for support_text in support_texts:
+        support_terms = claim_tokens(support_text)
+        if digit_terms and not digit_terms <= support_terms:
+            continue
+        overlap = claim_terms & support_terms
+        if len(overlap) >= min(2, len(claim_terms)) and (
+            len(overlap) / max(1, len(claim_terms))
+        ) >= 0.6:
+            return True
+    return False
+
+
+def is_abstention(answer_text: str) -> bool:
+    normalized = answer_text.casefold()
+    return any(
+        marker in normalized
+        for marker in [
+            "insufficient",
+            "evidencia insuficiente",
+            "no hay evidencia",
+            "no validated evidence",
+        ]
+    )
+
+
+def claim_support_rate(
+    *,
+    mode: str,
+    answer: dict[str, Any],
+    evidence_bundle: dict[str, Any],
+    projection_bundle: dict[str, Any],
+) -> float:
+    answer_text = str(answer.get("answer", ""))
+    if is_abstention(answer_text):
+        return 1.0
+    citations = [str(citation) for citation in answer.get("citations", [])]
+    if not citations or citation_id_validity(answer, evidence_bundle) == 0.0:
+        return 0.0
+    supports = citation_support_texts(
+        mode=mode,
+        citations=citations,
+        evidence_bundle=evidence_bundle,
+        projection_bundle=projection_bundle,
+    )
+    claims = answer_claims(answer_text)
+    if not claims:
+        return 0.0
+    supported = sum(1 for claim in claims if claim_supported_by_text(claim, supports))
+    return round(supported / len(claims), 6)
+
+
+def unsupported_claim_rate(
+    *,
+    mode: str,
+    answer: dict[str, Any],
+    evidence_bundle: dict[str, Any],
+    projection_bundle: dict[str, Any],
+) -> float:
+    return round(
+        1.0
+        - claim_support_rate(
+            mode=mode,
+            answer=answer,
+            evidence_bundle=evidence_bundle,
+            projection_bundle=projection_bundle,
+        ),
+        6,
+    )
 
 
 def evidence_context(evidence_bundle: dict[str, Any], *, include_ids: bool) -> str:
@@ -110,6 +265,7 @@ def projection_context(projection_bundle: dict[str, Any]) -> str:
     return json.dumps(
         {
             "objective": projection_bundle.get("objective"),
+            "claim_cards": projection_bundle.get("profile", {}).get("claim_cards", []),
             "injected_blocks": projection_bundle.get("injected_blocks", []),
             "mandatory_citations": projection_bundle.get("mandatory_citations", []),
             "uncertainty_notes": projection_bundle.get("uncertainty_notes", []),
@@ -129,7 +285,11 @@ def build_prompt(
 ) -> str:
     if mode == "compiled":
         context = projection_context(projection_bundle)
-        instruction = "Use only the compiled task projection and mandatory citations."
+        instruction = (
+            "Use only claim_cards from the compiled task projection. "
+            "Every factual sentence must be supported by a cited evidence_id from "
+            "mandatory_citations. If no claim_card supports the answer, abstain."
+        )
     elif mode == "rag":
         context = evidence_context(evidence_bundle, include_ids=True)
         instruction = "Use only cited evidence IDs from the retrieved context."
@@ -139,7 +299,8 @@ def build_prompt(
 
     return (
         f"{instruction}\n"
-        "Return strict JSON with exactly these keys: answer, citations.\n"
+        "Return strict JSON ONLY with exactly these keys: answer, citations, "
+        "unsupported_claims.\n"
         "citations must be an array of evidence_id strings and may be empty.\n\n"
         f"Question:\n{query}\n\nContext:\n{context}\n"
     )
@@ -208,7 +369,13 @@ def benchmark_row(
         evidence_bundle=evidence_bundle,
         projection_bundle=projection_bundle,
     )
-    validity = citation_validity(answer, evidence_bundle)
+    id_validity = citation_id_validity(answer, evidence_bundle)
+    support_rate = claim_support_rate(
+        mode=mode,
+        answer=answer,
+        evidence_bundle=evidence_bundle,
+        projection_bundle=projection_bundle,
+    )
     return {
         "question_id": question["id"],
         "category": question.get("category", "uncategorized"),
@@ -218,15 +385,29 @@ def benchmark_row(
         "expected_claims": question.get("expected_claims", []),
         "relevant_sources": question.get("relevant_sources", []),
         "input_token_count": input_tokens,
-        "citation_validity": validity,
-        "unsupported_claim_rate": unsupported_claim_rate(answer, evidence_bundle),
+        "citation_id_validity": id_validity,
+        "citation_validity": id_validity,
+        "claim_support_rate": support_rate,
+        "unsupported_claim_rate": unsupported_claim_rate(
+            mode=mode,
+            answer=answer,
+            evidence_bundle=evidence_bundle,
+            projection_bundle=projection_bundle,
+        ),
         "answer_relevance": lexical_relevance(question["query"], answer["answer"]),
         "context_compression_ratio": round(raw_token_count / input_tokens, 6),
         "contradiction_cluster_count": contradiction_cluster_count,
         "latency_ms": float(answer.get("latency_ms") or 0.0),
         "valid_json_rate": 1.0 if answer.get("parse_status") == "valid_json" else 0.0,
+        "abstention_rate": 1.0 if is_abstention(str(answer.get("answer", ""))) else 0.0,
         "answer": answer["answer"],
         "citations": answer.get("citations", []),
+        "unsupported_claims": answer.get("unsupported_claims", []),
+        "claim_cards": (
+            projection_bundle.get("profile", {}).get("claim_cards", [])
+            if mode == "compiled"
+            else []
+        ),
         "parse_status": answer.get("parse_status", "unknown"),
         "provider": answer.get("provider"),
         "model": answer.get("model"),
@@ -357,13 +538,16 @@ def write_comparison_csv(result: dict[str, Any], root: Path | None = None) -> Pa
         "difficulty",
         "mode",
         "input_token_count",
+        "citation_id_validity",
         "citation_validity",
+        "claim_support_rate",
         "unsupported_claim_rate",
         "answer_relevance",
         "context_compression_ratio",
         "contradiction_cluster_count",
         "latency_ms",
         "valid_json_rate",
+        "abstention_rate",
     ]
     with target.open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=fields)
@@ -386,10 +570,10 @@ def write_benchmark_markdown(result: dict[str, Any], root: Path | None = None) -
         "## Aggregate By Mode",
         "",
         (
-            "| mode | input tokens | citation validity | unsupported claim rate | "
+            "| mode | input tokens | citation IDs | claim support | unsupported | "
             "compression | contradictions |"
         ),
-        "| --- | ---: | ---: | ---: | ---: | ---: |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for mode in MODES:
         metrics = result["metrics"][mode]
@@ -397,7 +581,8 @@ def write_benchmark_markdown(result: dict[str, Any], root: Path | None = None) -
             "| "
             f"{mode} | "
             f"{metrics['input_token_count']} | "
-            f"{metrics['citation_validity']} | "
+            f"{metrics['citation_id_validity']} | "
+            f"{metrics['claim_support_rate']} | "
             f"{metrics['unsupported_claim_rate']} | "
             f"{metrics['context_compression_ratio']} | "
             f"{metrics['contradiction_cluster_count']} |"
@@ -407,11 +592,11 @@ def write_benchmark_markdown(result: dict[str, Any], root: Path | None = None) -
             "",
             "## Aggregate By Category",
             "",
-            (
-                "| category | mode | citation validity | unsupported claim rate | "
-                "compression | contradictions |"
-            ),
-            "| --- | --- | ---: | ---: | ---: | ---: |",
+        (
+            "| category | mode | citation IDs | claim support | unsupported | "
+            "compression | contradictions |"
+        ),
+        "| --- | --- | ---: | ---: | ---: | ---: | ---: |",
         ]
     )
     for category, category_metrics in result.get("metrics_by_category", {}).items():
@@ -421,7 +606,8 @@ def write_benchmark_markdown(result: dict[str, Any], root: Path | None = None) -
                 "| "
                 f"{category} | "
                 f"{mode} | "
-                f"{metrics['citation_validity']} | "
+                f"{metrics['citation_id_validity']} | "
+                f"{metrics['claim_support_rate']} | "
                 f"{metrics['unsupported_claim_rate']} | "
                 f"{metrics['context_compression_ratio']} | "
                 f"{metrics['contradiction_cluster_count']} |"
@@ -445,6 +631,7 @@ def write_model_runs_jsonl(result: dict[str, Any], root: Path | None = None) -> 
         "prompt",
         "answer",
         "citations",
+        "unsupported_claims",
         "parse_status",
         "latency_ms",
         "prompt_eval_count",

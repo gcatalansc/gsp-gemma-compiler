@@ -2,14 +2,15 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
+from hashlib import sha256
 from pathlib import Path
 from typing import Any
 
 from gspgemma.reports import utc_now
 from gspgemma.retrieval.pipeline import deterministic_uuid
 
-EXTRACTOR_VERSION = "gspgemma-pattern-extractor-v2"
-COMPILATION_VERSION = "gspgemma-deterministic-compiler-v1"
+EXTRACTOR_VERSION = "gspgemma-claim-extractor-v3"
+COMPILATION_VERSION = "gspgemma-deterministic-compiler-v2"
 SCHEMA_VERSION = "gsp-core"
 ONTOLOGY_VERSION = "core"
 REQUIREMENT_PATTERNS = [
@@ -25,6 +26,20 @@ REQUIREMENT_PATTERNS = [
         re.IGNORECASE,
     ),
 ]
+DECLARATIVE_PATTERNS = [
+    re.compile(
+        r"(?P<subject>.+?)\s+(?P<predicate>is|are|stores?|writes?|shows?|uses?|"
+        r"validates?|requires?|replaces?|supersedes?)\s+(?P<object>.+?)(?:\.|$)",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"(?P<subject>.+?)\s+(?P<predicate>es|son|almacena(?:n)?|guarda(?:n)?|"
+        r"escribe(?:n)?|muestra(?:n)?|usa(?:n)?|valida(?:n)?|requiere(?:n)?|"
+        r"reemplaza(?:n)?)\s+(?P<object>.+?)(?:\.|$)",
+        re.IGNORECASE,
+    ),
+]
+SENTENCE_RE = re.compile(r"[^.!?¿?]+[.!?]?", re.UNICODE)
 
 
 @dataclass(frozen=True)
@@ -36,13 +51,20 @@ class ExtractedClaim:
     span_start: int
     span_end: int
     subject: str
+    predicate: str
     object_text: str
+    claim_type: str
+    quote: str
+    support_hash: str
     polarity: str
     confidence: float
 
     @property
     def normalized_key(self) -> str:
-        return f"{normalize_text(self.subject)}|requires|{normalize_text(self.object_text)}"
+        return (
+            f"{normalize_text(self.subject)}|{normalize_text(self.predicate)}|"
+            f"{normalize_text(self.object_text)}"
+        )
 
 
 def normalize_text(value: str) -> str:
@@ -53,41 +75,98 @@ def display_name(value: str) -> str:
     return " ".join(value.strip().split()).rstrip(".")
 
 
+def support_hash(evidence_id: str, quote: str) -> str:
+    return sha256(f"{evidence_id}|{quote}".encode()).hexdigest()
+
+
+def claim_type_for(predicate: str, text: str, *, is_requirement: bool) -> str:
+    normalized = normalize_text(f"{predicate} {text}")
+    if is_requirement:
+        if any(term in normalized for term in ["no debe", "must not"]):
+            return "negative_constraint"
+        return "requirement"
+    if any(term in normalized for term in ["model", "modelo", "provider", "proveedor"]):
+        return "model_config"
+    if any(
+        term in normalized
+        for term in ["legacy", "actual", "current", "reemplaza", "supersedes"]
+    ):
+        return "version_policy"
+    if any(term in normalized for term in ["report", "reports", "reporte", "reportes"]):
+        return "location"
+    return "fact"
+
+
+def sentence_windows(text: str) -> list[tuple[int, str]]:
+    windows = []
+    for match in SENTENCE_RE.finditer(text):
+        sentence = match.group(0).strip()
+        if sentence:
+            windows.append((match.start(), sentence))
+    return windows or [(0, text)]
+
+
 def extract_claims(evidence_bundle: dict[str, Any]) -> list[ExtractedClaim]:
     claims: list[ExtractedClaim] = []
     for item in evidence_bundle.get("evidence_items", []):
         text = item["text"]
-        match = next(
-            (candidate for pattern in REQUIREMENT_PATTERNS if (candidate := pattern.search(text))),
-            None,
-        )
-        if not match:
-            continue
-        subject = display_name(match.group("subject"))
-        object_text = display_name(match.group("object"))
-        groups = match.groupdict()
-        polarity = (
-            "negative"
-            if groups.get("pre_negation") or groups.get("post_negation")
-            else "positive"
-        )
-        span_start = item.get("span_start", 0) + match.start()
-        span_end = item.get("span_start", 0) + match.end()
-        claim_id = stable_node_id("cand", f"{item['evidence_id']}:{match.group(0)}")
-        claims.append(
-            ExtractedClaim(
-                candidate_id=claim_id,
-                evidence_id=item["evidence_id"],
-                source_id=item["doc_id"],
-                text=display_name(match.group(0)),
-                span_start=span_start,
-                span_end=span_end,
-                subject=subject,
-                object_text=object_text,
-                polarity=polarity,
-                confidence=0.86,
+        for sentence_offset, sentence in sentence_windows(text):
+            match = next(
+                (
+                    candidate
+                    for pattern in REQUIREMENT_PATTERNS
+                    if (candidate := pattern.search(sentence))
+                ),
+                None,
             )
-        )
+            is_requirement = bool(match)
+            if match:
+                predicate = "requires"
+                groups = match.groupdict()
+                polarity = (
+                    "negative"
+                    if groups.get("pre_negation") or groups.get("post_negation")
+                    else "positive"
+                )
+            else:
+                match = next(
+                    (
+                        candidate
+                        for pattern in DECLARATIVE_PATTERNS
+                        if (candidate := pattern.search(sentence))
+                    ),
+                    None,
+                )
+                if not match:
+                    continue
+                predicate = normalize_text(match.group("predicate"))
+                polarity = "positive"
+            subject = display_name(match.group("subject"))
+            object_text = display_name(match.group("object"))
+            quote = display_name(match.group(0))
+            if not subject or not object_text:
+                continue
+            span_start = item.get("span_start", 0) + sentence_offset + match.start()
+            span_end = item.get("span_start", 0) + sentence_offset + match.end()
+            claim_id = stable_node_id("cand", f"{item['evidence_id']}:{quote}")
+            claims.append(
+                ExtractedClaim(
+                    candidate_id=claim_id,
+                    evidence_id=item["evidence_id"],
+                    source_id=item["doc_id"],
+                    text=quote,
+                    span_start=span_start,
+                    span_end=span_end,
+                    subject=subject,
+                    predicate=predicate,
+                    object_text=object_text,
+                    claim_type=claim_type_for(predicate, quote, is_requirement=is_requirement),
+                    quote=quote,
+                    support_hash=support_hash(item["evidence_id"], quote),
+                    polarity=polarity,
+                    confidence=0.86 if is_requirement else 0.78,
+                )
+            )
     return claims
 
 
@@ -139,10 +218,21 @@ def build_candidate_bundle(
         frames.append(
             {
                 "candidate_frame_id": claim.candidate_id,
-                "frame_type": "requirement",
-                "predicate_candidate": "requires",
+                "frame_type": (
+                    "requirement"
+                    if claim.claim_type in {"requirement", "negative_constraint"}
+                    else "claim"
+                ),
+                "predicate_candidate": claim.predicate,
                 "arguments": {"subject": subject_mention, "object": object_mention},
-                "qualifiers": {"surface_text": claim.text},
+                "qualifiers": {
+                    "claim_id": claim.candidate_id,
+                    "claim_text": claim.text,
+                    "claim_type": claim.claim_type,
+                    "quote": claim.quote,
+                    "support_hash": claim.support_hash,
+                    "surface_text": claim.text,
+                },
                 "polarity": claim.polarity,
                 "modality": "asserted",
                 "temporal": {},
@@ -222,10 +312,23 @@ def build_compilation_bundle(
         frames.append(
             {
                 "frame_id": stable_node_id("fr", claim.candidate_id),
-                "frame_type": "requirement",
-                "predicate_id": "requires",
+                "frame_type": (
+                    "requirement"
+                    if claim.claim_type in {"requirement", "negative_constraint"}
+                    else "claim"
+                ),
+                "predicate_id": claim.predicate,
                 "arguments": {"subject": subject_entity, "object": object_entity},
-                "qualifiers": {"surface_text": claim.text},
+                "qualifiers": {
+                    "claim_id": claim.candidate_id,
+                    "claim_text": claim.text,
+                    "claim_type": claim.claim_type,
+                    "evidence_id": claim.evidence_id,
+                    "quote": claim.quote,
+                    "source_id": claim.source_id,
+                    "support_hash": claim.support_hash,
+                    "surface_text": claim.text,
+                },
                 "polarity": claim.polarity,
                 "modality": "asserted",
                 "temporal": {"asserted_at": generated_at},

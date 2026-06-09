@@ -73,13 +73,16 @@ def test_metrics_profile_documents_report_fields() -> None:
 
     for field in [
         "input_token_count",
+        "citation_id_validity",
         "citation_validity",
+        "claim_support_rate",
         "unsupported_claim_rate",
         "answer_relevance",
         "context_compression_ratio",
         "contradiction_cluster_count",
         "latency_ms",
         "valid_json_rate",
+        "abstention_rate",
     ]:
         assert field in profile
     assert "raw" in profile

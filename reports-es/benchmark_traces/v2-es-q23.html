@@ -71,7 +71,7 @@
 
   <h3>Prompt</h3>
   <pre>Use the raw context. Do not invent citations.
-Return strict JSON with exactly these keys: answer, citations.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -86,15 +86,13 @@ Semantic Compilation no es un wrapper de prompt alrededor de un modelo más gran
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;Un revisor debe poder inspeccionar la base de datos, consulta, prompt, respuesta, citas y puntaje del benchmark para confiar en su validez.&quot;,
+  &quot;answer&quot;: &quot;Un revisor debe poder inspeccionar la base de datos, consulta, prompt, respuesta, citas y puntaje del benchmark para confiar en \u00e9l.&quot;,
   &quot;citations&quot;: [
-    &quot;Las notas legacy mencionan a un revisor manual como autoridad final para contradicciones, pero ese proceso est\u00e1 deprecado.&quot;,
-    &quot;El revisor deber\u00eda poder inspeccionar base de datos, consulta, prompt, respuesta, citas y puntaje de benchmark.&quot;,
-    &quot;El 18 de mayo, un benchmark mock fue presentado accidentalmente como benchmark Ollama en una nota borrador.&quot;,
-    &quot;La provenance de frames debe apuntar a evidence IDs o referencias de fuente inspeccionables.&quot;,
-    &quot;Semantic Compilation no es un wrapper de prompt alrededor de un modelo m\u00e1s grande.&quot;
+    &quot;18 de mayo, un benchmark mock fue presentado accidentalmente como benchmark Ollama en una nota borrador.&quot;
   ],
-  &quot;parse_status&quot;: &quot;valid_json&quot;
+  &quot;claim_cards&quot;: [],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 
@@ -116,7 +114,7 @@ Semantic Compilation no es un wrapper de prompt alrededor de un modelo más gran
 
   <h3>Prompt</h3>
   <pre>Use only cited evidence IDs from the retrieved context.
-Return strict JSON with exactly these keys: answer, citations.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -131,14 +129,16 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;Un revisor debe poder inspeccionar la base de datos, la consulta, el prompt, la respuesta, las citas y el puntaje del benchmark.&quot;,
+  &quot;answer&quot;: &quot;Un revisor debe poder inspeccionar la base de datos, consulta, prompt, respuesta, citas y puntaje del benchmark.&quot;,
   &quot;citations&quot;: [
     &quot;b31abd06-bfd5-5b80-b5f5-7a756a216963&quot;,
     &quot;6e61e5e3-ea63-5d69-95a9-435d30d26f7e&quot;,
     &quot;0b16b2c5-4f10-58ee-83b7-92c555e80de1&quot;,
     &quot;171f4cdf-a3b4-5d05-9e54-201c71199eda&quot;
   ],
-  &quot;parse_status&quot;: &quot;valid_json&quot;
+  &quot;claim_cards&quot;: [],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 
@@ -151,16 +151,16 @@ Context:
       <h3>Unsupported claim rate</h3>
       <div class="metric">0.0</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">30</div></div>
+    <div><h3>Input tokens</h3><div class="metric">44</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">2.633333</div>
+      <div class="metric">1.795455</div>
     </div>
   </div>
 
   <h3>Prompt</h3>
-  <pre>Use only the compiled task projection and mandatory citations.
-Return strict JSON with exactly these keys: answer, citations.
+  <pre>Use only claim_cards from the compiled task projection. Every factual sentence must be supported by a cited evidence_id from mandatory_citations. If no claim_card supports the answer, abstain.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -168,22 +168,64 @@ Question:
 
 Context:
 {
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-2956b546&quot;,
+      &quot;claim_text&quot;: &quot;El revisor deber\u00eda poder inspeccionar base de datos, consulta, prompt, respuesta, citas y puntaje de benchmark&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;b31abd06-bfd5-5b80-b5f5-7a756a216963&quot;,
+      &quot;frame_id&quot;: &quot;fr-cb4e3226&quot;,
+      &quot;quote&quot;: &quot;El revisor deber\u00eda poder inspeccionar base de datos, consulta, prompt, respuesta, citas y puntaje de benchmark&quot;,
+      &quot;source_id&quot;: &quot;doc-4d90d78fa392&quot;,
+      &quot;support_hash&quot;: &quot;8648196f86c05f733da571205a5c1d6311cc079dbd055df203a5c50cdac0d0ce&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-5590a292&quot;,
+      &quot;claim_text&quot;: &quot;La provenance de frames debe apuntar a evidence IDs o referencias de fuente inspeccionables&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;0b16b2c5-4f10-58ee-83b7-92c555e80de1&quot;,
+      &quot;frame_id&quot;: &quot;fr-f4ef94a8&quot;,
+      &quot;quote&quot;: &quot;La provenance de frames debe apuntar a evidence IDs o referencias de fuente inspeccionables&quot;,
+      &quot;source_id&quot;: &quot;doc-0758d26862e8&quot;,
+      &quot;support_hash&quot;: &quot;6cd63593b6f7bb7fea2886092ee83f4792b10c9acf763772b55a4a07477a15dc&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-76cbcfa4&quot;,
+      &quot;claim_text&quot;: &quot;Semantic Compilation no es un wrapper de prompt alrededor de un modelo m\u00e1s grande&quot;,
+      &quot;claim_type&quot;: &quot;model_config&quot;,
+      &quot;evidence_id&quot;: &quot;171f4cdf-a3b4-5d05-9e54-201c71199eda&quot;,
+      &quot;frame_id&quot;: &quot;fr-b2e8a2a1&quot;,
+      &quot;quote&quot;: &quot;Semantic Compilation no es un wrapper de prompt alrededor de un modelo m\u00e1s grande&quot;,
+      &quot;source_id&quot;: &quot;doc-85e3efc9fdb0&quot;,
+      &quot;support_hash&quot;: &quot;91f520124c531c6cd2b82f502516372c0c0068abc4d51c0a799ec4367c6c6d8b&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
   &quot;injected_blocks&quot;: [
     {
       &quot;block_id&quot;: &quot;blk-001&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-4b17e614&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-cb4e3226&quot;,
       &quot;tokens&quot;: 16
     },
     {
       &quot;block_id&quot;: &quot;blk-002&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-e774b935&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-f4ef94a8&quot;,
+      &quot;tokens&quot;: 14
+    },
+    {
+      &quot;block_id&quot;: &quot;blk-003&quot;,
+      &quot;role&quot;: &quot;evidence&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-b2e8a2a1&quot;,
       &quot;tokens&quot;: 14
     }
   ],
   &quot;mandatory_citations&quot;: [
     &quot;0b16b2c5-4f10-58ee-83b7-92c555e80de1&quot;,
+    &quot;171f4cdf-a3b4-5d05-9e54-201c71199eda&quot;,
     &quot;b31abd06-bfd5-5b80-b5f5-7a756a216963&quot;
   ],
   &quot;objective&quot;: &quot;\u00bfQu\u00e9 exactamente deber\u00eda inspeccionar un revisor para confiar en el benchmark?&quot;,
@@ -193,7 +235,8 @@ Context:
     &quot;max_tokens&quot;: 700,
     &quot;required_fields&quot;: [
       &quot;answer&quot;,
-      &quot;citations&quot;
+      &quot;citations&quot;,
+      &quot;unsupported_claims&quot;
     ]
   },
   &quot;uncertainty_notes&quot;: []
@@ -201,12 +244,49 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;Un revisor debe inspeccionar el benchmark para confiar en \u00e9l, verificando que: \n\n* **El benchmark se ajusta a los criterios de calidad establecidos.** Esto implica verificar la precisi\u00f3n, la consistencia y la validez del benchmark. \n* **La base de datos utilizada para el benchmark es confiable y completa.**  Esto significa que debe haber una descripci\u00f3n clara de la fuente de datos y su integridad. \n* **El benchmark se ha desarrollado con un enfoque transparente y objetivo.** Esto implica que los m\u00e9todos utilizados para construir el benchmark deben ser claros, documentados y verificables por otros. \n* **La metodolog\u00eda utilizada para evaluar el benchmark es adecuada.** Esto significa que debe haber una descripci\u00f3n clara de la metodolog\u00eda y su aplicaci\u00f3n a los datos. \n* **El benchmark se ha validado con un conjunto de datos independiente.** Esto implica que el benchmark se ha probado con datos que no fueron utilizados para construir el mismo, para asegurar su generalizaci\u00f3n.&quot;,
+  &quot;answer&quot;: &quot;Un revisor debe poder inspeccionar base de datos, consulta, prompt, respuesta, citas y puntaje de benchmark.&quot;,
   &quot;citations&quot;: [
     &quot;0b16b2c5-4f10-58ee-83b7-92c555e80de1&quot;,
+    &quot;171f4cdf-a3b4-5d05-9e54-201c71199eda&quot;,
     &quot;b31abd06-bfd5-5b80-b5f5-7a756a216963&quot;
   ],
-  &quot;parse_status&quot;: &quot;valid_json&quot;
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-2956b546&quot;,
+      &quot;claim_text&quot;: &quot;El revisor deber\u00eda poder inspeccionar base de datos, consulta, prompt, respuesta, citas y puntaje de benchmark&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;b31abd06-bfd5-5b80-b5f5-7a756a216963&quot;,
+      &quot;frame_id&quot;: &quot;fr-cb4e3226&quot;,
+      &quot;quote&quot;: &quot;El revisor deber\u00eda poder inspeccionar base de datos, consulta, prompt, respuesta, citas y puntaje de benchmark&quot;,
+      &quot;source_id&quot;: &quot;doc-4d90d78fa392&quot;,
+      &quot;support_hash&quot;: &quot;8648196f86c05f733da571205a5c1d6311cc079dbd055df203a5c50cdac0d0ce&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-5590a292&quot;,
+      &quot;claim_text&quot;: &quot;La provenance de frames debe apuntar a evidence IDs o referencias de fuente inspeccionables&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;0b16b2c5-4f10-58ee-83b7-92c555e80de1&quot;,
+      &quot;frame_id&quot;: &quot;fr-f4ef94a8&quot;,
+      &quot;quote&quot;: &quot;La provenance de frames debe apuntar a evidence IDs o referencias de fuente inspeccionables&quot;,
+      &quot;source_id&quot;: &quot;doc-0758d26862e8&quot;,
+      &quot;support_hash&quot;: &quot;6cd63593b6f7bb7fea2886092ee83f4792b10c9acf763772b55a4a07477a15dc&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-76cbcfa4&quot;,
+      &quot;claim_text&quot;: &quot;Semantic Compilation no es un wrapper de prompt alrededor de un modelo m\u00e1s grande&quot;,
+      &quot;claim_type&quot;: &quot;model_config&quot;,
+      &quot;evidence_id&quot;: &quot;171f4cdf-a3b4-5d05-9e54-201c71199eda&quot;,
+      &quot;frame_id&quot;: &quot;fr-b2e8a2a1&quot;,
+      &quot;quote&quot;: &quot;Semantic Compilation no es un wrapper de prompt alrededor de un modelo m\u00e1s grande&quot;,
+      &quot;source_id&quot;: &quot;doc-85e3efc9fdb0&quot;,
+      &quot;support_hash&quot;: &quot;91f520124c531c6cd2b82f502516372c0c0068abc4d51c0a799ec4367c6c6d8b&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 

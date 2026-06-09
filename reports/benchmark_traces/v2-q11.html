@@ -71,7 +71,7 @@
 
   <h3>Prompt</h3>
   <pre>Use the raw context. Do not invent citations.
-Return strict JSON with exactly these keys: answer, citations.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -88,9 +88,12 @@ Current documentation supersedes this file when release policy conflicts with th
   <pre>{
   &quot;answer&quot;: &quot;The current documentation supersedes the legacy note that benchmark execution could run before fixture replay finished.&quot;,
   &quot;citations&quot;: [
-    &quot;Current documentation supersedes this file when release policy conflicts with these historical notes.&quot;
+    &quot;2025-12 internal prototype&quot;,
+    &quot;Current documentation&quot;
   ],
-  &quot;parse_status&quot;: &quot;valid_json&quot;
+  &quot;claim_cards&quot;: [],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 
@@ -112,7 +115,7 @@ Current documentation supersedes this file when release policy conflicts with th
 
   <h3>Prompt</h3>
   <pre>Use only cited evidence IDs from the retrieved context.
-Return strict JSON with exactly these keys: answer, citations.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -127,11 +130,16 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;The current rule that supersedes the legacy note is [14edea6a-31e0-58b4-8137-c086c1adf1e7].&quot;,
+  &quot;answer&quot;: &quot;The current rule is that fixture replay must pass before benchmark execution is considered valid.&quot;,
   &quot;citations&quot;: [
-    &quot;14edea6a-31e0-58b4-8137-c086c1adf1e7&quot;
+    &quot;14edea6a-31e0-58b4-8137-c086c1adf1e7&quot;,
+    &quot;c0277e93-adcb-5a68-9782-021dac0b5772&quot;,
+    &quot;0383bf08-5a32-51d7-b26b-19caa532147a&quot;,
+    &quot;cb92fec3-ab9f-56eb-8cdf-30c4b5fd9e43&quot;
   ],
-  &quot;parse_status&quot;: &quot;valid_json&quot;
+  &quot;claim_cards&quot;: [],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 
@@ -142,18 +150,18 @@ Context:
     <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
     <div>
       <h3>Unsupported claim rate</h3>
-      <div class="metric">0.0</div>
+      <div class="metric">1.0</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">10</div></div>
+    <div><h3>Input tokens</h3><div class="metric">23</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">5.1</div>
+      <div class="metric">2.217391</div>
     </div>
   </div>
 
   <h3>Prompt</h3>
-  <pre>Use only the compiled task projection and mandatory citations.
-Return strict JSON with exactly these keys: answer, citations.
+  <pre>Use only claim_cards from the compiled task projection. Every factual sentence must be supported by a cited evidence_id from mandatory_citations. If no claim_card supports the answer, abstain.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -161,15 +169,46 @@ Which current rule supersedes the legacy note that benchmark execution could run
 
 Context:
 {
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-93eacf71&quot;,
+      &quot;claim_text&quot;: &quot;Fixture replay must pass before benchmark execution is considered valid&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;c0277e93-adcb-5a68-9782-021dac0b5772&quot;,
+      &quot;frame_id&quot;: &quot;fr-24b7dd84&quot;,
+      &quot;quote&quot;: &quot;Fixture replay must pass before benchmark execution is considered valid&quot;,
+      &quot;source_id&quot;: &quot;doc-fd9d117b92b5&quot;,
+      &quot;support_hash&quot;: &quot;d5ef78e2e4645e82beabe28ff15e29d26b31a96e2fb510a861c6ac95c5cddbae&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-737b3a67&quot;,
+      &quot;claim_text&quot;: &quot;Current documentation supersedes this file when release policy conflicts with these historical notes&quot;,
+      &quot;claim_type&quot;: &quot;version_policy&quot;,
+      &quot;evidence_id&quot;: &quot;14edea6a-31e0-58b4-8137-c086c1adf1e7&quot;,
+      &quot;frame_id&quot;: &quot;fr-724c2c4d&quot;,
+      &quot;quote&quot;: &quot;Current documentation supersedes this file when release policy conflicts with these historical notes&quot;,
+      &quot;source_id&quot;: &quot;doc-4e0886d11f6b&quot;,
+      &quot;support_hash&quot;: &quot;e77ed2f5e0b53a610ac40b2d2060df01b5bdd9fc26ba7d93ff1c78170fe336b0&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
   &quot;injected_blocks&quot;: [
     {
       &quot;block_id&quot;: &quot;blk-001&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-0476f610&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-24b7dd84&quot;,
       &quot;tokens&quot;: 10
+    },
+    {
+      &quot;block_id&quot;: &quot;blk-002&quot;,
+      &quot;role&quot;: &quot;evidence&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-724c2c4d&quot;,
+      &quot;tokens&quot;: 13
     }
   ],
   &quot;mandatory_citations&quot;: [
+    &quot;14edea6a-31e0-58b4-8137-c086c1adf1e7&quot;,
     &quot;c0277e93-adcb-5a68-9782-021dac0b5772&quot;
   ],
   &quot;objective&quot;: &quot;Which current rule supersedes the legacy note that benchmark execution could run before fixture replay finished?&quot;,
@@ -179,23 +218,24 @@ Context:
     &quot;max_tokens&quot;: 700,
     &quot;required_fields&quot;: [
       &quot;answer&quot;,
-      &quot;citations&quot;
+      &quot;citations&quot;,
+      &quot;unsupported_claims&quot;
     ]
   },
   &quot;uncertainty_notes&quot;: [
     {
       &quot;description&quot;: &quot;Frame was not accepted by validation.&quot;,
-      &quot;frame_id&quot;: &quot;fr-3059742e&quot;,
+      &quot;frame_id&quot;: &quot;fr-52ba0d09&quot;,
       &quot;issue&quot;: &quot;flagged&quot;
     },
     {
       &quot;description&quot;: &quot;Frame was not accepted by validation.&quot;,
-      &quot;frame_id&quot;: &quot;fr-18d4601b&quot;,
+      &quot;frame_id&quot;: &quot;fr-0c8a46da&quot;,
       &quot;issue&quot;: &quot;flagged&quot;
     },
     {
       &quot;description&quot;: &quot;same normalized requirement with opposite polarity&quot;,
-      &quot;frame_id&quot;: &quot;conflict-74feb8de&quot;,
+      &quot;frame_id&quot;: &quot;conflict-8b7424a2&quot;,
       &quot;issue&quot;: &quot;conflicted&quot;
     }
   ]
@@ -203,11 +243,37 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;The provided context does not contain the answer to which current rule supersedes the legacy note that benchmark execution could run before fixture replay finished.&quot;,
+  &quot;answer&quot;: &quot;The current documentation supersedes the legacy note that benchmark execution could run before fixture replay finished.&quot;,
   &quot;citations&quot;: [
+    &quot;14edea6a-31e0-58b4-8137-c086c1adf1e7&quot;,
     &quot;c0277e93-adcb-5a68-9782-021dac0b5772&quot;
   ],
-  &quot;parse_status&quot;: &quot;valid_json&quot;
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-93eacf71&quot;,
+      &quot;claim_text&quot;: &quot;Fixture replay must pass before benchmark execution is considered valid&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;c0277e93-adcb-5a68-9782-021dac0b5772&quot;,
+      &quot;frame_id&quot;: &quot;fr-24b7dd84&quot;,
+      &quot;quote&quot;: &quot;Fixture replay must pass before benchmark execution is considered valid&quot;,
+      &quot;source_id&quot;: &quot;doc-fd9d117b92b5&quot;,
+      &quot;support_hash&quot;: &quot;d5ef78e2e4645e82beabe28ff15e29d26b31a96e2fb510a861c6ac95c5cddbae&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-737b3a67&quot;,
+      &quot;claim_text&quot;: &quot;Current documentation supersedes this file when release policy conflicts with these historical notes&quot;,
+      &quot;claim_type&quot;: &quot;version_policy&quot;,
+      &quot;evidence_id&quot;: &quot;14edea6a-31e0-58b4-8137-c086c1adf1e7&quot;,
+      &quot;frame_id&quot;: &quot;fr-724c2c4d&quot;,
+      &quot;quote&quot;: &quot;Current documentation supersedes this file when release policy conflicts with these historical notes&quot;,
+      &quot;source_id&quot;: &quot;doc-4e0886d11f6b&quot;,
+      &quot;support_hash&quot;: &quot;e77ed2f5e0b53a610ac40b2d2060df01b5bdd9fc26ba7d93ff1c78170fe336b0&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 

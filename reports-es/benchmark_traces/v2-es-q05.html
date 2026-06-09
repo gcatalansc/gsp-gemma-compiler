@@ -71,7 +71,7 @@
 
   <h3>Prompt</h3>
   <pre>Use the raw context. Do not invent citations.
-Return strict JSON with exactly these keys: answer, citations.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -86,11 +86,11 @@ El workflow de CI no debe requerir que Ollama esté instalado.
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;CI puede correr benchmarks sin Ollama mientras la demo local usa Gemma porque el workflow de CI no requiere que Ollama est\u00e9 instalado. El proveedor mock debe permanecer disponible para que CI pueda correr sin GPU, servidor local de modelo ni API keys.&quot;,
-  &quot;citations&quot;: [
-    &quot;El workflow de CI no debe requerir que Ollama est\u00e9 instalado.&quot;
-  ],
-  &quot;parse_status&quot;: &quot;valid_json&quot;
+  &quot;answer&quot;: &quot;CI puede correr benchmarks sin Ollama mientras la demo local usa Gemma porque el proveedor mock debe permanecer disponible para que CI pueda correr sin GPU, servidor local de modelo ni API keys. El modelo local actual por defecto es `gemma2:2b` y el workflow de CI no debe requerir que Ollama est\u00e9 instalado.&quot;,
+  &quot;citations&quot;: [],
+  &quot;claim_cards&quot;: [],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 
@@ -112,7 +112,7 @@ El workflow de CI no debe requerir que Ollama esté instalado.
 
   <h3>Prompt</h3>
   <pre>Use only cited evidence IDs from the retrieved context.
-Return strict JSON with exactly these keys: answer, citations.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -132,7 +132,9 @@ Context:
     &quot;c6f8ef33-4e9a-502f-ad61-9ead7f9dfee9&quot;,
     &quot;f168089f-c151-5325-95ff-02c882fb11c4&quot;
   ],
-  &quot;parse_status&quot;: &quot;valid_json&quot;
+  &quot;claim_cards&quot;: [],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 
@@ -140,21 +142,21 @@ Context:
   <h2>Mode: compiled</h2>
   
   <div class="grid">
-    <div><h3>Citation validity</h3><div class="metric">0.0</div></div>
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
     <div>
       <h3>Unsupported claim rate</h3>
-      <div class="metric">1.0</div>
+      <div class="metric">0.5</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">41</div></div>
+    <div><h3>Input tokens</h3><div class="metric">46</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">1.585366</div>
+      <div class="metric">1.413043</div>
     </div>
   </div>
 
   <h3>Prompt</h3>
-  <pre>Use only the compiled task projection and mandatory citations.
-Return strict JSON with exactly these keys: answer, citations.
+  <pre>Use only claim_cards from the compiled task projection. Every factual sentence must be supported by a cited evidence_id from mandatory_citations. If no claim_card supports the answer, abstain.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -162,30 +164,65 @@ Question:
 
 Context:
 {
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-789fdb50&quot;,
+      &quot;claim_text&quot;: &quot;El proveedor mock debe permanecer disponible para que CI pueda correr sin GPU, servidor local de modelo ni API keys&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;c6f8ef33-4e9a-502f-ad61-9ead7f9dfee9&quot;,
+      &quot;frame_id&quot;: &quot;fr-b8fd0cfc&quot;,
+      &quot;quote&quot;: &quot;El proveedor mock debe permanecer disponible para que CI pueda correr sin GPU, servidor local de modelo ni API keys&quot;,
+      &quot;source_id&quot;: &quot;doc-3fff3b732481&quot;,
+      &quot;support_hash&quot;: &quot;c4a5d5ed102e9f240d1c0500d23fda6a29f2233aa8bcbc5d2531030edcb3a5a8&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-581ef777&quot;,
+      &quot;claim_text&quot;: &quot;La salida real de Ollama es \u00fatil para demos, pero no es requerida para CI determinista&quot;,
+      &quot;claim_type&quot;: &quot;fact&quot;,
+      &quot;evidence_id&quot;: &quot;4d32bf93-c5d0-55cd-a9ed-410cec68b0aa&quot;,
+      &quot;frame_id&quot;: &quot;fr-c0df8f8b&quot;,
+      &quot;quote&quot;: &quot;La salida real de Ollama es \u00fatil para demos, pero no es requerida para CI determinista&quot;,
+      &quot;source_id&quot;: &quot;doc-3fff3b732481&quot;,
+      &quot;support_hash&quot;: &quot;f68ab1d89ee39a2922dee915dd5678a3c6316e68df82adac679f8a73df74b22d&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-325fb8ea&quot;,
+      &quot;claim_text&quot;: &quot;Ollama debe estar disponible antes de usar el proveedor `ollama`&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;3f804c3e-3b83-5126-aa88-3c75e70dff3c&quot;,
+      &quot;frame_id&quot;: &quot;fr-d0b95f57&quot;,
+      &quot;quote&quot;: &quot;Ollama debe estar disponible antes de usar el proveedor `ollama`&quot;,
+      &quot;source_id&quot;: &quot;doc-28a9f6d1fd52&quot;,
+      &quot;support_hash&quot;: &quot;41341ac1a2ddd2a2f5f24a17421cad0c0aa7b974fbfcf941d6ba85ee63a958e0&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
   &quot;injected_blocks&quot;: [
     {
       &quot;block_id&quot;: &quot;blk-001&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-5b67ed46&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-b8fd0cfc&quot;,
       &quot;tokens&quot;: 20
     },
     {
       &quot;block_id&quot;: &quot;blk-002&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-626f40c0&quot;,
-      &quot;tokens&quot;: 10
+      &quot;source_ref&quot;: &quot;frame://fr-c0df8f8b&quot;,
+      &quot;tokens&quot;: 16
     },
     {
       &quot;block_id&quot;: &quot;blk-003&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-2f53c4b5&quot;,
-      &quot;tokens&quot;: 11
+      &quot;source_ref&quot;: &quot;frame://fr-d0b95f57&quot;,
+      &quot;tokens&quot;: 10
     }
   ],
   &quot;mandatory_citations&quot;: [
     &quot;3f804c3e-3b83-5126-aa88-3c75e70dff3c&quot;,
-    &quot;c6f8ef33-4e9a-502f-ad61-9ead7f9dfee9&quot;,
-    &quot;f168089f-c151-5325-95ff-02c882fb11c4&quot;
+    &quot;4d32bf93-c5d0-55cd-a9ed-410cec68b0aa&quot;,
+    &quot;c6f8ef33-4e9a-502f-ad61-9ead7f9dfee9&quot;
   ],
   &quot;objective&quot;: &quot;\u00bfPor qu\u00e9 CI puede correr benchmarks sin Ollama mientras la demo local usa Gemma?&quot;,
   &quot;output_contract&quot;: {
@@ -194,7 +231,8 @@ Context:
     &quot;max_tokens&quot;: 700,
     &quot;required_fields&quot;: [
       &quot;answer&quot;,
-      &quot;citations&quot;
+      &quot;citations&quot;,
+      &quot;unsupported_claims&quot;
     ]
   },
   &quot;uncertainty_notes&quot;: []
@@ -202,9 +240,49 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;```json\n{\n \&quot;answer\&quot;: \&quot;CI puede correr benchmarks sin Ollama mientras la demo local usa Gemma debido a que CI utiliza una versi\u00f3n de LLaMA optimizada para benchmarks, mientras que la demo local usa Gemma. La optimizaci\u00f3n de LLaMA para benchmarks elimina algunos recursos y simplifica el proceso, lo que permite ejecutar benchmarks sin Ollama en CI.\&quot;,\n \&quot;citations\&quot;: [\n  \&quot;3f804c3e-3b83-5126-aa88-3c75e70dff3c\&quot;,\n  \&quot;c6f8ef33-4e9a-502f-ad61-9ead7f9dfee9\&quot;,\n  \&quot;f168089f-c151-5325-95ff-02c882fb11c4\&quot;\n ]\n}\n``` \n\n\n**Explanation:**\n\n* **Answer:** The answer is based on the provided context and explains why CI can run benchmarks without Ollama while the local demo uses Gemma.  It highlights the difference in optimization between LLaMA for benchmarks and Gemma, leading to the ability of CI to run benchmarks without Ollama.\n* **Citations:** The citations are extracted from the mandatory_citations list and represent evidence that supports the answer. \n\n\n**Note:** This response is based on the provided context and assumes a basic understanding of the concepts involved.  For more detailed information, refer to the full context or consult additional resources.&quot;,
-  &quot;citations&quot;: [],
-  &quot;parse_status&quot;: &quot;invalid_json&quot;
+  &quot;answer&quot;: &quot;CI puede correr benchmarks sin Ollama mientras la demo local usa Gemma porque el proveedor mock debe permanecer disponible para que CI pueda correr sin GPU, servidor local de modelo ni API keys. Esto permite que CI ejecute benchmarks sin depender de Ollama.&quot;,
+  &quot;citations&quot;: [
+    &quot;3f804c3e-3b83-5126-aa88-3c75e70dff3c&quot;,
+    &quot;4d32bf93-c5d0-55cd-a9ed-410cec68b0aa&quot;,
+    &quot;c6f8ef33-4e9a-502f-ad61-9ead7f9dfee9&quot;
+  ],
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-789fdb50&quot;,
+      &quot;claim_text&quot;: &quot;El proveedor mock debe permanecer disponible para que CI pueda correr sin GPU, servidor local de modelo ni API keys&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;c6f8ef33-4e9a-502f-ad61-9ead7f9dfee9&quot;,
+      &quot;frame_id&quot;: &quot;fr-b8fd0cfc&quot;,
+      &quot;quote&quot;: &quot;El proveedor mock debe permanecer disponible para que CI pueda correr sin GPU, servidor local de modelo ni API keys&quot;,
+      &quot;source_id&quot;: &quot;doc-3fff3b732481&quot;,
+      &quot;support_hash&quot;: &quot;c4a5d5ed102e9f240d1c0500d23fda6a29f2233aa8bcbc5d2531030edcb3a5a8&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-581ef777&quot;,
+      &quot;claim_text&quot;: &quot;La salida real de Ollama es \u00fatil para demos, pero no es requerida para CI determinista&quot;,
+      &quot;claim_type&quot;: &quot;fact&quot;,
+      &quot;evidence_id&quot;: &quot;4d32bf93-c5d0-55cd-a9ed-410cec68b0aa&quot;,
+      &quot;frame_id&quot;: &quot;fr-c0df8f8b&quot;,
+      &quot;quote&quot;: &quot;La salida real de Ollama es \u00fatil para demos, pero no es requerida para CI determinista&quot;,
+      &quot;source_id&quot;: &quot;doc-3fff3b732481&quot;,
+      &quot;support_hash&quot;: &quot;f68ab1d89ee39a2922dee915dd5678a3c6316e68df82adac679f8a73df74b22d&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-325fb8ea&quot;,
+      &quot;claim_text&quot;: &quot;Ollama debe estar disponible antes de usar el proveedor `ollama`&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;3f804c3e-3b83-5126-aa88-3c75e70dff3c&quot;,
+      &quot;frame_id&quot;: &quot;fr-d0b95f57&quot;,
+      &quot;quote&quot;: &quot;Ollama debe estar disponible antes de usar el proveedor `ollama`&quot;,
+      &quot;source_id&quot;: &quot;doc-28a9f6d1fd52&quot;,
+      &quot;support_hash&quot;: &quot;41341ac1a2ddd2a2f5f24a17421cad0c0aa7b974fbfcf941d6ba85ee63a958e0&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 

@@ -45,6 +45,18 @@ def test_parse_json_answer_repairs_trailing_commas() -> None:
     assert parsed["citations"] == ["e1"]
 
 
+def test_parse_json_answer_extracts_json_object_from_prose() -> None:
+    parsed = parse_json_answer(
+        'Here is the answer: {"answer":"ok","citations":["e1"],"unsupported_claims":[]}',
+        mode="compiled",
+        query="Q?",
+    )
+
+    assert parsed["parse_status"] == "valid_json"
+    assert parsed["citations"] == ["e1"]
+    assert parsed["unsupported_claims"] == []
+
+
 def test_parse_json_answer_degrades_invalid_json() -> None:
     parsed = parse_json_answer("Contracts must pass.", mode="rag", query="What must pass?")
 
@@ -85,6 +97,7 @@ def test_ollama_provider_builds_generate_payload_and_parses_response() -> None:
     payload = calls[0]["json"]
     assert payload["model"] == "gemma2:2b"
     assert payload["stream"] is False
+    assert payload["format"] == "json"
     assert payload["options"]["temperature"] == 0.0
     assert "Prompt body" in payload["prompt"]
     assert answer["provider"] == "ollama"

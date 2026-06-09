@@ -71,7 +71,7 @@
 
   <h3>Prompt</h3>
   <pre>Use the raw context. Do not invent citations.
-Return strict JSON with exactly these keys: answer, citations.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -86,11 +86,11 @@ El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de 
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;The compiled mode should use fewer tokens than raw when there is noisy context.&quot;,
-  &quot;citations&quot;: [
-    &quot;El contexto compilado deber\u00eda ser menor que el contexto raw cuando los p\u00e1rrafos recuperados ruidosos contienen detalles no can\u00f3nicos.&quot;
-  ],
-  &quot;parse_status&quot;: &quot;valid_json&quot;
+  &quot;answer&quot;: &quot;The compiled mode uses fewer tokens than raw when there is noisy context because it receives a TaskProjectionBundle instead of full paragraphs. The compressed context should be smaller than the raw context when retrieved noisy paragraphs contain non-canonical details.&quot;,
+  &quot;citations&quot;: [],
+  &quot;claim_cards&quot;: [],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 
@@ -101,7 +101,7 @@ El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de 
     <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
     <div>
       <h3>Unsupported claim rate</h3>
-      <div class="metric">0.0</div>
+      <div class="metric">1.0</div>
     </div>
     <div><h3>Input tokens</h3><div class="metric">68</div></div>
     <div>
@@ -112,7 +112,7 @@ El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de 
 
   <h3>Prompt</h3>
   <pre>Use only cited evidence IDs from the retrieved context.
-Return strict JSON with exactly these keys: answer, citations.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -127,7 +127,7 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;El modo compiled deber\u00eda usar menos tokens que raw cuando hay contexto ruidoso porque recibe el contexto TaskProjectionBundle en vez de p\u00e1rrafos raw completos.&quot;,
+  &quot;answer&quot;: &quot;El modo compiled deber\u00eda usar menos tokens que raw cuando hay contexto ruidoso porque el contexto compilado recibe el contexto TaskProjectionBundle en vez de p\u00e1rrafos raw completos.&quot;,
   &quot;citations&quot;: [
     &quot;7382483f-9715-5c06-a8c7-f889bb2815a8&quot;,
     &quot;0c236a48-ac53-5238-84b7-46f7e54a8e43&quot;,
@@ -135,7 +135,9 @@ Context:
     &quot;77766ea8-3300-5fba-a2b6-5f5be429de07&quot;,
     &quot;af35597b-b92e-5b3f-80c5-83c2baf8e360&quot;
   ],
-  &quot;parse_status&quot;: &quot;valid_json&quot;
+  &quot;claim_cards&quot;: [],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 
@@ -143,7 +145,7 @@ Context:
   <h2>Mode: compiled</h2>
   
   <div class="grid">
-    <div><h3>Citation validity</h3><div class="metric">0.0</div></div>
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
     <div>
       <h3>Unsupported claim rate</h3>
       <div class="metric">1.0</div>
@@ -156,8 +158,8 @@ Context:
   </div>
 
   <h3>Prompt</h3>
-  <pre>Use only the compiled task projection and mandatory citations.
-Return strict JSON with exactly these keys: answer, citations.
+  <pre>Use only claim_cards from the compiled task projection. Every factual sentence must be supported by a cited evidence_id from mandatory_citations. If no claim_card supports the answer, abstain.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -165,24 +167,59 @@ Question:
 
 Context:
 {
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-cbe22fcc&quot;,
+      &quot;claim_text&quot;: &quot;El contexto compilado deber\u00eda ser menor que el contexto raw cuando los p\u00e1rrafos recuperados ruidosos contienen detalles no can\u00f3nicos&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;0c236a48-ac53-5238-84b7-46f7e54a8e43&quot;,
+      &quot;frame_id&quot;: &quot;fr-3d3ba8ce&quot;,
+      &quot;quote&quot;: &quot;El contexto compilado deber\u00eda ser menor que el contexto raw cuando los p\u00e1rrafos recuperados ruidosos contienen detalles no can\u00f3nicos&quot;,
+      &quot;source_id&quot;: &quot;doc-85e3efc9fdb0&quot;,
+      &quot;support_hash&quot;: &quot;6e00b0a8636215d2be5defbab5285c2e8a7613f56cb29ecf4b7c5c29048bbc85&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-53701a9a&quot;,
+      &quot;claim_text&quot;: &quot;El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de preguntas&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;af35597b-b92e-5b3f-80c5-83c2baf8e360&quot;,
+      &quot;frame_id&quot;: &quot;fr-4fd8d776&quot;,
+      &quot;quote&quot;: &quot;El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de preguntas&quot;,
+      &quot;source_id&quot;: &quot;doc-6a4892f6417e&quot;,
+      &quot;support_hash&quot;: &quot;305a1f0aac86b72d891f01b6334360eea090db53de11239f368778a6f6e78fbe&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-fc6cb9c6&quot;,
+      &quot;claim_text&quot;: &quot;La UI debe permitir cambiar entre tabs raw, rag y compiled&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;77766ea8-3300-5fba-a2b6-5f5be429de07&quot;,
+      &quot;frame_id&quot;: &quot;fr-4e87e531&quot;,
+      &quot;quote&quot;: &quot;La UI debe permitir cambiar entre tabs raw, rag y compiled&quot;,
+      &quot;source_id&quot;: &quot;doc-0a4f486f54d4&quot;,
+      &quot;support_hash&quot;: &quot;f466cdeace3f68572025d7bb91a91a813ad8b2822d92e9f4a25a8fcd01b17ccf&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
   &quot;injected_blocks&quot;: [
     {
       &quot;block_id&quot;: &quot;blk-001&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-c9f88224&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-3d3ba8ce&quot;,
       &quot;tokens&quot;: 19
     },
     {
       &quot;block_id&quot;: &quot;blk-002&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-ba3b1094&quot;,
-      &quot;tokens&quot;: 11
+      &quot;source_ref&quot;: &quot;frame://fr-4fd8d776&quot;,
+      &quot;tokens&quot;: 15
     },
     {
       &quot;block_id&quot;: &quot;blk-003&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-b72edd8e&quot;,
-      &quot;tokens&quot;: 15
+      &quot;source_ref&quot;: &quot;frame://fr-4e87e531&quot;,
+      &quot;tokens&quot;: 11
     }
   ],
   &quot;mandatory_citations&quot;: [
@@ -197,7 +234,8 @@ Context:
     &quot;max_tokens&quot;: 700,
     &quot;required_fields&quot;: [
       &quot;answer&quot;,
-      &quot;citations&quot;
+      &quot;citations&quot;,
+      &quot;unsupported_claims&quot;
     ]
   },
   &quot;uncertainty_notes&quot;: []
@@ -205,9 +243,47 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;```json\n{\n \&quot;answer\&quot;: \&quot;El modo compiled deber\u00eda usar menos tokens que raw cuando hay contexto ruidoso debido a la optimizaci\u00f3n de la inferencia. La compilaci\u00f3n del modelo reduce la complejidad de la representaci\u00f3n del lenguaje, lo que permite una inferencia m\u00e1s eficiente en presencia de ruido. Esto se debe a que el modo compiled elimina las redundancias y simplifica la estructura del modelo, lo que reduce la cantidad de tokens necesarios para representar la informaci\u00f3n.\&quot;,\n \&quot;citations\&quot;: [\n  \&quot;0c236a48-ac53-5238-84b7-46f7e54a8e43\&quot;,\n  \&quot;77766ea8-3300-5fba-a2b6-5f5be429de07\&quot;,\n  \&quot;af35597b-b92e-5b3f-80c5-83c2baf8e360\&quot;\n ]\n}\n``` \n\n\n**Explanation:**\n\n* **answer:** The answer is based on the provided context and objective. It explains why compiled mode might use fewer tokens than raw mode in noisy contexts. \n* **citations:**  The citations are extracted from the mandatory_citations array, providing evidence for the answer. \n\n\n\nLet me know if you have any other questions!&quot;,
-  &quot;citations&quot;: [],
-  &quot;parse_status&quot;: &quot;invalid_json&quot;
+  &quot;answer&quot;: &quot;El modo compiled deber\u00eda usar menos tokens que raw cuando hay contexto ruidoso porque el contexto compilado debe ser menor que el contexto raw cuando los p\u00e1rrafos recuperados ruidosos contienen detalles no can\u00f3nicos.&quot;,
+  &quot;citations&quot;: [
+    &quot;0c236a48-ac53-5238-84b7-46f7e54a8e43&quot;
+  ],
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-cbe22fcc&quot;,
+      &quot;claim_text&quot;: &quot;El contexto compilado deber\u00eda ser menor que el contexto raw cuando los p\u00e1rrafos recuperados ruidosos contienen detalles no can\u00f3nicos&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;0c236a48-ac53-5238-84b7-46f7e54a8e43&quot;,
+      &quot;frame_id&quot;: &quot;fr-3d3ba8ce&quot;,
+      &quot;quote&quot;: &quot;El contexto compilado deber\u00eda ser menor que el contexto raw cuando los p\u00e1rrafos recuperados ruidosos contienen detalles no can\u00f3nicos&quot;,
+      &quot;source_id&quot;: &quot;doc-85e3efc9fdb0&quot;,
+      &quot;support_hash&quot;: &quot;6e00b0a8636215d2be5defbab5285c2e8a7613f56cb29ecf4b7c5c29048bbc85&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-53701a9a&quot;,
+      &quot;claim_text&quot;: &quot;El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de preguntas&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;af35597b-b92e-5b3f-80c5-83c2baf8e360&quot;,
+      &quot;frame_id&quot;: &quot;fr-4fd8d776&quot;,
+      &quot;quote&quot;: &quot;El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de preguntas&quot;,
+      &quot;source_id&quot;: &quot;doc-6a4892f6417e&quot;,
+      &quot;support_hash&quot;: &quot;305a1f0aac86b72d891f01b6334360eea090db53de11239f368778a6f6e78fbe&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-fc6cb9c6&quot;,
+      &quot;claim_text&quot;: &quot;La UI debe permitir cambiar entre tabs raw, rag y compiled&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;77766ea8-3300-5fba-a2b6-5f5be429de07&quot;,
+      &quot;frame_id&quot;: &quot;fr-4e87e531&quot;,
+      &quot;quote&quot;: &quot;La UI debe permitir cambiar entre tabs raw, rag y compiled&quot;,
+      &quot;source_id&quot;: &quot;doc-0a4f486f54d4&quot;,
+      &quot;support_hash&quot;: &quot;f466cdeace3f68572025d7bb91a91a813ad8b2822d92e9f4a25a8fcd01b17ccf&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 

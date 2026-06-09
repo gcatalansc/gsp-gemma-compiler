@@ -71,7 +71,7 @@
 
   <h3>Prompt</h3>
   <pre>Use the raw context. Do not invent citations.
-Return strict JSON with exactly these keys: answer, citations.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -86,9 +86,11 @@ La ejecución del benchmark no debe proceder cuando falla la repetición de fixt
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;The context mentions that the statements about fixture replay are intentionally contradictory and exist to test for contradiction scanning. The benchmark should compare raw, rag, and compiled modes on the same set of questions. However, the documentation currently prevails over this file when release policy conflicts with these historical notes.&quot;,
+  &quot;answer&quot;: &quot;The context mentions that the statements about fixture replay are intentionally contradictory and exist to test for contradiction scanning. The benchmark should compare raw, rag, and compiled modes on the same set of questions.  However, the documentation currently prevails over this file when release policy conflicts with these historical notes.&quot;,
   &quot;citations&quot;: [],
-  &quot;parse_status&quot;: &quot;valid_json&quot;
+  &quot;claim_cards&quot;: [],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 
@@ -99,7 +101,7 @@ La ejecución del benchmark no debe proceder cuando falla la repetición de fixt
     <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
     <div>
       <h3>Unsupported claim rate</h3>
-      <div class="metric">0.0</div>
+      <div class="metric">1.0</div>
     </div>
     <div><h3>Input tokens</h3><div class="metric">76</div></div>
     <div>
@@ -110,7 +112,7 @@ La ejecución del benchmark no debe proceder cuando falla la repetición de fixt
 
   <h3>Prompt</h3>
   <pre>Use only cited evidence IDs from the retrieved context.
-Return strict JSON with exactly these keys: answer, citations.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -133,7 +135,9 @@ Context:
     &quot;491d030c-d155-58b2-ae5b-6f3e207a7ca5&quot;,
     &quot;289fc5ab-76b8-5b08-aada-890fc2c7d6a8&quot;
   ],
-  &quot;parse_status&quot;: &quot;valid_json&quot;
+  &quot;claim_cards&quot;: [],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 
@@ -146,16 +150,16 @@ Context:
       <h3>Unsupported claim rate</h3>
       <div class="metric">0.0</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">15</div></div>
+    <div><h3>Input tokens</h3><div class="metric">32</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">5.066667</div>
+      <div class="metric">2.375</div>
     </div>
   </div>
 
   <h3>Prompt</h3>
-  <pre>Use only the compiled task projection and mandatory citations.
-Return strict JSON with exactly these keys: answer, citations.
+  <pre>Use only claim_cards from the compiled task projection. Every factual sentence must be supported by a cited evidence_id from mandatory_citations. If no claim_card supports the answer, abstain.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -163,15 +167,46 @@ Question:
 
 Context:
 {
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-9eecc545&quot;,
+      &quot;claim_text&quot;: &quot;Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones&quot;,
+      &quot;claim_type&quot;: &quot;fact&quot;,
+      &quot;evidence_id&quot;: &quot;4a7b6369-4e07-5518-ab93-eeda7406fb78&quot;,
+      &quot;frame_id&quot;: &quot;fr-aad6a84c&quot;,
+      &quot;quote&quot;: &quot;Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones&quot;,
+      &quot;source_id&quot;: &quot;doc-3b38542081ab&quot;,
+      &quot;support_hash&quot;: &quot;a80fa4c97f46b58025b0f1b3a67ed45988b65ac6807daf159aae679ea43b8747&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-f1c47d5d&quot;,
+      &quot;claim_text&quot;: &quot;El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de preguntas&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;8ed6ea33-c97d-5777-a1cf-7f72f7530e52&quot;,
+      &quot;frame_id&quot;: &quot;fr-a0cad7a3&quot;,
+      &quot;quote&quot;: &quot;El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de preguntas&quot;,
+      &quot;source_id&quot;: &quot;doc-6a4892f6417e&quot;,
+      &quot;support_hash&quot;: &quot;9ada6d1995631bd07c0f796a2a7f0bda7ca237493bcebacb5d4b6ff7885b15da&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
   &quot;injected_blocks&quot;: [
     {
       &quot;block_id&quot;: &quot;blk-001&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-059020f4&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-aad6a84c&quot;,
+      &quot;tokens&quot;: 17
+    },
+    {
+      &quot;block_id&quot;: &quot;blk-002&quot;,
+      &quot;role&quot;: &quot;evidence&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-a0cad7a3&quot;,
       &quot;tokens&quot;: 15
     }
   ],
   &quot;mandatory_citations&quot;: [
+    &quot;4a7b6369-4e07-5518-ab93-eeda7406fb78&quot;,
     &quot;8ed6ea33-c97d-5777-a1cf-7f72f7530e52&quot;
   ],
   &quot;objective&quot;: &quot;\u00bfQu\u00e9 contradicci\u00f3n existe sobre fixture replay y la ejecuci\u00f3n del benchmark?&quot;,
@@ -181,23 +216,24 @@ Context:
     &quot;max_tokens&quot;: 700,
     &quot;required_fields&quot;: [
       &quot;answer&quot;,
-      &quot;citations&quot;
+      &quot;citations&quot;,
+      &quot;unsupported_claims&quot;
     ]
   },
   &quot;uncertainty_notes&quot;: [
     {
       &quot;description&quot;: &quot;Frame was not accepted by validation.&quot;,
-      &quot;frame_id&quot;: &quot;fr-4fb15478&quot;,
+      &quot;frame_id&quot;: &quot;fr-e707bc86&quot;,
       &quot;issue&quot;: &quot;flagged&quot;
     },
     {
       &quot;description&quot;: &quot;Frame was not accepted by validation.&quot;,
-      &quot;frame_id&quot;: &quot;fr-555e899e&quot;,
+      &quot;frame_id&quot;: &quot;fr-8c596860&quot;,
       &quot;issue&quot;: &quot;flagged&quot;
     },
     {
       &quot;description&quot;: &quot;same normalized requirement with opposite polarity&quot;,
-      &quot;frame_id&quot;: &quot;conflict-c7de97e6&quot;,
+      &quot;frame_id&quot;: &quot;conflict-e30ac5e0&quot;,
       &quot;issue&quot;: &quot;conflicted&quot;
     }
   ]
@@ -205,11 +241,36 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;There is a contradiction regarding fixture replay and the benchmark execution.&quot;,
+  &quot;answer&quot;: &quot;Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones.&quot;,
   &quot;citations&quot;: [
-    &quot;8ed6ea33-c97d-5777-a1cf-7f72f7530e52&quot;
+    &quot;4a7b6369-4e07-5518-ab93-eeda7406fb78&quot;
   ],
-  &quot;parse_status&quot;: &quot;valid_json&quot;
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-9eecc545&quot;,
+      &quot;claim_text&quot;: &quot;Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones&quot;,
+      &quot;claim_type&quot;: &quot;fact&quot;,
+      &quot;evidence_id&quot;: &quot;4a7b6369-4e07-5518-ab93-eeda7406fb78&quot;,
+      &quot;frame_id&quot;: &quot;fr-aad6a84c&quot;,
+      &quot;quote&quot;: &quot;Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones&quot;,
+      &quot;source_id&quot;: &quot;doc-3b38542081ab&quot;,
+      &quot;support_hash&quot;: &quot;a80fa4c97f46b58025b0f1b3a67ed45988b65ac6807daf159aae679ea43b8747&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-f1c47d5d&quot;,
+      &quot;claim_text&quot;: &quot;El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de preguntas&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;8ed6ea33-c97d-5777-a1cf-7f72f7530e52&quot;,
+      &quot;frame_id&quot;: &quot;fr-a0cad7a3&quot;,
+      &quot;quote&quot;: &quot;El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de preguntas&quot;,
+      &quot;source_id&quot;: &quot;doc-6a4892f6417e&quot;,
+      &quot;support_hash&quot;: &quot;9ada6d1995631bd07c0f796a2a7f0bda7ca237493bcebacb5d4b6ff7885b15da&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 

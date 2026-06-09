@@ -328,3 +328,54 @@ Persistent external memory for this project. Update this file whenever project s
   - `GSPGEMMA_REPORTS_DIR=reports-ci uv run pytest -q`: pass, 51 tests
   - `uv run ruff check .`: pass
   - `git diff --check`: pass with only CRLF normalization warnings for generated reports
+
+### Compiled Claim Support Hardening Update
+
+- Implemented claim-centric deterministic compilation for `compiled`.
+- Extracted frames now carry claim card qualifiers:
+  - `claim_id`
+  - `claim_text`
+  - `claim_type`
+  - `evidence_id`
+  - `quote`
+  - `source_id`
+  - `support_hash`
+- Added deterministic declarative claim extraction for English and Spanish factual sentences.
+- Added compact `claim_cards` to `TaskProjectionBundle.profile` while preserving exact upstream schema validity.
+- Added deterministic claim-card selection by query relevance to avoid projecting every extracted sentence.
+- Updated compiled prompt to require JSON with:
+  - `answer`
+  - `citations`
+  - `unsupported_claims`
+- Updated Ollama provider to request JSON output and recover JSON objects embedded in prose.
+- Added support-aware benchmark metrics:
+  - `citation_id_validity`
+  - `claim_support_rate`
+  - `abstention_rate`
+- Updated Trace Explorer with a `claims` tab showing claim cards and unsupported claims.
+- Added screenshot:
+  - `docs/assets/trace-explorer-claims-tab.png`
+- Latest real English Ollama/Gemma benchmark after claim support hardening:
+  - provider `ollama`
+  - model `gemma2:2b`
+  - 72 checked rows
+  - `raw`: citation ID validity `0.0`, claim support `0.041667`, unsupported `0.958333`, compression `1.0`, valid JSON `1.0`
+  - `rag`: citation ID validity `1.0`, claim support `0.677083`, unsupported `0.322917`, compression `1.0`, valid JSON `1.0`
+  - `compiled`: citation ID validity `0.958333`, claim support `0.75`, unsupported `0.25`, compression `1.809689`, valid JSON `1.0`
+- Latest real Spanish Ollama/Gemma benchmark after claim support hardening:
+  - provider `ollama`
+  - model `gemma2:2b`
+  - 72 checked rows
+  - `raw`: citation ID validity `0.0`, claim support `0.0`, unsupported `1.0`, compression `1.0`, valid JSON `1.0`
+  - `rag`: citation ID validity `1.0`, claim support `0.75`, unsupported `0.25`, compression `1.0`, valid JSON `1.0`
+  - `compiled`: citation ID validity `0.916667`, claim support `0.6875`, unsupported `0.3125`, compression `2.151376`, valid JSON `0.958333`
+- Current interpretation:
+  - `compiled` now has much stronger citation ID validity and valid JSON behavior.
+  - `compiled` beats RAG on claim support in English while preserving compression.
+  - Spanish `compiled` is improved but still trails RAG on claim support.
+  - Compression is lower than the earlier minimal compiled context because claim cards now include supporting evidence metadata instead of bare frame IDs.
+- Verification after compiled claim support hardening:
+  - `GSPGEMMA_REPORTS_DIR=reports-ci uv run pytest -q`: pass, 54 tests
+  - `uv run ruff check .`: pass
+  - `git diff --check`: pass with only CRLF normalization warnings for generated reports
+  - Playwright UI check passed for the `claims` tab

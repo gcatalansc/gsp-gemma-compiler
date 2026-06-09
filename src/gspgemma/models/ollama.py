@@ -21,8 +21,17 @@ def strip_json_fence(raw_text: str) -> str:
     return match.group(1).strip() if match else text
 
 
+def extract_json_object(raw_text: str) -> str:
+    text = strip_json_fence(raw_text)
+    start = text.find("{")
+    end = text.rfind("}")
+    if start != -1 and end != -1 and end > start:
+        return text[start : end + 1]
+    return text
+
+
 def repair_json_text(raw_text: str) -> str:
-    return re.sub(r",\s*([}\]])", r"\1", strip_json_fence(raw_text))
+    return re.sub(r",\s*([}\]])", r"\1", extract_json_object(raw_text))
 
 
 def parse_json_answer(raw_text: str, *, mode: str, query: str) -> dict[str, Any]:
@@ -37,10 +46,15 @@ def parse_json_answer(raw_text: str, *, mode: str, query: str) -> dict[str, Any]
         if not isinstance(citations, list):
             citations = []
         citations = [str(citation) for citation in citations]
+        unsupported_claims = parsed.get("unsupported_claims", [])
+        if not isinstance(unsupported_claims, list):
+            unsupported_claims = []
+        unsupported_claims = [str(claim) for claim in unsupported_claims]
         parse_status = "valid_json"
     except Exception:  # noqa: BLE001 - invalid model output must degrade into a reportable answer
         answer = raw_text.strip()
         citations = []
+        unsupported_claims = []
         parse_status = "invalid_json"
 
     return {
@@ -49,6 +63,7 @@ def parse_json_answer(raw_text: str, *, mode: str, query: str) -> dict[str, Any]
         "query": query,
         "answer": answer,
         "citations": citations,
+        "unsupported_claims": unsupported_claims,
         "parse_status": parse_status,
     }
 
@@ -74,6 +89,7 @@ class OllamaProvider:
             "model": self.model,
             "prompt": prompt,
             "stream": False,
+            "format": "json",
             "options": {
                 "temperature": self.temperature,
             },

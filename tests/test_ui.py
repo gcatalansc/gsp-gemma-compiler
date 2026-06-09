@@ -64,8 +64,13 @@ def seed_reports(root) -> None:
                         "prompt": "raw prompt",
                         "answer": "raw answer",
                         "citations": [],
+                        "claim_cards": [],
+                        "unsupported_claims": [],
                         "citation_validity": 0.0,
+                        "citation_id_validity": 0.0,
+                        "claim_support_rate": 0.0,
                         "unsupported_claim_rate": 1.0,
+                        "abstention_rate": 0.0,
                         "input_token_count": 10,
                         "context_compression_ratio": 1.0,
                     }
@@ -105,8 +110,13 @@ def seed_spanish_reports(root) -> None:
                         "prompt": "prompt en español",
                         "answer": "respuesta en español",
                         "citations": [],
+                        "claim_cards": [{"claim_text": "claim en español", "evidence_id": "e1"}],
+                        "unsupported_claims": [],
                         "citation_validity": 1.0,
+                        "citation_id_validity": 1.0,
+                        "claim_support_rate": 1.0,
                         "unsupported_claim_rate": 0.0,
+                        "abstention_rate": 0.0,
                         "input_token_count": 10,
                         "context_compression_ratio": 2.0,
                     }
@@ -130,6 +140,7 @@ def test_write_ui_assets_embeds_reports(tmp_path) -> None:
     assert "DB / Stored Data" in html
     assert "Selected benchmark question" in html
     assert "category:" in html
+    assert "claim_cards" in html
     assert "stored chunk" in html
     assert data["benchmark_traces"][0]["question_id"] == "q1"
 

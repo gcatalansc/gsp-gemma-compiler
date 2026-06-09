@@ -71,7 +71,7 @@
 
   <h3>Prompt</h3>
   <pre>Use the raw context. Do not invent citations.
-Return strict JSON with exactly these keys: answer, citations.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -90,7 +90,9 @@ Benchmark reports must include citation validity, unsupported claim rate, contex
   &quot;citations&quot;: [
     &quot;Fixture replay must pass before benchmark execution is considered valid.&quot;
   ],
-  &quot;parse_status&quot;: &quot;valid_json&quot;
+  &quot;claim_cards&quot;: [],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 
@@ -112,7 +114,7 @@ Benchmark reports must include citation validity, unsupported claim rate, contex
 
   <h3>Prompt</h3>
   <pre>Use only cited evidence IDs from the retrieved context.
-Return strict JSON with exactly these keys: answer, citations.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -135,7 +137,9 @@ Context:
     &quot;e51b9598-d42f-5068-9cf0-6d0cbf99a75c&quot;,
     &quot;0d0246e0-1012-5a43-8bc1-efc10584e3d0&quot;
   ],
-  &quot;parse_status&quot;: &quot;valid_json&quot;
+  &quot;claim_cards&quot;: [],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 
@@ -148,16 +152,16 @@ Context:
       <h3>Unsupported claim rate</h3>
       <div class="metric">0.0</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">57</div></div>
+    <div><h3>Input tokens</h3><div class="metric">42</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">1.192982</div>
+      <div class="metric">1.619048</div>
     </div>
   </div>
 
   <h3>Prompt</h3>
-  <pre>Use only the compiled task projection and mandatory citations.
-Return strict JSON with exactly these keys: answer, citations.
+  <pre>Use only claim_cards from the compiled task projection. Every factual sentence must be supported by a cited evidence_id from mandatory_citations. If no claim_card supports the answer, abstain.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -165,37 +169,65 @@ What must pass before benchmark execution is considered valid?
 
 Context:
 {
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-5fb392e2&quot;,
+      &quot;claim_text&quot;: &quot;Fixture replay must pass before benchmark execution is considered valid&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;82b0ff7f-99ab-5f88-9360-eb6840434c22&quot;,
+      &quot;frame_id&quot;: &quot;fr-60c97740&quot;,
+      &quot;quote&quot;: &quot;Fixture replay must pass before benchmark execution is considered valid&quot;,
+      &quot;source_id&quot;: &quot;doc-fd9d117b92b5&quot;,
+      &quot;support_hash&quot;: &quot;d4a9bb95cd704788b86b127f06d07288dd8da45cb2bcd3a6dd3990ae8f9d70d6&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-c0bc95bb&quot;,
+      &quot;claim_text&quot;: &quot;Contract validation must pass before any benchmark report is accepted for publication&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;349095a6-14f9-5e10-a095-09df7f4ecf51&quot;,
+      &quot;frame_id&quot;: &quot;fr-f4f81368&quot;,
+      &quot;quote&quot;: &quot;Contract validation must pass before any benchmark report is accepted for publication&quot;,
+      &quot;source_id&quot;: &quot;doc-fd9d117b92b5&quot;,
+      &quot;support_hash&quot;: &quot;dd65b98f5b25b10d1b27cfd3e2678fba9a377709e90d28c702e3557ea72ffc30&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-00ccb9a8&quot;,
+      &quot;claim_text&quot;: &quot;Benchmark reports must include citation validity, unsupported claim rate, context compression ratio, contradiction cluster count, latency, and valid JSON rate&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;0d0246e0-1012-5a43-8bc1-efc10584e3d0&quot;,
+      &quot;frame_id&quot;: &quot;fr-8856e6ef&quot;,
+      &quot;quote&quot;: &quot;Benchmark reports must include citation validity, unsupported claim rate, context compression ratio, contradiction cluster count, latency, and valid JSON rate&quot;,
+      &quot;source_id&quot;: &quot;doc-797a26195c5a&quot;,
+      &quot;support_hash&quot;: &quot;239cb5a9c5be02eeffee6fd9dd267df17e5f02bd0ab833ca0a99e3bcfb20e63b&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
   &quot;injected_blocks&quot;: [
     {
       &quot;block_id&quot;: &quot;blk-001&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-47440e36&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-60c97740&quot;,
       &quot;tokens&quot;: 10
     },
     {
       &quot;block_id&quot;: &quot;blk-002&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-f5e61779&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-f4f81368&quot;,
       &quot;tokens&quot;: 12
     },
     {
       &quot;block_id&quot;: &quot;blk-003&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-23fc1fce&quot;,
-      &quot;tokens&quot;: 15
-    },
-    {
-      &quot;block_id&quot;: &quot;blk-004&quot;,
-      &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-109fd0fc&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-8856e6ef&quot;,
       &quot;tokens&quot;: 20
     }
   ],
   &quot;mandatory_citations&quot;: [
     &quot;0d0246e0-1012-5a43-8bc1-efc10584e3d0&quot;,
     &quot;349095a6-14f9-5e10-a095-09df7f4ecf51&quot;,
-    &quot;82b0ff7f-99ab-5f88-9360-eb6840434c22&quot;,
-    &quot;e51b9598-d42f-5068-9cf0-6d0cbf99a75c&quot;
+    &quot;82b0ff7f-99ab-5f88-9360-eb6840434c22&quot;
   ],
   &quot;objective&quot;: &quot;What must pass before benchmark execution is considered valid?&quot;,
   &quot;output_contract&quot;: {
@@ -204,7 +236,8 @@ Context:
     &quot;max_tokens&quot;: 700,
     &quot;required_fields&quot;: [
       &quot;answer&quot;,
-      &quot;citations&quot;
+      &quot;citations&quot;,
+      &quot;unsupported_claims&quot;
     ]
   },
   &quot;uncertainty_notes&quot;: []
@@ -212,14 +245,47 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;The benchmark execution must pass the mandatory citations before being considered valid.&quot;,
+  &quot;answer&quot;: &quot;Fixture replay must pass before benchmark execution is considered valid.&quot;,
   &quot;citations&quot;: [
-    &quot;0d0246e0-1012-5a43-8bc1-efc10584e3d0&quot;,
-    &quot;349095a6-14f9-5e10-a095-09df7f4ecf51&quot;,
-    &quot;82b0ff7f-99ab-5f88-9360-eb6840434c22&quot;,
-    &quot;e51b9598-d42f-5068-9cf0-6d0cbf99a75c&quot;
+    &quot;82b0ff7f-99ab-5f88-9360-eb6840434c22&quot;
   ],
-  &quot;parse_status&quot;: &quot;valid_json&quot;
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-5fb392e2&quot;,
+      &quot;claim_text&quot;: &quot;Fixture replay must pass before benchmark execution is considered valid&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;82b0ff7f-99ab-5f88-9360-eb6840434c22&quot;,
+      &quot;frame_id&quot;: &quot;fr-60c97740&quot;,
+      &quot;quote&quot;: &quot;Fixture replay must pass before benchmark execution is considered valid&quot;,
+      &quot;source_id&quot;: &quot;doc-fd9d117b92b5&quot;,
+      &quot;support_hash&quot;: &quot;d4a9bb95cd704788b86b127f06d07288dd8da45cb2bcd3a6dd3990ae8f9d70d6&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-c0bc95bb&quot;,
+      &quot;claim_text&quot;: &quot;Contract validation must pass before any benchmark report is accepted for publication&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;349095a6-14f9-5e10-a095-09df7f4ecf51&quot;,
+      &quot;frame_id&quot;: &quot;fr-f4f81368&quot;,
+      &quot;quote&quot;: &quot;Contract validation must pass before any benchmark report is accepted for publication&quot;,
+      &quot;source_id&quot;: &quot;doc-fd9d117b92b5&quot;,
+      &quot;support_hash&quot;: &quot;dd65b98f5b25b10d1b27cfd3e2678fba9a377709e90d28c702e3557ea72ffc30&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-00ccb9a8&quot;,
+      &quot;claim_text&quot;: &quot;Benchmark reports must include citation validity, unsupported claim rate, context compression ratio, contradiction cluster count, latency, and valid JSON rate&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;0d0246e0-1012-5a43-8bc1-efc10584e3d0&quot;,
+      &quot;frame_id&quot;: &quot;fr-8856e6ef&quot;,
+      &quot;quote&quot;: &quot;Benchmark reports must include citation validity, unsupported claim rate, context compression ratio, contradiction cluster count, latency, and valid JSON rate&quot;,
+      &quot;source_id&quot;: &quot;doc-797a26195c5a&quot;,
+      &quot;support_hash&quot;: &quot;239cb5a9c5be02eeffee6fd9dd267df17e5f02bd0ab833ca0a99e3bcfb20e63b&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 

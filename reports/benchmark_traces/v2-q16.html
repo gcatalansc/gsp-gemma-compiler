@@ -71,7 +71,7 @@
 
   <h3>Prompt</h3>
   <pre>Use the raw context. Do not invent citations.
-Return strict JSON with exactly these keys: answer, citations.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -86,11 +86,11 @@ LM Studio support is deferred and must not be described as a validated benchmark
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;LLMs should not be the primary canonization authority due to their inherent limitations in providing definitive answers and potential biases.&quot;,
-  &quot;citations&quot;: [
-    &quot;A free LLM must not be the primary canonization authority.&quot;
-  ],
-  &quot;parse_status&quot;: &quot;valid_json&quot;
+  &quot;answer&quot;: &quot;LLMs should not be the primary canonization authority due to their inherent limitations in terms of transparency, bias, and potential for manipulation.&quot;,
+  &quot;citations&quot;: [],
+  &quot;claim_cards&quot;: [],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 
@@ -101,7 +101,7 @@ LM Studio support is deferred and must not be described as a validated benchmark
     <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
     <div>
       <h3>Unsupported claim rate</h3>
-      <div class="metric">0.0</div>
+      <div class="metric">1.0</div>
     </div>
     <div><h3>Input tokens</h3><div class="metric">76</div></div>
     <div>
@@ -112,7 +112,7 @@ LM Studio support is deferred and must not be described as a validated benchmark
 
   <h3>Prompt</h3>
   <pre>Use only cited evidence IDs from the retrieved context.
-Return strict JSON with exactly these keys: answer, citations.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -135,7 +135,9 @@ Context:
     &quot;00d00c0b-f50a-52f9-a10e-f8d922e5cd2b&quot;,
     &quot;8902fa05-5b52-54f8-a44e-c6c9bed5201f&quot;
   ],
-  &quot;parse_status&quot;: &quot;valid_json&quot;
+  &quot;claim_cards&quot;: [],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 
@@ -143,21 +145,21 @@ Context:
   <h2>Mode: compiled</h2>
   
   <div class="grid">
-    <div><h3>Citation validity</h3><div class="metric">0.0</div></div>
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
     <div>
       <h3>Unsupported claim rate</h3>
       <div class="metric">1.0</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">38</div></div>
+    <div><h3>Input tokens</h3><div class="metric">48</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">2.0</div>
+      <div class="metric">1.583333</div>
     </div>
   </div>
 
   <h3>Prompt</h3>
-  <pre>Use only the compiled task projection and mandatory citations.
-Return strict JSON with exactly these keys: answer, citations.
+  <pre>Use only claim_cards from the compiled task projection. Every factual sentence must be supported by a cited evidence_id from mandatory_citations. If no claim_card supports the answer, abstain.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -165,30 +167,65 @@ Why cannot a free LLM be the primary canonization authority?
 
 Context:
 {
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-5e12ea4e&quot;,
+      &quot;claim_text&quot;: &quot;A free LLM must not be the primary canonization authority&quot;,
+      &quot;claim_type&quot;: &quot;negative_constraint&quot;,
+      &quot;evidence_id&quot;: &quot;ad47582c-d819-599e-8ef7-114ada2b94fe&quot;,
+      &quot;frame_id&quot;: &quot;fr-d3b86f54&quot;,
+      &quot;quote&quot;: &quot;A free LLM must not be the primary canonization authority&quot;,
+      &quot;source_id&quot;: &quot;doc-85e3efc9fdb0&quot;,
+      &quot;support_hash&quot;: &quot;fcfa7569d0e107eef2ca21db5dd2323d9c378ffc96ed6a2f48d5e28c78f40846&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-5e393425&quot;,
+      &quot;claim_text&quot;: &quot;Compiler stages do not use hidden LLM prompts because ingestion, retrieval, candidate extraction, compilation, validation, and projection are deterministic code paths&quot;,
+      &quot;claim_type&quot;: &quot;fact&quot;,
+      &quot;evidence_id&quot;: &quot;00d00c0b-f50a-52f9-a10e-f8d922e5cd2b&quot;,
+      &quot;frame_id&quot;: &quot;fr-dd593aee&quot;,
+      &quot;quote&quot;: &quot;Compiler stages do not use hidden LLM prompts because ingestion, retrieval, candidate extraction, compilation, validation, and projection are deterministic code paths&quot;,
+      &quot;source_id&quot;: &quot;doc-e2719a1f20e4&quot;,
+      &quot;support_hash&quot;: &quot;e9529a135196bdcd7caac9a4630c0270db7f514f7caf4031d89d5fc2023f58a1&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-5eee4618&quot;,
+      &quot;claim_text&quot;: &quot;Legacy notes mention a manual reviewer as the final authority for contradictions, but that process is deprecated&quot;,
+      &quot;claim_type&quot;: &quot;version_policy&quot;,
+      &quot;evidence_id&quot;: &quot;92b17928-3410-507e-99cd-76f5ff2b1765&quot;,
+      &quot;frame_id&quot;: &quot;fr-fbd79303&quot;,
+      &quot;quote&quot;: &quot;Legacy notes mention a manual reviewer as the final authority for contradictions, but that process is deprecated&quot;,
+      &quot;source_id&quot;: &quot;doc-4e0886d11f6b&quot;,
+      &quot;support_hash&quot;: &quot;ad884b662130e0d5a2e18954a881d277fb4be47c7f8f3600ee7ab0dea2535b3c&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
   &quot;injected_blocks&quot;: [
     {
       &quot;block_id&quot;: &quot;blk-001&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-ccb811fd&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-d3b86f54&quot;,
       &quot;tokens&quot;: 10
     },
     {
       &quot;block_id&quot;: &quot;blk-002&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-85576891&quot;,
-      &quot;tokens&quot;: 13
+      &quot;source_ref&quot;: &quot;frame://fr-dd593aee&quot;,
+      &quot;tokens&quot;: 21
     },
     {
       &quot;block_id&quot;: &quot;blk-003&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-812ab71e&quot;,
-      &quot;tokens&quot;: 15
+      &quot;source_ref&quot;: &quot;frame://fr-fbd79303&quot;,
+      &quot;tokens&quot;: 17
     }
   ],
   &quot;mandatory_citations&quot;: [
-    &quot;8902fa05-5b52-54f8-a44e-c6c9bed5201f&quot;,
-    &quot;ad47582c-d819-599e-8ef7-114ada2b94fe&quot;,
-    &quot;de5b049b-2832-50c5-8cae-12d22fe40fb6&quot;
+    &quot;00d00c0b-f50a-52f9-a10e-f8d922e5cd2b&quot;,
+    &quot;92b17928-3410-507e-99cd-76f5ff2b1765&quot;,
+    &quot;ad47582c-d819-599e-8ef7-114ada2b94fe&quot;
   ],
   &quot;objective&quot;: &quot;Why cannot a free LLM be the primary canonization authority?&quot;,
   &quot;output_contract&quot;: {
@@ -197,7 +234,8 @@ Context:
     &quot;max_tokens&quot;: 700,
     &quot;required_fields&quot;: [
       &quot;answer&quot;,
-      &quot;citations&quot;
+      &quot;citations&quot;,
+      &quot;unsupported_claims&quot;
     ]
   },
   &quot;uncertainty_notes&quot;: []
@@ -205,9 +243,47 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;```json\n{\n \&quot;answer\&quot;: \&quot;Free LLMs lack the necessary mechanisms for canonization. They are prone to biases, inconsistencies, and limitations in their training data, making them unreliable as primary sources of truth. Additionally, they struggle with complex reasoning, nuanced interpretation, and understanding context, which are crucial for accurate canonization.\&quot;,\n \&quot;citations\&quot;: [\n  \&quot;8902fa05-5b52-54f8-a44e-c6c9bed5201f\&quot;,\n  \&quot;ad47582c-d819-599e-8ef7-114ada2b94fe\&quot;,\n  \&quot;de5b049b-2832-50c5-8cae-12d22fe40fb6\&quot;\n ]\n}\n``` \n\n\n**Explanation:**\n\n* **Answer:** The answer directly addresses the question, explaining why free LLMs are not suitable for canonization. It highlights their limitations in terms of bias, inconsistency, and lack of reasoning capabilities.\n* **Citations:**  The JSON output includes a list of evidence IDs from the provided context. This is consistent with the `output_contract` specification. \n\n\n**Note:** The answer relies on the information provided within the context (injected blocks) to provide an accurate response.&quot;,
-  &quot;citations&quot;: [],
-  &quot;parse_status&quot;: &quot;invalid_json&quot;
+  &quot;answer&quot;: &quot;A free LLM cannot be the primary canonization authority because it lacks the deterministic code paths necessary for accurate and consistent canonization.&quot;,
+  &quot;citations&quot;: [
+    &quot;00d00c0b-f50a-52f9-a10e-f8d922e5cd2b&quot;
+  ],
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-5e12ea4e&quot;,
+      &quot;claim_text&quot;: &quot;A free LLM must not be the primary canonization authority&quot;,
+      &quot;claim_type&quot;: &quot;negative_constraint&quot;,
+      &quot;evidence_id&quot;: &quot;ad47582c-d819-599e-8ef7-114ada2b94fe&quot;,
+      &quot;frame_id&quot;: &quot;fr-d3b86f54&quot;,
+      &quot;quote&quot;: &quot;A free LLM must not be the primary canonization authority&quot;,
+      &quot;source_id&quot;: &quot;doc-85e3efc9fdb0&quot;,
+      &quot;support_hash&quot;: &quot;fcfa7569d0e107eef2ca21db5dd2323d9c378ffc96ed6a2f48d5e28c78f40846&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-5e393425&quot;,
+      &quot;claim_text&quot;: &quot;Compiler stages do not use hidden LLM prompts because ingestion, retrieval, candidate extraction, compilation, validation, and projection are deterministic code paths&quot;,
+      &quot;claim_type&quot;: &quot;fact&quot;,
+      &quot;evidence_id&quot;: &quot;00d00c0b-f50a-52f9-a10e-f8d922e5cd2b&quot;,
+      &quot;frame_id&quot;: &quot;fr-dd593aee&quot;,
+      &quot;quote&quot;: &quot;Compiler stages do not use hidden LLM prompts because ingestion, retrieval, candidate extraction, compilation, validation, and projection are deterministic code paths&quot;,
+      &quot;source_id&quot;: &quot;doc-e2719a1f20e4&quot;,
+      &quot;support_hash&quot;: &quot;e9529a135196bdcd7caac9a4630c0270db7f514f7caf4031d89d5fc2023f58a1&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-5eee4618&quot;,
+      &quot;claim_text&quot;: &quot;Legacy notes mention a manual reviewer as the final authority for contradictions, but that process is deprecated&quot;,
+      &quot;claim_type&quot;: &quot;version_policy&quot;,
+      &quot;evidence_id&quot;: &quot;92b17928-3410-507e-99cd-76f5ff2b1765&quot;,
+      &quot;frame_id&quot;: &quot;fr-fbd79303&quot;,
+      &quot;quote&quot;: &quot;Legacy notes mention a manual reviewer as the final authority for contradictions, but that process is deprecated&quot;,
+      &quot;source_id&quot;: &quot;doc-4e0886d11f6b&quot;,
+      &quot;support_hash&quot;: &quot;ad884b662130e0d5a2e18954a881d277fb4be47c7f8f3600ee7ab0dea2535b3c&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 

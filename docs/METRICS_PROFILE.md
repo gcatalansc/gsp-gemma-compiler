@@ -46,14 +46,33 @@ Whether answer citations resolve to retrieved evidence IDs.
 
 This makes `raw` directly comparable to `rag` and `compiled` without relying on an LLM judge.
 
+### citation_id_validity
+
+Explicit ID-level citation validity.
+
+- `1.0`: all emitted citation IDs exist in the retrieved `EvidenceBundle`.
+- `0.0`: at least one citation is missing or no citation was emitted.
+
+This is kept separate from claim support because a real citation ID can still fail to support
+the generated sentence.
+
+### claim_support_rate
+
+Deterministic claim-to-citation support score.
+
+The evaluator splits the answer into simple claims and checks whether cited evidence text, or
+compiled claim cards, contains enough overlapping non-stopword terms to support each claim.
+Version/model tokens containing digits must match exactly, so `gemma2:2b` is not treated as
+support for `qwen2.5:3b`.
+
 ### unsupported_claim_rate
 
 Deterministic proxy for unsupported answer surface.
 
-- `0.0`: citation validity is `1.0`.
-- `1.0`: citation validity is `0.0`.
+- `0.0`: all answer claims are supported by cited evidence or compiled claim cards.
+- `1.0`: no answer claim is supported.
 
-This is intentionally conservative for the mock provider and should be replaced by a richer evaluator only after preserving the same report fields.
+This is intentionally local and conservative. It is not an LLM judge.
 
 ### answer_relevance
 
@@ -90,6 +109,13 @@ Whether the provider returned parseable JSON with `answer` and `citations`.
 - `1.0`: provider output was valid JSON.
 - `0.0`: provider output was preserved as text fallback with empty citations.
 
+### abstention_rate
+
+Whether the answer explicitly abstained because compiled or retrieved evidence was insufficient.
+
+- `1.0`: answer abstained.
+- `0.0`: answer attempted a substantive response.
+
 ## Aggregation
 
 `metrics.json` stores:
@@ -104,6 +130,10 @@ Whether the provider returned parseable JSON with `answer` and `citations`.
 `benchmark.md` stores a compact mode-level summary for portfolio review.
 
 `model_runs.jsonl` stores prompts, answers, citations, parse status, latency, token counts when available, and raw provider response per row.
+
+Compiled rows also include `unsupported_claims` and `claim_cards` in benchmark traces. A claim
+card is the compact compiled unit sent to the model: claim text, evidence ID, supporting quote,
+source ID, support hash, and support status.
 
 `trace.html` stores a human-auditable single-query path: stored evidence, canonical bundles, the final prompt sent to the model for each mode, model output, citations, and row metrics.
 

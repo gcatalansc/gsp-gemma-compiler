@@ -755,6 +755,7 @@ UI_HTML = r"""<!doctype html>
         return `<pre>${json({
           answer: row.answer,
           citations: row.citations || [],
+          unsupported_claims: row.unsupported_claims || [],
           parse_status: row.parse_status,
           provider: row.provider,
           model: row.model,
@@ -763,13 +764,22 @@ UI_HTML = r"""<!doctype html>
       if (tab === "metrics") {
         return `<pre>${json({
           input_token_count: row.input_token_count,
+          citation_id_validity: row.citation_id_validity,
           citation_validity: row.citation_validity,
+          claim_support_rate: row.claim_support_rate,
           unsupported_claim_rate: row.unsupported_claim_rate,
           answer_relevance: row.answer_relevance,
           context_compression_ratio: row.context_compression_ratio,
           contradiction_cluster_count: row.contradiction_cluster_count,
           latency_ms: row.latency_ms,
           valid_json_rate: row.valid_json_rate,
+          abstention_rate: row.abstention_rate,
+        })}</pre>`;
+      }
+      if (tab === "claims") {
+        return `<pre>${json({
+          claim_cards: row.claim_cards || [],
+          unsupported_claims: row.unsupported_claims || [],
         })}</pre>`;
       }
       return `<pre>${json(row.raw_provider_response || row)}</pre>`;
@@ -779,7 +789,7 @@ UI_HTML = r"""<!doctype html>
       document.getElementById("modeGrid").innerHTML = modes.map((mode) => {
         const row = question.rows.find((item) => item.mode === mode) || { mode };
         const tab = state.activeTab[mode] || "prompt";
-        const tabs = ["prompt", "answer", "metrics", "raw"].map((item) => {
+        const tabs = ["prompt", "answer", "claims", "metrics", "raw"].map((item) => {
           const active = tab === item ? "active" : "";
           return [
             `<button class="tab ${active}" data-mode="${mode}" data-tab="${item}">`,

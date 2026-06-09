@@ -71,7 +71,7 @@
 
   <h3>Prompt</h3>
   <pre>Use the raw context. Do not invent citations.
-Return strict JSON with exactly these keys: answer, citations.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -90,7 +90,9 @@ The incident showed that tests can mutate the default reports directory if `GSPG
   &quot;citations&quot;: [
     &quot;The release checklist now requires checking provider, model, row count, and dataset path before publication.&quot;
   ],
-  &quot;parse_status&quot;: &quot;valid_json&quot;
+  &quot;claim_cards&quot;: [],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 
@@ -112,7 +114,7 @@ The incident showed that tests can mutate the default reports directory if `GSPG
 
   <h3>Prompt</h3>
   <pre>Use only cited evidence IDs from the retrieved context.
-Return strict JSON with exactly these keys: answer, citations.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -134,7 +136,9 @@ Context:
     &quot;ced65fd3-4008-598e-a9ea-e4b5d4c6ec01&quot;,
     &quot;9f24647b-a092-5685-8b6a-cf56ec3c644a&quot;
   ],
-  &quot;parse_status&quot;: &quot;valid_json&quot;
+  &quot;claim_cards&quot;: [],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 
@@ -147,16 +151,16 @@ Context:
       <h3>Unsupported claim rate</h3>
       <div class="metric">0.0</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">14</div></div>
+    <div><h3>Input tokens</h3><div class="metric">45</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">5.285714</div>
+      <div class="metric">1.644444</div>
     </div>
   </div>
 
   <h3>Prompt</h3>
-  <pre>Use only the compiled task projection and mandatory citations.
-Return strict JSON with exactly these keys: answer, citations.
+  <pre>Use only claim_cards from the compiled task projection. Every factual sentence must be supported by a cited evidence_id from mandatory_citations. If no claim_card supports the answer, abstain.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -164,15 +168,64 @@ After the May incident, what must be checked before publication?
 
 Context:
 {
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-03ab89df&quot;,
+      &quot;claim_text&quot;: &quot;The release checklist now requires checking provider, model, row count, and dataset path before publication&quot;,
+      &quot;claim_type&quot;: &quot;model_config&quot;,
+      &quot;evidence_id&quot;: &quot;ad73da07-ee97-51d2-b118-db4ef3c70bd6&quot;,
+      &quot;frame_id&quot;: &quot;fr-8c178a12&quot;,
+      &quot;quote&quot;: &quot;The release checklist now requires checking provider, model, row count, and dataset path before publication&quot;,
+      &quot;source_id&quot;: &quot;doc-418b0662d4b0&quot;,
+      &quot;support_hash&quot;: &quot;f65cc4c47817397685c47ee5fbb05f346efbce00eaf049783ecd57bbccbe6880&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-0b33a21f&quot;,
+      &quot;claim_text&quot;: &quot;The incident showed that tests can mutate the default reports directory if `GSPGEMMA_REPORTS_DIR` is not isolated&quot;,
+      &quot;claim_type&quot;: &quot;location&quot;,
+      &quot;evidence_id&quot;: &quot;493a3f95-74d8-523f-9a5e-20d8fed541c8&quot;,
+      &quot;frame_id&quot;: &quot;fr-4c4c8c75&quot;,
+      &quot;quote&quot;: &quot;The incident showed that tests can mutate the default reports directory if `GSPGEMMA_REPORTS_DIR` is not isolated&quot;,
+      &quot;source_id&quot;: &quot;doc-418b0662d4b0&quot;,
+      &quot;support_hash&quot;: &quot;93bb90ec4cf38ffbbdcb73fb08e352019ed16bbf7b700a86afea3cefa611b4c7&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-bf641de5&quot;,
+      &quot;claim_text&quot;: &quot;The project log must be updated when report semantics or benchmark data changes materially&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;ced65fd3-4008-598e-a9ea-e4b5d4c6ec01&quot;,
+      &quot;frame_id&quot;: &quot;fr-8f4226c2&quot;,
+      &quot;quote&quot;: &quot;The project log must be updated when report semantics or benchmark data changes materially&quot;,
+      &quot;source_id&quot;: &quot;doc-418b0662d4b0&quot;,
+      &quot;support_hash&quot;: &quot;2a8f7cc46008788b98f53ace3b98c9807d67dcc8d3cc0fe8e770bc8c23cb73b0&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
   &quot;injected_blocks&quot;: [
     {
       &quot;block_id&quot;: &quot;blk-001&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-bad2314f&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-8c178a12&quot;,
+      &quot;tokens&quot;: 15
+    },
+    {
+      &quot;block_id&quot;: &quot;blk-002&quot;,
+      &quot;role&quot;: &quot;evidence&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-4c4c8c75&quot;,
+      &quot;tokens&quot;: 16
+    },
+    {
+      &quot;block_id&quot;: &quot;blk-003&quot;,
+      &quot;role&quot;: &quot;evidence&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-8f4226c2&quot;,
       &quot;tokens&quot;: 14
     }
   ],
   &quot;mandatory_citations&quot;: [
+    &quot;493a3f95-74d8-523f-9a5e-20d8fed541c8&quot;,
+    &quot;ad73da07-ee97-51d2-b118-db4ef3c70bd6&quot;,
     &quot;ced65fd3-4008-598e-a9ea-e4b5d4c6ec01&quot;
   ],
   &quot;objective&quot;: &quot;After the May incident, what must be checked before publication?&quot;,
@@ -182,7 +235,8 @@ Context:
     &quot;max_tokens&quot;: 700,
     &quot;required_fields&quot;: [
       &quot;answer&quot;,
-      &quot;citations&quot;
+      &quot;citations&quot;,
+      &quot;unsupported_claims&quot;
     ]
   },
   &quot;uncertainty_notes&quot;: []
@@ -190,11 +244,47 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;Before publication after the May incident, **evidence must be checked**.&quot;,
+  &quot;answer&quot;: &quot;The release checklist now requires checking provider, model, row count, and dataset path before publication.&quot;,
   &quot;citations&quot;: [
-    &quot;ced65fd3-4008-598e-a9ea-e4b5d4c6ec01&quot;
+    &quot;ad73da07-ee97-51d2-b118-db4ef3c70bd6&quot;
   ],
-  &quot;parse_status&quot;: &quot;valid_json&quot;
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-03ab89df&quot;,
+      &quot;claim_text&quot;: &quot;The release checklist now requires checking provider, model, row count, and dataset path before publication&quot;,
+      &quot;claim_type&quot;: &quot;model_config&quot;,
+      &quot;evidence_id&quot;: &quot;ad73da07-ee97-51d2-b118-db4ef3c70bd6&quot;,
+      &quot;frame_id&quot;: &quot;fr-8c178a12&quot;,
+      &quot;quote&quot;: &quot;The release checklist now requires checking provider, model, row count, and dataset path before publication&quot;,
+      &quot;source_id&quot;: &quot;doc-418b0662d4b0&quot;,
+      &quot;support_hash&quot;: &quot;f65cc4c47817397685c47ee5fbb05f346efbce00eaf049783ecd57bbccbe6880&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-0b33a21f&quot;,
+      &quot;claim_text&quot;: &quot;The incident showed that tests can mutate the default reports directory if `GSPGEMMA_REPORTS_DIR` is not isolated&quot;,
+      &quot;claim_type&quot;: &quot;location&quot;,
+      &quot;evidence_id&quot;: &quot;493a3f95-74d8-523f-9a5e-20d8fed541c8&quot;,
+      &quot;frame_id&quot;: &quot;fr-4c4c8c75&quot;,
+      &quot;quote&quot;: &quot;The incident showed that tests can mutate the default reports directory if `GSPGEMMA_REPORTS_DIR` is not isolated&quot;,
+      &quot;source_id&quot;: &quot;doc-418b0662d4b0&quot;,
+      &quot;support_hash&quot;: &quot;93bb90ec4cf38ffbbdcb73fb08e352019ed16bbf7b700a86afea3cefa611b4c7&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-bf641de5&quot;,
+      &quot;claim_text&quot;: &quot;The project log must be updated when report semantics or benchmark data changes materially&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;ced65fd3-4008-598e-a9ea-e4b5d4c6ec01&quot;,
+      &quot;frame_id&quot;: &quot;fr-8f4226c2&quot;,
+      &quot;quote&quot;: &quot;The project log must be updated when report semantics or benchmark data changes materially&quot;,
+      &quot;source_id&quot;: &quot;doc-418b0662d4b0&quot;,
+      &quot;support_hash&quot;: &quot;2a8f7cc46008788b98f53ace3b98c9807d67dcc8d3cc0fe8e770bc8c23cb73b0&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 

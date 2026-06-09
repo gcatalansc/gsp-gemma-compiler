@@ -53,6 +53,8 @@ uv run python -m gspgemma ui --reports reports --build-only
 - `mock` keeps CI deterministic, while `ollama` proves the pipeline against a real local model.
 - The benchmark tests whether compiled packets improve citation validity, unsupported claim rate, and context compression.
 - Semantic compilation does not use hidden LLM prompts; deterministic extraction and validation produce bundles before the final model call.
+- Compiled mode now sends claim cards: compact claim text plus supporting quote, evidence ID, source ID, and support hash.
+- `claim_support_rate` is stricter than citation ID validity: the citation must support the generated claim, not merely exist.
 - Trace Explorer has an `English` / `Español` selector. In Spanish mode, inspect `Consulta`, `BD / Datos Almacenados`, and `Prompt Enviado Al Modelo`.
 - The deterministic compiler recognizes Spanish modal requirements such as `debe`, `deben`, `no debe`, and `tiene que`.
 

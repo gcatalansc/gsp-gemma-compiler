@@ -71,7 +71,7 @@
 
   <h3>Prompt</h3>
   <pre>Use the raw context. Do not invent citations.
-Return strict JSON with exactly these keys: answer, citations.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -88,10 +88,12 @@ After the correction, tests should use a temporary reports directory when possib
   <pre>{
   &quot;answer&quot;: &quot;The reviewer should be able to inspect the database, query, prompt, answer, citations, and benchmark score.&quot;,
   &quot;citations&quot;: [
-    &quot;1&quot;,
-    &quot;2&quot;
+    &quot;evidence_id1&quot;,
+    &quot;evidence_id2&quot;
   ],
-  &quot;parse_status&quot;: &quot;valid_json&quot;
+  &quot;claim_cards&quot;: [],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 
@@ -102,7 +104,7 @@ After the correction, tests should use a temporary reports directory when possib
     <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
     <div>
       <h3>Unsupported claim rate</h3>
-      <div class="metric">0.0</div>
+      <div class="metric">1.0</div>
     </div>
     <div><h3>Input tokens</h3><div class="metric">77</div></div>
     <div>
@@ -113,7 +115,7 @@ After the correction, tests should use a temporary reports directory when possib
 
   <h3>Prompt</h3>
   <pre>Use only cited evidence IDs from the retrieved context.
-Return strict JSON with exactly these keys: answer, citations.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -136,7 +138,9 @@ Context:
     &quot;5f189407-4348-57e6-88b1-85aebb426971&quot;,
     &quot;b3f016a2-9fb2-5e2e-b505-e3746cd04013&quot;
   ],
-  &quot;parse_status&quot;: &quot;valid_json&quot;
+  &quot;claim_cards&quot;: [],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 
@@ -144,21 +148,21 @@ Context:
   <h2>Mode: compiled</h2>
   
   <div class="grid">
-    <div><h3>Citation validity</h3><div class="metric">0.0</div></div>
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
     <div>
       <h3>Unsupported claim rate</h3>
-      <div class="metric">1.0</div>
+      <div class="metric">0.0</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">1</div></div>
+    <div><h3>Input tokens</h3><div class="metric">44</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">77.0</div>
+      <div class="metric">1.75</div>
     </div>
   </div>
 
   <h3>Prompt</h3>
-  <pre>Use only the compiled task projection and mandatory citations.
-Return strict JSON with exactly these keys: answer, citations.
+  <pre>Use only claim_cards from the compiled task projection. Every factual sentence must be supported by a cited evidence_id from mandatory_citations. If no claim_card supports the answer, abstain.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -166,8 +170,66 @@ What exactly should a reviewer inspect to trust the benchmark?
 
 Context:
 {
-  &quot;injected_blocks&quot;: [],
-  &quot;mandatory_citations&quot;: [],
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-4f842306&quot;,
+      &quot;claim_text&quot;: &quot;The benchmark should include questions that are not answered by a single exact phrase lookup&quot;,
+      &quot;claim_type&quot;: &quot;fact&quot;,
+      &quot;evidence_id&quot;: &quot;f08dae26-c8b9-50f6-8f3f-9fab0cc7a1ac&quot;,
+      &quot;frame_id&quot;: &quot;fr-9bfcab6f&quot;,
+      &quot;quote&quot;: &quot;The benchmark should include questions that are not answered by a single exact phrase lookup&quot;,
+      &quot;source_id&quot;: &quot;doc-d0bfc79efc32&quot;,
+      &quot;support_hash&quot;: &quot;8fc6da04aa8930960a7d8940aa9d04565f3a841b20528dd55455350ef29c126b&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-a6043787&quot;,
+      &quot;claim_text&quot;: &quot;Legacy notes mention a manual reviewer as the final authority for contradictions, but that process is deprecated&quot;,
+      &quot;claim_type&quot;: &quot;version_policy&quot;,
+      &quot;evidence_id&quot;: &quot;43269cfc-69ea-5193-8e3b-efb093c7fbd2&quot;,
+      &quot;frame_id&quot;: &quot;fr-1991e2ab&quot;,
+      &quot;quote&quot;: &quot;Legacy notes mention a manual reviewer as the final authority for contradictions, but that process is deprecated&quot;,
+      &quot;source_id&quot;: &quot;doc-4e0886d11f6b&quot;,
+      &quot;support_hash&quot;: &quot;912d8c9f22cf86869071f160397926848747e4c5386a19de635d62c63704843a&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-c10c75ac&quot;,
+      &quot;claim_text&quot;: &quot;After the correction, tests should use a temporary reports directory when possible&quot;,
+      &quot;claim_type&quot;: &quot;location&quot;,
+      &quot;evidence_id&quot;: &quot;b3f016a2-9fb2-5e2e-b505-e3746cd04013&quot;,
+      &quot;frame_id&quot;: &quot;fr-eca87d7a&quot;,
+      &quot;quote&quot;: &quot;After the correction, tests should use a temporary reports directory when possible&quot;,
+      &quot;source_id&quot;: &quot;doc-418b0662d4b0&quot;,
+      &quot;support_hash&quot;: &quot;1793fbe8fc31a2d8b46f3b5d758408f45a7e0143b21463c1237604a0b4085abd&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
+  &quot;injected_blocks&quot;: [
+    {
+      &quot;block_id&quot;: &quot;blk-001&quot;,
+      &quot;role&quot;: &quot;evidence&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-9bfcab6f&quot;,
+      &quot;tokens&quot;: 15
+    },
+    {
+      &quot;block_id&quot;: &quot;blk-002&quot;,
+      &quot;role&quot;: &quot;evidence&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-1991e2ab&quot;,
+      &quot;tokens&quot;: 17
+    },
+    {
+      &quot;block_id&quot;: &quot;blk-003&quot;,
+      &quot;role&quot;: &quot;evidence&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-eca87d7a&quot;,
+      &quot;tokens&quot;: 12
+    }
+  ],
+  &quot;mandatory_citations&quot;: [
+    &quot;43269cfc-69ea-5193-8e3b-efb093c7fbd2&quot;,
+    &quot;b3f016a2-9fb2-5e2e-b505-e3746cd04013&quot;,
+    &quot;f08dae26-c8b9-50f6-8f3f-9fab0cc7a1ac&quot;
+  ],
   &quot;objective&quot;: &quot;What exactly should a reviewer inspect to trust the benchmark?&quot;,
   &quot;output_contract&quot;: {
     &quot;citation_format&quot;: &quot;evidence_id&quot;,
@@ -175,7 +237,8 @@ Context:
     &quot;max_tokens&quot;: 700,
     &quot;required_fields&quot;: [
       &quot;answer&quot;,
-      &quot;citations&quot;
+      &quot;citations&quot;,
+      &quot;unsupported_claims&quot;
     ]
   },
   &quot;uncertainty_notes&quot;: []
@@ -183,11 +246,47 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;A reviewer should inspect the benchmark&#x27;s methodology, data sources, and evaluation metrics to ensure its reliability. This includes checking for: \n\n* **Methodology:** The process used to create the benchmark, including how it was designed, implemented, and validated.\n* **Data Sources:**  The origin and quality of the data used in the benchmark, ensuring it is representative and unbiased.\n* **Evaluation Metrics:** The specific metrics used to evaluate the performance of the benchmark, and whether they are appropriate for the task at hand. \n\nAdditionally, reviewers should look for evidence of transparency and reproducibility, such as detailed documentation and access to the code and data.&quot;,
+  &quot;answer&quot;: &quot;The benchmark should include questions that are not answered by a single exact phrase lookup.&quot;,
   &quot;citations&quot;: [
-    &quot;https://www.researchgate.net/publication/350748169_Benchmarking_Techniques_for_Machine_Learning_and_Deep_Learning&quot;
+    &quot;f08dae26-c8b9-50f6-8f3f-9fab0cc7a1ac&quot;
   ],
-  &quot;parse_status&quot;: &quot;valid_json&quot;
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-4f842306&quot;,
+      &quot;claim_text&quot;: &quot;The benchmark should include questions that are not answered by a single exact phrase lookup&quot;,
+      &quot;claim_type&quot;: &quot;fact&quot;,
+      &quot;evidence_id&quot;: &quot;f08dae26-c8b9-50f6-8f3f-9fab0cc7a1ac&quot;,
+      &quot;frame_id&quot;: &quot;fr-9bfcab6f&quot;,
+      &quot;quote&quot;: &quot;The benchmark should include questions that are not answered by a single exact phrase lookup&quot;,
+      &quot;source_id&quot;: &quot;doc-d0bfc79efc32&quot;,
+      &quot;support_hash&quot;: &quot;8fc6da04aa8930960a7d8940aa9d04565f3a841b20528dd55455350ef29c126b&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-a6043787&quot;,
+      &quot;claim_text&quot;: &quot;Legacy notes mention a manual reviewer as the final authority for contradictions, but that process is deprecated&quot;,
+      &quot;claim_type&quot;: &quot;version_policy&quot;,
+      &quot;evidence_id&quot;: &quot;43269cfc-69ea-5193-8e3b-efb093c7fbd2&quot;,
+      &quot;frame_id&quot;: &quot;fr-1991e2ab&quot;,
+      &quot;quote&quot;: &quot;Legacy notes mention a manual reviewer as the final authority for contradictions, but that process is deprecated&quot;,
+      &quot;source_id&quot;: &quot;doc-4e0886d11f6b&quot;,
+      &quot;support_hash&quot;: &quot;912d8c9f22cf86869071f160397926848747e4c5386a19de635d62c63704843a&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-c10c75ac&quot;,
+      &quot;claim_text&quot;: &quot;After the correction, tests should use a temporary reports directory when possible&quot;,
+      &quot;claim_type&quot;: &quot;location&quot;,
+      &quot;evidence_id&quot;: &quot;b3f016a2-9fb2-5e2e-b505-e3746cd04013&quot;,
+      &quot;frame_id&quot;: &quot;fr-eca87d7a&quot;,
+      &quot;quote&quot;: &quot;After the correction, tests should use a temporary reports directory when possible&quot;,
+      &quot;source_id&quot;: &quot;doc-418b0662d4b0&quot;,
+      &quot;support_hash&quot;: &quot;1793fbe8fc31a2d8b46f3b5d758408f45a7e0143b21463c1237604a0b4085abd&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 

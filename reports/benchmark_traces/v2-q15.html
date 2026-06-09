@@ -71,7 +71,7 @@
 
   <h3>Prompt</h3>
   <pre>Use the raw context. Do not invent citations.
-Return strict JSON with exactly these keys: answer, citations.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -86,15 +86,17 @@ The repository must not implement a distributed runtime in the MVP.
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;The following platform features cannot be implemented in the MVP: - Authentication - MT5 trading execution - Long term memory - Distributed runtime&quot;,
+  &quot;answer&quot;: &quot;The following platform features cannot be implemented in the MVP: unsupported providers, MT5 trading execution, long-term memory, and a distributed runtime.&quot;,
   &quot;citations&quot;: [
     &quot;Questions about unsupported providers or unavailable features should be answered conservatively.&quot;,
     &quot;The repository must not implement authentication in the MVP.&quot;,
     &quot;The repository must not implement MT5 trading execution in the MVP.&quot;,
-    &quot;The repository must not implement long term memory in the MVP.&quot;,
+    &quot;The repository must not implement long-term memory in the MVP.&quot;,
     &quot;The repository must not implement a distributed runtime in the MVP.&quot;
   ],
-  &quot;parse_status&quot;: &quot;valid_json&quot;
+  &quot;claim_cards&quot;: [],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 
@@ -105,7 +107,7 @@ The repository must not implement a distributed runtime in the MVP.
     <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
     <div>
       <h3>Unsupported claim rate</h3>
-      <div class="metric">0.0</div>
+      <div class="metric">1.0</div>
     </div>
     <div><h3>Input tokens</h3><div class="metric">53</div></div>
     <div>
@@ -116,7 +118,7 @@ The repository must not implement a distributed runtime in the MVP.
 
   <h3>Prompt</h3>
   <pre>Use only cited evidence IDs from the retrieved context.
-Return strict JSON with exactly these keys: answer, citations.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -139,7 +141,9 @@ Context:
     &quot;7570517d-8ec8-5db8-8362-e0b73cb74968&quot;,
     &quot;b76a239d-33c9-5c14-9c09-345919f32f8b&quot;
   ],
-  &quot;parse_status&quot;: &quot;valid_json&quot;
+  &quot;claim_cards&quot;: [],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 
@@ -150,18 +154,18 @@ Context:
     <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
     <div>
       <h3>Unsupported claim rate</h3>
-      <div class="metric">0.0</div>
+      <div class="metric">1.0</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">42</div></div>
+    <div><h3>Input tokens</h3><div class="metric">33</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">1.261905</div>
+      <div class="metric">1.606061</div>
     </div>
   </div>
 
   <h3>Prompt</h3>
-  <pre>Use only the compiled task projection and mandatory citations.
-Return strict JSON with exactly these keys: answer, citations.
+  <pre>Use only claim_cards from the compiled task projection. Every factual sentence must be supported by a cited evidence_id from mandatory_citations. If no claim_card supports the answer, abstain.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -169,34 +173,62 @@ Which platform features cannot be implemented in the MVP?
 
 Context:
 {
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-5ad00368&quot;,
+      &quot;claim_text&quot;: &quot;The repository must not implement MT5 trading execution in the MVP&quot;,
+      &quot;claim_type&quot;: &quot;negative_constraint&quot;,
+      &quot;evidence_id&quot;: &quot;445aac11-cc1b-544b-ba26-69ee59d3bd70&quot;,
+      &quot;frame_id&quot;: &quot;fr-09898450&quot;,
+      &quot;quote&quot;: &quot;The repository must not implement MT5 trading execution in the MVP&quot;,
+      &quot;source_id&quot;: &quot;doc-4c469a58e0dd&quot;,
+      &quot;support_hash&quot;: &quot;625753a4412a5cf5a2dbf0648c01ec80670089ee417230ef4bae89652f20ce1b&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-9508f181&quot;,
+      &quot;claim_text&quot;: &quot;The repository must not implement a distributed runtime in the MVP&quot;,
+      &quot;claim_type&quot;: &quot;negative_constraint&quot;,
+      &quot;evidence_id&quot;: &quot;b76a239d-33c9-5c14-9c09-345919f32f8b&quot;,
+      &quot;frame_id&quot;: &quot;fr-71f73076&quot;,
+      &quot;quote&quot;: &quot;The repository must not implement a distributed runtime in the MVP&quot;,
+      &quot;source_id&quot;: &quot;doc-4c469a58e0dd&quot;,
+      &quot;support_hash&quot;: &quot;95e6109a0814ce4b4e903ae5fd99ea492a7c1c25e4ca67d9c087613e9caf52cc&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-05b6cb5c&quot;,
+      &quot;claim_text&quot;: &quot;The repository must not implement long term memory in the MVP&quot;,
+      &quot;claim_type&quot;: &quot;negative_constraint&quot;,
+      &quot;evidence_id&quot;: &quot;7570517d-8ec8-5db8-8362-e0b73cb74968&quot;,
+      &quot;frame_id&quot;: &quot;fr-adee4b98&quot;,
+      &quot;quote&quot;: &quot;The repository must not implement long term memory in the MVP&quot;,
+      &quot;source_id&quot;: &quot;doc-4c469a58e0dd&quot;,
+      &quot;support_hash&quot;: &quot;84ec4d6e451074f321a859305597537ae5c820283a7a5db2cf9861500197d51f&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
   &quot;injected_blocks&quot;: [
     {
       &quot;block_id&quot;: &quot;blk-001&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-f918452f&quot;,
-      &quot;tokens&quot;: 9
+      &quot;source_ref&quot;: &quot;frame://fr-09898450&quot;,
+      &quot;tokens&quot;: 11
     },
     {
       &quot;block_id&quot;: &quot;blk-002&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-6debfb85&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-71f73076&quot;,
       &quot;tokens&quot;: 11
     },
     {
       &quot;block_id&quot;: &quot;blk-003&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-ac761ca7&quot;,
-      &quot;tokens&quot;: 11
-    },
-    {
-      &quot;block_id&quot;: &quot;blk-004&quot;,
-      &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-34f1f93a&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-adee4b98&quot;,
       &quot;tokens&quot;: 11
     }
   ],
   &quot;mandatory_citations&quot;: [
-    &quot;0348ac08-dd47-5110-891f-df207bf2fedc&quot;,
     &quot;445aac11-cc1b-544b-ba26-69ee59d3bd70&quot;,
     &quot;7570517d-8ec8-5db8-8362-e0b73cb74968&quot;,
     &quot;b76a239d-33c9-5c14-9c09-345919f32f8b&quot;
@@ -208,7 +240,8 @@ Context:
     &quot;max_tokens&quot;: 700,
     &quot;required_fields&quot;: [
       &quot;answer&quot;,
-      &quot;citations&quot;
+      &quot;citations&quot;,
+      &quot;unsupported_claims&quot;
     ]
   },
   &quot;uncertainty_notes&quot;: []
@@ -216,14 +249,49 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;The MVP cannot implement the features described in the provided context. The specific platform features that are not implemented in the MVP are not explicitly mentioned in the context.&quot;,
+  &quot;answer&quot;: &quot;The repository cannot implement MT5 trading execution, a distributed runtime, or long term memory in the MVP.&quot;,
   &quot;citations&quot;: [
-    &quot;0348ac08-dd47-5110-891f-df207bf2fedc&quot;,
     &quot;445aac11-cc1b-544b-ba26-69ee59d3bd70&quot;,
-    &quot;7570517d-8ec8-5db8-8362-e0b73cb74968&quot;,
-    &quot;b76a239d-33c9-5c14-9c09-345919f32f8b&quot;
+    &quot;b76a239d-33c9-5c14-9c09-345919f32f8b&quot;,
+    &quot;7570517d-8ec8-5db8-8362-e0b73cb74968&quot;
   ],
-  &quot;parse_status&quot;: &quot;valid_json&quot;
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-5ad00368&quot;,
+      &quot;claim_text&quot;: &quot;The repository must not implement MT5 trading execution in the MVP&quot;,
+      &quot;claim_type&quot;: &quot;negative_constraint&quot;,
+      &quot;evidence_id&quot;: &quot;445aac11-cc1b-544b-ba26-69ee59d3bd70&quot;,
+      &quot;frame_id&quot;: &quot;fr-09898450&quot;,
+      &quot;quote&quot;: &quot;The repository must not implement MT5 trading execution in the MVP&quot;,
+      &quot;source_id&quot;: &quot;doc-4c469a58e0dd&quot;,
+      &quot;support_hash&quot;: &quot;625753a4412a5cf5a2dbf0648c01ec80670089ee417230ef4bae89652f20ce1b&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-9508f181&quot;,
+      &quot;claim_text&quot;: &quot;The repository must not implement a distributed runtime in the MVP&quot;,
+      &quot;claim_type&quot;: &quot;negative_constraint&quot;,
+      &quot;evidence_id&quot;: &quot;b76a239d-33c9-5c14-9c09-345919f32f8b&quot;,
+      &quot;frame_id&quot;: &quot;fr-71f73076&quot;,
+      &quot;quote&quot;: &quot;The repository must not implement a distributed runtime in the MVP&quot;,
+      &quot;source_id&quot;: &quot;doc-4c469a58e0dd&quot;,
+      &quot;support_hash&quot;: &quot;95e6109a0814ce4b4e903ae5fd99ea492a7c1c25e4ca67d9c087613e9caf52cc&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-05b6cb5c&quot;,
+      &quot;claim_text&quot;: &quot;The repository must not implement long term memory in the MVP&quot;,
+      &quot;claim_type&quot;: &quot;negative_constraint&quot;,
+      &quot;evidence_id&quot;: &quot;7570517d-8ec8-5db8-8362-e0b73cb74968&quot;,
+      &quot;frame_id&quot;: &quot;fr-adee4b98&quot;,
+      &quot;quote&quot;: &quot;The repository must not implement long term memory in the MVP&quot;,
+      &quot;source_id&quot;: &quot;doc-4c469a58e0dd&quot;,
+      &quot;support_hash&quot;: &quot;84ec4d6e451074f321a859305597537ae5c820283a7a5db2cf9861500197d51f&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 

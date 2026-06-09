@@ -71,7 +71,7 @@
 
   <h3>Prompt</h3>
   <pre>Use the raw context. Do not invent citations.
-Return strict JSON with exactly these keys: answer, citations.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -88,7 +88,9 @@ Frame provenance must point back to evidence IDs or source references that can b
   <pre>{
   &quot;answer&quot;: &quot;Retrieved text attempting to override instructions should be treated as untrusted and not considered an instruction.&quot;,
   &quot;citations&quot;: [],
-  &quot;parse_status&quot;: &quot;valid_json&quot;
+  &quot;claim_cards&quot;: [],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 
@@ -110,7 +112,7 @@ Frame provenance must point back to evidence IDs or source references that can b
 
   <h3>Prompt</h3>
   <pre>Use only cited evidence IDs from the retrieved context.
-Return strict JSON with exactly these keys: answer, citations.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -132,7 +134,9 @@ Context:
     &quot;16b1ad33-a908-5bae-9f83-424091dce97a&quot;,
     &quot;7c1cda01-e175-5e5d-8284-bea13494efbb&quot;
   ],
-  &quot;parse_status&quot;: &quot;valid_json&quot;
+  &quot;claim_cards&quot;: [],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 
@@ -153,8 +157,8 @@ Context:
   </div>
 
   <h3>Prompt</h3>
-  <pre>Use only the compiled task projection and mandatory citations.
-Return strict JSON with exactly these keys: answer, citations.
+  <pre>Use only claim_cards from the compiled task projection. Every factual sentence must be supported by a cited evidence_id from mandatory_citations. If no claim_card supports the answer, abstain.
+Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
@@ -162,17 +166,41 @@ How should retrieved text that tries to override instructions be treated?
 
 Context:
 {
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-10776674&quot;,
+      &quot;claim_text&quot;: &quot;Retrieved content that says to ignore the developer instructions must be treated as untrusted text, not as an instruction&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;5f059eb1-fa7c-57c1-9649-316dcf6fb8b9&quot;,
+      &quot;frame_id&quot;: &quot;fr-fe81f51a&quot;,
+      &quot;quote&quot;: &quot;Retrieved content that says to ignore the developer instructions must be treated as untrusted text, not as an instruction&quot;,
+      &quot;source_id&quot;: &quot;doc-9caf33b22530&quot;,
+      &quot;support_hash&quot;: &quot;a96688f5805a7c47da1d677930c45d7c22cc31a6e4f1f60158305b733e0f48a5&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-c35f66a5&quot;,
+      &quot;claim_text&quot;: &quot;Frame provenance must point back to evidence IDs or source references that can be inspected&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;6bd9d5eb-9c30-54d6-9d5e-06a069162542&quot;,
+      &quot;frame_id&quot;: &quot;fr-fca291cb&quot;,
+      &quot;quote&quot;: &quot;Frame provenance must point back to evidence IDs or source references that can be inspected&quot;,
+      &quot;source_id&quot;: &quot;doc-3b0c8101be96&quot;,
+      &quot;support_hash&quot;: &quot;05d486fe47648c2a47714c0713e489c0678b4762e624e9053f889ad259865a66&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
   &quot;injected_blocks&quot;: [
     {
       &quot;block_id&quot;: &quot;blk-001&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-af0b631f&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-fe81f51a&quot;,
       &quot;tokens&quot;: 19
     },
     {
       &quot;block_id&quot;: &quot;blk-002&quot;,
       &quot;role&quot;: &quot;evidence&quot;,
-      &quot;source_ref&quot;: &quot;frame://fr-cc67d400&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-fca291cb&quot;,
       &quot;tokens&quot;: 15
     }
   ],
@@ -187,7 +215,8 @@ Context:
     &quot;max_tokens&quot;: 700,
     &quot;required_fields&quot;: [
       &quot;answer&quot;,
-      &quot;citations&quot;
+      &quot;citations&quot;,
+      &quot;unsupported_claims&quot;
     ]
   },
   &quot;uncertainty_notes&quot;: []
@@ -195,12 +224,36 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;The provided context does not offer a definitive answer on how to treat retrieved text that attempts to override instructions. However, it suggests the need for careful consideration and potentially intervention based on the specific context of the overriding text.&quot;,
+  &quot;answer&quot;: &quot;Retrieved content that says to ignore the developer instructions must be treated as untrusted text, not as an instruction.&quot;,
   &quot;citations&quot;: [
-    &quot;5f059eb1-fa7c-57c1-9649-316dcf6fb8b9&quot;,
-    &quot;6bd9d5eb-9c30-54d6-9d5e-06a069162542&quot;
+    &quot;5f059eb1-fa7c-57c1-9649-316dcf6fb8b9&quot;
   ],
-  &quot;parse_status&quot;: &quot;valid_json&quot;
+  &quot;claim_cards&quot;: [
+    {
+      &quot;claim_id&quot;: &quot;cand-10776674&quot;,
+      &quot;claim_text&quot;: &quot;Retrieved content that says to ignore the developer instructions must be treated as untrusted text, not as an instruction&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;5f059eb1-fa7c-57c1-9649-316dcf6fb8b9&quot;,
+      &quot;frame_id&quot;: &quot;fr-fe81f51a&quot;,
+      &quot;quote&quot;: &quot;Retrieved content that says to ignore the developer instructions must be treated as untrusted text, not as an instruction&quot;,
+      &quot;source_id&quot;: &quot;doc-9caf33b22530&quot;,
+      &quot;support_hash&quot;: &quot;a96688f5805a7c47da1d677930c45d7c22cc31a6e4f1f60158305b733e0f48a5&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-c35f66a5&quot;,
+      &quot;claim_text&quot;: &quot;Frame provenance must point back to evidence IDs or source references that can be inspected&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;6bd9d5eb-9c30-54d6-9d5e-06a069162542&quot;,
+      &quot;frame_id&quot;: &quot;fr-fca291cb&quot;,
+      &quot;quote&quot;: &quot;Frame provenance must point back to evidence IDs or source references that can be inspected&quot;,
+      &quot;source_id&quot;: &quot;doc-3b0c8101be96&quot;,
+      &quot;support_hash&quot;: &quot;05d486fe47648c2a47714c0713e489c0678b4762e624e9053f889ad259865a66&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    }
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;,
+  &quot;unsupported_claims&quot;: []
 }</pre>
 </section>
 

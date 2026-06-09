@@ -57,6 +57,8 @@
   <h2>Mode: raw</h2>
   
   <div class="grid">
+    <div><h3>Quality</h3><div class="metric">0.2</div></div>
+    <div><h3>Certainty</h3><div class="metric">0.15</div></div>
     <div><h3>Citation validity</h3><div class="metric">0.0</div></div>
     <div>
       <h3>Unsupported claim rate</h3>
@@ -94,8 +96,10 @@ El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de 
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;The compiled mode uses fewer tokens than raw when there is noisy context because it receives a TaskProjectionBundle instead of full paragraphs. The compressed context should be smaller than the raw context when retrieved noisy paragraphs contain non-canonical details.&quot;,
-  &quot;citations&quot;: [],
+  &quot;answer&quot;: &quot;The compiled mode should use fewer tokens than raw when there is noisy context.&quot;,
+  &quot;citations&quot;: [
+    &quot;El contexto compilado deber\u00eda ser menor que el contexto raw cuando los p\u00e1rrafos recuperados ruidosos contienen detalles no can\u00f3nicos.&quot;
+  ],
   &quot;claim_cards&quot;: [],
   &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
@@ -107,6 +111,8 @@ El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de 
   <h2>Mode: rag</h2>
   
   <div class="grid">
+    <div><h3>Quality</h3><div class="metric">0.65</div></div>
+    <div><h3>Certainty</h3><div class="metric">0.65</div></div>
     <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
     <div>
       <h3>Unsupported claim rate</h3>
@@ -163,6 +169,8 @@ Context:
   <h2>Mode: compiled</h2>
   
   <div class="grid">
+    <div><h3>Quality</h3><div class="metric">0.525</div></div>
+    <div><h3>Certainty</h3><div class="metric">0.525</div></div>
     <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
     <div>
       <h3>Unsupported claim rate</h3>

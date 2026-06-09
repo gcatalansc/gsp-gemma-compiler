@@ -135,6 +135,7 @@ uv run python -m gspgemma ingest examples/eval_corpus_v2 --store sqlite
 uv run python -m gspgemma inspect-corpus --corpus-dir examples/eval_corpus_v2 --store sqlite
 uv run python -m gspgemma trace --query "How does a reviewer connect stored chunks, retrieved evidence, and final model prompts?" --corpus-dir examples/eval_corpus_v2 --store sqlite --provider ollama --model gemma2:2b
 uv run python -m gspgemma benchmark --dataset examples/qa_gold_v2.json --corpus-dir examples/eval_corpus_v2 --store sqlite --provider ollama --model gemma2:2b
+uv run python -m gspgemma benchmark-matrix --dataset examples/qa_gold_v2.json --corpus-dir examples/eval_corpus_v2 --store sqlite --provider ollama --models gemma2:2b,gemma3:4b,gemma4:e2b,gemma4:e4b --thinking-modes off,on --skip-missing-models
 ```
 
 Run the Spanish variant into `reports-es/`:
@@ -217,6 +218,8 @@ Current benchmark behavior with the tiny example corpus:
 - `compiled` claim cards expose the claim text, supporting quote, evidence ID, source ID, and support hash.
 - multi-hop `compiled` claim cards are selected by query coverage and may include a secondary supporting quote.
 - `small_model_efficiency_score`, `supported_claims_per_100_input_tokens`, `noise_filtering_gain`, and `prompt_workload_score` measure whether GSP helps a small model spend less prompt budget on cleanup and more on supported answers.
+- `quality_score`, `certainty_score`, `metrics_by_difficulty`, and `complexity_stress` measure whether answer quality is preserved as questions move from easy to medium and hard.
+- `benchmark-matrix` can compare Gemma 2/3/4 and thinking on/off under `reports/matrix/`.
 - contradiction clusters are counted in `metrics.json`, `comparison.csv`, and `benchmark.md`.
 
 The benchmark metric definitions are documented in `docs/METRICS_PROFILE.md`.
@@ -244,6 +247,7 @@ The top of the Trace Explorer has an explicit audit path:
 - `Prompt Sent To Model`: the exact final prompt preview for the selected mode plus a link to `model_runs.jsonl`.
 - `Claims`: the compiled claim cards and unsupported claims for the selected `compiled` row.
 - `Metrics`: support, compression, workload, direct answer rate, and small-model efficiency for each mode.
+- `Complexity`: filter by category, difficulty, model, and thinking mode in Trace Explorer.
 
 Use the `English` / `Español` selector before inspecting those cards. In Spanish mode,
 the audit path shows `Consulta`, `BD / Datos Almacenados`, and `Prompt Enviado Al

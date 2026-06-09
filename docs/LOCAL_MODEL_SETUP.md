@@ -56,6 +56,17 @@ uv run python -m gspgemma ingest examples/eval_corpus_v2 --store sqlite
 uv run python -m gspgemma benchmark --dataset examples/qa_gold_v2.json --corpus-dir examples/eval_corpus_v2 --store sqlite --provider ollama --model gemma2:2b
 ```
 
+Optional Gemma 4 thinking matrix:
+
+```powershell
+ollama pull gemma4:e2b
+ollama pull gemma4:e4b
+uv run python -m gspgemma benchmark-matrix --dataset examples/qa_gold_v2.json --corpus-dir examples/eval_corpus_v2 --store sqlite --provider ollama --models gemma2:2b,gemma3:4b,gemma4:e2b,gemma4:e4b --thinking-modes off,on --skip-missing-models
+```
+
+Gemma 4 thinking is treated as an experiment variable. It is not used to canonicalize GSP
+frames and does not replace deterministic support/citation validation.
+
 Spanish reports:
 
 ```powershell

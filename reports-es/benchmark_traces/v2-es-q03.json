@@ -1,16 +1,18 @@
 {
-  "generated_at": "2026-06-09T14:48:28Z",
+  "generated_at": "2026-06-09T15:36:54Z",
   "model": "gemma2:2b",
   "provider": "ollama",
   "query": "\u00bfQu\u00e9 tablas SQLite guardan documentos, chunks y texto para retrieval sparse?",
   "question_id": "v2-es-q03",
   "rows": [
     {
+      "abstention_correctness": 1.0,
       "abstention_rate": 0.0,
       "answer": "Las tablas SQLite que guardan documentos, chunks y texto para retrieval sparse son: \n- `documents` para documentos.\n- `chunks` para chunks.\n",
       "answer_quality_per_input_token": 0.0,
       "answer_relevance": 0.909091,
       "category": "direct",
+      "certainty_score": 0.15,
       "citation_id_validity": 0.0,
       "citation_validity": 0.0,
       "citations": [
@@ -19,19 +21,23 @@
       ],
       "claim_cards": [],
       "claim_support_rate": 0.0,
+      "complexity_score": 1.0,
       "context_compression_ratio": 1.0,
       "contradiction_cluster_count": 0,
       "coverage_summary": {},
       "difficulty": "easy",
       "direct_answer_rate": 1.0,
       "eval_count": 68,
+      "expected_claim_coverage": 0.666667,
+      "expected_claim_support_rate": 0.0,
       "expected_claims": [
         "Los documentos se guardan en la tabla documents.",
         "Los chunks se guardan en la tabla chunks.",
         "La tabla virtual chunks_fts guarda el texto usado por FTS."
       ],
+      "extra_claim_rate": 0.5,
       "input_token_count": 78,
-      "latency_ms": 3953.888,
+      "latency_ms": 3881.71,
       "mode": "raw",
       "model": "gemma2:2b",
       "noise_filtering_gain": 0.0,
@@ -40,6 +46,7 @@
       "prompt_eval_count": 185,
       "prompt_workload_score": 1.53,
       "provider": "ollama",
+      "quality_score": 0.225,
       "query": "\u00bfQu\u00e9 tablas SQLite guardan documentos, chunks y texto para retrieval sparse?",
       "question_id": "v2-es-q03",
       "raw_provider_response": {
@@ -296,17 +303,17 @@
           108,
           235270
         ],
-        "created_at": "2026-06-09T14:43:20.1063983Z",
+        "created_at": "2026-06-09T15:31:48.501682Z",
         "done": true,
         "done_reason": "stop",
         "eval_count": 68,
-        "eval_duration": 929888000,
-        "load_duration": 645779600,
+        "eval_duration": 911549000,
+        "load_duration": 595320500,
         "model": "gemma2:2b",
         "prompt_eval_count": 185,
-        "prompt_eval_duration": 277279000,
+        "prompt_eval_duration": 266873000,
         "response": "{\n \"answer\": \"Las tablas SQLite que guardan documentos, chunks y texto para retrieval sparse son: \\n- `documents` para documentos.\\n- `chunks` para chunks.\\n\",\n \"citations\": [\n  \"documents\",\n  \"chunks\"\n ],\n \"unsupported_claims\": []\n}",
-        "total_duration": 1935750100
+        "total_duration": 1855102500
       },
       "relevant_sources": [
         "04_retrieval_sqlite_fts.md"
@@ -314,16 +321,25 @@
       "semantic_support_similarity": 0.0,
       "small_model_efficiency_score": 0.31175,
       "supported_claims_per_100_input_tokens": 0.0,
+      "thinking": "",
+      "thinking_enabled": false,
+      "thinking_enabled_rate": 0.0,
+      "thinking_latency_ms": 0.0,
+      "thinking_overhead_ratio": 0.0,
+      "thinking_quality_gain": 0.0,
+      "thinking_tokens_estimate": 0.0,
       "unsupported_claim_rate": 1.0,
       "unsupported_claims": [],
       "valid_json_rate": 1.0
     },
     {
+      "abstention_correctness": 1.0,
       "abstention_rate": 0.0,
       "answer": "Las tablas SQLite que guardan documentos, chunks y texto para retrieval sparse son: \n* `documents` para documentos\n* `chunks` para chunks",
       "answer_quality_per_input_token": 0.0,
       "answer_relevance": 0.909091,
       "category": "direct",
+      "certainty_score": 0.65,
       "citation_id_validity": 1.0,
       "citation_validity": 1.0,
       "citations": [
@@ -335,19 +351,23 @@
       ],
       "claim_cards": [],
       "claim_support_rate": 0.0,
+      "complexity_score": 1.0,
       "context_compression_ratio": 1.0,
       "contradiction_cluster_count": 0,
       "coverage_summary": {},
       "difficulty": "easy",
       "direct_answer_rate": 1.0,
       "eval_count": 243,
+      "expected_claim_coverage": 0.666667,
+      "expected_claim_support_rate": 1.0,
       "expected_claims": [
         "Los documentos se guardan en la tabla documents.",
         "Los chunks se guardan en la tabla chunks.",
         "La tabla virtual chunks_fts guarda el texto usado por FTS."
       ],
+      "extra_claim_rate": 1.0,
       "input_token_count": 78,
-      "latency_ms": 6279.624,
+      "latency_ms": 6038.483,
       "mode": "rag",
       "model": "gemma2:2b",
       "noise_filtering_gain": 0.0,
@@ -356,6 +376,7 @@
       "prompt_eval_count": 357,
       "prompt_workload_score": 1.28,
       "provider": "ollama",
+      "quality_score": 0.6,
       "query": "\u00bfQu\u00e9 tablas SQLite guardan documentos, chunks y texto para retrieval sparse?",
       "question_id": "v2-es-q03",
       "raw_provider_response": {
@@ -959,17 +980,17 @@
           108,
           235270
         ],
-        "created_at": "2026-06-09T14:43:26.4128111Z",
+        "created_at": "2026-06-09T15:31:54.5631756Z",
         "done": true,
         "done_reason": "stop",
         "eval_count": 243,
-        "eval_duration": 3200141000,
-        "load_duration": 646891500,
+        "eval_duration": 3049239000,
+        "load_duration": 602581800,
         "model": "gemma2:2b",
         "prompt_eval_count": 357,
-        "prompt_eval_duration": 348932000,
+        "prompt_eval_duration": 348455000,
         "response": "{\n \"answer\": \"Las tablas SQLite que guardan documentos, chunks y texto para retrieval sparse son: \\n* `documents` para documentos\\n* `chunks` para chunks\",\n \"citations\": [\n  \"ea4e4ee5-9f8a-5e43-bf2b-8dd9106c60a3\", \n  \"2aeafb95-b31d-57b7-9c1e-99e40ec3c45f\", \n  \"e4f3168d-caf4-5b01-b218-c91449dd3136\", \n  \"bd774215-31b7-5698-8d45-5ba111eee542\", \n  \"58cf2070-b451-5044-9640-678dacbb8c2a\" \n ],\n \"unsupported_claims\": []\n}",
-        "total_duration": 4224925000
+        "total_duration": 4021798300
       },
       "relevant_sources": [
         "04_retrieval_sqlite_fts.md"
@@ -977,16 +998,25 @@
       "semantic_support_similarity": 0.0,
       "small_model_efficiency_score": 0.318,
       "supported_claims_per_100_input_tokens": 0.0,
+      "thinking": "",
+      "thinking_enabled": false,
+      "thinking_enabled_rate": 0.0,
+      "thinking_latency_ms": 0.0,
+      "thinking_overhead_ratio": 0.0,
+      "thinking_quality_gain": 0.0,
+      "thinking_tokens_estimate": 0.0,
       "unsupported_claim_rate": 1.0,
       "unsupported_claims": [],
       "valid_json_rate": 1.0
     },
     {
+      "abstention_correctness": 1.0,
       "abstention_rate": 0.0,
       "answer": "Las tablas SQLite guardan documentos en una tabla `documents` y chunks en una tabla `chunks`. ",
       "answer_quality_per_input_token": 1.428571,
       "answer_relevance": 0.545455,
       "category": "direct",
+      "certainty_score": 0.916667,
       "citation_id_validity": 1.0,
       "citation_validity": 1.0,
       "citations": [
@@ -1026,6 +1056,7 @@
         }
       ],
       "claim_support_rate": 1.0,
+      "complexity_score": 1.0,
       "context_compression_ratio": 1.114286,
       "contradiction_cluster_count": 0,
       "coverage_summary": {
@@ -1057,13 +1088,16 @@
       "difficulty": "easy",
       "direct_answer_rate": 1.0,
       "eval_count": 84,
+      "expected_claim_coverage": 0.666667,
+      "expected_claim_support_rate": 0.666667,
       "expected_claims": [
         "Los documentos se guardan en la tabla documents.",
         "Los chunks se guardan en la tabla chunks.",
         "La tabla virtual chunks_fts guarda el texto usado por FTS."
       ],
+      "extra_claim_rate": 0.0,
       "input_token_count": 70,
-      "latency_ms": 4366.479,
+      "latency_ms": 4380.908,
       "mode": "compiled",
       "model": "gemma2:2b",
       "noise_filtering_gain": 0.102564,
@@ -1072,6 +1106,7 @@
       "prompt_eval_count": 1009,
       "prompt_workload_score": 0.75,
       "provider": "ollama",
+      "quality_score": 0.916667,
       "query": "\u00bfQu\u00e9 tablas SQLite guardan documentos, chunks y texto para retrieval sparse?",
       "question_id": "v2-es-q03",
       "raw_provider_response": {
@@ -2168,17 +2203,17 @@
           108,
           235270
         ],
-        "created_at": "2026-06-09T14:43:30.8061107Z",
+        "created_at": "2026-06-09T15:31:58.970348Z",
         "done": true,
         "done_reason": "stop",
         "eval_count": 84,
-        "eval_duration": 1138353000,
-        "load_duration": 638897100,
+        "eval_duration": 1087291000,
+        "load_duration": 702247300,
         "model": "gemma2:2b",
         "prompt_eval_count": 1009,
-        "prompt_eval_duration": 521967999,
+        "prompt_eval_duration": 527193000,
         "response": "{\n  \"answer\": \"Las tablas SQLite guardan documentos en una tabla `documents` y chunks en una tabla `chunks`. \",\n  \"citations\": [\n    \"ea4e4ee5-9f8a-5e43-bf2b-8dd9106c60a3\"\n  ],\n  \"unsupported_claims\": []\n}",
-        "total_duration": 2340736000
+        "total_duration": 2364365100
       },
       "relevant_sources": [
         "04_retrieval_sqlite_fts.md"
@@ -2186,6 +2221,13 @@
       "semantic_support_similarity": 0.0,
       "small_model_efficiency_score": 0.786964,
       "supported_claims_per_100_input_tokens": 1.428571,
+      "thinking": "",
+      "thinking_enabled": false,
+      "thinking_enabled_rate": 0.0,
+      "thinking_latency_ms": 0.0,
+      "thinking_overhead_ratio": 0.0,
+      "thinking_quality_gain": 0.0,
+      "thinking_tokens_estimate": 0.0,
       "unsupported_claim_rate": 0.0,
       "unsupported_claims": [],
       "valid_json_rate": 1.0

@@ -360,7 +360,7 @@
             ]
           },
           "resolution_status": "local_only",
-          "timestamp": "2026-06-09T14:35:39Z",
+          "timestamp": "2026-06-09T15:24:53Z",
           "type_id": "local_entity"
         },
         {
@@ -388,7 +388,7 @@
             ]
           },
           "resolution_status": "local_only",
-          "timestamp": "2026-06-09T14:35:39Z",
+          "timestamp": "2026-06-09T15:24:53Z",
           "type_id": "requirement_target"
         },
         {
@@ -416,7 +416,7 @@
             ]
           },
           "resolution_status": "local_only",
-          "timestamp": "2026-06-09T14:35:39Z",
+          "timestamp": "2026-06-09T15:24:53Z",
           "type_id": "local_entity"
         },
         {
@@ -444,7 +444,7 @@
             ]
           },
           "resolution_status": "local_only",
-          "timestamp": "2026-06-09T14:35:39Z",
+          "timestamp": "2026-06-09T15:24:53Z",
           "type_id": "requirement_target"
         },
         {
@@ -472,7 +472,7 @@
             ]
           },
           "resolution_status": "local_only",
-          "timestamp": "2026-06-09T14:35:39Z",
+          "timestamp": "2026-06-09T15:24:53Z",
           "type_id": "local_entity"
         },
         {
@@ -500,7 +500,7 @@
             ]
           },
           "resolution_status": "local_only",
-          "timestamp": "2026-06-09T14:35:39Z",
+          "timestamp": "2026-06-09T15:24:53Z",
           "type_id": "requirement_target"
         },
         {
@@ -528,7 +528,7 @@
             ]
           },
           "resolution_status": "local_only",
-          "timestamp": "2026-06-09T14:35:39Z",
+          "timestamp": "2026-06-09T15:24:53Z",
           "type_id": "local_entity"
         },
         {
@@ -556,7 +556,7 @@
             ]
           },
           "resolution_status": "local_only",
-          "timestamp": "2026-06-09T14:35:39Z",
+          "timestamp": "2026-06-09T15:24:53Z",
           "type_id": "requirement_target"
         },
         {
@@ -584,7 +584,7 @@
             ]
           },
           "resolution_status": "local_only",
-          "timestamp": "2026-06-09T14:35:39Z",
+          "timestamp": "2026-06-09T15:24:53Z",
           "type_id": "local_entity"
         },
         {
@@ -612,7 +612,7 @@
             ]
           },
           "resolution_status": "local_only",
-          "timestamp": "2026-06-09T14:35:39Z",
+          "timestamp": "2026-06-09T15:24:53Z",
           "type_id": "requirement_target"
         }
       ],
@@ -661,7 +661,7 @@
             "surface_text": "The UI must expose retrieved evidence and stored corpus chunks"
           },
           "temporal": {
-            "asserted_at": "2026-06-09T14:35:39Z"
+            "asserted_at": "2026-06-09T15:24:53Z"
           },
           "validation_state": {
             "contradiction_status": "none",
@@ -714,7 +714,7 @@
             "surface_text": "The Trace Explorer must show retrieved evidence separately from stored corpus chunks"
           },
           "temporal": {
-            "asserted_at": "2026-06-09T14:35:39Z"
+            "asserted_at": "2026-06-09T15:24:53Z"
           },
           "validation_state": {
             "contradiction_status": "none",
@@ -767,7 +767,7 @@
             "surface_text": "Legacy notes mention a manual reviewer as the final authority for contradictions, but that process is deprecated"
           },
           "temporal": {
-            "asserted_at": "2026-06-09T14:35:39Z"
+            "asserted_at": "2026-06-09T15:24:53Z"
           },
           "validation_state": {
             "contradiction_status": "none",
@@ -820,7 +820,7 @@
             "surface_text": "The SQLite database stores documents in a `documents` table and chunks in a `chunks` table"
           },
           "temporal": {
-            "asserted_at": "2026-06-09T14:35:39Z"
+            "asserted_at": "2026-06-09T15:24:53Z"
           },
           "validation_state": {
             "contradiction_status": "none",
@@ -873,7 +873,7 @@
             "surface_text": "The corpus does not validate production support for LM Studio"
           },
           "temporal": {
-            "asserted_at": "2026-06-09T14:35:39Z"
+            "asserted_at": "2026-06-09T15:24:53Z"
           },
           "validation_state": {
             "contradiction_status": "none",
@@ -1052,10 +1052,10 @@
       "relations": [],
       "request_id": "7c6d39fb-9847-5087-9435-9b6ca32401bb",
       "schema_version": "gsp-core",
-      "timestamp": "2026-06-09T14:35:39Z",
+      "timestamp": "2026-06-09T15:24:53Z",
       "uncertainty_map": {
         "compilation_bundle_ref": "bundle://compilation/7c6d39fb-9847-5087-9435-9b6ca32401bb",
-        "generated_at": "2026-06-09T14:35:39Z",
+        "generated_at": "2026-06-09T15:24:53Z",
         "items": [],
         "request_id": "7c6d39fb-9847-5087-9435-9b6ca32401bb",
         "summary": {
@@ -1430,7 +1430,7 @@
     },
     "uncertainty_map": {
       "compilation_bundle_ref": "bundle://compilation/7c6d39fb-9847-5087-9435-9b6ca32401bb",
-      "generated_at": "2026-06-09T14:35:39Z",
+      "generated_at": "2026-06-09T15:24:53Z",
       "items": [],
       "request_id": "7c6d39fb-9847-5087-9435-9b6ca32401bb",
       "summary": {
@@ -1441,7 +1441,7 @@
     "validation_report": {
       "compilation_bundle_ref": "bundle://compilation/7c6d39fb-9847-5087-9435-9b6ca32401bb",
       "contradiction_clusters": [],
-      "generated_at": "2026-06-09T14:35:39Z",
+      "generated_at": "2026-06-09T15:24:53Z",
       "inferred_facts": [],
       "notes": [
         "deterministic MVP validator"
@@ -1604,12 +1604,12 @@
       }
     ]
   },
-  "generated_at": "2026-06-09T14:35:58Z",
+  "generated_at": "2026-06-09T15:25:15Z",
   "mode_traces": [
     {
       "answer": {
         "citations": [],
-        "latency_ms": 9504.212,
+        "latency_ms": 12489.344,
         "model": "gemma2:2b",
         "parse_status": "valid_json",
         "provider": "ollama",
@@ -1815,19 +1815,22 @@
             59815,
             235265,
             139,
-            235280,
+            10811,
+            25263,
+            8467,
+            5512,
+            476,
             9804,
             40987,
-            2185,
-            729,
-            10067,
-            1671,
-            577,
-            18482,
+            685,
+            573,
+            2048,
+            10156,
+            604,
             101114,
             235269,
-            901,
             736,
+            2185,
             603,
             92884,
             19515,
@@ -1847,19 +1850,23 @@
             108,
             235270
           ],
-          "created_at": "2026-06-09T14:35:49.1024753Z",
+          "created_at": "2026-06-09T15:25:05.7884941Z",
           "done": true,
           "done_reason": "stop",
-          "eval_count": 77,
-          "eval_duration": 975027000,
-          "load_duration": 6282462700,
+          "eval_count": 80,
+          "eval_duration": 1016390000,
+          "load_duration": 8159061700,
           "model": "gemma2:2b",
           "prompt_eval_count": 156,
-          "prompt_eval_duration": 170296000,
-          "response": "{\n \"answer\": \"Reviewers connect stored chunks, retrieved evidence, and final model prompts through the UI, which exposes both retrieved evidence and stored corpus chunks. The Trace Explorer displays retrieved evidence separately from stored corpus chunks.  A manual reviewer process was previously used to resolve contradictions, but this is deprecated.\",\n \"citations\": [], \n \"unsupported_claims\": []\n}",
-          "total_duration": 7449798200
+          "prompt_eval_duration": 133761000,
+          "response": "{\n \"answer\": \"Reviewers connect stored chunks, retrieved evidence, and final model prompts through the UI, which exposes both retrieved evidence and stored corpus chunks. The Trace Explorer displays retrieved evidence separately from stored corpus chunks.  While legacy notes mention a manual reviewer as the final authority for contradictions, this process is deprecated.\",\n \"citations\": [], \n \"unsupported_claims\": []\n}",
+          "total_duration": 10451993600
         },
-        "text": "Reviewers connect stored chunks, retrieved evidence, and final model prompts through the UI, which exposes both retrieved evidence and stored corpus chunks. The Trace Explorer displays retrieved evidence separately from stored corpus chunks.  A manual reviewer process was previously used to resolve contradictions, but this is deprecated.",
+        "text": "Reviewers connect stored chunks, retrieved evidence, and final model prompts through the UI, which exposes both retrieved evidence and stored corpus chunks. The Trace Explorer displays retrieved evidence separately from stored corpus chunks.  While legacy notes mention a manual reviewer as the final authority for contradictions, this process is deprecated.",
+        "thinking": "",
+        "thinking_enabled": false,
+        "thinking_latency_ms": 0.0,
+        "thinking_tokens_estimate": 0,
         "unsupported_claims": []
       },
       "input_context": {
@@ -1867,22 +1874,33 @@
         "kind": "raw_retrieved_text"
       },
       "metrics": {
+        "abstention_correctness": 1.0,
         "abstention_rate": 0.0,
         "answer_quality_per_input_token": 0.0,
         "answer_relevance": 0.846154,
+        "certainty_score": 0.15,
         "citation_id_validity": 0.0,
         "citation_validity": 0.0,
         "claim_support_rate": 0.0,
+        "complexity_score": 0.0,
         "context_compression_ratio": 1.0,
         "contradiction_cluster_count": 0,
         "direct_answer_rate": 1.0,
+        "expected_claim_coverage": 0.0,
+        "expected_claim_support_rate": 0.0,
+        "extra_claim_rate": 1.0,
         "input_token_count": 64,
-        "latency_ms": 9504.212,
+        "latency_ms": 12489.344,
         "noise_filtering_gain": 0.0,
         "prompt_workload_score": 1.39,
+        "quality_score": 0.2,
         "semantic_support_similarity": 0.0,
         "small_model_efficiency_score": 0.31525,
         "supported_claims_per_100_input_tokens": 0.0,
+        "thinking_enabled_rate": 0.0,
+        "thinking_overhead_ratio": 0.0,
+        "thinking_quality_gain": 0.0,
+        "thinking_tokens_estimate": 0.0,
         "unsupported_claim_rate": 1.0,
         "valid_json_rate": 1.0
       },
@@ -1892,7 +1910,7 @@
     {
       "answer": {
         "citations": [],
-        "latency_ms": 3674.106,
+        "latency_ms": 3563.419,
         "model": "gemma2:2b",
         "parse_status": "valid_json",
         "provider": "ollama",
@@ -2262,7 +2280,6 @@
             163806,
             1192,
             10492,
-            235248,
             108,
             664,
             204497,
@@ -2273,19 +2290,23 @@
             108,
             235270
           ],
-          "created_at": "2026-06-09T14:35:52.8020466Z",
+          "created_at": "2026-06-09T15:25:09.3769895Z",
           "done": true,
           "done_reason": "stop",
-          "eval_count": 45,
-          "eval_duration": 620977000,
-          "load_duration": 641939100,
+          "eval_count": 44,
+          "eval_duration": 603185000,
+          "load_duration": 616842300,
           "model": "gemma2:2b",
           "prompt_eval_count": 331,
-          "prompt_eval_duration": 346279000,
-          "response": "{\n \"answer\": \"The process of connecting stored chunks, retrieved evidence, and final model prompts is not explicitly described in the provided context.\",\n \"citations\": [], \n \"unsupported_claims\": []\n}",
-          "total_duration": 1635412500
+          "prompt_eval_duration": 160865000,
+          "response": "{\n \"answer\": \"The process of connecting stored chunks, retrieved evidence, and final model prompts is not explicitly described in the provided context.\",\n \"citations\": [],\n \"unsupported_claims\": []\n}",
+          "total_duration": 1527652400
         },
         "text": "The process of connecting stored chunks, retrieved evidence, and final model prompts is not explicitly described in the provided context.",
+        "thinking": "",
+        "thinking_enabled": false,
+        "thinking_latency_ms": 0.0,
+        "thinking_tokens_estimate": 0,
         "unsupported_claims": []
       },
       "input_context": {
@@ -2293,22 +2314,33 @@
         "kind": "retrieved_context_with_ids"
       },
       "metrics": {
+        "abstention_correctness": 1.0,
         "abstention_rate": 0.0,
         "answer_quality_per_input_token": 0.0,
         "answer_relevance": 0.615385,
+        "certainty_score": 0.15,
         "citation_id_validity": 0.0,
         "citation_validity": 0.0,
         "claim_support_rate": 0.0,
+        "complexity_score": 0.0,
         "context_compression_ratio": 1.0,
         "contradiction_cluster_count": 0,
         "direct_answer_rate": 1.0,
+        "expected_claim_coverage": 0.0,
+        "expected_claim_support_rate": 0.0,
+        "extra_claim_rate": 1.0,
         "input_token_count": 64,
-        "latency_ms": 3674.106,
+        "latency_ms": 3563.419,
         "noise_filtering_gain": 0.0,
         "prompt_workload_score": 1.14,
+        "quality_score": 0.2,
         "semantic_support_similarity": 0.0,
         "small_model_efficiency_score": 0.3215,
         "supported_claims_per_100_input_tokens": 0.0,
+        "thinking_enabled_rate": 0.0,
+        "thinking_overhead_ratio": 0.0,
+        "thinking_quality_gain": 0.0,
+        "thinking_tokens_estimate": 0.0,
         "unsupported_claim_rate": 1.0,
         "valid_json_rate": 1.0
       },
@@ -2320,7 +2352,7 @@
         "citations": [
           "1c7eaa79-85e4-5810-82fe-919c46fb1f44"
         ],
-        "latency_ms": 5189.673,
+        "latency_ms": 5946.441,
         "model": "gemma2:2b",
         "parse_status": "valid_json",
         "provider": "ollama",
@@ -4176,19 +4208,12 @@
             674,
             83537,
             1281,
-            736,
-            2113,
+            573,
+            13566,
             577,
             9616,
-            14608,
-            59815,
-            675,
-            60078,
-            5820,
-            604,
-            2048,
-            2091,
-            73815,
+            1450,
+            6635,
             19515,
             108,
             139,
@@ -4271,19 +4296,23 @@
             108,
             235270
           ],
-          "created_at": "2026-06-09T14:35:58.0128957Z",
+          "created_at": "2026-06-09T15:25:15.3491699Z",
           "done": true,
           "done_reason": "stop",
-          "eval_count": 136,
-          "eval_duration": 1771547000,
-          "load_duration": 621181500,
+          "eval_count": 129,
+          "eval_duration": 1708295000,
+          "load_duration": 643775400,
           "model": "gemma2:2b",
           "prompt_eval_count": 1810,
-          "prompt_eval_duration": 704883000,
-          "response": "{\n  \"answer\": \"The UI must expose retrieved evidence and stored corpus chunks. The process of connecting these elements is not explicitly described in the provided context, but it's implied that reviewers use this information to connect stored chunks with retrieved evidence for final model prompts.\",\n  \"citations\": [\n    \"1c7eaa79-85e4-5810-82fe-919c46fb1f44\"\n  ],\n  \"unsupported_claims\": [\n    \"Legacy notes mention a manual reviewer as the final authority for contradictions, but that process is deprecated.\"\n  ]\n}",
-          "total_duration": 3142280200
+          "prompt_eval_duration": 574625000,
+          "response": "{\n  \"answer\": \"The UI must expose retrieved evidence and stored corpus chunks. The process of connecting these elements is not explicitly described in the provided context, but it's implied that reviewers use the UI to connect these elements.\",\n  \"citations\": [\n    \"1c7eaa79-85e4-5810-82fe-919c46fb1f44\"\n  ],\n  \"unsupported_claims\": [\n    \"Legacy notes mention a manual reviewer as the final authority for contradictions, but that process is deprecated.\"\n  ]\n}",
+          "total_duration": 3924298700
         },
-        "text": "The UI must expose retrieved evidence and stored corpus chunks. The process of connecting these elements is not explicitly described in the provided context, but it's implied that reviewers use this information to connect stored chunks with retrieved evidence for final model prompts.",
+        "text": "The UI must expose retrieved evidence and stored corpus chunks. The process of connecting these elements is not explicitly described in the provided context, but it's implied that reviewers use the UI to connect these elements.",
+        "thinking": "",
+        "thinking_enabled": false,
+        "thinking_latency_ms": 0.0,
+        "thinking_tokens_estimate": 0,
         "unsupported_claims": [
           "Legacy notes mention a manual reviewer as the final authority for contradictions, but that process is deprecated."
         ]
@@ -4398,22 +4427,33 @@
         "kind": "task_projection_bundle"
       },
       "metrics": {
+        "abstention_correctness": 1.0,
         "abstention_rate": 0.0,
         "answer_quality_per_input_token": 0.454545,
-        "answer_relevance": 0.692308,
+        "answer_relevance": 0.461538,
+        "certainty_score": 0.575,
         "citation_id_validity": 1.0,
         "citation_validity": 1.0,
         "claim_support_rate": 0.5,
+        "complexity_score": 0.0,
         "context_compression_ratio": 0.581818,
         "contradiction_cluster_count": 0,
         "direct_answer_rate": 1.0,
+        "expected_claim_coverage": 0.0,
+        "expected_claim_support_rate": 0.0,
+        "extra_claim_rate": 1.0,
         "input_token_count": 110,
-        "latency_ms": 5189.673,
+        "latency_ms": 5946.441,
         "noise_filtering_gain": -0.359375,
         "prompt_workload_score": 1.15,
+        "quality_score": 0.525,
         "semantic_support_similarity": 0.0,
         "small_model_efficiency_score": 0.525341,
         "supported_claims_per_100_input_tokens": 0.909091,
+        "thinking_enabled_rate": 0.0,
+        "thinking_overhead_ratio": 0.0,
+        "thinking_quality_gain": 0.0,
+        "thinking_tokens_estimate": 0.0,
         "unsupported_claim_rate": 0.5,
         "valid_json_rate": 1.0
       },
@@ -4614,5 +4654,6 @@
     "top_k": 5
   },
   "status": "pass",
-  "store": "sqlite"
+  "store": "sqlite",
+  "think": "off"
 }

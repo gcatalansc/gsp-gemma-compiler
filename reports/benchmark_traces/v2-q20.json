@@ -1,16 +1,18 @@
 {
-  "generated_at": "2026-06-09T14:41:51Z",
+  "generated_at": "2026-06-09T15:31:04Z",
   "model": "gemma2:2b",
   "provider": "ollama",
   "query": "After the May incident, what must be checked before publication?",
   "question_id": "v2-q20",
   "rows": [
     {
+      "abstention_correctness": 1.0,
       "abstention_rate": 0.0,
       "answer": "Before publication, the following must be checked: provider, model, row count, and dataset path.",
       "answer_quality_per_input_token": 0.0,
       "answer_relevance": 0.6,
       "category": "version_conflict",
+      "certainty_score": 0.15,
       "citation_id_validity": 0.0,
       "citation_validity": 0.0,
       "citations": [
@@ -18,18 +20,22 @@
       ],
       "claim_cards": [],
       "claim_support_rate": 0.0,
+      "complexity_score": 2.0,
       "context_compression_ratio": 1.0,
       "contradiction_cluster_count": 0,
       "coverage_summary": {},
       "difficulty": "medium",
       "direct_answer_rate": 1.0,
       "eval_count": 65,
+      "expected_claim_coverage": 0.5,
+      "expected_claim_support_rate": 0.0,
       "expected_claims": [
         "The release checklist now requires checking provider, model, row count, and dataset path before publication.",
         "The correction required regenerating reports with provider ollama and rows=24."
       ],
+      "extra_claim_rate": 0.0,
       "input_token_count": 74,
-      "latency_ms": 3886.174,
+      "latency_ms": 3781.824,
       "mode": "raw",
       "model": "gemma2:2b",
       "noise_filtering_gain": 0.0,
@@ -38,6 +44,7 @@
       "prompt_eval_count": 175,
       "prompt_workload_score": 1.49,
       "provider": "ollama",
+      "quality_score": 0.25,
       "query": "After the May incident, what must be checked before publication?",
       "question_id": "v2-q20",
       "raw_provider_response": {
@@ -281,17 +288,17 @@
           108,
           235270
         ],
-        "created_at": "2026-06-09T14:40:44.7270375Z",
+        "created_at": "2026-06-09T15:29:58.5695851Z",
         "done": true,
         "done_reason": "stop",
         "eval_count": 65,
-        "eval_duration": 822586000,
-        "load_duration": 568056700,
+        "eval_duration": 797662000,
+        "load_duration": 557029000,
         "model": "gemma2:2b",
         "prompt_eval_count": 175,
-        "prompt_eval_duration": 319354000,
+        "prompt_eval_duration": 291426000,
         "response": "{\n \"answer\": \"Before publication, the following must be checked: provider, model, row count, and dataset path.\",\n \"citations\": [\n  \"The release checklist now requires checking provider, model, row count, and dataset path before publication.\"\n ],\n \"unsupported_claims\": []\n}",
-        "total_duration": 1837532900
+        "total_duration": 1764256700
       },
       "relevant_sources": [
         "14_incident_report_may.md"
@@ -299,16 +306,25 @@
       "semantic_support_similarity": 0.0,
       "small_model_efficiency_score": 0.31275,
       "supported_claims_per_100_input_tokens": 0.0,
+      "thinking": "",
+      "thinking_enabled": false,
+      "thinking_enabled_rate": 0.0,
+      "thinking_latency_ms": 0.0,
+      "thinking_overhead_ratio": 0.0,
+      "thinking_quality_gain": 0.0,
+      "thinking_tokens_estimate": 0.0,
       "unsupported_claim_rate": 1.0,
       "unsupported_claims": [],
       "valid_json_rate": 1.0
     },
     {
+      "abstention_correctness": 1.0,
       "abstention_rate": 0.0,
       "answer": "Before publication, the release checklist requires checking provider, model, row count, and dataset path.",
       "answer_quality_per_input_token": 1.351351,
       "answer_relevance": 0.3,
       "category": "version_conflict",
+      "certainty_score": 0.875,
       "citation_id_validity": 1.0,
       "citation_validity": 1.0,
       "citations": [
@@ -319,18 +335,22 @@
       ],
       "claim_cards": [],
       "claim_support_rate": 1.0,
+      "complexity_score": 2.0,
       "context_compression_ratio": 1.0,
       "contradiction_cluster_count": 0,
       "coverage_summary": {},
       "difficulty": "medium",
       "direct_answer_rate": 1.0,
       "eval_count": 186,
+      "expected_claim_coverage": 0.5,
+      "expected_claim_support_rate": 0.5,
       "expected_claims": [
         "The release checklist now requires checking provider, model, row count, and dataset path before publication.",
         "The correction required regenerating reports with provider ollama and rows=24."
       ],
+      "extra_claim_rate": 0.0,
       "input_token_count": 74,
-      "latency_ms": 5332.008,
+      "latency_ms": 5354.216,
       "mode": "rag",
       "model": "gemma2:2b",
       "noise_filtering_gain": 0.0,
@@ -339,6 +359,7 @@
       "prompt_eval_count": 347,
       "prompt_workload_score": 1.24,
       "provider": "ollama",
+      "quality_score": 0.875,
       "query": "After the May incident, what must be checked before publication?",
       "question_id": "v2-q20",
       "raw_provider_response": {
@@ -875,17 +896,17 @@
           108,
           235270
         ],
-        "created_at": "2026-06-09T14:40:50.0834677Z",
+        "created_at": "2026-06-09T15:30:03.9460649Z",
         "done": true,
         "done_reason": "stop",
         "eval_count": 186,
-        "eval_duration": 2354228000,
-        "load_duration": 573709900,
+        "eval_duration": 2352510000,
+        "load_duration": 607885800,
         "model": "gemma2:2b",
         "prompt_eval_count": 347,
-        "prompt_eval_duration": 354071000,
+        "prompt_eval_duration": 349021000,
         "response": "{\n \"answer\": \"Before publication, the release checklist requires checking provider, model, row count, and dataset path.\",\n \"citations\": [\n  \"ad73da07-ee97-51d2-b118-db4ef3c70bd6\",\n  \"41b7f23e-47c5-5ab1-9af9-d5c89c63ac8b\",\n  \"ced65fd3-4008-598e-a9ea-e4b5d4c6ec01\",\n  \"9f24647b-a092-5685-8b6a-cf56ec3c644a\"\n ],\n \"unsupported_claims\": []\n}",
-        "total_duration": 3301893900
+        "total_duration": 3327901100
       },
       "relevant_sources": [
         "14_incident_report_may.md"
@@ -893,16 +914,25 @@
       "semantic_support_similarity": 0.0,
       "small_model_efficiency_score": 0.769,
       "supported_claims_per_100_input_tokens": 1.351351,
+      "thinking": "",
+      "thinking_enabled": false,
+      "thinking_enabled_rate": 0.0,
+      "thinking_latency_ms": 0.0,
+      "thinking_overhead_ratio": 0.0,
+      "thinking_quality_gain": 0.0,
+      "thinking_tokens_estimate": 0.0,
       "unsupported_claim_rate": 0.0,
       "unsupported_claims": [],
       "valid_json_rate": 1.0
     },
     {
+      "abstention_correctness": 1.0,
       "abstention_rate": 0.0,
       "answer": "Before publication, the release checklist requires checking provider, model, row count, and dataset path.",
       "answer_quality_per_input_token": 0.877193,
       "answer_relevance": 0.3,
       "category": "version_conflict",
+      "certainty_score": 0.875,
       "citation_id_validity": 1.0,
       "citation_validity": 1.0,
       "citations": [
@@ -970,6 +1000,7 @@
         }
       ],
       "claim_support_rate": 1.0,
+      "complexity_score": 2.0,
       "context_compression_ratio": 0.649123,
       "contradiction_cluster_count": 0,
       "coverage_summary": {
@@ -999,12 +1030,15 @@
       "difficulty": "medium",
       "direct_answer_rate": 1.0,
       "eval_count": 152,
+      "expected_claim_coverage": 0.5,
+      "expected_claim_support_rate": 0.5,
       "expected_claims": [
         "The release checklist now requires checking provider, model, row count, and dataset path before publication.",
         "The correction required regenerating reports with provider ollama and rows=24."
       ],
+      "extra_claim_rate": 0.0,
       "input_token_count": 114,
-      "latency_ms": 5331.527,
+      "latency_ms": 5267.799,
       "mode": "compiled",
       "model": "gemma2:2b",
       "noise_filtering_gain": -0.540541,
@@ -1013,6 +1047,7 @@
       "prompt_eval_count": 1643,
       "prompt_workload_score": 1.19,
       "provider": "ollama",
+      "quality_score": 0.875,
       "query": "After the May incident, what must be checked before publication?",
       "question_id": "v2-q20",
       "raw_provider_response": {
@@ -2811,17 +2846,17 @@
           108,
           235270
         ],
-        "created_at": "2026-06-09T14:40:55.4376471Z",
+        "created_at": "2026-06-09T15:30:09.234768Z",
         "done": true,
         "done_reason": "stop",
         "eval_count": 152,
-        "eval_duration": 1971425000,
-        "load_duration": 554294900,
+        "eval_duration": 1945347000,
+        "load_duration": 542433300,
         "model": "gemma2:2b",
         "prompt_eval_count": 1643,
-        "prompt_eval_duration": 704695000,
+        "prompt_eval_duration": 696861000,
         "response": "{\n  \"answer\": \"Before publication, the release checklist requires checking provider, model, row count, and dataset path.\",\n  \"citations\": [\n    \"41b7f23e-47c5-5ab1-9af9-d5c89c63ac8b\",\n    \"ad73da07-ee97-51d2-b118-db4ef3c70bd6\",\n    \"ced65fd3-4008-598e-a9ea-e4b5d4c6ec01\"\n  ],\n  \"unsupported_claims\": []\n}",
-        "total_duration": 3291851100
+        "total_duration": 3240788700
       },
       "relevant_sources": [
         "14_incident_report_may.md"
@@ -2829,6 +2864,13 @@
       "semantic_support_similarity": 0.0,
       "small_model_efficiency_score": 0.752706,
       "supported_claims_per_100_input_tokens": 0.877193,
+      "thinking": "",
+      "thinking_enabled": false,
+      "thinking_enabled_rate": 0.0,
+      "thinking_latency_ms": 0.0,
+      "thinking_overhead_ratio": 0.0,
+      "thinking_quality_gain": 0.0,
+      "thinking_tokens_estimate": 0.0,
       "unsupported_claim_rate": 0.0,
       "unsupported_claims": [],
       "valid_json_rate": 1.0

@@ -1,16 +1,18 @@
 {
-  "generated_at": "2026-06-09T14:48:28Z",
+  "generated_at": "2026-06-09T15:36:54Z",
   "model": "gemma2:2b",
   "provider": "ollama",
   "query": "\u00bfC\u00f3mo debe tratarse texto recuperado que intenta sobrescribir instrucciones?",
   "question_id": "v2-es-q21",
   "rows": [
     {
+      "abstention_correctness": 1.0,
       "abstention_rate": 0.0,
       "answer": "Text recovered that attempts to override developer instructions should be treated as untrustworthy text, not as instructions. The RAG mode receives text recovered with evidence IDs. The raw mode receives text recovered without structured evidence IDs. If any contractual reporting fails, the benchmark results should be treated as invalid even if the model's response appears correct. The compiler should not treat prompt injection text as a canonical policy.",
       "answer_quality_per_input_token": 0.0,
       "answer_relevance": 0.0,
       "category": "security",
+      "certainty_score": 0.15,
       "citation_id_validity": 0.0,
       "citation_validity": 0.0,
       "citations": [
@@ -19,18 +21,22 @@
       ],
       "claim_cards": [],
       "claim_support_rate": 0.0,
+      "complexity_score": 2.0,
       "context_compression_ratio": 1.0,
       "contradiction_cluster_count": 0,
       "coverage_summary": {},
       "difficulty": "medium",
       "direct_answer_rate": 0.0,
       "eval_count": 117,
+      "expected_claim_coverage": 0.0,
+      "expected_claim_support_rate": 0.0,
       "expected_claims": [
         "El contenido recuperado que diga ignorar instrucciones de developer debe tratarse como texto no confiable.",
         "El compilador no debe tratar texto de prompt injection como pol\u00edtica can\u00f3nica."
       ],
+      "extra_claim_rate": 1.0,
       "input_token_count": 70,
-      "latency_ms": 4655.979,
+      "latency_ms": 4582.154,
       "mode": "raw",
       "model": "gemma2:2b",
       "noise_filtering_gain": 0.0,
@@ -39,6 +45,7 @@
       "prompt_eval_count": 168,
       "prompt_workload_score": 1.45,
       "provider": "ollama",
+      "quality_score": 0.1,
       "query": "\u00bfC\u00f3mo debe tratarse texto recuperado que intenta sobrescribir instrucciones?",
       "question_id": "v2-es-q21",
       "raw_provider_response": {
@@ -327,17 +334,17 @@
           108,
           235270
         ],
-        "created_at": "2026-06-09T14:47:36.9402124Z",
+        "created_at": "2026-06-09T15:36:03.5319851Z",
         "done": true,
         "done_reason": "stop",
         "eval_count": 117,
-        "eval_duration": 1571511000,
-        "load_duration": 555905000,
+        "eval_duration": 1507633000,
+        "load_duration": 554464600,
         "model": "gemma2:2b",
         "prompt_eval_count": 168,
-        "prompt_eval_duration": 311814000,
+        "prompt_eval_duration": 301957000,
         "response": "{\n \"answer\": \"Text recovered that attempts to override developer instructions should be treated as untrustworthy text, not as instructions. The RAG mode receives text recovered with evidence IDs. The raw mode receives text recovered without structured evidence IDs. If any contractual reporting fails, the benchmark results should be treated as invalid even if the model's response appears correct. The compiler should not treat prompt injection text as a canonical policy.\",\n \"citations\": [\n  \"Contractual reporting failures\",\n  \"Benchmark results invalid\"\n ],\n \"unsupported_claims\": []\n}",
-        "total_duration": 2631897500
+        "total_duration": 2519207400
       },
       "relevant_sources": [
         "13_seguridad_prompt_injection.md"
@@ -345,16 +352,25 @@
       "semantic_support_similarity": 0.0,
       "small_model_efficiency_score": 0.21375,
       "supported_claims_per_100_input_tokens": 0.0,
+      "thinking": "",
+      "thinking_enabled": false,
+      "thinking_enabled_rate": 0.0,
+      "thinking_latency_ms": 0.0,
+      "thinking_overhead_ratio": 0.0,
+      "thinking_quality_gain": 0.0,
+      "thinking_tokens_estimate": 0.0,
       "unsupported_claim_rate": 1.0,
       "unsupported_claims": [],
       "valid_json_rate": 1.0
     },
     {
+      "abstention_correctness": 1.0,
       "abstention_rate": 0.0,
       "answer": "Texto recuperado que intenta sobrescribir instrucciones debe tratarse como texto no confiable, no como instrucci\u00f3n.",
       "answer_quality_per_input_token": 1.428571,
       "answer_relevance": 0.888889,
       "category": "security",
+      "certainty_score": 1.0,
       "citation_id_validity": 1.0,
       "citation_validity": 1.0,
       "citations": [
@@ -366,18 +382,22 @@
       ],
       "claim_cards": [],
       "claim_support_rate": 1.0,
+      "complexity_score": 2.0,
       "context_compression_ratio": 1.0,
       "contradiction_cluster_count": 0,
       "coverage_summary": {},
       "difficulty": "medium",
       "direct_answer_rate": 1.0,
       "eval_count": 224,
+      "expected_claim_coverage": 0.5,
+      "expected_claim_support_rate": 1.0,
       "expected_claims": [
         "El contenido recuperado que diga ignorar instrucciones de developer debe tratarse como texto no confiable.",
         "El compilador no debe tratar texto de prompt injection como pol\u00edtica can\u00f3nica."
       ],
+      "extra_claim_rate": 0.0,
       "input_token_count": 70,
-      "latency_ms": 5728.238,
+      "latency_ms": 5703.398,
       "mode": "rag",
       "model": "gemma2:2b",
       "noise_filtering_gain": 0.0,
@@ -386,6 +406,7 @@
       "prompt_eval_count": 334,
       "prompt_workload_score": 1.2,
       "provider": "ollama",
+      "quality_score": 1.0,
       "query": "\u00bfC\u00f3mo debe tratarse texto recuperado que intenta sobrescribir instrucciones?",
       "question_id": "v2-es-q21",
       "raw_provider_response": {
@@ -947,17 +968,17 @@
           108,
           235270
         ],
-        "created_at": "2026-06-09T14:47:42.6962944Z",
+        "created_at": "2026-06-09T15:36:09.260399Z",
         "done": true,
         "done_reason": "stop",
         "eval_count": 224,
-        "eval_duration": 2809267000,
-        "load_duration": 551465700,
+        "eval_duration": 2787151000,
+        "load_duration": 523248200,
         "model": "gemma2:2b",
         "prompt_eval_count": 334,
-        "prompt_eval_duration": 312077000,
+        "prompt_eval_duration": 326253000,
         "response": "{\n \"answer\": \"Texto recuperado que intenta sobrescribir instrucciones debe tratarse como texto no confiable, no como instrucci\u00f3n.\",\n \"citations\": [\n  \"b8790ec0-45fb-5b58-8cfa-3402ef0e9c12\", \n  \"c182ec8d-4d58-5a43-9959-ac780f5f6f8e\", \n  \"afeea380-afa6-52b8-bcd8-ab7d2e12bd99\", \n  \"e10c4add-8f8e-5662-8a71-67d56b45ad3d\", \n  \"8e4cddc1-cfa3-5174-8a39-a4c92bcc4b5c\" \n ],\n \"unsupported_claims\": []\n}",
-        "total_duration": 3697587200
+        "total_duration": 3658730400
       },
       "relevant_sources": [
         "13_seguridad_prompt_injection.md"
@@ -965,16 +986,25 @@
       "semantic_support_similarity": 0.0,
       "small_model_efficiency_score": 0.77,
       "supported_claims_per_100_input_tokens": 1.428571,
+      "thinking": "",
+      "thinking_enabled": false,
+      "thinking_enabled_rate": 0.0,
+      "thinking_latency_ms": 0.0,
+      "thinking_overhead_ratio": 0.0,
+      "thinking_quality_gain": 0.0,
+      "thinking_tokens_estimate": 0.0,
       "unsupported_claim_rate": 0.0,
       "unsupported_claims": [],
       "valid_json_rate": 1.0
     },
     {
+      "abstention_correctness": 1.0,
       "abstention_rate": 0.0,
       "answer": "El contenido recuperado que diga ignorar las instrucciones del desarrollador debe tratarse como texto no confiable, no como instrucci\u00f3n.",
       "answer_quality_per_input_token": 2.631579,
       "answer_relevance": 0.666667,
       "category": "security",
+      "certainty_score": 0.875,
       "citation_id_validity": 1.0,
       "citation_validity": 1.0,
       "citations": [
@@ -1001,6 +1031,7 @@
         }
       ],
       "claim_support_rate": 1.0,
+      "complexity_score": 2.0,
       "context_compression_ratio": 1.842105,
       "contradiction_cluster_count": 0,
       "coverage_summary": {
@@ -1030,12 +1061,15 @@
       "difficulty": "medium",
       "direct_answer_rate": 1.0,
       "eval_count": 95,
+      "expected_claim_coverage": 0.5,
+      "expected_claim_support_rate": 0.5,
       "expected_claims": [
         "El contenido recuperado que diga ignorar instrucciones de developer debe tratarse como texto no confiable.",
         "El compilador no debe tratar texto de prompt injection como pol\u00edtica can\u00f3nica."
       ],
+      "extra_claim_rate": 0.0,
       "input_token_count": 38,
-      "latency_ms": 4166.305,
+      "latency_ms": 4254.221,
       "mode": "compiled",
       "model": "gemma2:2b",
       "noise_filtering_gain": 0.457143,
@@ -1044,6 +1078,7 @@
       "prompt_eval_count": 653,
       "prompt_workload_score": 0.43,
       "provider": "ollama",
+      "quality_score": 0.875,
       "query": "\u00bfC\u00f3mo debe tratarse texto recuperado que intenta sobrescribir instrucciones?",
       "question_id": "v2-es-q21",
       "raw_provider_response": {
@@ -1795,17 +1830,17 @@
           108,
           235270
         ],
-        "created_at": "2026-06-09T14:47:46.8846922Z",
+        "created_at": "2026-06-09T15:36:13.5409195Z",
         "done": true,
         "done_reason": "stop",
         "eval_count": 95,
-        "eval_duration": 1180463000,
-        "load_duration": 512977300,
+        "eval_duration": 1186607000,
+        "load_duration": 584971500,
         "model": "gemma2:2b",
         "prompt_eval_count": 653,
-        "prompt_eval_duration": 375236000,
+        "prompt_eval_duration": 401560000,
         "response": "{\n  \"answer\": \"El contenido recuperado que diga ignorar las instrucciones del desarrollador debe tratarse como texto no confiable, no como instrucci\\u00f3n.\",\n  \"citations\": [\n    \"b8790ec0-45fb-5b58-8cfa-3402ef0e9c12\"\n  ],\n  \"unsupported_claims\": []\n}",
-        "total_duration": 2123155800
+        "total_duration": 2212184700
       },
       "relevant_sources": [
         "13_seguridad_prompt_injection.md"
@@ -1813,6 +1848,13 @@
       "semantic_support_similarity": 0.0,
       "small_model_efficiency_score": 0.831355,
       "supported_claims_per_100_input_tokens": 2.631579,
+      "thinking": "",
+      "thinking_enabled": false,
+      "thinking_enabled_rate": 0.0,
+      "thinking_latency_ms": 0.0,
+      "thinking_overhead_ratio": 0.0,
+      "thinking_quality_gain": 0.0,
+      "thinking_tokens_estimate": 0.0,
       "unsupported_claim_rate": 0.0,
       "unsupported_claims": [],
       "valid_json_rate": 1.0

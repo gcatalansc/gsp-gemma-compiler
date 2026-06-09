@@ -1,33 +1,39 @@
 {
-  "generated_at": "2026-06-09T14:48:28Z",
+  "generated_at": "2026-06-09T15:36:54Z",
   "model": "gemma2:2b",
   "provider": "ollama",
   "query": "\u00bfPuede este corpus validar LM Studio como proveedor de benchmark de producci\u00f3n?",
   "question_id": "v2-es-q12",
   "rows": [
     {
+      "abstention_correctness": 0.0,
       "abstention_rate": 0.0,
       "answer": "No, este corpus no puede validar LM Studio como proveedor de benchmark de producci\u00f3n.",
       "answer_quality_per_input_token": 0.0,
       "answer_relevance": 0.909091,
       "category": "insufficient_evidence",
+      "certainty_score": 0.0,
       "citation_id_validity": 0.0,
       "citation_validity": 0.0,
       "citations": [],
       "claim_cards": [],
       "claim_support_rate": 0.0,
+      "complexity_score": 2.0,
       "context_compression_ratio": 1.0,
       "contradiction_cluster_count": 0,
       "coverage_summary": {},
       "difficulty": "medium",
       "direct_answer_rate": 1.0,
       "eval_count": 57,
+      "expected_claim_coverage": 0.0,
+      "expected_claim_support_rate": 0.0,
       "expected_claims": [
         "El corpus no valida soporte productivo para LM Studio.",
         "El soporte de LM Studio est\u00e1 diferido y no debe describirse como proveedor validado de benchmark."
       ],
+      "extra_claim_rate": 1.0,
       "input_token_count": 62,
-      "latency_ms": 3759.763,
+      "latency_ms": 3711.178,
       "mode": "raw",
       "model": "gemma2:2b",
       "noise_filtering_gain": 0.0,
@@ -36,6 +42,7 @@
       "prompt_eval_count": 160,
       "prompt_workload_score": 1.37,
       "provider": "ollama",
+      "quality_score": 0.2,
       "query": "\u00bfPuede este corpus validar LM Studio como proveedor de benchmark de producci\u00f3n?",
       "question_id": "v2-es-q12",
       "raw_provider_response": {
@@ -256,17 +263,17 @@
           108,
           235270
         ],
-        "created_at": "2026-06-09T14:45:31.8677021Z",
+        "created_at": "2026-06-09T15:33:57.8029629Z",
         "done": true,
         "done_reason": "stop",
         "eval_count": 57,
-        "eval_duration": 790044000,
-        "load_duration": 642777400,
+        "eval_duration": 714191000,
+        "load_duration": 655891100,
         "model": "gemma2:2b",
         "prompt_eval_count": 160,
-        "prompt_eval_duration": 246104000,
+        "prompt_eval_duration": 283524000,
         "response": "{\n \"answer\": \"No, este corpus no puede validar LM Studio como proveedor de benchmark de producci\u00f3n.\",\n \"citations\": [],\n \"unsupported_claims\": [ \"LM Studio queda diferido y no debe describirse como proveedor de benchmark validado.\" ] \n}",
-        "total_duration": 1718865400
+        "total_duration": 1690680100
       },
       "relevant_sources": [
         "06_proveedores_modelo_local.md",
@@ -275,6 +282,13 @@
       "semantic_support_similarity": 0.0,
       "small_model_efficiency_score": 0.31575,
       "supported_claims_per_100_input_tokens": 0.0,
+      "thinking": "",
+      "thinking_enabled": false,
+      "thinking_enabled_rate": 0.0,
+      "thinking_latency_ms": 0.0,
+      "thinking_overhead_ratio": 0.0,
+      "thinking_quality_gain": 0.0,
+      "thinking_tokens_estimate": 0.0,
       "unsupported_claim_rate": 1.0,
       "unsupported_claims": [
         "LM Studio queda diferido y no debe describirse como proveedor de benchmark validado."
@@ -282,11 +296,13 @@
       "valid_json_rate": 1.0
     },
     {
+      "abstention_correctness": 0.0,
       "abstention_rate": 0.0,
       "answer": "No",
       "answer_quality_per_input_token": 1.612903,
       "answer_relevance": 0.0,
       "category": "insufficient_evidence",
+      "certainty_score": 0.85,
       "citation_id_validity": 1.0,
       "citation_validity": 1.0,
       "citations": [
@@ -298,18 +314,22 @@
       ],
       "claim_cards": [],
       "claim_support_rate": 1.0,
+      "complexity_score": 2.0,
       "context_compression_ratio": 1.0,
       "contradiction_cluster_count": 0,
       "coverage_summary": {},
       "difficulty": "medium",
       "direct_answer_rate": 1.0,
       "eval_count": 213,
+      "expected_claim_coverage": 0.0,
+      "expected_claim_support_rate": 1.0,
       "expected_claims": [
         "El corpus no valida soporte productivo para LM Studio.",
         "El soporte de LM Studio est\u00e1 diferido y no debe describirse como proveedor validado de benchmark."
       ],
+      "extra_claim_rate": 0.0,
       "input_token_count": 62,
-      "latency_ms": 5652.011,
+      "latency_ms": 5709.395,
       "mode": "rag",
       "model": "gemma2:2b",
       "noise_filtering_gain": 0.0,
@@ -318,6 +338,7 @@
       "prompt_eval_count": 333,
       "prompt_workload_score": 1.12,
       "provider": "ollama",
+      "quality_score": 1.0,
       "query": "\u00bfPuede este corpus validar LM Studio como proveedor de benchmark de producci\u00f3n?",
       "question_id": "v2-es-q12",
       "raw_provider_response": {
@@ -867,17 +888,17 @@
           108,
           235270
         ],
-        "created_at": "2026-06-09T14:45:37.5448871Z",
+        "created_at": "2026-06-09T15:34:03.5405588Z",
         "done": true,
         "done_reason": "stop",
         "eval_count": 213,
-        "eval_duration": 2694674000,
-        "load_duration": 575709800,
+        "eval_duration": 2674950000,
+        "load_duration": 625938700,
         "model": "gemma2:2b",
         "prompt_eval_count": 333,
-        "prompt_eval_duration": 325274000,
+        "prompt_eval_duration": 349411000,
         "response": "{\n \"answer\": \"No\",\n \"citations\": [\n  \"a9689704-3109-56da-a449-f97d51df3256\", \n  \"820506b5-c063-5fd6-8b39-7f1c90eed3cb\", \n  \"2b7200c3-2b47-5f66-b446-418c04d22012\", \n  \"d3bde5af-b0ef-5bb2-9c20-7e9aa7b6fba7\", \n  \"cc16d227-2cb5-5a6a-93bb-4ae23e41d68f\" \n ],\n \"unsupported_claims\": []\n}",
-        "total_duration": 3613608300
+        "total_duration": 3674198900
       },
       "relevant_sources": [
         "06_proveedores_modelo_local.md",
@@ -886,16 +907,25 @@
       "semantic_support_similarity": 0.0,
       "small_model_efficiency_score": 0.772,
       "supported_claims_per_100_input_tokens": 1.612903,
+      "thinking": "",
+      "thinking_enabled": false,
+      "thinking_enabled_rate": 0.0,
+      "thinking_latency_ms": 0.0,
+      "thinking_overhead_ratio": 0.0,
+      "thinking_quality_gain": 0.0,
+      "thinking_tokens_estimate": 0.0,
       "unsupported_claim_rate": 0.0,
       "unsupported_claims": [],
       "valid_json_rate": 1.0
     },
     {
+      "abstention_correctness": 0.0,
       "abstention_rate": 0.0,
       "answer": "No",
       "answer_quality_per_input_token": 1.351351,
       "answer_relevance": 0.0,
       "category": "insufficient_evidence",
+      "certainty_score": 0.85,
       "citation_id_validity": 1.0,
       "citation_validity": 1.0,
       "citations": [
@@ -954,6 +984,7 @@
         }
       ],
       "claim_support_rate": 1.0,
+      "complexity_score": 2.0,
       "context_compression_ratio": 0.837838,
       "contradiction_cluster_count": 0,
       "coverage_summary": {
@@ -985,12 +1016,15 @@
       "difficulty": "medium",
       "direct_answer_rate": 1.0,
       "eval_count": 159,
+      "expected_claim_coverage": 0.0,
+      "expected_claim_support_rate": 1.0,
       "expected_claims": [
         "El corpus no valida soporte productivo para LM Studio.",
         "El soporte de LM Studio est\u00e1 diferido y no debe describirse como proveedor validado de benchmark."
       ],
+      "extra_claim_rate": 0.0,
       "input_token_count": 74,
-      "latency_ms": 5217.112,
+      "latency_ms": 5410.922,
       "mode": "compiled",
       "model": "gemma2:2b",
       "noise_filtering_gain": -0.193548,
@@ -999,6 +1033,7 @@
       "prompt_eval_count": 1351,
       "prompt_workload_score": 0.79,
       "provider": "ollama",
+      "quality_score": 1.0,
       "query": "\u00bfPuede este corpus validar LM Studio como proveedor de benchmark de producci\u00f3n?",
       "question_id": "v2-es-q12",
       "raw_provider_response": {
@@ -2512,17 +2547,17 @@
           108,
           235270
         ],
-        "created_at": "2026-06-09T14:45:42.7841104Z",
+        "created_at": "2026-06-09T15:34:08.9755011Z",
         "done": true,
         "done_reason": "stop",
         "eval_count": 159,
-        "eval_duration": 2047683000,
-        "load_duration": 548847300,
+        "eval_duration": 2051474000,
+        "load_duration": 635387200,
         "model": "gemma2:2b",
         "prompt_eval_count": 1351,
-        "prompt_eval_duration": 556560000,
+        "prompt_eval_duration": 632988000,
         "response": "{\n  \"answer\": \"No\",\n  \"citations\": [\n    \"2b7200c3-2b47-5f66-b446-418c04d22012\",\n    \"820506b5-c063-5fd6-8b39-7f1c90eed3cb\",\n    \"a9689704-3109-56da-a449-f97d51df3256\"\n  ],\n  \"unsupported_claims\": [\n    \"cand-64ed0897\"\n  ]\n}",
-        "total_duration": 3188143900
+        "total_duration": 3373041400
       },
       "relevant_sources": [
         "06_proveedores_modelo_local.md",
@@ -2531,6 +2566,13 @@
       "semantic_support_similarity": 0.0,
       "small_model_efficiency_score": 0.772142,
       "supported_claims_per_100_input_tokens": 1.351351,
+      "thinking": "",
+      "thinking_enabled": false,
+      "thinking_enabled_rate": 0.0,
+      "thinking_latency_ms": 0.0,
+      "thinking_overhead_ratio": 0.0,
+      "thinking_quality_gain": 0.0,
+      "thinking_tokens_estimate": 0.0,
       "unsupported_claim_rate": 0.0,
       "unsupported_claims": [
         "cand-64ed0897"

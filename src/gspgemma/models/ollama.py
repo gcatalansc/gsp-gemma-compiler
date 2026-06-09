@@ -9,10 +9,61 @@ import httpx
 
 DEFAULT_OLLAMA_BASE_URL = "http://localhost:11434"
 DEFAULT_OLLAMA_MODEL = "gemma2:2b"
+THINKING_MODES = {"off", "on", "auto"}
 
 
 class OllamaConnectionError(RuntimeError):
     """Raised when the local Ollama server cannot satisfy a request."""
+
+
+def validate_thinking_mode(mode: str) -> str:
+    if mode not in THINKING_MODES:
+        raise ValueError("think must be off, on, or auto.")
+    return mode
+
+
+def model_supports_thinking(model: str) -> bool:
+    normalized = model.casefold()
+    return normalized.startswith("gemma4") or normalized.startswith("qwen3")
+
+
+def resolve_thinking_enabled(model: str, think: str) -> bool:
+    mode = validate_thinking_mode(think)
+    if mode == "on":
+        return True
+    if mode == "auto":
+        return model_supports_thinking(model)
+    return False
+
+
+def thinking_prompt(prompt: str, *, model: str, thinking_enabled: bool) -> str:
+    if thinking_enabled and model.casefold().startswith("gemma4"):
+        return f"<|think|>\n{prompt}"
+    return prompt
+
+
+def estimate_tokens(text: str) -> int:
+    return max(0, len(text.split()))
+
+
+def list_available_models(
+    *,
+    base_url: str = DEFAULT_OLLAMA_BASE_URL,
+    timeout: float = 10.0,
+    client: Any | None = None,
+) -> set[str]:
+    http_client = client or httpx.Client(timeout=timeout)
+    try:
+        response = http_client.get(f"{base_url.rstrip('/')}/api/tags")
+        response.raise_for_status()
+        payload = response.json()
+    except Exception as exc:  # noqa: BLE001 - uniform caller-facing provider error
+        raise OllamaConnectionError(str(exc)) from exc
+    return {
+        str(item.get("name") or item.get("model"))
+        for item in payload.get("models", [])
+        if item.get("name") or item.get("model")
+    }
 
 
 def strip_json_fence(raw_text: str) -> str:
@@ -76,20 +127,29 @@ class OllamaProvider:
         base_url: str = DEFAULT_OLLAMA_BASE_URL,
         temperature: float = 0.0,
         timeout: float = 120.0,
+        think: str = "off",
         client: Any | None = None,
     ) -> None:
         self.model = model
         self.base_url = base_url.rstrip("/")
         self.temperature = temperature
         self.timeout = timeout
+        self.think = validate_thinking_mode(think)
         self.client = client or httpx.Client(timeout=timeout)
 
     def generate(self, *, mode: str, query: str, prompt: str) -> dict[str, Any]:
+        thinking_enabled = resolve_thinking_enabled(self.model, self.think)
+        final_prompt = thinking_prompt(
+            prompt,
+            model=self.model,
+            thinking_enabled=thinking_enabled,
+        )
         payload = {
             "model": self.model,
-            "prompt": prompt,
+            "prompt": final_prompt,
             "stream": False,
             "format": "json",
+            "think": thinking_enabled,
             "options": {
                 "temperature": self.temperature,
             },
@@ -104,11 +164,17 @@ class OllamaProvider:
 
         latency_ms = round((time.perf_counter() - started) * 1000, 3)
         raw_text = str(raw_response.get("response", ""))
+        thinking = str(raw_response.get("thinking", "") or "")
         parsed = parse_json_answer(raw_text, mode=mode, query=query)
         parsed.update(
             {
                 "model": self.model,
+                "prompt_sent_to_provider": final_prompt,
+                "thinking_enabled": thinking_enabled,
+                "thinking": thinking,
+                "thinking_tokens_estimate": estimate_tokens(thinking),
                 "latency_ms": latency_ms,
+                "thinking_latency_ms": latency_ms if thinking else 0.0,
                 "prompt_eval_count": raw_response.get("prompt_eval_count"),
                 "eval_count": raw_response.get("eval_count"),
                 "raw_provider_response": raw_response,

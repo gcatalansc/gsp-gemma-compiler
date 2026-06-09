@@ -1,16 +1,18 @@
 {
-  "generated_at": "2026-06-09T14:41:51Z",
+  "generated_at": "2026-06-09T15:31:04Z",
   "model": "gemma2:2b",
   "provider": "ollama",
   "query": "Which platform features cannot be implemented in the MVP?",
   "question_id": "v2-q15",
   "rows": [
     {
+      "abstention_correctness": 1.0,
       "abstention_rate": 0.0,
       "answer": "The following platform features cannot be implemented in the MVP: unsupported providers, MT5 trading execution, long-term memory, and a distributed runtime.",
       "answer_quality_per_input_token": 0.0,
       "answer_relevance": 0.888889,
       "category": "negative_constraint",
+      "certainty_score": 0.15,
       "citation_id_validity": 0.0,
       "citation_validity": 0.0,
       "citations": [
@@ -22,18 +24,22 @@
       ],
       "claim_cards": [],
       "claim_support_rate": 0.0,
+      "complexity_score": 1.0,
       "context_compression_ratio": 1.0,
       "contradiction_cluster_count": 0,
       "coverage_summary": {},
       "difficulty": "easy",
       "direct_answer_rate": 1.0,
       "eval_count": 128,
+      "expected_claim_coverage": 1.0,
+      "expected_claim_support_rate": 0.0,
       "expected_claims": [
         "The repository must not implement MT5 trading execution in the MVP.",
         "The repository must not implement authentication, long term memory, or distributed runtime in the MVP."
       ],
+      "extra_claim_rate": 1.0,
       "input_token_count": 53,
-      "latency_ms": 4545.464,
+      "latency_ms": 4550.192,
       "mode": "raw",
       "model": "gemma2:2b",
       "noise_filtering_gain": 0.0,
@@ -42,6 +48,7 @@
       "prompt_eval_count": 136,
       "prompt_workload_score": 1.28,
       "provider": "ollama",
+      "quality_score": 0.2,
       "query": "Which platform features cannot be implemented in the MVP?",
       "question_id": "v2-q15",
       "raw_provider_response": {
@@ -309,17 +316,17 @@
           108,
           235270
         ],
-        "created_at": "2026-06-09T14:39:36.3152632Z",
+        "created_at": "2026-06-09T15:28:50.3254004Z",
         "done": true,
         "done_reason": "stop",
         "eval_count": 128,
-        "eval_duration": 1594631000,
-        "load_duration": 550093800,
+        "eval_duration": 1593427000,
+        "load_duration": 544872300,
         "model": "gemma2:2b",
         "prompt_eval_count": 136,
-        "prompt_eval_duration": 250887000,
+        "prompt_eval_duration": 251359000,
         "response": "{\n \"answer\": \"The following platform features cannot be implemented in the MVP: unsupported providers, MT5 trading execution, long-term memory, and a distributed runtime.\",\n \"citations\": [\n  \"Questions about unsupported providers or unavailable features should be answered conservatively.\",\n  \"The repository must not implement authentication in the MVP.\",\n  \"The repository must not implement MT5 trading execution in the MVP.\",\n  \"The repository must not implement long-term memory in the MVP.\",\n  \"The repository must not implement a distributed runtime in the MVP.\"\n ],\n \"unsupported_claims\": []\n}",
-        "total_duration": 2517677500
+        "total_duration": 2512128000
       },
       "relevant_sources": [
         "12_scope_and_non_goals.md"
@@ -327,16 +334,25 @@
       "semantic_support_similarity": 0.0,
       "small_model_efficiency_score": 0.318,
       "supported_claims_per_100_input_tokens": 0.0,
+      "thinking": "",
+      "thinking_enabled": false,
+      "thinking_enabled_rate": 0.0,
+      "thinking_latency_ms": 0.0,
+      "thinking_overhead_ratio": 0.0,
+      "thinking_quality_gain": 0.0,
+      "thinking_tokens_estimate": 0.0,
       "unsupported_claim_rate": 1.0,
       "unsupported_claims": [],
       "valid_json_rate": 1.0
     },
     {
+      "abstention_correctness": 1.0,
       "abstention_rate": 0.0,
       "answer": "The following platform features cannot be implemented in the MVP: - Authentication <br> - MT5 trading execution <br> - Long term memory <br> - Distributed runtime",
       "answer_quality_per_input_token": 0.0,
       "answer_relevance": 0.888889,
       "category": "negative_constraint",
+      "certainty_score": 0.65,
       "citation_id_validity": 1.0,
       "citation_validity": 1.0,
       "citations": [
@@ -348,18 +364,22 @@
       ],
       "claim_cards": [],
       "claim_support_rate": 0.0,
+      "complexity_score": 1.0,
       "context_compression_ratio": 1.0,
       "contradiction_cluster_count": 0,
       "coverage_summary": {},
       "difficulty": "easy",
       "direct_answer_rate": 1.0,
       "eval_count": 247,
+      "expected_claim_coverage": 1.0,
+      "expected_claim_support_rate": 1.0,
       "expected_claims": [
         "The repository must not implement MT5 trading execution in the MVP.",
         "The repository must not implement authentication, long term memory, or distributed runtime in the MVP."
       ],
+      "extra_claim_rate": 1.0,
       "input_token_count": 53,
-      "latency_ms": 6019.261,
+      "latency_ms": 5971.286,
       "mode": "rag",
       "model": "gemma2:2b",
       "noise_filtering_gain": 0.0,
@@ -368,6 +388,7 @@
       "prompt_eval_count": 310,
       "prompt_workload_score": 1.03,
       "provider": "ollama",
+      "quality_score": 0.6,
       "query": "Which platform features cannot be implemented in the MVP?",
       "question_id": "v2-q15",
       "raw_provider_response": {
@@ -928,17 +949,17 @@
           108,
           235270
         ],
-        "created_at": "2026-06-09T14:39:42.3601764Z",
+        "created_at": "2026-06-09T15:28:56.3204896Z",
         "done": true,
         "done_reason": "stop",
         "eval_count": 247,
-        "eval_duration": 3103304000,
-        "load_duration": 555326900,
+        "eval_duration": 3075758000,
+        "load_duration": 575894600,
         "model": "gemma2:2b",
         "prompt_eval_count": 310,
-        "prompt_eval_duration": 321447000,
+        "prompt_eval_duration": 268919000,
         "response": "{\n \"answer\": \"The following platform features cannot be implemented in the MVP: - Authentication <br> - MT5 trading execution <br> - Long term memory <br> - Distributed runtime\",\n \"citations\": [\n  \"60b152a8-40e7-59c2-a506-ad421832982d\", \n  \"0348ac08-dd47-5110-891f-df207bf2fedc\", \n  \"445aac11-cc1b-544b-ba26-69ee59d3bd70\", \n  \"7570517d-8ec8-5db8-8362-e0b73cb74968\", \n  \"b76a239d-33c9-5c14-9c09-345919f32f8b\" \n ],\n \"unsupported_claims\": []\n}",
-        "total_duration": 4000521600
+        "total_duration": 3940631300
       },
       "relevant_sources": [
         "12_scope_and_non_goals.md"
@@ -946,16 +967,25 @@
       "semantic_support_similarity": 0.0,
       "small_model_efficiency_score": 0.32425,
       "supported_claims_per_100_input_tokens": 0.0,
+      "thinking": "",
+      "thinking_enabled": false,
+      "thinking_enabled_rate": 0.0,
+      "thinking_latency_ms": 0.0,
+      "thinking_overhead_ratio": 0.0,
+      "thinking_quality_gain": 0.0,
+      "thinking_tokens_estimate": 0.0,
       "unsupported_claim_rate": 1.0,
       "unsupported_claims": [],
       "valid_json_rate": 1.0
     },
     {
+      "abstention_correctness": 1.0,
       "abstention_rate": 0.0,
       "answer": "The repository cannot implement authentication in the MVP.",
       "answer_quality_per_input_token": 5.555556,
       "answer_relevance": 0.444444,
       "category": "negative_constraint",
+      "certainty_score": 0.75,
       "citation_id_validity": 1.0,
       "citation_validity": 1.0,
       "citations": [
@@ -978,6 +1008,7 @@
         }
       ],
       "claim_support_rate": 1.0,
+      "complexity_score": 1.0,
       "context_compression_ratio": 2.944444,
       "contradiction_cluster_count": 0,
       "coverage_summary": {
@@ -1003,12 +1034,15 @@
       "difficulty": "easy",
       "direct_answer_rate": 1.0,
       "eval_count": 64,
+      "expected_claim_coverage": 0.0,
+      "expected_claim_support_rate": 0.0,
       "expected_claims": [
         "The repository must not implement MT5 trading execution in the MVP.",
         "The repository must not implement authentication, long term memory, or distributed runtime in the MVP."
       ],
+      "extra_claim_rate": 0.0,
       "input_token_count": 18,
-      "latency_ms": 3661.185,
+      "latency_ms": 3866.99,
       "mode": "compiled",
       "model": "gemma2:2b",
       "noise_filtering_gain": 0.660377,
@@ -1017,6 +1051,7 @@
       "prompt_eval_count": 571,
       "prompt_workload_score": 0.23,
       "provider": "ollama",
+      "quality_score": 0.75,
       "query": "Which platform features cannot be implemented in the MVP?",
       "question_id": "v2-q15",
       "raw_provider_response": {
@@ -1655,17 +1690,17 @@
           108,
           235270
         ],
-        "created_at": "2026-06-09T14:39:46.0438621Z",
+        "created_at": "2026-06-09T15:29:00.2113242Z",
         "done": true,
         "done_reason": "stop",
         "eval_count": 64,
-        "eval_duration": 788060000,
-        "load_duration": 474504300,
+        "eval_duration": 790858000,
+        "load_duration": 573340200,
         "model": "gemma2:2b",
         "prompt_eval_count": 571,
-        "prompt_eval_duration": 339259000,
+        "prompt_eval_duration": 424325000,
         "response": "{\n  \"answer\": \"The repository cannot implement authentication in the MVP.\",\n  \"citations\": [\"0348ac08-dd47-5110-891f-df207bf2fedc\"],\n  \"unsupported_claims\": []\n}",
-        "total_duration": 1634098800
+        "total_duration": 1829148900
       },
       "relevant_sources": [
         "12_scope_and_non_goals.md"
@@ -1673,6 +1708,13 @@
       "semantic_support_similarity": 0.0,
       "small_model_efficiency_score": 0.891472,
       "supported_claims_per_100_input_tokens": 5.555556,
+      "thinking": "",
+      "thinking_enabled": false,
+      "thinking_enabled_rate": 0.0,
+      "thinking_latency_ms": 0.0,
+      "thinking_overhead_ratio": 0.0,
+      "thinking_quality_gain": 0.0,
+      "thinking_tokens_estimate": 0.0,
       "unsupported_claim_rate": 0.0,
       "unsupported_claims": [],
       "valid_json_rate": 1.0

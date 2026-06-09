@@ -360,7 +360,7 @@
             ]
           },
           "resolution_status": "local_only",
-          "timestamp": "2026-06-09T14:42:21Z",
+          "timestamp": "2026-06-09T15:24:53Z",
           "type_id": "local_entity"
         },
         {
@@ -388,7 +388,7 @@
             ]
           },
           "resolution_status": "local_only",
-          "timestamp": "2026-06-09T14:42:21Z",
+          "timestamp": "2026-06-09T15:24:53Z",
           "type_id": "requirement_target"
         },
         {
@@ -416,7 +416,7 @@
             ]
           },
           "resolution_status": "local_only",
-          "timestamp": "2026-06-09T14:42:21Z",
+          "timestamp": "2026-06-09T15:24:53Z",
           "type_id": "local_entity"
         },
         {
@@ -444,7 +444,7 @@
             ]
           },
           "resolution_status": "local_only",
-          "timestamp": "2026-06-09T14:42:21Z",
+          "timestamp": "2026-06-09T15:24:53Z",
           "type_id": "requirement_target"
         },
         {
@@ -472,7 +472,7 @@
             ]
           },
           "resolution_status": "local_only",
-          "timestamp": "2026-06-09T14:42:21Z",
+          "timestamp": "2026-06-09T15:24:53Z",
           "type_id": "local_entity"
         },
         {
@@ -500,7 +500,7 @@
             ]
           },
           "resolution_status": "local_only",
-          "timestamp": "2026-06-09T14:42:21Z",
+          "timestamp": "2026-06-09T15:24:53Z",
           "type_id": "requirement_target"
         },
         {
@@ -528,7 +528,7 @@
             ]
           },
           "resolution_status": "local_only",
-          "timestamp": "2026-06-09T14:42:21Z",
+          "timestamp": "2026-06-09T15:24:53Z",
           "type_id": "local_entity"
         },
         {
@@ -556,7 +556,7 @@
             ]
           },
           "resolution_status": "local_only",
-          "timestamp": "2026-06-09T14:42:21Z",
+          "timestamp": "2026-06-09T15:24:53Z",
           "type_id": "requirement_target"
         },
         {
@@ -584,7 +584,7 @@
             ]
           },
           "resolution_status": "local_only",
-          "timestamp": "2026-06-09T14:42:21Z",
+          "timestamp": "2026-06-09T15:24:53Z",
           "type_id": "requirement_target"
         }
       ],
@@ -633,7 +633,7 @@
             "surface_text": "Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus"
           },
           "temporal": {
-            "asserted_at": "2026-06-09T14:42:21Z"
+            "asserted_at": "2026-06-09T15:24:53Z"
           },
           "validation_state": {
             "contradiction_status": "none",
@@ -686,7 +686,7 @@
             "surface_text": "La UI debe exponer evidencia recuperada y chunks almacenados del corpus"
           },
           "temporal": {
-            "asserted_at": "2026-06-09T14:42:21Z"
+            "asserted_at": "2026-06-09T15:24:53Z"
           },
           "validation_state": {
             "contradiction_status": "none",
@@ -739,7 +739,7 @@
             "surface_text": "Los reportes de traza deben hacer auditable la provenance enlazando evidencia recuperada con contexto compilado"
           },
           "temporal": {
-            "asserted_at": "2026-06-09T14:42:21Z"
+            "asserted_at": "2026-06-09T15:24:53Z"
           },
           "validation_state": {
             "contradiction_status": "none",
@@ -792,7 +792,7 @@
             "surface_text": "Trace Explorer UI debe mostrar los conteos de BD y datos almacenados"
           },
           "temporal": {
-            "asserted_at": "2026-06-09T14:42:21Z"
+            "asserted_at": "2026-06-09T15:24:53Z"
           },
           "validation_state": {
             "contradiction_status": "none",
@@ -845,7 +845,7 @@
             "surface_text": "Trace Explorer debe mostrar la consulta seleccionada, el resumen de datos almacenados y el prompt enviado al modelo"
           },
           "temporal": {
-            "asserted_at": "2026-06-09T14:42:21Z"
+            "asserted_at": "2026-06-09T15:24:53Z"
           },
           "validation_state": {
             "contradiction_status": "none",
@@ -1024,10 +1024,10 @@
       "relations": [],
       "request_id": "f58d7827-09e6-5bbe-a918-d3f638a48b95",
       "schema_version": "gsp-core",
-      "timestamp": "2026-06-09T14:42:21Z",
+      "timestamp": "2026-06-09T15:24:53Z",
       "uncertainty_map": {
         "compilation_bundle_ref": "bundle://compilation/f58d7827-09e6-5bbe-a918-d3f638a48b95",
-        "generated_at": "2026-06-09T14:42:21Z",
+        "generated_at": "2026-06-09T15:24:53Z",
         "items": [],
         "request_id": "f58d7827-09e6-5bbe-a918-d3f638a48b95",
         "summary": {
@@ -1373,7 +1373,7 @@
     },
     "uncertainty_map": {
       "compilation_bundle_ref": "bundle://compilation/f58d7827-09e6-5bbe-a918-d3f638a48b95",
-      "generated_at": "2026-06-09T14:42:21Z",
+      "generated_at": "2026-06-09T15:24:53Z",
       "items": [],
       "request_id": "f58d7827-09e6-5bbe-a918-d3f638a48b95",
       "summary": {
@@ -1384,7 +1384,7 @@
     "validation_report": {
       "compilation_bundle_ref": "bundle://compilation/f58d7827-09e6-5bbe-a918-d3f638a48b95",
       "contradiction_clusters": [],
-      "generated_at": "2026-06-09T14:42:21Z",
+      "generated_at": "2026-06-09T15:24:53Z",
       "inferred_facts": [],
       "notes": [
         "deterministic MVP validator"
@@ -1547,18 +1547,12 @@
       }
     ]
   },
-  "generated_at": "2026-06-09T14:42:36Z",
+  "generated_at": "2026-06-09T15:25:12Z",
   "mode_traces": [
     {
       "answer": {
-        "citations": [
-          "Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus.",
-          "La UI debe exponer evidencia recuperada y chunks almacenados del corpus.",
-          "Los reportes de traza deben hacer auditable la provenance enlazando evidencia recuperada con contexto compilado.",
-          "Trace Explorer UI debe mostrar los conteos de BD y datos almacenados.",
-          "Trace Explorer debe mostrar la consulta seleccionada, el resumen de datos almacenados y el prompt enviado al modelo."
-        ],
-        "latency_ms": 5880.226,
+        "citations": [],
+        "latency_ms": 11319.88,
         "model": "gemma2:2b",
         "parse_status": "valid_json",
         "provider": "ollama",
@@ -1775,193 +1769,31 @@
             573,
             51959,
             37607,
-            235303,
-            235256,
-            4731,
-            575,
+            7222,
+            604,
             47678,
-            573,
-            60078,
             5820,
-            23779,
-            774,
-            573,
-            50202,
-            235303,
-            235256,
-            14608,
+            235269,
             59815,
-            235265,
-            714,
-            13566,
-            1412,
-            4953,
-            2145,
-            573,
+            235269,
+            578,
+            8134,
+            235269,
+            98644,
+            124677,
+            44651,
+            1865,
             24583,
             5820,
             578,
-            573,
-            50202,
-            235303,
-            235256,
-            14608,
-            59815,
-            235265,
-            139,
-            7835,
-            8134,
-            877,
-            7433,
-            124677,
-            731,
-            44651,
-            24583,
-            5820,
-            577,
             33544,
             4807,
-            235265,
-            16735,
-            235269,
-            573,
-            51959,
-            37607,
-            13566,
-            1412,
-            1500,
-            573,
-            6410,
-            8164,
-            235269,
-            13367,
-            576,
-            1423,
-            14608,
-            235269,
-            578,
-            573,
-            18335,
-            3841,
-            577,
-            573,
-            2091,
             19515,
             108,
             664,
             163806,
             1192,
-            892,
-            108,
-            139,
-            235281,
-            7835,
-            37607,
-            14986,
-            45735,
-            683,
-            111429,
-            27939,
-            1530,
-            4510,
-            1530,
-            581,
-            1454,
-            59815,
-            42677,
-            3256,
-            1177,
-            50202,
-            19515,
-            108,
-            139,
-            235281,
-            2841,
-            13566,
-            14986,
-            212864,
-            111429,
-            27939,
-            1530,
-            597,
-            59815,
-            42677,
-            3256,
-            1177,
-            50202,
-            19515,
-            108,
-            139,
-            235281,
-            9713,
-            3484,
-            484,
-            581,
-            1006,
-            1438,
-            32300,
-            9081,
-            12553,
-            5633,
-            683,
-            124677,
-            659,
-            49778,
-            2023,
-            111429,
-            27939,
-            1530,
-            632,
-            57042,
-            942,
-            167566,
-            19515,
-            108,
-            139,
-            235281,
-            7835,
-            37607,
-            13566,
-            14986,
-            45735,
-            1454,
-            41323,
-            568,
-            581,
-            43229,
-            597,
-            16275,
-            42677,
-            3256,
-            19515,
-            108,
-            139,
-            235281,
-            7835,
-            37607,
-            14986,
-            45735,
-            683,
-            45288,
-            37168,
-            1530,
-            235269,
-            822,
-            98926,
-            581,
-            16275,
-            42677,
-            3256,
-            597,
-            822,
-            18335,
-            99042,
-            717,
-            17003,
-            1464,
-            235248,
-            108,
-            11994,
+            10492,
             108,
             664,
             204497,
@@ -1972,19 +1804,23 @@
             108,
             235270
           ],
-          "created_at": "2026-06-09T14:42:27.6270473Z",
+          "created_at": "2026-06-09T15:25:04.6102104Z",
           "done": true,
           "done_reason": "stop",
-          "eval_count": 230,
-          "eval_duration": 2960465000,
-          "load_duration": 660358100,
+          "eval_count": 68,
+          "eval_duration": 915942000,
+          "load_duration": 8157991900,
           "model": "gemma2:2b",
           "prompt_eval_count": 179,
-          "prompt_eval_duration": 149632000,
-          "response": "{\n \"answer\": \"The provided context describes how to connect the reviewer's stored chunks, recovered evidence, and final model prompts. It outlines the Trace Explorer's role in displaying the retrieved evidence separately from the corpus's stored chunks. The UI should display both the recovered evidence and the corpus's stored chunks.  Trace reports will ensure provenance by linking recovered evidence to compiled context. Finally, the Trace Explorer UI should show the selected query, summary of data stored, and the prompt sent to the model.\",\n \"citations\": [\n  \"Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus.\",\n  \"La UI debe exponer evidencia recuperada y chunks almacenados del corpus.\",\n  \"Los reportes de traza deben hacer auditable la provenance enlazando evidencia recuperada con contexto compilado.\",\n  \"Trace Explorer UI debe mostrar los conteos de BD y datos almacenados.\",\n  \"Trace Explorer debe mostrar la consulta seleccionada, el resumen de datos almacenados y el prompt enviado al modelo.\" \n ],\n \"unsupported_claims\": []\n}",
-          "total_duration": 3838449400
+          "prompt_eval_duration": 191549000,
+          "response": "{\n \"answer\": \"The provided context describes how to connect the reviewer's stored chunks, recovered evidence, and final model prompts. It outlines the Trace Explorer interface for displaying evidence, chunks, and reports, emphasizing provenance linking between recovered evidence and compiled context.\",\n \"citations\": [],\n \"unsupported_claims\": []\n}",
+          "total_duration": 9273203200
         },
-        "text": "The provided context describes how to connect the reviewer's stored chunks, recovered evidence, and final model prompts. It outlines the Trace Explorer's role in displaying the retrieved evidence separately from the corpus's stored chunks. The UI should display both the recovered evidence and the corpus's stored chunks.  Trace reports will ensure provenance by linking recovered evidence to compiled context. Finally, the Trace Explorer UI should show the selected query, summary of data stored, and the prompt sent to the model.",
+        "text": "The provided context describes how to connect the reviewer's stored chunks, recovered evidence, and final model prompts. It outlines the Trace Explorer interface for displaying evidence, chunks, and reports, emphasizing provenance linking between recovered evidence and compiled context.",
+        "thinking": "",
+        "thinking_enabled": false,
+        "thinking_latency_ms": 0.0,
+        "thinking_tokens_estimate": 0,
         "unsupported_claims": []
       },
       "input_context": {
@@ -1992,22 +1828,33 @@
         "kind": "raw_retrieved_text"
       },
       "metrics": {
+        "abstention_correctness": 1.0,
         "abstention_rate": 0.0,
         "answer_quality_per_input_token": 0.0,
         "answer_relevance": 0.133333,
+        "certainty_score": 0.15,
         "citation_id_validity": 0.0,
         "citation_validity": 0.0,
         "claim_support_rate": 0.0,
+        "complexity_score": 0.0,
         "context_compression_ratio": 1.0,
         "contradiction_cluster_count": 0,
-        "direct_answer_rate": 0.0,
+        "direct_answer_rate": 1.0,
+        "expected_claim_coverage": 0.0,
+        "expected_claim_support_rate": 0.0,
+        "extra_claim_rate": 1.0,
         "input_token_count": 70,
-        "latency_ms": 5880.226,
+        "latency_ms": 11319.88,
         "noise_filtering_gain": 0.0,
         "prompt_workload_score": 1.45,
+        "quality_score": 0.2,
         "semantic_support_similarity": 0.0,
-        "small_model_efficiency_score": 0.21375,
+        "small_model_efficiency_score": 0.31375,
         "supported_claims_per_100_input_tokens": 0.0,
+        "thinking_enabled_rate": 0.0,
+        "thinking_overhead_ratio": 0.0,
+        "thinking_quality_gain": 0.0,
+        "thinking_tokens_estimate": 0.0,
         "unsupported_claim_rate": 1.0,
         "valid_json_rate": 1.0
       },
@@ -2019,7 +1866,7 @@
         "citations": [
           "83489a02-9aa5-51fe-b211-90e85061461f"
         ],
-        "latency_ms": 4238.163,
+        "latency_ms": 3931.345,
         "model": "gemma2:2b",
         "parse_status": "valid_json",
         "provider": "ollama",
@@ -2410,7 +2257,6 @@
             942,
             167566,
             19515,
-            235248,
             108,
             664,
             163806,
@@ -2466,19 +2312,23 @@
             108,
             235270
           ],
-          "created_at": "2026-06-09T14:42:31.904007Z",
+          "created_at": "2026-06-09T15:25:08.5727055Z",
           "done": true,
           "done_reason": "stop",
-          "eval_count": 85,
-          "eval_duration": 1162998000,
-          "load_duration": 699124000,
+          "eval_count": 84,
+          "eval_duration": 1119435000,
+          "load_duration": 585559500,
           "model": "gemma2:2b",
           "prompt_eval_count": 357,
-          "prompt_eval_duration": 314693000,
-          "response": "{\n \"answer\": \"Los reportes de traza deben hacer auditable la provenance enlazando evidencia recuperada con contexto compilado.\", \n \"citations\": [\n  \"83489a02-9aa5-51fe-b211-90e85061461f\"\n ],\n \"unsupported_claims\": []\n}",
-          "total_duration": 2212471400
+          "prompt_eval_duration": 173019000,
+          "response": "{\n \"answer\": \"Los reportes de traza deben hacer auditable la provenance enlazando evidencia recuperada con contexto compilado.\",\n \"citations\": [\n  \"83489a02-9aa5-51fe-b211-90e85061461f\"\n ],\n \"unsupported_claims\": []\n}",
+          "total_duration": 1900417400
         },
         "text": "Los reportes de traza deben hacer auditable la provenance enlazando evidencia recuperada con contexto compilado.",
+        "thinking": "",
+        "thinking_enabled": false,
+        "thinking_latency_ms": 0.0,
+        "thinking_tokens_estimate": 0,
         "unsupported_claims": []
       },
       "input_context": {
@@ -2486,22 +2336,33 @@
         "kind": "retrieved_context_with_ids"
       },
       "metrics": {
+        "abstention_correctness": 1.0,
         "abstention_rate": 0.0,
         "answer_quality_per_input_token": 1.428571,
         "answer_relevance": 0.266667,
+        "certainty_score": 0.75,
         "citation_id_validity": 1.0,
         "citation_validity": 1.0,
         "claim_support_rate": 1.0,
+        "complexity_score": 0.0,
         "context_compression_ratio": 1.0,
         "contradiction_cluster_count": 0,
         "direct_answer_rate": 1.0,
+        "expected_claim_coverage": 0.0,
+        "expected_claim_support_rate": 0.0,
+        "extra_claim_rate": 1.0,
         "input_token_count": 70,
-        "latency_ms": 4238.163,
+        "latency_ms": 3931.345,
         "noise_filtering_gain": 0.0,
         "prompt_workload_score": 1.2,
+        "quality_score": 0.7,
         "semantic_support_similarity": 0.0,
         "small_model_efficiency_score": 0.77,
         "supported_claims_per_100_input_tokens": 1.428571,
+        "thinking_enabled_rate": 0.0,
+        "thinking_overhead_ratio": 0.0,
+        "thinking_quality_gain": 0.0,
+        "thinking_tokens_estimate": 0.0,
         "unsupported_claim_rate": 0.0,
         "valid_json_rate": 1.0
       },
@@ -2513,7 +2374,7 @@
         "citations": [
           "91dff269-4b64-5a7e-ae51-7627cb5508b5"
         ],
-        "latency_ms": 4496.363,
+        "latency_ms": 4316.811,
         "model": "gemma2:2b",
         "parse_status": "valid_json",
         "provider": "ollama",
@@ -3945,19 +3806,23 @@
             108,
             235270
           ],
-          "created_at": "2026-06-09T14:42:36.43938Z",
+          "created_at": "2026-06-09T15:25:12.921716Z",
           "done": true,
           "done_reason": "stop",
           "eval_count": 77,
-          "eval_duration": 1076205000,
-          "load_duration": 672350900,
+          "eval_duration": 999565000,
+          "load_duration": 617800500,
           "model": "gemma2:2b",
           "prompt_eval_count": 1350,
-          "prompt_eval_duration": 647720000,
+          "prompt_eval_duration": 619126000,
           "response": "{\n  \"answer\": \"La UI debe exponer evidencia recuperada y chunks almacenados del corpus.\",\n  \"citations\": [\n    \"91dff269-4b64-5a7e-ae51-7627cb5508b5\"\n  ],\n  \"unsupported_claims\": []\n}",
-          "total_duration": 2449430400
+          "total_duration": 2265277700
         },
         "text": "La UI debe exponer evidencia recuperada y chunks almacenados del corpus.",
+        "thinking": "",
+        "thinking_enabled": false,
+        "thinking_latency_ms": 0.0,
+        "thinking_tokens_estimate": 0,
         "unsupported_claims": []
       },
       "input_context": {
@@ -4043,22 +3908,33 @@
         "kind": "task_projection_bundle"
       },
       "metrics": {
+        "abstention_correctness": 1.0,
         "abstention_rate": 0.0,
         "answer_quality_per_input_token": 1.162791,
         "answer_relevance": 0.466667,
+        "certainty_score": 0.75,
         "citation_id_validity": 1.0,
         "citation_validity": 1.0,
         "claim_support_rate": 1.0,
+        "complexity_score": 0.0,
         "context_compression_ratio": 0.813953,
         "contradiction_cluster_count": 0,
         "direct_answer_rate": 1.0,
+        "expected_claim_coverage": 0.0,
+        "expected_claim_support_rate": 0.0,
+        "extra_claim_rate": 1.0,
         "input_token_count": 86,
-        "latency_ms": 4496.363,
+        "latency_ms": 4316.811,
         "noise_filtering_gain": -0.228571,
         "prompt_workload_score": 0.91,
+        "quality_score": 0.7,
         "semantic_support_similarity": 0.0,
         "small_model_efficiency_score": 0.767948,
         "supported_claims_per_100_input_tokens": 1.162791,
+        "thinking_enabled_rate": 0.0,
+        "thinking_overhead_ratio": 0.0,
+        "thinking_quality_gain": 0.0,
+        "thinking_tokens_estimate": 0.0,
         "unsupported_claim_rate": 0.0,
         "valid_json_rate": 1.0
       },
@@ -4259,5 +4135,6 @@
     "top_k": 5
   },
   "status": "pass",
-  "store": "sqlite"
+  "store": "sqlite",
+  "think": "off"
 }

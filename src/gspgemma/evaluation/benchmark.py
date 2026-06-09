@@ -12,7 +12,13 @@ from gspgemma.contracts.loader import load_schema_catalog
 from gspgemma.contracts.validator import build_schema_registry, validate_instance
 from gspgemma.ingest.pipeline import build_corpus_index
 from gspgemma.models.mock import answer_with_mock
-from gspgemma.models.ollama import DEFAULT_OLLAMA_BASE_URL, DEFAULT_OLLAMA_MODEL, OllamaProvider
+from gspgemma.models.ollama import (
+    DEFAULT_OLLAMA_BASE_URL,
+    DEFAULT_OLLAMA_MODEL,
+    OllamaProvider,
+    list_available_models,
+    model_supports_thinking,
+)
 from gspgemma.paths import PROJECT_ROOT, reports_root, resolve_project_path
 from gspgemma.projection.pipeline import build_task_projection
 from gspgemma.reports import utc_now, write_report
@@ -39,7 +45,19 @@ METRIC_FIELDS = [
     "direct_answer_rate",
     "small_model_efficiency_score",
     "semantic_support_similarity",
+    "quality_score",
+    "certainty_score",
+    "complexity_score",
+    "expected_claim_coverage",
+    "expected_claim_support_rate",
+    "extra_claim_rate",
+    "abstention_correctness",
+    "thinking_enabled_rate",
+    "thinking_tokens_estimate",
+    "thinking_overhead_ratio",
+    "thinking_quality_gain",
 ]
+DIFFICULTY_SCORES = {"easy": 1.0, "medium": 2.0, "hard": 3.0}
 STOPWORDS = {
     "a",
     "al",
@@ -371,6 +389,118 @@ def semantic_support_similarity(
     return round(len(answer_terms & support_terms) / len(answer_terms | support_terms), 6)
 
 
+def complexity_score(difficulty: str) -> float:
+    return DIFFICULTY_SCORES.get(difficulty, 0.0)
+
+
+def expected_claim_coverage(answer_text: str, expected_claims: list[str]) -> float:
+    if not expected_claims:
+        return 0.0
+    answer_terms = claim_tokens(answer_text)
+    covered = 0
+    for claim in expected_claims:
+        expected_terms = claim_tokens(claim)
+        if not expected_terms:
+            continue
+        overlap = answer_terms & expected_terms
+        if len(overlap) / max(1, len(expected_terms)) >= 0.5:
+            covered += 1
+    return round(covered / len(expected_claims), 6)
+
+
+def expected_claim_support_rate(
+    *,
+    mode: str,
+    answer: dict[str, Any],
+    expected_claims: list[str],
+    evidence_bundle: dict[str, Any],
+    projection_bundle: dict[str, Any],
+) -> float:
+    if not expected_claims:
+        return 0.0
+    citations = [str(citation) for citation in answer.get("citations", [])]
+    if not citations or citation_id_validity(answer, evidence_bundle) == 0.0:
+        return 0.0
+    supports = citation_support_texts(
+        mode=mode,
+        citations=citations,
+        evidence_bundle=evidence_bundle,
+        projection_bundle=projection_bundle,
+    )
+    supported = sum(
+        1 for expected_claim in expected_claims if claim_supported_by_text(expected_claim, supports)
+    )
+    return round(supported / len(expected_claims), 6)
+
+
+def extra_claim_rate(answer_text: str, expected_claims: list[str]) -> float:
+    claims = answer_claims(answer_text)
+    if not claims:
+        return 0.0
+    expected_terms = [claim_tokens(claim) for claim in expected_claims]
+    extra_count = 0
+    for claim in claims:
+        claim_terms = claim_tokens(claim)
+        if not claim_terms:
+            continue
+        if not any(
+            len(claim_terms & terms) / max(1, len(claim_terms)) >= 0.5
+            for terms in expected_terms
+        ):
+            extra_count += 1
+    return round(extra_count / len(claims), 6)
+
+
+def abstention_correctness(answer_text: str, category: str) -> float:
+    abstained = is_abstention(answer_text)
+    if category == "insufficient_evidence":
+        return 1.0 if abstained else 0.0
+    return 0.0 if abstained else 1.0
+
+
+def quality_score(
+    *,
+    support_rate: float,
+    expected_support: float,
+    id_validity: float,
+    valid_json: float,
+    direct_answer: float,
+    unsupported_rate: float,
+    extra_rate: float,
+) -> float:
+    return round(
+        support_rate * 0.3
+        + expected_support * 0.25
+        + id_validity * 0.15
+        + valid_json * 0.1
+        + direct_answer * 0.1
+        + (1.0 - unsupported_rate) * 0.05
+        + (1.0 - extra_rate) * 0.05,
+        6,
+    )
+
+
+def certainty_score(
+    *,
+    support_rate: float,
+    expected_support: float,
+    id_validity: float,
+    abstention_ok: float,
+) -> float:
+    return round(
+        support_rate * 0.35
+        + expected_support * 0.25
+        + id_validity * 0.25
+        + abstention_ok * 0.15,
+        6,
+    )
+
+
+def thinking_overhead_ratio(answer: dict[str, Any], input_tokens: int) -> float:
+    thinking_tokens = float(answer.get("thinking_tokens_estimate") or 0.0)
+    return round(thinking_tokens / max(1, input_tokens), 6)
+
+
 def evidence_context(evidence_bundle: dict[str, Any], *, include_ids: bool) -> str:
     lines = []
     for item in evidence_bundle.get("evidence_items", []):
@@ -435,6 +565,7 @@ def answer_with_provider(
     base_url: str,
     temperature: float,
     timeout: float,
+    think: str = "off",
 ) -> dict[str, Any]:
     prompt = build_prompt(
         mode=mode,
@@ -448,6 +579,7 @@ def answer_with_provider(
             base_url=base_url,
             temperature=temperature,
             timeout=timeout,
+            think=think,
         ).generate(mode=mode, query=query, prompt=prompt)
     else:
         started = time.perf_counter()
@@ -463,12 +595,16 @@ def answer_with_provider(
                 "model": "mock",
                 "parse_status": "valid_json",
                 "latency_ms": round((time.perf_counter() - started) * 1000, 3),
+                "thinking_enabled": False,
+                "thinking": "",
+                "thinking_tokens_estimate": 0,
+                "thinking_latency_ms": 0.0,
                 "prompt_eval_count": None,
                 "eval_count": None,
                 "raw_provider_response": raw_provider_response,
             }
         )
-    answer["prompt"] = prompt
+    answer["prompt"] = answer.get("prompt_sent_to_provider", prompt)
     return answer
 
 
@@ -500,14 +636,35 @@ def benchmark_row(
         evidence_bundle=evidence_bundle,
         projection_bundle=projection_bundle,
     )
+    unsupported_rate = unsupported_claim_rate(
+        mode=mode,
+        answer=answer,
+        evidence_bundle=evidence_bundle,
+        projection_bundle=projection_bundle,
+    )
     compression = round(raw_token_count / input_tokens, 6)
     valid_json = 1.0 if answer.get("parse_status") == "valid_json" else 0.0
-    direct_answer = direct_answer_rate(str(answer.get("answer", "")))
+    answer_text = str(answer.get("answer", ""))
+    direct_answer = direct_answer_rate(answer_text)
     workload = prompt_workload_score(
         mode=mode,
         input_tokens=input_tokens,
         contradiction_cluster_count=contradiction_cluster_count,
         projection_bundle=projection_bundle,
+    )
+    expected_claims = [str(claim) for claim in question.get("expected_claims", [])]
+    expected_coverage = expected_claim_coverage(answer_text, expected_claims)
+    expected_support = expected_claim_support_rate(
+        mode=mode,
+        answer=answer,
+        expected_claims=expected_claims,
+        evidence_bundle=evidence_bundle,
+        projection_bundle=projection_bundle,
+    )
+    extra_rate = extra_claim_rate(answer_text, expected_claims)
+    abstention_ok = abstention_correctness(
+        answer_text,
+        str(question.get("category", "uncategorized")),
     )
     return {
         "question_id": question["id"],
@@ -515,18 +672,13 @@ def benchmark_row(
         "difficulty": question.get("difficulty", "unspecified"),
         "mode": mode,
         "query": question["query"],
-        "expected_claims": question.get("expected_claims", []),
+        "expected_claims": expected_claims,
         "relevant_sources": question.get("relevant_sources", []),
         "input_token_count": input_tokens,
         "citation_id_validity": id_validity,
         "citation_validity": id_validity,
         "claim_support_rate": support_rate,
-        "unsupported_claim_rate": unsupported_claim_rate(
-            mode=mode,
-            answer=answer,
-            evidence_bundle=evidence_bundle,
-            projection_bundle=projection_bundle,
-        ),
+        "unsupported_claim_rate": unsupported_rate,
         "answer_relevance": lexical_relevance(question["query"], answer["answer"]),
         "context_compression_ratio": compression,
         "contradiction_cluster_count": contradiction_cluster_count,
@@ -560,6 +712,30 @@ def benchmark_row(
             evidence_bundle=evidence_bundle,
             projection_bundle=projection_bundle,
         ),
+        "quality_score": quality_score(
+            support_rate=support_rate,
+            expected_support=expected_support,
+            id_validity=id_validity,
+            valid_json=valid_json,
+            direct_answer=direct_answer,
+            unsupported_rate=unsupported_rate,
+            extra_rate=extra_rate,
+        ),
+        "certainty_score": certainty_score(
+            support_rate=support_rate,
+            expected_support=expected_support,
+            id_validity=id_validity,
+            abstention_ok=abstention_ok,
+        ),
+        "complexity_score": complexity_score(str(question.get("difficulty", "unspecified"))),
+        "expected_claim_coverage": expected_coverage,
+        "expected_claim_support_rate": expected_support,
+        "extra_claim_rate": extra_rate,
+        "abstention_correctness": abstention_ok,
+        "thinking_enabled_rate": 1.0 if answer.get("thinking_enabled", False) else 0.0,
+        "thinking_tokens_estimate": float(answer.get("thinking_tokens_estimate") or 0.0),
+        "thinking_overhead_ratio": thinking_overhead_ratio(answer, input_tokens),
+        "thinking_quality_gain": 0.0,
         "answer": answer["answer"],
         "citations": answer.get("citations", []),
         "unsupported_claims": answer.get("unsupported_claims", []),
@@ -576,6 +752,9 @@ def benchmark_row(
         "parse_status": answer.get("parse_status", "unknown"),
         "provider": answer.get("provider"),
         "model": answer.get("model"),
+        "thinking_enabled": bool(answer.get("thinking_enabled", False)),
+        "thinking": answer.get("thinking", ""),
+        "thinking_latency_ms": float(answer.get("thinking_latency_ms") or 0.0),
         "prompt_eval_count": answer.get("prompt_eval_count"),
         "eval_count": answer.get("eval_count"),
         "prompt": answer.get("prompt", ""),
@@ -609,6 +788,112 @@ def aggregate_metrics_by_category(
     }
 
 
+def aggregate_metrics_by_difficulty(
+    rows: list[dict[str, Any]],
+) -> dict[str, dict[str, dict[str, float]]]:
+    difficulties = sorted(
+        {row.get("difficulty", "unspecified") for row in rows},
+        key=lambda item: DIFFICULTY_SCORES.get(item, 99.0),
+    )
+    return {
+        difficulty: aggregate_metrics(
+            [row for row in rows if row.get("difficulty", "unspecified") == difficulty]
+        )
+        for difficulty in difficulties
+    }
+
+
+def quality_by_difficulty(rows: list[dict[str, Any]]) -> dict[str, dict[str, float]]:
+    result: dict[str, dict[str, float]] = {}
+    by_difficulty = aggregate_metrics_by_difficulty(rows)
+    for difficulty, modes in by_difficulty.items():
+        result[difficulty] = {
+            mode: modes[mode]["quality_score"]
+            for mode in MODES
+            if mode in modes
+        }
+    return result
+
+
+def complexity_stress_summary(rows: list[dict[str, Any]]) -> dict[str, dict[str, float]]:
+    by_difficulty = aggregate_metrics_by_difficulty(rows)
+    summary: dict[str, dict[str, float]] = {}
+    for mode in MODES:
+        easy = by_difficulty.get("easy", {}).get(mode, {}).get("quality_score", 0.0)
+        medium = by_difficulty.get("medium", {}).get(mode, {}).get("quality_score", 0.0)
+        hard = by_difficulty.get("hard", {}).get(mode, {}).get("quality_score", 0.0)
+        hard_retention = round(hard / easy, 6) if easy else 0.0
+        medium_retention = round(medium / easy, 6) if easy else 0.0
+        summary[mode] = {
+            "easy_quality": easy,
+            "medium_quality": medium,
+            "hard_quality": hard,
+            "medium_quality_retention": medium_retention,
+            "hard_quality_retention": hard_retention,
+            "complexity_degradation_rate": round(max(0.0, easy - hard) / 2.0, 6),
+        }
+    if "compiled" in summary and "rag" in summary:
+        summary["compiled_vs_rag"] = {
+            "easy_quality_delta": round(
+                summary["compiled"]["easy_quality"] - summary["rag"]["easy_quality"],
+                6,
+            ),
+            "medium_quality_delta": round(
+                summary["compiled"]["medium_quality"] - summary["rag"]["medium_quality"],
+                6,
+            ),
+            "hard_quality_delta": round(
+                summary["compiled"]["hard_quality"] - summary["rag"]["hard_quality"],
+                6,
+            ),
+            "hard_retention_delta": round(
+                summary["compiled"]["hard_quality_retention"]
+                - summary["rag"]["hard_quality_retention"],
+                6,
+            ),
+        }
+    return summary
+
+
+def gsp_scope_overview(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    metrics = aggregate_metrics(rows)
+    compiled = metrics.get("compiled", {})
+    rag = metrics.get("rag", {})
+    raw = metrics.get("raw", {})
+    stress = complexity_stress_summary(rows)
+    return {
+        "quality": {
+            "raw": raw.get("quality_score", 0.0),
+            "rag": rag.get("quality_score", 0.0),
+            "compiled": compiled.get("quality_score", 0.0),
+            "compiled_vs_rag_delta": round(
+                compiled.get("quality_score", 0.0) - rag.get("quality_score", 0.0),
+                6,
+            ),
+        },
+        "certainty": {
+            "raw": raw.get("certainty_score", 0.0),
+            "rag": rag.get("certainty_score", 0.0),
+            "compiled": compiled.get("certainty_score", 0.0),
+        },
+        "complexity": stress,
+        "efficiency": {
+            "support_per_100_tokens": compiled.get(
+                "supported_claims_per_100_input_tokens",
+                0.0,
+            ),
+            "compression": compiled.get("context_compression_ratio", 0.0),
+            "workload": compiled.get("prompt_workload_score", 0.0),
+            "small_model_efficiency": compiled.get("small_model_efficiency_score", 0.0),
+        },
+        "thinking": {
+            "enabled_rate": compiled.get("thinking_enabled_rate", 0.0),
+            "overhead_ratio": compiled.get("thinking_overhead_ratio", 0.0),
+            "quality_gain": compiled.get("thinking_quality_gain", 0.0),
+        },
+    }
+
+
 def run_benchmark(
     dataset_path: Path | str,
     *,
@@ -617,6 +902,7 @@ def run_benchmark(
     base_url: str = DEFAULT_OLLAMA_BASE_URL,
     temperature: float = 0.0,
     timeout: float = 120.0,
+    think: str = "off",
     corpus_dir: Path | str = PROJECT_ROOT / "examples" / "corpus",
     top_k: int = 5,
     store: str = "json",
@@ -668,6 +954,7 @@ def run_benchmark(
                 base_url=base_url,
                 temperature=temperature,
                 timeout=timeout,
+                think=think,
             )
             rows.append(
                 benchmark_row(
@@ -687,12 +974,140 @@ def run_benchmark(
         "dataset": str(resolve_project_path(dataset_path)),
         "provider": provider,
         "model": model if provider == "ollama" else "mock",
+        "think": think if provider == "ollama" else "off",
         "modes": MODES,
         "checked_count": len(rows),
         "failed_count": 0,
         "failures": [],
         "metrics": aggregate_metrics(rows),
         "metrics_by_category": aggregate_metrics_by_category(rows),
+        "metrics_by_difficulty": aggregate_metrics_by_difficulty(rows),
+        "quality_by_difficulty": quality_by_difficulty(rows),
+        "complexity_stress": complexity_stress_summary(rows),
+        "gsp_scope_overview": gsp_scope_overview(rows),
+        "rows": rows,
+    }
+
+
+def apply_thinking_quality_gain(rows: list[dict[str, Any]]) -> None:
+    baselines = {
+        (row.get("model"), row.get("question_id"), row.get("mode")): row["quality_score"]
+        for row in rows
+        if row.get("experiment_think") == "off"
+    }
+    for row in rows:
+        if row.get("experiment_think") != "on":
+            row["thinking_quality_gain"] = 0.0
+            continue
+        baseline = baselines.get((row.get("model"), row.get("question_id"), row.get("mode")))
+        row["thinking_quality_gain"] = (
+            round(row["quality_score"] - baseline, 6) if baseline is not None else 0.0
+        )
+
+
+def run_benchmark_matrix(
+    dataset_path: Path | str,
+    *,
+    provider: str = "ollama",
+    models: list[str] | None = None,
+    thinking_modes: list[str] | None = None,
+    skip_missing_models: bool = False,
+    base_url: str = DEFAULT_OLLAMA_BASE_URL,
+    temperature: float = 0.0,
+    timeout: float = 120.0,
+    corpus_dir: Path | str = PROJECT_ROOT / "examples" / "corpus",
+    top_k: int = 5,
+    store: str = "json",
+) -> dict[str, Any]:
+    selected_models = models or [DEFAULT_OLLAMA_MODEL]
+    selected_thinking_modes = thinking_modes or ["off"]
+    if provider != "ollama":
+        selected_models = ["mock"]
+        selected_thinking_modes = ["off"]
+    available_models = (
+        list_available_models(base_url=base_url, timeout=timeout)
+        if provider == "ollama"
+        else set(selected_models)
+    )
+    rows: list[dict[str, Any]] = []
+    experiments: list[dict[str, Any]] = []
+    skipped: list[dict[str, str]] = []
+
+    for model in selected_models:
+        if provider == "ollama" and model not in available_models:
+            message = f"model {model} is not installed in Ollama"
+            if skip_missing_models:
+                skipped.append({"model": model, "think": "*", "reason": message})
+                continue
+            raise RuntimeError(message)
+        for think in selected_thinking_modes:
+            if think == "on" and provider == "ollama" and not model_supports_thinking(model):
+                skipped.append(
+                    {
+                        "model": model,
+                        "think": think,
+                        "reason": "model is not marked thinking-capable",
+                    }
+                )
+                continue
+            experiment_id = f"{model.replace(':', '_')}__think_{think}"
+            result = run_benchmark(
+                dataset_path,
+                provider=provider,
+                model=model,
+                base_url=base_url,
+                temperature=temperature,
+                timeout=timeout,
+                think=think,
+                corpus_dir=corpus_dir,
+                top_k=top_k,
+                store=store,
+            )
+            for row in result["rows"]:
+                row["experiment_id"] = experiment_id
+                row["experiment_model"] = result["model"]
+                row["experiment_think"] = think
+            rows.extend(result["rows"])
+            experiments.append(
+                {
+                    "experiment_id": experiment_id,
+                    "model": result["model"],
+                    "think": think,
+                    "checked_count": result["checked_count"],
+                    "metrics": result["metrics"],
+                    "complexity_stress": result["complexity_stress"],
+                    "gsp_scope_overview": result["gsp_scope_overview"],
+                }
+            )
+
+    apply_thinking_quality_gain(rows)
+    metrics_by_experiment = {
+        experiment["experiment_id"]: aggregate_metrics(
+            [row for row in rows if row.get("experiment_id") == experiment["experiment_id"]]
+        )
+        for experiment in experiments
+    }
+    for experiment in experiments:
+        experiment["metrics"] = metrics_by_experiment[experiment["experiment_id"]]
+        experiment_rows = [
+            row for row in rows if row.get("experiment_id") == experiment["experiment_id"]
+        ]
+        experiment["complexity_stress"] = complexity_stress_summary(experiment_rows)
+        experiment["gsp_scope_overview"] = gsp_scope_overview(experiment_rows)
+
+    return {
+        "status": "pass",
+        "generated_at": utc_now(),
+        "dataset": str(resolve_project_path(dataset_path)),
+        "provider": provider,
+        "models": selected_models,
+        "thinking_modes": selected_thinking_modes,
+        "checked_count": len(rows),
+        "failed_count": 0,
+        "failures": [],
+        "skipped": skipped,
+        "experiments": experiments,
+        "metrics_by_experiment": metrics_by_experiment,
         "rows": rows,
     }
 
@@ -724,45 +1139,183 @@ def write_comparison_csv(result: dict[str, Any], root: Path | None = None) -> Pa
         "direct_answer_rate",
         "small_model_efficiency_score",
         "semantic_support_similarity",
+        "quality_score",
+        "certainty_score",
+        "complexity_score",
+        "expected_claim_coverage",
+        "expected_claim_support_rate",
+        "extra_claim_rate",
+        "abstention_correctness",
+        "thinking_enabled_rate",
+        "thinking_tokens_estimate",
+        "thinking_overhead_ratio",
+        "thinking_quality_gain",
     ]
     with target.open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=fields)
         writer.writeheader()
         for row in result["rows"]:
-            writer.writerow({field: row[field] for field in fields})
+            writer.writerow({field: row.get(field) for field in fields})
     return target
 
 
 def write_benchmark_markdown(result: dict[str, Any], root: Path | None = None) -> Path:
     target_root = root or reports_root()
     target_root.mkdir(parents=True, exist_ok=True)
+    scope = result.get("gsp_scope_overview", {})
+    quality = scope.get("quality", {})
+    certainty = scope.get("certainty", {})
+    efficiency = scope.get("efficiency", {})
+    thinking = scope.get("thinking", {})
+    stress = result.get("complexity_stress", {})
+    compiled_delta = stress.get("compiled_vs_rag", {})
     lines = [
         "# GSP-Gemma Benchmark",
         "",
         f"- Status: {result['status']}",
         f"- Provider: {result['provider']}",
+        f"- Model: {result['model']}",
+        f"- Thinking: {result.get('think', 'off')}",
         f"- Checked rows: {result['checked_count']}",
+        "",
+        "## Executive Interpretation",
+        "",
+        f"- Compiled quality delta vs RAG: {quality.get('compiled_vs_rag_delta', 0.0)}.",
+        (
+            "- Compiled hard-complexity retention delta vs RAG: "
+            f"{compiled_delta.get('hard_retention_delta', 0.0)}."
+        ),
+        (
+            f"- Compiled workload: {efficiency.get('workload', 0.0)}; "
+            f"compression: {efficiency.get('compression', 0.0)}; "
+            "support per 100 input tokens: "
+            f"{efficiency.get('support_per_100_tokens', 0.0)}."
+        ),
+        "",
+        "## GSP Scope Overview",
+        "",
+        "| dimension | raw | rag | compiled | compiled delta |",
+        "| --- | ---: | ---: | ---: | ---: |",
+        (
+            f"| quality | {quality.get('raw', 0.0)} | {quality.get('rag', 0.0)} | "
+            f"{quality.get('compiled', 0.0)} | "
+            f"{quality.get('compiled_vs_rag_delta', 0.0)} |"
+        ),
+        (
+            f"| certainty | {certainty.get('raw', 0.0)} | {certainty.get('rag', 0.0)} | "
+            f"{certainty.get('compiled', 0.0)} | "
+            f"{round(certainty.get('compiled', 0.0) - certainty.get('rag', 0.0), 6)} |"
+        ),
+        (
+            "| small-model efficiency | n/a | n/a | "
+            f"{efficiency.get('small_model_efficiency', 0.0)} | n/a |"
+        ),
+        (
+            "| thinking overhead | n/a | n/a | "
+            f"{thinking.get('overhead_ratio', 0.0)} | n/a |"
+        ),
         "",
         "## Aggregate By Mode",
         "",
         (
-            "| mode | input tokens | citation IDs | claim support | unsupported | "
-            "compression | contradictions |"
+            "| mode | quality | certainty | input tokens | citation IDs | claim support | "
+            "unsupported | compression | workload | contradictions | thinking overhead |"
         ),
-        "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for mode in MODES:
         metrics = result["metrics"][mode]
         lines.append(
             "| "
             f"{mode} | "
+            f"{metrics['quality_score']} | "
+            f"{metrics['certainty_score']} | "
             f"{metrics['input_token_count']} | "
             f"{metrics['citation_id_validity']} | "
             f"{metrics['claim_support_rate']} | "
             f"{metrics['unsupported_claim_rate']} | "
             f"{metrics['context_compression_ratio']} | "
-            f"{metrics['contradiction_cluster_count']} |"
+            f"{metrics['prompt_workload_score']} | "
+            f"{metrics['contradiction_cluster_count']} | "
+            f"{metrics['thinking_overhead_ratio']} |"
         )
+    lines.extend(
+        [
+            "",
+            "## Complexity Stress Test",
+            "",
+            (
+                "| mode | easy quality | medium quality | hard quality | "
+                "medium retention | hard retention | degradation rate |"
+            ),
+            "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
+        ]
+    )
+    for mode in MODES:
+        metrics = stress.get(mode, {})
+        lines.append(
+            "| "
+            f"{mode} | "
+            f"{metrics.get('easy_quality', 0.0)} | "
+            f"{metrics.get('medium_quality', 0.0)} | "
+            f"{metrics.get('hard_quality', 0.0)} | "
+            f"{metrics.get('medium_quality_retention', 0.0)} | "
+            f"{metrics.get('hard_quality_retention', 0.0)} | "
+            f"{metrics.get('complexity_degradation_rate', 0.0)} |"
+        )
+    lines.extend(
+        [
+            "",
+            "## Aggregate By Difficulty",
+            "",
+            (
+                "| difficulty | mode | quality | certainty | claim support | "
+                "expected support | workload |"
+            ),
+            "| --- | --- | ---: | ---: | ---: | ---: | ---: |",
+        ]
+    )
+    for difficulty, difficulty_metrics in result.get("metrics_by_difficulty", {}).items():
+        for mode in MODES:
+            metrics = difficulty_metrics[mode]
+            lines.append(
+                "| "
+                f"{difficulty} | "
+                f"{mode} | "
+                f"{metrics['quality_score']} | "
+                f"{metrics['certainty_score']} | "
+                f"{metrics['claim_support_rate']} | "
+                f"{metrics['expected_claim_support_rate']} | "
+                f"{metrics['prompt_workload_score']} |"
+            )
+    lines.extend(
+        [
+            "",
+            "## Aggregate By Category",
+            "",
+            (
+                "| category | mode | quality | certainty | citation IDs | claim support | "
+                "expected support | unsupported | compression | workload |"
+            ),
+            "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+        ]
+    )
+    for category, category_metrics in result.get("metrics_by_category", {}).items():
+        for mode in MODES:
+            metrics = category_metrics[mode]
+            lines.append(
+                "| "
+                f"{category} | "
+                f"{mode} | "
+                f"{metrics['quality_score']} | "
+                f"{metrics['certainty_score']} | "
+                f"{metrics['citation_id_validity']} | "
+                f"{metrics['claim_support_rate']} | "
+                f"{metrics['expected_claim_support_rate']} | "
+                f"{metrics['unsupported_claim_rate']} | "
+                f"{metrics['context_compression_ratio']} | "
+                f"{metrics['prompt_workload_score']} |"
+            )
     lines.extend(
         [
             "",
@@ -770,10 +1323,9 @@ def write_benchmark_markdown(result: dict[str, Any], root: Path | None = None) -
             "",
             (
                 "| mode | supported claims / 100 tokens | quality / input token | "
-                "noise filtering gain | prompt workload | direct answer | "
-                "efficiency score | semantic support |"
+                "noise filtering gain | direct answer | efficiency score | semantic support |"
             ),
-            "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+            "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
         ]
     )
     for mode in MODES:
@@ -784,36 +1336,10 @@ def write_benchmark_markdown(result: dict[str, Any], root: Path | None = None) -
             f"{metrics['supported_claims_per_100_input_tokens']} | "
             f"{metrics['answer_quality_per_input_token']} | "
             f"{metrics['noise_filtering_gain']} | "
-            f"{metrics['prompt_workload_score']} | "
             f"{metrics['direct_answer_rate']} | "
             f"{metrics['small_model_efficiency_score']} | "
             f"{metrics['semantic_support_similarity']} |"
         )
-    lines.extend(
-        [
-            "",
-            "## Aggregate By Category",
-            "",
-        (
-            "| category | mode | citation IDs | claim support | unsupported | "
-            "compression | contradictions |"
-        ),
-        "| --- | --- | ---: | ---: | ---: | ---: | ---: |",
-        ]
-    )
-    for category, category_metrics in result.get("metrics_by_category", {}).items():
-        for mode in MODES:
-            metrics = category_metrics[mode]
-            lines.append(
-                "| "
-                f"{category} | "
-                f"{mode} | "
-                f"{metrics['citation_id_validity']} | "
-                f"{metrics['claim_support_rate']} | "
-                f"{metrics['unsupported_claim_rate']} | "
-                f"{metrics['context_compression_ratio']} | "
-                f"{metrics['contradiction_cluster_count']} |"
-            )
     target = target_root / "benchmark.md"
     target.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return target
@@ -830,6 +1356,10 @@ def write_model_runs_jsonl(result: dict[str, Any], root: Path | None = None) -> 
         "mode",
         "provider",
         "model",
+        "thinking_enabled",
+        "thinking",
+        "thinking_tokens_estimate",
+        "thinking_latency_ms",
         "prompt",
         "answer",
         "citations",
@@ -845,6 +1375,89 @@ def write_model_runs_jsonl(result: dict[str, Any], root: Path | None = None) -> 
             handle.write(json.dumps({field: row.get(field) for field in fields}, sort_keys=True))
             handle.write("\n")
     return target
+
+
+def write_matrix_comparison_csv(result: dict[str, Any], root: Path) -> Path:
+    target = root / "comparison.csv"
+    fields = [
+        "experiment_id",
+        "experiment_model",
+        "experiment_think",
+        "question_id",
+        "category",
+        "difficulty",
+        "mode",
+        *METRIC_FIELDS,
+    ]
+    with target.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fields)
+        writer.writeheader()
+        for row in result["rows"]:
+            writer.writerow({field: row.get(field) for field in fields})
+    return target
+
+
+def write_matrix_markdown(result: dict[str, Any], root: Path) -> Path:
+    lines = [
+        "# GSP-Gemma Benchmark Matrix",
+        "",
+        f"- Status: {result['status']}",
+        f"- Provider: {result['provider']}",
+        f"- Checked rows: {result['checked_count']}",
+        f"- Skipped experiments: {len(result.get('skipped', []))}",
+        "",
+        "## GSP Scope By Experiment",
+        "",
+        (
+            "| experiment | quality compiled | certainty compiled | hard retention compiled | "
+            "thinking overhead | thinking quality gain |"
+        ),
+        "| --- | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    for experiment in result.get("experiments", []):
+        scope = experiment.get("gsp_scope_overview", {})
+        compiled = experiment.get("metrics", {}).get("compiled", {})
+        hard_retention = (
+            scope.get("complexity", {})
+            .get("compiled", {})
+            .get("hard_quality_retention", 0.0)
+        )
+        lines.append(
+            "| "
+            f"{experiment['experiment_id']} | "
+            f"{scope.get('quality', {}).get('compiled', 0.0)} | "
+            f"{scope.get('certainty', {}).get('compiled', 0.0)} | "
+            f"{hard_retention} | "
+            f"{compiled.get('thinking_overhead_ratio', 0.0)} | "
+            f"{compiled.get('thinking_quality_gain', 0.0)} |"
+        )
+    if result.get("skipped"):
+        lines.extend(["", "## Skipped", "", "| model | think | reason |", "| --- | --- | --- |"])
+        for item in result["skipped"]:
+            lines.append(f"| {item['model']} | {item['think']} | {item['reason']} |")
+    target = root / "benchmark.md"
+    target.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return target
+
+
+def write_benchmark_matrix_reports(result: dict[str, Any], root: Path | None = None) -> None:
+    target_root = root or reports_root() / "matrix"
+    target_root.mkdir(parents=True, exist_ok=True)
+    metrics_result = {
+        **result,
+        "rows": [
+            {
+                key: value
+                for key, value in row.items()
+                if key not in {"prompt", "raw_provider_response", "thinking"}
+            }
+            for row in result["rows"]
+        ],
+    }
+    write_report("metrics.json", metrics_result, target_root)
+    write_matrix_comparison_csv(result, target_root)
+    write_matrix_markdown(result, target_root)
+    write_model_runs_jsonl(result, target_root)
 
 
 def write_benchmark_reports(result: dict[str, Any], root: Path | None = None) -> None:

@@ -57,6 +57,8 @@
   <h2>Mode: raw</h2>
   
   <div class="grid">
+    <div><h3>Quality</h3><div class="metric">0.216667</div></div>
+    <div><h3>Certainty</h3><div class="metric">0.15</div></div>
     <div><h3>Citation validity</h3><div class="metric">0.0</div></div>
     <div>
       <h3>Unsupported claim rate</h3>
@@ -94,7 +96,7 @@ The corpus does not validate production support for LM Studio.
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;Reviewers connect stored chunks, retrieved evidence, and final model prompts through the UI, which exposes both retrieved evidence and stored corpus chunks. The Trace Explorer displays retrieved evidence separately from stored corpus chunks.  Contradictions are resolved by a reviewer, but this process is deprecated.&quot;,
+  &quot;answer&quot;: &quot;Reviewers connect stored chunks, retrieved evidence, and final model prompts through the UI, which exposes both retrieved evidence and stored corpus chunks. The Trace Explorer displays retrieved evidence separately from stored corpus chunks.  A manual reviewer process is deprecated, and the SQLite database stores documents in a `documents` table and chunks in a `chunks` table.&quot;,
   &quot;citations&quot;: [],
   &quot;claim_cards&quot;: [],
   &quot;coverage_summary&quot;: {},
@@ -107,7 +109,9 @@ The corpus does not validate production support for LM Studio.
   <h2>Mode: rag</h2>
   
   <div class="grid">
-    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
+    <div><h3>Quality</h3><div class="metric">0.2</div></div>
+    <div><h3>Certainty</h3><div class="metric">0.15</div></div>
+    <div><h3>Citation validity</h3><div class="metric">0.0</div></div>
     <div>
       <h3>Unsupported claim rate</h3>
       <div class="metric">1.0</div>
@@ -144,14 +148,8 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;The provided context describes how the UI exposes retrieved evidence and stored corpus chunks, but it doesn&#x27;t detail the process of connecting these elements to final model prompts.&quot;,
-  &quot;citations&quot;: [
-    &quot;1c7eaa79-85e4-5810-82fe-919c46fb1f44&quot;,
-    &quot;f6b037e3-9cf5-5846-a524-c93c68f987d9&quot;,
-    &quot;9ce2a419-e4e0-5237-9567-df50d251577e&quot;,
-    &quot;660c6e42-83b9-57c5-8f62-54c4e5edd389&quot;,
-    &quot;c78bcdca-fb7f-577d-8357-32f1de0d23ff&quot;
-  ],
+  &quot;answer&quot;: &quot;The process of connecting stored chunks, retrieved evidence, and final model prompts is not explicitly described in the provided context.&quot;,
+  &quot;citations&quot;: [],
   &quot;claim_cards&quot;: [],
   &quot;coverage_summary&quot;: {},
   &quot;parse_status&quot;: &quot;valid_json&quot;,
@@ -163,6 +161,8 @@ Context:
   <h2>Mode: compiled</h2>
   
   <div class="grid">
+    <div><h3>Quality</h3><div class="metric">0.55</div></div>
+    <div><h3>Certainty</h3><div class="metric">0.575</div></div>
     <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
     <div>
       <h3>Unsupported claim rate</h3>
@@ -301,7 +301,7 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;The UI must expose retrieved evidence and stored corpus chunks. The process of connecting these elements is not explicitly described in the provided context, but it&#x27;s implied that reviewers use the UI to connect these elements for their review.&quot;,
+  &quot;answer&quot;: &quot;The UI must expose retrieved evidence and stored corpus chunks. The process of connecting these elements is not explicitly described in the provided context, but it&#x27;s implied that reviewers use the UI to connect these elements.&quot;,
   &quot;citations&quot;: [
     &quot;1c7eaa79-85e4-5810-82fe-919c46fb1f44&quot;
   ],

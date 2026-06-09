@@ -484,6 +484,10 @@ UI_HTML = r"""<!doctype html>
         </div>
         <div class="toolbar">
           <select id="variantSelect" aria-label="Language"></select>
+          <select id="categoryFilter" aria-label="Category"></select>
+          <select id="difficultyFilter" aria-label="Difficulty"></select>
+          <select id="modelFilter" aria-label="Model"></select>
+          <select id="thinkingFilter" aria-label="Thinking"></select>
           <select id="questionSelect" aria-label="Question"></select>
           <input id="chunkSearch" class="search" type="search" placeholder="Search stored chunks">
         </div>
@@ -508,7 +512,12 @@ UI_HTML = r"""<!doctype html>
 
   <script>
     const DATA = __GSPGEMMA_DATA__;
-    const state = { variantIndex: 0, questionIndex: 0, activeTab: {} };
+    const state = {
+      variantIndex: 0,
+      questionIndex: 0,
+      activeTab: {},
+      filters: { category: "all", difficulty: "all", model: "all", thinking: "all" },
+    };
     const modes = ["raw", "rag", "compiled"];
     const UI_TEXT = {
       en: {
@@ -592,7 +601,7 @@ UI_HTML = r"""<!doctype html>
       return escapeHtml(JSON.stringify(value ?? {}, null, 2));
     }
 
-    function benchmarkRows(data = currentData()) {
+    function allBenchmarkRows(data = currentData()) {
       const traces = data.benchmark_traces || [];
       if (traces.length) {
         return traces.map((trace) => ({
@@ -617,6 +626,24 @@ UI_HTML = r"""<!doctype html>
       }];
     }
 
+    function rowThinkingValue(row) {
+      return row.thinking_enabled || row.thinking_enabled_rate > 0 ? "on" : "off";
+    }
+
+    function benchmarkRows(data = currentData()) {
+      return allBenchmarkRows(data).filter((question) => {
+        const rows = question.rows || [];
+        if (!rows.length) return true;
+        return rows.some((row) => {
+          const filters = state.filters;
+          return (filters.category === "all" || row.category === filters.category)
+            && (filters.difficulty === "all" || row.difficulty === filters.difficulty)
+            && (filters.model === "all" || row.model === filters.model)
+            && (filters.thinking === "all" || rowThinkingValue(row) === filters.thinking);
+        });
+      });
+    }
+
     function currentQuestion() {
       return benchmarkRows()[state.questionIndex] || {
         id: "none",
@@ -637,9 +664,38 @@ UI_HTML = r"""<!doctype html>
         state.questionIndex = 0;
         state.activeTab = {};
         state.activePromptMode = undefined;
+        state.filters = { category: "all", difficulty: "all", model: "all", thinking: "all" };
+        renderFilterOptions();
         renderQuestionSelect();
         render();
       };
+    }
+
+    function renderFilterOptions() {
+      const rows = allBenchmarkRows().flatMap((question) => question.rows || []);
+      const categories = [...new Set(rows.map((row) => row.category || "uncategorized"))];
+      const difficulties = [...new Set(rows.map((row) => row.difficulty || "unspecified"))];
+      const models = [...new Set(rows.map((row) => row.model || "unknown"))];
+      const thinkingModes = [...new Set(rows.map(rowThinkingValue))];
+      const configs = [
+        ["categoryFilter", "category", ["all", ...categories]],
+        ["difficultyFilter", "difficulty", ["all", ...difficulties]],
+        ["modelFilter", "model", ["all", ...models]],
+        ["thinkingFilter", "thinking", ["all", ...thinkingModes]],
+      ];
+      configs.forEach(([elementId, key, values]) => {
+        const select = document.getElementById(elementId);
+        select.innerHTML = values.map((value) => {
+          return `<option value="${escapeHtml(value)}">${escapeHtml(value)}</option>`;
+        }).join("");
+        select.value = state.filters[key] || "all";
+        select.onchange = () => {
+          state.filters[key] = select.value;
+          state.questionIndex = 0;
+          renderQuestionSelect();
+          render();
+        };
+      });
     }
 
     function renderQuestionSelect() {
@@ -774,6 +830,13 @@ UI_HTML = r"""<!doctype html>
           latency_ms: row.latency_ms,
           valid_json_rate: row.valid_json_rate,
           abstention_rate: row.abstention_rate,
+          quality_score: row.quality_score,
+          certainty_score: row.certainty_score,
+          complexity_score: row.complexity_score,
+          expected_claim_coverage: row.expected_claim_coverage,
+          expected_claim_support_rate: row.expected_claim_support_rate,
+          extra_claim_rate: row.extra_claim_rate,
+          abstention_correctness: row.abstention_correctness,
           supported_claims_per_100_input_tokens:
             row.supported_claims_per_100_input_tokens,
           answer_quality_per_input_token: row.answer_quality_per_input_token,
@@ -782,6 +845,10 @@ UI_HTML = r"""<!doctype html>
           direct_answer_rate: row.direct_answer_rate,
           small_model_efficiency_score: row.small_model_efficiency_score,
           semantic_support_similarity: row.semantic_support_similarity,
+          thinking_enabled_rate: row.thinking_enabled_rate,
+          thinking_tokens_estimate: row.thinking_tokens_estimate,
+          thinking_overhead_ratio: row.thinking_overhead_ratio,
+          thinking_quality_gain: row.thinking_quality_gain,
         })}</pre>`;
       }
       if (tab === "claims") {
@@ -886,6 +953,7 @@ UI_HTML = r"""<!doctype html>
 
     document.getElementById("chunkSearch").addEventListener("input", renderChunks);
     renderVariantSelect();
+    renderFilterOptions();
     renderQuestionSelect();
     render();
   </script>

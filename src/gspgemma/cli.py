@@ -17,7 +17,12 @@ from gspgemma.contracts.validator import (
     validate_contracts,
     validate_instance,
 )
-from gspgemma.evaluation.benchmark import run_benchmark, write_benchmark_reports
+from gspgemma.evaluation.benchmark import (
+    run_benchmark,
+    run_benchmark_matrix,
+    write_benchmark_matrix_reports,
+    write_benchmark_reports,
+)
 from gspgemma.ingest.pipeline import build_corpus_index
 from gspgemma.models.mock import answer_with_mock
 from gspgemma.models.ollama import (
@@ -25,6 +30,7 @@ from gspgemma.models.ollama import (
     DEFAULT_OLLAMA_MODEL,
     OllamaConnectionError,
     OllamaProvider,
+    validate_thinking_mode,
 )
 from gspgemma.observability import (
     inspect_corpus,
@@ -244,6 +250,9 @@ def answer(
     base_url: Annotated[str, typer.Option("--base-url")] = DEFAULT_OLLAMA_BASE_URL,
     temperature: Annotated[float, typer.Option("--temperature")] = 0.0,
     timeout: Annotated[float, typer.Option("--timeout")] = 120.0,
+    think: Annotated[str, typer.Option("--think", help="Thinking mode: off, on, or auto.")] = (
+        "off"
+    ),
 ) -> None:
     if provider not in {"mock", "ollama"}:
         console.print("[red]provider must be mock or ollama.[/red]")
@@ -251,6 +260,11 @@ def answer(
     if mode not in {"raw", "rag", "compiled"}:
         console.print("[red]mode must be raw, rag, or compiled.[/red]")
         raise typer.Exit(1)
+    try:
+        validate_thinking_mode(think)
+    except ValueError as exc:
+        console.print(f"[red]{exc}[/red]")
+        raise typer.Exit(1) from exc
 
     evidence_bundle = None
     projection_bundle = None
@@ -291,8 +305,9 @@ def answer(
                 base_url=base_url,
                 temperature=temperature,
                 timeout=timeout,
+                think=think,
             ).generate(mode=mode, query=query, prompt=prompt)
-            report["prompt"] = prompt
+            report["prompt"] = report.get("prompt_sent_to_provider", prompt)
         except OllamaConnectionError as exc:
             console.print(f"[yellow]Ollama provider unavailable: {exc}[/yellow]")
             raise typer.Exit(2) from exc
@@ -315,6 +330,9 @@ def trace(
     base_url: Annotated[str, typer.Option("--base-url")] = DEFAULT_OLLAMA_BASE_URL,
     temperature: Annotated[float, typer.Option("--temperature")] = 0.0,
     timeout: Annotated[float, typer.Option("--timeout")] = 120.0,
+    think: Annotated[str, typer.Option("--think", help="Thinking mode: off, on, or auto.")] = (
+        "off"
+    ),
     corpus_dir: Annotated[Path, typer.Option("--corpus-dir")] = Path("examples/corpus"),
     top_k: Annotated[int, typer.Option("--top-k", min=1)] = 5,
     store: Annotated[str, typer.Option("--store")] = "json",
@@ -324,6 +342,11 @@ def trace(
         console.print("[red]provider must be mock or ollama.[/red]")
         raise typer.Exit(1)
     try:
+        validate_thinking_mode(think)
+    except ValueError as exc:
+        console.print(f"[red]{exc}[/red]")
+        raise typer.Exit(1) from exc
+    try:
         report = run_trace(
             query=query,
             provider=provider,
@@ -331,6 +354,7 @@ def trace(
             base_url=base_url,
             temperature=temperature,
             timeout=timeout,
+            think=think,
             corpus_dir=corpus_dir,
             top_k=top_k,
             store=store,
@@ -353,6 +377,9 @@ def benchmark(
     base_url: Annotated[str, typer.Option("--base-url")] = DEFAULT_OLLAMA_BASE_URL,
     temperature: Annotated[float, typer.Option("--temperature")] = 0.0,
     timeout: Annotated[float, typer.Option("--timeout")] = 120.0,
+    think: Annotated[str, typer.Option("--think", help="Thinking mode: off, on, or auto.")] = (
+        "off"
+    ),
     corpus_dir: Annotated[Path, typer.Option("--corpus-dir")] = Path("examples/corpus"),
     store: Annotated[str, typer.Option("--store")] = "json",
 ) -> None:
@@ -375,6 +402,11 @@ def benchmark(
     if provider not in {"mock", "ollama"}:
         console.print("[red]provider must be mock or ollama.[/red]")
         raise typer.Exit(1)
+    try:
+        validate_thinking_mode(think)
+    except ValueError as exc:
+        console.print(f"[red]{exc}[/red]")
+        raise typer.Exit(1) from exc
 
     try:
         result = run_benchmark(
@@ -384,6 +416,7 @@ def benchmark(
             base_url=base_url,
             temperature=temperature,
             timeout=timeout,
+            think=think,
             corpus_dir=corpus_dir,
             store=store,
         )
@@ -398,6 +431,60 @@ def benchmark(
     console.print(
         f"[green]Benchmark reports written.[/green] "
         f"rows={len(result['rows'])} reports={root}"
+    )
+
+
+@app.command("benchmark-matrix")
+def benchmark_matrix(
+    dataset: Annotated[Path, typer.Option("--dataset")],
+    provider: Annotated[str, typer.Option("--provider")] = "ollama",
+    models: Annotated[
+        str,
+        typer.Option("--models", help="Comma-separated model names."),
+    ] = DEFAULT_OLLAMA_MODEL,
+    thinking_modes: Annotated[
+        str,
+        typer.Option("--thinking-modes", help="Comma-separated thinking modes."),
+    ] = "off",
+    skip_missing_models: Annotated[
+        bool,
+        typer.Option("--skip-missing-models", help="Skip models missing from Ollama."),
+    ] = False,
+    base_url: Annotated[str, typer.Option("--base-url")] = DEFAULT_OLLAMA_BASE_URL,
+    temperature: Annotated[float, typer.Option("--temperature")] = 0.0,
+    timeout: Annotated[float, typer.Option("--timeout")] = 120.0,
+    corpus_dir: Annotated[Path, typer.Option("--corpus-dir")] = Path("examples/corpus"),
+    store: Annotated[str, typer.Option("--store")] = "json",
+) -> None:
+    validate_store(store)
+    if provider not in {"mock", "ollama"}:
+        console.print("[red]provider must be mock or ollama.[/red]")
+        raise typer.Exit(1)
+    model_list = [item.strip() for item in models.split(",") if item.strip()]
+    think_list = [item.strip() for item in thinking_modes.split(",") if item.strip()]
+    try:
+        for item in think_list:
+            validate_thinking_mode(item)
+        result = run_benchmark_matrix(
+            dataset,
+            provider=provider,
+            models=model_list,
+            thinking_modes=think_list,
+            skip_missing_models=skip_missing_models,
+            base_url=base_url,
+            temperature=temperature,
+            timeout=timeout,
+            corpus_dir=corpus_dir,
+            store=store,
+        )
+    except (OllamaConnectionError, RuntimeError, ValueError) as exc:
+        console.print(f"[yellow]benchmark matrix unavailable: {exc}[/yellow]")
+        raise typer.Exit(2) from exc
+    target = reports_root() / "matrix"
+    write_benchmark_matrix_reports(result, target)
+    console.print(
+        f"[green]Benchmark matrix reports written.[/green] "
+        f"experiments={len(result['experiments'])} rows={len(result['rows'])} reports={target}"
     )
 
 

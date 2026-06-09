@@ -1,16 +1,18 @@
 {
-  "generated_at": "2026-06-09T14:41:51Z",
+  "generated_at": "2026-06-09T15:31:04Z",
   "model": "gemma2:2b",
   "provider": "ollama",
   "query": "What is the current default local model?",
   "question_id": "v2-q04",
   "rows": [
     {
+      "abstention_correctness": 1.0,
       "abstention_rate": 0.0,
       "answer": "The current default local model is `gemma2:2b`.",
       "answer_quality_per_input_token": 0.0,
       "answer_relevance": 0.857143,
       "category": "direct",
+      "certainty_score": 0.15,
       "citation_id_validity": 0.0,
       "citation_validity": 0.0,
       "citations": [
@@ -18,17 +20,21 @@
       ],
       "claim_cards": [],
       "claim_support_rate": 0.0,
+      "complexity_score": 1.0,
       "context_compression_ratio": 1.0,
       "contradiction_cluster_count": 0,
       "coverage_summary": {},
       "difficulty": "easy",
       "direct_answer_rate": 1.0,
       "eval_count": 56,
+      "expected_claim_coverage": 1.0,
+      "expected_claim_support_rate": 0.0,
       "expected_claims": [
         "The current default local model is gemma2:2b."
       ],
+      "extra_claim_rate": 0.0,
       "input_token_count": 55,
-      "latency_ms": 3950.024,
+      "latency_ms": 3945.588,
       "mode": "raw",
       "model": "gemma2:2b",
       "noise_filtering_gain": 0.0,
@@ -37,6 +43,7 @@
       "prompt_eval_count": 165,
       "prompt_workload_score": 1.3,
       "provider": "ollama",
+      "quality_score": 0.25,
       "query": "What is the current default local model?",
       "question_id": "v2-q04",
       "raw_provider_response": {
@@ -261,17 +268,17 @@
           108,
           235270
         ],
-        "created_at": "2026-06-09T14:36:55.6028248Z",
+        "created_at": "2026-06-09T15:26:12.8167539Z",
         "done": true,
         "done_reason": "stop",
         "eval_count": 56,
-        "eval_duration": 784688000,
-        "load_duration": 680872800,
+        "eval_duration": 783770000,
+        "load_duration": 632843400,
         "model": "gemma2:2b",
         "prompt_eval_count": 165,
-        "prompt_eval_duration": 289443000,
+        "prompt_eval_duration": 325653000,
         "response": "{\n \"answer\": \"The current default local model is `gemma2:2b`.\",\n \"citations\": [\n  \"The current default local model is `gemma2:2b`.\"\n ],\n \"unsupported_claims\": []\n}",
-        "total_duration": 1919355500
+        "total_duration": 1902326800
       },
       "relevant_sources": [
         "06_local_model_providers.md"
@@ -279,16 +286,25 @@
       "semantic_support_similarity": 0.0,
       "small_model_efficiency_score": 0.3175,
       "supported_claims_per_100_input_tokens": 0.0,
+      "thinking": "",
+      "thinking_enabled": false,
+      "thinking_enabled_rate": 0.0,
+      "thinking_latency_ms": 0.0,
+      "thinking_overhead_ratio": 0.0,
+      "thinking_quality_gain": 0.0,
+      "thinking_tokens_estimate": 0.0,
       "unsupported_claim_rate": 1.0,
       "unsupported_claims": [],
       "valid_json_rate": 1.0
     },
     {
+      "abstention_correctness": 1.0,
       "abstention_rate": 0.0,
       "answer": "The current default local model is `gemma2:2b`.",
       "answer_quality_per_input_token": 1.818182,
       "answer_relevance": 0.857143,
       "category": "direct",
+      "certainty_score": 1.0,
       "citation_id_validity": 1.0,
       "citation_validity": 1.0,
       "citations": [
@@ -296,17 +312,21 @@
       ],
       "claim_cards": [],
       "claim_support_rate": 1.0,
+      "complexity_score": 1.0,
       "context_compression_ratio": 1.0,
       "contradiction_cluster_count": 0,
       "coverage_summary": {},
       "difficulty": "easy",
       "direct_answer_rate": 1.0,
       "eval_count": 73,
+      "expected_claim_coverage": 1.0,
+      "expected_claim_support_rate": 1.0,
       "expected_claims": [
         "The current default local model is gemma2:2b."
       ],
+      "extra_claim_rate": 0.0,
       "input_token_count": 55,
-      "latency_ms": 3914.3,
+      "latency_ms": 3943.355,
       "mode": "rag",
       "model": "gemma2:2b",
       "noise_filtering_gain": 0.0,
@@ -315,6 +335,7 @@
       "prompt_eval_count": 340,
       "prompt_workload_score": 1.05,
       "provider": "ollama",
+      "quality_score": 1.0,
       "query": "What is the current default local model?",
       "question_id": "v2-q04",
       "raw_provider_response": {
@@ -731,17 +752,17 @@
           108,
           235270
         ],
-        "created_at": "2026-06-09T14:36:59.5402834Z",
+        "created_at": "2026-06-09T15:26:16.7895794Z",
         "done": true,
         "done_reason": "stop",
         "eval_count": 73,
-        "eval_duration": 917917000,
-        "load_duration": 592996000,
+        "eval_duration": 922966000,
+        "load_duration": 623617600,
         "model": "gemma2:2b",
         "prompt_eval_count": 340,
-        "prompt_eval_duration": 359681000,
+        "prompt_eval_duration": 343267000,
         "response": "{\n \"answer\": \"The current default local model is `gemma2:2b`.\",\n \"citations\": [\n  \"a4fc57a4-2767-57fe-a585-de028ad576ff\"\n ],\n \"unsupported_claims\": []\n}",
-        "total_duration": 1891948600
+        "total_duration": 1909838000
       },
       "relevant_sources": [
         "06_local_model_providers.md"
@@ -749,16 +770,25 @@
       "semantic_support_similarity": 0.0,
       "small_model_efficiency_score": 0.77375,
       "supported_claims_per_100_input_tokens": 1.818182,
+      "thinking": "",
+      "thinking_enabled": false,
+      "thinking_enabled_rate": 0.0,
+      "thinking_latency_ms": 0.0,
+      "thinking_overhead_ratio": 0.0,
+      "thinking_quality_gain": 0.0,
+      "thinking_tokens_estimate": 0.0,
       "unsupported_claim_rate": 0.0,
       "unsupported_claims": [],
       "valid_json_rate": 1.0
     },
     {
+      "abstention_correctness": 1.0,
       "abstention_rate": 0.0,
       "answer": "The current default local model is `gemma2:2b`",
       "answer_quality_per_input_token": 4.166667,
       "answer_relevance": 0.857143,
       "category": "direct",
+      "certainty_score": 1.0,
       "citation_id_validity": 1.0,
       "citation_validity": 1.0,
       "citations": [
@@ -790,6 +820,7 @@
         }
       ],
       "claim_support_rate": 1.0,
+      "complexity_score": 1.0,
       "context_compression_ratio": 2.291667,
       "contradiction_cluster_count": 0,
       "coverage_summary": {
@@ -813,11 +844,14 @@
       "difficulty": "easy",
       "direct_answer_rate": 1.0,
       "eval_count": 77,
+      "expected_claim_coverage": 1.0,
+      "expected_claim_support_rate": 1.0,
       "expected_claims": [
         "The current default local model is gemma2:2b."
       ],
+      "extra_claim_rate": 0.0,
       "input_token_count": 24,
-      "latency_ms": 4115.532,
+      "latency_ms": 4123.231,
       "mode": "compiled",
       "model": "gemma2:2b",
       "noise_filtering_gain": 0.563636,
@@ -826,6 +860,7 @@
       "prompt_eval_count": 790,
       "prompt_workload_score": 0.29,
       "provider": "ollama",
+      "quality_score": 1.0,
       "query": "What is the current default local model?",
       "question_id": "v2-q04",
       "raw_provider_response": {
@@ -1696,17 +1731,17 @@
           108,
           235270
         ],
-        "created_at": "2026-06-09T14:37:03.6788807Z",
+        "created_at": "2026-06-09T15:26:20.9372924Z",
         "done": true,
         "done_reason": "stop",
         "eval_count": 77,
-        "eval_duration": 975976000,
-        "load_duration": 612687700,
+        "eval_duration": 971090000,
+        "load_duration": 602463400,
         "model": "gemma2:2b",
         "prompt_eval_count": 790,
-        "prompt_eval_duration": 482060000,
+        "prompt_eval_duration": 495369000,
         "response": "{\n  \"answer\": \"The current default local model is `gemma2:2b`\",\n  \"citations\": [\n    \"a4fc57a4-2767-57fe-a585-de028ad576ff\"\n  ],\n  \"unsupported_claims\": []\n}",
-        "total_duration": 2098045100
+        "total_duration": 2097663300
       },
       "relevant_sources": [
         "06_local_model_providers.md"
@@ -1714,6 +1749,13 @@
       "semantic_support_similarity": 0.0,
       "small_model_efficiency_score": 0.857333,
       "supported_claims_per_100_input_tokens": 4.166667,
+      "thinking": "",
+      "thinking_enabled": false,
+      "thinking_enabled_rate": 0.0,
+      "thinking_latency_ms": 0.0,
+      "thinking_overhead_ratio": 0.0,
+      "thinking_quality_gain": 0.0,
+      "thinking_tokens_estimate": 0.0,
       "unsupported_claim_rate": 0.0,
       "unsupported_claims": [],
       "valid_json_rate": 1.0

@@ -1,16 +1,18 @@
 {
-  "generated_at": "2026-06-09T14:48:28Z",
+  "generated_at": "2026-06-09T15:36:54Z",
   "model": "gemma2:2b",
   "provider": "ollama",
   "query": "Despu\u00e9s del incidente de mayo, \u00bfqu\u00e9 debe revisarse antes de publicar?",
   "question_id": "v2-es-q20",
   "rows": [
     {
+      "abstention_correctness": 1.0,
       "abstention_rate": 0.0,
       "answer": "Antes de publicar, se debe revisar proveedor, modelo, cantidad de filas y ruta de dataset.",
       "answer_quality_per_input_token": 0.0,
       "answer_relevance": 0.4,
       "category": "version_conflict",
+      "certainty_score": 0.15,
       "citation_id_validity": 0.0,
       "citation_validity": 0.0,
       "citations": [
@@ -18,18 +20,22 @@
       ],
       "claim_cards": [],
       "claim_support_rate": 0.0,
+      "complexity_score": 2.0,
       "context_compression_ratio": 1.0,
       "contradiction_cluster_count": 0,
       "coverage_summary": {},
       "difficulty": "medium",
       "direct_answer_rate": 1.0,
       "eval_count": 67,
+      "expected_claim_coverage": 0.0,
+      "expected_claim_support_rate": 0.0,
       "expected_claims": [
         "El checklist de release exige revisar provider, model, row count y dataset path antes de publicar.",
         "La correcci\u00f3n exigi\u00f3 regenerar reportes con provider ollama y rows=24."
       ],
+      "extra_claim_rate": 1.0,
       "input_token_count": 89,
-      "latency_ms": 3773.276,
+      "latency_ms": 3842.421,
       "mode": "raw",
       "model": "gemma2:2b",
       "noise_filtering_gain": 0.0,
@@ -38,6 +44,7 @@
       "prompt_eval_count": 204,
       "prompt_workload_score": 1.64,
       "provider": "ollama",
+      "quality_score": 0.2,
       "query": "Despu\u00e9s del incidente de mayo, \u00bfqu\u00e9 debe revisarse antes de publicar?",
       "question_id": "v2-es-q20",
       "raw_provider_response": {
@@ -312,17 +319,17 @@
           108,
           235270
         ],
-        "created_at": "2026-06-09T14:47:21.8545235Z",
+        "created_at": "2026-06-09T15:35:48.6356896Z",
         "done": true,
         "done_reason": "stop",
         "eval_count": 67,
-        "eval_duration": 839677000,
-        "load_duration": 591462600,
+        "eval_duration": 894668000,
+        "load_duration": 589646600,
         "model": "gemma2:2b",
         "prompt_eval_count": 204,
-        "prompt_eval_duration": 263244000,
+        "prompt_eval_duration": 278738000,
         "response": "{\n \"answer\": \"Antes de publicar, se debe revisar proveedor, modelo, cantidad de filas y ruta de dataset.\",\n \"citations\": [\n  \"El checklist de release ahora requiere revisar proveedor, modelo, cantidad de filas y ruta de dataset antes de publicar.\"\n ],\n \"unsupported_claims\": []\n}",
-        "total_duration": 1737704800
+        "total_duration": 1806629700
       },
       "relevant_sources": [
         "14_incidente_mayo.md"
@@ -330,16 +337,25 @@
       "semantic_support_similarity": 0.0,
       "small_model_efficiency_score": 0.309,
       "supported_claims_per_100_input_tokens": 0.0,
+      "thinking": "",
+      "thinking_enabled": false,
+      "thinking_enabled_rate": 0.0,
+      "thinking_latency_ms": 0.0,
+      "thinking_overhead_ratio": 0.0,
+      "thinking_quality_gain": 0.0,
+      "thinking_tokens_estimate": 0.0,
       "unsupported_claim_rate": 1.0,
       "unsupported_claims": [],
       "valid_json_rate": 1.0
     },
     {
+      "abstention_correctness": 1.0,
       "abstention_rate": 0.0,
       "answer": "Antes de publicar, se debe revisar proveedor, modelo, cantidad de filas y ruta de dataset.",
       "answer_quality_per_input_token": 1.123596,
       "answer_relevance": 0.4,
       "category": "version_conflict",
+      "certainty_score": 0.75,
       "citation_id_validity": 1.0,
       "citation_validity": 1.0,
       "citations": [
@@ -351,18 +367,22 @@
       ],
       "claim_cards": [],
       "claim_support_rate": 1.0,
+      "complexity_score": 2.0,
       "context_compression_ratio": 1.0,
       "contradiction_cluster_count": 0,
       "coverage_summary": {},
       "difficulty": "medium",
       "direct_answer_rate": 1.0,
       "eval_count": 225,
+      "expected_claim_coverage": 0.0,
+      "expected_claim_support_rate": 0.0,
       "expected_claims": [
         "El checklist de release exige revisar provider, model, row count y dataset path antes de publicar.",
         "La correcci\u00f3n exigi\u00f3 regenerar reportes con provider ollama y rows=24."
       ],
+      "extra_claim_rate": 1.0,
       "input_token_count": 89,
-      "latency_ms": 5898.002,
+      "latency_ms": 5880.762,
       "mode": "rag",
       "model": "gemma2:2b",
       "noise_filtering_gain": 0.0,
@@ -371,6 +391,7 @@
       "prompt_eval_count": 379,
       "prompt_workload_score": 1.39,
       "provider": "ollama",
+      "quality_score": 0.7,
       "query": "Despu\u00e9s del incidente de mayo, \u00bfqu\u00e9 debe revisarse antes de publicar?",
       "question_id": "v2-es-q20",
       "raw_provider_response": {
@@ -978,17 +999,17 @@
           108,
           235270
         ],
-        "created_at": "2026-06-09T14:47:27.7753052Z",
+        "created_at": "2026-06-09T15:35:54.5407949Z",
         "done": true,
         "done_reason": "stop",
         "eval_count": 225,
-        "eval_duration": 2939929000,
-        "load_duration": 591928700,
+        "eval_duration": 2959623000,
+        "load_duration": 543425200,
         "model": "gemma2:2b",
         "prompt_eval_count": 379,
-        "prompt_eval_duration": 299998000,
+        "prompt_eval_duration": 332530000,
         "response": "{\n \"answer\": \"Antes de publicar, se debe revisar proveedor, modelo, cantidad de filas y ruta de dataset.\",\n \"citations\": [\n  \"af4408cd-e785-5d1f-8985-67c74d0e2052\", \n  \"5948e9fe-8499-5f56-ba9e-f876b6d60f00\", \n  \"10ab72ac-c0c3-501e-8935-8a401ed5eb8d\", \n  \"238ac40b-cb6e-5e2b-b555-a06161a920cb\", \n  \"e74720de-c13a-59b8-bb27-f685fab17f92\" \n ]\n}",
-        "total_duration": 3860210500
+        "total_duration": 3862028300
       },
       "relevant_sources": [
         "14_incidente_mayo.md"
@@ -996,16 +1017,25 @@
       "semantic_support_similarity": 0.0,
       "small_model_efficiency_score": 0.76525,
       "supported_claims_per_100_input_tokens": 1.123596,
+      "thinking": "",
+      "thinking_enabled": false,
+      "thinking_enabled_rate": 0.0,
+      "thinking_latency_ms": 0.0,
+      "thinking_overhead_ratio": 0.0,
+      "thinking_quality_gain": 0.0,
+      "thinking_tokens_estimate": 0.0,
       "unsupported_claim_rate": 0.0,
       "unsupported_claims": [],
       "valid_json_rate": 1.0
     },
     {
+      "abstention_correctness": 1.0,
       "abstention_rate": 0.0,
       "answer": "Antes de publicar, se debe revisar proveedor, modelo, cantidad de filas y ruta de dataset.",
       "answer_quality_per_input_token": 0.943396,
       "answer_relevance": 0.4,
       "category": "version_conflict",
+      "certainty_score": 0.75,
       "citation_id_validity": 1.0,
       "citation_validity": 1.0,
       "citations": [
@@ -1057,6 +1087,7 @@
         }
       ],
       "claim_support_rate": 1.0,
+      "complexity_score": 2.0,
       "context_compression_ratio": 0.839623,
       "contradiction_cluster_count": 0,
       "coverage_summary": {
@@ -1086,12 +1117,15 @@
       "difficulty": "medium",
       "direct_answer_rate": 1.0,
       "eval_count": 84,
+      "expected_claim_coverage": 0.0,
+      "expected_claim_support_rate": 0.0,
       "expected_claims": [
         "El checklist de release exige revisar provider, model, row count y dataset path antes de publicar.",
         "La correcci\u00f3n exigi\u00f3 regenerar reportes con provider ollama y rows=24."
       ],
+      "extra_claim_rate": 1.0,
       "input_token_count": 106,
-      "latency_ms": 4353.979,
+      "latency_ms": 4284.884,
       "mode": "compiled",
       "model": "gemma2:2b",
       "noise_filtering_gain": -0.191011,
@@ -1100,6 +1134,7 @@
       "prompt_eval_count": 1410,
       "prompt_workload_score": 1.11,
       "provider": "ollama",
+      "quality_score": 0.7,
       "query": "Despu\u00e9s del incidente de mayo, \u00bfqu\u00e9 debe revisarse antes de publicar?",
       "question_id": "v2-es-q20",
       "raw_provider_response": {
@@ -2597,17 +2632,17 @@
           108,
           235270
         ],
-        "created_at": "2026-06-09T14:47:32.1535827Z",
+        "created_at": "2026-06-09T15:35:58.8481538Z",
         "done": true,
         "done_reason": "stop",
         "eval_count": 84,
-        "eval_duration": 1074066000,
-        "load_duration": 571658300,
+        "eval_duration": 1072047000,
+        "load_duration": 571434800,
         "model": "gemma2:2b",
         "prompt_eval_count": 1410,
-        "prompt_eval_duration": 627268000,
+        "prompt_eval_duration": 563739000,
         "response": "{\n  \"answer\": \"Antes de publicar, se debe revisar proveedor, modelo, cantidad de filas y ruta de dataset.\",\n  \"citations\": [\n    \"af4408cd-e785-5d1f-8985-67c74d0e2052\"\n  ],\n  \"unsupported_claims\": []\n}",
-        "total_duration": 2318096700
+        "total_duration": 2252297200
       },
       "relevant_sources": [
         "14_incidente_mayo.md"
@@ -2615,6 +2650,13 @@
       "semantic_support_similarity": 0.0,
       "small_model_efficiency_score": 0.764231,
       "supported_claims_per_100_input_tokens": 0.943396,
+      "thinking": "",
+      "thinking_enabled": false,
+      "thinking_enabled_rate": 0.0,
+      "thinking_latency_ms": 0.0,
+      "thinking_overhead_ratio": 0.0,
+      "thinking_quality_gain": 0.0,
+      "thinking_tokens_estimate": 0.0,
       "unsupported_claim_rate": 0.0,
       "unsupported_claims": [],
       "valid_json_rate": 1.0

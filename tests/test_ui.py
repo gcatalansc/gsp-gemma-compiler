@@ -81,6 +81,17 @@ def seed_reports(root) -> None:
                         "direct_answer_rate": 0.0,
                         "small_model_efficiency_score": 0.0,
                         "semantic_support_similarity": 0.0,
+                        "quality_score": 0.0,
+                        "certainty_score": 0.0,
+                        "complexity_score": 1.0,
+                        "expected_claim_coverage": 0.0,
+                        "expected_claim_support_rate": 0.0,
+                        "extra_claim_rate": 0.0,
+                        "abstention_correctness": 1.0,
+                        "thinking_enabled_rate": 0.0,
+                        "thinking_tokens_estimate": 0.0,
+                        "thinking_overhead_ratio": 0.0,
+                        "thinking_quality_gain": 0.0,
                     }
                 ],
             }
@@ -135,6 +146,17 @@ def seed_spanish_reports(root) -> None:
                         "direct_answer_rate": 1.0,
                         "small_model_efficiency_score": 0.9,
                         "semantic_support_similarity": 0.0,
+                        "quality_score": 0.9,
+                        "certainty_score": 0.9,
+                        "complexity_score": 1.0,
+                        "expected_claim_coverage": 1.0,
+                        "expected_claim_support_rate": 1.0,
+                        "extra_claim_rate": 0.0,
+                        "abstention_correctness": 1.0,
+                        "thinking_enabled_rate": 0.0,
+                        "thinking_tokens_estimate": 0.0,
+                        "thinking_overhead_ratio": 0.0,
+                        "thinking_quality_gain": 0.0,
                     }
                 ],
             }
@@ -160,6 +182,11 @@ def test_write_ui_assets_embeds_reports(tmp_path) -> None:
     assert "coverage_summary" in html
     assert "small_model_efficiency_score" in html
     assert "prompt_workload_score" in html
+    assert "quality_score" in html
+    assert "certainty_score" in html
+    assert "categoryFilter" in html
+    assert "difficultyFilter" in html
+    assert "thinkingFilter" in html
     assert "stored chunk" in html
     assert data["benchmark_traces"][0]["question_id"] == "q1"
 

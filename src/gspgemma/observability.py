@@ -144,6 +144,7 @@ def run_trace(
     base_url: str = DEFAULT_OLLAMA_BASE_URL,
     temperature: float = 0.0,
     timeout: float = 120.0,
+    think: str = "off",
     corpus_dir: Path | str | None = None,
     top_k: int = 5,
     store: str = "json",
@@ -187,6 +188,7 @@ def run_trace(
             base_url=base_url,
             temperature=temperature,
             timeout=timeout,
+            think=think,
         )
         row = benchmark_row(
             question={"id": "trace", "query": query},
@@ -205,12 +207,16 @@ def run_trace(
                     evidence_bundle=evidence_bundle,
                     projection_bundle=projection_bundle,
                 ),
-                "prompt": prompt,
+                "prompt": answer.get("prompt", prompt),
                 "answer": {
                     "provider": answer.get("provider"),
                     "model": answer.get("model"),
                     "parse_status": answer.get("parse_status"),
                     "latency_ms": answer.get("latency_ms"),
+                    "thinking_enabled": answer.get("thinking_enabled", False),
+                    "thinking": answer.get("thinking", ""),
+                    "thinking_tokens_estimate": answer.get("thinking_tokens_estimate", 0),
+                    "thinking_latency_ms": answer.get("thinking_latency_ms", 0.0),
                     "text": answer.get("answer"),
                     "citations": answer.get("citations", []),
                     "unsupported_claims": answer.get("unsupported_claims", []),
@@ -226,6 +232,7 @@ def run_trace(
         "query": query,
         "provider": provider,
         "model": model if provider == "ollama" else "mock",
+        "think": think if provider == "ollama" else "off",
         "store": store,
         "corpus": {
             "document_count": len(index.get("documents", [])),
@@ -307,6 +314,8 @@ def json_block(payload: Any) -> str:
 
 
 def metric_cards(metrics: dict[str, Any]) -> str:
+    quality = metrics.get("quality_score")
+    certainty = metrics.get("certainty_score")
     citation_validity = metrics.get("citation_validity")
     unsupported_claim_rate = metrics.get("unsupported_claim_rate")
     input_token_count = metrics.get("input_token_count")
@@ -315,6 +324,8 @@ def metric_cards(metrics: dict[str, Any]) -> str:
     efficiency = metrics.get("small_model_efficiency_score")
     return f"""
   <div class="grid">
+    <div><h3>Quality</h3><div class="metric">{quality}</div></div>
+    <div><h3>Certainty</h3><div class="metric">{certainty}</div></div>
     <div><h3>Citation validity</h3><div class="metric">{citation_validity}</div></div>
     <div>
       <h3>Unsupported claim rate</h3>

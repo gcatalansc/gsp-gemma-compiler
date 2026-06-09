@@ -1,16 +1,18 @@
 {
-  "generated_at": "2026-06-09T14:48:28Z",
+  "generated_at": "2026-06-09T15:36:54Z",
   "model": "gemma2:2b",
   "provider": "ollama",
   "query": "\u00bfQu\u00e9 caracter\u00edsticas de plataforma no pueden implementarse en el MVP?",
   "question_id": "v2-es-q15",
   "rows": [
     {
+      "abstention_correctness": 1.0,
       "abstention_rate": 0.0,
       "answer": "Las caracter\u00edsticas de plataforma que no se pueden implementar en el MVP son: autenticaci\u00f3n, memoria larga, runtime distribuido y ejecuci\u00f3n de trading MT5.",
       "answer_quality_per_input_token": 0.0,
       "answer_relevance": 0.8,
       "category": "negative_constraint",
+      "certainty_score": 0.15,
       "citation_id_validity": 0.0,
       "citation_validity": 0.0,
       "citations": [
@@ -21,18 +23,22 @@
       ],
       "claim_cards": [],
       "claim_support_rate": 0.0,
+      "complexity_score": 1.0,
       "context_compression_ratio": 1.0,
       "contradiction_cluster_count": 0,
       "coverage_summary": {},
       "difficulty": "easy",
       "direct_answer_rate": 1.0,
       "eval_count": 134,
+      "expected_claim_coverage": 1.0,
+      "expected_claim_support_rate": 0.0,
       "expected_claims": [
         "El repositorio no debe implementar ejecuci\u00f3n de trading MT5 en el MVP.",
         "El repositorio no debe implementar autenticaci\u00f3n, memoria larga ni runtime distribuido en el MVP."
       ],
+      "extra_claim_rate": 0.0,
       "input_token_count": 60,
-      "latency_ms": 4830.0,
+      "latency_ms": 4865.387,
       "mode": "raw",
       "model": "gemma2:2b",
       "noise_filtering_gain": 0.0,
@@ -41,6 +47,7 @@
       "prompt_eval_count": 163,
       "prompt_workload_score": 1.35,
       "provider": "ollama",
+      "quality_score": 0.25,
       "query": "\u00bfQu\u00e9 caracter\u00edsticas de plataforma no pueden implementarse en el MVP?",
       "question_id": "v2-es-q15",
       "raw_provider_response": {
@@ -341,17 +348,17 @@
           108,
           235270
         ],
-        "created_at": "2026-06-09T14:46:13.9841559Z",
+        "created_at": "2026-06-09T15:34:40.444792Z",
         "done": true,
         "done_reason": "stop",
         "eval_count": 134,
-        "eval_duration": 1749742000,
-        "load_duration": 590617900,
+        "eval_duration": 1747694000,
+        "load_duration": 602715800,
         "model": "gemma2:2b",
         "prompt_eval_count": 163,
-        "prompt_eval_duration": 272919000,
+        "prompt_eval_duration": 284757000,
         "response": "{\n \"answer\": \"Las caracter\u00edsticas de plataforma que no se pueden implementar en el MVP son: autenticaci\u00f3n, memoria larga, runtime distribuido y ejecuci\u00f3n de trading MT5.\",\n \"citations\": [\n  \"El repositorio no debe implementar autenticaci\u00f3n en el MVP.\",\n  \"El repositorio no debe implementar memoria larga en el MVP.\",\n  \"El repositorio no debe implementar runtime distribuido en el MVP.\",\n  \"El incidente mostr\u00f3 que los tests pueden mutar el directorio de reportes por defecto si `GSPGEMMA_REPORTS_DIR` no est\u00e1 aislado.\"\n ],\n \"unsupported_claims\": []\n}",
-        "total_duration": 2808437800
+        "total_duration": 2842520700
       },
       "relevant_sources": [
         "12_alcance_no_objetivos.md"
@@ -359,16 +366,25 @@
       "semantic_support_similarity": 0.0,
       "small_model_efficiency_score": 0.31625,
       "supported_claims_per_100_input_tokens": 0.0,
+      "thinking": "",
+      "thinking_enabled": false,
+      "thinking_enabled_rate": 0.0,
+      "thinking_latency_ms": 0.0,
+      "thinking_overhead_ratio": 0.0,
+      "thinking_quality_gain": 0.0,
+      "thinking_tokens_estimate": 0.0,
       "unsupported_claim_rate": 1.0,
       "unsupported_claims": [],
       "valid_json_rate": 1.0
     },
     {
+      "abstention_correctness": 1.0,
       "abstention_rate": 0.0,
       "answer": "No se puede implementar autenticaci\u00f3n, memoria larga, runtime distribuido ni ejecuci\u00f3n de trading MT5 en el MVP.",
       "answer_quality_per_input_token": 0.0,
       "answer_relevance": 0.5,
       "category": "negative_constraint",
+      "certainty_score": 0.65,
       "citation_id_validity": 1.0,
       "citation_validity": 1.0,
       "citations": [
@@ -380,18 +396,22 @@
       ],
       "claim_cards": [],
       "claim_support_rate": 0.0,
+      "complexity_score": 1.0,
       "context_compression_ratio": 1.0,
       "contradiction_cluster_count": 0,
       "coverage_summary": {},
       "difficulty": "easy",
       "direct_answer_rate": 1.0,
       "eval_count": 235,
+      "expected_claim_coverage": 1.0,
+      "expected_claim_support_rate": 1.0,
       "expected_claims": [
         "El repositorio no debe implementar ejecuci\u00f3n de trading MT5 en el MVP.",
         "El repositorio no debe implementar autenticaci\u00f3n, memoria larga ni runtime distribuido en el MVP."
       ],
+      "extra_claim_rate": 0.0,
       "input_token_count": 60,
-      "latency_ms": 5846.921,
+      "latency_ms": 5910.398,
       "mode": "rag",
       "model": "gemma2:2b",
       "noise_filtering_gain": 0.0,
@@ -400,6 +420,7 @@
       "prompt_eval_count": 337,
       "prompt_workload_score": 1.1,
       "provider": "ollama",
+      "quality_score": 0.65,
       "query": "\u00bfQu\u00e9 caracter\u00edsticas de plataforma no pueden implementarse en el MVP?",
       "question_id": "v2-es-q15",
       "raw_provider_response": {
@@ -975,17 +996,17 @@
           108,
           235270
         ],
-        "created_at": "2026-06-09T14:46:19.8543075Z",
+        "created_at": "2026-06-09T15:34:46.3811152Z",
         "done": true,
         "done_reason": "stop",
         "eval_count": 235,
-        "eval_duration": 3005365000,
-        "load_duration": 487494100,
+        "eval_duration": 2955591000,
+        "load_duration": 584493700,
         "model": "gemma2:2b",
         "prompt_eval_count": 337,
-        "prompt_eval_duration": 291717000,
+        "prompt_eval_duration": 331168000,
         "response": "{\n \"answer\": \"No se puede implementar autenticaci\u00f3n, memoria larga, runtime distribuido ni ejecuci\u00f3n de trading MT5 en el MVP.\",\n \"citations\": [\n  \"3a4258c1-cfd8-5020-8125-3ca0d268f9ff\", \n  \"faf38c65-7d7e-5557-865b-50a047a49097\", \n  \"2806bad7-cd40-5bc6-b80c-a7d3f6395ca6\", \n  \"fd729d01-6f36-5177-bb2e-f6cdf410f09d\", \n  \"e9f95607-912f-59e9-a66c-a486be4c9783\" \n ],\n \"unsupported_claims\": []\n}",
-        "total_duration": 3806840600
+        "total_duration": 3894757000
       },
       "relevant_sources": [
         "12_alcance_no_objetivos.md"
@@ -993,16 +1014,25 @@
       "semantic_support_similarity": 0.0,
       "small_model_efficiency_score": 0.3225,
       "supported_claims_per_100_input_tokens": 0.0,
+      "thinking": "",
+      "thinking_enabled": false,
+      "thinking_enabled_rate": 0.0,
+      "thinking_latency_ms": 0.0,
+      "thinking_overhead_ratio": 0.0,
+      "thinking_quality_gain": 0.0,
+      "thinking_tokens_estimate": 0.0,
       "unsupported_claim_rate": 1.0,
       "unsupported_claims": [],
       "valid_json_rate": 1.0
     },
     {
+      "abstention_correctness": 1.0,
       "abstention_rate": 0.0,
       "answer": "El repositorio no debe implementar autenticaci\u00f3n en el MVP.",
       "answer_quality_per_input_token": 5.555556,
       "answer_relevance": 0.4,
       "category": "negative_constraint",
+      "certainty_score": 0.75,
       "citation_id_validity": 1.0,
       "citation_validity": 1.0,
       "citations": [
@@ -1025,6 +1055,7 @@
         }
       ],
       "claim_support_rate": 1.0,
+      "complexity_score": 1.0,
       "context_compression_ratio": 3.333333,
       "contradiction_cluster_count": 0,
       "coverage_summary": {
@@ -1050,12 +1081,15 @@
       "difficulty": "easy",
       "direct_answer_rate": 1.0,
       "eval_count": 69,
+      "expected_claim_coverage": 1.0,
+      "expected_claim_support_rate": 0.0,
       "expected_claims": [
         "El repositorio no debe implementar ejecuci\u00f3n de trading MT5 en el MVP.",
         "El repositorio no debe implementar autenticaci\u00f3n, memoria larga ni runtime distribuido en el MVP."
       ],
+      "extra_claim_rate": 0.0,
       "input_token_count": 18,
-      "latency_ms": 3917.599,
+      "latency_ms": 3961.746,
       "mode": "compiled",
       "model": "gemma2:2b",
       "noise_filtering_gain": 0.7,
@@ -1064,6 +1098,7 @@
       "prompt_eval_count": 612,
       "prompt_workload_score": 0.23,
       "provider": "ollama",
+      "quality_score": 0.75,
       "query": "\u00bfQu\u00e9 caracter\u00edsticas de plataforma no pueden implementarse en el MVP?",
       "question_id": "v2-es-q15",
       "raw_provider_response": {
@@ -1748,17 +1783,17 @@
           108,
           235270
         ],
-        "created_at": "2026-06-09T14:46:23.7965445Z",
+        "created_at": "2026-06-09T15:34:50.3698368Z",
         "done": true,
         "done_reason": "stop",
         "eval_count": 69,
-        "eval_duration": 891587000,
-        "load_duration": 543423500,
+        "eval_duration": 858274000,
+        "load_duration": 561321100,
         "model": "gemma2:2b",
         "prompt_eval_count": 612,
-        "prompt_eval_duration": 425566000,
+        "prompt_eval_duration": 429623000,
         "response": "{\n  \"answer\": \"El repositorio no debe implementar autenticaci\u00f3n en el MVP.\",\n  \"citations\": [\"3a4258c1-cfd8-5020-8125-3ca0d268f9ff\"],\n  \"unsupported_claims\": []\n}",
-        "total_duration": 1898652300
+        "total_duration": 1891648400
       },
       "relevant_sources": [
         "12_alcance_no_objetivos.md"
@@ -1766,6 +1801,13 @@
       "semantic_support_similarity": 0.0,
       "small_model_efficiency_score": 0.910917,
       "supported_claims_per_100_input_tokens": 5.555556,
+      "thinking": "",
+      "thinking_enabled": false,
+      "thinking_enabled_rate": 0.0,
+      "thinking_latency_ms": 0.0,
+      "thinking_overhead_ratio": 0.0,
+      "thinking_quality_gain": 0.0,
+      "thinking_tokens_estimate": 0.0,
       "unsupported_claim_rate": 0.0,
       "unsupported_claims": [],
       "valid_json_rate": 1.0

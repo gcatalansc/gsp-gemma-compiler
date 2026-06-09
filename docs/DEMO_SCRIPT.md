@@ -13,6 +13,7 @@ uv run python -m gspgemma ingest examples/eval_corpus_v2 --store sqlite
 uv run python -m gspgemma inspect-corpus --corpus-dir examples/eval_corpus_v2 --store sqlite
 uv run python -m gspgemma trace --query "How does a reviewer connect stored chunks, retrieved evidence, and final model prompts?" --corpus-dir examples/eval_corpus_v2 --store sqlite --provider ollama --model gemma2:2b
 uv run python -m gspgemma benchmark --dataset examples/qa_gold_v2.json --corpus-dir examples/eval_corpus_v2 --store sqlite --provider ollama --model gemma2:2b
+uv run python -m gspgemma benchmark-matrix --dataset examples/qa_gold_v2.json --corpus-dir examples/eval_corpus_v2 --store sqlite --provider ollama --models gemma2:2b,gemma3:4b,gemma4:e2b,gemma4:e4b --thinking-modes off,on --skip-missing-models
 uv run python -m gspgemma ui --reports reports --port 7860
 ```
 
@@ -53,6 +54,8 @@ uv run python -m gspgemma ui --reports reports --build-only
 - `mock` keeps CI deterministic, while `ollama` proves the pipeline against a real local model.
 - The benchmark tests whether compiled packets improve citation validity, unsupported claim rate, and context compression.
 - The efficiency metrics test the original GSP thesis: more supported claims per input token, less prompt workload, more direct answers, and better small-model efficiency.
+- The complexity metrics test whether answer quality and certainty survive as questions move from easy to medium and hard.
+- `benchmark-matrix` compares model/thinking experiments under `reports/matrix/`; install Gemma 4 with `ollama pull gemma4:e2b` and `ollama pull gemma4:e4b` when hardware allows.
 - Semantic compilation does not use hidden LLM prompts; deterministic extraction and validation produce bundles before the final model call.
 - Compiled mode now sends claim cards: compact claim text plus supporting quote, evidence ID, source ID, and support hash.
 - Multi-hop compiled mode selects claim cards by query coverage and can attach one secondary quote when another evidence item helps connect the answer.

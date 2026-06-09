@@ -169,12 +169,65 @@ By default it is `0.0` and disabled. Set `GSPGEMMA_ENABLE_SEMANTIC_METRIC=1` to 
 support-term similarity between answer and cited support. This metric is secondary only and does
 not replace deterministic citation validity or claim support.
 
+### quality_score
+
+Deterministic answer quality score. It combines claim support, expected-claim support, citation
+ID validity, valid JSON, directness, unsupported-claim penalty, and extra-claim penalty.
+
+### certainty_score
+
+Grounded certainty proxy. It rewards supported cited answers and correct abstention behavior.
+This is not probabilistic calibration; it measures whether the model had evidence-backed reasons
+to be confident.
+
+### complexity_score
+
+Dataset-derived complexity value: `easy = 1`, `medium = 2`, `hard = 3`.
+
+### expected_claim_coverage
+
+Fraction of dataset `expected_claims` that appear in the answer by deterministic lexical overlap.
+
+### expected_claim_support_rate
+
+Fraction of dataset `expected_claims` supported by the citations emitted by the model.
+
+### extra_claim_rate
+
+Fraction of answer claims that do not align with expected claims. This penalizes unsupported
+or off-scope answer surface.
+
+### abstention_correctness
+
+Whether the model abstained only when the category expects insufficient evidence.
+
+### thinking_enabled_rate
+
+Whether thinking was enabled for the row. Aggregated values represent the fraction of rows with
+thinking enabled.
+
+### thinking_tokens_estimate
+
+Whitespace-token estimate of the separated reasoning trace returned by Ollama.
+
+### thinking_overhead_ratio
+
+Thinking tokens divided by input tokens. Lower is better for equal quality.
+
+### thinking_quality_gain
+
+Quality delta between `thinking=on` and the matching `thinking=off` run for the same model,
+question, and mode. It is `0.0` outside `benchmark-matrix`.
+
 ## Aggregation
 
 `metrics.json` stores:
 
 - `rows`: per-question, per-mode metric records.
 - `metrics`: arithmetic mean per mode for each metric.
+- `metrics_by_difficulty`: arithmetic mean per difficulty and mode.
+- `complexity_stress`: quality retention and degradation by difficulty.
+- `gsp_scope_overview`: compact view of quality, certainty, complexity, efficiency, and thinking.
 - `checked_count`: number of benchmark rows.
 - `failed_count` and `failures`: report-compatible failure fields.
 
@@ -204,3 +257,7 @@ retrieved evidence, model prompts, model answers, and metric aggregates.
 
 The Spanish v2 dataset keeps the same category taxonomy in `examples/qa_gold_v2_es.json`
 so English and Spanish runs remain comparable.
+
+`benchmark-matrix` writes the same metric family under `reports/matrix/` for multiple
+model/thinking experiments. Gemma 4 thinking runs keep the reasoning trace separate from
+the final answer and never use thinking as the primary compilation authority.

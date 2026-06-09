@@ -90,6 +90,17 @@ def test_metrics_profile_documents_report_fields() -> None:
         "direct_answer_rate",
         "small_model_efficiency_score",
         "semantic_support_similarity",
+        "quality_score",
+        "certainty_score",
+        "complexity_score",
+        "expected_claim_coverage",
+        "expected_claim_support_rate",
+        "extra_claim_rate",
+        "abstention_correctness",
+        "thinking_enabled_rate",
+        "thinking_tokens_estimate",
+        "thinking_overhead_ratio",
+        "thinking_quality_gain",
     ]:
         assert field in profile
     assert "raw" in profile

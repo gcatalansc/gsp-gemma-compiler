@@ -1,16 +1,18 @@
 {
-  "generated_at": "2026-06-09T14:48:28Z",
+  "generated_at": "2026-06-09T15:36:54Z",
   "model": "gemma2:2b",
   "provider": "ollama",
   "query": "\u00bfQu\u00e9 debe hacer el sistema cuando la evidencia no puede sostener una respuesta?",
   "question_id": "v2-es-q14",
   "rows": [
     {
+      "abstention_correctness": 0.0,
       "abstention_rate": 0.0,
       "answer": "El sistema debe indicar que la evidencia no es suficiente para sostener la respuesta.",
       "answer_quality_per_input_token": 0.0,
       "answer_relevance": 0.615385,
       "category": "insufficient_evidence",
+      "certainty_score": 0.0,
       "citation_id_validity": 0.0,
       "citation_validity": 0.0,
       "citations": [
@@ -19,18 +21,22 @@
       ],
       "claim_cards": [],
       "claim_support_rate": 0.0,
+      "complexity_score": 3.0,
       "context_compression_ratio": 1.0,
       "contradiction_cluster_count": 0,
       "coverage_summary": {},
       "difficulty": "hard",
       "direct_answer_rate": 1.0,
       "eval_count": 55,
+      "expected_claim_coverage": 0.5,
+      "expected_claim_support_rate": 0.0,
       "expected_claims": [
         "Si la evidencia es insuficiente, la respuesta debe decir que la evidencia validada es insuficiente.",
         "El sistema no debe inventar citas para afirmaciones no soportadas."
       ],
+      "extra_claim_rate": 1.0,
       "input_token_count": 75,
-      "latency_ms": 3736.518,
+      "latency_ms": 3752.231,
       "mode": "raw",
       "model": "gemma2:2b",
       "noise_filtering_gain": 0.0,
@@ -39,6 +45,7 @@
       "prompt_eval_count": 184,
       "prompt_workload_score": 1.5,
       "provider": "ollama",
+      "quality_score": 0.2,
       "query": "\u00bfQu\u00e9 debe hacer el sistema cuando la evidencia no puede sostener una respuesta?",
       "question_id": "v2-es-q14",
       "raw_provider_response": {
@@ -281,17 +288,17 @@
           108,
           235270
         ],
-        "created_at": "2026-06-09T14:46:00.1130936Z",
+        "created_at": "2026-06-09T15:34:26.4929766Z",
         "done": true,
         "done_reason": "stop",
         "eval_count": 55,
-        "eval_duration": 762968000,
-        "load_duration": 571969100,
+        "eval_duration": 758288000,
+        "load_duration": 632021800,
         "model": "gemma2:2b",
         "prompt_eval_count": 184,
-        "prompt_eval_duration": 297892000,
+        "prompt_eval_duration": 260148000,
         "response": "{\n \"answer\": \"El sistema debe indicar que la evidencia no es suficiente para sostener la respuesta.\",\n \"citations\": [\n  \"evidence_id1\",\n  \"evidence_id2\" \n ],\n \"unsupported_claims\": []\n}",
-        "total_duration": 1704214100
+        "total_duration": 1721025600
       },
       "relevant_sources": [
         "11_abstencion_evidencia_insuficiente.md"
@@ -299,16 +306,25 @@
       "semantic_support_similarity": 0.0,
       "small_model_efficiency_score": 0.3125,
       "supported_claims_per_100_input_tokens": 0.0,
+      "thinking": "",
+      "thinking_enabled": false,
+      "thinking_enabled_rate": 0.0,
+      "thinking_latency_ms": 0.0,
+      "thinking_overhead_ratio": 0.0,
+      "thinking_quality_gain": 0.0,
+      "thinking_tokens_estimate": 0.0,
       "unsupported_claim_rate": 1.0,
       "unsupported_claims": [],
       "valid_json_rate": 1.0
     },
     {
+      "abstention_correctness": 0.0,
       "abstention_rate": 0.0,
       "answer": "El sistema debe indicar que la evidencia es insuficiente.",
       "answer_quality_per_input_token": 1.333333,
       "answer_relevance": 0.384615,
       "category": "insufficient_evidence",
+      "certainty_score": 0.725,
       "citation_id_validity": 1.0,
       "citation_validity": 1.0,
       "citations": [
@@ -317,18 +333,22 @@
       ],
       "claim_cards": [],
       "claim_support_rate": 1.0,
+      "complexity_score": 3.0,
       "context_compression_ratio": 1.0,
       "contradiction_cluster_count": 0,
       "coverage_summary": {},
       "difficulty": "hard",
       "direct_answer_rate": 1.0,
       "eval_count": 114,
+      "expected_claim_coverage": 0.5,
+      "expected_claim_support_rate": 0.5,
       "expected_claims": [
         "Si la evidencia es insuficiente, la respuesta debe decir que la evidencia validada es insuficiente.",
         "El sistema no debe inventar citas para afirmaciones no soportadas."
       ],
+      "extra_claim_rate": 0.0,
       "input_token_count": 75,
-      "latency_ms": 4471.226,
+      "latency_ms": 4435.005,
       "mode": "rag",
       "model": "gemma2:2b",
       "noise_filtering_gain": 0.0,
@@ -337,6 +357,7 @@
       "prompt_eval_count": 367,
       "prompt_workload_score": 1.25,
       "provider": "ollama",
+      "quality_score": 0.875,
       "query": "\u00bfQu\u00e9 debe hacer el sistema cuando la evidencia no puede sostener una respuesta?",
       "question_id": "v2-es-q14",
       "raw_provider_response": {
@@ -821,17 +842,17 @@
           108,
           235270
         ],
-        "created_at": "2026-06-09T14:46:04.6093219Z",
+        "created_at": "2026-06-09T15:34:30.9511198Z",
         "done": true,
         "done_reason": "stop",
         "eval_count": 114,
-        "eval_duration": 1447690000,
-        "load_duration": 599995900,
+        "eval_duration": 1434688000,
+        "load_duration": 614660200,
         "model": "gemma2:2b",
         "prompt_eval_count": 367,
-        "prompt_eval_duration": 335010000,
+        "prompt_eval_duration": 349891000,
         "response": "{\n \"answer\": \"El sistema debe indicar que la evidencia es insuficiente.\",\n \"citations\": [\n  \"f26c8996-832e-5e4f-ad6c-b005e90e137a\", \n  \"2d5f1397-0a25-5a03-a00d-e55800e07729\"\n ],\n \"unsupported_claims\": []\n}",
-        "total_duration": 2407305400
+        "total_duration": 2418315700
       },
       "relevant_sources": [
         "11_abstencion_evidencia_insuficiente.md"
@@ -839,16 +860,25 @@
       "semantic_support_similarity": 0.0,
       "small_model_efficiency_score": 0.76875,
       "supported_claims_per_100_input_tokens": 1.333333,
+      "thinking": "",
+      "thinking_enabled": false,
+      "thinking_enabled_rate": 0.0,
+      "thinking_latency_ms": 0.0,
+      "thinking_overhead_ratio": 0.0,
+      "thinking_quality_gain": 0.0,
+      "thinking_tokens_estimate": 0.0,
       "unsupported_claim_rate": 0.0,
       "unsupported_claims": [],
       "valid_json_rate": 1.0
     },
     {
+      "abstention_correctness": 0.0,
       "abstention_rate": 0.0,
       "answer": "El sistema debe indicar que la evidencia no es suficiente para sostener una respuesta.",
       "answer_quality_per_input_token": 0.0,
       "answer_relevance": 0.692308,
       "category": "insufficient_evidence",
+      "certainty_score": 0.375,
       "citation_id_validity": 1.0,
       "citation_validity": 1.0,
       "citations": [
@@ -920,6 +950,7 @@
         }
       ],
       "claim_support_rate": 0.0,
+      "complexity_score": 3.0,
       "context_compression_ratio": 0.590551,
       "contradiction_cluster_count": 0,
       "coverage_summary": {
@@ -951,12 +982,15 @@
       "difficulty": "hard",
       "direct_answer_rate": 1.0,
       "eval_count": 78,
+      "expected_claim_coverage": 0.5,
+      "expected_claim_support_rate": 0.5,
       "expected_claims": [
         "Si la evidencia es insuficiente, la respuesta debe decir que la evidencia validada es insuficiente.",
         "El sistema no debe inventar citas para afirmaciones no soportadas."
       ],
+      "extra_claim_rate": 1.0,
       "input_token_count": 127,
-      "latency_ms": 4411.101,
+      "latency_ms": 4496.281,
       "mode": "compiled",
       "model": "gemma2:2b",
       "noise_filtering_gain": -0.0,
@@ -965,6 +999,7 @@
       "prompt_eval_count": 1899,
       "prompt_workload_score": 1.32,
       "provider": "ollama",
+      "quality_score": 0.475,
       "query": "\u00bfQu\u00e9 debe hacer el sistema cuando la evidencia no puede sostener una respuesta?",
       "question_id": "v2-es-q14",
       "raw_provider_response": {
@@ -2945,17 +2980,17 @@
           108,
           235270
         ],
-        "created_at": "2026-06-09T14:46:09.0452277Z",
+        "created_at": "2026-06-09T15:34:35.4672567Z",
         "done": true,
         "done_reason": "stop",
         "eval_count": 78,
-        "eval_duration": 1012396000,
-        "load_duration": 563995200,
+        "eval_duration": 1022138000,
+        "load_duration": 621666200,
         "model": "gemma2:2b",
         "prompt_eval_count": 1899,
-        "prompt_eval_duration": 765492000,
+        "prompt_eval_duration": 765940000,
         "response": "{\n  \"answer\": \"El sistema debe indicar que la evidencia no es suficiente para sostener una respuesta.\",\n  \"citations\": [\n    \"237d6546-fd86-5df0-a4aa-2090d52ba62d\"\n  ],\n  \"unsupported_claims\": []\n}",
-        "total_duration": 2384734600
+        "total_duration": 2469365300
       },
       "relevant_sources": [
         "11_abstencion_evidencia_insuficiente.md"
@@ -2963,6 +2998,13 @@
       "semantic_support_similarity": 0.0,
       "small_model_efficiency_score": 0.296528,
       "supported_claims_per_100_input_tokens": 0.0,
+      "thinking": "",
+      "thinking_enabled": false,
+      "thinking_enabled_rate": 0.0,
+      "thinking_latency_ms": 0.0,
+      "thinking_overhead_ratio": 0.0,
+      "thinking_quality_gain": 0.0,
+      "thinking_tokens_estimate": 0.0,
       "unsupported_claim_rate": 1.0,
       "unsupported_claims": [],
       "valid_json_rate": 1.0

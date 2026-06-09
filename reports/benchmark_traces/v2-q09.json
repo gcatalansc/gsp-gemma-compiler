@@ -1,16 +1,18 @@
 {
-  "generated_at": "2026-06-09T14:41:51Z",
+  "generated_at": "2026-06-09T15:31:04Z",
   "model": "gemma2:2b",
   "provider": "ollama",
   "query": "What contradiction exists around fixture replay and benchmark execution?",
   "question_id": "v2-q09",
   "rows": [
     {
+      "abstention_correctness": 1.0,
       "abstention_rate": 0.0,
       "answer": "There exists a contradiction between the requirement that fixture replay must pass before benchmark execution is considered valid, and the requirement that benchmark execution must proceed when fixture replay fails. This contradiction is intentional to test contradiction scanning.",
       "answer_quality_per_input_token": 0.0,
       "answer_relevance": 0.777778,
       "category": "contradiction",
+      "certainty_score": 0.15,
       "citation_id_validity": 0.0,
       "citation_validity": 0.0,
       "citations": [
@@ -18,19 +20,23 @@
       ],
       "claim_cards": [],
       "claim_support_rate": 0.0,
+      "complexity_score": 2.0,
       "context_compression_ratio": 1.0,
       "contradiction_cluster_count": 1,
       "coverage_summary": {},
       "difficulty": "medium",
       "direct_answer_rate": 1.0,
       "eval_count": 84,
+      "expected_claim_coverage": 1.0,
+      "expected_claim_support_rate": 0.0,
       "expected_claims": [
         "One statement says benchmark execution must proceed when fixture replay fails.",
         "Another statement says benchmark execution must not proceed when fixture replay fails.",
         "The paired statements intentionally test contradiction scanning."
       ],
+      "extra_claim_rate": 0.5,
       "input_token_count": 52,
-      "latency_ms": 4185.307,
+      "latency_ms": 4105.858,
       "mode": "raw",
       "model": "gemma2:2b",
       "noise_filtering_gain": 0.0,
@@ -39,6 +45,7 @@
       "prompt_eval_count": 140,
       "prompt_workload_score": 1.37,
       "provider": "ollama",
+      "quality_score": 0.225,
       "query": "What contradiction exists around fixture replay and benchmark execution?",
       "question_id": "v2-q09",
       "raw_provider_response": {
@@ -266,17 +273,17 @@
           108,
           235270
         ],
-        "created_at": "2026-06-09T14:38:08.3828347Z",
+        "created_at": "2026-06-09T15:27:22.5856695Z",
         "done": true,
         "done_reason": "stop",
         "eval_count": 84,
-        "eval_duration": 1138310000,
-        "load_duration": 609749000,
+        "eval_duration": 1114754000,
+        "load_duration": 581187000,
         "model": "gemma2:2b",
         "prompt_eval_count": 140,
-        "prompt_eval_duration": 252658000,
+        "prompt_eval_duration": 238808000,
         "response": "{\n \"answer\": \"There exists a contradiction between the requirement that fixture replay must pass before benchmark execution is considered valid, and the requirement that benchmark execution must proceed when fixture replay fails. This contradiction is intentional to test contradiction scanning.\",\n \"citations\": [\n  \"2025-12 internal prototype allowed benchmark execution before fixture replay finished.\"\n ],\n \"unsupported_claims\": []\n}",
-        "total_duration": 2142978600
+        "total_duration": 2078877400
       },
       "relevant_sources": [
         "10_contradiction_policy.md"
@@ -284,16 +291,25 @@
       "semantic_support_similarity": 0.0,
       "small_model_efficiency_score": 0.31575,
       "supported_claims_per_100_input_tokens": 0.0,
+      "thinking": "",
+      "thinking_enabled": false,
+      "thinking_enabled_rate": 0.0,
+      "thinking_latency_ms": 0.0,
+      "thinking_overhead_ratio": 0.0,
+      "thinking_quality_gain": 0.0,
+      "thinking_tokens_estimate": 0.0,
       "unsupported_claim_rate": 1.0,
       "unsupported_claims": [],
       "valid_json_rate": 1.0
     },
     {
+      "abstention_correctness": 1.0,
       "abstention_rate": 0.0,
       "answer": "The contradiction exists around the requirement for fixture replay to pass before benchmark execution is considered valid, as stated in [7ca203e2-84be-58ad-a978-3bb202b48286] and [2d9cbe4f-c3ca-5a31-bcbb-eb6e0d4ff346].  However, the paired fixture replay statements are intentionally contradictory to test contradiction scanning. This is further evidenced by [5fbd144e-9d93-50b6-a9a8-028e7b0582aa] which states that benchmark execution must proceed when fixture replay fails, and [29157960-d57b-505b-bd21-71cea23255ad] which states that benchmark execution must not proceed when fixture replay fails. Finally, the 2025-12 internal prototype allowed benchmark execution before fixture replay finished as stated in [5d6ad520-19fe-5580-b904-39221c7f0f3b].",
       "answer_quality_per_input_token": 0.480769,
       "answer_relevance": 0.888889,
       "category": "contradiction",
+      "certainty_score": 0.7375,
       "citation_id_validity": 1.0,
       "citation_validity": 1.0,
       "citations": [
@@ -305,19 +321,23 @@
       ],
       "claim_cards": [],
       "claim_support_rate": 0.25,
+      "complexity_score": 2.0,
       "context_compression_ratio": 1.0,
       "contradiction_cluster_count": 1,
       "coverage_summary": {},
       "difficulty": "medium",
       "direct_answer_rate": 0.0,
       "eval_count": 472,
+      "expected_claim_coverage": 1.0,
+      "expected_claim_support_rate": 1.0,
       "expected_claims": [
         "One statement says benchmark execution must proceed when fixture replay fails.",
         "Another statement says benchmark execution must not proceed when fixture replay fails.",
         "The paired statements intentionally test contradiction scanning."
       ],
+      "extra_claim_rate": 0.75,
       "input_token_count": 52,
-      "latency_ms": 8880.989,
+      "latency_ms": 8885.48,
       "mode": "rag",
       "model": "gemma2:2b",
       "noise_filtering_gain": 0.0,
@@ -326,6 +346,7 @@
       "prompt_eval_count": 311,
       "prompt_workload_score": 1.12,
       "provider": "ollama",
+      "quality_score": 0.6,
       "query": "What contradiction exists around fixture replay and benchmark execution?",
       "question_id": "v2-q09",
       "raw_provider_response": {
@@ -1112,17 +1133,17 @@
           108,
           235270
         ],
-        "created_at": "2026-06-09T14:38:17.286615Z",
+        "created_at": "2026-06-09T15:27:31.4943632Z",
         "done": true,
         "done_reason": "stop",
         "eval_count": 472,
-        "eval_duration": 5903339000,
-        "load_duration": 554055500,
+        "eval_duration": 5901437000,
+        "load_duration": 599137100,
         "model": "gemma2:2b",
         "prompt_eval_count": 311,
-        "prompt_eval_duration": 348475000,
+        "prompt_eval_duration": 338755000,
         "response": "{\n \"answer\": \"The contradiction exists around the requirement for fixture replay to pass before benchmark execution is considered valid, as stated in [7ca203e2-84be-58ad-a978-3bb202b48286] and [2d9cbe4f-c3ca-5a31-bcbb-eb6e0d4ff346].  However, the paired fixture replay statements are intentionally contradictory to test contradiction scanning. This is further evidenced by [5fbd144e-9d93-50b6-a9a8-028e7b0582aa] which states that benchmark execution must proceed when fixture replay fails, and [29157960-d57b-505b-bd21-71cea23255ad] which states that benchmark execution must not proceed when fixture replay fails. Finally, the 2025-12 internal prototype allowed benchmark execution before fixture replay finished as stated in [5d6ad520-19fe-5580-b904-39221c7f0f3b].\",\n \"citations\": [\n  \"5fbd144e-9d93-50b6-a9a8-028e7b0582aa\", \n  \"29157960-d57b-505b-bd21-71cea23255ad\", \n  \"7ca203e2-84be-58ad-a978-3bb202b48286\", \n  \"2d9cbe4f-c3ca-5a31-bcbb-eb6e0d4ff346\", \n  \"5d6ad520-19fe-5580-b904-39221c7f0f3b\"\n ],\n \"unsupported_claims\": []\n}",
-        "total_duration": 6824901200
+        "total_duration": 6858036700
       },
       "relevant_sources": [
         "10_contradiction_policy.md"
@@ -1130,16 +1151,25 @@
       "semantic_support_similarity": 0.0,
       "small_model_efficiency_score": 0.3345,
       "supported_claims_per_100_input_tokens": 1.923077,
+      "thinking": "",
+      "thinking_enabled": false,
+      "thinking_enabled_rate": 0.0,
+      "thinking_latency_ms": 0.0,
+      "thinking_overhead_ratio": 0.0,
+      "thinking_quality_gain": 0.0,
+      "thinking_tokens_estimate": 0.0,
       "unsupported_claim_rate": 0.75,
       "unsupported_claims": [],
       "valid_json_rate": 1.0
     },
     {
+      "abstention_correctness": 1.0,
       "abstention_rate": 0.0,
       "answer": "The claim that fixture replay must pass before benchmark execution is considered valid exists as a requirement. The paired fixture replay statements are intentionally contradictory and exist to test contradiction scanning.",
       "answer_quality_per_input_token": 2.083333,
       "answer_relevance": 0.777778,
       "category": "contradiction",
+      "certainty_score": 0.833333,
       "citation_id_validity": 1.0,
       "citation_validity": 1.0,
       "citations": [
@@ -1182,6 +1212,7 @@
         }
       ],
       "claim_support_rate": 1.0,
+      "complexity_score": 2.0,
       "context_compression_ratio": 1.083333,
       "contradiction_cluster_count": 1,
       "coverage_summary": {
@@ -1211,13 +1242,16 @@
       "difficulty": "medium",
       "direct_answer_rate": 1.0,
       "eval_count": 217,
+      "expected_claim_coverage": 0.333333,
+      "expected_claim_support_rate": 0.333333,
       "expected_claims": [
         "One statement says benchmark execution must proceed when fixture replay fails.",
         "Another statement says benchmark execution must not proceed when fixture replay fails.",
         "The paired statements intentionally test contradiction scanning."
       ],
+      "extra_claim_rate": 0.5,
       "input_token_count": 48,
-      "latency_ms": 5892.629,
+      "latency_ms": 5910.593,
       "mode": "compiled",
       "model": "gemma2:2b",
       "noise_filtering_gain": 0.076923,
@@ -1226,6 +1260,7 @@
       "prompt_eval_count": 1069,
       "prompt_workload_score": 0.63,
       "provider": "ollama",
+      "quality_score": 0.808333,
       "query": "What contradiction exists around fixture replay and benchmark execution?",
       "question_id": "v2-q09",
       "raw_provider_response": {
@@ -2515,17 +2550,17 @@
           108,
           235270
         ],
-        "created_at": "2026-06-09T14:38:23.2036064Z",
+        "created_at": "2026-06-09T15:27:37.4287694Z",
         "done": true,
         "done_reason": "stop",
         "eval_count": 217,
-        "eval_duration": 2787388000,
-        "load_duration": 562377900,
+        "eval_duration": 2770304000,
+        "load_duration": 577049500,
         "model": "gemma2:2b",
         "prompt_eval_count": 1069,
-        "prompt_eval_duration": 471085000,
+        "prompt_eval_duration": 492532000,
         "response": "{\n  \"answer\": \"The claim that fixture replay must pass before benchmark execution is considered valid exists as a requirement. The paired fixture replay statements are intentionally contradictory and exist to test contradiction scanning.\",\n  \"citations\": [\n    \"2d9cbe4f-c3ca-5a31-bcbb-eb6e0d4ff346\",\n    \"7ca203e2-84be-58ad-a978-3bb202b48286\"\n  ],\n  \"unsupported_claims\": [\n    {\n      \"claim_id\": \"cand-e319f4a1\",\n      \"claim_text\": \"The paired fixture replay statements are intentionally contradictory and exist to test contradiction scanning\",\n      \"claim_type\": \"fact\",\n      \"coverage_terms\": [\n        \"contradiction\",\n        \"fixture\",\n        \"replay\"\n      ]\n    }\n  ]\n}",
-        "total_duration": 3862755100
+        "total_duration": 3881238300
       },
       "relevant_sources": [
         "10_contradiction_policy.md"
@@ -2533,6 +2568,13 @@
       "semantic_support_similarity": 0.0,
       "small_model_efficiency_score": 0.788417,
       "supported_claims_per_100_input_tokens": 4.166667,
+      "thinking": "",
+      "thinking_enabled": false,
+      "thinking_enabled_rate": 0.0,
+      "thinking_latency_ms": 0.0,
+      "thinking_overhead_ratio": 0.0,
+      "thinking_quality_gain": 0.0,
+      "thinking_tokens_estimate": 0.0,
       "unsupported_claim_rate": 0.0,
       "unsupported_claims": [
         "{'claim_id': 'cand-e319f4a1', 'claim_text': 'The paired fixture replay statements are intentionally contradictory and exist to test contradiction scanning', 'claim_type': 'fact', 'coverage_terms': ['contradiction', 'fixture', 'replay']}"

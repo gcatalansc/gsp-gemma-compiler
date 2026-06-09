@@ -9,6 +9,7 @@ from gspgemma.evaluation.benchmark import (
     claim_support_rate,
     prompt_workload_score,
     run_benchmark,
+    run_benchmark_matrix,
     small_model_efficiency_score,
 )
 from gspgemma.paths import PROJECT_ROOT
@@ -29,6 +30,9 @@ def test_run_benchmark_compares_all_modes() -> None:
     assert all("supported_claims_per_100_input_tokens" in row for row in result["rows"])
     assert all("small_model_efficiency_score" in row for row in result["rows"])
     assert all("semantic_support_similarity" in row for row in result["rows"])
+    assert all("quality_score" in row for row in result["rows"])
+    assert all("certainty_score" in row for row in result["rows"])
+    assert all("complexity_score" in row for row in result["rows"])
     assert result["metrics"]["compiled"]["citation_validity"] > result["metrics"]["raw"][
         "citation_validity"
     ]
@@ -59,12 +63,18 @@ def test_benchmark_cli_writes_reports(tmp_path) -> None:
     metrics = json.loads((tmp_path / "metrics.json").read_text(encoding="utf-8"))
     assert set(metrics["metrics"]) == {"raw", "rag", "compiled"}
     assert "metrics_by_category" in metrics
+    assert "metrics_by_difficulty" in metrics
+    assert "complexity_stress" in metrics
+    assert "gsp_scope_overview" in metrics
     assert (tmp_path / "comparison.csv").read_text(encoding="utf-8").startswith(
         "question_id,category,difficulty,mode"
     )
     markdown = (tmp_path / "benchmark.md").read_text(encoding="utf-8")
     assert "# GSP-Gemma Benchmark" in markdown
     assert "## Aggregate By Category" in markdown
+    assert "## GSP Scope Overview" in markdown
+    assert "## Complexity Stress Test" in markdown
+    assert "## Aggregate By Difficulty" in markdown
     assert "## Small Model Efficiency" in markdown
     assert "| compiled |" in markdown
     assert "contradictions" in markdown
@@ -165,6 +175,56 @@ def test_benchmark_reports_category_metrics_for_eval_corpus_v2(tmp_path) -> None
         "version_conflict",
     } <= categories
     assert metrics["checked_count"] >= 72
+
+
+def test_benchmark_matrix_runs_mock_experiment_and_writes_reports(tmp_path) -> None:
+    runner.invoke(app, ["--reports-dir", str(tmp_path), "validate-contracts"])
+    runner.invoke(app, ["--reports-dir", str(tmp_path), "fixture-replay"])
+
+    result = runner.invoke(
+        app,
+        [
+            "--reports-dir",
+            str(tmp_path),
+            "benchmark-matrix",
+            "--dataset",
+            str(PROJECT_ROOT / "examples" / "qa_gold.json"),
+            "--provider",
+            "mock",
+            "--models",
+            "mock",
+            "--thinking-modes",
+            "off",
+        ],
+    )
+
+    assert result.exit_code == 0, result.output
+    matrix_root = tmp_path / "matrix"
+    metrics = json.loads((matrix_root / "metrics.json").read_text(encoding="utf-8"))
+    assert metrics["experiments"]
+    assert metrics["metrics_by_experiment"]
+    assert metrics["rows"][0]["experiment_id"] == "mock__think_off"
+    assert "GSP Scope By Experiment" in (matrix_root / "benchmark.md").read_text(
+        encoding="utf-8"
+    )
+
+
+def test_run_benchmark_matrix_skips_missing_ollama_model(monkeypatch) -> None:
+    monkeypatch.setattr(
+        "gspgemma.evaluation.benchmark.list_available_models",
+        lambda **kwargs: {"gemma2:2b"},
+    )
+
+    result = run_benchmark_matrix(
+        PROJECT_ROOT / "examples" / "qa_gold.json",
+        provider="ollama",
+        models=["gemma4:e2b"],
+        thinking_modes=["off", "on"],
+        skip_missing_models=True,
+    )
+
+    assert result["rows"] == []
+    assert result["skipped"][0]["model"] == "gemma4:e2b"
 
 
 def test_claim_support_rate_requires_cited_supporting_text() -> None:

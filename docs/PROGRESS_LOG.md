@@ -435,3 +435,66 @@ Persistent external memory for this project. Update this file whenever project s
   - `uv run ruff check .`: pass;
   - Playwright UI check passed at `http://127.0.0.1:7860/ui/index.html` after selecting Spanish and opening compiled metrics;
   - screenshot added at `docs/assets/trace-explorer-efficiency-metrics.png`.
+
+### Quality, Certainty, Complexity, And Thinking Update
+
+- Implemented explicit evaluation of answer quality, certainty, and complexity degradation:
+  - `quality_score`;
+  - `certainty_score`;
+  - `complexity_score`;
+  - `expected_claim_coverage`;
+  - `expected_claim_support_rate`;
+  - `extra_claim_rate`;
+  - `abstention_correctness`;
+  - `metrics_by_difficulty`;
+  - `quality_by_difficulty`;
+  - `complexity_stress`;
+  - `gsp_scope_overview`.
+- Added Ollama thinking support:
+  - CLI flags `--think off|on|auto` on `answer`, `trace`, and `benchmark`;
+  - top-level Ollama payload field `think`;
+  - Gemma 4 prompt prefix `<|think|>` when thinking is enabled;
+  - separated `thinking`, `thinking_tokens_estimate`, `thinking_latency_ms`, and `thinking_overhead_ratio`;
+  - final answer remains separate from reasoning trace.
+- Added `benchmark-matrix`:
+  - runs multiple model/thinking experiments;
+  - writes `reports/matrix/metrics.json`, `comparison.csv`, `benchmark.md`, and `model_runs.jsonl`;
+  - supports `--skip-missing-models`;
+  - computes `thinking_quality_gain` against matching `think=off` baseline.
+- Updated Trace Explorer:
+  - filters by category, difficulty, model, and thinking mode;
+  - metrics tab now exposes quality, certainty, complexity, expected claim support, and thinking overhead.
+- Updated Markdown reports:
+  - added `Executive Interpretation`;
+  - added `GSP Scope Overview`;
+  - added `Complexity Stress Test`;
+  - added `Aggregate By Difficulty`.
+- Latest English Ollama/Gemma `gemma2:2b`, thinking off:
+  - 72 rows;
+  - `raw`: quality `0.239236`, certainty `0.152083`, claim support `0.041667`, expected support `0.0`, efficiency `0.329729`, workload `1.394167`;
+  - `rag`: quality `0.795139`, certainty `0.793576`, claim support `0.677083`, expected support `0.743056`, efficiency `0.621917`, workload `1.144167`;
+  - `compiled`: quality `0.763542`, certainty `0.760417`, claim support `0.770833`, expected support `0.4375`, efficiency `0.712632`, workload `0.601667`;
+  - compiled complexity stress: easy quality `0.85`, medium `0.791071`, hard `0.6`, hard retention `0.705882`, degradation rate `0.125`.
+- Latest Spanish Ollama/Gemma `gemma2:2b`, thinking off:
+  - 72 rows;
+  - `raw`: quality `0.210417`, certainty `0.13125`, claim support `0.0`, expected support `0.0`, efficiency `0.304542`, workload `1.485`;
+  - `rag`: quality `0.79375`, certainty `0.793056`, claim support `0.75`, expected support `0.597222`, efficiency `0.656625`, workload `1.235`;
+  - `compiled`: quality `0.745486`, certainty `0.730903`, claim support `0.770833`, expected support `0.444444`, efficiency `0.714618`, workload `0.632917`;
+  - compiled complexity stress: easy quality `0.848333`, medium `0.835714`, hard `0.39`, hard retention `0.459725`, degradation rate `0.229166`.
+- Latest matrix:
+  - rows `144`;
+  - experiments `2`;
+  - ran `gemma2:2b` thinking off and `gemma3:4b` thinking off;
+  - skipped `gemma2:2b` thinking on and `gemma3:4b` thinking on because they are not marked thinking-capable;
+  - skipped `gemma4:e2b` and `gemma4:e4b` because they are not installed in local Ollama;
+  - `gemma2:2b compiled`: quality `0.763542`, certainty `0.760417`, efficiency `0.712632`;
+  - `gemma3:4b compiled`: quality `0.786806`, certainty `0.787153`, efficiency `0.747007`.
+- Interpretation:
+  - The richer quality metric shows an important gap: `compiled` still wins on claim support, efficiency, compression, and workload, but RAG currently wins on aggregate quality because it covers more expected claims.
+  - This means the benchmark is now stricter and better aligned with the project goal: GSP must not only make prompts smaller, it must preserve expected answer coverage under complexity.
+  - The next technical target is improving compiled claim selection and prompt assembly for hard/multi-hop expected-claim coverage.
+- Verification after update:
+  - `GSPGEMMA_REPORTS_DIR=reports-ci uv run pytest -q`: pass, 63 tests;
+  - `uv run ruff check .`: pass;
+  - Playwright UI check passed with difficulty filter `hard` and compiled metrics;
+  - screenshot added at `docs/assets/trace-explorer-complexity-filters.png`.

@@ -8,6 +8,7 @@ from gspgemma.models.ollama import (
     OllamaConnectionError,
     OllamaProvider,
     parse_json_answer,
+    resolve_thinking_enabled,
 )
 
 
@@ -106,6 +107,42 @@ def test_ollama_provider_builds_generate_payload_and_parses_response() -> None:
     assert answer["citations"] == ["e1"]
     assert answer["prompt_eval_count"] == 12
     assert answer["eval_count"] == 4
+
+
+def test_ollama_provider_sends_thinking_payload_and_preserves_trace() -> None:
+    calls: list[dict[str, Any]] = []
+
+    class FakeClient:
+        def post(self, url: str, json: dict[str, Any]) -> Any:
+            calls.append({"url": url, "json": json})
+
+            class Response:
+                def raise_for_status(self) -> None:
+                    return None
+
+                def json(self) -> dict[str, Any]:
+                    return {
+                        "thinking": "Reason over the compiled claim cards.",
+                        "response": '{"answer":"ok","citations":["e1"]}',
+                    }
+
+            return Response()
+
+    provider = OllamaProvider(model="gemma4:e2b", think="on", client=FakeClient())
+    answer = provider.generate(mode="compiled", query="Q?", prompt="Prompt body")
+
+    payload = calls[0]["json"]
+    assert payload["think"] is True
+    assert payload["prompt"].startswith("<|think|>")
+    assert answer["thinking_enabled"] is True
+    assert answer["thinking"] == "Reason over the compiled claim cards."
+    assert answer["thinking_tokens_estimate"] > 0
+    assert answer["answer"] == "ok"
+
+
+def test_thinking_auto_only_enables_known_thinking_models() -> None:
+    assert resolve_thinking_enabled("gemma4:e2b", "auto") is True
+    assert resolve_thinking_enabled("gemma2:2b", "auto") is False
 
 
 def test_ollama_provider_raises_connection_error() -> None:

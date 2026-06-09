@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-06-09T00:55:30Z",
+  "generated_at": "2026-06-09T01:24:09Z",
   "model": "gemma2:2b",
   "provider": "ollama",
   "query": "What must pass before benchmark execution?",
@@ -18,7 +18,7 @@
       "contradiction_cluster_count": 1,
       "eval_count": 77,
       "input_token_count": 42,
-      "latency_ms": 4023.648,
+      "latency_ms": 4026.458,
       "mode": "raw",
       "model": "gemma2:2b",
       "parse_status": "valid_json",
@@ -220,17 +220,17 @@
           108,
           1917
         ],
-        "created_at": "2026-06-09T00:53:46.8818562Z",
+        "created_at": "2026-06-09T01:22:24.6208054Z",
         "done": true,
         "done_reason": "stop",
         "eval_count": 77,
-        "eval_duration": 1067826000,
-        "load_duration": 574933700,
+        "eval_duration": 1133506000,
+        "load_duration": 645190000,
         "model": "gemma2:2b",
         "prompt_eval_count": 115,
-        "prompt_eval_duration": 239639000,
+        "prompt_eval_duration": 169591000,
         "response": "```json\n{\n \"answer\": \"Contract validation, Fixture replay, and Upstream hash verification must all pass before benchmark execution can proceed.\",\n \"citations\": [\n  \"Contract validation must pass before benchmark execution.\",\n  \"Fixture replay must pass before benchmark execution.\",\n  \"Upstream hash verification must pass before any benchmark is considered valid.\"\n ]\n}\n```",
-        "total_duration": 1950509600
+        "total_duration": 2000525900
       },
       "unsupported_claim_rate": 1.0,
       "valid_json_rate": 1.0
@@ -248,7 +248,7 @@
       "contradiction_cluster_count": 1,
       "eval_count": 143,
       "input_token_count": 42,
-      "latency_ms": 4721.247,
+      "latency_ms": 4851.213,
       "mode": "rag",
       "model": "gemma2:2b",
       "parse_status": "valid_json",
@@ -692,17 +692,17 @@
           108,
           1917
         ],
-        "created_at": "2026-06-09T00:53:51.6283242Z",
+        "created_at": "2026-06-09T01:22:29.4951336Z",
         "done": true,
         "done_reason": "stop",
         "eval_count": 143,
-        "eval_duration": 1958480000,
-        "load_duration": 611902800,
+        "eval_duration": 2059042000,
+        "load_duration": 624604800,
         "model": "gemma2:2b",
         "prompt_eval_count": 291,
-        "prompt_eval_duration": 91604000,
+        "prompt_eval_duration": 90986000,
         "response": "```json\n{\n \"answer\": \"Contract validation, Fixture replay, Upstream hash verification\",\n \"citations\": [\n  \"d1b14171-557e-5ee6-ade5-68a2c3b1d844\", \n  \"7e5238ca-fdfd-5c5f-8059-f6a7a930b914\", \n  \"7f33dbbb-80a9-5575-a20c-d4cc078bcf93\"\n ]\n}\n```",
-        "total_duration": 2706100500
+        "total_duration": 2819281500
       },
       "unsupported_claim_rate": 0.0,
       "valid_json_rate": 1.0
@@ -720,7 +720,7 @@
       "contradiction_cluster_count": 1,
       "eval_count": 180,
       "input_token_count": 25,
-      "latency_ms": 5293.745,
+      "latency_ms": 5444.572,
       "mode": "compiled",
       "model": "gemma2:2b",
       "parse_status": "valid_json",
@@ -1509,17 +1509,17 @@
           108,
           1917
         ],
-        "created_at": "2026-06-09T00:53:56.9456765Z",
+        "created_at": "2026-06-09T01:22:34.9644893Z",
         "done": true,
         "done_reason": "stop",
         "eval_count": 180,
-        "eval_duration": 2487720000,
-        "load_duration": 595390500,
+        "eval_duration": 2621737000,
+        "load_duration": 628783900,
         "model": "gemma2:2b",
         "prompt_eval_count": 599,
-        "prompt_eval_duration": 94553000,
+        "prompt_eval_duration": 91687000,
         "response": "```json\n{\n  \"answer\": \"The provided context does not specify what must pass before benchmark execution. However, the mandatory citations suggest that the answer may be related to the 'evidence_id' format and the 'verdict_with_evidence' output contract.\",\n  \"citations\": [\n    \"7e5238ca-fdfd-5c5f-8059-f6a7a930b914\",\n    \"7f33dbbb-80a9-5575-a20c-d4cc078bcf93\",\n    \"d1b14171-557e-5ee6-ade5-68a2c3b1d844\"\n  ]\n}\n```",
-        "total_duration": 3244059200
+        "total_duration": 3414464000
       },
       "unsupported_claim_rate": 0.0,
       "valid_json_rate": 1.0

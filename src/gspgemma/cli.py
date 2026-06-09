@@ -44,6 +44,7 @@ from gspgemma.projection.pipeline import build_task_projection
 from gspgemma.reports import write_report
 from gspgemma.retrieval.pipeline import retrieve_evidence
 from gspgemma.retrieval.sqlite_store import build_sqlite_store, retrieve_evidence_sqlite
+from gspgemma.ui import serve_ui, write_ui_assets
 
 app = typer.Typer(no_args_is_help=True, help="GSP-Gemma compiler slice CLI.")
 console = Console()
@@ -393,7 +394,29 @@ def benchmark(
     corpus_report = inspect_corpus(corpus_dir=corpus_dir, store=store)
     write_corpus_inspection_reports(corpus_report)
     write_benchmark_trace_reports(result)
+    write_ui_assets(root)
     console.print(
         f"[green]Benchmark reports written.[/green] "
         f"rows={len(result['rows'])} reports={root}"
     )
+
+
+@app.command()
+def ui(
+    reports: Annotated[Path, typer.Option("--reports", help="Report directory to explore.")] = (
+        Path("reports")
+    ),
+    host: Annotated[str, typer.Option("--host")] = "127.0.0.1",
+    port: Annotated[int, typer.Option("--port", min=1, max=65535)] = 7860,
+    build_only: Annotated[
+        bool,
+        typer.Option("--build-only", help="Write UI assets without starting the local server."),
+    ] = False,
+) -> None:
+    reports_dir = reports.resolve()
+    target = write_ui_assets(reports_dir)
+    console.print(f"[green]Trace Explorer UI written.[/green] file={target}")
+    if build_only:
+        return
+    console.print(f"[green]Serving Trace Explorer.[/green] http://{host}:{port}/ui/index.html")
+    serve_ui(reports_dir, host=host, port=port)

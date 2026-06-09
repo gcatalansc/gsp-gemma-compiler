@@ -6,6 +6,8 @@ The goal is to demonstrate that a small Gemma-class model, or the CI-safe mock p
 
 This is not the full Plataforma and not a generic RAG chatbot. It is a deterministic semantic-compilation slice with upstream schema validation, fixture replay, reports, tests, and a benchmark comparing `raw`, `rag`, and `compiled` modes.
 
+![Trace Explorer dashboard](docs/assets/trace-explorer-desktop.png)
+
 ## Pipeline
 
 ```text
@@ -118,7 +120,10 @@ Inspect what is stored and trace one query end to end:
 ```bash
 uv run python -m gspgemma inspect-corpus --corpus-dir examples/portfolio_corpus --store sqlite
 uv run python -m gspgemma trace --query "What does the portfolio demo compare?" --corpus-dir examples/portfolio_corpus --store sqlite --provider mock
+uv run python -m gspgemma ui --reports reports --build-only
 ```
+
+To serve the interactive Trace Explorer locally, run `uv run python -m gspgemma ui --reports reports --port 7860` and open `http://127.0.0.1:7860/ui/index.html`.
 
 Run the recruiter demo with SQLite RAG and Ollama:
 
@@ -180,6 +185,7 @@ reports/trace.json
 reports/trace.html
 reports/benchmark_traces/
 reports/index.html
+reports/ui/index.html
 ```
 
 Current benchmark behavior with the tiny example corpus:
@@ -196,6 +202,19 @@ The interview walkthrough is documented in `docs/DEMO_SCRIPT.md`.
 `trace.html` is the main audit artifact for one question. It shows the retrieved chunks,
 canonical bundles, prompt sent to the final model for `raw`, `rag`, and `compiled`, provider
 responses, citations, and row-level metrics.
+
+## What To Inspect
+
+For a recruiter walkthrough, inspect these artifacts in order:
+
+1. `reports/ui/index.html`: interactive Trace Explorer for benchmark questions, mode tabs, prompts, answers, metrics, retrieved evidence, and stored chunks.
+2. `reports/corpus_inspection.html`: documents and chunks stored in the local SQLite RAG database.
+3. `reports/trace.html`: one query expanded end to end across `raw`, `rag`, and `compiled`.
+4. `reports/benchmark.md`: compact benchmark summary.
+5. `reports/benchmark_traces/p1.html`: one benchmark question with the final prompt and answer per mode.
+6. `reports/compilation_bundle.json`: upstream-valid semantic frames, provenance, validation, and contradiction clusters.
+
+The compiler stages do not use hidden LLM prompts. Ingestion, retrieval, candidate extraction, compilation, validation, and projection are deterministic code paths. The visible prompt appears only at the final answer step, and the UI shows that prompt for every mode.
 
 ## Non-Degradation Rules
 

@@ -1,0 +1,635 @@
+from __future__ import annotations
+
+import json
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from typing import Any
+
+
+def read_json(path: Path, default: Any) -> Any:
+    if not path.exists():
+        return default
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def load_ui_data(reports_dir: Path) -> dict[str, Any]:
+    traces_dir = reports_dir / "benchmark_traces"
+    benchmark_traces = []
+    if traces_dir.exists():
+        for path in sorted(traces_dir.glob("*.json")):
+            benchmark_traces.append(read_json(path, {}))
+
+    return {
+        "metrics": read_json(reports_dir / "metrics.json", {}),
+        "comparison": read_json(reports_dir / "trace.json", {}),
+        "corpus": read_json(reports_dir / "corpus_inspection.json", {}),
+        "benchmark_traces": benchmark_traces,
+        "report_links": {
+            "benchmark": "../benchmark.md",
+            "metrics": "../metrics.json",
+            "model_runs": "../model_runs.jsonl",
+            "trace": "../trace.html",
+            "corpus": "../corpus_inspection.html",
+            "index": "../index.html",
+        },
+    }
+
+
+def write_ui_assets(reports_dir: Path) -> Path:
+    target_dir = reports_dir / "ui"
+    target_dir.mkdir(parents=True, exist_ok=True)
+    data = load_ui_data(reports_dir)
+    html = UI_HTML.replace("__GSPGEMMA_DATA__", json.dumps(data, sort_keys=True))
+    target = target_dir / "index.html"
+    target.write_text(html, encoding="utf-8")
+    return target
+
+
+def serve_ui(reports_dir: Path, *, host: str, port: int) -> None:
+    write_ui_assets(reports_dir)
+    handler = partial(SimpleHTTPRequestHandler, directory=str(reports_dir))
+    server = ThreadingHTTPServer((host, port), handler)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        server.server_close()
+
+
+UI_HTML = r"""<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GSP-Gemma Trace Explorer</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #eef2f7;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --ink: #111827;
+      --muted: #64748b;
+      --line: #d8dee8;
+      --line-strong: #b8c2d0;
+      --blue: #2563eb;
+      --green: #059669;
+      --amber: #b45309;
+      --red: #dc2626;
+      --nav: #111827;
+      --nav-2: #1f2937;
+      --shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family:
+        Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    button, select, input {
+      font: inherit;
+    }
+    .app {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+    }
+    .sidebar {
+      background: linear-gradient(180deg, var(--nav), var(--nav-2));
+      color: #e5e7eb;
+      padding: 22px 18px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: auto;
+    }
+    .brand {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 26px;
+    }
+    .mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: #22c55e;
+      color: #052e16;
+      font-weight: 800;
+    }
+    .brand strong {
+      display: block;
+      color: white;
+      line-height: 1.1;
+    }
+    .brand span {
+      display: block;
+      color: #9ca3af;
+      font-size: 12px;
+      margin-top: 3px;
+    }
+    .nav-title {
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 11px;
+      font-weight: 700;
+      margin: 22px 0 10px;
+    }
+    .nav-link {
+      color: #d1d5db;
+      text-decoration: none;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+    .nav-link:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: white;
+    }
+    .main {
+      min-width: 0;
+      padding: 22px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    h1, h2, h3 {
+      margin: 0;
+      letter-spacing: 0;
+    }
+    h1 {
+      font-size: 26px;
+      line-height: 1.15;
+    }
+    h2 {
+      font-size: 16px;
+      margin-bottom: 12px;
+    }
+    h3 {
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+    .muted {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    select, .search {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+      color: var(--ink);
+      padding: 8px 10px;
+      min-height: 38px;
+      font-size: 13px;
+    }
+    .grid {
+      display: grid;
+      gap: 14px;
+    }
+    .summary-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-bottom: 14px;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      padding: 16px;
+      min-width: 0;
+    }
+    .metric {
+      display: grid;
+      gap: 6px;
+    }
+    .metric-value {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .mode-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: start;
+    }
+    .mode-card {
+      min-height: 520px;
+      display: flex;
+      flex-direction: column;
+    }
+    .mode-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .mode-name {
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 13px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+    .badge.good {
+      color: #065f46;
+      background: #d1fae5;
+      border-color: #a7f3d0;
+    }
+    .badge.bad {
+      color: #991b1b;
+      background: #fee2e2;
+      border-color: #fecaca;
+    }
+    .badge.warn {
+      color: #92400e;
+      background: #fef3c7;
+      border-color: #fde68a;
+    }
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .tab {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+      color: var(--muted);
+      padding: 7px 9px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .tab.active {
+      color: white;
+      border-color: var(--blue);
+      background: var(--blue);
+    }
+    pre {
+      white-space: pre-wrap;
+      overflow: auto;
+      margin: 0;
+      background: #0f172a;
+      color: #e5e7eb;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 12px;
+      line-height: 1.5;
+      max-height: 420px;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 120px minmax(0, 1fr);
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+    }
+    .row:last-child {
+      border-bottom: 0;
+    }
+    .layout-two {
+      grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+      margin-top: 14px;
+      align-items: start;
+    }
+    .chunk-list {
+      display: grid;
+      gap: 10px;
+      max-height: 640px;
+      overflow: auto;
+      padding-right: 4px;
+    }
+    .chunk {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px;
+      background: var(--surface-2);
+    }
+    .chunk strong {
+      display: block;
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+    .chunk p {
+      margin: 0;
+      color: #334155;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .empty {
+      padding: 18px;
+      border: 1px dashed var(--line-strong);
+      border-radius: 8px;
+      color: var(--muted);
+      background: var(--surface-2);
+    }
+    @media (max-width: 1180px) {
+      .app { grid-template-columns: 1fr; }
+      .sidebar { position: static; height: auto; }
+      .summary-grid, .mode-grid, .layout-two { grid-template-columns: 1fr; }
+      .topbar {
+        align-items: stretch;
+        flex-direction: column;
+      }
+      .toolbar {
+        align-items: stretch;
+        flex-direction: column;
+      }
+      select, .search {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="mark">G</div>
+        <div>
+          <strong>GSP-Gemma</strong>
+          <span>Trace Explorer</span>
+        </div>
+      </div>
+      <div class="nav-title">Reports</div>
+      <a class="nav-link" href="../benchmark.md">Benchmark <span>md</span></a>
+      <a class="nav-link" href="../metrics.json">Metrics <span>json</span></a>
+      <a class="nav-link" href="../model_runs.jsonl">Model Runs <span>jsonl</span></a>
+      <a class="nav-link" href="../trace.html">Static Trace <span>html</span></a>
+      <a class="nav-link" href="../corpus_inspection.html">Corpus <span>html</span></a>
+      <div class="nav-title">Corpus</div>
+      <div id="corpusStats" class="muted"></div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <h1>Trace Explorer</h1>
+          <div id="runMeta" class="muted"></div>
+        </div>
+        <div class="toolbar">
+          <select id="questionSelect" aria-label="Question"></select>
+          <input id="chunkSearch" class="search" type="search" placeholder="Search stored chunks">
+        </div>
+      </div>
+
+      <section class="grid summary-grid" id="summary"></section>
+      <section class="grid mode-grid" id="modeGrid"></section>
+
+      <section class="grid layout-two">
+        <div class="panel">
+          <h2>Retrieved Evidence</h2>
+          <div id="evidenceList" class="chunk-list"></div>
+        </div>
+        <div class="panel">
+          <h2>Stored Corpus Chunks</h2>
+          <div id="chunkList" class="chunk-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const DATA = __GSPGEMMA_DATA__;
+    const state = { questionIndex: 0, activeTab: {} };
+    const modes = ["raw", "rag", "compiled"];
+
+    function fmt(value) {
+      if (value === undefined || value === null || value === "") return "n/a";
+      if (typeof value === "number") {
+        return Number.isInteger(value) ? String(value) : value.toFixed(3);
+      }
+      return String(value);
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function json(value) {
+      return escapeHtml(JSON.stringify(value ?? {}, null, 2));
+    }
+
+    function benchmarkRows() {
+      const traces = DATA.benchmark_traces || [];
+      if (traces.length) {
+        return traces.map((trace) => ({
+          id: trace.question_id,
+          query: trace.query,
+          rows: trace.rows || [],
+        }));
+      }
+      const modeTraces = DATA.comparison?.mode_traces || [];
+      return [{
+        id: "trace",
+        query: DATA.comparison?.query || "Single trace",
+        rows: modeTraces.map((item) => ({
+          mode: item.mode,
+          query: DATA.comparison?.query,
+          prompt: item.prompt,
+          answer: item.answer?.text,
+          citations: item.answer?.citations || [],
+          parse_status: item.answer?.parse_status,
+          ...item.metrics,
+        })),
+      }];
+    }
+
+    function currentQuestion() {
+      return benchmarkRows()[state.questionIndex] || {
+        id: "none",
+        query: "No trace data",
+        rows: [],
+      };
+    }
+
+    function renderQuestionSelect() {
+      const select = document.getElementById("questionSelect");
+      select.innerHTML = benchmarkRows().map((question, index) => {
+        return [
+          `<option value="${index}">`,
+          `${escapeHtml(question.id)} - ${escapeHtml(question.query)}`,
+          "</option>",
+        ].join("");
+      }).join("");
+      select.value = String(state.questionIndex);
+      select.addEventListener("change", () => {
+        state.questionIndex = Number(select.value);
+        render();
+      });
+    }
+
+    function metricBadge(value, invert = false) {
+      const numeric = Number(value || 0);
+      const good = invert ? numeric === 0 : numeric >= 1;
+      const cls = good ? "good" : numeric > 0 ? "warn" : "bad";
+      return `<span class="badge ${cls}">${fmt(value)}</span>`;
+    }
+
+    function renderSummary(question) {
+      const metrics = DATA.metrics?.metrics || {};
+      document.getElementById("summary").innerHTML = modes.map((mode) => {
+        const row = question.rows.find((item) => item.mode === mode) || {};
+        const aggregate = metrics[mode] || {};
+        const citation = row.citation_validity ?? aggregate.citation_validity;
+        const unsupported = row.unsupported_claim_rate ?? aggregate.unsupported_claim_rate;
+        const compression =
+          row.context_compression_ratio ?? aggregate.context_compression_ratio;
+        return `<div class="panel metric">
+          <span class="muted">${mode.toUpperCase()}</span>
+          <span class="metric-value">${fmt(citation)}</span>
+          <span class="muted">citation validity</span>
+          <div class="row"><span>Unsupported</span><strong>${fmt(unsupported)}</strong></div>
+          <div class="row"><span>Compression</span><strong>${fmt(compression)}</strong></div>
+        </div>`;
+      }).join("");
+    }
+
+    function tabContent(row, tab) {
+      if (tab === "prompt") return `<pre>${escapeHtml(row.prompt || "")}</pre>`;
+      if (tab === "answer") {
+        return `<pre>${json({
+          answer: row.answer,
+          citations: row.citations || [],
+          parse_status: row.parse_status,
+          provider: row.provider,
+          model: row.model,
+        })}</pre>`;
+      }
+      if (tab === "metrics") {
+        return `<pre>${json({
+          input_token_count: row.input_token_count,
+          citation_validity: row.citation_validity,
+          unsupported_claim_rate: row.unsupported_claim_rate,
+          answer_relevance: row.answer_relevance,
+          context_compression_ratio: row.context_compression_ratio,
+          contradiction_cluster_count: row.contradiction_cluster_count,
+          latency_ms: row.latency_ms,
+          valid_json_rate: row.valid_json_rate,
+        })}</pre>`;
+      }
+      return `<pre>${json(row.raw_provider_response || row)}</pre>`;
+    }
+
+    function renderModeGrid(question) {
+      document.getElementById("modeGrid").innerHTML = modes.map((mode) => {
+        const row = question.rows.find((item) => item.mode === mode) || { mode };
+        const tab = state.activeTab[mode] || "prompt";
+        const tabs = ["prompt", "answer", "metrics", "raw"].map((item) => {
+          const active = tab === item ? "active" : "";
+          return [
+            `<button class="tab ${active}" data-mode="${mode}" data-tab="${item}">`,
+            item,
+            "</button>",
+          ].join("");
+        }).join("");
+        return `<article class="panel mode-card">
+          <div class="mode-head">
+            <span class="mode-name">${escapeHtml(mode)}</span>
+            ${metricBadge(row.unsupported_claim_rate, true)}
+          </div>
+          <div class="tabs">${tabs}</div>
+          <div>${tabContent(row, tab)}</div>
+        </article>`;
+      }).join("");
+      document.querySelectorAll(".tab").forEach((button) => {
+        button.addEventListener("click", () => {
+          state.activeTab[button.dataset.mode] = button.dataset.tab;
+          render();
+        });
+      });
+    }
+
+    function renderEvidence() {
+      const evidence = DATA.comparison?.retrieval?.evidence_items || [];
+      document.getElementById("evidenceList").innerHTML = evidence.length ? evidence.map((item) => {
+        return `<div class="chunk">
+          <strong>${escapeHtml(item.evidence_id)}</strong>
+          <p>${escapeHtml(item.text)}</p>
+          <div class="muted">${escapeHtml(item.chunk_id)} | sparse=${fmt(item.scores?.sparse)}</div>
+        </div>`;
+      }).join("") : `<div class="empty">Run gspgemma trace to populate retrieved evidence.</div>`;
+    }
+
+    function renderChunks() {
+      const query = document.getElementById("chunkSearch").value.toLowerCase();
+      const chunks = DATA.corpus?.chunks || [];
+      const visible = chunks.filter((chunk) => {
+        const haystack = `${chunk.chunk_id} ${chunk.text} ${chunk.title}`.toLowerCase();
+        return !query || haystack.includes(query);
+      }).slice(0, 80);
+      document.getElementById("chunkList").innerHTML = visible.length ? visible.map((chunk) => {
+        const section = escapeHtml((chunk.section_path || []).join(" > "));
+        return `<div class="chunk">
+          <strong>${escapeHtml(chunk.chunk_id)}</strong>
+          <p>${escapeHtml(chunk.text)}</p>
+          <div class="muted">${escapeHtml(chunk.doc_id)} | ${section}</div>
+        </div>`;
+      }).join("") : `<div class="empty">No chunks match the current search.</div>`;
+    }
+
+    function renderMeta() {
+      const provider = DATA.metrics?.provider || DATA.comparison?.provider || "unknown";
+      const model = DATA.metrics?.model || DATA.comparison?.model || "unknown";
+      const rows = DATA.metrics?.checked_count || 0;
+      document.getElementById("runMeta").textContent =
+        `provider=${provider} model=${model} rows=${rows}`;
+      document.getElementById("corpusStats").textContent =
+        `${DATA.corpus?.document_count || 0} documents / ${DATA.corpus?.chunk_count || 0} chunks`;
+    }
+
+    function render() {
+      const question = currentQuestion();
+      renderMeta();
+      renderSummary(question);
+      renderModeGrid(question);
+      renderEvidence();
+      renderChunks();
+    }
+
+    document.getElementById("chunkSearch").addEventListener("input", renderChunks);
+    renderQuestionSelect();
+    render();
+  </script>
+</body>
+</html>
+"""

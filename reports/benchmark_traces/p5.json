@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-06-09T00:55:30Z",
+  "generated_at": "2026-06-09T01:24:09Z",
   "model": "gemma2:2b",
   "provider": "ollama",
   "query": "Who is the primary canonization authority?",
@@ -14,7 +14,7 @@
       "contradiction_cluster_count": 0,
       "eval_count": 33,
       "input_token_count": 46,
-      "latency_ms": 3311.281,
+      "latency_ms": 3431.37,
       "mode": "raw",
       "model": "gemma2:2b",
       "parse_status": "valid_json",
@@ -191,17 +191,17 @@
           108,
           1917
         ],
-        "created_at": "2026-06-09T00:54:41.3880195Z",
+        "created_at": "2026-06-09T01:23:20.4354729Z",
         "done": true,
         "done_reason": "stop",
         "eval_count": 33,
-        "eval_duration": 445552000,
-        "load_duration": 568901400,
+        "eval_duration": 480993000,
+        "load_duration": 631194700,
         "model": "gemma2:2b",
         "prompt_eval_count": 134,
-        "prompt_eval_duration": 196666000,
+        "prompt_eval_duration": 198993000,
         "response": "```json\n{\n \"answer\": \"A free LLM must not be the primary canonization authority.\",\n \"citations\": [] \n}\n```",
-        "total_duration": 1277330100
+        "total_duration": 1402693400
       },
       "unsupported_claim_rate": 1.0,
       "valid_json_rate": 1.0
@@ -217,7 +217,7 @@
       "contradiction_cluster_count": 0,
       "eval_count": 71,
       "input_token_count": 46,
-      "latency_ms": 3801.932,
+      "latency_ms": 3877.084,
       "mode": "rag",
       "model": "gemma2:2b",
       "parse_status": "valid_json",
@@ -605,17 +605,17 @@
           108,
           1917
         ],
-        "created_at": "2026-06-09T00:54:45.2128919Z",
+        "created_at": "2026-06-09T01:23:24.3331424Z",
         "done": true,
         "done_reason": "stop",
         "eval_count": 71,
-        "eval_duration": 1073478000,
-        "load_duration": 563013300,
+        "eval_duration": 1045118999,
+        "load_duration": 682534600,
         "model": "gemma2:2b",
         "prompt_eval_count": 307,
-        "prompt_eval_duration": 87123000,
+        "prompt_eval_duration": 87795000,
         "response": "```json\n{\n \"answer\": \"A free LLM must not be the primary canonization authority.\",\n \"citations\": [\n  \"0841eadc-d461-5de7-81a6-43ac6c505229\" \n ]\n}\n```",
-        "total_duration": 1758586000
+        "total_duration": 1851787500
       },
       "unsupported_claim_rate": 0.0,
       "valid_json_rate": 1.0
@@ -631,7 +631,7 @@
       "contradiction_cluster_count": 0,
       "eval_count": 65,
       "input_token_count": 10,
-      "latency_ms": 3752.027,
+      "latency_ms": 3845.566,
       "mode": "compiled",
       "model": "gemma2:2b",
       "parse_status": "valid_json",
@@ -979,17 +979,17 @@
           108,
           1917
         ],
-        "created_at": "2026-06-09T00:54:48.9900955Z",
+        "created_at": "2026-06-09T01:23:28.2035515Z",
         "done": true,
         "done_reason": "stop",
         "eval_count": 65,
-        "eval_duration": 985431000,
-        "load_duration": 574031200,
+        "eval_duration": 1027561999,
+        "load_duration": 633402400,
         "model": "gemma2:2b",
         "prompt_eval_count": 273,
-        "prompt_eval_duration": 87945000,
+        "prompt_eval_duration": 93809000,
         "response": "```json\n{\n \"answer\": \"The primary canonization authority is the **Vatican**.\",\n \"citations\": [\"0841eadc-d461-5de7-81a6-43ac6c505229\"] \n}\n```",
-        "total_duration": 1701398700
+        "total_duration": 1805988800
       },
       "unsupported_claim_rate": 0.0,
       "valid_json_rate": 1.0

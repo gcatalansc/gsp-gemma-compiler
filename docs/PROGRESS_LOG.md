@@ -8,14 +8,15 @@ Persistent external memory for this project. Update this file whenever project s
 
 - Repository initialized at `gsp_gemma_portfolio_slice`.
 - Current branch: `master`.
-- Latest completed commit before observability hardening work: `7b2ff61 ci: add deterministic portfolio validation workflow`.
-- Working tree was clean before observability hardening work.
+- Latest completed commit before interactive UI hardening work: `7a88665 feat: add auditable trace reports`.
+- Working tree was clean before interactive UI hardening work.
 - This file is now the persistent external memory for project progress and must be updated before context compaction or handoff.
 - Phase 0/1 is implemented: Python package scaffold, CLI, upstream hash verification, schema validation, contract fixture replay, non-degradation guards, tests, sample examples, and generated reports.
 - Phases 2-5 are implemented: ingestion, retrieval, deterministic compilation, projection, mock answers, and benchmark reports.
 - Local demo hardening is implemented: SQLite FTS5 retrieval, Ollama provider support, portfolio corpus/dataset, local model setup docs, demo script, and `model_runs.jsonl`.
 - Publishability hardening is implemented: GitHub Actions CI now runs contract gates, portfolio mock benchmark, tests, and lint without Ollama/API keys.
 - Demo observability is implemented: corpus inspection, single-query trace reports, benchmark trace pages, and navigable HTML index.
+- Interactive Trace Explorer UI is implemented and generated under `reports/ui/index.html`.
 - All required CLI commands are executable locally with `uv run python -m gspgemma ...`.
 
 ### Verified Gates
@@ -43,8 +44,7 @@ Persistent external memory for this project. Update this file whenever project s
 
 ### Next Work
 
-- Next hardening: repository publication polish, including remote setup, project description, screenshots or benchmark table excerpt, and final recruiter-oriented README pass.
-- Optional next hardening: lightweight static visual polish for generated HTML reports.
+- Next hardening: repository publication polish, including remote setup, project description, and GitHub Actions verification after push.
 - Keep future MCP/skills material as workflow documentation only; do not let it substitute compiler-produced bundles.
 
 ### Phase 2 Update
@@ -214,8 +214,37 @@ Persistent external memory for this project. Update this file whenever project s
 - Latest real Ollama/Gemma benchmark after observability hardening:
   - `raw`: citation validity `0.0`, unsupported claim rate `1.0`, compression `1.0`.
   - `rag`: citation validity `1.0`, unsupported claim rate `0.0`, compression `1.0`.
-  - `compiled`: citation validity `1.0`, unsupported claim rate `0.0`, compression `2.350131`.
+  - `compiled`: citation validity `0.75`, unsupported claim rate `0.25`, compression `2.350131`.
 - Verification after observability hardening:
   - `uv run pytest -q`: pass, 42 tests.
   - `uv run ruff check .`: pass.
   - `uv run python -m gspgemma benchmark --dataset examples/portfolio_qa_gold.json --corpus-dir examples/portfolio_corpus --store sqlite --provider ollama --model gemma2:2b --timeout 180`: pass, 24 rows.
+
+### Interactive UI And README Polish Update
+
+- Added `gspgemma.ui`.
+- Added CLI command:
+  - `uv run python -m gspgemma ui --reports reports --port 7860`
+  - `--build-only` writes assets without starting a server.
+- Benchmark now writes `reports/ui/index.html` automatically.
+- The Trace Explorer UI embeds generated reports and supports:
+  - question selection;
+  - `raw` / `rag` / `compiled` comparison;
+  - tabs for prompt, answer, metrics, and raw row payload;
+  - retrieved evidence inspection;
+  - stored corpus chunk search;
+  - report navigation links.
+- README now includes:
+  - a Trace Explorer screenshot;
+  - a `What To Inspect` section;
+  - an explicit note that compiler stages do not use hidden LLM prompts.
+- Added screenshots:
+  - `docs/assets/trace-explorer-desktop.png`
+  - `docs/assets/trace-explorer-mobile.png`
+- Generated screenshots with temporary Playwright Python dependency and cached Chromium.
+- Mobile screenshot was checked for horizontal overflow; `documentElement.scrollWidth <= window.innerWidth` passed at 390 px width.
+- Verification after interactive UI hardening:
+  - `uv run pytest -q`: pass, 45 tests.
+  - `uv run ruff check .`: pass.
+  - Real Ollama/Gemma report regeneration passed through contracts, fixtures, ingest, inspect-corpus, trace, benchmark, and UI build.
+  - Current versioned `reports/benchmark.md` has provider `ollama`, 24 rows, and portfolio traces `p1` through `p8`.

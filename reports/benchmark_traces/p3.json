@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-06-09T00:55:30Z",
+  "generated_at": "2026-06-09T01:24:09Z",
   "model": "gemma2:2b",
   "provider": "ollama",
   "query": "Which local provider and model are used by default?",
@@ -18,7 +18,7 @@
       "contradiction_cluster_count": 0,
       "eval_count": 86,
       "input_token_count": 40,
-      "latency_ms": 3964.037,
+      "latency_ms": 4094.372,
       "mode": "raw",
       "model": "gemma2:2b",
       "parse_status": "valid_json",
@@ -251,17 +251,17 @@
           108,
           1917
         ],
-        "created_at": "2026-06-09T00:54:14.6978634Z",
+        "created_at": "2026-06-09T01:22:53.1328296Z",
         "done": true,
         "done_reason": "stop",
         "eval_count": 86,
-        "eval_duration": 1134004000,
-        "load_duration": 550113300,
+        "eval_duration": 1190176000,
+        "load_duration": 622337200,
         "model": "gemma2:2b",
         "prompt_eval_count": 137,
-        "prompt_eval_duration": 163824000,
+        "prompt_eval_duration": 167305000,
         "response": "```json\n{\n \"answer\": \"The default local model is gemma2:2b, and the default local provider is 'ollama'.\",\n \"citations\": [\n  \"gemma2:2b\",\n  \"Ollama must be available before using provider ollama.\",\n  \"The benchmark must keep mock provider available for CI without GPU or API keys.\"\n ]\n}\n```",
-        "total_duration": 1904886400
+        "total_duration": 2067187300
       },
       "unsupported_claim_rate": 1.0,
       "valid_json_rate": 1.0
@@ -278,7 +278,7 @@
       "contradiction_cluster_count": 0,
       "eval_count": 99,
       "input_token_count": 40,
-      "latency_ms": 4224.3,
+      "latency_ms": 4274.488,
       "mode": "rag",
       "model": "gemma2:2b",
       "parse_status": "valid_json",
@@ -688,17 +688,17 @@
           108,
           1917
         ],
-        "created_at": "2026-06-09T00:54:18.9506079Z",
+        "created_at": "2026-06-09T01:22:57.4291745Z",
         "done": true,
         "done_reason": "stop",
         "eval_count": 99,
-        "eval_duration": 1463867000,
-        "load_duration": 588410700,
+        "eval_duration": 1461567000,
+        "load_duration": 655085500,
         "model": "gemma2:2b",
         "prompt_eval_count": 301,
-        "prompt_eval_duration": 91974000,
+        "prompt_eval_duration": 90468000,
         "response": "```json\n{\n \"answer\": \"The default local model is gemma2:2b.\",\n \"citations\": [\n  \"74111a4c-cfa3-5fd6-900f-88617adb29fd\", \n  \"9b60aa79-ca6e-5afe-8dec-0d2a7faade57\"\n ]\n}\n```",
-        "total_duration": 2196027100
+        "total_duration": 2247314800
       },
       "unsupported_claim_rate": 0.0,
       "valid_json_rate": 1.0
@@ -715,7 +715,7 @@
       "contradiction_cluster_count": 0,
       "eval_count": 100,
       "input_token_count": 22,
-      "latency_ms": 4183.117,
+      "latency_ms": 4291.074,
       "mode": "compiled",
       "model": "gemma2:2b",
       "parse_status": "valid_json",
@@ -1193,17 +1193,17 @@
           108,
           1917
         ],
-        "created_at": "2026-06-09T00:54:23.150936Z",
+        "created_at": "2026-06-09T01:23:01.7443743Z",
         "done": true,
         "done_reason": "stop",
         "eval_count": 100,
-        "eval_duration": 1446634000,
-        "load_duration": 549151600,
+        "eval_duration": 1452741000,
+        "load_duration": 642993700,
         "model": "gemma2:2b",
         "prompt_eval_count": 368,
-        "prompt_eval_duration": 92055000,
+        "prompt_eval_duration": 87776000,
         "response": "```json\n{\n \"answer\": \"The local provider and model used by default are not specified in the provided context.\",\n \"citations\": [\"37091498-78ff-556a-9831-8597d60448bd\", \"fdc8c4fb-40ac-52dd-8a62-88ad6bb656ca\"]\n}\n```",
-        "total_duration": 2138920200
+        "total_duration": 2244727000
       },
       "unsupported_claim_rate": 0.0,
       "valid_json_rate": 1.0

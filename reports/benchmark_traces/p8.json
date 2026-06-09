@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-06-09T00:55:30Z",
+  "generated_at": "2026-06-09T01:24:09Z",
   "model": "gemma2:2b",
   "provider": "ollama",
   "query": "Which platform features are out of scope for the MVP?",
@@ -14,7 +14,7 @@
       "contradiction_cluster_count": 0,
       "eval_count": 40,
       "input_token_count": 97,
-      "latency_ms": 3457.192,
+      "latency_ms": 3306.827,
       "mode": "raw",
       "model": "gemma2:2b",
       "parse_status": "valid_json",
@@ -254,17 +254,17 @@
           108,
           1917
         ],
-        "created_at": "2026-06-09T00:55:22.1801643Z",
+        "created_at": "2026-06-09T01:24:01.2642146Z",
         "done": true,
         "done_reason": "stop",
         "eval_count": 40,
-        "eval_duration": 576631000,
-        "load_duration": 582308800,
+        "eval_duration": 544645000,
+        "load_duration": 471634900,
         "model": "gemma2:2b",
         "prompt_eval_count": 190,
-        "prompt_eval_duration": 204534000,
+        "prompt_eval_duration": 210817000,
         "response": "```json\n{\n \"answer\": \"The MVP does not include MT5, auth, UI, distributed runtime, or long term memory.\",\n \"citations\": [] \n}\n```",
-        "total_duration": 1429529800
+        "total_duration": 1287792000
       },
       "unsupported_claim_rate": 1.0,
       "valid_json_rate": 1.0
@@ -280,7 +280,7 @@
       "contradiction_cluster_count": 0,
       "eval_count": 78,
       "input_token_count": 97,
-      "latency_ms": 3887.393,
+      "latency_ms": 3785.175,
       "mode": "rag",
       "model": "gemma2:2b",
       "parse_status": "valid_json",
@@ -731,17 +731,17 @@
           108,
           1917
         ],
-        "created_at": "2026-06-09T00:55:26.0919107Z",
+        "created_at": "2026-06-09T01:24:05.0766638Z",
         "done": true,
         "done_reason": "stop",
         "eval_count": 78,
-        "eval_duration": 1169718000,
-        "load_duration": 542329100,
+        "eval_duration": 1154077000,
+        "load_duration": 467712700,
         "model": "gemma2:2b",
         "prompt_eval_count": 363,
-        "prompt_eval_duration": 85562000,
+        "prompt_eval_duration": 81083000,
         "response": "```json\n{\n \"answer\": \"The MVP is not implementing MT5, auth, UI, distributed runtime, or long term memory.\",\n \"citations\": [\n  \"286c8644-3a30-5da9-8ba8-5d3b37efe833\", \n ]\n}\n```",
-        "total_duration": 1838089500
+        "total_duration": 1745357100
       },
       "unsupported_claim_rate": 0.0,
       "valid_json_rate": 1.0
@@ -759,7 +759,7 @@
       "contradiction_cluster_count": 0,
       "eval_count": 150,
       "input_token_count": 42,
-      "latency_ms": 4667.29,
+      "latency_ms": 4806.931,
       "mode": "compiled",
       "model": "gemma2:2b",
       "parse_status": "valid_json",
@@ -1382,17 +1382,17 @@
           108,
           1917
         ],
-        "created_at": "2026-06-09T00:55:30.7814724Z",
+        "created_at": "2026-06-09T01:24:09.9086337Z",
         "done": true,
         "done_reason": "stop",
         "eval_count": 150,
-        "eval_duration": 1999526000,
-        "load_duration": 469261700,
+        "eval_duration": 2109663000,
+        "load_duration": 536087200,
         "model": "gemma2:2b",
         "prompt_eval_count": 463,
-        "prompt_eval_duration": 88405000,
+        "prompt_eval_duration": 80243000,
         "response": "```json\n{\n \"answer\": \"The provided context does not specify which platform features are out of scope for the MVP. \",\n \"citations\": [\n  \"286c8644-3a30-5da9-8ba8-5d3b37efe833\", \n  \"be0162d6-1e37-52a1-b16d-7fb555f3db7c\", \n  \"e5bf3a9e-a2fc-5a72-b599-7f0fe2002fe2\"\n ]\n}\n```",
-        "total_duration": 2620731200
+        "total_duration": 2780381000
       },
       "unsupported_claim_rate": 0.0,
       "valid_json_rate": 1.0

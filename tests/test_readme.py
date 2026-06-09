@@ -56,11 +56,14 @@ def test_readme_cli_commands_execute_with_temp_reports(tmp_path, monkeypatch) ->
     for command in commands:
         if "--provider" in command and command[command.index("--provider") + 1] == "ollama":
             continue
+        if command and command[0] == "ui":
+            command = ["ui", "--reports", str(reports_dir), "--build-only"]
         result = runner.invoke(app, command)
         assert result.exit_code == 0, f"{command}: {result.output}"
 
     assert (reports_dir / "metrics.json").exists()
     assert (reports_dir / "benchmark.md").exists()
+    assert (reports_dir / "ui" / "index.html").exists()
 
 
 def test_metrics_profile_documents_report_fields() -> None:
@@ -93,3 +96,12 @@ def test_local_demo_docs_reference_ollama_sqlite_and_portfolio_dataset() -> None
         assert "examples/portfolio_qa_gold.json" in content
     assert "--store sqlite" in demo
     assert "model_runs.jsonl" in demo
+
+
+def test_readme_has_recruiter_inspection_path() -> None:
+    readme = (PROJECT_ROOT / "README.md").read_text(encoding="utf-8")
+
+    assert "## What To Inspect" in readme
+    assert "reports/ui/index.html" in readme
+    assert "Trace Explorer" in readme
+    assert "The compiler stages do not use hidden LLM prompts." in readme

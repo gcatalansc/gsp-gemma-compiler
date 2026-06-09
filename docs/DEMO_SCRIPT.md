@@ -13,6 +13,7 @@ uv run python -m gspgemma ingest examples/portfolio_corpus --store sqlite
 uv run python -m gspgemma inspect-corpus --corpus-dir examples/portfolio_corpus --store sqlite
 uv run python -m gspgemma trace --query "What does the portfolio demo compare?" --corpus-dir examples/portfolio_corpus --store sqlite --provider ollama --model gemma2:2b
 uv run python -m gspgemma benchmark --dataset examples/portfolio_qa_gold.json --corpus-dir examples/portfolio_corpus --store sqlite --provider ollama --model gemma2:2b
+uv run python -m gspgemma ui --reports reports --port 7860
 ```
 
 ## What To Show
@@ -25,6 +26,7 @@ uv run python -m gspgemma benchmark --dataset examples/portfolio_qa_gold.json --
 - `reports/corpus_inspection.html`: documents and chunks stored in the local SQLite RAG DB.
 - `reports/trace.html`: one query shown end to end across raw, RAG, and compiled modes.
 - `reports/index.html`: navigable benchmark report index with per-question traces.
+- `reports/ui/index.html`: interactive Trace Explorer dashboard.
 
 ## Talking Points
 

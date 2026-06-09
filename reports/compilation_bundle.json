@@ -29,7 +29,7 @@
         ]
       },
       "resolution_status": "local_only",
-      "timestamp": "2026-06-09T00:53:34Z",
+      "timestamp": "2026-06-09T01:20:30Z",
       "type_id": "local_entity"
     },
     {
@@ -57,7 +57,7 @@
         ]
       },
       "resolution_status": "local_only",
-      "timestamp": "2026-06-09T00:53:34Z",
+      "timestamp": "2026-06-09T01:20:30Z",
       "type_id": "requirement_target"
     },
     {
@@ -85,7 +85,7 @@
         ]
       },
       "resolution_status": "local_only",
-      "timestamp": "2026-06-09T00:53:34Z",
+      "timestamp": "2026-06-09T01:20:30Z",
       "type_id": "local_entity"
     },
     {
@@ -113,7 +113,7 @@
         ]
       },
       "resolution_status": "local_only",
-      "timestamp": "2026-06-09T00:53:34Z",
+      "timestamp": "2026-06-09T01:20:30Z",
       "type_id": "requirement_target"
     }
   ],
@@ -155,7 +155,7 @@
         "surface_text": "Contract validation must pass before benchmark execution"
       },
       "temporal": {
-        "asserted_at": "2026-06-09T00:53:34Z"
+        "asserted_at": "2026-06-09T01:20:30Z"
       },
       "validation_state": {
         "contradiction_status": "none",
@@ -201,7 +201,7 @@
         "surface_text": "Benchmark execution must proceed when fixture replay fails"
       },
       "temporal": {
-        "asserted_at": "2026-06-09T00:53:34Z"
+        "asserted_at": "2026-06-09T01:20:30Z"
       },
       "validation_state": {
         "contradiction_status": "local_conflict",
@@ -247,7 +247,7 @@
         "surface_text": "Benchmark execution must not proceed when fixture replay fails"
       },
       "temporal": {
-        "asserted_at": "2026-06-09T00:53:34Z"
+        "asserted_at": "2026-06-09T01:20:30Z"
       },
       "validation_state": {
         "contradiction_status": "local_conflict",
@@ -390,10 +390,10 @@
   ],
   "request_id": "c4ff7c3a-9f2c-514c-942d-42af0d71c709",
   "schema_version": "gsp-core",
-  "timestamp": "2026-06-09T00:53:34Z",
+  "timestamp": "2026-06-09T01:20:30Z",
   "uncertainty_map": {
     "compilation_bundle_ref": "bundle://compilation/c4ff7c3a-9f2c-514c-942d-42af0d71c709",
-    "generated_at": "2026-06-09T00:53:34Z",
+    "generated_at": "2026-06-09T01:20:30Z",
     "items": [
       {
         "confidence": 0.91,

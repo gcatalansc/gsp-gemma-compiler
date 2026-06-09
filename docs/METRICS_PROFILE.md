@@ -19,6 +19,7 @@ reports/corpus_inspection.html
 reports/trace.html
 reports/benchmark_traces/
 reports/index.html
+reports/ui/index.html
 ```
 
 The report root can be overridden with `GSPGEMMA_REPORTS_DIR` or the global CLI option `--reports-dir`.
@@ -105,3 +106,5 @@ Whether the provider returned parseable JSON with `answer` and `citations`.
 `trace.html` stores a human-auditable single-query path: stored evidence, canonical bundles, the final prompt sent to the model for each mode, model output, citations, and row metrics.
 
 `benchmark_traces/` stores one navigable HTML/JSON trace per benchmark question. These traces explain the rows behind the aggregate metrics.
+
+`ui/index.html` is the interactive Trace Explorer. It loads the generated report data embedded by `gspgemma ui` or by the benchmark command and provides mode tabs, prompt/answer panels, metrics, evidence inspection, and corpus chunk search.

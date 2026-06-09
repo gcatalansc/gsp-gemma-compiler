@@ -107,5 +107,6 @@ def test_benchmark_writes_navigable_trace_index(tmp_path, monkeypatch) -> None:
     assert trace_files
     assert not (traces_dir / "stale.html").exists()
     assert "Question Traces" in index_html
+    assert "Interactive Trace Explorer UI" in index_html
     assert "corpus_inspection.html" in index_html
     assert "Prompt" in trace_files[0].read_text(encoding="utf-8")

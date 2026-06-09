@@ -492,6 +492,7 @@ def write_benchmark_trace_reports(result: dict[str, Any], root: Path | None = No
 <section>
   <h2>Report Files</h2>
   <ul>
+    <li><a href="ui/index.html">Interactive Trace Explorer UI</a></li>
     <li><a href="benchmark.md">benchmark.md</a></li>
     <li><a href="comparison.csv">comparison.csv</a></li>
     <li><a href="metrics.json">metrics.json</a></li>

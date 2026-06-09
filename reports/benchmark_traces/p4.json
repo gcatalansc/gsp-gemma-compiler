@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-06-09T00:55:30Z",
+  "generated_at": "2026-06-09T01:24:09Z",
   "model": "gemma2:2b",
   "provider": "ollama",
   "query": "Why must mock provider remain available?",
@@ -14,7 +14,7 @@
       "contradiction_cluster_count": 0,
       "eval_count": 39,
       "input_token_count": 43,
-      "latency_ms": 3393.997,
+      "latency_ms": 3443.202,
       "mode": "raw",
       "model": "gemma2:2b",
       "parse_status": "valid_json",
@@ -181,17 +181,17 @@
           108,
           1917
         ],
-        "created_at": "2026-06-09T00:54:26.6525434Z",
+        "created_at": "2026-06-09T01:23:05.3002008Z",
         "done": true,
         "done_reason": "stop",
         "eval_count": 39,
-        "eval_duration": 566893000,
-        "load_duration": 553816300,
+        "eval_duration": 548346000,
+        "load_duration": 623048800,
         "model": "gemma2:2b",
         "prompt_eval_count": 118,
-        "prompt_eval_duration": 189675000,
+        "prompt_eval_duration": 189882000,
         "response": "```json\n{\n \"answer\": \"Mock providers are necessary for CI environments without GPU or API keys to ensure consistent testing and benchmarking.\",\n \"citations\": [] \n}\n```",
-        "total_duration": 1356215500
+        "total_duration": 1419082500
       },
       "unsupported_claim_rate": 1.0,
       "valid_json_rate": 1.0
@@ -207,7 +207,7 @@
       "contradiction_cluster_count": 0,
       "eval_count": 108,
       "input_token_count": 43,
-      "latency_ms": 4235.467,
+      "latency_ms": 4408.101,
       "mode": "rag",
       "model": "gemma2:2b",
       "parse_status": "valid_json",
@@ -622,17 +622,17 @@
           108,
           1917
         ],
-        "created_at": "2026-06-09T00:54:30.9157762Z",
+        "created_at": "2026-06-09T01:23:09.7326257Z",
         "done": true,
         "done_reason": "stop",
         "eval_count": 108,
-        "eval_duration": 1514382000,
-        "load_duration": 560334500,
+        "eval_duration": 1603483000,
+        "load_duration": 655148800,
         "model": "gemma2:2b",
         "prompt_eval_count": 297,
-        "prompt_eval_duration": 82492000,
+        "prompt_eval_duration": 88764000,
         "response": "```json\n{\n \"answer\": \"Mock providers are necessary for CI without GPU or API keys, as per [f87e2929-7278-5f1d-aeb1-48f9c5b23d60].\",\n \"citations\": [\"f87e2929-7278-5f1d-aeb1-48f9c5b23d60\"] \n}\n```",
-        "total_duration": 2194659300
+        "total_duration": 2390280100
       },
       "unsupported_claim_rate": 0.0,
       "valid_json_rate": 1.0
@@ -646,7 +646,7 @@
       "contradiction_cluster_count": 0,
       "eval_count": 308,
       "input_token_count": 43,
-      "latency_ms": 7047.818,
+      "latency_ms": 7158.734,
       "mode": "compiled",
       "model": "gemma2:2b",
       "parse_status": "invalid_json",
@@ -1607,17 +1607,17 @@
           235341,
           235248
         ],
-        "created_at": "2026-06-09T00:54:37.9845796Z",
+        "created_at": "2026-06-09T01:23:16.9144008Z",
         "done": true,
         "done_reason": "stop",
         "eval_count": 308,
-        "eval_duration": 4301332000,
-        "load_duration": 552263600,
+        "eval_duration": 4295850000,
+        "load_duration": 656402100,
         "model": "gemma2:2b",
         "prompt_eval_count": 643,
-        "prompt_eval_duration": 93725000,
+        "prompt_eval_duration": 91519000,
         "response": "```json\n{\n \"answer\": \"The mock provider must remain available to ensure the correct functionality of the system. It allows for testing and mocking of dependencies, enabling developers to create robust and reliable applications.\",\n \"citations\": [\n  \"0618085e-5e6a-55c8-a311-44dcabbee64b\",\n  \"62f914f6-4c40-5407-be33-e73f1667e8d5\",\n  \"acbab934-22c5-530c-8cad-1245e557224b\",\n  \"f87e2929-7278-5f1d-aeb1-48f9c5b23d60\",\n  \"fa64e099-7b23-5370-a99e-08d7500d3829\"\n ]\n}\n``` \n\n\n**Explanation:**\n\n* **answer:** The answer to the question is provided based on the context and the objective. \n* **citations:**  The citations are extracted from the mandatory_citations array, which contains evidence IDs that support the answer. \n\n\n\nLet me know if you have any other questions! ",
-        "total_duration": 5009371500
+        "total_duration": 5123127500
       },
       "unsupported_claim_rate": 1.0,
       "valid_json_rate": 0.0

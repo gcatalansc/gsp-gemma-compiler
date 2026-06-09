@@ -158,7 +158,7 @@
             ]
           },
           "resolution_status": "local_only",
-          "timestamp": "2026-06-09T00:50:18Z",
+          "timestamp": "2026-06-09T01:22:05Z",
           "type_id": "local_entity"
         },
         {
@@ -186,7 +186,7 @@
             ]
           },
           "resolution_status": "local_only",
-          "timestamp": "2026-06-09T00:50:18Z",
+          "timestamp": "2026-06-09T01:22:05Z",
           "type_id": "requirement_target"
         },
         {
@@ -214,7 +214,7 @@
             ]
           },
           "resolution_status": "local_only",
-          "timestamp": "2026-06-09T00:50:18Z",
+          "timestamp": "2026-06-09T01:22:05Z",
           "type_id": "local_entity"
         },
         {
@@ -242,7 +242,7 @@
             ]
           },
           "resolution_status": "local_only",
-          "timestamp": "2026-06-09T00:50:18Z",
+          "timestamp": "2026-06-09T01:22:05Z",
           "type_id": "requirement_target"
         }
       ],
@@ -284,7 +284,7 @@
             "surface_text": "The compiler must use deterministic candidate extraction as the canonical core"
           },
           "temporal": {
-            "asserted_at": "2026-06-09T00:50:18Z"
+            "asserted_at": "2026-06-09T01:22:05Z"
           },
           "validation_state": {
             "contradiction_status": "none",
@@ -330,7 +330,7 @@
             "surface_text": "The repository must not implement MT5, auth, UI, distributed runtime, or long term memory in the MVP"
           },
           "temporal": {
-            "asserted_at": "2026-06-09T00:50:18Z"
+            "asserted_at": "2026-06-09T01:22:05Z"
           },
           "validation_state": {
             "contradiction_status": "none",
@@ -413,10 +413,10 @@
       "relations": [],
       "request_id": "248daf71-3c52-516a-a2eb-736b98ada35c",
       "schema_version": "gsp-core",
-      "timestamp": "2026-06-09T00:50:18Z",
+      "timestamp": "2026-06-09T01:22:05Z",
       "uncertainty_map": {
         "compilation_bundle_ref": "bundle://compilation/248daf71-3c52-516a-a2eb-736b98ada35c",
-        "generated_at": "2026-06-09T00:50:18Z",
+        "generated_at": "2026-06-09T01:22:05Z",
         "items": [],
         "request_id": "248daf71-3c52-516a-a2eb-736b98ada35c",
         "summary": {
@@ -685,7 +685,7 @@
     },
     "uncertainty_map": {
       "compilation_bundle_ref": "bundle://compilation/248daf71-3c52-516a-a2eb-736b98ada35c",
-      "generated_at": "2026-06-09T00:50:18Z",
+      "generated_at": "2026-06-09T01:22:05Z",
       "items": [],
       "request_id": "248daf71-3c52-516a-a2eb-736b98ada35c",
       "summary": {
@@ -696,7 +696,7 @@
     "validation_report": {
       "compilation_bundle_ref": "bundle://compilation/248daf71-3c52-516a-a2eb-736b98ada35c",
       "contradiction_clusters": [],
-      "generated_at": "2026-06-09T00:50:18Z",
+      "generated_at": "2026-06-09T01:22:05Z",
       "inferred_facts": [],
       "notes": [
         "deterministic MVP validator"
@@ -747,12 +747,12 @@
       }
     ]
   },
-  "generated_at": "2026-06-09T00:50:40Z",
+  "generated_at": "2026-06-09T01:22:19Z",
   "mode_traces": [
     {
       "answer": {
         "citations": [],
-        "latency_ms": 11113.397,
+        "latency_ms": 3432.369,
         "model": "gemma2:2b",
         "parse_status": "valid_json",
         "provider": "ollama",
@@ -939,17 +939,17 @@
             108,
             1917
           ],
-          "created_at": "2026-06-09T00:50:30.1213373Z",
+          "created_at": "2026-06-09T01:22:09.6536121Z",
           "done": true,
           "done_reason": "stop",
           "eval_count": 27,
-          "eval_duration": 379091000,
-          "load_duration": 8555224200,
+          "eval_duration": 369106000,
+          "load_duration": 640652400,
           "model": "gemma2:2b",
           "prompt_eval_count": 155,
-          "prompt_eval_duration": 127633000,
+          "prompt_eval_duration": 246772000,
           "response": "```json\n{\n \"answer\": \"The portfolio demo compares different models.\",\n \"citations\": [] \n}\n```",
-          "total_duration": 9079602500
+          "total_duration": 1350137400
         },
         "text": "The portfolio demo compares different models."
       },
@@ -963,7 +963,7 @@
         "context_compression_ratio": 1.0,
         "contradiction_cluster_count": 0,
         "input_token_count": 70,
-        "latency_ms": 11113.397,
+        "latency_ms": 3432.369,
         "unsupported_claim_rate": 1.0,
         "valid_json_rate": 1.0
       },
@@ -979,7 +979,7 @@
           "3307b76a-ff3c-5706-a089-6988079a0c1e",
           "bc606986-3b89-5b77-b89a-8231ecfa029a"
         ],
-        "latency_ms": 5943.867,
+        "latency_ms": 5848.814,
         "model": "gemma2:2b",
         "parse_status": "valid_json",
         "provider": "ollama",
@@ -1528,17 +1528,17 @@
             108,
             1917
           ],
-          "created_at": "2026-06-09T00:50:36.0879126Z",
+          "created_at": "2026-06-09T01:22:15.5240285Z",
           "done": true,
           "done_reason": "stop",
           "eval_count": 218,
-          "eval_duration": 3001998000,
-          "load_duration": 628775700,
+          "eval_duration": 3044907000,
+          "load_duration": 628481400,
           "model": "gemma2:2b",
           "prompt_eval_count": 326,
-          "prompt_eval_duration": 234990000,
+          "prompt_eval_duration": 89621000,
           "response": "```json\n{\n \"answer\": \"The portfolio demo compares the performance of different language models.\",\n \"citations\": [\n  \"01c59b66-6671-5cc7-8160-32bbf0e4e531\", \n  \"c1328bee-be75-5364-aa15-52385e99bdb4\", \n  \"90e70bff-fd2f-59bf-8e11-e6ddbb0ee48d\", \n  \"3307b76a-ff3c-5706-a089-6988079a0c1e\", \n  \"bc606986-3b89-5b77-b89a-8231ecfa029a\" \n ]\n}\n```",
-          "total_duration": 3894197700
+          "total_duration": 3807780200
         },
         "text": "The portfolio demo compares the performance of different language models."
       },
@@ -1552,7 +1552,7 @@
         "context_compression_ratio": 1.0,
         "contradiction_cluster_count": 0,
         "input_token_count": 70,
-        "latency_ms": 5943.867,
+        "latency_ms": 5848.814,
         "unsupported_claim_rate": 0.0,
         "valid_json_rate": 1.0
       },
@@ -1564,7 +1564,7 @@
         "citations": [
           "3307b76a-ff3c-5706-a089-6988079a0c1e"
         ],
-        "latency_ms": 3887.282,
+        "latency_ms": 3858.435,
         "model": "gemma2:2b",
         "parse_status": "valid_json",
         "provider": "ollama",
@@ -2001,17 +2001,17 @@
             108,
             1917
           ],
-          "created_at": "2026-06-09T00:50:39.9993957Z",
+          "created_at": "2026-06-09T01:22:19.4067241Z",
           "done": true,
           "done_reason": "stop",
           "eval_count": 67,
-          "eval_duration": 920568000,
-          "load_duration": 595978000,
+          "eval_duration": 1017983000,
+          "load_duration": 659398700,
           "model": "gemma2:2b",
           "prompt_eval_count": 365,
-          "prompt_eval_duration": 282142000,
+          "prompt_eval_duration": 89949000,
           "response": "```json\n{\n \"answer\": \"The portfolio demo compares the performance of different investment strategies.\",\n \"citations\": [\"3307b76a-ff3c-5706-a089-6988079a0c1e\"] \n}\n```",
-          "total_duration": 1847275400
+          "total_duration": 1831505400
         },
         "text": "The portfolio demo compares the performance of different investment strategies."
       },
@@ -2055,7 +2055,7 @@
         "context_compression_ratio": 2.5,
         "contradiction_cluster_count": 0,
         "input_token_count": 28,
-        "latency_ms": 3887.282,
+        "latency_ms": 3858.435,
         "unsupported_claim_rate": 0.0,
         "valid_json_rate": 1.0
       },

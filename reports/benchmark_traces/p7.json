@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-06-09T00:55:30Z",
+  "generated_at": "2026-06-09T01:24:09Z",
   "model": "gemma2:2b",
   "provider": "ollama",
   "query": "How should contradictions be surfaced?",
@@ -14,7 +14,7 @@
       "contradiction_cluster_count": 0,
       "eval_count": 45,
       "input_token_count": 69,
-      "latency_ms": 3414.904,
+      "latency_ms": 3386.403,
       "mode": "raw",
       "model": "gemma2:2b",
       "parse_status": "valid_json",
@@ -221,17 +221,17 @@
           108,
           1917
         ],
-        "created_at": "2026-06-09T00:55:07.3678147Z",
+        "created_at": "2026-06-09T01:23:46.9553066Z",
         "done": true,
         "done_reason": "stop",
         "eval_count": 45,
-        "eval_duration": 598877000,
-        "load_duration": 542504500,
+        "eval_duration": 599599000,
+        "load_duration": 473986100,
         "model": "gemma2:2b",
         "prompt_eval_count": 152,
-        "prompt_eval_duration": 188741000,
+        "prompt_eval_duration": 207265000,
         "response": "```json\n{\n \"answer\": \"Contradictions should be surfaced through validation contradiction clusters. If evidence is insufficient, the answer should state that validated evidence is insufficient.\",\n \"citations\": [] \n}\n```",
-        "total_duration": 1390201700
+        "total_duration": 1349566000
       },
       "unsupported_claim_rate": 1.0,
       "valid_json_rate": 1.0
@@ -247,7 +247,7 @@
       "contradiction_cluster_count": 0,
       "eval_count": 69,
       "input_token_count": 69,
-      "latency_ms": 3786.397,
+      "latency_ms": 3684.81,
       "mode": "rag",
       "model": "gemma2:2b",
       "parse_status": "valid_json",
@@ -651,17 +651,17 @@
           108,
           1917
         ],
-        "created_at": "2026-06-09T00:55:11.1780314Z",
+        "created_at": "2026-06-09T01:23:50.6615964Z",
         "done": true,
         "done_reason": "stop",
         "eval_count": 69,
-        "eval_duration": 1007478000,
-        "load_duration": 609206400,
+        "eval_duration": 1031221000,
+        "load_duration": 506024600,
         "model": "gemma2:2b",
         "prompt_eval_count": 325,
-        "prompt_eval_duration": 90295000,
+        "prompt_eval_duration": 89168000,
         "response": "```json\n{\n \"answer\": \"Contradictions must be reflected in validation contradiction clusters.\",\n \"citations\": [\n  \"e9c5272a-1926-5ea8-a3ea-d8f3b88fa1e3\" \n ]\n}\n```",
-        "total_duration": 1746133800
+        "total_duration": 1663021800
       },
       "unsupported_claim_rate": 0.0,
       "valid_json_rate": 1.0
@@ -675,7 +675,7 @@
       "contradiction_cluster_count": 0,
       "eval_count": 337,
       "input_token_count": 26,
-      "latency_ms": 7402.924,
+      "latency_ms": 7172.468,
       "mode": "compiled",
       "model": "gemma2:2b",
       "parse_status": "invalid_json",
@@ -1477,17 +1477,17 @@
           235248,
           108
         ],
-        "created_at": "2026-06-09T00:55:18.6038445Z",
+        "created_at": "2026-06-09T01:23:57.8583314Z",
         "done": true,
         "done_reason": "stop",
         "eval_count": 337,
-        "eval_duration": 4697125000,
-        "load_duration": 516649800,
+        "eval_duration": 4525985000,
+        "load_duration": 485406700,
         "model": "gemma2:2b",
         "prompt_eval_count": 455,
-        "prompt_eval_duration": 90487000,
+        "prompt_eval_duration": 84355000,
         "response": "```json\n{\n \"answer\": \"Contradictions should be surfaced by highlighting conflicting information or statements. This can be achieved through various methods, such as: \\n\\n* **Directly contrasting the contradictory statements:** Explicitly stating that different pieces of evidence contradict each other.\\n* **Using visual cues:** Employing techniques like highlighting, underlining, or color-coding to visually emphasize conflicting information.\\n* **Presenting the contradictions in a clear and concise manner:**  Clearly explaining the discrepancies between the conflicting statements. \\n\\nThe specific method used will depend on the context of the task and the desired level of detail.\",\n \"citations\": [\n  \"47f59184-b512-5d7b-9e35-dd914a2f1c41\",\n  \"792fb4b1-8a62-5e70-8347-78adfeb7ef59\",\n  \"e9c5272a-1926-5ea8-a3ea-d8f3b88fa1e3\"\n ]\n}\n``` \n\n\n**Explanation:**\n\n* **Answer:** The answer provides a general explanation of how contradictions should be surfaced. It emphasizes the importance of directly contrasting conflicting statements, using visual cues to highlight discrepancies, and presenting the contradictions clearly.\n* **Citations:**  The JSON includes the evidence IDs from the mandatory citations list as requested. \n\n\n**Note:** This response adheres strictly to the provided context and output contract. \n",
-        "total_duration": 5366567500
+        "total_duration": 5149651200
       },
       "unsupported_claim_rate": 1.0,
       "valid_json_rate": 0.0

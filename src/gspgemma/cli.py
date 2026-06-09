@@ -26,6 +26,13 @@ from gspgemma.models.ollama import (
     OllamaConnectionError,
     OllamaProvider,
 )
+from gspgemma.observability import (
+    inspect_corpus,
+    run_trace,
+    write_benchmark_trace_reports,
+    write_corpus_inspection_reports,
+    write_trace_reports,
+)
 from gspgemma.paths import (
     FIXTURE_ROOT,
     HASH_MANIFEST,
@@ -157,6 +164,24 @@ def retrieve(
     )
 
 
+@app.command("inspect-corpus")
+def inspect_corpus_command(
+    corpus_dir: Annotated[
+        Path | None,
+        typer.Option("--corpus-dir", help="Corpus directory to index before inspection."),
+    ] = None,
+    store: Annotated[str, typer.Option("--store")] = "json",
+) -> None:
+    validate_store(store)
+    report = inspect_corpus(corpus_dir=corpus_dir, store=store)
+    write_corpus_inspection_reports(report)
+    console.print(
+        f"[green]Corpus inspection written.[/green] "
+        f"documents={report['document_count']} chunks={report['chunk_count']} "
+        f"reports={reports_root()}"
+    )
+
+
 @app.command()
 def compile(query: Annotated[str, typer.Option("--query")]) -> None:
     root = reports_root()
@@ -282,6 +307,44 @@ def answer(
 
 
 @app.command()
+def trace(
+    query: Annotated[str, typer.Option("--query")],
+    provider: Annotated[str, typer.Option("--provider")] = "mock",
+    model: Annotated[str, typer.Option("--model")] = DEFAULT_OLLAMA_MODEL,
+    base_url: Annotated[str, typer.Option("--base-url")] = DEFAULT_OLLAMA_BASE_URL,
+    temperature: Annotated[float, typer.Option("--temperature")] = 0.0,
+    timeout: Annotated[float, typer.Option("--timeout")] = 120.0,
+    corpus_dir: Annotated[Path, typer.Option("--corpus-dir")] = Path("examples/corpus"),
+    top_k: Annotated[int, typer.Option("--top-k", min=1)] = 5,
+    store: Annotated[str, typer.Option("--store")] = "json",
+) -> None:
+    validate_store(store)
+    if provider not in {"mock", "ollama"}:
+        console.print("[red]provider must be mock or ollama.[/red]")
+        raise typer.Exit(1)
+    try:
+        report = run_trace(
+            query=query,
+            provider=provider,
+            model=model,
+            base_url=base_url,
+            temperature=temperature,
+            timeout=timeout,
+            corpus_dir=corpus_dir,
+            top_k=top_k,
+            store=store,
+        )
+    except OllamaConnectionError as exc:
+        console.print(f"[yellow]Ollama provider unavailable: {exc}[/yellow]")
+        raise typer.Exit(2) from exc
+    write_trace_reports(report)
+    console.print(
+        f"[green]Trace reports written.[/green] "
+        f"modes={len(report['mode_traces'])} reports={reports_root()}"
+    )
+
+
+@app.command()
 def benchmark(
     dataset: Annotated[Path, typer.Option("--dataset")],
     provider: Annotated[str, typer.Option("--provider")] = "mock",
@@ -327,6 +390,9 @@ def benchmark(
         console.print(f"[yellow]Ollama provider unavailable: {exc}[/yellow]")
         raise typer.Exit(2) from exc
     write_benchmark_reports(result)
+    corpus_report = inspect_corpus(corpus_dir=corpus_dir, store=store)
+    write_corpus_inspection_reports(corpus_report)
+    write_benchmark_trace_reports(result)
     console.print(
         f"[green]Benchmark reports written.[/green] "
         f"rows={len(result['rows'])} reports={root}"

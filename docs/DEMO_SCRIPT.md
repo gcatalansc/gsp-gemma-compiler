@@ -10,6 +10,8 @@ This project demonstrates a local LLM evaluation pipeline for small Gemma-class 
 uv run python -m gspgemma validate-contracts
 uv run python -m gspgemma fixture-replay
 uv run python -m gspgemma ingest examples/portfolio_corpus --store sqlite
+uv run python -m gspgemma inspect-corpus --corpus-dir examples/portfolio_corpus --store sqlite
+uv run python -m gspgemma trace --query "What does the portfolio demo compare?" --corpus-dir examples/portfolio_corpus --store sqlite --provider ollama --model gemma2:2b
 uv run python -m gspgemma benchmark --dataset examples/portfolio_qa_gold.json --corpus-dir examples/portfolio_corpus --store sqlite --provider ollama --model gemma2:2b
 ```
 
@@ -20,6 +22,9 @@ uv run python -m gspgemma benchmark --dataset examples/portfolio_qa_gold.json --
 - `reports/metrics.json`: complete benchmark payload.
 - `reports/model_runs.jsonl`: prompts, answers, citations, latency, and raw provider responses.
 - `reports/compilation_bundle.json`: upstream-valid compiled semantic frames.
+- `reports/corpus_inspection.html`: documents and chunks stored in the local SQLite RAG DB.
+- `reports/trace.html`: one query shown end to end across raw, RAG, and compiled modes.
+- `reports/index.html`: navigable benchmark report index with per-question traces.
 
 ## Talking Points
 
@@ -28,6 +33,7 @@ uv run python -m gspgemma benchmark --dataset examples/portfolio_qa_gold.json --
 - SQLite FTS5 provides a local reproducible RAG store.
 - `mock` keeps CI deterministic, while `ollama` proves the pipeline against a real local model.
 - The benchmark tests whether compiled packets improve citation validity, unsupported claim rate, and context compression.
+- Semantic compilation does not use hidden LLM prompts; deterministic extraction and validation produce bundles before the final model call.
 
 ## Honest Limits
 

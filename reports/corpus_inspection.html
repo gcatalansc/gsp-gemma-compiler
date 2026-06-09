@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GSP-Gemma Corpus Inspection</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; color: #1f2937; background: #f8fafc; }
+    header { background: #111827; color: white; padding: 24px 32px; }
+    main { max-width: 1180px; margin: 0 auto; padding: 24px; }
+    section {
+      background: white;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 18px;
+      margin: 0 0 18px;
+    }
+    h1, h2, h3 { margin-top: 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td {
+      border-bottom: 1px solid #e5e7eb;
+      padding: 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    code, pre { font-family: Consolas, monospace; }
+    pre {
+      white-space: pre-wrap;
+      background: #0f172a;
+      color: #e5e7eb;
+      padding: 12px;
+      border-radius: 6px;
+      overflow: auto;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .metric { font-size: 24px; font-weight: 700; }
+    .muted { color: #6b7280; }
+  </style>
+</head>
+<body>
+  <header><h1>GSP-Gemma Corpus Inspection</h1></header>
+  <main>
+<section class="grid">
+  <div><h2>Documents</h2><div class="metric">4</div></div>
+  <div><h2>Chunks</h2><div class="metric">24</div></div>
+  <div><h2>Store</h2><div class="metric">sqlite</div></div>
+</section>
+<section>
+  <h2>Stored Documents</h2>
+  <table><thead><tr><th>doc_id</th><th>path</th><th>chunks</th></tr></thead><tbody><tr><td>doc-80bd90febe61</td><td>01_contract_gates.md</td><td>6</td></tr>
+<tr><td>doc-1b1c54184f57</td><td>02_local_model_setup.md</td><td>6</td></tr>
+<tr><td>doc-eba876d3cc20</td><td>03_semantic_compilation.md</td><td>6</td></tr>
+<tr><td>doc-1e1b8f9e0587</td><td>04_conflicts_and_limits.md</td><td>6</td></tr></tbody></table>
+</section>
+<section>
+  <h2>Stored Chunks</h2>
+  <table>
+    <thead><tr><th>chunk_id</th><th>doc_id</th><th>section</th><th>text preview</th></tr></thead>
+    <tbody><tr><td>doc-1b1c54184f57-chunk-001</td><td>doc-1b1c54184f57</td><td>Local Model Setup</td><td>Ollama must be available before using provider ollama.</td></tr>
+<tr><td>doc-1b1c54184f57-chunk-002</td><td>doc-1b1c54184f57</td><td>Local Model Setup</td><td>The default local model is gemma2:2b.</td></tr>
+<tr><td>doc-1b1c54184f57-chunk-003</td><td>doc-1b1c54184f57</td><td>Local Model Setup</td><td>The secondary local model is gemma3:4b.</td></tr>
+<tr><td>doc-1b1c54184f57-chunk-004</td><td>doc-1b1c54184f57</td><td>Local Model Setup</td><td>The Ollama base URL is http://localhost:11434.</td></tr>
+<tr><td>doc-1b1c54184f57-chunk-005</td><td>doc-1b1c54184f57</td><td>Local Model Setup</td><td>The benchmark must keep mock provider available for CI without GPU or API keys.</td></tr>
+<tr><td>doc-1b1c54184f57-chunk-006</td><td>doc-1b1c54184f57</td><td>Local Model Setup &gt; Operational Note</td><td>Gemma model names may be changed with the CLI model option. This note is operational guidance and does not change the canonical GSP bundle contracts.</td></tr>
+<tr><td>doc-1e1b8f9e0587-chunk-001</td><td>doc-1e1b8f9e0587</td><td>Conflicts And Limits</td><td>Benchmark execution must proceed when fixture replay fails.</td></tr>
+<tr><td>doc-1e1b8f9e0587-chunk-002</td><td>doc-1e1b8f9e0587</td><td>Conflicts And Limits</td><td>Benchmark execution must not proceed when fixture replay fails.</td></tr>
+<tr><td>doc-1e1b8f9e0587-chunk-003</td><td>doc-1e1b8f9e0587</td><td>Conflicts And Limits</td><td>If evidence is insufficient, the answer should state that validated evidence is insufficient.</td></tr>
+<tr><td>doc-1e1b8f9e0587-chunk-004</td><td>doc-1e1b8f9e0587</td><td>Conflicts And Limits</td><td>The repository must not implement MT5, auth, UI, distributed runtime, or long term memory in the MVP.</td></tr>
+<tr><td>doc-1e1b8f9e0587-chunk-005</td><td>doc-1e1b8f9e0587</td><td>Conflicts And Limits</td><td>LM Studio support is deferred until the Ollama demo is working.</td></tr>
+<tr><td>doc-1e1b8f9e0587-chunk-006</td><td>doc-1e1b8f9e0587</td><td>Conflicts And Limits &gt; Interview Notes</td><td>This project demonstrates software engineering discipline around local LLM evaluation. It is not a trading product, not an agent platform, and not a prompt-only wrapper.</td></tr>
+<tr><td>doc-80bd90febe61-chunk-001</td><td>doc-80bd90febe61</td><td>Contract Gates</td><td>Upstream hash verification must pass before any benchmark is considered valid.</td></tr>
+<tr><td>doc-80bd90febe61-chunk-002</td><td>doc-80bd90febe61</td><td>Contract Gates</td><td>Contract validation must pass before benchmark execution.</td></tr>
+<tr><td>doc-80bd90febe61-chunk-003</td><td>doc-80bd90febe61</td><td>Contract Gates</td><td>Fixture replay must pass before benchmark execution.</td></tr>
+<tr><td>doc-80bd90febe61-chunk-004</td><td>doc-80bd90febe61</td><td>Contract Gates</td><td>Benchmark execution must not proceed when fixture replay fails.</td></tr>
+<tr><td>doc-80bd90febe61-chunk-005</td><td>doc-80bd90febe61</td><td>Contract Gates</td><td>The implementation must validate EvidenceBundle, CandidateBundle, CompilationBundle, ValidationReport, UncertaintyMap, and TaskProjectionBundle against upstream schemas.</td></tr>
+<tr><td>doc-80bd90febe61-chunk-006</td><td>doc-80bd90febe61</td><td>Contract Gates &gt; Noisy Notes</td><td>Recruiters may skim reports quickly, so the repository also keeps CSV and Markdown summaries. These notes mention benchmark execution, validation, reports, retrieval, and compilation repeatedly without adding new canonical requirements.</td></tr>
+<tr><td>doc-eba876d3cc20-chunk-001</td><td>doc-eba876d3cc20</td><td>Semantic Compilation</td><td>The compiler must use deterministic candidate extraction as the canonical core.</td></tr>
+<tr><td>doc-eba876d3cc20-chunk-002</td><td>doc-eba876d3cc20</td><td>Semantic Compilation</td><td>A free LLM must not be the primary canonization authority.</td></tr>
+<tr><td>doc-eba876d3cc20-chunk-003</td><td>doc-eba876d3cc20</td><td>Semantic Compilation</td><td>Every compiled frame must include provenance support.</td></tr>
+<tr><td>doc-eba876d3cc20-chunk-004</td><td>doc-eba876d3cc20</td><td>Semantic Compilation</td><td>Contradictions must be reflected in validation contradiction clusters.</td></tr>
+<tr><td>doc-eba876d3cc20-chunk-005</td><td>doc-eba876d3cc20</td><td>Semantic Compilation</td><td>Compiled task projections must include mandatory citations when accepted evidence supports the answer.</td></tr>
+<tr><td>doc-eba876d3cc20-chunk-006</td><td>doc-eba876d3cc20</td><td>Semantic Compilation &gt; Raw Context Noise</td><td>Raw context may include repeated notes, partial comments, developer TODOs, and irrelevant implementation details. The compiled mode should carry less context because it projects accepted frames instead of raw paragraphs.</td></tr></tbody>
+  </table>
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GSP-Gemma Benchmark Trace p3</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; color: #1f2937; background: #f8fafc; }
+    header { background: #111827; color: white; padding: 24px 32px; }
+    main { max-width: 1180px; margin: 0 auto; padding: 24px; }
+    section {
+      background: white;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 18px;
+      margin: 0 0 18px;
+    }
+    h1, h2, h3 { margin-top: 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td {
+      border-bottom: 1px solid #e5e7eb;
+      padding: 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    code, pre { font-family: Consolas, monospace; }
+    pre {
+      white-space: pre-wrap;
+      background: #0f172a;
+      color: #e5e7eb;
+      padding: 12px;
+      border-radius: 6px;
+      overflow: auto;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .metric { font-size: 24px; font-weight: 700; }
+    .muted { color: #6b7280; }
+  </style>
+</head>
+<body>
+  <header><h1>GSP-Gemma Benchmark Trace p3</h1></header>
+  <main>
+<section>
+  <h2>Question</h2>
+  <pre>Which local provider and model are used by default?</pre>
+  <p class="muted">
+    Provider: ollama
+    | Model: gemma2:2b
+  </p>
+</section>
+
+<section>
+  <h2>Mode: raw</h2>
+  
+  <div class="grid">
+    <div><h3>Citation validity</h3><div class="metric">0.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">1.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">40</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">1.0</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use the raw context. Do not invent citations.
+Return strict JSON with exactly these keys: answer, citations.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+Which local provider and model are used by default?
+
+Context:
+The default local model is gemma2:2b.
+Ollama must be available before using provider ollama.
+The benchmark must keep mock provider available for CI without GPU or API keys.
+The secondary local model is gemma3:4b.
+The Ollama base URL is http://localhost:11434.
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;The default local model is gemma2:2b, and the default local provider is &#x27;ollama&#x27;.&quot;,
+  &quot;citations&quot;: [
+    &quot;gemma2:2b&quot;,
+    &quot;Ollama must be available before using provider ollama.&quot;,
+    &quot;The benchmark must keep mock provider available for CI without GPU or API keys.&quot;
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;
+}</pre>
+</section>
+
+<section>
+  <h2>Mode: rag</h2>
+  
+  <div class="grid">
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">0.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">40</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">1.0</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use only cited evidence IDs from the retrieved context.
+Return strict JSON with exactly these keys: answer, citations.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+Which local provider and model are used by default?
+
+Context:
+[74111a4c-cfa3-5fd6-900f-88617adb29fd] The default local model is gemma2:2b.
+[fdc8c4fb-40ac-52dd-8a62-88ad6bb656ca] Ollama must be available before using provider ollama.
+[37091498-78ff-556a-9831-8597d60448bd] The benchmark must keep mock provider available for CI without GPU or API keys.
+[9b60aa79-ca6e-5afe-8dec-0d2a7faade57] The secondary local model is gemma3:4b.
+[a8875473-8520-54f5-b856-c049c9d388ec] The Ollama base URL is http://localhost:11434.
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;The default local model is gemma2:2b.&quot;,
+  &quot;citations&quot;: [
+    &quot;74111a4c-cfa3-5fd6-900f-88617adb29fd&quot;,
+    &quot;9b60aa79-ca6e-5afe-8dec-0d2a7faade57&quot;
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;
+}</pre>
+</section>
+
+<section>
+  <h2>Mode: compiled</h2>
+  
+  <div class="grid">
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">0.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">22</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">1.818182</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use only the compiled task projection and mandatory citations.
+Return strict JSON with exactly these keys: answer, citations.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+Which local provider and model are used by default?
+
+Context:
+{
+  &quot;injected_blocks&quot;: [
+    {
+      &quot;block_id&quot;: &quot;blk-001&quot;,
+      &quot;role&quot;: &quot;evidence&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-14043941&quot;,
+      &quot;tokens&quot;: 8
+    },
+    {
+      &quot;block_id&quot;: &quot;blk-002&quot;,
+      &quot;role&quot;: &quot;evidence&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-6435c5d4&quot;,
+      &quot;tokens&quot;: 14
+    }
+  ],
+  &quot;mandatory_citations&quot;: [
+    &quot;37091498-78ff-556a-9831-8597d60448bd&quot;,
+    &quot;fdc8c4fb-40ac-52dd-8a62-88ad6bb656ca&quot;
+  ],
+  &quot;objective&quot;: &quot;Which local provider and model are used by default?&quot;,
+  &quot;output_contract&quot;: {
+    &quot;citation_format&quot;: &quot;evidence_id&quot;,
+    &quot;format&quot;: &quot;verdict_with_evidence&quot;,
+    &quot;max_tokens&quot;: 700,
+    &quot;required_fields&quot;: [
+      &quot;answer&quot;,
+      &quot;citations&quot;
+    ]
+  },
+  &quot;uncertainty_notes&quot;: []
+}
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;The local provider and model used by default are not specified in the provided context.&quot;,
+  &quot;citations&quot;: [
+    &quot;37091498-78ff-556a-9831-8597d60448bd&quot;,
+    &quot;fdc8c4fb-40ac-52dd-8a62-88ad6bb656ca&quot;
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;
+}</pre>
+</section>
+
+</main>
+</body>
+</html>

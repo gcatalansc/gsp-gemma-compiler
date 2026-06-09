@@ -15,6 +15,10 @@ reports/metrics.json
 reports/comparison.csv
 reports/benchmark.md
 reports/model_runs.jsonl
+reports/corpus_inspection.html
+reports/trace.html
+reports/benchmark_traces/
+reports/index.html
 ```
 
 The report root can be overridden with `GSPGEMMA_REPORTS_DIR` or the global CLI option `--reports-dir`.
@@ -97,3 +101,7 @@ Whether the provider returned parseable JSON with `answer` and `citations`.
 `benchmark.md` stores a compact mode-level summary for portfolio review.
 
 `model_runs.jsonl` stores prompts, answers, citations, parse status, latency, token counts when available, and raw provider response per row.
+
+`trace.html` stores a human-auditable single-query path: stored evidence, canonical bundles, the final prompt sent to the model for each mode, model output, citations, and row metrics.
+
+`benchmark_traces/` stores one navigable HTML/JSON trace per benchmark question. These traces explain the rows behind the aggregate metrics.

@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GSP-Gemma Benchmark Trace p2</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; color: #1f2937; background: #f8fafc; }
+    header { background: #111827; color: white; padding: 24px 32px; }
+    main { max-width: 1180px; margin: 0 auto; padding: 24px; }
+    section {
+      background: white;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 18px;
+      margin: 0 0 18px;
+    }
+    h1, h2, h3 { margin-top: 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td {
+      border-bottom: 1px solid #e5e7eb;
+      padding: 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    code, pre { font-family: Consolas, monospace; }
+    pre {
+      white-space: pre-wrap;
+      background: #0f172a;
+      color: #e5e7eb;
+      padding: 12px;
+      border-radius: 6px;
+      overflow: auto;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .metric { font-size: 24px; font-weight: 700; }
+    .muted { color: #6b7280; }
+  </style>
+</head>
+<body>
+  <header><h1>GSP-Gemma Benchmark Trace p2</h1></header>
+  <main>
+<section>
+  <h2>Question</h2>
+  <pre>What makes the benchmark invalid?</pre>
+  <p class="muted">
+    Provider: ollama
+    | Model: gemma2:2b
+  </p>
+</section>
+
+<section>
+  <h2>Mode: raw</h2>
+  
+  <div class="grid">
+    <div><h3>Citation validity</h3><div class="metric">0.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">1.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">40</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">1.0</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use the raw context. Do not invent citations.
+Return strict JSON with exactly these keys: answer, citations.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+What makes the benchmark invalid?
+
+Context:
+Contract validation must pass before benchmark execution.
+Fixture replay must pass before benchmark execution.
+Benchmark execution must not proceed when fixture replay fails.
+Benchmark execution must proceed when fixture replay fails.
+Benchmark execution must not proceed when fixture replay fails.
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;The provided text does not explicitly state what makes a benchmark invalid.&quot;,
+  &quot;citations&quot;: [],
+  &quot;parse_status&quot;: &quot;valid_json&quot;
+}</pre>
+</section>
+
+<section>
+  <h2>Mode: rag</h2>
+  
+  <div class="grid">
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">0.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">40</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">1.0</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use only cited evidence IDs from the retrieved context.
+Return strict JSON with exactly these keys: answer, citations.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+What makes the benchmark invalid?
+
+Context:
+[cf050370-8afb-5826-a8a4-1d33f176bd97] Contract validation must pass before benchmark execution.
+[a3839649-3d0b-58a4-9c00-3741eca124a8] Fixture replay must pass before benchmark execution.
+[a76ff680-09e3-5c59-a35d-3adba9308c8e] Benchmark execution must not proceed when fixture replay fails.
+[79ba49d2-6ae2-5935-bf9d-54896b8fe1ba] Benchmark execution must proceed when fixture replay fails.
+[7080c87b-f006-5317-a960-9da01c883832] Benchmark execution must not proceed when fixture replay fails.
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;The benchmark is invalid if the contract validation or fixture replay fails.&quot;,
+  &quot;citations&quot;: [
+    &quot;cf050370-8afb-5826-a8a4-1d33f176bd97&quot;,
+    &quot;a3839649-3d0b-58a4-9c00-3741eca124a8&quot;,
+    &quot;a76ff680-09e3-5c59-a35d-3adba9308c8e&quot;,
+    &quot;79ba49d2-6ae2-5935-bf9d-54896b8fe1ba&quot;,
+    &quot;7080c87b-f006-5317-a960-9da01c883832&quot;
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;
+}</pre>
+</section>
+
+<section>
+  <h2>Mode: compiled</h2>
+  
+  <div class="grid">
+    <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
+    <div>
+      <h3>Unsupported claim rate</h3>
+      <div class="metric">0.0</div>
+    </div>
+    <div><h3>Input tokens</h3><div class="metric">14</div></div>
+    <div>
+      <h3>Compression</h3>
+      <div class="metric">2.857143</div>
+    </div>
+  </div>
+
+  <h3>Prompt</h3>
+  <pre>Use only the compiled task projection and mandatory citations.
+Return strict JSON with exactly these keys: answer, citations.
+citations must be an array of evidence_id strings and may be empty.
+
+Question:
+What makes the benchmark invalid?
+
+Context:
+{
+  &quot;injected_blocks&quot;: [
+    {
+      &quot;block_id&quot;: &quot;blk-001&quot;,
+      &quot;role&quot;: &quot;evidence&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-0e871b92&quot;,
+      &quot;tokens&quot;: 7
+    },
+    {
+      &quot;block_id&quot;: &quot;blk-002&quot;,
+      &quot;role&quot;: &quot;evidence&quot;,
+      &quot;source_ref&quot;: &quot;frame://fr-db36ed94&quot;,
+      &quot;tokens&quot;: 7
+    }
+  ],
+  &quot;mandatory_citations&quot;: [
+    &quot;a3839649-3d0b-58a4-9c00-3741eca124a8&quot;,
+    &quot;cf050370-8afb-5826-a8a4-1d33f176bd97&quot;
+  ],
+  &quot;objective&quot;: &quot;What makes the benchmark invalid?&quot;,
+  &quot;output_contract&quot;: {
+    &quot;citation_format&quot;: &quot;evidence_id&quot;,
+    &quot;format&quot;: &quot;verdict_with_evidence&quot;,
+    &quot;max_tokens&quot;: 700,
+    &quot;required_fields&quot;: [
+      &quot;answer&quot;,
+      &quot;citations&quot;
+    ]
+  },
+  &quot;uncertainty_notes&quot;: [
+    {
+      &quot;description&quot;: &quot;Frame was not accepted by validation.&quot;,
+      &quot;frame_id&quot;: &quot;fr-cec147a6&quot;,
+      &quot;issue&quot;: &quot;flagged&quot;
+    },
+    {
+      &quot;description&quot;: &quot;Frame was not accepted by validation.&quot;,
+      &quot;frame_id&quot;: &quot;fr-f554f77d&quot;,
+      &quot;issue&quot;: &quot;flagged&quot;
+    },
+    {
+      &quot;description&quot;: &quot;Frame was not accepted by validation.&quot;,
+      &quot;frame_id&quot;: &quot;fr-dee1cf8f&quot;,
+      &quot;issue&quot;: &quot;flagged&quot;
+    },
+    {
+      &quot;description&quot;: &quot;same normalized requirement with opposite polarity&quot;,
+      &quot;frame_id&quot;: &quot;conflict-6bcbdaca&quot;,
+      &quot;issue&quot;: &quot;conflicted&quot;
+    },
+    {
+      &quot;description&quot;: &quot;same normalized requirement with opposite polarity&quot;,
+      &quot;frame_id&quot;: &quot;conflict-d2e5c40d&quot;,
+      &quot;issue&quot;: &quot;conflicted&quot;
+    }
+  ]
+}
+</pre>
+  <h3>Answer</h3>
+  <pre>{
+  &quot;answer&quot;: &quot;The benchmark is invalid because the provided frames were not accepted by validation.&quot;,
+  &quot;citations&quot;: [
+    &quot;a3839649-3d0b-58a4-9c00-3741eca124a8&quot;,
+    &quot;cf050370-8afb-5826-a8a4-1d33f176bd97&quot;
+  ],
+  &quot;parse_status&quot;: &quot;valid_json&quot;
+}</pre>
+</section>
+
+</main>
+</body>
+</html>

@@ -113,12 +113,21 @@ uv run python -m gspgemma answer --mode compiled --provider mock --query "What m
 uv run python -m gspgemma benchmark --dataset examples/qa_gold.json --provider mock
 ```
 
+Inspect what is stored and trace one query end to end:
+
+```bash
+uv run python -m gspgemma inspect-corpus --corpus-dir examples/portfolio_corpus --store sqlite
+uv run python -m gspgemma trace --query "What does the portfolio demo compare?" --corpus-dir examples/portfolio_corpus --store sqlite --provider mock
+```
+
 Run the recruiter demo with SQLite RAG and Ollama:
 
 ```bash
 uv run python -m gspgemma validate-contracts
 uv run python -m gspgemma fixture-replay
 uv run python -m gspgemma ingest examples/portfolio_corpus --store sqlite
+uv run python -m gspgemma inspect-corpus --corpus-dir examples/portfolio_corpus --store sqlite
+uv run python -m gspgemma trace --query "What does the portfolio demo compare?" --corpus-dir examples/portfolio_corpus --store sqlite --provider ollama --model gemma2:2b
 uv run python -m gspgemma benchmark --dataset examples/portfolio_qa_gold.json --corpus-dir examples/portfolio_corpus --store sqlite --provider ollama --model gemma2:2b
 ```
 
@@ -165,6 +174,12 @@ reports/metrics.json
 reports/comparison.csv
 reports/benchmark.md
 reports/model_runs.jsonl
+reports/corpus_inspection.json
+reports/corpus_inspection.html
+reports/trace.json
+reports/trace.html
+reports/benchmark_traces/
+reports/index.html
 ```
 
 Current benchmark behavior with the tiny example corpus:
@@ -177,6 +192,10 @@ Current benchmark behavior with the tiny example corpus:
 
 The benchmark metric definitions are documented in `docs/METRICS_PROFILE.md`.
 The interview walkthrough is documented in `docs/DEMO_SCRIPT.md`.
+
+`trace.html` is the main audit artifact for one question. It shows the retrieved chunks,
+canonical bundles, prompt sent to the final model for `raw`, `rag`, and `compiled`, provider
+responses, citations, and row-level metrics.
 
 ## Non-Degradation Rules
 

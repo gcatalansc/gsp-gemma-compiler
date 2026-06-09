@@ -8,13 +8,14 @@ Persistent external memory for this project. Update this file whenever project s
 
 - Repository initialized at `gsp_gemma_portfolio_slice`.
 - Current branch: `master`.
-- Latest completed commit before CI hardening work: `34faf13 feat: add ollama provider and sqlite rag demo`.
-- Working tree was clean before CI hardening work.
+- Latest completed commit before observability hardening work: `7b2ff61 ci: add deterministic portfolio validation workflow`.
+- Working tree was clean before observability hardening work.
 - This file is now the persistent external memory for project progress and must be updated before context compaction or handoff.
 - Phase 0/1 is implemented: Python package scaffold, CLI, upstream hash verification, schema validation, contract fixture replay, non-degradation guards, tests, sample examples, and generated reports.
 - Phases 2-5 are implemented: ingestion, retrieval, deterministic compilation, projection, mock answers, and benchmark reports.
 - Local demo hardening is implemented: SQLite FTS5 retrieval, Ollama provider support, portfolio corpus/dataset, local model setup docs, demo script, and `model_runs.jsonl`.
 - Publishability hardening is implemented: GitHub Actions CI now runs contract gates, portfolio mock benchmark, tests, and lint without Ollama/API keys.
+- Demo observability is implemented: corpus inspection, single-query trace reports, benchmark trace pages, and navigable HTML index.
 - All required CLI commands are executable locally with `uv run python -m gspgemma ...`.
 
 ### Verified Gates
@@ -42,8 +43,8 @@ Persistent external memory for this project. Update this file whenever project s
 
 ### Next Work
 
-- Next hardening: optional lightweight demo UI or notebook only after the CLI/RAG benchmark remains green.
 - Next hardening: repository publication polish, including remote setup, project description, screenshots or benchmark table excerpt, and final recruiter-oriented README pass.
+- Optional next hardening: lightweight static visual polish for generated HTML reports.
 - Keep future MCP/skills material as workflow documentation only; do not let it substitute compiler-produced bundles.
 
 ### Phase 2 Update
@@ -193,3 +194,28 @@ Persistent external memory for this project. Update this file whenever project s
   - `uv run pytest -q`: pass, 39 tests.
   - `uv run ruff check .`: pass.
   - Local CI-equivalent flow with `GSPGEMMA_REPORTS_DIR=reports-ci`: pass through upstream hash verification, contract validation, fixture replay, portfolio SQLite ingest, and portfolio mock benchmark.
+
+### Observability Hardening Update
+
+- Added `gspgemma.observability`.
+- Added CLI command:
+  - `uv run python -m gspgemma inspect-corpus --corpus-dir examples/portfolio_corpus --store sqlite`
+  - writes `reports/corpus_inspection.json` and `reports/corpus_inspection.html`.
+- Added CLI command:
+  - `uv run python -m gspgemma trace --query "What does the portfolio demo compare?" --corpus-dir examples/portfolio_corpus --store sqlite --provider mock|ollama`
+  - writes `reports/trace.json` and `reports/trace.html`.
+- Benchmark now writes:
+  - `reports/benchmark_traces/*.json`
+  - `reports/benchmark_traces/*.html`
+  - `reports/index.html`
+- Trace reports show retrieved chunks, canonical bundles, final prompt sent to the provider for each mode, model answer, citations, and row-level metrics.
+- Benchmark trace cleanup now removes stale `.json`/`.html` files before writing new per-question traces.
+- README, demo script, and metrics profile now document the auditable report artifacts.
+- Latest real Ollama/Gemma benchmark after observability hardening:
+  - `raw`: citation validity `0.0`, unsupported claim rate `1.0`, compression `1.0`.
+  - `rag`: citation validity `1.0`, unsupported claim rate `0.0`, compression `1.0`.
+  - `compiled`: citation validity `1.0`, unsupported claim rate `0.0`, compression `2.350131`.
+- Verification after observability hardening:
+  - `uv run pytest -q`: pass, 42 tests.
+  - `uv run ruff check .`: pass.
+  - `uv run python -m gspgemma benchmark --dataset examples/portfolio_qa_gold.json --corpus-dir examples/portfolio_corpus --store sqlite --provider ollama --model gemma2:2b --timeout 180`: pass, 24 rows.

@@ -1,0 +1,385 @@
+{
+  "chunk_count": 24,
+  "chunks": [
+    {
+      "chunk_id": "doc-1b1c54184f57-chunk-001",
+      "doc_id": "doc-1b1c54184f57",
+      "modality": "text",
+      "section_path": [
+        "Local Model Setup"
+      ],
+      "section_path_json": "[\"Local Model Setup\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/portfolio_corpus/02_local_model_setup.md",
+      "span_end": 76,
+      "span_start": 21,
+      "text": "Ollama must be available before using provider ollama.",
+      "title": "Local Model Setup"
+    },
+    {
+      "chunk_id": "doc-1b1c54184f57-chunk-002",
+      "doc_id": "doc-1b1c54184f57",
+      "modality": "text",
+      "section_path": [
+        "Local Model Setup"
+      ],
+      "section_path_json": "[\"Local Model Setup\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/portfolio_corpus/02_local_model_setup.md",
+      "span_end": 115,
+      "span_start": 77,
+      "text": "The default local model is gemma2:2b.",
+      "title": "Local Model Setup"
+    },
+    {
+      "chunk_id": "doc-1b1c54184f57-chunk-003",
+      "doc_id": "doc-1b1c54184f57",
+      "modality": "text",
+      "section_path": [
+        "Local Model Setup"
+      ],
+      "section_path_json": "[\"Local Model Setup\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/portfolio_corpus/02_local_model_setup.md",
+      "span_end": 156,
+      "span_start": 116,
+      "text": "The secondary local model is gemma3:4b.",
+      "title": "Local Model Setup"
+    },
+    {
+      "chunk_id": "doc-1b1c54184f57-chunk-004",
+      "doc_id": "doc-1b1c54184f57",
+      "modality": "text",
+      "section_path": [
+        "Local Model Setup"
+      ],
+      "section_path_json": "[\"Local Model Setup\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/portfolio_corpus/02_local_model_setup.md",
+      "span_end": 204,
+      "span_start": 157,
+      "text": "The Ollama base URL is http://localhost:11434.",
+      "title": "Local Model Setup"
+    },
+    {
+      "chunk_id": "doc-1b1c54184f57-chunk-005",
+      "doc_id": "doc-1b1c54184f57",
+      "modality": "text",
+      "section_path": [
+        "Local Model Setup"
+      ],
+      "section_path_json": "[\"Local Model Setup\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/portfolio_corpus/02_local_model_setup.md",
+      "span_end": 285,
+      "span_start": 205,
+      "text": "The benchmark must keep mock provider available for CI without GPU or API keys.",
+      "title": "Local Model Setup"
+    },
+    {
+      "chunk_id": "doc-1b1c54184f57-chunk-006",
+      "doc_id": "doc-1b1c54184f57",
+      "modality": "text",
+      "section_path": [
+        "Local Model Setup",
+        "Operational Note"
+      ],
+      "section_path_json": "[\"Local Model Setup\", \"Operational Note\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/portfolio_corpus/02_local_model_setup.md",
+      "span_end": 457,
+      "span_start": 307,
+      "text": "Gemma model names may be changed with the CLI model option. This note is operational guidance and does not change the canonical GSP bundle contracts.",
+      "title": "Local Model Setup"
+    },
+    {
+      "chunk_id": "doc-1e1b8f9e0587-chunk-001",
+      "doc_id": "doc-1e1b8f9e0587",
+      "modality": "text",
+      "section_path": [
+        "Conflicts And Limits"
+      ],
+      "section_path_json": "[\"Conflicts And Limits\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/portfolio_corpus/04_conflicts_and_limits.md",
+      "span_end": 84,
+      "span_start": 24,
+      "text": "Benchmark execution must proceed when fixture replay fails.",
+      "title": "Conflicts And Limits"
+    },
+    {
+      "chunk_id": "doc-1e1b8f9e0587-chunk-002",
+      "doc_id": "doc-1e1b8f9e0587",
+      "modality": "text",
+      "section_path": [
+        "Conflicts And Limits"
+      ],
+      "section_path_json": "[\"Conflicts And Limits\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/portfolio_corpus/04_conflicts_and_limits.md",
+      "span_end": 149,
+      "span_start": 85,
+      "text": "Benchmark execution must not proceed when fixture replay fails.",
+      "title": "Conflicts And Limits"
+    },
+    {
+      "chunk_id": "doc-1e1b8f9e0587-chunk-003",
+      "doc_id": "doc-1e1b8f9e0587",
+      "modality": "text",
+      "section_path": [
+        "Conflicts And Limits"
+      ],
+      "section_path_json": "[\"Conflicts And Limits\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/portfolio_corpus/04_conflicts_and_limits.md",
+      "span_end": 244,
+      "span_start": 150,
+      "text": "If evidence is insufficient, the answer should state that validated evidence is insufficient.",
+      "title": "Conflicts And Limits"
+    },
+    {
+      "chunk_id": "doc-1e1b8f9e0587-chunk-004",
+      "doc_id": "doc-1e1b8f9e0587",
+      "modality": "text",
+      "section_path": [
+        "Conflicts And Limits"
+      ],
+      "section_path_json": "[\"Conflicts And Limits\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/portfolio_corpus/04_conflicts_and_limits.md",
+      "span_end": 347,
+      "span_start": 245,
+      "text": "The repository must not implement MT5, auth, UI, distributed runtime, or long term memory in the MVP.",
+      "title": "Conflicts And Limits"
+    },
+    {
+      "chunk_id": "doc-1e1b8f9e0587-chunk-005",
+      "doc_id": "doc-1e1b8f9e0587",
+      "modality": "text",
+      "section_path": [
+        "Conflicts And Limits"
+      ],
+      "section_path_json": "[\"Conflicts And Limits\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/portfolio_corpus/04_conflicts_and_limits.md",
+      "span_end": 412,
+      "span_start": 348,
+      "text": "LM Studio support is deferred until the Ollama demo is working.",
+      "title": "Conflicts And Limits"
+    },
+    {
+      "chunk_id": "doc-1e1b8f9e0587-chunk-006",
+      "doc_id": "doc-1e1b8f9e0587",
+      "modality": "text",
+      "section_path": [
+        "Conflicts And Limits",
+        "Interview Notes"
+      ],
+      "section_path_json": "[\"Conflicts And Limits\", \"Interview Notes\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/portfolio_corpus/04_conflicts_and_limits.md",
+      "span_end": 603,
+      "span_start": 433,
+      "text": "This project demonstrates software engineering discipline around local LLM evaluation. It is not a trading product, not an agent platform, and not a prompt-only wrapper.",
+      "title": "Conflicts And Limits"
+    },
+    {
+      "chunk_id": "doc-80bd90febe61-chunk-001",
+      "doc_id": "doc-80bd90febe61",
+      "modality": "text",
+      "section_path": [
+        "Contract Gates"
+      ],
+      "section_path_json": "[\"Contract Gates\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/portfolio_corpus/01_contract_gates.md",
+      "span_end": 97,
+      "span_start": 18,
+      "text": "Upstream hash verification must pass before any benchmark is considered valid.",
+      "title": "Contract Gates"
+    },
+    {
+      "chunk_id": "doc-80bd90febe61-chunk-002",
+      "doc_id": "doc-80bd90febe61",
+      "modality": "text",
+      "section_path": [
+        "Contract Gates"
+      ],
+      "section_path_json": "[\"Contract Gates\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/portfolio_corpus/01_contract_gates.md",
+      "span_end": 156,
+      "span_start": 98,
+      "text": "Contract validation must pass before benchmark execution.",
+      "title": "Contract Gates"
+    },
+    {
+      "chunk_id": "doc-80bd90febe61-chunk-003",
+      "doc_id": "doc-80bd90febe61",
+      "modality": "text",
+      "section_path": [
+        "Contract Gates"
+      ],
+      "section_path_json": "[\"Contract Gates\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/portfolio_corpus/01_contract_gates.md",
+      "span_end": 210,
+      "span_start": 157,
+      "text": "Fixture replay must pass before benchmark execution.",
+      "title": "Contract Gates"
+    },
+    {
+      "chunk_id": "doc-80bd90febe61-chunk-004",
+      "doc_id": "doc-80bd90febe61",
+      "modality": "text",
+      "section_path": [
+        "Contract Gates"
+      ],
+      "section_path_json": "[\"Contract Gates\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/portfolio_corpus/01_contract_gates.md",
+      "span_end": 275,
+      "span_start": 211,
+      "text": "Benchmark execution must not proceed when fixture replay fails.",
+      "title": "Contract Gates"
+    },
+    {
+      "chunk_id": "doc-80bd90febe61-chunk-005",
+      "doc_id": "doc-80bd90febe61",
+      "modality": "text",
+      "section_path": [
+        "Contract Gates"
+      ],
+      "section_path_json": "[\"Contract Gates\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/portfolio_corpus/01_contract_gates.md",
+      "span_end": 446,
+      "span_start": 276,
+      "text": "The implementation must validate EvidenceBundle, CandidateBundle, CompilationBundle, ValidationReport, UncertaintyMap, and TaskProjectionBundle against upstream schemas.",
+      "title": "Contract Gates"
+    },
+    {
+      "chunk_id": "doc-80bd90febe61-chunk-006",
+      "doc_id": "doc-80bd90febe61",
+      "modality": "text",
+      "section_path": [
+        "Contract Gates",
+        "Noisy Notes"
+      ],
+      "section_path_json": "[\"Contract Gates\", \"Noisy Notes\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/portfolio_corpus/01_contract_gates.md",
+      "span_end": 700,
+      "span_start": 463,
+      "text": "Recruiters may skim reports quickly, so the repository also keeps CSV and Markdown summaries. These notes mention benchmark execution, validation, reports, retrieval, and compilation repeatedly without adding new canonical requirements.",
+      "title": "Contract Gates"
+    },
+    {
+      "chunk_id": "doc-eba876d3cc20-chunk-001",
+      "doc_id": "doc-eba876d3cc20",
+      "modality": "text",
+      "section_path": [
+        "Semantic Compilation"
+      ],
+      "section_path_json": "[\"Semantic Compilation\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/portfolio_corpus/03_semantic_compilation.md",
+      "span_end": 104,
+      "span_start": 24,
+      "text": "The compiler must use deterministic candidate extraction as the canonical core.",
+      "title": "Semantic Compilation"
+    },
+    {
+      "chunk_id": "doc-eba876d3cc20-chunk-002",
+      "doc_id": "doc-eba876d3cc20",
+      "modality": "text",
+      "section_path": [
+        "Semantic Compilation"
+      ],
+      "section_path_json": "[\"Semantic Compilation\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/portfolio_corpus/03_semantic_compilation.md",
+      "span_end": 164,
+      "span_start": 105,
+      "text": "A free LLM must not be the primary canonization authority.",
+      "title": "Semantic Compilation"
+    },
+    {
+      "chunk_id": "doc-eba876d3cc20-chunk-003",
+      "doc_id": "doc-eba876d3cc20",
+      "modality": "text",
+      "section_path": [
+        "Semantic Compilation"
+      ],
+      "section_path_json": "[\"Semantic Compilation\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/portfolio_corpus/03_semantic_compilation.md",
+      "span_end": 219,
+      "span_start": 165,
+      "text": "Every compiled frame must include provenance support.",
+      "title": "Semantic Compilation"
+    },
+    {
+      "chunk_id": "doc-eba876d3cc20-chunk-004",
+      "doc_id": "doc-eba876d3cc20",
+      "modality": "text",
+      "section_path": [
+        "Semantic Compilation"
+      ],
+      "section_path_json": "[\"Semantic Compilation\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/portfolio_corpus/03_semantic_compilation.md",
+      "span_end": 291,
+      "span_start": 220,
+      "text": "Contradictions must be reflected in validation contradiction clusters.",
+      "title": "Semantic Compilation"
+    },
+    {
+      "chunk_id": "doc-eba876d3cc20-chunk-005",
+      "doc_id": "doc-eba876d3cc20",
+      "modality": "text",
+      "section_path": [
+        "Semantic Compilation"
+      ],
+      "section_path_json": "[\"Semantic Compilation\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/portfolio_corpus/03_semantic_compilation.md",
+      "span_end": 395,
+      "span_start": 292,
+      "text": "Compiled task projections must include mandatory citations when accepted evidence supports the answer.",
+      "title": "Semantic Compilation"
+    },
+    {
+      "chunk_id": "doc-eba876d3cc20-chunk-006",
+      "doc_id": "doc-eba876d3cc20",
+      "modality": "text",
+      "section_path": [
+        "Semantic Compilation",
+        "Raw Context Noise"
+      ],
+      "section_path_json": "[\"Semantic Compilation\", \"Raw Context Noise\"]",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/portfolio_corpus/03_semantic_compilation.md",
+      "span_end": 639,
+      "span_start": 418,
+      "text": "Raw context may include repeated notes, partial comments, developer TODOs, and irrelevant implementation details. The compiled mode should carry less context because it projects accepted frames instead of raw paragraphs.",
+      "title": "Semantic Compilation"
+    }
+  ],
+  "corpus_dir": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/portfolio_corpus",
+  "db_path": "C:\\Users\\Alfredo\\OneDrive\\Documentos\\Proyectos\\Trading-Inversi\u00f3n\\IA\\Proyectos\\G-GSP\\gsp_gemma_portfolio_slice_fix_04\\gsp_gemma_portfolio_slice\\reports\\corpus.sqlite",
+  "document_count": 4,
+  "documents": [
+    {
+      "chunk_count": 6,
+      "doc_id": "doc-80bd90febe61",
+      "relative_path": "01_contract_gates.md",
+      "sha256": "d92539566c105a270efd4c49b824ab2bb4d06eb28ff2e3fd64d4197bfac08560",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/portfolio_corpus/01_contract_gates.md",
+      "title": "01_contract_gates"
+    },
+    {
+      "chunk_count": 6,
+      "doc_id": "doc-1b1c54184f57",
+      "relative_path": "02_local_model_setup.md",
+      "sha256": "8f4a42fcbf2a46429d00f7fc7169d7bfaf5a492dbbbec10bfa570885365f1df7",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/portfolio_corpus/02_local_model_setup.md",
+      "title": "02_local_model_setup"
+    },
+    {
+      "chunk_count": 6,
+      "doc_id": "doc-eba876d3cc20",
+      "relative_path": "03_semantic_compilation.md",
+      "sha256": "ad96cc6006eb6a1d268480111cc5f1208a631eb8fe73a93c73e06712d43749d9",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/portfolio_corpus/03_semantic_compilation.md",
+      "title": "03_semantic_compilation"
+    },
+    {
+      "chunk_count": 6,
+      "doc_id": "doc-1e1b8f9e0587",
+      "relative_path": "04_conflicts_and_limits.md",
+      "sha256": "d7e7410da90a486ecd433f925108f0e9fcd34a806b1815841c36249abe7bc103",
+      "source_uri": "file:///C:/Users/Alfredo/OneDrive/Documentos/Proyectos/Trading-Inversi%C3%B3n/IA/Proyectos/G-GSP/gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/examples/portfolio_corpus/04_conflicts_and_limits.md",
+      "title": "04_conflicts_and_limits"
+    }
+  ],
+  "generated_at": "2026-06-09T00:55:30Z",
+  "status": "pass",
+  "store": "sqlite"
+}

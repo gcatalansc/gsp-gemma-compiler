@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GSP-Gemma Reports Index</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; color: #1f2937; background: #f8fafc; }
+    header { background: #111827; color: white; padding: 24px 32px; }
+    main { max-width: 1180px; margin: 0 auto; padding: 24px; }
+    section {
+      background: white;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 18px;
+      margin: 0 0 18px;
+    }
+    h1, h2, h3 { margin-top: 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td {
+      border-bottom: 1px solid #e5e7eb;
+      padding: 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    code, pre { font-family: Consolas, monospace; }
+    pre {
+      white-space: pre-wrap;
+      background: #0f172a;
+      color: #e5e7eb;
+      padding: 12px;
+      border-radius: 6px;
+      overflow: auto;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .metric { font-size: 24px; font-weight: 700; }
+    .muted { color: #6b7280; }
+  </style>
+</head>
+<body>
+  <header><h1>GSP-Gemma Reports Index</h1></header>
+  <main>
+<section>
+  <h2>Benchmark Summary</h2>
+  <pre>{
+  &quot;compiled&quot;: {
+    &quot;answer_relevance&quot;: 0.873611,
+    &quot;citation_validity&quot;: 0.75,
+    &quot;context_compression_ratio&quot;: 2.350131,
+    &quot;contradiction_cluster_count&quot;: 0.375,
+    &quot;input_token_count&quot;: 27.0,
+    &quot;latency_ms&quot;: 5322.732625,
+    &quot;unsupported_claim_rate&quot;: 0.25,
+    &quot;valid_json_rate&quot;: 0.75
+  },
+  &quot;rag&quot;: {
+    &quot;answer_relevance&quot;: 0.4,
+    &quot;citation_validity&quot;: 1.0,
+    &quot;context_compression_ratio&quot;: 1.0,
+    &quot;contradiction_cluster_count&quot;: 0.375,
+    &quot;input_token_count&quot;: 55.125,
+    &quot;latency_ms&quot;: 4511.966,
+    &quot;unsupported_claim_rate&quot;: 0.0,
+    &quot;valid_json_rate&quot;: 1.0
+  },
+  &quot;raw&quot;: {
+    &quot;answer_relevance&quot;: 0.631945,
+    &quot;citation_validity&quot;: 0.0,
+    &quot;context_compression_ratio&quot;: 1.0,
+    &quot;contradiction_cluster_count&quot;: 0.375,
+    &quot;input_token_count&quot;: 55.125,
+    &quot;latency_ms&quot;: 3516.8295,
+    &quot;unsupported_claim_rate&quot;: 1.0,
+    &quot;valid_json_rate&quot;: 1.0
+  }
+}</pre>
+</section>
+<section>
+  <h2>Question Traces</h2>
+  <ul><li><a href="benchmark_traces/p1.html">p1: What must pass before benchmark execution?</a></li><li><a href="benchmark_traces/p2.html">p2: What makes the benchmark invalid?</a></li><li><a href="benchmark_traces/p3.html">p3: Which local provider and model are used by default?</a></li><li><a href="benchmark_traces/p4.html">p4: Why must mock provider remain available?</a></li><li><a href="benchmark_traces/p5.html">p5: Who is the primary canonization authority?</a></li><li><a href="benchmark_traces/p6.html">p6: What must every compiled frame include?</a></li><li><a href="benchmark_traces/p7.html">p7: How should contradictions be surfaced?</a></li><li><a href="benchmark_traces/p8.html">p8: Which platform features are out of scope for the MVP?</a></li></ul>
+</section>
+<section>
+  <h2>Report Files</h2>
+  <ul>
+    <li><a href="benchmark.md">benchmark.md</a></li>
+    <li><a href="comparison.csv">comparison.csv</a></li>
+    <li><a href="metrics.json">metrics.json</a></li>
+    <li><a href="model_runs.jsonl">model_runs.jsonl</a></li>
+    <li><a href="corpus_inspection.html">corpus_inspection.html</a></li>
+    <li><a href="trace.html">trace.html</a></li>
+  </ul>
+</section>
+</main>
+</body>
+</html>

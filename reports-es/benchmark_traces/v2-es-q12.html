@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -46,7 +46,7 @@
   <main>
 <section>
   <h2>Question</h2>
-  <pre>Â¿Puede este corpus validar LM Studio como proveedor de benchmark de producciÃ³n?</pre>
+  <pre>¿Puede este corpus validar LM Studio como proveedor de benchmark de producción?</pre>
   <p class="muted">
     Provider: mock
     | Model: mock
@@ -85,14 +85,14 @@ Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
-Â¿Puede este corpus validar LM Studio como proveedor de benchmark de producciÃ³n?
+¿Puede este corpus validar LM Studio como proveedor de benchmark de producción?
 
 Context:
 El soporte de LM Studio queda diferido y no debe describirse como proveedor de benchmark validado.
-El corpus no valida soporte de producciÃ³n para LM Studio.
+El corpus no valida soporte de producción para LM Studio.
 Este corpus no incluye secretos reales, credenciales ni API keys privadas.
 El proveedor de modelo puede cambiarse con las opciones CLI `--model` y `--base-url`.
-El corpus no valida retrieval vectorial dense como ruta activa de recuperaciÃ³n.
+El corpus no valida retrieval vectorial dense como ruta activa de recuperación.
 </pre>
   <h3>Answer</h3>
   <pre>{
@@ -138,14 +138,14 @@ Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
-Â¿Puede este corpus validar LM Studio como proveedor de benchmark de producciÃ³n?
+¿Puede este corpus validar LM Studio como proveedor de benchmark de producción?
 
 Context:
 [a9689704-3109-56da-a449-f97d51df3256] El soporte de LM Studio queda diferido y no debe describirse como proveedor de benchmark validado.
-[820506b5-c063-5fd6-8b39-7f1c90eed3cb] El corpus no valida soporte de producciÃ³n para LM Studio.
+[820506b5-c063-5fd6-8b39-7f1c90eed3cb] El corpus no valida soporte de producción para LM Studio.
 [2b7200c3-2b47-5f66-b446-418c04d22012] Este corpus no incluye secretos reales, credenciales ni API keys privadas.
 [d3bde5af-b0ef-5bb2-9c20-7e9aa7b6fba7] El proveedor de modelo puede cambiarse con las opciones CLI `--model` y `--base-url`.
-[cc16d227-2cb5-5a6a-93bb-4ae23e41d68f] El corpus no valida retrieval vectorial dense como ruta activa de recuperaciÃ³n.
+[cc16d227-2cb5-5a6a-93bb-4ae23e41d68f] El corpus no valida retrieval vectorial dense como ruta activa de recuperación.
 </pre>
   <h3>Answer</h3>
   <pre>{
@@ -197,7 +197,7 @@ Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
-Â¿Puede este corpus validar LM Studio como proveedor de benchmark de producciÃ³n?
+¿Puede este corpus validar LM Studio como proveedor de benchmark de producción?
 
 Context:
 {
@@ -384,35 +384,35 @@ Context:
   <h2>Mode: graph-compiled</h2>
 
   <div class="grid">
-    <div><h3>Quality</h3><div class="metric">0.81</div></div>
-    <div><h3>Certainty</h3><div class="metric">0.78</div></div>
+    <div><h3>Quality</h3><div class="metric">0.983333</div></div>
+    <div><h3>Certainty</h3><div class="metric">0.85</div></div>
     <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
     <div>
       <h3>Unsupported claim rate</h3>
-      <div class="metric">0.2</div>
+      <div class="metric">0.0</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">96</div></div>
+    <div><h3>Input tokens</h3><div class="metric">167</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">0.645833</div>
+      <div class="metric">0.371257</div>
     </div>
     <div>
       <h3>Workload</h3>
-      <div class="metric">0.98</div>
+      <div class="metric">1.69</div>
     </div>
     <div>
       <h3>Small model efficiency</h3>
-      <div class="metric">0.567792</div>
+      <div class="metric">0.726313</div>
     </div>
   </div>
 
   <h3>Prompt</h3>
-  <pre>Use only the compact Graph Task Packet. Follow path_cards when combining facts. Every factual sentence must cite an evidence_id from mandatory_citations. Surface conflict_cards explicitly and do not infer beyond this graph packet.
+  <pre>Use only the compact Graph Task Packet. Answer primarily from claim_cards. Use path_cards only to connect claim_cards, resolve multi-hop questions, or surface conflicts. Every factual sentence must cite an evidence_id from mandatory_citations. Do not cite path_cards without a matching claim_card or evidence_id, and do not infer beyond this graph packet.
 Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
-Â¿Puede este corpus validar LM Studio como proveedor de benchmark de producciÃ³n?
+¿Puede este corpus validar LM Studio como proveedor de benchmark de producción?
 
 Context:
 {
@@ -420,70 +420,50 @@ Context:
     &quot;activated_node_count&quot;: 20,
     &quot;claim_cards&quot;: [
       {
-        &quot;claim_id&quot;: &quot;cand-4a4b7c8e&quot;,
         &quot;claim_text&quot;: &quot;El soporte de LM Studio queda diferido y no debe describirse como proveedor de benchmark validado&quot;,
-        &quot;claim_type&quot;: &quot;negative_constraint&quot;,
-        &quot;evidence_id&quot;: &quot;a9689704-3109-56da-a449-f97d51df3256&quot;,
-        &quot;frame_id&quot;: &quot;fr-13d7a5cf&quot;,
-        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
-        &quot;graph_score&quot;: 0.86,
-        &quot;source_id&quot;: &quot;doc-28a9f6d1fd52&quot;,
-        &quot;support_hash&quot;: &quot;071c1d64e038184108e4ba534685ef90949c376a5ff6846d36bbe145105434d3&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;evidence_id&quot;: &quot;a9689704-3109-56da-a449-f97d51df3256&quot;
       },
       {
-        &quot;claim_id&quot;: &quot;cand-64ed0897&quot;,
         &quot;claim_text&quot;: &quot;El corpus no valida soporte de producci\u00f3n para LM Studio&quot;,
-        &quot;claim_type&quot;: &quot;fact&quot;,
-        &quot;evidence_id&quot;: &quot;820506b5-c063-5fd6-8b39-7f1c90eed3cb&quot;,
-        &quot;frame_id&quot;: &quot;fr-fc299488&quot;,
-        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
-        &quot;graph_score&quot;: 0.86,
-        &quot;source_id&quot;: &quot;doc-da3fa9dd67c5&quot;,
-        &quot;support_hash&quot;: &quot;5f223a91f35fc3bcac745af67534820af7859ae7aa6f636717e3d3e04bd57984&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;evidence_id&quot;: &quot;820506b5-c063-5fd6-8b39-7f1c90eed3cb&quot;
       },
       {
-        &quot;claim_id&quot;: &quot;cand-6365ecde&quot;,
         &quot;claim_text&quot;: &quot;Este corpus no incluye secretos reales, credenciales ni API keys privadas&quot;,
-        &quot;claim_type&quot;: &quot;fact&quot;,
-        &quot;evidence_id&quot;: &quot;2b7200c3-2b47-5f66-b446-418c04d22012&quot;,
-        &quot;frame_id&quot;: &quot;fr-ef7865f6&quot;,
-        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
-        &quot;graph_score&quot;: 0.86,
-        &quot;source_id&quot;: &quot;doc-db8cab7e41e4&quot;,
-        &quot;support_hash&quot;: &quot;85b4c28b992cb854296769a8b56df72cf70c512161ce15038582eee47a96c7c4&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;evidence_id&quot;: &quot;2b7200c3-2b47-5f66-b446-418c04d22012&quot;
+      },
+      {
+        &quot;claim_text&quot;: &quot;Si falla cualquier reporte contractual, los resultados del benchmark deben tratarse como inv\u00e1lidos aunque la respuesta del modelo parezca correcta&quot;
       }
     ],
     &quot;conflict_cards&quot;: [],
-    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;instruction&quot;: &quot;Answer from claim_cards first. Use path_cards only as connectors. Do not infer beyond this packet.&quot;,
     &quot;objective&quot;: &quot;\u00bfPuede este corpus validar LM Studio como proveedor de benchmark de producci\u00f3n?&quot;,
     &quot;path_cards&quot;: [
       {
         &quot;evidence_id&quot;: &quot;a9689704-3109-56da-a449-f97d51df3256&quot;,
-        &quot;path_id&quot;: &quot;path-fbec31f6&quot;,
         &quot;relation&quot;: &quot;depends_on&quot;,
-        &quot;score&quot;: 0.867333,
-        &quot;source_label&quot;: &quot;El soporte de LM Studio queda diferido y no debe describirse como proveedor de&quot;,
-        &quot;support_hash&quot;: &quot;a35d405811fcbc18a213baccceaddec80d571bf9a0842fd0289bee6cfe25ddc1&quot;,
-        &quot;target_label&quot;: &quot;describirse como proveedor de benchmark validado&quot;,
-        &quot;target_type&quot;: &quot;entity&quot;
+        &quot;source_label&quot;: &quot;El soporte de LM Studio queda diferido y no debe&quot;,
+        &quot;support_hash&quot;: &quot;87d78f6b44889ec6bc67f5b8a41ae2ae15bba32ae422cf388388fcd9b5090a5f&quot;,
+        &quot;target_label&quot;: &quot;El proveedor mock debe permanecer disponible para que CI pueda&quot;
       },
       {
         &quot;evidence_id&quot;: &quot;a9689704-3109-56da-a449-f97d51df3256&quot;,
-        &quot;path_id&quot;: &quot;path-e4f7a5ec&quot;,
         &quot;relation&quot;: &quot;depends_on&quot;,
-        &quot;score&quot;: 0.811778,
-        &quot;source_label&quot;: &quot;El soporte de LM Studio queda diferido y no debe describirse como proveedor de&quot;,
-        &quot;support_hash&quot;: &quot;87d78f6b44889ec6bc67f5b8a41ae2ae15bba32ae422cf388388fcd9b5090a5f&quot;,
-        &quot;target_label&quot;: &quot;El proveedor mock debe permanecer disponible para que CI pueda correr sin GPU, servidor&quot;,
-        &quot;target_type&quot;: &quot;claim&quot;
+        &quot;source_label&quot;: &quot;El soporte de LM Studio queda diferido y no debe&quot;,
+        &quot;support_hash&quot;: &quot;a1221acc0d9b0a7b7968856e4acedd431338ba5797a9bd64cb70311627b09dae&quot;,
+        &quot;target_label&quot;: &quot;GitHub Actions debe usar el proveedor mock para la ejecuci\u00f3n&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;a9689704-3109-56da-a449-f97d51df3256&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;source_label&quot;: &quot;El corpus no valida soporte de producci\u00f3n para LM Studio&quot;,
+        &quot;support_hash&quot;: &quot;decf36b68817c2439ebcc98358d587826cc5f35c4d6f6eecb94a89e1e980ad73&quot;,
+        &quot;target_label&quot;: &quot;El soporte de LM Studio queda diferido y no debe&quot;
       }
     ],
-    &quot;selected_edge_count&quot;: 2,
+    &quot;selected_edge_count&quot;: 3,
     &quot;selected_node_count&quot;: 5,
-    &quot;token_estimate&quot;: 96
+    &quot;token_estimate&quot;: 167
   },
   &quot;mandatory_citations&quot;: [
     &quot;2b7200c3-2b47-5f66-b446-418c04d22012&quot;,
@@ -506,7 +486,7 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;El soporte de LM Studio queda diferido y no debe describirse como proveedor de benchmark validado. El corpus no valida soporte de producci\u00f3n para LM Studio. Este corpus no incluye secretos reales, credenciales ni API keys privadas. El soporte de LM Studio queda diferido y no debe describirse como proveedor de depends_on describirse como proveedor de benchmark validado. El soporte de LM Studio queda diferido y no debe describirse como proveedor de depends_on El proveedor mock debe permanecer disponible para que CI pueda correr sin GPU, servidor. Citations: 2b7200c3-2b47-5f66-b446-418c04d22012, 820506b5-c063-5fd6-8b39-7f1c90eed3cb, a9689704-3109-56da-a449-f97d51df3256&quot;,
+  &quot;answer&quot;: &quot;El soporte de LM Studio queda diferido y no debe describirse como proveedor de benchmark validado. El corpus no valida soporte de producci\u00f3n para LM Studio. Este corpus no incluye secretos reales, credenciales ni API keys privadas. Citations: 2b7200c3-2b47-5f66-b446-418c04d22012, 820506b5-c063-5fd6-8b39-7f1c90eed3cb, a9689704-3109-56da-a449-f97d51df3256&quot;,
   &quot;citations&quot;: [
     &quot;2b7200c3-2b47-5f66-b446-418c04d22012&quot;,
     &quot;820506b5-c063-5fd6-8b39-7f1c90eed3cb&quot;,
@@ -517,10 +497,17 @@ Context:
       &quot;claim_id&quot;: &quot;cand-4a4b7c8e&quot;,
       &quot;claim_text&quot;: &quot;El soporte de LM Studio queda diferido y no debe describirse como proveedor de benchmark validado&quot;,
       &quot;claim_type&quot;: &quot;negative_constraint&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;benchmark&quot;,
+        &quot;como&quot;,
+        &quot;proveedor&quot;,
+        &quot;studio&quot;
+      ],
       &quot;evidence_id&quot;: &quot;a9689704-3109-56da-a449-f97d51df3256&quot;,
       &quot;frame_id&quot;: &quot;fr-13d7a5cf&quot;,
       &quot;graph_origin&quot;: &quot;base_compiled&quot;,
       &quot;graph_score&quot;: 0.86,
+      &quot;quote&quot;: &quot;&quot;,
       &quot;source_id&quot;: &quot;doc-28a9f6d1fd52&quot;,
       &quot;support_hash&quot;: &quot;071c1d64e038184108e4ba534685ef90949c376a5ff6846d36bbe145105434d3&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
@@ -529,10 +516,16 @@ Context:
       &quot;claim_id&quot;: &quot;cand-64ed0897&quot;,
       &quot;claim_text&quot;: &quot;El corpus no valida soporte de producci\u00f3n para LM Studio&quot;,
       &quot;claim_type&quot;: &quot;fact&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;corpus&quot;,
+        &quot;producci\u00f3n&quot;,
+        &quot;studio&quot;
+      ],
       &quot;evidence_id&quot;: &quot;820506b5-c063-5fd6-8b39-7f1c90eed3cb&quot;,
       &quot;frame_id&quot;: &quot;fr-fc299488&quot;,
       &quot;graph_origin&quot;: &quot;base_compiled&quot;,
       &quot;graph_score&quot;: 0.86,
+      &quot;quote&quot;: &quot;&quot;,
       &quot;source_id&quot;: &quot;doc-da3fa9dd67c5&quot;,
       &quot;support_hash&quot;: &quot;5f223a91f35fc3bcac745af67534820af7859ae7aa6f636717e3d3e04bd57984&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
@@ -541,12 +534,30 @@ Context:
       &quot;claim_id&quot;: &quot;cand-6365ecde&quot;,
       &quot;claim_text&quot;: &quot;Este corpus no incluye secretos reales, credenciales ni API keys privadas&quot;,
       &quot;claim_type&quot;: &quot;fact&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;corpus&quot;,
+        &quot;este&quot;
+      ],
       &quot;evidence_id&quot;: &quot;2b7200c3-2b47-5f66-b446-418c04d22012&quot;,
       &quot;frame_id&quot;: &quot;fr-ef7865f6&quot;,
       &quot;graph_origin&quot;: &quot;base_compiled&quot;,
       &quot;graph_score&quot;: 0.86,
+      &quot;quote&quot;: &quot;&quot;,
       &quot;source_id&quot;: &quot;doc-db8cab7e41e4&quot;,
       &quot;support_hash&quot;: &quot;85b4c28b992cb854296769a8b56df72cf70c512161ce15038582eee47a96c7c4&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-f2b4b61d&quot;,
+      &quot;claim_text&quot;: &quot;Si falla cualquier reporte contractual, los resultados del benchmark deben tratarse como inv\u00e1lidos aunque la respuesta del modelo parezca correcta&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;&quot;,
+      &quot;frame_id&quot;: &quot;fr-153992d7&quot;,
+      &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+      &quot;graph_score&quot;: 0.537222,
+      &quot;quote&quot;: &quot;&quot;,
+      &quot;source_id&quot;: &quot;doc-f5d24521a813&quot;,
+      &quot;support_hash&quot;: &quot;ec718057b81b09157a0a8b7d935ae9a49574e625f2a0165c3123a5858d3ca2b3&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
     }
   ],
@@ -561,8 +572,8 @@ Context:
       &quot;studio&quot;
     ],
     &quot;graph_conflicts&quot;: 0,
-    &quot;graph_selected_claims&quot;: 3,
-    &quot;graph_selected_paths&quot;: 2,
+    &quot;graph_selected_claims&quot;: 4,
+    &quot;graph_selected_paths&quot;: 3,
     &quot;missing_terms&quot;: [
       &quot;puede&quot;,
       &quot;validar&quot;
@@ -583,70 +594,50 @@ Context:
     &quot;activated_node_count&quot;: 20,
     &quot;claim_cards&quot;: [
       {
-        &quot;claim_id&quot;: &quot;cand-4a4b7c8e&quot;,
         &quot;claim_text&quot;: &quot;El soporte de LM Studio queda diferido y no debe describirse como proveedor de benchmark validado&quot;,
-        &quot;claim_type&quot;: &quot;negative_constraint&quot;,
-        &quot;evidence_id&quot;: &quot;a9689704-3109-56da-a449-f97d51df3256&quot;,
-        &quot;frame_id&quot;: &quot;fr-13d7a5cf&quot;,
-        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
-        &quot;graph_score&quot;: 0.86,
-        &quot;source_id&quot;: &quot;doc-28a9f6d1fd52&quot;,
-        &quot;support_hash&quot;: &quot;071c1d64e038184108e4ba534685ef90949c376a5ff6846d36bbe145105434d3&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;evidence_id&quot;: &quot;a9689704-3109-56da-a449-f97d51df3256&quot;
       },
       {
-        &quot;claim_id&quot;: &quot;cand-64ed0897&quot;,
         &quot;claim_text&quot;: &quot;El corpus no valida soporte de producci\u00f3n para LM Studio&quot;,
-        &quot;claim_type&quot;: &quot;fact&quot;,
-        &quot;evidence_id&quot;: &quot;820506b5-c063-5fd6-8b39-7f1c90eed3cb&quot;,
-        &quot;frame_id&quot;: &quot;fr-fc299488&quot;,
-        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
-        &quot;graph_score&quot;: 0.86,
-        &quot;source_id&quot;: &quot;doc-da3fa9dd67c5&quot;,
-        &quot;support_hash&quot;: &quot;5f223a91f35fc3bcac745af67534820af7859ae7aa6f636717e3d3e04bd57984&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;evidence_id&quot;: &quot;820506b5-c063-5fd6-8b39-7f1c90eed3cb&quot;
       },
       {
-        &quot;claim_id&quot;: &quot;cand-6365ecde&quot;,
         &quot;claim_text&quot;: &quot;Este corpus no incluye secretos reales, credenciales ni API keys privadas&quot;,
-        &quot;claim_type&quot;: &quot;fact&quot;,
-        &quot;evidence_id&quot;: &quot;2b7200c3-2b47-5f66-b446-418c04d22012&quot;,
-        &quot;frame_id&quot;: &quot;fr-ef7865f6&quot;,
-        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
-        &quot;graph_score&quot;: 0.86,
-        &quot;source_id&quot;: &quot;doc-db8cab7e41e4&quot;,
-        &quot;support_hash&quot;: &quot;85b4c28b992cb854296769a8b56df72cf70c512161ce15038582eee47a96c7c4&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;evidence_id&quot;: &quot;2b7200c3-2b47-5f66-b446-418c04d22012&quot;
+      },
+      {
+        &quot;claim_text&quot;: &quot;Si falla cualquier reporte contractual, los resultados del benchmark deben tratarse como inv\u00e1lidos aunque la respuesta del modelo parezca correcta&quot;
       }
     ],
     &quot;conflict_cards&quot;: [],
-    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;instruction&quot;: &quot;Answer from claim_cards first. Use path_cards only as connectors. Do not infer beyond this packet.&quot;,
     &quot;objective&quot;: &quot;\u00bfPuede este corpus validar LM Studio como proveedor de benchmark de producci\u00f3n?&quot;,
     &quot;path_cards&quot;: [
       {
         &quot;evidence_id&quot;: &quot;a9689704-3109-56da-a449-f97d51df3256&quot;,
-        &quot;path_id&quot;: &quot;path-fbec31f6&quot;,
         &quot;relation&quot;: &quot;depends_on&quot;,
-        &quot;score&quot;: 0.867333,
-        &quot;source_label&quot;: &quot;El soporte de LM Studio queda diferido y no debe describirse como proveedor de&quot;,
-        &quot;support_hash&quot;: &quot;a35d405811fcbc18a213baccceaddec80d571bf9a0842fd0289bee6cfe25ddc1&quot;,
-        &quot;target_label&quot;: &quot;describirse como proveedor de benchmark validado&quot;,
-        &quot;target_type&quot;: &quot;entity&quot;
+        &quot;source_label&quot;: &quot;El soporte de LM Studio queda diferido y no debe&quot;,
+        &quot;support_hash&quot;: &quot;87d78f6b44889ec6bc67f5b8a41ae2ae15bba32ae422cf388388fcd9b5090a5f&quot;,
+        &quot;target_label&quot;: &quot;El proveedor mock debe permanecer disponible para que CI pueda&quot;
       },
       {
         &quot;evidence_id&quot;: &quot;a9689704-3109-56da-a449-f97d51df3256&quot;,
-        &quot;path_id&quot;: &quot;path-e4f7a5ec&quot;,
         &quot;relation&quot;: &quot;depends_on&quot;,
-        &quot;score&quot;: 0.811778,
-        &quot;source_label&quot;: &quot;El soporte de LM Studio queda diferido y no debe describirse como proveedor de&quot;,
-        &quot;support_hash&quot;: &quot;87d78f6b44889ec6bc67f5b8a41ae2ae15bba32ae422cf388388fcd9b5090a5f&quot;,
-        &quot;target_label&quot;: &quot;El proveedor mock debe permanecer disponible para que CI pueda correr sin GPU, servidor&quot;,
-        &quot;target_type&quot;: &quot;claim&quot;
+        &quot;source_label&quot;: &quot;El soporte de LM Studio queda diferido y no debe&quot;,
+        &quot;support_hash&quot;: &quot;a1221acc0d9b0a7b7968856e4acedd431338ba5797a9bd64cb70311627b09dae&quot;,
+        &quot;target_label&quot;: &quot;GitHub Actions debe usar el proveedor mock para la ejecuci\u00f3n&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;a9689704-3109-56da-a449-f97d51df3256&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;source_label&quot;: &quot;El corpus no valida soporte de producci\u00f3n para LM Studio&quot;,
+        &quot;support_hash&quot;: &quot;decf36b68817c2439ebcc98358d587826cc5f35c4d6f6eecb94a89e1e980ad73&quot;,
+        &quot;target_label&quot;: &quot;El soporte de LM Studio queda diferido y no debe&quot;
       }
     ],
-    &quot;selected_edge_count&quot;: 2,
+    &quot;selected_edge_count&quot;: 3,
     &quot;selected_node_count&quot;: 5,
-    &quot;token_estimate&quot;: 96
+    &quot;token_estimate&quot;: 167
   },
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []

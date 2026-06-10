@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -98,7 +98,7 @@ The legacy default model name was `qwen2.5:3b`, but this was never adopted by th
   <pre>{
   &quot;answer&quot;: &quot;The current default local model is `gemma2:2b`.&quot;,
   &quot;citations&quot;: [
-    &quot;The current default local model is `gemma2:2b`.&quot;
+    &quot;The current default local model is `gemma2:2b`&quot;
   ],
   &quot;claim_cards&quot;: [],
   &quot;coverage_summary&quot;: {},
@@ -316,23 +316,23 @@ Context:
       <h3>Unsupported claim rate</h3>
       <div class="metric">0.0</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">64</div></div>
+    <div><h3>Input tokens</h3><div class="metric">137</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">0.859375</div>
+      <div class="metric">0.40146</div>
     </div>
     <div>
       <h3>Workload</h3>
-      <div class="metric">0.66</div>
+      <div class="metric">1.39</div>
     </div>
     <div>
       <h3>Small model efficiency</h3>
-      <div class="metric">0.776469</div>
+      <div class="metric">0.735323</div>
     </div>
   </div>
 
   <h3>Prompt</h3>
-  <pre>Use only the compact Graph Task Packet. Follow path_cards when combining facts. Every factual sentence must cite an evidence_id from mandatory_citations. Surface conflict_cards explicitly and do not infer beyond this graph packet.
+  <pre>Use only the compact Graph Task Packet. Answer primarily from claim_cards. Use path_cards only to connect claim_cards, resolve multi-hop questions, or surface conflicts. Every factual sentence must cite an evidence_id from mandatory_citations. Do not cite path_cards without a matching claim_card or evidence_id, and do not infer beyond this graph packet.
 Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
@@ -345,70 +345,48 @@ Context:
     &quot;activated_node_count&quot;: 20,
     &quot;claim_cards&quot;: [
       {
-        &quot;claim_id&quot;: &quot;cand-8f385d68&quot;,
         &quot;claim_text&quot;: &quot;The current default local model is `gemma2:2b`&quot;,
-        &quot;claim_type&quot;: &quot;model_config&quot;,
         &quot;evidence_id&quot;: &quot;a4fc57a4-2767-57fe-a585-de028ad576ff&quot;,
-        &quot;frame_id&quot;: &quot;fr-05488d03&quot;,
-        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
-        &quot;graph_score&quot;: 0.86,
-        &quot;source_id&quot;: &quot;doc-ee14ff2603a1&quot;,
-        &quot;support_hash&quot;: &quot;a3bde8be78fdfb56ca95d70a6bcb6cef40ff5f0bc90aa29c54db1b535b02cbee&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;secondary_evidence_id&quot;: &quot;a1878ad6-cf4f-55e4-829e-4c99d4f64d7d&quot;,
+        &quot;secondary_quote&quot;: &quot;The secondary local model used for manual experiments is `gemma3:4b`&quot;
       },
       {
-        &quot;claim_id&quot;: &quot;cand-19f4763e&quot;,
-        &quot;claim_text&quot;: &quot;The mock provider must remain available so CI can run without GPU, local model server, or API keys&quot;,
-        &quot;claim_type&quot;: &quot;requirement&quot;,
-        &quot;evidence_id&quot;: &quot;&quot;,
-        &quot;frame_id&quot;: &quot;fr-094f7ebb&quot;,
-        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
-        &quot;graph_score&quot;: 0.635,
-        &quot;source_id&quot;: &quot;doc-3fff3b732481&quot;,
-        &quot;support_hash&quot;: &quot;535c19015d3fb2b34533395b1717a005b6ed7aa11bf2c18b66debbd74e8e712d&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;claim_text&quot;: &quot;The mock provider must remain available so CI can run without GPU, local model server, or API keys&quot;
       },
       {
-        &quot;claim_id&quot;: &quot;cand-278f2df6&quot;,
         &quot;claim_text&quot;: &quot;The secondary local model used for manual experiments is `gemma3:4b`&quot;,
-        &quot;claim_type&quot;: &quot;model_config&quot;,
-        &quot;evidence_id&quot;: &quot;a1878ad6-cf4f-55e4-829e-4c99d4f64d7d&quot;,
-        &quot;frame_id&quot;: &quot;fr-5f54baa9&quot;,
-        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
-        &quot;graph_score&quot;: 0.635,
-        &quot;source_id&quot;: &quot;doc-ee14ff2603a1&quot;,
-        &quot;support_hash&quot;: &quot;171afeb1b23cd3a2cdf18c05700f190c8de6e1c525af0391814efaff717db62e&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;evidence_id&quot;: &quot;a1878ad6-cf4f-55e4-829e-4c99d4f64d7d&quot;
       }
     ],
     &quot;conflict_cards&quot;: [],
-    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;instruction&quot;: &quot;Answer from claim_cards first. Use path_cards only as connectors. Do not infer beyond this packet.&quot;,
     &quot;objective&quot;: &quot;What is the current default local model?&quot;,
     &quot;path_cards&quot;: [
       {
         &quot;evidence_id&quot;: &quot;a4fc57a4-2767-57fe-a585-de028ad576ff&quot;,
-        &quot;path_id&quot;: &quot;path-22256480&quot;,
         &quot;relation&quot;: &quot;depends_on&quot;,
-        &quot;score&quot;: 0.964,
         &quot;source_label&quot;: &quot;The current default local model is `gemma2:2b`&quot;,
-        &quot;support_hash&quot;: &quot;a5e957c41d110ddb2e119635aff1c6c534bc8d0ef4d67fde8eebc5ea6143785d&quot;,
-        &quot;target_label&quot;: &quot;The current default local model&quot;,
-        &quot;target_type&quot;: &quot;entity&quot;
+        &quot;support_hash&quot;: &quot;85f9b14b62cbbd8efedc1144798188b308f362c7ff68ad69bcb3283690fc1624&quot;,
+        &quot;target_label&quot;: &quot;The secondary local model used for manual experiments is `gemma3:4b`&quot;
       },
       {
         &quot;evidence_id&quot;: &quot;a4fc57a4-2767-57fe-a585-de028ad576ff&quot;,
-        &quot;path_id&quot;: &quot;path-b1d9c351&quot;,
-        &quot;relation&quot;: &quot;supports&quot;,
-        &quot;score&quot;: 0.891,
+        &quot;relation&quot;: &quot;depends_on&quot;,
         &quot;source_label&quot;: &quot;The current default local model is `gemma2:2b`&quot;,
         &quot;support_hash&quot;: &quot;a5e957c41d110ddb2e119635aff1c6c534bc8d0ef4d67fde8eebc5ea6143785d&quot;,
-        &quot;target_label&quot;: &quot;doc-ee14ff2603a1-chunk-002&quot;,
-        &quot;target_type&quot;: &quot;evidence&quot;
+        &quot;target_label&quot;: &quot;The current default local model&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;a4fc57a4-2767-57fe-a585-de028ad576ff&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;source_label&quot;: &quot;The mock provider must remain available so CI can run&quot;,
+        &quot;support_hash&quot;: &quot;2d5c0616a9ba13747907e8ff3222615d905851888778fc3ae0d2f0bf77941833&quot;,
+        &quot;target_label&quot;: &quot;The current default local model is `gemma2:2b`&quot;
       }
     ],
-    &quot;selected_edge_count&quot;: 2,
-    &quot;selected_node_count&quot;: 5,
-    &quot;token_estimate&quot;: 64
+    &quot;selected_edge_count&quot;: 3,
+    &quot;selected_node_count&quot;: 4,
+    &quot;token_estimate&quot;: 137
   },
   &quot;mandatory_citations&quot;: [
     &quot;a1878ad6-cf4f-55e4-829e-4c99d4f64d7d&quot;,
@@ -439,10 +417,22 @@ Context:
       &quot;claim_id&quot;: &quot;cand-8f385d68&quot;,
       &quot;claim_text&quot;: &quot;The current default local model is `gemma2:2b`&quot;,
       &quot;claim_type&quot;: &quot;model_config&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;current&quot;,
+        &quot;default&quot;,
+        &quot;local&quot;,
+        &quot;model&quot;
+      ],
       &quot;evidence_id&quot;: &quot;a4fc57a4-2767-57fe-a585-de028ad576ff&quot;,
       &quot;frame_id&quot;: &quot;fr-05488d03&quot;,
       &quot;graph_origin&quot;: &quot;base_compiled&quot;,
       &quot;graph_score&quot;: 0.86,
+      &quot;quote&quot;: &quot;&quot;,
+      &quot;secondary_quote&quot;: {
+        &quot;evidence_id&quot;: &quot;a1878ad6-cf4f-55e4-829e-4c99d4f64d7d&quot;,
+        &quot;quote&quot;: &quot;The secondary local model used for manual experiments is `gemma3:4b`&quot;,
+        &quot;source_id&quot;: &quot;doc-ee14ff2603a1&quot;
+      },
       &quot;source_id&quot;: &quot;doc-ee14ff2603a1&quot;,
       &quot;support_hash&quot;: &quot;a3bde8be78fdfb56ca95d70a6bcb6cef40ff5f0bc90aa29c54db1b535b02cbee&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
@@ -455,6 +445,7 @@ Context:
       &quot;frame_id&quot;: &quot;fr-094f7ebb&quot;,
       &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
       &quot;graph_score&quot;: 0.635,
+      &quot;quote&quot;: &quot;&quot;,
       &quot;source_id&quot;: &quot;doc-3fff3b732481&quot;,
       &quot;support_hash&quot;: &quot;535c19015d3fb2b34533395b1717a005b6ed7aa11bf2c18b66debbd74e8e712d&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
@@ -467,6 +458,7 @@ Context:
       &quot;frame_id&quot;: &quot;fr-5f54baa9&quot;,
       &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
       &quot;graph_score&quot;: 0.635,
+      &quot;quote&quot;: &quot;&quot;,
       &quot;source_id&quot;: &quot;doc-ee14ff2603a1&quot;,
       &quot;support_hash&quot;: &quot;171afeb1b23cd3a2cdf18c05700f190c8de6e1c525af0391814efaff717db62e&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
@@ -481,7 +473,7 @@ Context:
     ],
     &quot;graph_conflicts&quot;: 0,
     &quot;graph_selected_claims&quot;: 3,
-    &quot;graph_selected_paths&quot;: 2,
+    &quot;graph_selected_paths&quot;: 3,
     &quot;missing_terms&quot;: [
       &quot;what&quot;
     ],
@@ -497,70 +489,48 @@ Context:
     &quot;activated_node_count&quot;: 20,
     &quot;claim_cards&quot;: [
       {
-        &quot;claim_id&quot;: &quot;cand-8f385d68&quot;,
         &quot;claim_text&quot;: &quot;The current default local model is `gemma2:2b`&quot;,
-        &quot;claim_type&quot;: &quot;model_config&quot;,
         &quot;evidence_id&quot;: &quot;a4fc57a4-2767-57fe-a585-de028ad576ff&quot;,
-        &quot;frame_id&quot;: &quot;fr-05488d03&quot;,
-        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
-        &quot;graph_score&quot;: 0.86,
-        &quot;source_id&quot;: &quot;doc-ee14ff2603a1&quot;,
-        &quot;support_hash&quot;: &quot;a3bde8be78fdfb56ca95d70a6bcb6cef40ff5f0bc90aa29c54db1b535b02cbee&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;secondary_evidence_id&quot;: &quot;a1878ad6-cf4f-55e4-829e-4c99d4f64d7d&quot;,
+        &quot;secondary_quote&quot;: &quot;The secondary local model used for manual experiments is `gemma3:4b`&quot;
       },
       {
-        &quot;claim_id&quot;: &quot;cand-19f4763e&quot;,
-        &quot;claim_text&quot;: &quot;The mock provider must remain available so CI can run without GPU, local model server, or API keys&quot;,
-        &quot;claim_type&quot;: &quot;requirement&quot;,
-        &quot;evidence_id&quot;: &quot;&quot;,
-        &quot;frame_id&quot;: &quot;fr-094f7ebb&quot;,
-        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
-        &quot;graph_score&quot;: 0.635,
-        &quot;source_id&quot;: &quot;doc-3fff3b732481&quot;,
-        &quot;support_hash&quot;: &quot;535c19015d3fb2b34533395b1717a005b6ed7aa11bf2c18b66debbd74e8e712d&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;claim_text&quot;: &quot;The mock provider must remain available so CI can run without GPU, local model server, or API keys&quot;
       },
       {
-        &quot;claim_id&quot;: &quot;cand-278f2df6&quot;,
         &quot;claim_text&quot;: &quot;The secondary local model used for manual experiments is `gemma3:4b`&quot;,
-        &quot;claim_type&quot;: &quot;model_config&quot;,
-        &quot;evidence_id&quot;: &quot;a1878ad6-cf4f-55e4-829e-4c99d4f64d7d&quot;,
-        &quot;frame_id&quot;: &quot;fr-5f54baa9&quot;,
-        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
-        &quot;graph_score&quot;: 0.635,
-        &quot;source_id&quot;: &quot;doc-ee14ff2603a1&quot;,
-        &quot;support_hash&quot;: &quot;171afeb1b23cd3a2cdf18c05700f190c8de6e1c525af0391814efaff717db62e&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;evidence_id&quot;: &quot;a1878ad6-cf4f-55e4-829e-4c99d4f64d7d&quot;
       }
     ],
     &quot;conflict_cards&quot;: [],
-    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;instruction&quot;: &quot;Answer from claim_cards first. Use path_cards only as connectors. Do not infer beyond this packet.&quot;,
     &quot;objective&quot;: &quot;What is the current default local model?&quot;,
     &quot;path_cards&quot;: [
       {
         &quot;evidence_id&quot;: &quot;a4fc57a4-2767-57fe-a585-de028ad576ff&quot;,
-        &quot;path_id&quot;: &quot;path-22256480&quot;,
         &quot;relation&quot;: &quot;depends_on&quot;,
-        &quot;score&quot;: 0.964,
         &quot;source_label&quot;: &quot;The current default local model is `gemma2:2b`&quot;,
-        &quot;support_hash&quot;: &quot;a5e957c41d110ddb2e119635aff1c6c534bc8d0ef4d67fde8eebc5ea6143785d&quot;,
-        &quot;target_label&quot;: &quot;The current default local model&quot;,
-        &quot;target_type&quot;: &quot;entity&quot;
+        &quot;support_hash&quot;: &quot;85f9b14b62cbbd8efedc1144798188b308f362c7ff68ad69bcb3283690fc1624&quot;,
+        &quot;target_label&quot;: &quot;The secondary local model used for manual experiments is `gemma3:4b`&quot;
       },
       {
         &quot;evidence_id&quot;: &quot;a4fc57a4-2767-57fe-a585-de028ad576ff&quot;,
-        &quot;path_id&quot;: &quot;path-b1d9c351&quot;,
-        &quot;relation&quot;: &quot;supports&quot;,
-        &quot;score&quot;: 0.891,
+        &quot;relation&quot;: &quot;depends_on&quot;,
         &quot;source_label&quot;: &quot;The current default local model is `gemma2:2b`&quot;,
         &quot;support_hash&quot;: &quot;a5e957c41d110ddb2e119635aff1c6c534bc8d0ef4d67fde8eebc5ea6143785d&quot;,
-        &quot;target_label&quot;: &quot;doc-ee14ff2603a1-chunk-002&quot;,
-        &quot;target_type&quot;: &quot;evidence&quot;
+        &quot;target_label&quot;: &quot;The current default local model&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;a4fc57a4-2767-57fe-a585-de028ad576ff&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;source_label&quot;: &quot;The mock provider must remain available so CI can run&quot;,
+        &quot;support_hash&quot;: &quot;2d5c0616a9ba13747907e8ff3222615d905851888778fc3ae0d2f0bf77941833&quot;,
+        &quot;target_label&quot;: &quot;The current default local model is `gemma2:2b`&quot;
       }
     ],
-    &quot;selected_edge_count&quot;: 2,
-    &quot;selected_node_count&quot;: 5,
-    &quot;token_estimate&quot;: 64
+    &quot;selected_edge_count&quot;: 3,
+    &quot;selected_node_count&quot;: 4,
+    &quot;token_estimate&quot;: 137
   },
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []

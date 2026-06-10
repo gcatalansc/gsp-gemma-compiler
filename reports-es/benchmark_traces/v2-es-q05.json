@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-06-09T20:40:56Z",
+  "generated_at": "2026-06-10T00:02:11Z",
   "model": "mock",
   "provider": "mock",
   "query": "\u00bfPor qu\u00e9 CI puede correr benchmarks sin Ollama mientras la demo local usa Gemma?",
@@ -325,15 +325,16 @@
     {
       "abstention_correctness": 1.0,
       "abstention_rate": 0.0,
-      "answer": "El proveedor mock debe permanecer disponible para que CI pueda correr sin GPU, servidor local de modelo ni API keys. Ollama debe estar disponible antes de usar el proveedor `ollama`. El store RAG local usa SQLite FTS5 para recuperaci\u00f3n sparse reproducible. El proveedor mock debe permanecer disponible para que CI pueda correr sin GPU, servidor depends_on permanecer disponible para que CI pueda correr sin GPU, servidor local de modelo ni. El proveedor mock debe permanecer disponible para que CI pueda correr sin GPU, servidor depends_on Ollama debe estar disponible antes de usar el proveedor `ollama`. Citations: 3f804c3e-3b83-5126-aa88-3c75e70dff3c, c6f8ef33-4e9a-502f-ad61-9ead7f9dfee9",
-      "answer_quality_per_input_token": 0.792079,
+      "answer": "El proveedor mock debe permanecer disponible para que CI pueda correr sin GPU, servidor local de modelo ni API keys. Ollama debe estar disponible antes de usar el proveedor `ollama`. El store RAG local usa SQLite FTS5 para recuperaci\u00f3n sparse reproducible. Citations: 3f804c3e-3b83-5126-aa88-3c75e70dff3c, 4d32bf93-c5d0-55cd-a9ed-410cec68b0aa, c6f8ef33-4e9a-502f-ad61-9ead7f9dfee9",
+      "answer_quality_per_input_token": 0.341881,
       "answer_relevance": 0.428571,
       "category": "multi_hop",
-      "certainty_score": 0.763333,
+      "certainty_score": 0.8,
       "citation_id_validity": 1.0,
       "citation_validity": 1.0,
       "citations": [
         "3f804c3e-3b83-5126-aa88-3c75e70dff3c",
+        "4d32bf93-c5d0-55cd-a9ed-410cec68b0aa",
         "c6f8ef33-4e9a-502f-ad61-9ead7f9dfee9"
       ],
       "claim_cards": [
@@ -341,10 +342,21 @@
           "claim_id": "cand-789fdb50",
           "claim_text": "El proveedor mock debe permanecer disponible para que CI pueda correr sin GPU, servidor local de modelo ni API keys",
           "claim_type": "requirement",
+          "coverage_terms": [
+            "correr",
+            "local",
+            "sin"
+          ],
           "evidence_id": "c6f8ef33-4e9a-502f-ad61-9ead7f9dfee9",
           "frame_id": "fr-b8fd0cfc",
           "graph_origin": "base_compiled",
           "graph_score": 0.86,
+          "quote": "",
+          "secondary_quote": {
+            "evidence_id": "4d32bf93-c5d0-55cd-a9ed-410cec68b0aa",
+            "quote": "La salida real de Ollama es \u00fatil para demos, pero no es requerida para CI determinista",
+            "source_id": "doc-3fff3b732481"
+          },
           "source_id": "doc-3fff3b732481",
           "support_hash": "c4a5d5ed102e9f240d1c0500d23fda6a29f2233aa8bcbc5d2531030edcb3a5a8",
           "support_status": "supported"
@@ -353,10 +365,19 @@
           "claim_id": "cand-325fb8ea",
           "claim_text": "Ollama debe estar disponible antes de usar el proveedor `ollama`",
           "claim_type": "requirement",
+          "coverage_terms": [
+            "ollama"
+          ],
           "evidence_id": "3f804c3e-3b83-5126-aa88-3c75e70dff3c",
           "frame_id": "fr-d0b95f57",
           "graph_origin": "base_compiled",
           "graph_score": 0.86,
+          "quote": "",
+          "secondary_quote": {
+            "evidence_id": "4d32bf93-c5d0-55cd-a9ed-410cec68b0aa",
+            "quote": "La salida real de Ollama es \u00fatil para demos, pero no es requerida para CI determinista",
+            "source_id": "doc-3fff3b732481"
+          },
           "source_id": "doc-28a9f6d1fd52",
           "support_hash": "41341ac1a2ddd2a2f5f24a17421cad0c0aa7b974fbfcf941d6ba85ee63a958e0",
           "support_status": "supported"
@@ -369,14 +390,28 @@
           "frame_id": "fr-e72b3a3a",
           "graph_origin": "graph_retrieval",
           "graph_score": 0.515,
+          "quote": "",
           "source_id": "doc-2364a8d77202",
           "support_hash": "5166e5e62ac3504928465dfed3efaaad2177021c32faea092d4b0793e30c8aaf",
           "support_status": "supported"
+        },
+        {
+          "claim_id": "cand-9a673d90",
+          "claim_text": "El modelo local secundario usado para experimentos manuales es `gemma3:4b`",
+          "claim_type": "model_config",
+          "evidence_id": "",
+          "frame_id": "fr-151c0c74",
+          "graph_origin": "graph_retrieval",
+          "graph_score": 0.465,
+          "quote": "",
+          "source_id": "doc-28a9f6d1fd52",
+          "support_hash": "72d78276ae7e297eb3e391708f5b525bf05156d4121590cc953c1ae469131f30",
+          "support_status": "supported"
         }
       ],
-      "claim_support_rate": 0.8,
+      "claim_support_rate": 0.666667,
       "complexity_score": 2.0,
-      "context_compression_ratio": 0.643564,
+      "context_compression_ratio": 0.333333,
       "contradiction_cluster_count": 0,
       "contradiction_surface_rate": 0.0,
       "coverage_summary": {
@@ -387,8 +422,8 @@
           "sin"
         ],
         "graph_conflicts": 0,
-        "graph_selected_claims": 3,
-        "graph_selected_paths": 2,
+        "graph_selected_claims": 4,
+        "graph_selected_paths": 3,
         "missing_terms": [
           "benchmarks",
           "demo",
@@ -413,108 +448,91 @@
         ]
       },
       "difficulty": "medium",
-      "direct_answer_rate": 0.0,
+      "direct_answer_rate": 1.0,
       "eval_count": null,
       "expected_claim_coverage": 0.333333,
-      "expected_claim_support_rate": 0.333333,
+      "expected_claim_support_rate": 0.666667,
       "expected_claims": [
         "El mock provider permite CI sin GPU, servidor local de modelos ni API keys.",
         "La salida de Ollama sirve para demos locales pero no es necesaria para CI determinista.",
         "El modelo por defecto actual para demos con Ollama es gemma2:2b."
       ],
-      "extra_claim_rate": 0.8,
-      "graph_edge_support_rate": 1.0,
+      "extra_claim_rate": 0.666667,
+      "graph_edge_support_rate": 0.666667,
       "graph_node_recall": 0.333333,
       "graph_task_packet": {
         "activated_node_count": 20,
         "claim_cards": [
           {
-            "claim_id": "cand-789fdb50",
             "claim_text": "El proveedor mock debe permanecer disponible para que CI pueda correr sin GPU, servidor local de modelo ni API keys",
-            "claim_type": "requirement",
             "evidence_id": "c6f8ef33-4e9a-502f-ad61-9ead7f9dfee9",
-            "frame_id": "fr-b8fd0cfc",
-            "graph_origin": "base_compiled",
-            "graph_score": 0.86,
-            "source_id": "doc-3fff3b732481",
-            "support_hash": "c4a5d5ed102e9f240d1c0500d23fda6a29f2233aa8bcbc5d2531030edcb3a5a8",
-            "support_status": "supported"
+            "secondary_evidence_id": "4d32bf93-c5d0-55cd-a9ed-410cec68b0aa",
+            "secondary_quote": "La salida real de Ollama es \u00fatil para demos, pero no es requerida para CI determinista"
           },
           {
-            "claim_id": "cand-325fb8ea",
             "claim_text": "Ollama debe estar disponible antes de usar el proveedor `ollama`",
-            "claim_type": "requirement",
             "evidence_id": "3f804c3e-3b83-5126-aa88-3c75e70dff3c",
-            "frame_id": "fr-d0b95f57",
-            "graph_origin": "base_compiled",
-            "graph_score": 0.86,
-            "source_id": "doc-28a9f6d1fd52",
-            "support_hash": "41341ac1a2ddd2a2f5f24a17421cad0c0aa7b974fbfcf941d6ba85ee63a958e0",
-            "support_status": "supported"
+            "secondary_evidence_id": "4d32bf93-c5d0-55cd-a9ed-410cec68b0aa",
+            "secondary_quote": "La salida real de Ollama es \u00fatil para demos, pero no es requerida para CI determinista"
           },
           {
-            "claim_id": "cand-f9f5a4f8",
-            "claim_text": "El store RAG local usa SQLite FTS5 para recuperaci\u00f3n sparse reproducible",
-            "claim_type": "fact",
-            "evidence_id": "",
-            "frame_id": "fr-e72b3a3a",
-            "graph_origin": "graph_retrieval",
-            "graph_score": 0.515,
-            "source_id": "doc-2364a8d77202",
-            "support_hash": "5166e5e62ac3504928465dfed3efaaad2177021c32faea092d4b0793e30c8aaf",
-            "support_status": "supported"
+            "claim_text": "El store RAG local usa SQLite FTS5 para recuperaci\u00f3n sparse reproducible"
+          },
+          {
+            "claim_text": "El modelo local secundario usado para experimentos manuales es `gemma3:4b`"
           }
         ],
         "conflict_cards": [],
-        "instruction": "Use these paths only; do not infer beyond the graph packet.",
+        "instruction": "Answer from claim_cards first. Use path_cards only as connectors. Do not infer beyond this packet.",
         "objective": "\u00bfPor qu\u00e9 CI puede correr benchmarks sin Ollama mientras la demo local usa Gemma?",
         "path_cards": [
           {
-            "evidence_id": "c6f8ef33-4e9a-502f-ad61-9ead7f9dfee9",
-            "path_id": "path-00583245",
+            "evidence_id": "3f804c3e-3b83-5126-aa88-3c75e70dff3c",
             "relation": "depends_on",
-            "score": 0.852182,
-            "source_label": "El proveedor mock debe permanecer disponible para que CI pueda correr sin GPU, servidor",
-            "support_hash": "96d724f5fcf0735f13250019b38ef6cccc2d787e55a9e39ffb71118ec7f23509",
-            "target_label": "permanecer disponible para que CI pueda correr sin GPU, servidor local de modelo ni",
-            "target_type": "entity"
+            "source_label": "El proveedor mock debe permanecer disponible para que CI pueda",
+            "support_hash": "c442bc9b04dfb4aa8e6741a0ca4ef67fd8341d3ccff118c983b5a5dbac055553",
+            "target_label": "Ollama debe estar disponible antes de usar el proveedor `ollama`"
           },
           {
-            "evidence_id": "3f804c3e-3b83-5126-aa88-3c75e70dff3c",
-            "path_id": "path-2253c9a8",
+            "evidence_id": "c6f8ef33-4e9a-502f-ad61-9ead7f9dfee9",
             "relation": "depends_on",
-            "score": 0.833727,
-            "source_label": "El proveedor mock debe permanecer disponible para que CI pueda correr sin GPU, servidor",
-            "support_hash": "c442bc9b04dfb4aa8e6741a0ca4ef67fd8341d3ccff118c983b5a5dbac055553",
-            "target_label": "Ollama debe estar disponible antes de usar el proveedor `ollama`",
-            "target_type": "claim"
+            "source_label": "El proveedor mock debe permanecer disponible para que CI pueda",
+            "support_hash": "16b540407b61962aa9cf5c8abbff8d0bf3a29fc678b84b5c6a4a0fdca9823b1c",
+            "target_label": "GitHub Actions debe usar el proveedor mock para la ejecuci\u00f3n"
+          },
+          {
+            "relation": "depends_on",
+            "source_label": "El store RAG local usa SQLite FTS5 para recuperaci\u00f3n sparse",
+            "support_hash": "c5b1a47c8d7829fba643d3a33cc4e1c90145952e58007876f8545f46e5663436",
+            "target_label": "La tabla virtual `chunks_fts` debe poblarse desde el texto del"
           }
         ],
-        "selected_edge_count": 2,
-        "selected_node_count": 5,
-        "token_estimate": 101
+        "selected_edge_count": 3,
+        "selected_node_count": 6,
+        "token_estimate": 195
       },
       "hard_question_retention": 0.0,
-      "input_token_count": 101,
-      "latency_ms": 0.019,
+      "input_token_count": 195,
+      "latency_ms": 0.009,
       "mode": "graph-compiled",
       "model": "mock",
       "multi_hop_path_success": 1.0,
-      "noise_filtering_gain": -0.443077,
+      "noise_filtering_gain": -1.333334,
       "parse_status": "valid_json",
-      "path_coverage": 0.363636,
-      "prompt": "Use only the compact Graph Task Packet. Follow path_cards when combining facts. Every factual sentence must cite an evidence_id from mandatory_citations. Surface conflict_cards explicitly and do not infer beyond this graph packet.\nReturn strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.\ncitations must be an array of evidence_id strings and may be empty.\n\nQuestion:\n\u00bfPor qu\u00e9 CI puede correr benchmarks sin Ollama mientras la demo local usa Gemma?\n\nContext:\n{\n  \"graph_task_packet\": {\n    \"activated_node_count\": 20,\n    \"claim_cards\": [\n      {\n        \"claim_id\": \"cand-789fdb50\",\n        \"claim_text\": \"El proveedor mock debe permanecer disponible para que CI pueda correr sin GPU, servidor local de modelo ni API keys\",\n        \"claim_type\": \"requirement\",\n        \"evidence_id\": \"c6f8ef33-4e9a-502f-ad61-9ead7f9dfee9\",\n        \"frame_id\": \"fr-b8fd0cfc\",\n        \"graph_origin\": \"base_compiled\",\n        \"graph_score\": 0.86,\n        \"source_id\": \"doc-3fff3b732481\",\n        \"support_hash\": \"c4a5d5ed102e9f240d1c0500d23fda6a29f2233aa8bcbc5d2531030edcb3a5a8\",\n        \"support_status\": \"supported\"\n      },\n      {\n        \"claim_id\": \"cand-325fb8ea\",\n        \"claim_text\": \"Ollama debe estar disponible antes de usar el proveedor `ollama`\",\n        \"claim_type\": \"requirement\",\n        \"evidence_id\": \"3f804c3e-3b83-5126-aa88-3c75e70dff3c\",\n        \"frame_id\": \"fr-d0b95f57\",\n        \"graph_origin\": \"base_compiled\",\n        \"graph_score\": 0.86,\n        \"source_id\": \"doc-28a9f6d1fd52\",\n        \"support_hash\": \"41341ac1a2ddd2a2f5f24a17421cad0c0aa7b974fbfcf941d6ba85ee63a958e0\",\n        \"support_status\": \"supported\"\n      },\n      {\n        \"claim_id\": \"cand-f9f5a4f8\",\n        \"claim_text\": \"El store RAG local usa SQLite FTS5 para recuperaci\\u00f3n sparse reproducible\",\n        \"claim_type\": \"fact\",\n        \"evidence_id\": \"\",\n        \"frame_id\": \"fr-e72b3a3a\",\n        \"graph_origin\": \"graph_retrieval\",\n        \"graph_score\": 0.515,\n        \"source_id\": \"doc-2364a8d77202\",\n        \"support_hash\": \"5166e5e62ac3504928465dfed3efaaad2177021c32faea092d4b0793e30c8aaf\",\n        \"support_status\": \"supported\"\n      }\n    ],\n    \"conflict_cards\": [],\n    \"instruction\": \"Use these paths only; do not infer beyond the graph packet.\",\n    \"objective\": \"\\u00bfPor qu\\u00e9 CI puede correr benchmarks sin Ollama mientras la demo local usa Gemma?\",\n    \"path_cards\": [\n      {\n        \"evidence_id\": \"c6f8ef33-4e9a-502f-ad61-9ead7f9dfee9\",\n        \"path_id\": \"path-00583245\",\n        \"relation\": \"depends_on\",\n        \"score\": 0.852182,\n        \"source_label\": \"El proveedor mock debe permanecer disponible para que CI pueda correr sin GPU, servidor\",\n        \"support_hash\": \"96d724f5fcf0735f13250019b38ef6cccc2d787e55a9e39ffb71118ec7f23509\",\n        \"target_label\": \"permanecer disponible para que CI pueda correr sin GPU, servidor local de modelo ni\",\n        \"target_type\": \"entity\"\n      },\n      {\n        \"evidence_id\": \"3f804c3e-3b83-5126-aa88-3c75e70dff3c\",\n        \"path_id\": \"path-2253c9a8\",\n        \"relation\": \"depends_on\",\n        \"score\": 0.833727,\n        \"source_label\": \"El proveedor mock debe permanecer disponible para que CI pueda correr sin GPU, servidor\",\n        \"support_hash\": \"c442bc9b04dfb4aa8e6741a0ca4ef67fd8341d3ccff118c983b5a5dbac055553\",\n        \"target_label\": \"Ollama debe estar disponible antes de usar el proveedor `ollama`\",\n        \"target_type\": \"claim\"\n      }\n    ],\n    \"selected_edge_count\": 2,\n    \"selected_node_count\": 5,\n    \"token_estimate\": 101\n  },\n  \"mandatory_citations\": [\n    \"3f804c3e-3b83-5126-aa88-3c75e70dff3c\",\n    \"c6f8ef33-4e9a-502f-ad61-9ead7f9dfee9\"\n  ],\n  \"objective\": \"\\u00bfPor qu\\u00e9 CI puede correr benchmarks sin Ollama mientras la demo local usa Gemma?\",\n  \"output_contract\": {\n    \"citation_format\": \"evidence_id\",\n    \"format\": \"verdict_with_evidence\",\n    \"max_tokens\": 700,\n    \"required_fields\": [\n      \"answer\",\n      \"citations\",\n      \"unsupported_claims\"\n    ]\n  },\n  \"uncertainty_notes\": []\n}\n",
+      "path_coverage": 0.272727,
+      "prompt": "Use only the compact Graph Task Packet. Answer primarily from claim_cards. Use path_cards only to connect claim_cards, resolve multi-hop questions, or surface conflicts. Every factual sentence must cite an evidence_id from mandatory_citations. Do not cite path_cards without a matching claim_card or evidence_id, and do not infer beyond this graph packet.\nReturn strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.\ncitations must be an array of evidence_id strings and may be empty.\n\nQuestion:\n\u00bfPor qu\u00e9 CI puede correr benchmarks sin Ollama mientras la demo local usa Gemma?\n\nContext:\n{\n  \"graph_task_packet\": {\n    \"activated_node_count\": 20,\n    \"claim_cards\": [\n      {\n        \"claim_text\": \"El proveedor mock debe permanecer disponible para que CI pueda correr sin GPU, servidor local de modelo ni API keys\",\n        \"evidence_id\": \"c6f8ef33-4e9a-502f-ad61-9ead7f9dfee9\",\n        \"secondary_evidence_id\": \"4d32bf93-c5d0-55cd-a9ed-410cec68b0aa\",\n        \"secondary_quote\": \"La salida real de Ollama es \\u00fatil para demos, pero no es requerida para CI determinista\"\n      },\n      {\n        \"claim_text\": \"Ollama debe estar disponible antes de usar el proveedor `ollama`\",\n        \"evidence_id\": \"3f804c3e-3b83-5126-aa88-3c75e70dff3c\",\n        \"secondary_evidence_id\": \"4d32bf93-c5d0-55cd-a9ed-410cec68b0aa\",\n        \"secondary_quote\": \"La salida real de Ollama es \\u00fatil para demos, pero no es requerida para CI determinista\"\n      },\n      {\n        \"claim_text\": \"El store RAG local usa SQLite FTS5 para recuperaci\\u00f3n sparse reproducible\"\n      },\n      {\n        \"claim_text\": \"El modelo local secundario usado para experimentos manuales es `gemma3:4b`\"\n      }\n    ],\n    \"conflict_cards\": [],\n    \"instruction\": \"Answer from claim_cards first. Use path_cards only as connectors. Do not infer beyond this packet.\",\n    \"objective\": \"\\u00bfPor qu\\u00e9 CI puede correr benchmarks sin Ollama mientras la demo local usa Gemma?\",\n    \"path_cards\": [\n      {\n        \"evidence_id\": \"3f804c3e-3b83-5126-aa88-3c75e70dff3c\",\n        \"relation\": \"depends_on\",\n        \"source_label\": \"El proveedor mock debe permanecer disponible para que CI pueda\",\n        \"support_hash\": \"c442bc9b04dfb4aa8e6741a0ca4ef67fd8341d3ccff118c983b5a5dbac055553\",\n        \"target_label\": \"Ollama debe estar disponible antes de usar el proveedor `ollama`\"\n      },\n      {\n        \"evidence_id\": \"c6f8ef33-4e9a-502f-ad61-9ead7f9dfee9\",\n        \"relation\": \"depends_on\",\n        \"source_label\": \"El proveedor mock debe permanecer disponible para que CI pueda\",\n        \"support_hash\": \"16b540407b61962aa9cf5c8abbff8d0bf3a29fc678b84b5c6a4a0fdca9823b1c\",\n        \"target_label\": \"GitHub Actions debe usar el proveedor mock para la ejecuci\\u00f3n\"\n      },\n      {\n        \"relation\": \"depends_on\",\n        \"source_label\": \"El store RAG local usa SQLite FTS5 para recuperaci\\u00f3n sparse\",\n        \"support_hash\": \"c5b1a47c8d7829fba643d3a33cc4e1c90145952e58007876f8545f46e5663436\",\n        \"target_label\": \"La tabla virtual `chunks_fts` debe poblarse desde el texto del\"\n      }\n    ],\n    \"selected_edge_count\": 3,\n    \"selected_node_count\": 6,\n    \"token_estimate\": 195\n  },\n  \"mandatory_citations\": [\n    \"3f804c3e-3b83-5126-aa88-3c75e70dff3c\",\n    \"4d32bf93-c5d0-55cd-a9ed-410cec68b0aa\",\n    \"c6f8ef33-4e9a-502f-ad61-9ead7f9dfee9\"\n  ],\n  \"objective\": \"\\u00bfPor qu\\u00e9 CI puede correr benchmarks sin Ollama mientras la demo local usa Gemma?\",\n  \"output_contract\": {\n    \"citation_format\": \"evidence_id\",\n    \"format\": \"verdict_with_evidence\",\n    \"max_tokens\": 700,\n    \"required_fields\": [\n      \"answer\",\n      \"citations\",\n      \"unsupported_claims\"\n    ]\n  },\n  \"uncertainty_notes\": []\n}\n",
       "prompt_eval_count": null,
-      "prompt_workload_score": 1.03,
+      "prompt_workload_score": 1.97,
       "provider": "mock",
-      "quality_per_1k_input_tokens": 6.171614,
-      "quality_score": 0.623333,
+      "quality_per_1k_input_tokens": 3.931626,
+      "quality_score": 0.766667,
       "query": "\u00bfPor qu\u00e9 CI puede correr benchmarks sin Ollama mientras la demo local usa Gemma?",
       "question_id": "v2-es-q05",
       "raw_provider_response": {
-        "answer": "El proveedor mock debe permanecer disponible para que CI pueda correr sin GPU, servidor local de modelo ni API keys. Ollama debe estar disponible antes de usar el proveedor `ollama`. El store RAG local usa SQLite FTS5 para recuperaci\u00f3n sparse reproducible. El proveedor mock debe permanecer disponible para que CI pueda correr sin GPU, servidor depends_on permanecer disponible para que CI pueda correr sin GPU, servidor local de modelo ni. El proveedor mock debe permanecer disponible para que CI pueda correr sin GPU, servidor depends_on Ollama debe estar disponible antes de usar el proveedor `ollama`. Citations: 3f804c3e-3b83-5126-aa88-3c75e70dff3c, c6f8ef33-4e9a-502f-ad61-9ead7f9dfee9",
+        "answer": "El proveedor mock debe permanecer disponible para que CI pueda correr sin GPU, servidor local de modelo ni API keys. Ollama debe estar disponible antes de usar el proveedor `ollama`. El store RAG local usa SQLite FTS5 para recuperaci\u00f3n sparse reproducible. Citations: 3f804c3e-3b83-5126-aa88-3c75e70dff3c, 4d32bf93-c5d0-55cd-a9ed-410cec68b0aa, c6f8ef33-4e9a-502f-ad61-9ead7f9dfee9",
         "citations": [
           "3f804c3e-3b83-5126-aa88-3c75e70dff3c",
+          "4d32bf93-c5d0-55cd-a9ed-410cec68b0aa",
           "c6f8ef33-4e9a-502f-ad61-9ead7f9dfee9"
         ],
         "mode": "graph-compiled",
@@ -527,8 +545,8 @@
         "07_mock_provider_ci.md"
       ],
       "semantic_support_similarity": 0.0,
-      "small_model_efficiency_score": 0.566428,
-      "supported_claims_per_100_input_tokens": 3.960396,
+      "small_model_efficiency_score": 0.567417,
+      "supported_claims_per_100_input_tokens": 1.025642,
       "thinking": "",
       "thinking_enabled": false,
       "thinking_enabled_rate": 0.0,
@@ -536,7 +554,7 @@
       "thinking_overhead_ratio": 0.0,
       "thinking_quality_gain": 0.0,
       "thinking_tokens_estimate": 0.0,
-      "unsupported_claim_rate": 0.2,
+      "unsupported_claim_rate": 0.333333,
       "unsupported_claims": [],
       "valid_json_rate": 1.0
     }

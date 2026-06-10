@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-06-09T20:40:56Z",
+  "generated_at": "2026-06-10T00:02:11Z",
   "model": "mock",
   "provider": "mock",
   "query": "\u00bfQu\u00e9 artefactos prueban que los n\u00fameros del benchmark vienen de paquetes GSP validados y no solo de un prompt wrapper?",
@@ -39,7 +39,7 @@
       "graph_task_packet": {},
       "hard_question_retention": 0.0,
       "input_token_count": 77,
-      "latency_ms": 0.007,
+      "latency_ms": 0.005,
       "mode": "raw",
       "model": "mock",
       "multi_hop_path_success": 0.0,
@@ -122,7 +122,7 @@
       "graph_task_packet": {},
       "hard_question_retention": 0.0,
       "input_token_count": 77,
-      "latency_ms": 0.006,
+      "latency_ms": 0.005,
       "mode": "rag",
       "model": "mock",
       "multi_hop_path_success": 0.0,
@@ -283,7 +283,7 @@
       "graph_task_packet": {},
       "hard_question_retention": 0.0,
       "input_token_count": 98,
-      "latency_ms": 0.008,
+      "latency_ms": 0.005,
       "mode": "compiled",
       "model": "mock",
       "multi_hop_path_success": 0.0,
@@ -333,14 +333,15 @@
     {
       "abstention_correctness": 1.0,
       "abstention_rate": 0.0,
-      "answer": "Semantic Compilation no es un wrapper de prompt alrededor de un modelo m\u00e1s grande. El prompt final del modelo debe indicar al proveedor que use solo el contexto suministrado y las citas. El revisor deber\u00eda poder inspeccionar base de datos, consulta, prompt, respuesta, citas y puntaje de benchmark. Semantic Compilation no es un wrapper de prompt alrededor de un modelo m\u00e1s grande depends_on un wrapper de prompt alrededor de un modelo m\u00e1s grande. Semantic Compilation no es un wrapper de prompt alrededor de un modelo m\u00e1s grande depends_on La compilaci\u00f3n can\u00f3nica debe preservar provenance para los frames aceptados. Citations: 9131a5a4-b7de-589c-9c0e-8dc42fe4f7f1, b2bdced7-d983-5356-890e-507b176d801e",
-      "answer_quality_per_input_token": 0.625,
-      "answer_relevance": 0.578947,
+      "answer": "Semantic Compilation no es un wrapper de prompt alrededor de un modelo m\u00e1s grande. El prompt final del modelo debe indicar al proveedor que use solo el contexto suministrado y las citas. El revisor deber\u00eda poder inspeccionar base de datos, consulta, prompt, respuesta, citas y puntaje de benchmark. Citations: 0c394e69-2788-5513-a1b7-5739f248669e, 9131a5a4-b7de-589c-9c0e-8dc42fe4f7f1, b2bdced7-d983-5356-890e-507b176d801e",
+      "answer_quality_per_input_token": 0.343643,
+      "answer_relevance": 0.526316,
       "category": "multi_hop",
-      "certainty_score": 0.693333,
+      "certainty_score": 0.716667,
       "citation_id_validity": 1.0,
       "citation_validity": 1.0,
       "citations": [
+        "0c394e69-2788-5513-a1b7-5739f248669e",
         "9131a5a4-b7de-589c-9c0e-8dc42fe4f7f1",
         "b2bdced7-d983-5356-890e-507b176d801e"
       ],
@@ -349,10 +350,20 @@
           "claim_id": "cand-721c6d0c",
           "claim_text": "Semantic Compilation no es un wrapper de prompt alrededor de un modelo m\u00e1s grande",
           "claim_type": "model_config",
+          "coverage_terms": [
+            "prompt",
+            "wrapper"
+          ],
           "evidence_id": "9131a5a4-b7de-589c-9c0e-8dc42fe4f7f1",
           "frame_id": "fr-0e4e1aaa",
           "graph_origin": "base_compiled",
           "graph_score": 0.86,
+          "quote": "",
+          "secondary_quote": {
+            "evidence_id": "0c394e69-2788-5513-a1b7-5739f248669e",
+            "quote": "El panel de prompt debe permitir comparar los modos raw, rag y compiled para la misma consulta",
+            "source_id": "doc-734327a4edcb"
+          },
           "source_id": "doc-85e3efc9fdb0",
           "support_hash": "7cf16656d05517098f71a81f52c14f975748a86fdbf5e660ea90dc0d2b7125ee",
           "support_status": "supported"
@@ -361,10 +372,20 @@
           "claim_id": "cand-c428badb",
           "claim_text": "El prompt final del modelo debe indicar al proveedor que use solo el contexto suministrado y las citas",
           "claim_type": "requirement",
+          "coverage_terms": [
+            "prompt",
+            "solo"
+          ],
           "evidence_id": "b2bdced7-d983-5356-890e-507b176d801e",
           "frame_id": "fr-8a55f35d",
           "graph_origin": "base_compiled",
           "graph_score": 0.86,
+          "quote": "",
+          "secondary_quote": {
+            "evidence_id": "0c394e69-2788-5513-a1b7-5739f248669e",
+            "quote": "El panel de prompt debe permitir comparar los modos raw, rag y compiled para la misma consulta",
+            "source_id": "doc-734327a4edcb"
+          },
           "source_id": "doc-db8cab7e41e4",
           "support_hash": "497c1f3832369c5ed9095cf2dbe84abec9c7f74b6e2417c3c7cafe7e61f01767",
           "support_status": "supported"
@@ -377,14 +398,15 @@
           "frame_id": "fr-5d81f0bc",
           "graph_origin": "graph_retrieval",
           "graph_score": 0.506667,
+          "quote": "",
           "source_id": "doc-4d90d78fa392",
           "support_hash": "08df08bbf19b2f9e8a1d86f02a4f4e4d4ff8eee2fcf45b5ac82adf92f7bbdd63",
           "support_status": "supported"
         }
       ],
-      "claim_support_rate": 0.6,
+      "claim_support_rate": 0.666667,
       "complexity_score": 3.0,
-      "context_compression_ratio": 0.802083,
+      "context_compression_ratio": 0.396907,
       "contradiction_cluster_count": 0,
       "contradiction_surface_rate": 0.0,
       "coverage_summary": {
@@ -395,7 +417,7 @@
         ],
         "graph_conflicts": 0,
         "graph_selected_claims": 3,
-        "graph_selected_paths": 2,
+        "graph_selected_paths": 3,
         "missing_terms": [
           "artefactos",
           "benchmark",
@@ -423,7 +445,7 @@
         ]
       },
       "difficulty": "hard",
-      "direct_answer_rate": 0.0,
+      "direct_answer_rate": 1.0,
       "eval_count": null,
       "expected_claim_coverage": 0.333333,
       "expected_claim_support_rate": 0.333333,
@@ -432,98 +454,78 @@
         "Semantic Compilation no es un prompt wrapper alrededor de un modelo mayor.",
         "Los reportes de benchmark incluyen m\u00e9tricas y prompts de model run."
       ],
-      "extra_claim_rate": 0.6,
-      "graph_edge_support_rate": 1.0,
+      "extra_claim_rate": 0.666667,
+      "graph_edge_support_rate": 0.666667,
       "graph_node_recall": 0.333333,
       "graph_task_packet": {
         "activated_node_count": 20,
         "claim_cards": [
           {
-            "claim_id": "cand-721c6d0c",
             "claim_text": "Semantic Compilation no es un wrapper de prompt alrededor de un modelo m\u00e1s grande",
-            "claim_type": "model_config",
             "evidence_id": "9131a5a4-b7de-589c-9c0e-8dc42fe4f7f1",
-            "frame_id": "fr-0e4e1aaa",
-            "graph_origin": "base_compiled",
-            "graph_score": 0.86,
-            "source_id": "doc-85e3efc9fdb0",
-            "support_hash": "7cf16656d05517098f71a81f52c14f975748a86fdbf5e660ea90dc0d2b7125ee",
-            "support_status": "supported"
+            "secondary_evidence_id": "0c394e69-2788-5513-a1b7-5739f248669e",
+            "secondary_quote": "El panel de prompt debe permitir comparar los modos raw, rag y compiled para la misma consulta"
           },
           {
-            "claim_id": "cand-c428badb",
             "claim_text": "El prompt final del modelo debe indicar al proveedor que use solo el contexto suministrado y las citas",
-            "claim_type": "requirement",
             "evidence_id": "b2bdced7-d983-5356-890e-507b176d801e",
-            "frame_id": "fr-8a55f35d",
-            "graph_origin": "base_compiled",
-            "graph_score": 0.86,
-            "source_id": "doc-db8cab7e41e4",
-            "support_hash": "497c1f3832369c5ed9095cf2dbe84abec9c7f74b6e2417c3c7cafe7e61f01767",
-            "support_status": "supported"
+            "secondary_evidence_id": "0c394e69-2788-5513-a1b7-5739f248669e",
+            "secondary_quote": "El panel de prompt debe permitir comparar los modos raw, rag y compiled para la misma consulta"
           },
           {
-            "claim_id": "cand-f9cecf49",
-            "claim_text": "El revisor deber\u00eda poder inspeccionar base de datos, consulta, prompt, respuesta, citas y puntaje de benchmark",
-            "claim_type": "requirement",
-            "evidence_id": "",
-            "frame_id": "fr-5d81f0bc",
-            "graph_origin": "graph_retrieval",
-            "graph_score": 0.506667,
-            "source_id": "doc-4d90d78fa392",
-            "support_hash": "08df08bbf19b2f9e8a1d86f02a4f4e4d4ff8eee2fcf45b5ac82adf92f7bbdd63",
-            "support_status": "supported"
+            "claim_text": "El revisor deber\u00eda poder inspeccionar base de datos, consulta, prompt, respuesta, citas y puntaje de benchmark"
           }
         ],
         "conflict_cards": [],
-        "instruction": "Use these paths only; do not infer beyond the graph packet.",
+        "instruction": "Answer from claim_cards first. Use path_cards only as connectors. Do not infer beyond this packet.",
         "objective": "\u00bfQu\u00e9 artefactos prueban que los n\u00fameros del benchmark vienen de paquetes GSP validados y no solo de un prompt wrapper?",
         "path_cards": [
           {
             "evidence_id": "9131a5a4-b7de-589c-9c0e-8dc42fe4f7f1",
-            "path_id": "path-22b25d7d",
             "relation": "depends_on",
-            "score": 0.805667,
-            "source_label": "Semantic Compilation no es un wrapper de prompt alrededor de un modelo m\u00e1s grande",
-            "support_hash": "98e68ecc5c6021b1c1a4dde500606a826df15b829d7de99cf57ccfe137c1efa5",
-            "target_label": "un wrapper de prompt alrededor de un modelo m\u00e1s grande",
-            "target_type": "entity"
+            "source_label": "Semantic Compilation no es un wrapper de prompt alrededor de",
+            "support_hash": "023262332a4fa39fd90cdcd46fd6cb9a17747b78ea17ee72d2ff67bad5404e08",
+            "target_label": "La compilaci\u00f3n can\u00f3nica debe preservar provenance para los frames aceptados"
           },
           {
             "evidence_id": "9131a5a4-b7de-589c-9c0e-8dc42fe4f7f1",
-            "path_id": "path-6a0e25f8",
             "relation": "depends_on",
-            "score": 0.766,
-            "source_label": "Semantic Compilation no es un wrapper de prompt alrededor de un modelo m\u00e1s grande",
-            "support_hash": "023262332a4fa39fd90cdcd46fd6cb9a17747b78ea17ee72d2ff67bad5404e08",
-            "target_label": "La compilaci\u00f3n can\u00f3nica debe preservar provenance para los frames aceptados",
-            "target_type": "claim"
+            "source_label": "Semantic Compilation no es un wrapper de prompt alrededor de",
+            "support_hash": "8c3ca0924159a4c0ceb8691289f52b870696a4ff36e45d977144fe157138bb69",
+            "target_label": "El contexto compilado deber\u00eda ser menor que el contexto raw"
+          },
+          {
+            "relation": "depends_on",
+            "source_label": "El revisor deber\u00eda poder inspeccionar base de datos, consulta, prompt,",
+            "support_hash": "e2f369b84cad373ad1e2098d1b576c2426963c7f12ff288c6417e132bd21f8ee",
+            "target_label": "El benchmark deber\u00eda incluir preguntas que no se responden con"
           }
         ],
-        "selected_edge_count": 2,
-        "selected_node_count": 5,
-        "token_estimate": 96
+        "selected_edge_count": 3,
+        "selected_node_count": 6,
+        "token_estimate": 194
       },
       "hard_question_retention": 0.0,
-      "input_token_count": 96,
-      "latency_ms": 0.012,
+      "input_token_count": 194,
+      "latency_ms": 0.008,
       "mode": "graph-compiled",
       "model": "mock",
       "multi_hop_path_success": 1.0,
-      "noise_filtering_gain": -0.148052,
+      "noise_filtering_gain": -1.012988,
       "parse_status": "valid_json",
-      "path_coverage": 0.166667,
-      "prompt": "Use only the compact Graph Task Packet. Follow path_cards when combining facts. Every factual sentence must cite an evidence_id from mandatory_citations. Surface conflict_cards explicitly and do not infer beyond this graph packet.\nReturn strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.\ncitations must be an array of evidence_id strings and may be empty.\n\nQuestion:\n\u00bfQu\u00e9 artefactos prueban que los n\u00fameros del benchmark vienen de paquetes GSP validados y no solo de un prompt wrapper?\n\nContext:\n{\n  \"graph_task_packet\": {\n    \"activated_node_count\": 20,\n    \"claim_cards\": [\n      {\n        \"claim_id\": \"cand-721c6d0c\",\n        \"claim_text\": \"Semantic Compilation no es un wrapper de prompt alrededor de un modelo m\\u00e1s grande\",\n        \"claim_type\": \"model_config\",\n        \"evidence_id\": \"9131a5a4-b7de-589c-9c0e-8dc42fe4f7f1\",\n        \"frame_id\": \"fr-0e4e1aaa\",\n        \"graph_origin\": \"base_compiled\",\n        \"graph_score\": 0.86,\n        \"source_id\": \"doc-85e3efc9fdb0\",\n        \"support_hash\": \"7cf16656d05517098f71a81f52c14f975748a86fdbf5e660ea90dc0d2b7125ee\",\n        \"support_status\": \"supported\"\n      },\n      {\n        \"claim_id\": \"cand-c428badb\",\n        \"claim_text\": \"El prompt final del modelo debe indicar al proveedor que use solo el contexto suministrado y las citas\",\n        \"claim_type\": \"requirement\",\n        \"evidence_id\": \"b2bdced7-d983-5356-890e-507b176d801e\",\n        \"frame_id\": \"fr-8a55f35d\",\n        \"graph_origin\": \"base_compiled\",\n        \"graph_score\": 0.86,\n        \"source_id\": \"doc-db8cab7e41e4\",\n        \"support_hash\": \"497c1f3832369c5ed9095cf2dbe84abec9c7f74b6e2417c3c7cafe7e61f01767\",\n        \"support_status\": \"supported\"\n      },\n      {\n        \"claim_id\": \"cand-f9cecf49\",\n        \"claim_text\": \"El revisor deber\\u00eda poder inspeccionar base de datos, consulta, prompt, respuesta, citas y puntaje de benchmark\",\n        \"claim_type\": \"requirement\",\n        \"evidence_id\": \"\",\n        \"frame_id\": \"fr-5d81f0bc\",\n        \"graph_origin\": \"graph_retrieval\",\n        \"graph_score\": 0.506667,\n        \"source_id\": \"doc-4d90d78fa392\",\n        \"support_hash\": \"08df08bbf19b2f9e8a1d86f02a4f4e4d4ff8eee2fcf45b5ac82adf92f7bbdd63\",\n        \"support_status\": \"supported\"\n      }\n    ],\n    \"conflict_cards\": [],\n    \"instruction\": \"Use these paths only; do not infer beyond the graph packet.\",\n    \"objective\": \"\\u00bfQu\\u00e9 artefactos prueban que los n\\u00fameros del benchmark vienen de paquetes GSP validados y no solo de un prompt wrapper?\",\n    \"path_cards\": [\n      {\n        \"evidence_id\": \"9131a5a4-b7de-589c-9c0e-8dc42fe4f7f1\",\n        \"path_id\": \"path-22b25d7d\",\n        \"relation\": \"depends_on\",\n        \"score\": 0.805667,\n        \"source_label\": \"Semantic Compilation no es un wrapper de prompt alrededor de un modelo m\\u00e1s grande\",\n        \"support_hash\": \"98e68ecc5c6021b1c1a4dde500606a826df15b829d7de99cf57ccfe137c1efa5\",\n        \"target_label\": \"un wrapper de prompt alrededor de un modelo m\\u00e1s grande\",\n        \"target_type\": \"entity\"\n      },\n      {\n        \"evidence_id\": \"9131a5a4-b7de-589c-9c0e-8dc42fe4f7f1\",\n        \"path_id\": \"path-6a0e25f8\",\n        \"relation\": \"depends_on\",\n        \"score\": 0.766,\n        \"source_label\": \"Semantic Compilation no es un wrapper de prompt alrededor de un modelo m\\u00e1s grande\",\n        \"support_hash\": \"023262332a4fa39fd90cdcd46fd6cb9a17747b78ea17ee72d2ff67bad5404e08\",\n        \"target_label\": \"La compilaci\\u00f3n can\\u00f3nica debe preservar provenance para los frames aceptados\",\n        \"target_type\": \"claim\"\n      }\n    ],\n    \"selected_edge_count\": 2,\n    \"selected_node_count\": 5,\n    \"token_estimate\": 96\n  },\n  \"mandatory_citations\": [\n    \"9131a5a4-b7de-589c-9c0e-8dc42fe4f7f1\",\n    \"b2bdced7-d983-5356-890e-507b176d801e\"\n  ],\n  \"objective\": \"\\u00bfQu\\u00e9 artefactos prueban que los n\\u00fameros del benchmark vienen de paquetes GSP validados y no solo de un prompt wrapper?\",\n  \"output_contract\": {\n    \"citation_format\": \"evidence_id\",\n    \"format\": \"verdict_with_evidence\",\n    \"max_tokens\": 700,\n    \"required_fields\": [\n      \"answer\",\n      \"citations\",\n      \"unsupported_claims\"\n    ]\n  },\n  \"uncertainty_notes\": []\n}\n",
+      "path_coverage": 0.25,
+      "prompt": "Use only the compact Graph Task Packet. Answer primarily from claim_cards. Use path_cards only to connect claim_cards, resolve multi-hop questions, or surface conflicts. Every factual sentence must cite an evidence_id from mandatory_citations. Do not cite path_cards without a matching claim_card or evidence_id, and do not infer beyond this graph packet.\nReturn strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.\ncitations must be an array of evidence_id strings and may be empty.\n\nQuestion:\n\u00bfQu\u00e9 artefactos prueban que los n\u00fameros del benchmark vienen de paquetes GSP validados y no solo de un prompt wrapper?\n\nContext:\n{\n  \"graph_task_packet\": {\n    \"activated_node_count\": 20,\n    \"claim_cards\": [\n      {\n        \"claim_text\": \"Semantic Compilation no es un wrapper de prompt alrededor de un modelo m\\u00e1s grande\",\n        \"evidence_id\": \"9131a5a4-b7de-589c-9c0e-8dc42fe4f7f1\",\n        \"secondary_evidence_id\": \"0c394e69-2788-5513-a1b7-5739f248669e\",\n        \"secondary_quote\": \"El panel de prompt debe permitir comparar los modos raw, rag y compiled para la misma consulta\"\n      },\n      {\n        \"claim_text\": \"El prompt final del modelo debe indicar al proveedor que use solo el contexto suministrado y las citas\",\n        \"evidence_id\": \"b2bdced7-d983-5356-890e-507b176d801e\",\n        \"secondary_evidence_id\": \"0c394e69-2788-5513-a1b7-5739f248669e\",\n        \"secondary_quote\": \"El panel de prompt debe permitir comparar los modos raw, rag y compiled para la misma consulta\"\n      },\n      {\n        \"claim_text\": \"El revisor deber\\u00eda poder inspeccionar base de datos, consulta, prompt, respuesta, citas y puntaje de benchmark\"\n      }\n    ],\n    \"conflict_cards\": [],\n    \"instruction\": \"Answer from claim_cards first. Use path_cards only as connectors. Do not infer beyond this packet.\",\n    \"objective\": \"\\u00bfQu\\u00e9 artefactos prueban que los n\\u00fameros del benchmark vienen de paquetes GSP validados y no solo de un prompt wrapper?\",\n    \"path_cards\": [\n      {\n        \"evidence_id\": \"9131a5a4-b7de-589c-9c0e-8dc42fe4f7f1\",\n        \"relation\": \"depends_on\",\n        \"source_label\": \"Semantic Compilation no es un wrapper de prompt alrededor de\",\n        \"support_hash\": \"023262332a4fa39fd90cdcd46fd6cb9a17747b78ea17ee72d2ff67bad5404e08\",\n        \"target_label\": \"La compilaci\\u00f3n can\\u00f3nica debe preservar provenance para los frames aceptados\"\n      },\n      {\n        \"evidence_id\": \"9131a5a4-b7de-589c-9c0e-8dc42fe4f7f1\",\n        \"relation\": \"depends_on\",\n        \"source_label\": \"Semantic Compilation no es un wrapper de prompt alrededor de\",\n        \"support_hash\": \"8c3ca0924159a4c0ceb8691289f52b870696a4ff36e45d977144fe157138bb69\",\n        \"target_label\": \"El contexto compilado deber\\u00eda ser menor que el contexto raw\"\n      },\n      {\n        \"relation\": \"depends_on\",\n        \"source_label\": \"El revisor deber\\u00eda poder inspeccionar base de datos, consulta, prompt,\",\n        \"support_hash\": \"e2f369b84cad373ad1e2098d1b576c2426963c7f12ff288c6417e132bd21f8ee\",\n        \"target_label\": \"El benchmark deber\\u00eda incluir preguntas que no se responden con\"\n      }\n    ],\n    \"selected_edge_count\": 3,\n    \"selected_node_count\": 6,\n    \"token_estimate\": 194\n  },\n  \"mandatory_citations\": [\n    \"0c394e69-2788-5513-a1b7-5739f248669e\",\n    \"9131a5a4-b7de-589c-9c0e-8dc42fe4f7f1\",\n    \"b2bdced7-d983-5356-890e-507b176d801e\"\n  ],\n  \"objective\": \"\\u00bfQu\\u00e9 artefactos prueban que los n\\u00fameros del benchmark vienen de paquetes GSP validados y no solo de un prompt wrapper?\",\n  \"output_contract\": {\n    \"citation_format\": \"evidence_id\",\n    \"format\": \"verdict_with_evidence\",\n    \"max_tokens\": 700,\n    \"required_fields\": [\n      \"answer\",\n      \"citations\",\n      \"unsupported_claims\"\n    ]\n  },\n  \"uncertainty_notes\": []\n}\n",
       "prompt_eval_count": null,
-      "prompt_workload_score": 0.98,
+      "prompt_workload_score": 1.96,
       "provider": "mock",
-      "quality_per_1k_input_tokens": 5.868052,
-      "quality_score": 0.563333,
+      "quality_per_1k_input_tokens": 3.522335,
+      "quality_score": 0.683333,
       "query": "\u00bfQu\u00e9 artefactos prueban que los n\u00fameros del benchmark vienen de paquetes GSP validados y no solo de un prompt wrapper?",
       "question_id": "v2-es-q08",
       "raw_provider_response": {
-        "answer": "Semantic Compilation no es un wrapper de prompt alrededor de un modelo m\u00e1s grande. El prompt final del modelo debe indicar al proveedor que use solo el contexto suministrado y las citas. El revisor deber\u00eda poder inspeccionar base de datos, consulta, prompt, respuesta, citas y puntaje de benchmark. Semantic Compilation no es un wrapper de prompt alrededor de un modelo m\u00e1s grande depends_on un wrapper de prompt alrededor de un modelo m\u00e1s grande. Semantic Compilation no es un wrapper de prompt alrededor de un modelo m\u00e1s grande depends_on La compilaci\u00f3n can\u00f3nica debe preservar provenance para los frames aceptados. Citations: 9131a5a4-b7de-589c-9c0e-8dc42fe4f7f1, b2bdced7-d983-5356-890e-507b176d801e",
+        "answer": "Semantic Compilation no es un wrapper de prompt alrededor de un modelo m\u00e1s grande. El prompt final del modelo debe indicar al proveedor que use solo el contexto suministrado y las citas. El revisor deber\u00eda poder inspeccionar base de datos, consulta, prompt, respuesta, citas y puntaje de benchmark. Citations: 0c394e69-2788-5513-a1b7-5739f248669e, 9131a5a4-b7de-589c-9c0e-8dc42fe4f7f1, b2bdced7-d983-5356-890e-507b176d801e",
         "citations": [
+          "0c394e69-2788-5513-a1b7-5739f248669e",
           "9131a5a4-b7de-589c-9c0e-8dc42fe4f7f1",
           "b2bdced7-d983-5356-890e-507b176d801e"
         ],
@@ -539,8 +541,8 @@
         "17_ubicacion_reportes.md"
       ],
       "semantic_support_similarity": 0.0,
-      "small_model_efficiency_score": 0.485604,
-      "supported_claims_per_100_input_tokens": 3.125,
+      "small_model_efficiency_score": 0.570846,
+      "supported_claims_per_100_input_tokens": 1.030928,
       "thinking": "",
       "thinking_enabled": false,
       "thinking_enabled_rate": 0.0,
@@ -548,7 +550,7 @@
       "thinking_overhead_ratio": 0.0,
       "thinking_quality_gain": 0.0,
       "thinking_tokens_estimate": 0.0,
-      "unsupported_claim_rate": 0.4,
+      "unsupported_claim_rate": 0.333333,
       "unsupported_claims": [],
       "valid_json_rate": 1.0
     }

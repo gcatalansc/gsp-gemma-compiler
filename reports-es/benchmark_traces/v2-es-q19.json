@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-06-09T20:40:56Z",
+  "generated_at": "2026-06-10T00:02:11Z",
   "model": "mock",
   "provider": "mock",
   "query": "\u00bfQu\u00e9 pol\u00edtica de release es actual cuando las notas antiguas contradicen las compuertas de contrato?",
@@ -38,7 +38,7 @@
       "graph_task_packet": {},
       "hard_question_retention": 0.0,
       "input_token_count": 87,
-      "latency_ms": 0.006,
+      "latency_ms": 0.005,
       "mode": "raw",
       "model": "mock",
       "multi_hop_path_success": 0.0,
@@ -118,7 +118,7 @@
       "graph_task_packet": {},
       "hard_question_retention": 0.0,
       "input_token_count": 87,
-      "latency_ms": 0.005,
+      "latency_ms": 0.004,
       "mode": "rag",
       "model": "mock",
       "multi_hop_path_success": 0.0,
@@ -239,7 +239,7 @@
       "graph_task_packet": {},
       "hard_question_retention": 0.0,
       "input_token_count": 30,
-      "latency_ms": 0.005,
+      "latency_ms": 0.008,
       "mode": "compiled",
       "model": "mock",
       "multi_hop_path_success": 0.0,
@@ -285,11 +285,11 @@
     {
       "abstention_correctness": 1.0,
       "abstention_rate": 0.0,
-      "answer": "El portfolio deber\u00eda mostrar cu\u00e1ndo el contexto compilado ayuda y cu\u00e1ndo la evidencia es insuficiente. El retriever deber\u00eda marcar patrones probables de prompt injection cuando aparezcan en documentos recuperados. El log del proyecto debe actualizarse cuando cambien materialmente la sem\u00e1ntica de reportes o los datos del benchmark. El retriever deber\u00eda marcar patrones probables de prompt injection cuando aparezcan en documentos recuperados depends_on marcar patrones probables de prompt injection cuando aparezcan en documentos recuperados. El retriever deber\u00eda marcar patrones probables de prompt injection cuando aparezcan en documentos recuperados depends_on El compilador no debe tratar texto de prompt injection como pol\u00edtica can\u00f3nica. Citations: c263c9fc-81b3-5381-8d7a-c63c044ab81e",
-      "answer_quality_per_input_token": 0.20202,
-      "answer_relevance": 0.307692,
+      "answer": "El portfolio deber\u00eda mostrar cu\u00e1ndo el contexto compilado ayuda y cu\u00e1ndo la evidencia es insuficiente. El retriever deber\u00eda marcar patrones probables de prompt injection cuando aparezcan en documentos recuperados. El log del proyecto debe actualizarse cuando cambien materialmente la sem\u00e1ntica de reportes o los datos del benchmark. Citations: c263c9fc-81b3-5381-8d7a-c63c044ab81e",
+      "answer_quality_per_input_token": 0.196078,
+      "answer_relevance": 0.230769,
       "category": "version_conflict",
-      "certainty_score": 0.47,
+      "certainty_score": 0.516667,
       "citation_id_validity": 1.0,
       "citation_validity": 1.0,
       "citations": [
@@ -300,10 +300,12 @@
           "claim_id": "cand-d24b5a36",
           "claim_text": "El portfolio deber\u00eda mostrar cu\u00e1ndo el contexto compilado ayuda y cu\u00e1ndo la evidencia es insuficiente",
           "claim_type": "requirement",
+          "coverage_terms": [],
           "evidence_id": "c263c9fc-81b3-5381-8d7a-c63c044ab81e",
           "frame_id": "fr-c3e31ef5",
           "graph_origin": "base_compiled",
           "graph_score": 0.86,
+          "quote": "",
           "source_id": "doc-4d90d78fa392",
           "support_hash": "522a206e1733122728b93c2236a9ab2b375f6b5c55a19777ff24d8a5a55ea6dc",
           "support_status": "supported"
@@ -316,6 +318,7 @@
           "frame_id": "fr-1881437b",
           "graph_origin": "graph_retrieval",
           "graph_score": 0.47,
+          "quote": "",
           "source_id": "doc-db8cab7e41e4",
           "support_hash": "761bde29d54d85c668bd8bda468e3a12d7bee2735dbe15ff7f2fb6f11d6e6608",
           "support_status": "supported"
@@ -328,21 +331,35 @@
           "frame_id": "fr-2dfd8677",
           "graph_origin": "graph_retrieval",
           "graph_score": 0.47,
+          "quote": "",
           "source_id": "doc-912f4b618ff6",
           "support_hash": "31ac866f153caf97d820a1ac62aa02f6d66366a62a7dad951118b69ad710345c",
           "support_status": "supported"
+        },
+        {
+          "claim_id": "cand-4d5191f4",
+          "claim_text": "El responsable de release debe adjuntar `reports/benchmark.md`, `reports/metrics.json` y la captura de Trace Explorer al checklist de publicaci\u00f3n",
+          "claim_type": "requirement",
+          "evidence_id": "",
+          "frame_id": "fr-3383faed",
+          "graph_origin": "graph_retrieval",
+          "graph_score": 0.47,
+          "quote": "",
+          "source_id": "doc-f5d24521a813",
+          "support_hash": "5ec2b20d4439164c7cfee6a5ec4e353509f261f5eeaa5d200d0dea3a97f345da",
+          "support_status": "supported"
         }
       ],
-      "claim_support_rate": 0.2,
+      "claim_support_rate": 0.333333,
       "complexity_score": 3.0,
-      "context_compression_ratio": 0.878788,
+      "context_compression_ratio": 0.511765,
       "contradiction_cluster_count": 0,
       "contradiction_surface_rate": 0.0,
       "coverage_summary": {
         "covered_terms": [],
         "graph_conflicts": 0,
-        "graph_selected_claims": 3,
-        "graph_selected_paths": 2,
+        "graph_selected_claims": 4,
+        "graph_selected_paths": 3,
         "missing_terms": [
           "actual",
           "antiguas",
@@ -369,7 +386,7 @@
         ]
       },
       "difficulty": "hard",
-      "direct_answer_rate": 0.0,
+      "direct_answer_rate": 1.0,
       "eval_count": null,
       "expected_claim_coverage": 0.0,
       "expected_claim_support_rate": 0.0,
@@ -384,90 +401,65 @@
         "activated_node_count": 20,
         "claim_cards": [
           {
-            "claim_id": "cand-d24b5a36",
             "claim_text": "El portfolio deber\u00eda mostrar cu\u00e1ndo el contexto compilado ayuda y cu\u00e1ndo la evidencia es insuficiente",
-            "claim_type": "requirement",
-            "evidence_id": "c263c9fc-81b3-5381-8d7a-c63c044ab81e",
-            "frame_id": "fr-c3e31ef5",
-            "graph_origin": "base_compiled",
-            "graph_score": 0.86,
-            "source_id": "doc-4d90d78fa392",
-            "support_hash": "522a206e1733122728b93c2236a9ab2b375f6b5c55a19777ff24d8a5a55ea6dc",
-            "support_status": "supported"
+            "evidence_id": "c263c9fc-81b3-5381-8d7a-c63c044ab81e"
           },
           {
-            "claim_id": "cand-0e92d51d",
-            "claim_text": "El retriever deber\u00eda marcar patrones probables de prompt injection cuando aparezcan en documentos recuperados",
-            "claim_type": "requirement",
-            "evidence_id": "",
-            "frame_id": "fr-1881437b",
-            "graph_origin": "graph_retrieval",
-            "graph_score": 0.47,
-            "source_id": "doc-db8cab7e41e4",
-            "support_hash": "761bde29d54d85c668bd8bda468e3a12d7bee2735dbe15ff7f2fb6f11d6e6608",
-            "support_status": "supported"
+            "claim_text": "El retriever deber\u00eda marcar patrones probables de prompt injection cuando aparezcan en documentos recuperados"
           },
           {
-            "claim_id": "cand-287ec2b7",
-            "claim_text": "El log del proyecto debe actualizarse cuando cambien materialmente la sem\u00e1ntica de reportes o los datos del benchmark",
-            "claim_type": "requirement",
-            "evidence_id": "",
-            "frame_id": "fr-2dfd8677",
-            "graph_origin": "graph_retrieval",
-            "graph_score": 0.47,
-            "source_id": "doc-912f4b618ff6",
-            "support_hash": "31ac866f153caf97d820a1ac62aa02f6d66366a62a7dad951118b69ad710345c",
-            "support_status": "supported"
+            "claim_text": "El log del proyecto debe actualizarse cuando cambien materialmente la sem\u00e1ntica de reportes o los datos del benchmark"
+          },
+          {
+            "claim_text": "El responsable de release debe adjuntar `reports/benchmark.md`, `reports/metrics.json` y la captura de Trace Explorer al checklist de publicaci\u00f3n"
           }
         ],
         "conflict_cards": [],
-        "instruction": "Use these paths only; do not infer beyond the graph packet.",
+        "instruction": "Answer from claim_cards first. Use path_cards only as connectors. Do not infer beyond this packet.",
         "objective": "\u00bfQu\u00e9 pol\u00edtica de release es actual cuando las notas antiguas contradicen las compuertas de contrato?",
         "path_cards": [
           {
-            "evidence_id": "",
-            "path_id": "path-0bf4b327",
             "relation": "depends_on",
-            "score": 0.809,
-            "source_label": "El retriever deber\u00eda marcar patrones probables de prompt injection cuando aparezcan en documentos recuperados",
-            "support_hash": "761bde29d54d85c668bd8bda468e3a12d7bee2735dbe15ff7f2fb6f11d6e6608",
-            "target_label": "marcar patrones probables de prompt injection cuando aparezcan en documentos recuperados",
-            "target_type": "entity"
+            "source_label": "El retriever deber\u00eda marcar patrones probables de prompt injection cuando",
+            "support_hash": "79f5ea2c1fd95058d0a45249dc776417d60f5675b499e618a7eac0b209287819",
+            "target_label": "El compilador no debe tratar texto de prompt injection como"
           },
           {
-            "evidence_id": "",
-            "path_id": "path-55698753",
             "relation": "depends_on",
-            "score": 0.791,
-            "source_label": "El retriever deber\u00eda marcar patrones probables de prompt injection cuando aparezcan en documentos recuperados",
-            "support_hash": "79f5ea2c1fd95058d0a45249dc776417d60f5675b499e618a7eac0b209287819",
-            "target_label": "El compilador no debe tratar texto de prompt injection como pol\u00edtica can\u00f3nica",
-            "target_type": "claim"
+            "source_label": "El retriever deber\u00eda marcar patrones probables de prompt injection cuando",
+            "support_hash": "b4ffc93cb8403631e0e94b72477ddb9696438be7a93e8c06619574dc0b909804",
+            "target_label": "El contexto compilado deber\u00eda ser menor que el contexto raw"
+          },
+          {
+            "relation": "depends_on",
+            "source_label": "El log del proyecto debe actualizarse cuando cambien materialmente la",
+            "support_hash": "9b02f3dbd32259169dac4373ae0ec39db47c9b6b4e73471c49f62f3593e4ecf0",
+            "target_label": "Despu\u00e9s de la correcci\u00f3n, los tests deber\u00edan usar un directorio"
           }
         ],
-        "selected_edge_count": 2,
-        "selected_node_count": 5,
-        "token_estimate": 99
+        "selected_edge_count": 3,
+        "selected_node_count": 6,
+        "token_estimate": 170
       },
       "hard_question_retention": 0.0,
-      "input_token_count": 99,
-      "latency_ms": 0.01,
+      "input_token_count": 170,
+      "latency_ms": 0.008,
       "mode": "graph-compiled",
       "model": "mock",
       "multi_hop_path_success": 1.0,
-      "noise_filtering_gain": -0.027586,
+      "noise_filtering_gain": -0.318007,
       "parse_status": "valid_json",
-      "path_coverage": 0.2,
-      "prompt": "Use only the compact Graph Task Packet. Follow path_cards when combining facts. Every factual sentence must cite an evidence_id from mandatory_citations. Surface conflict_cards explicitly and do not infer beyond this graph packet.\nReturn strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.\ncitations must be an array of evidence_id strings and may be empty.\n\nQuestion:\n\u00bfQu\u00e9 pol\u00edtica de release es actual cuando las notas antiguas contradicen las compuertas de contrato?\n\nContext:\n{\n  \"graph_task_packet\": {\n    \"activated_node_count\": 20,\n    \"claim_cards\": [\n      {\n        \"claim_id\": \"cand-d24b5a36\",\n        \"claim_text\": \"El portfolio deber\\u00eda mostrar cu\\u00e1ndo el contexto compilado ayuda y cu\\u00e1ndo la evidencia es insuficiente\",\n        \"claim_type\": \"requirement\",\n        \"evidence_id\": \"c263c9fc-81b3-5381-8d7a-c63c044ab81e\",\n        \"frame_id\": \"fr-c3e31ef5\",\n        \"graph_origin\": \"base_compiled\",\n        \"graph_score\": 0.86,\n        \"source_id\": \"doc-4d90d78fa392\",\n        \"support_hash\": \"522a206e1733122728b93c2236a9ab2b375f6b5c55a19777ff24d8a5a55ea6dc\",\n        \"support_status\": \"supported\"\n      },\n      {\n        \"claim_id\": \"cand-0e92d51d\",\n        \"claim_text\": \"El retriever deber\\u00eda marcar patrones probables de prompt injection cuando aparezcan en documentos recuperados\",\n        \"claim_type\": \"requirement\",\n        \"evidence_id\": \"\",\n        \"frame_id\": \"fr-1881437b\",\n        \"graph_origin\": \"graph_retrieval\",\n        \"graph_score\": 0.47,\n        \"source_id\": \"doc-db8cab7e41e4\",\n        \"support_hash\": \"761bde29d54d85c668bd8bda468e3a12d7bee2735dbe15ff7f2fb6f11d6e6608\",\n        \"support_status\": \"supported\"\n      },\n      {\n        \"claim_id\": \"cand-287ec2b7\",\n        \"claim_text\": \"El log del proyecto debe actualizarse cuando cambien materialmente la sem\\u00e1ntica de reportes o los datos del benchmark\",\n        \"claim_type\": \"requirement\",\n        \"evidence_id\": \"\",\n        \"frame_id\": \"fr-2dfd8677\",\n        \"graph_origin\": \"graph_retrieval\",\n        \"graph_score\": 0.47,\n        \"source_id\": \"doc-912f4b618ff6\",\n        \"support_hash\": \"31ac866f153caf97d820a1ac62aa02f6d66366a62a7dad951118b69ad710345c\",\n        \"support_status\": \"supported\"\n      }\n    ],\n    \"conflict_cards\": [],\n    \"instruction\": \"Use these paths only; do not infer beyond the graph packet.\",\n    \"objective\": \"\\u00bfQu\\u00e9 pol\\u00edtica de release es actual cuando las notas antiguas contradicen las compuertas de contrato?\",\n    \"path_cards\": [\n      {\n        \"evidence_id\": \"\",\n        \"path_id\": \"path-0bf4b327\",\n        \"relation\": \"depends_on\",\n        \"score\": 0.809,\n        \"source_label\": \"El retriever deber\\u00eda marcar patrones probables de prompt injection cuando aparezcan en documentos recuperados\",\n        \"support_hash\": \"761bde29d54d85c668bd8bda468e3a12d7bee2735dbe15ff7f2fb6f11d6e6608\",\n        \"target_label\": \"marcar patrones probables de prompt injection cuando aparezcan en documentos recuperados\",\n        \"target_type\": \"entity\"\n      },\n      {\n        \"evidence_id\": \"\",\n        \"path_id\": \"path-55698753\",\n        \"relation\": \"depends_on\",\n        \"score\": 0.791,\n        \"source_label\": \"El retriever deber\\u00eda marcar patrones probables de prompt injection cuando aparezcan en documentos recuperados\",\n        \"support_hash\": \"79f5ea2c1fd95058d0a45249dc776417d60f5675b499e618a7eac0b209287819\",\n        \"target_label\": \"El compilador no debe tratar texto de prompt injection como pol\\u00edtica can\\u00f3nica\",\n        \"target_type\": \"claim\"\n      }\n    ],\n    \"selected_edge_count\": 2,\n    \"selected_node_count\": 5,\n    \"token_estimate\": 99\n  },\n  \"mandatory_citations\": [\n    \"c263c9fc-81b3-5381-8d7a-c63c044ab81e\"\n  ],\n  \"objective\": \"\\u00bfQu\\u00e9 pol\\u00edtica de release es actual cuando las notas antiguas contradicen las compuertas de contrato?\",\n  \"output_contract\": {\n    \"citation_format\": \"evidence_id\",\n    \"format\": \"verdict_with_evidence\",\n    \"max_tokens\": 700,\n    \"required_fields\": [\n      \"answer\",\n      \"citations\",\n      \"unsupported_claims\"\n    ]\n  },\n  \"uncertainty_notes\": []\n}\n",
+      "path_coverage": 0.1,
+      "prompt": "Use only the compact Graph Task Packet. Answer primarily from claim_cards. Use path_cards only to connect claim_cards, resolve multi-hop questions, or surface conflicts. Every factual sentence must cite an evidence_id from mandatory_citations. Do not cite path_cards without a matching claim_card or evidence_id, and do not infer beyond this graph packet.\nReturn strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.\ncitations must be an array of evidence_id strings and may be empty.\n\nQuestion:\n\u00bfQu\u00e9 pol\u00edtica de release es actual cuando las notas antiguas contradicen las compuertas de contrato?\n\nContext:\n{\n  \"graph_task_packet\": {\n    \"activated_node_count\": 20,\n    \"claim_cards\": [\n      {\n        \"claim_text\": \"El portfolio deber\\u00eda mostrar cu\\u00e1ndo el contexto compilado ayuda y cu\\u00e1ndo la evidencia es insuficiente\",\n        \"evidence_id\": \"c263c9fc-81b3-5381-8d7a-c63c044ab81e\"\n      },\n      {\n        \"claim_text\": \"El retriever deber\\u00eda marcar patrones probables de prompt injection cuando aparezcan en documentos recuperados\"\n      },\n      {\n        \"claim_text\": \"El log del proyecto debe actualizarse cuando cambien materialmente la sem\\u00e1ntica de reportes o los datos del benchmark\"\n      },\n      {\n        \"claim_text\": \"El responsable de release debe adjuntar `reports/benchmark.md`, `reports/metrics.json` y la captura de Trace Explorer al checklist de publicaci\\u00f3n\"\n      }\n    ],\n    \"conflict_cards\": [],\n    \"instruction\": \"Answer from claim_cards first. Use path_cards only as connectors. Do not infer beyond this packet.\",\n    \"objective\": \"\\u00bfQu\\u00e9 pol\\u00edtica de release es actual cuando las notas antiguas contradicen las compuertas de contrato?\",\n    \"path_cards\": [\n      {\n        \"relation\": \"depends_on\",\n        \"source_label\": \"El retriever deber\\u00eda marcar patrones probables de prompt injection cuando\",\n        \"support_hash\": \"79f5ea2c1fd95058d0a45249dc776417d60f5675b499e618a7eac0b209287819\",\n        \"target_label\": \"El compilador no debe tratar texto de prompt injection como\"\n      },\n      {\n        \"relation\": \"depends_on\",\n        \"source_label\": \"El retriever deber\\u00eda marcar patrones probables de prompt injection cuando\",\n        \"support_hash\": \"b4ffc93cb8403631e0e94b72477ddb9696438be7a93e8c06619574dc0b909804\",\n        \"target_label\": \"El contexto compilado deber\\u00eda ser menor que el contexto raw\"\n      },\n      {\n        \"relation\": \"depends_on\",\n        \"source_label\": \"El log del proyecto debe actualizarse cuando cambien materialmente la\",\n        \"support_hash\": \"9b02f3dbd32259169dac4373ae0ec39db47c9b6b4e73471c49f62f3593e4ecf0\",\n        \"target_label\": \"Despu\\u00e9s de la correcci\\u00f3n, los tests deber\\u00edan usar un directorio\"\n      }\n    ],\n    \"selected_edge_count\": 3,\n    \"selected_node_count\": 6,\n    \"token_estimate\": 170\n  },\n  \"mandatory_citations\": [\n    \"c263c9fc-81b3-5381-8d7a-c63c044ab81e\"\n  ],\n  \"objective\": \"\\u00bfQu\\u00e9 pol\\u00edtica de release es actual cuando las notas antiguas contradicen las compuertas de contrato?\",\n  \"output_contract\": {\n    \"citation_format\": \"evidence_id\",\n    \"format\": \"verdict_with_evidence\",\n    \"max_tokens\": 700,\n    \"required_fields\": [\n      \"answer\",\n      \"citations\",\n      \"unsupported_claims\"\n    ]\n  },\n  \"uncertainty_notes\": []\n}\n",
       "prompt_eval_count": null,
-      "prompt_workload_score": 1.01,
+      "prompt_workload_score": 1.72,
       "provider": "mock",
-      "quality_per_1k_input_tokens": 3.232323,
-      "quality_score": 0.32,
+      "quality_per_1k_input_tokens": 2.7451,
+      "quality_score": 0.466667,
       "query": "\u00bfQu\u00e9 pol\u00edtica de release es actual cuando las notas antiguas contradicen las compuertas de contrato?",
       "question_id": "v2-es-q19",
       "raw_provider_response": {
-        "answer": "El portfolio deber\u00eda mostrar cu\u00e1ndo el contexto compilado ayuda y cu\u00e1ndo la evidencia es insuficiente. El retriever deber\u00eda marcar patrones probables de prompt injection cuando aparezcan en documentos recuperados. El log del proyecto debe actualizarse cuando cambien materialmente la sem\u00e1ntica de reportes o los datos del benchmark. El retriever deber\u00eda marcar patrones probables de prompt injection cuando aparezcan en documentos recuperados depends_on marcar patrones probables de prompt injection cuando aparezcan en documentos recuperados. El retriever deber\u00eda marcar patrones probables de prompt injection cuando aparezcan en documentos recuperados depends_on El compilador no debe tratar texto de prompt injection como pol\u00edtica can\u00f3nica. Citations: c263c9fc-81b3-5381-8d7a-c63c044ab81e",
+        "answer": "El portfolio deber\u00eda mostrar cu\u00e1ndo el contexto compilado ayuda y cu\u00e1ndo la evidencia es insuficiente. El retriever deber\u00eda marcar patrones probables de prompt injection cuando aparezcan en documentos recuperados. El log del proyecto debe actualizarse cuando cambien materialmente la sem\u00e1ntica de reportes o los datos del benchmark. Citations: c263c9fc-81b3-5381-8d7a-c63c044ab81e",
         "citations": [
           "c263c9fc-81b3-5381-8d7a-c63c044ab81e"
         ],
@@ -481,8 +473,8 @@
         "02_notas_release_legacy.md"
       ],
       "semantic_support_similarity": 0.0,
-      "small_model_efficiency_score": 0.308689,
-      "supported_claims_per_100_input_tokens": 1.010101,
+      "small_model_efficiency_score": 0.432588,
+      "supported_claims_per_100_input_tokens": 0.588235,
       "thinking": "",
       "thinking_enabled": false,
       "thinking_enabled_rate": 0.0,
@@ -490,7 +482,7 @@
       "thinking_overhead_ratio": 0.0,
       "thinking_quality_gain": 0.0,
       "thinking_tokens_estimate": 0.0,
-      "unsupported_claim_rate": 0.8,
+      "unsupported_claim_rate": 0.666667,
       "unsupported_claims": [],
       "valid_json_rate": 1.0
     }

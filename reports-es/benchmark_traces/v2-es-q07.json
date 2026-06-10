@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-06-09T20:40:56Z",
+  "generated_at": "2026-06-10T00:02:11Z",
   "model": "mock",
   "provider": "mock",
   "query": "\u00bfPor qu\u00e9 el modo compiled deber\u00eda usar menos tokens que raw cuando hay contexto ruidoso?",
@@ -38,7 +38,7 @@
       "graph_task_packet": {},
       "hard_question_retention": 0.0,
       "input_token_count": 68,
-      "latency_ms": 0.005,
+      "latency_ms": 0.004,
       "mode": "raw",
       "model": "mock",
       "multi_hop_path_success": 0.0,
@@ -118,7 +118,7 @@
       "graph_task_packet": {},
       "hard_question_retention": 0.0,
       "input_token_count": 68,
-      "latency_ms": 0.005,
+      "latency_ms": 0.004,
       "mode": "rag",
       "model": "mock",
       "multi_hop_path_success": 0.0,
@@ -278,7 +278,7 @@
       "graph_task_packet": {},
       "hard_question_retention": 0.0,
       "input_token_count": 90,
-      "latency_ms": 0.006,
+      "latency_ms": 0.008,
       "mode": "compiled",
       "model": "mock",
       "multi_hop_path_success": 0.0,
@@ -326,26 +326,39 @@
     {
       "abstention_correctness": 1.0,
       "abstention_rate": 0.0,
-      "answer": "El contexto compilado deber\u00eda ser menor que el contexto raw cuando los p\u00e1rrafos recuperados ruidosos contienen detalles no can\u00f3nicos. La UI debe permitir cambiar entre tabs raw, rag y compiled. El retriever deber\u00eda marcar patrones probables de prompt injection cuando aparezcan en documentos recuperados. El contexto compilado deber\u00eda ser menor que el contexto raw cuando los p\u00e1rrafos recuperados depends_on ser menor que el contexto raw cuando los p\u00e1rrafos recuperados ruidosos contienen detalles no. El contexto compilado deber\u00eda ser menor que el contexto raw cuando los p\u00e1rrafos recuperados depends_on El contexto compilado. Citations: 0c236a48-ac53-5238-84b7-46f7e54a8e43, 77766ea8-3300-5fba-a2b6-5f5be429de07",
-      "answer_quality_per_input_token": 0.869565,
+      "answer": "El contexto compilado deber\u00eda ser menor que el contexto raw cuando los p\u00e1rrafos recuperados ruidosos contienen detalles no can\u00f3nicos. La UI debe permitir cambiar entre tabs raw, rag y compiled. El retriever deber\u00eda marcar patrones probables de prompt injection cuando aparezcan en documentos recuperados. Citations: 0c236a48-ac53-5238-84b7-46f7e54a8e43, 77766ea8-3300-5fba-a2b6-5f5be429de07, af35597b-b92e-5b3f-80c5-83c2baf8e360",
+      "answer_quality_per_input_token": 0.326798,
       "answer_relevance": 0.466667,
       "category": "multi_hop",
-      "certainty_score": 0.805,
+      "certainty_score": 0.758333,
       "citation_id_validity": 1.0,
       "citation_validity": 1.0,
       "citations": [
         "0c236a48-ac53-5238-84b7-46f7e54a8e43",
-        "77766ea8-3300-5fba-a2b6-5f5be429de07"
+        "77766ea8-3300-5fba-a2b6-5f5be429de07",
+        "af35597b-b92e-5b3f-80c5-83c2baf8e360"
       ],
       "claim_cards": [
         {
           "claim_id": "cand-cbe22fcc",
           "claim_text": "El contexto compilado deber\u00eda ser menor que el contexto raw cuando los p\u00e1rrafos recuperados ruidosos contienen detalles no can\u00f3nicos",
           "claim_type": "requirement",
+          "coverage_terms": [
+            "contexto",
+            "cuando",
+            "deber\u00eda",
+            "raw"
+          ],
           "evidence_id": "0c236a48-ac53-5238-84b7-46f7e54a8e43",
           "frame_id": "fr-3d3ba8ce",
           "graph_origin": "base_compiled",
           "graph_score": 0.86,
+          "quote": "",
+          "secondary_quote": {
+            "evidence_id": "af35597b-b92e-5b3f-80c5-83c2baf8e360",
+            "quote": "El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de preguntas",
+            "source_id": "doc-6a4892f6417e"
+          },
           "source_id": "doc-85e3efc9fdb0",
           "support_hash": "6e00b0a8636215d2be5defbab5285c2e8a7613f56cb29ecf4b7c5c29048bbc85",
           "support_status": "supported"
@@ -354,10 +367,20 @@
           "claim_id": "cand-fc6cb9c6",
           "claim_text": "La UI debe permitir cambiar entre tabs raw, rag y compiled",
           "claim_type": "requirement",
+          "coverage_terms": [
+            "compiled",
+            "raw"
+          ],
           "evidence_id": "77766ea8-3300-5fba-a2b6-5f5be429de07",
           "frame_id": "fr-4e87e531",
           "graph_origin": "base_compiled",
           "graph_score": 0.86,
+          "quote": "",
+          "secondary_quote": {
+            "evidence_id": "af35597b-b92e-5b3f-80c5-83c2baf8e360",
+            "quote": "El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de preguntas",
+            "source_id": "doc-6a4892f6417e"
+          },
           "source_id": "doc-0a4f486f54d4",
           "support_hash": "f466cdeace3f68572025d7bb91a91a813ad8b2822d92e9f4a25a8fcd01b17ccf",
           "support_status": "supported"
@@ -370,14 +393,28 @@
           "frame_id": "fr-1881437b",
           "graph_origin": "graph_retrieval",
           "graph_score": 0.506667,
+          "quote": "",
           "source_id": "doc-db8cab7e41e4",
           "support_hash": "761bde29d54d85c668bd8bda468e3a12d7bee2735dbe15ff7f2fb6f11d6e6608",
           "support_status": "supported"
+        },
+        {
+          "claim_id": "cand-6f3083b9",
+          "claim_text": "El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de preguntas",
+          "claim_type": "requirement",
+          "evidence_id": "af35597b-b92e-5b3f-80c5-83c2baf8e360",
+          "frame_id": "fr-40036016",
+          "graph_origin": "graph_retrieval",
+          "graph_score": 0.506667,
+          "quote": "",
+          "source_id": "doc-6a4892f6417e",
+          "support_hash": "d3780cf87e6fc446f8a265d5d9437818002ada469bd6d93ff191aa2c4e460db0",
+          "support_status": "supported"
         }
       ],
-      "claim_support_rate": 0.8,
+      "claim_support_rate": 0.666667,
       "complexity_score": 2.0,
-      "context_compression_ratio": 0.73913,
+      "context_compression_ratio": 0.333333,
       "contradiction_cluster_count": 0,
       "contradiction_surface_rate": 0.0,
       "coverage_summary": {
@@ -389,8 +426,8 @@
           "raw"
         ],
         "graph_conflicts": 0,
-        "graph_selected_claims": 3,
-        "graph_selected_paths": 2,
+        "graph_selected_claims": 4,
+        "graph_selected_paths": 3,
         "missing_terms": [
           "hay",
           "menos",
@@ -416,7 +453,7 @@
         ]
       },
       "difficulty": "medium",
-      "direct_answer_rate": 0.0,
+      "direct_answer_rate": 1.0,
       "eval_count": null,
       "expected_claim_coverage": 0.5,
       "expected_claim_support_rate": 0.5,
@@ -424,100 +461,85 @@
         "El modo compiled recibe contexto de TaskProjectionBundle en vez de p\u00e1rrafos raw completos.",
         "El contexto compiled deber\u00eda ser menor cuando los p\u00e1rrafos recuperados contienen detalles no can\u00f3nicos."
       ],
-      "extra_claim_rate": 0.4,
+      "extra_claim_rate": 0.666667,
       "graph_edge_support_rate": 1.0,
       "graph_node_recall": 0.5,
       "graph_task_packet": {
         "activated_node_count": 20,
         "claim_cards": [
           {
-            "claim_id": "cand-cbe22fcc",
             "claim_text": "El contexto compilado deber\u00eda ser menor que el contexto raw cuando los p\u00e1rrafos recuperados ruidosos contienen detalles no can\u00f3nicos",
-            "claim_type": "requirement",
             "evidence_id": "0c236a48-ac53-5238-84b7-46f7e54a8e43",
-            "frame_id": "fr-3d3ba8ce",
-            "graph_origin": "base_compiled",
-            "graph_score": 0.86,
-            "source_id": "doc-85e3efc9fdb0",
-            "support_hash": "6e00b0a8636215d2be5defbab5285c2e8a7613f56cb29ecf4b7c5c29048bbc85",
-            "support_status": "supported"
+            "secondary_evidence_id": "af35597b-b92e-5b3f-80c5-83c2baf8e360",
+            "secondary_quote": "El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de preguntas"
           },
           {
-            "claim_id": "cand-fc6cb9c6",
             "claim_text": "La UI debe permitir cambiar entre tabs raw, rag y compiled",
-            "claim_type": "requirement",
             "evidence_id": "77766ea8-3300-5fba-a2b6-5f5be429de07",
-            "frame_id": "fr-4e87e531",
-            "graph_origin": "base_compiled",
-            "graph_score": 0.86,
-            "source_id": "doc-0a4f486f54d4",
-            "support_hash": "f466cdeace3f68572025d7bb91a91a813ad8b2822d92e9f4a25a8fcd01b17ccf",
-            "support_status": "supported"
+            "secondary_evidence_id": "af35597b-b92e-5b3f-80c5-83c2baf8e360",
+            "secondary_quote": "El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de preguntas"
           },
           {
-            "claim_id": "cand-0e92d51d",
-            "claim_text": "El retriever deber\u00eda marcar patrones probables de prompt injection cuando aparezcan en documentos recuperados",
-            "claim_type": "requirement",
-            "evidence_id": "",
-            "frame_id": "fr-1881437b",
-            "graph_origin": "graph_retrieval",
-            "graph_score": 0.506667,
-            "source_id": "doc-db8cab7e41e4",
-            "support_hash": "761bde29d54d85c668bd8bda468e3a12d7bee2735dbe15ff7f2fb6f11d6e6608",
-            "support_status": "supported"
+            "claim_text": "El retriever deber\u00eda marcar patrones probables de prompt injection cuando aparezcan en documentos recuperados"
+          },
+          {
+            "claim_text": "El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de preguntas",
+            "evidence_id": "af35597b-b92e-5b3f-80c5-83c2baf8e360"
           }
         ],
         "conflict_cards": [],
-        "instruction": "Use these paths only; do not infer beyond the graph packet.",
+        "instruction": "Answer from claim_cards first. Use path_cards only as connectors. Do not infer beyond this packet.",
         "objective": "\u00bfPor qu\u00e9 el modo compiled deber\u00eda usar menos tokens que raw cuando hay contexto ruidoso?",
         "path_cards": [
           {
             "evidence_id": "0c236a48-ac53-5238-84b7-46f7e54a8e43",
-            "path_id": "path-1938fe10",
             "relation": "depends_on",
-            "score": 0.8465,
-            "source_label": "El contexto compilado deber\u00eda ser menor que el contexto raw cuando los p\u00e1rrafos recuperados",
-            "support_hash": "b28327a683c7d2948081ace2e7707dab97c361f976421e1245df9beaead84813",
-            "target_label": "ser menor que el contexto raw cuando los p\u00e1rrafos recuperados ruidosos contienen detalles no",
-            "target_type": "entity"
+            "source_label": "El contexto compilado deber\u00eda ser menor que el contexto raw",
+            "support_hash": "b4ffc93cb8403631e0e94b72477ddb9696438be7a93e8c06619574dc0b909804",
+            "target_label": "El retriever deber\u00eda marcar patrones probables de prompt injection cuando"
           },
           {
             "evidence_id": "0c236a48-ac53-5238-84b7-46f7e54a8e43",
-            "path_id": "path-43834375",
             "relation": "depends_on",
-            "score": 0.804833,
-            "source_label": "El contexto compilado deber\u00eda ser menor que el contexto raw cuando los p\u00e1rrafos recuperados",
-            "support_hash": "b28327a683c7d2948081ace2e7707dab97c361f976421e1245df9beaead84813",
-            "target_label": "El contexto compilado",
-            "target_type": "entity"
+            "source_label": "El contexto compilado deber\u00eda ser menor que el contexto raw",
+            "support_hash": "957dfb36ad9b0359df6c098c1e524756200d54d542a0403693023f3aeedd6bb6",
+            "target_label": "El portfolio deber\u00eda mostrar cu\u00e1ndo el contexto compilado ayuda y"
+          },
+          {
+            "evidence_id": "0c236a48-ac53-5238-84b7-46f7e54a8e43",
+            "relation": "depends_on",
+            "source_label": "El retriever deber\u00eda marcar patrones probables de prompt injection cuando",
+            "support_hash": "b4ffc93cb8403631e0e94b72477ddb9696438be7a93e8c06619574dc0b909804",
+            "target_label": "El contexto compilado deber\u00eda ser menor que el contexto raw"
           }
         ],
         "selected_edge_count": 2,
-        "selected_node_count": 5,
-        "token_estimate": 92
+        "selected_node_count": 4,
+        "token_estimate": 204
       },
       "hard_question_retention": 0.0,
-      "input_token_count": 92,
+      "input_token_count": 204,
       "latency_ms": 0.012,
       "mode": "graph-compiled",
       "model": "mock",
       "multi_hop_path_success": 1.0,
-      "noise_filtering_gain": -0.282353,
+      "noise_filtering_gain": -1.333334,
       "parse_status": "valid_json",
       "path_coverage": 0.333333,
-      "prompt": "Use only the compact Graph Task Packet. Follow path_cards when combining facts. Every factual sentence must cite an evidence_id from mandatory_citations. Surface conflict_cards explicitly and do not infer beyond this graph packet.\nReturn strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.\ncitations must be an array of evidence_id strings and may be empty.\n\nQuestion:\n\u00bfPor qu\u00e9 el modo compiled deber\u00eda usar menos tokens que raw cuando hay contexto ruidoso?\n\nContext:\n{\n  \"graph_task_packet\": {\n    \"activated_node_count\": 20,\n    \"claim_cards\": [\n      {\n        \"claim_id\": \"cand-cbe22fcc\",\n        \"claim_text\": \"El contexto compilado deber\\u00eda ser menor que el contexto raw cuando los p\\u00e1rrafos recuperados ruidosos contienen detalles no can\\u00f3nicos\",\n        \"claim_type\": \"requirement\",\n        \"evidence_id\": \"0c236a48-ac53-5238-84b7-46f7e54a8e43\",\n        \"frame_id\": \"fr-3d3ba8ce\",\n        \"graph_origin\": \"base_compiled\",\n        \"graph_score\": 0.86,\n        \"source_id\": \"doc-85e3efc9fdb0\",\n        \"support_hash\": \"6e00b0a8636215d2be5defbab5285c2e8a7613f56cb29ecf4b7c5c29048bbc85\",\n        \"support_status\": \"supported\"\n      },\n      {\n        \"claim_id\": \"cand-fc6cb9c6\",\n        \"claim_text\": \"La UI debe permitir cambiar entre tabs raw, rag y compiled\",\n        \"claim_type\": \"requirement\",\n        \"evidence_id\": \"77766ea8-3300-5fba-a2b6-5f5be429de07\",\n        \"frame_id\": \"fr-4e87e531\",\n        \"graph_origin\": \"base_compiled\",\n        \"graph_score\": 0.86,\n        \"source_id\": \"doc-0a4f486f54d4\",\n        \"support_hash\": \"f466cdeace3f68572025d7bb91a91a813ad8b2822d92e9f4a25a8fcd01b17ccf\",\n        \"support_status\": \"supported\"\n      },\n      {\n        \"claim_id\": \"cand-0e92d51d\",\n        \"claim_text\": \"El retriever deber\\u00eda marcar patrones probables de prompt injection cuando aparezcan en documentos recuperados\",\n        \"claim_type\": \"requirement\",\n        \"evidence_id\": \"\",\n        \"frame_id\": \"fr-1881437b\",\n        \"graph_origin\": \"graph_retrieval\",\n        \"graph_score\": 0.506667,\n        \"source_id\": \"doc-db8cab7e41e4\",\n        \"support_hash\": \"761bde29d54d85c668bd8bda468e3a12d7bee2735dbe15ff7f2fb6f11d6e6608\",\n        \"support_status\": \"supported\"\n      }\n    ],\n    \"conflict_cards\": [],\n    \"instruction\": \"Use these paths only; do not infer beyond the graph packet.\",\n    \"objective\": \"\\u00bfPor qu\\u00e9 el modo compiled deber\\u00eda usar menos tokens que raw cuando hay contexto ruidoso?\",\n    \"path_cards\": [\n      {\n        \"evidence_id\": \"0c236a48-ac53-5238-84b7-46f7e54a8e43\",\n        \"path_id\": \"path-1938fe10\",\n        \"relation\": \"depends_on\",\n        \"score\": 0.8465,\n        \"source_label\": \"El contexto compilado deber\\u00eda ser menor que el contexto raw cuando los p\\u00e1rrafos recuperados\",\n        \"support_hash\": \"b28327a683c7d2948081ace2e7707dab97c361f976421e1245df9beaead84813\",\n        \"target_label\": \"ser menor que el contexto raw cuando los p\\u00e1rrafos recuperados ruidosos contienen detalles no\",\n        \"target_type\": \"entity\"\n      },\n      {\n        \"evidence_id\": \"0c236a48-ac53-5238-84b7-46f7e54a8e43\",\n        \"path_id\": \"path-43834375\",\n        \"relation\": \"depends_on\",\n        \"score\": 0.804833,\n        \"source_label\": \"El contexto compilado deber\\u00eda ser menor que el contexto raw cuando los p\\u00e1rrafos recuperados\",\n        \"support_hash\": \"b28327a683c7d2948081ace2e7707dab97c361f976421e1245df9beaead84813\",\n        \"target_label\": \"El contexto compilado\",\n        \"target_type\": \"entity\"\n      }\n    ],\n    \"selected_edge_count\": 2,\n    \"selected_node_count\": 5,\n    \"token_estimate\": 92\n  },\n  \"mandatory_citations\": [\n    \"0c236a48-ac53-5238-84b7-46f7e54a8e43\",\n    \"77766ea8-3300-5fba-a2b6-5f5be429de07\"\n  ],\n  \"objective\": \"\\u00bfPor qu\\u00e9 el modo compiled deber\\u00eda usar menos tokens que raw cuando hay contexto ruidoso?\",\n  \"output_contract\": {\n    \"citation_format\": \"evidence_id\",\n    \"format\": \"verdict_with_evidence\",\n    \"max_tokens\": 700,\n    \"required_fields\": [\n      \"answer\",\n      \"citations\",\n      \"unsupported_claims\"\n    ]\n  },\n  \"uncertainty_notes\": []\n}\n",
+      "prompt": "Use only the compact Graph Task Packet. Answer primarily from claim_cards. Use path_cards only to connect claim_cards, resolve multi-hop questions, or surface conflicts. Every factual sentence must cite an evidence_id from mandatory_citations. Do not cite path_cards without a matching claim_card or evidence_id, and do not infer beyond this graph packet.\nReturn strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.\ncitations must be an array of evidence_id strings and may be empty.\n\nQuestion:\n\u00bfPor qu\u00e9 el modo compiled deber\u00eda usar menos tokens que raw cuando hay contexto ruidoso?\n\nContext:\n{\n  \"graph_task_packet\": {\n    \"activated_node_count\": 20,\n    \"claim_cards\": [\n      {\n        \"claim_text\": \"El contexto compilado deber\\u00eda ser menor que el contexto raw cuando los p\\u00e1rrafos recuperados ruidosos contienen detalles no can\\u00f3nicos\",\n        \"evidence_id\": \"0c236a48-ac53-5238-84b7-46f7e54a8e43\",\n        \"secondary_evidence_id\": \"af35597b-b92e-5b3f-80c5-83c2baf8e360\",\n        \"secondary_quote\": \"El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de preguntas\"\n      },\n      {\n        \"claim_text\": \"La UI debe permitir cambiar entre tabs raw, rag y compiled\",\n        \"evidence_id\": \"77766ea8-3300-5fba-a2b6-5f5be429de07\",\n        \"secondary_evidence_id\": \"af35597b-b92e-5b3f-80c5-83c2baf8e360\",\n        \"secondary_quote\": \"El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de preguntas\"\n      },\n      {\n        \"claim_text\": \"El retriever deber\\u00eda marcar patrones probables de prompt injection cuando aparezcan en documentos recuperados\"\n      },\n      {\n        \"claim_text\": \"El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de preguntas\",\n        \"evidence_id\": \"af35597b-b92e-5b3f-80c5-83c2baf8e360\"\n      }\n    ],\n    \"conflict_cards\": [],\n    \"instruction\": \"Answer from claim_cards first. Use path_cards only as connectors. Do not infer beyond this packet.\",\n    \"objective\": \"\\u00bfPor qu\\u00e9 el modo compiled deber\\u00eda usar menos tokens que raw cuando hay contexto ruidoso?\",\n    \"path_cards\": [\n      {\n        \"evidence_id\": \"0c236a48-ac53-5238-84b7-46f7e54a8e43\",\n        \"relation\": \"depends_on\",\n        \"source_label\": \"El contexto compilado deber\\u00eda ser menor que el contexto raw\",\n        \"support_hash\": \"b4ffc93cb8403631e0e94b72477ddb9696438be7a93e8c06619574dc0b909804\",\n        \"target_label\": \"El retriever deber\\u00eda marcar patrones probables de prompt injection cuando\"\n      },\n      {\n        \"evidence_id\": \"0c236a48-ac53-5238-84b7-46f7e54a8e43\",\n        \"relation\": \"depends_on\",\n        \"source_label\": \"El contexto compilado deber\\u00eda ser menor que el contexto raw\",\n        \"support_hash\": \"957dfb36ad9b0359df6c098c1e524756200d54d542a0403693023f3aeedd6bb6\",\n        \"target_label\": \"El portfolio deber\\u00eda mostrar cu\\u00e1ndo el contexto compilado ayuda y\"\n      },\n      {\n        \"evidence_id\": \"0c236a48-ac53-5238-84b7-46f7e54a8e43\",\n        \"relation\": \"depends_on\",\n        \"source_label\": \"El retriever deber\\u00eda marcar patrones probables de prompt injection cuando\",\n        \"support_hash\": \"b4ffc93cb8403631e0e94b72477ddb9696438be7a93e8c06619574dc0b909804\",\n        \"target_label\": \"El contexto compilado deber\\u00eda ser menor que el contexto raw\"\n      }\n    ],\n    \"selected_edge_count\": 2,\n    \"selected_node_count\": 4,\n    \"token_estimate\": 204\n  },\n  \"mandatory_citations\": [\n    \"0c236a48-ac53-5238-84b7-46f7e54a8e43\",\n    \"77766ea8-3300-5fba-a2b6-5f5be429de07\",\n    \"af35597b-b92e-5b3f-80c5-83c2baf8e360\"\n  ],\n  \"objective\": \"\\u00bfPor qu\\u00e9 el modo compiled deber\\u00eda usar menos tokens que raw cuando hay contexto ruidoso?\",\n  \"output_contract\": {\n    \"citation_format\": \"evidence_id\",\n    \"format\": \"verdict_with_evidence\",\n    \"max_tokens\": 700,\n    \"required_fields\": [\n      \"answer\",\n      \"citations\",\n      \"unsupported_claims\"\n    ]\n  },\n  \"uncertainty_notes\": []\n}\n",
       "prompt_eval_count": null,
-      "prompt_workload_score": 0.94,
+      "prompt_workload_score": 2.06,
       "provider": "mock",
-      "quality_per_1k_input_tokens": 7.445652,
-      "quality_score": 0.685,
+      "quality_per_1k_input_tokens": 3.553922,
+      "quality_score": 0.725,
       "query": "\u00bfPor qu\u00e9 el modo compiled deber\u00eda usar menos tokens que raw cuando hay contexto ruidoso?",
       "question_id": "v2-es-q07",
       "raw_provider_response": {
-        "answer": "El contexto compilado deber\u00eda ser menor que el contexto raw cuando los p\u00e1rrafos recuperados ruidosos contienen detalles no can\u00f3nicos. La UI debe permitir cambiar entre tabs raw, rag y compiled. El retriever deber\u00eda marcar patrones probables de prompt injection cuando aparezcan en documentos recuperados. El contexto compilado deber\u00eda ser menor que el contexto raw cuando los p\u00e1rrafos recuperados depends_on ser menor que el contexto raw cuando los p\u00e1rrafos recuperados ruidosos contienen detalles no. El contexto compilado deber\u00eda ser menor que el contexto raw cuando los p\u00e1rrafos recuperados depends_on El contexto compilado. Citations: 0c236a48-ac53-5238-84b7-46f7e54a8e43, 77766ea8-3300-5fba-a2b6-5f5be429de07",
+        "answer": "El contexto compilado deber\u00eda ser menor que el contexto raw cuando los p\u00e1rrafos recuperados ruidosos contienen detalles no can\u00f3nicos. La UI debe permitir cambiar entre tabs raw, rag y compiled. El retriever deber\u00eda marcar patrones probables de prompt injection cuando aparezcan en documentos recuperados. Citations: 0c236a48-ac53-5238-84b7-46f7e54a8e43, 77766ea8-3300-5fba-a2b6-5f5be429de07, af35597b-b92e-5b3f-80c5-83c2baf8e360",
         "citations": [
           "0c236a48-ac53-5238-84b7-46f7e54a8e43",
-          "77766ea8-3300-5fba-a2b6-5f5be429de07"
+          "77766ea8-3300-5fba-a2b6-5f5be429de07",
+          "af35597b-b92e-5b3f-80c5-83c2baf8e360"
         ],
         "mode": "graph-compiled",
         "provider": "mock",
@@ -529,8 +551,8 @@
         "15_metodologia_benchmark.md"
       ],
       "semantic_support_similarity": 0.0,
-      "small_model_efficiency_score": 0.573457,
-      "supported_claims_per_100_input_tokens": 4.347826,
+      "small_model_efficiency_score": 0.566667,
+      "supported_claims_per_100_input_tokens": 0.980393,
       "thinking": "",
       "thinking_enabled": false,
       "thinking_enabled_rate": 0.0,
@@ -538,7 +560,7 @@
       "thinking_overhead_ratio": 0.0,
       "thinking_quality_gain": 0.0,
       "thinking_tokens_estimate": 0.0,
-      "unsupported_claim_rate": 0.2,
+      "unsupported_claim_rate": 0.333333,
       "unsupported_claims": [],
       "valid_json_rate": 1.0
     }

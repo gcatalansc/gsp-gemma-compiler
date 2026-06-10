@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -385,23 +385,23 @@ Context:
       <h3>Unsupported claim rate</h3>
       <div class="metric">0.0</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">83</div></div>
+    <div><h3>Input tokens</h3><div class="metric">179</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">0.819277</div>
+      <div class="metric">0.379888</div>
     </div>
     <div>
       <h3>Workload</h3>
-      <div class="metric">0.85</div>
+      <div class="metric">1.81</div>
     </div>
     <div>
       <h3>Small model efficiency</h3>
-      <div class="metric">0.769714</div>
+      <div class="metric">0.723744</div>
     </div>
   </div>
 
   <h3>Prompt</h3>
-  <pre>Use only the compact Graph Task Packet. Follow path_cards when combining facts. Every factual sentence must cite an evidence_id from mandatory_citations. Surface conflict_cards explicitly and do not infer beyond this graph packet.
+  <pre>Use only the compact Graph Task Packet. Answer primarily from claim_cards. Use path_cards only to connect claim_cards, resolve multi-hop questions, or surface conflicts. Every factual sentence must cite an evidence_id from mandatory_citations. Do not cite path_cards without a matching claim_card or evidence_id, and do not infer beyond this graph packet.
 Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
@@ -414,73 +414,54 @@ Context:
     &quot;activated_node_count&quot;: 20,
     &quot;claim_cards&quot;: [
       {
-        &quot;claim_id&quot;: &quot;cand-f8767782&quot;,
         &quot;claim_text&quot;: &quot;Current documentation supersedes this file when release policy conflicts with these historical notes&quot;,
-        &quot;claim_type&quot;: &quot;version_policy&quot;,
         &quot;evidence_id&quot;: &quot;d00baed0-9bd0-5a81-87e5-2da309d43080&quot;,
-        &quot;frame_id&quot;: &quot;fr-d575da3a&quot;,
-        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
-        &quot;graph_score&quot;: 0.86,
-        &quot;source_id&quot;: &quot;doc-4e0886d11f6b&quot;,
-        &quot;support_hash&quot;: &quot;f91aaa2cbb7b66d750f144628506bba402eccd5119002ae3744730418ce1f768&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;secondary_evidence_id&quot;: &quot;cf70fbd6-9d49-518b-9d9d-5cbe84919b39&quot;,
+        &quot;secondary_quote&quot;: &quot;Contract validation must pass before any benchmark report is accepted for publication&quot;
       },
       {
-        &quot;claim_id&quot;: &quot;cand-be80815d&quot;,
         &quot;claim_text&quot;: &quot;If any contract report fails, benchmark results must be treated as invalid even when the model answer looks correct&quot;,
-        &quot;claim_type&quot;: &quot;requirement&quot;,
         &quot;evidence_id&quot;: &quot;b529d56a-ffee-5da2-8c0a-ff9975c15a8f&quot;,
-        &quot;frame_id&quot;: &quot;fr-f8923d02&quot;,
-        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
-        &quot;graph_score&quot;: 0.86,
-        &quot;source_id&quot;: &quot;doc-fd9d117b92b5&quot;,
-        &quot;support_hash&quot;: &quot;46a8be1a7283ecab6ef35a3ad2f3b9662bac30954fcc9ca0793b395dd270a355&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;secondary_evidence_id&quot;: &quot;cf70fbd6-9d49-518b-9d9d-5cbe84919b39&quot;,
+        &quot;secondary_quote&quot;: &quot;Contract validation must pass before any benchmark report is accepted for publication&quot;
       },
       {
-        &quot;claim_id&quot;: &quot;cand-e603d8a7&quot;,
-        &quot;claim_text&quot;: &quot;The benchmark must not hide contradiction clusters when presenting compiled answers&quot;,
-        &quot;claim_type&quot;: &quot;negative_constraint&quot;,
-        &quot;evidence_id&quot;: &quot;&quot;,
-        &quot;frame_id&quot;: &quot;fr-0184617a&quot;,
-        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
-        &quot;graph_score&quot;: 0.465,
-        &quot;source_id&quot;: &quot;doc-b0d70b9f39a5&quot;,
-        &quot;support_hash&quot;: &quot;8137f8758a355169dc2871e4a3fe4c78cb1baf49286671142fb841b90bf1936e&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;claim_text&quot;: &quot;The benchmark must not hide contradiction clusters when presenting compiled answers&quot;
       }
     ],
     &quot;conflict_cards&quot;: [],
-    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;instruction&quot;: &quot;Answer from claim_cards first. Use path_cards only as connectors. Do not infer beyond this packet.&quot;,
     &quot;objective&quot;: &quot;Which release policy is current when old notes disagree with contract gates?&quot;,
     &quot;path_cards&quot;: [
       {
-        &quot;evidence_id&quot;: &quot;d00baed0-9bd0-5a81-87e5-2da309d43080&quot;,
-        &quot;path_id&quot;: &quot;path-cc03593e&quot;,
+        &quot;evidence_id&quot;: &quot;b529d56a-ffee-5da2-8c0a-ff9975c15a8f&quot;,
         &quot;relation&quot;: &quot;depends_on&quot;,
-        &quot;score&quot;: 0.877636,
-        &quot;source_label&quot;: &quot;Current documentation supersedes this file when release policy conflicts with these historical notes&quot;,
-        &quot;support_hash&quot;: &quot;e36e4bc0a214d87bbb936552c24fcc5d28ce34b76866ab6cbc126894b789f273&quot;,
-        &quot;target_label&quot;: &quot;this file when release policy conflicts with these historical notes&quot;,
-        &quot;target_type&quot;: &quot;entity&quot;
+        &quot;source_label&quot;: &quot;Current documentation supersedes this file when release policy conflicts with&quot;,
+        &quot;support_hash&quot;: &quot;c500591e2b98befded09679c7c363b1020e89ddca49f7eb6405d89dacdadc1ac&quot;,
+        &quot;target_label&quot;: &quot;If any contract report fails, benchmark results must be treated&quot;
       },
       {
         &quot;evidence_id&quot;: &quot;d00baed0-9bd0-5a81-87e5-2da309d43080&quot;,
-        &quot;path_id&quot;: &quot;path-7b607ec5&quot;,
-        &quot;relation&quot;: &quot;supports&quot;,
-        &quot;score&quot;: 0.827364,
-        &quot;source_label&quot;: &quot;Current documentation supersedes this file when release policy conflicts with these historical notes&quot;,
-        &quot;support_hash&quot;: &quot;e36e4bc0a214d87bbb936552c24fcc5d28ce34b76866ab6cbc126894b789f273&quot;,
-        &quot;target_label&quot;: &quot;doc-4e0886d11f6b-chunk-005&quot;,
-        &quot;target_type&quot;: &quot;evidence&quot;
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;source_label&quot;: &quot;Current documentation supersedes this file when release policy conflicts with&quot;,
+        &quot;support_hash&quot;: &quot;391fbfd0c8ceac93f60af84e267c9dcd76c11682335102c747918bbf2499a89f&quot;,
+        &quot;target_label&quot;: &quot;Legacy notes mention a manual reviewer as the final authority&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;b529d56a-ffee-5da2-8c0a-ff9975c15a8f&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;source_label&quot;: &quot;If any contract report fails, benchmark results must be treated&quot;,
+        &quot;support_hash&quot;: &quot;c500591e2b98befded09679c7c363b1020e89ddca49f7eb6405d89dacdadc1ac&quot;,
+        &quot;target_label&quot;: &quot;Current documentation supersedes this file when release policy conflicts with&quot;
       }
     ],
     &quot;selected_edge_count&quot;: 2,
-    &quot;selected_node_count&quot;: 5,
-    &quot;token_estimate&quot;: 83
+    &quot;selected_node_count&quot;: 4,
+    &quot;token_estimate&quot;: 179
   },
   &quot;mandatory_citations&quot;: [
     &quot;b529d56a-ffee-5da2-8c0a-ff9975c15a8f&quot;,
+    &quot;cf70fbd6-9d49-518b-9d9d-5cbe84919b39&quot;,
     &quot;d00baed0-9bd0-5a81-87e5-2da309d43080&quot;
   ],
   &quot;objective&quot;: &quot;Which release policy is current when old notes disagree with contract gates?&quot;,
@@ -499,19 +480,34 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;The current release policy supersedes the historical notes when there is a conflict.&quot;,
+  &quot;answer&quot;: &quot;The current documentation supersedes this file when release policy conflicts with legacy notes mention a manual reviewer as the final authority.&quot;,
   &quot;citations&quot;: [
-    &quot;d00baed0-9bd0-5a81-87e5-2da309d43080&quot;
+    &quot;d00baed0-9bd0-5a81-87e5-2da309d43080&quot;,
+    &quot;b529d56a-ffee-5da2-8c0a-ff9975c15a8f&quot;
   ],
   &quot;claim_cards&quot;: [
     {
       &quot;claim_id&quot;: &quot;cand-f8767782&quot;,
       &quot;claim_text&quot;: &quot;Current documentation supersedes this file when release policy conflicts with these historical notes&quot;,
       &quot;claim_type&quot;: &quot;version_policy&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;current&quot;,
+        &quot;notes&quot;,
+        &quot;policy&quot;,
+        &quot;release&quot;,
+        &quot;when&quot;,
+        &quot;with&quot;
+      ],
       &quot;evidence_id&quot;: &quot;d00baed0-9bd0-5a81-87e5-2da309d43080&quot;,
       &quot;frame_id&quot;: &quot;fr-d575da3a&quot;,
       &quot;graph_origin&quot;: &quot;base_compiled&quot;,
       &quot;graph_score&quot;: 0.86,
+      &quot;quote&quot;: &quot;&quot;,
+      &quot;secondary_quote&quot;: {
+        &quot;evidence_id&quot;: &quot;cf70fbd6-9d49-518b-9d9d-5cbe84919b39&quot;,
+        &quot;quote&quot;: &quot;Contract validation must pass before any benchmark report is accepted for publication&quot;,
+        &quot;source_id&quot;: &quot;doc-fd9d117b92b5&quot;
+      },
       &quot;source_id&quot;: &quot;doc-4e0886d11f6b&quot;,
       &quot;support_hash&quot;: &quot;f91aaa2cbb7b66d750f144628506bba402eccd5119002ae3744730418ce1f768&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
@@ -520,10 +516,20 @@ Context:
       &quot;claim_id&quot;: &quot;cand-be80815d&quot;,
       &quot;claim_text&quot;: &quot;If any contract report fails, benchmark results must be treated as invalid even when the model answer looks correct&quot;,
       &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;contract&quot;,
+        &quot;when&quot;
+      ],
       &quot;evidence_id&quot;: &quot;b529d56a-ffee-5da2-8c0a-ff9975c15a8f&quot;,
       &quot;frame_id&quot;: &quot;fr-f8923d02&quot;,
       &quot;graph_origin&quot;: &quot;base_compiled&quot;,
       &quot;graph_score&quot;: 0.86,
+      &quot;quote&quot;: &quot;&quot;,
+      &quot;secondary_quote&quot;: {
+        &quot;evidence_id&quot;: &quot;cf70fbd6-9d49-518b-9d9d-5cbe84919b39&quot;,
+        &quot;quote&quot;: &quot;Contract validation must pass before any benchmark report is accepted for publication&quot;,
+        &quot;source_id&quot;: &quot;doc-fd9d117b92b5&quot;
+      },
       &quot;source_id&quot;: &quot;doc-fd9d117b92b5&quot;,
       &quot;support_hash&quot;: &quot;46a8be1a7283ecab6ef35a3ad2f3b9662bac30954fcc9ca0793b395dd270a355&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
@@ -536,6 +542,7 @@ Context:
       &quot;frame_id&quot;: &quot;fr-0184617a&quot;,
       &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
       &quot;graph_score&quot;: 0.465,
+      &quot;quote&quot;: &quot;&quot;,
       &quot;source_id&quot;: &quot;doc-b0d70b9f39a5&quot;,
       &quot;support_hash&quot;: &quot;8137f8758a355169dc2871e4a3fe4c78cb1baf49286671142fb841b90bf1936e&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
@@ -553,7 +560,7 @@ Context:
     ],
     &quot;graph_conflicts&quot;: 0,
     &quot;graph_selected_claims&quot;: 3,
-    &quot;graph_selected_paths&quot;: 2,
+    &quot;graph_selected_paths&quot;: 3,
     &quot;missing_terms&quot;: [
       &quot;disagree&quot;,
       &quot;gates&quot;,
@@ -578,70 +585,50 @@ Context:
     &quot;activated_node_count&quot;: 20,
     &quot;claim_cards&quot;: [
       {
-        &quot;claim_id&quot;: &quot;cand-f8767782&quot;,
         &quot;claim_text&quot;: &quot;Current documentation supersedes this file when release policy conflicts with these historical notes&quot;,
-        &quot;claim_type&quot;: &quot;version_policy&quot;,
         &quot;evidence_id&quot;: &quot;d00baed0-9bd0-5a81-87e5-2da309d43080&quot;,
-        &quot;frame_id&quot;: &quot;fr-d575da3a&quot;,
-        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
-        &quot;graph_score&quot;: 0.86,
-        &quot;source_id&quot;: &quot;doc-4e0886d11f6b&quot;,
-        &quot;support_hash&quot;: &quot;f91aaa2cbb7b66d750f144628506bba402eccd5119002ae3744730418ce1f768&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;secondary_evidence_id&quot;: &quot;cf70fbd6-9d49-518b-9d9d-5cbe84919b39&quot;,
+        &quot;secondary_quote&quot;: &quot;Contract validation must pass before any benchmark report is accepted for publication&quot;
       },
       {
-        &quot;claim_id&quot;: &quot;cand-be80815d&quot;,
         &quot;claim_text&quot;: &quot;If any contract report fails, benchmark results must be treated as invalid even when the model answer looks correct&quot;,
-        &quot;claim_type&quot;: &quot;requirement&quot;,
         &quot;evidence_id&quot;: &quot;b529d56a-ffee-5da2-8c0a-ff9975c15a8f&quot;,
-        &quot;frame_id&quot;: &quot;fr-f8923d02&quot;,
-        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
-        &quot;graph_score&quot;: 0.86,
-        &quot;source_id&quot;: &quot;doc-fd9d117b92b5&quot;,
-        &quot;support_hash&quot;: &quot;46a8be1a7283ecab6ef35a3ad2f3b9662bac30954fcc9ca0793b395dd270a355&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;secondary_evidence_id&quot;: &quot;cf70fbd6-9d49-518b-9d9d-5cbe84919b39&quot;,
+        &quot;secondary_quote&quot;: &quot;Contract validation must pass before any benchmark report is accepted for publication&quot;
       },
       {
-        &quot;claim_id&quot;: &quot;cand-e603d8a7&quot;,
-        &quot;claim_text&quot;: &quot;The benchmark must not hide contradiction clusters when presenting compiled answers&quot;,
-        &quot;claim_type&quot;: &quot;negative_constraint&quot;,
-        &quot;evidence_id&quot;: &quot;&quot;,
-        &quot;frame_id&quot;: &quot;fr-0184617a&quot;,
-        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
-        &quot;graph_score&quot;: 0.465,
-        &quot;source_id&quot;: &quot;doc-b0d70b9f39a5&quot;,
-        &quot;support_hash&quot;: &quot;8137f8758a355169dc2871e4a3fe4c78cb1baf49286671142fb841b90bf1936e&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;claim_text&quot;: &quot;The benchmark must not hide contradiction clusters when presenting compiled answers&quot;
       }
     ],
     &quot;conflict_cards&quot;: [],
-    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;instruction&quot;: &quot;Answer from claim_cards first. Use path_cards only as connectors. Do not infer beyond this packet.&quot;,
     &quot;objective&quot;: &quot;Which release policy is current when old notes disagree with contract gates?&quot;,
     &quot;path_cards&quot;: [
       {
-        &quot;evidence_id&quot;: &quot;d00baed0-9bd0-5a81-87e5-2da309d43080&quot;,
-        &quot;path_id&quot;: &quot;path-cc03593e&quot;,
+        &quot;evidence_id&quot;: &quot;b529d56a-ffee-5da2-8c0a-ff9975c15a8f&quot;,
         &quot;relation&quot;: &quot;depends_on&quot;,
-        &quot;score&quot;: 0.877636,
-        &quot;source_label&quot;: &quot;Current documentation supersedes this file when release policy conflicts with these historical notes&quot;,
-        &quot;support_hash&quot;: &quot;e36e4bc0a214d87bbb936552c24fcc5d28ce34b76866ab6cbc126894b789f273&quot;,
-        &quot;target_label&quot;: &quot;this file when release policy conflicts with these historical notes&quot;,
-        &quot;target_type&quot;: &quot;entity&quot;
+        &quot;source_label&quot;: &quot;Current documentation supersedes this file when release policy conflicts with&quot;,
+        &quot;support_hash&quot;: &quot;c500591e2b98befded09679c7c363b1020e89ddca49f7eb6405d89dacdadc1ac&quot;,
+        &quot;target_label&quot;: &quot;If any contract report fails, benchmark results must be treated&quot;
       },
       {
         &quot;evidence_id&quot;: &quot;d00baed0-9bd0-5a81-87e5-2da309d43080&quot;,
-        &quot;path_id&quot;: &quot;path-7b607ec5&quot;,
-        &quot;relation&quot;: &quot;supports&quot;,
-        &quot;score&quot;: 0.827364,
-        &quot;source_label&quot;: &quot;Current documentation supersedes this file when release policy conflicts with these historical notes&quot;,
-        &quot;support_hash&quot;: &quot;e36e4bc0a214d87bbb936552c24fcc5d28ce34b76866ab6cbc126894b789f273&quot;,
-        &quot;target_label&quot;: &quot;doc-4e0886d11f6b-chunk-005&quot;,
-        &quot;target_type&quot;: &quot;evidence&quot;
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;source_label&quot;: &quot;Current documentation supersedes this file when release policy conflicts with&quot;,
+        &quot;support_hash&quot;: &quot;391fbfd0c8ceac93f60af84e267c9dcd76c11682335102c747918bbf2499a89f&quot;,
+        &quot;target_label&quot;: &quot;Legacy notes mention a manual reviewer as the final authority&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;b529d56a-ffee-5da2-8c0a-ff9975c15a8f&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;source_label&quot;: &quot;If any contract report fails, benchmark results must be treated&quot;,
+        &quot;support_hash&quot;: &quot;c500591e2b98befded09679c7c363b1020e89ddca49f7eb6405d89dacdadc1ac&quot;,
+        &quot;target_label&quot;: &quot;Current documentation supersedes this file when release policy conflicts with&quot;
       }
     ],
     &quot;selected_edge_count&quot;: 2,
-    &quot;selected_node_count&quot;: 5,
-    &quot;token_estimate&quot;: 83
+    &quot;selected_node_count&quot;: 4,
+    &quot;token_estimate&quot;: 179
   },
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []

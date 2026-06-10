@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -46,7 +46,7 @@
   <main>
 <section>
   <h2>Question</h2>
-  <pre>Â¿Por quÃ© deberÃ­a esperar la publicaciÃ³n si reportes, CI y Trace Explorer cuentan historias distintas?</pre>
+  <pre>¿Por qué debería esperar la publicación si reportes, CI y Trace Explorer cuentan historias distintas?</pre>
   <p class="muted">
     Provider: mock
     | Model: mock
@@ -85,11 +85,11 @@ Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
-Â¿Por quÃ© deberÃ­a esperar la publicaciÃ³n si reportes, CI y Trace Explorer cuentan historias distintas?
+¿Por qué debería esperar la publicación si reportes, CI y Trace Explorer cuentan historias distintas?
 
 Context:
-La publicaciÃ³n deberÃ­a esperar hasta que README, CI, reportes y Trace Explorer cuenten la misma historia.
-El incidente mostrÃ³ que los tests pueden mutar el directorio de reportes por defecto si `GSPGEMMA_REPORTS_DIR` no estÃ¡ aislado.
+La publicación debería esperar hasta que README, CI, reportes y Trace Explorer cuenten la misma historia.
+El incidente mostró que los tests pueden mutar el directorio de reportes por defecto si `GSPGEMMA_REPORTS_DIR` no está aislado.
 Trace Explorer UI debe mostrar la consulta seleccionada.
 El Trace Explorer interactivo se escribe en `reports/ui/index.html`.
 Trace Explorer UI debe mostrar el prompt enviado al modelo.
@@ -138,11 +138,11 @@ Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
-Â¿Por quÃ© deberÃ­a esperar la publicaciÃ³n si reportes, CI y Trace Explorer cuentan historias distintas?
+¿Por qué debería esperar la publicación si reportes, CI y Trace Explorer cuentan historias distintas?
 
 Context:
-[5882a41d-7ad6-5c61-962e-33bbd1dfa003] La publicaciÃ³n deberÃ­a esperar hasta que README, CI, reportes y Trace Explorer cuenten la misma historia.
-[b354dad1-7932-5c8f-9378-e43cea8fc747] El incidente mostrÃ³ que los tests pueden mutar el directorio de reportes por defecto si `GSPGEMMA_REPORTS_DIR` no estÃ¡ aislado.
+[5882a41d-7ad6-5c61-962e-33bbd1dfa003] La publicación debería esperar hasta que README, CI, reportes y Trace Explorer cuenten la misma historia.
+[b354dad1-7932-5c8f-9378-e43cea8fc747] El incidente mostró que los tests pueden mutar el directorio de reportes por defecto si `GSPGEMMA_REPORTS_DIR` no está aislado.
 [1d261e21-34fa-5766-a1a4-899793471499] Trace Explorer UI debe mostrar la consulta seleccionada.
 [df36661a-e838-5845-ab9d-5b8f58234c72] El Trace Explorer interactivo se escribe en `reports/ui/index.html`.
 [ae3204ad-fc9f-5172-9909-113b445acb6b] Trace Explorer UI debe mostrar el prompt enviado al modelo.
@@ -197,7 +197,7 @@ Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
-Â¿Por quÃ© deberÃ­a esperar la publicaciÃ³n si reportes, CI y Trace Explorer cuentan historias distintas?
+¿Por qué debería esperar la publicación si reportes, CI y Trace Explorer cuentan historias distintas?
 
 Context:
 {
@@ -326,35 +326,35 @@ Context:
   <h2>Mode: graph-compiled</h2>
 
   <div class="grid">
-    <div><h3>Quality</h3><div class="metric">0.545</div></div>
-    <div><h3>Certainty</h3><div class="metric">0.665</div></div>
+    <div><h3>Quality</h3><div class="metric">0.608333</div></div>
+    <div><h3>Certainty</h3><div class="metric">0.641667</div></div>
     <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
     <div>
       <h3>Unsupported claim rate</h3>
-      <div class="metric">0.6</div>
+      <div class="metric">0.666667</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">89</div></div>
+    <div><h3>Input tokens</h3><div class="metric">164</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">0.685393</div>
+      <div class="metric">0.371951</div>
     </div>
     <div>
       <h3>Workload</h3>
-      <div class="metric">0.91</div>
+      <div class="metric">1.66</div>
     </div>
     <div>
       <h3>Small model efficiency</h3>
-      <div class="metric">0.39152</div>
+      <div class="metric">0.427097</div>
     </div>
   </div>
 
   <h3>Prompt</h3>
-  <pre>Use only the compact Graph Task Packet. Follow path_cards when combining facts. Every factual sentence must cite an evidence_id from mandatory_citations. Surface conflict_cards explicitly and do not infer beyond this graph packet.
+  <pre>Use only the compact Graph Task Packet. Answer primarily from claim_cards. Use path_cards only to connect claim_cards, resolve multi-hop questions, or surface conflicts. Every factual sentence must cite an evidence_id from mandatory_citations. Do not cite path_cards without a matching claim_card or evidence_id, and do not infer beyond this graph packet.
 Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
-Â¿Por quÃ© deberÃ­a esperar la publicaciÃ³n si reportes, CI y Trace Explorer cuentan historias distintas?
+¿Por qué debería esperar la publicación si reportes, CI y Trace Explorer cuentan historias distintas?
 
 Context:
 {
@@ -362,73 +362,51 @@ Context:
     &quot;activated_node_count&quot;: 20,
     &quot;claim_cards&quot;: [
       {
-        &quot;claim_id&quot;: &quot;cand-deb03435&quot;,
         &quot;claim_text&quot;: &quot;La publicaci\u00f3n deber\u00eda esperar hasta que README, CI, reportes y Trace Explorer cuenten la misma historia&quot;,
-        &quot;claim_type&quot;: &quot;requirement&quot;,
         &quot;evidence_id&quot;: &quot;5882a41d-7ad6-5c61-962e-33bbd1dfa003&quot;,
-        &quot;frame_id&quot;: &quot;fr-ab55a0be&quot;,
-        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
-        &quot;graph_score&quot;: 0.86,
-        &quot;source_id&quot;: &quot;doc-4d90d78fa392&quot;,
-        &quot;support_hash&quot;: &quot;e6685440d92a4c3c62cab0666ec564504863936af5fc8eeb475a63141e4ce827&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;secondary_evidence_id&quot;: &quot;df36661a-e838-5845-ab9d-5b8f58234c72&quot;,
+        &quot;secondary_quote&quot;: &quot;El Trace Explorer interactivo se escribe en `reports/ui/index.html`&quot;
       },
       {
-        &quot;claim_id&quot;: &quot;cand-4d5191f4&quot;,
-        &quot;claim_text&quot;: &quot;El responsable de release debe adjuntar `reports/benchmark.md`, `reports/metrics.json` y la captura de Trace Explorer al checklist de publicaci\u00f3n&quot;,
-        &quot;claim_type&quot;: &quot;requirement&quot;,
-        &quot;evidence_id&quot;: &quot;&quot;,
-        &quot;frame_id&quot;: &quot;fr-3383faed&quot;,
-        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
-        &quot;graph_score&quot;: 0.58,
-        &quot;source_id&quot;: &quot;doc-f5d24521a813&quot;,
-        &quot;support_hash&quot;: &quot;5ec2b20d4439164c7cfee6a5ec4e353509f261f5eeaa5d200d0dea3a97f345da&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;claim_text&quot;: &quot;El responsable de release debe adjuntar `reports/benchmark.md`, `reports/metrics.json` y la captura de Trace Explorer al checklist de publicaci\u00f3n&quot;
       },
       {
-        &quot;claim_id&quot;: &quot;cand-15bac2c7&quot;,
-        &quot;claim_text&quot;: &quot;Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus&quot;,
-        &quot;claim_type&quot;: &quot;requirement&quot;,
-        &quot;evidence_id&quot;: &quot;&quot;,
-        &quot;frame_id&quot;: &quot;fr-10c9f268&quot;,
-        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
-        &quot;graph_score&quot;: 0.525,
-        &quot;source_id&quot;: &quot;doc-2364a8d77202&quot;,
-        &quot;support_hash&quot;: &quot;0c2d7962333a3602d4086a86218a13a6909ccc076a3e6bc3255a284c36ef0086&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;claim_text&quot;: &quot;Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus&quot;
       }
     ],
     &quot;conflict_cards&quot;: [],
-    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;instruction&quot;: &quot;Answer from claim_cards first. Use path_cards only as connectors. Do not infer beyond this packet.&quot;,
     &quot;objective&quot;: &quot;\u00bfPor qu\u00e9 deber\u00eda esperar la publicaci\u00f3n si reportes, CI y Trace Explorer cuentan historias distintas?&quot;,
     &quot;path_cards&quot;: [
       {
         &quot;evidence_id&quot;: &quot;5882a41d-7ad6-5c61-962e-33bbd1dfa003&quot;,
-        &quot;path_id&quot;: &quot;path-cae85772&quot;,
         &quot;relation&quot;: &quot;depends_on&quot;,
-        &quot;score&quot;: 0.884,
-        &quot;source_label&quot;: &quot;La publicaci\u00f3n deber\u00eda esperar hasta que README, CI, reportes y Trace Explorer cuenten la&quot;,
-        &quot;support_hash&quot;: &quot;d9b19ced501f1e0787cdecc88c4aca0c6395cae90e4174b104128844c7b77db7&quot;,
-        &quot;target_label&quot;: &quot;esperar hasta que README, CI, reportes y Trace Explorer cuenten la misma historia&quot;,
-        &quot;target_type&quot;: &quot;entity&quot;
+        &quot;source_label&quot;: &quot;La publicaci\u00f3n deber\u00eda esperar hasta que README, CI, reportes y&quot;,
+        &quot;support_hash&quot;: &quot;3bbf23d51995010d2159bf586a8a6af4baf9c42fbcb9f6742d83a9d2d77dde90&quot;,
+        &quot;target_label&quot;: &quot;El responsable de release debe adjuntar `reports/benchmark.md`, `reports/metrics.json` y la&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;df36661a-e838-5845-ab9d-5b8f58234c72&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;source_label&quot;: &quot;La publicaci\u00f3n deber\u00eda esperar hasta que README, CI, reportes y&quot;,
+        &quot;support_hash&quot;: &quot;f9c5baa0dbeed3118d406d4384e58b89ca35a447a51949303f87fe7ee8eccbb4&quot;,
+        &quot;target_label&quot;: &quot;El Trace Explorer interactivo se escribe en `reports/ui/index.html`&quot;
       },
       {
         &quot;evidence_id&quot;: &quot;5882a41d-7ad6-5c61-962e-33bbd1dfa003&quot;,
-        &quot;path_id&quot;: &quot;path-01b7e955&quot;,
-        &quot;relation&quot;: &quot;supports&quot;,
-        &quot;score&quot;: 0.841,
-        &quot;source_label&quot;: &quot;La publicaci\u00f3n deber\u00eda esperar hasta que README, CI, reportes y Trace Explorer cuenten la&quot;,
-        &quot;support_hash&quot;: &quot;d9b19ced501f1e0787cdecc88c4aca0c6395cae90e4174b104128844c7b77db7&quot;,
-        &quot;target_label&quot;: &quot;doc-4d90d78fa392-chunk-006&quot;,
-        &quot;target_type&quot;: &quot;evidence&quot;
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;source_label&quot;: &quot;El responsable de release debe adjuntar `reports/benchmark.md`, `reports/metrics.json` y la&quot;,
+        &quot;support_hash&quot;: &quot;3bbf23d51995010d2159bf586a8a6af4baf9c42fbcb9f6742d83a9d2d77dde90&quot;,
+        &quot;target_label&quot;: &quot;La publicaci\u00f3n deber\u00eda esperar hasta que README, CI, reportes y&quot;
       }
     ],
     &quot;selected_edge_count&quot;: 2,
-    &quot;selected_node_count&quot;: 5,
-    &quot;token_estimate&quot;: 89
+    &quot;selected_node_count&quot;: 4,
+    &quot;token_estimate&quot;: 164
   },
   &quot;mandatory_citations&quot;: [
-    &quot;5882a41d-7ad6-5c61-962e-33bbd1dfa003&quot;
+    &quot;5882a41d-7ad6-5c61-962e-33bbd1dfa003&quot;,
+    &quot;df36661a-e838-5845-ab9d-5b8f58234c72&quot;
   ],
   &quot;objective&quot;: &quot;\u00bfPor qu\u00e9 deber\u00eda esperar la publicaci\u00f3n si reportes, CI y Trace Explorer cuentan historias distintas?&quot;,
   &quot;output_contract&quot;: {
@@ -446,19 +424,34 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;La publicaci\u00f3n deber\u00eda esperar hasta que README, CI, reportes y Trace Explorer cuenten la misma historia. El responsable de release debe adjuntar `reports/benchmark.md`, `reports/metrics.json` y la captura de Trace Explorer al checklist de publicaci\u00f3n. Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus. La publicaci\u00f3n deber\u00eda esperar hasta que README, CI, reportes y Trace Explorer cuenten la depends_on esperar hasta que README, CI, reportes y Trace Explorer cuenten la misma historia. La publicaci\u00f3n deber\u00eda esperar hasta que README, CI, reportes y Trace Explorer cuenten la supports doc-4d90d78fa392-chunk-006. Citations: 5882a41d-7ad6-5c61-962e-33bbd1dfa003&quot;,
+  &quot;answer&quot;: &quot;La publicaci\u00f3n deber\u00eda esperar hasta que README, CI, reportes y Trace Explorer cuenten la misma historia. El responsable de release debe adjuntar `reports/benchmark.md`, `reports/metrics.json` y la captura de Trace Explorer al checklist de publicaci\u00f3n. Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus. Citations: 5882a41d-7ad6-5c61-962e-33bbd1dfa003, df36661a-e838-5845-ab9d-5b8f58234c72&quot;,
   &quot;citations&quot;: [
-    &quot;5882a41d-7ad6-5c61-962e-33bbd1dfa003&quot;
+    &quot;5882a41d-7ad6-5c61-962e-33bbd1dfa003&quot;,
+    &quot;df36661a-e838-5845-ab9d-5b8f58234c72&quot;
   ],
   &quot;claim_cards&quot;: [
     {
       &quot;claim_id&quot;: &quot;cand-deb03435&quot;,
       &quot;claim_text&quot;: &quot;La publicaci\u00f3n deber\u00eda esperar hasta que README, CI, reportes y Trace Explorer cuenten la misma historia&quot;,
       &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;deber\u00eda&quot;,
+        &quot;esperar&quot;,
+        &quot;explorer&quot;,
+        &quot;publicaci\u00f3n&quot;,
+        &quot;reportes&quot;,
+        &quot;trace&quot;
+      ],
       &quot;evidence_id&quot;: &quot;5882a41d-7ad6-5c61-962e-33bbd1dfa003&quot;,
       &quot;frame_id&quot;: &quot;fr-ab55a0be&quot;,
       &quot;graph_origin&quot;: &quot;base_compiled&quot;,
       &quot;graph_score&quot;: 0.86,
+      &quot;quote&quot;: &quot;&quot;,
+      &quot;secondary_quote&quot;: {
+        &quot;evidence_id&quot;: &quot;df36661a-e838-5845-ab9d-5b8f58234c72&quot;,
+        &quot;quote&quot;: &quot;El Trace Explorer interactivo se escribe en `reports/ui/index.html`&quot;,
+        &quot;source_id&quot;: &quot;doc-0362bc7ef377&quot;
+      },
       &quot;source_id&quot;: &quot;doc-4d90d78fa392&quot;,
       &quot;support_hash&quot;: &quot;e6685440d92a4c3c62cab0666ec564504863936af5fc8eeb475a63141e4ce827&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
@@ -471,6 +464,7 @@ Context:
       &quot;frame_id&quot;: &quot;fr-3383faed&quot;,
       &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
       &quot;graph_score&quot;: 0.58,
+      &quot;quote&quot;: &quot;&quot;,
       &quot;source_id&quot;: &quot;doc-f5d24521a813&quot;,
       &quot;support_hash&quot;: &quot;5ec2b20d4439164c7cfee6a5ec4e353509f261f5eeaa5d200d0dea3a97f345da&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
@@ -483,6 +477,7 @@ Context:
       &quot;frame_id&quot;: &quot;fr-10c9f268&quot;,
       &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
       &quot;graph_score&quot;: 0.525,
+      &quot;quote&quot;: &quot;&quot;,
       &quot;source_id&quot;: &quot;doc-2364a8d77202&quot;,
       &quot;support_hash&quot;: &quot;0c2d7962333a3602d4086a86218a13a6909ccc076a3e6bc3255a284c36ef0086&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
@@ -499,7 +494,7 @@ Context:
     ],
     &quot;graph_conflicts&quot;: 0,
     &quot;graph_selected_claims&quot;: 3,
-    &quot;graph_selected_paths&quot;: 2,
+    &quot;graph_selected_paths&quot;: 3,
     &quot;missing_terms&quot;: [
       &quot;cuentan&quot;,
       &quot;distintas&quot;,
@@ -523,70 +518,47 @@ Context:
     &quot;activated_node_count&quot;: 20,
     &quot;claim_cards&quot;: [
       {
-        &quot;claim_id&quot;: &quot;cand-deb03435&quot;,
         &quot;claim_text&quot;: &quot;La publicaci\u00f3n deber\u00eda esperar hasta que README, CI, reportes y Trace Explorer cuenten la misma historia&quot;,
-        &quot;claim_type&quot;: &quot;requirement&quot;,
         &quot;evidence_id&quot;: &quot;5882a41d-7ad6-5c61-962e-33bbd1dfa003&quot;,
-        &quot;frame_id&quot;: &quot;fr-ab55a0be&quot;,
-        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
-        &quot;graph_score&quot;: 0.86,
-        &quot;source_id&quot;: &quot;doc-4d90d78fa392&quot;,
-        &quot;support_hash&quot;: &quot;e6685440d92a4c3c62cab0666ec564504863936af5fc8eeb475a63141e4ce827&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;secondary_evidence_id&quot;: &quot;df36661a-e838-5845-ab9d-5b8f58234c72&quot;,
+        &quot;secondary_quote&quot;: &quot;El Trace Explorer interactivo se escribe en `reports/ui/index.html`&quot;
       },
       {
-        &quot;claim_id&quot;: &quot;cand-4d5191f4&quot;,
-        &quot;claim_text&quot;: &quot;El responsable de release debe adjuntar `reports/benchmark.md`, `reports/metrics.json` y la captura de Trace Explorer al checklist de publicaci\u00f3n&quot;,
-        &quot;claim_type&quot;: &quot;requirement&quot;,
-        &quot;evidence_id&quot;: &quot;&quot;,
-        &quot;frame_id&quot;: &quot;fr-3383faed&quot;,
-        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
-        &quot;graph_score&quot;: 0.58,
-        &quot;source_id&quot;: &quot;doc-f5d24521a813&quot;,
-        &quot;support_hash&quot;: &quot;5ec2b20d4439164c7cfee6a5ec4e353509f261f5eeaa5d200d0dea3a97f345da&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;claim_text&quot;: &quot;El responsable de release debe adjuntar `reports/benchmark.md`, `reports/metrics.json` y la captura de Trace Explorer al checklist de publicaci\u00f3n&quot;
       },
       {
-        &quot;claim_id&quot;: &quot;cand-15bac2c7&quot;,
-        &quot;claim_text&quot;: &quot;Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus&quot;,
-        &quot;claim_type&quot;: &quot;requirement&quot;,
-        &quot;evidence_id&quot;: &quot;&quot;,
-        &quot;frame_id&quot;: &quot;fr-10c9f268&quot;,
-        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
-        &quot;graph_score&quot;: 0.525,
-        &quot;source_id&quot;: &quot;doc-2364a8d77202&quot;,
-        &quot;support_hash&quot;: &quot;0c2d7962333a3602d4086a86218a13a6909ccc076a3e6bc3255a284c36ef0086&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;claim_text&quot;: &quot;Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus&quot;
       }
     ],
     &quot;conflict_cards&quot;: [],
-    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;instruction&quot;: &quot;Answer from claim_cards first. Use path_cards only as connectors. Do not infer beyond this packet.&quot;,
     &quot;objective&quot;: &quot;\u00bfPor qu\u00e9 deber\u00eda esperar la publicaci\u00f3n si reportes, CI y Trace Explorer cuentan historias distintas?&quot;,
     &quot;path_cards&quot;: [
       {
         &quot;evidence_id&quot;: &quot;5882a41d-7ad6-5c61-962e-33bbd1dfa003&quot;,
-        &quot;path_id&quot;: &quot;path-cae85772&quot;,
         &quot;relation&quot;: &quot;depends_on&quot;,
-        &quot;score&quot;: 0.884,
-        &quot;source_label&quot;: &quot;La publicaci\u00f3n deber\u00eda esperar hasta que README, CI, reportes y Trace Explorer cuenten la&quot;,
-        &quot;support_hash&quot;: &quot;d9b19ced501f1e0787cdecc88c4aca0c6395cae90e4174b104128844c7b77db7&quot;,
-        &quot;target_label&quot;: &quot;esperar hasta que README, CI, reportes y Trace Explorer cuenten la misma historia&quot;,
-        &quot;target_type&quot;: &quot;entity&quot;
+        &quot;source_label&quot;: &quot;La publicaci\u00f3n deber\u00eda esperar hasta que README, CI, reportes y&quot;,
+        &quot;support_hash&quot;: &quot;3bbf23d51995010d2159bf586a8a6af4baf9c42fbcb9f6742d83a9d2d77dde90&quot;,
+        &quot;target_label&quot;: &quot;El responsable de release debe adjuntar `reports/benchmark.md`, `reports/metrics.json` y la&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;df36661a-e838-5845-ab9d-5b8f58234c72&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;source_label&quot;: &quot;La publicaci\u00f3n deber\u00eda esperar hasta que README, CI, reportes y&quot;,
+        &quot;support_hash&quot;: &quot;f9c5baa0dbeed3118d406d4384e58b89ca35a447a51949303f87fe7ee8eccbb4&quot;,
+        &quot;target_label&quot;: &quot;El Trace Explorer interactivo se escribe en `reports/ui/index.html`&quot;
       },
       {
         &quot;evidence_id&quot;: &quot;5882a41d-7ad6-5c61-962e-33bbd1dfa003&quot;,
-        &quot;path_id&quot;: &quot;path-01b7e955&quot;,
-        &quot;relation&quot;: &quot;supports&quot;,
-        &quot;score&quot;: 0.841,
-        &quot;source_label&quot;: &quot;La publicaci\u00f3n deber\u00eda esperar hasta que README, CI, reportes y Trace Explorer cuenten la&quot;,
-        &quot;support_hash&quot;: &quot;d9b19ced501f1e0787cdecc88c4aca0c6395cae90e4174b104128844c7b77db7&quot;,
-        &quot;target_label&quot;: &quot;doc-4d90d78fa392-chunk-006&quot;,
-        &quot;target_type&quot;: &quot;evidence&quot;
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;source_label&quot;: &quot;El responsable de release debe adjuntar `reports/benchmark.md`, `reports/metrics.json` y la&quot;,
+        &quot;support_hash&quot;: &quot;3bbf23d51995010d2159bf586a8a6af4baf9c42fbcb9f6742d83a9d2d77dde90&quot;,
+        &quot;target_label&quot;: &quot;La publicaci\u00f3n deber\u00eda esperar hasta que README, CI, reportes y&quot;
       }
     ],
     &quot;selected_edge_count&quot;: 2,
-    &quot;selected_node_count&quot;: 5,
-    &quot;token_estimate&quot;: 89
+    &quot;selected_node_count&quot;: 4,
+    &quot;token_estimate&quot;: 164
   },
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []

@@ -5,8 +5,16 @@ import json
 from typer.testing import CliRunner
 
 from gspgemma.cli import app
-from gspgemma.graph.pipeline import build_graph_index, graph_retrieve
+from gspgemma.compiler.pipeline import compile_evidence
+from gspgemma.graph.pipeline import (
+    build_graph_index,
+    build_graph_task_projection,
+    graph_retrieve,
+)
+from gspgemma.ingest.pipeline import build_corpus_index
 from gspgemma.paths import PROJECT_ROOT
+from gspgemma.projection.pipeline import build_task_projection
+from gspgemma.retrieval.pipeline import retrieve_evidence
 
 runner = CliRunner()
 
@@ -43,6 +51,43 @@ def test_graph_retrieve_returns_compact_supported_paths(tmp_path) -> None:
     assert all(path["support_hash"] for path in report["path_cards"])
 
 
+def test_graph_projection_preserves_compiled_claim_support(tmp_path) -> None:
+    db_path = tmp_path / "corpus.sqlite"
+    corpus_dir = PROJECT_ROOT / "examples" / "eval_corpus_v2"
+    build_graph_index(corpus_dir, db_path=db_path)
+    query = (
+        "How does a reviewer connect stored chunks, retrieved evidence, "
+        "and final model prompts?"
+    )
+
+    corpus_index = build_corpus_index(corpus_dir)
+    evidence_bundle = retrieve_evidence(query, index=corpus_index)
+    compiled = compile_evidence(evidence_bundle)
+    base_projection = build_task_projection(
+        compiled["compilation_bundle"],
+        query=query,
+        category="multi_hop",
+    )
+    graph_report = graph_retrieve(query, db_path=db_path, token_budget=420)
+    graph_projection = build_graph_task_projection(
+        query=query,
+        graph_retrieval=graph_report,
+        base_projection=base_projection,
+        evidence_bundle=evidence_bundle,
+    )
+
+    base_cards = base_projection["profile"]["claim_cards"]
+    graph_cards = graph_projection["profile"]["claim_cards"]
+    prompt_cards = graph_projection["profile"]["graph_task_packet"]["claim_cards"]
+    assert len(graph_cards) >= len(base_cards)
+    assert len(prompt_cards) >= len(base_cards)
+    assert all(card.get("claim_text") for card in graph_cards[: len(base_cards)])
+    assert all(card.get("claim_text") for card in prompt_cards[: len(base_cards)])
+    assert all(card.get("evidence_id") for card in prompt_cards[: len(base_cards)])
+    if any("secondary_quote" in card for card in base_cards):
+        assert any("secondary_quote" in card for card in graph_cards)
+
+
 def test_graph_cli_writes_reports_and_graph_compiled_answer(tmp_path) -> None:
     result = runner.invoke(
         app,
@@ -74,4 +119,3 @@ def test_graph_cli_writes_reports_and_graph_compiled_answer(tmp_path) -> None:
     assert graph_report["path_cards"]
     assert answer["mode"] == "graph-compiled"
     assert answer["citations"]
-

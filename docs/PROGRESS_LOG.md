@@ -545,3 +545,32 @@ Persistent external memory for this project. Update this file whenever project s
   - `graph-compiled` is now a working GSP graph layer and exposes compact graph paths with supported edges;
   - it improves expected-claim support over `compiled` in the English Ollama run (`0.479167` vs `0.4375`) but does not yet beat `compiled` in total quality, support, compression, or quality per token;
   - this is a useful v1 because it makes the next target measurable: graph paths must increase multi-hop coverage without adding enough packet overhead to reduce small-model efficiency.
+
+### Graph-Compiled Packet Hardening Update
+
+- Implemented the first pragmatic hardening pass for `graph-compiled` after v1 benchmark review:
+  - graph retrieval now prefers claim-to-claim `depends_on` / `contradicts` paths over trivial claim-to-evidence hops;
+  - graph task projection now preserves the rich compiled claim cards for audit/metrics while sending a smaller prompt-oriented `graph_task_packet`;
+  - duplicate quotes are suppressed when `quote` equals `claim_text`;
+  - secondary multi-hop citations from compiled claim cards are preserved;
+  - the graph prompt now tells Gemma to answer from `claim_cards` first and use `path_cards` only as connectors;
+  - the mock provider no longer turns graph paths into standalone unsupported answer claims.
+- Added regression coverage:
+  - `graph_task_packet` must preserve compiled claim support in compact form;
+  - graph projection must keep prompt claim cards citable and maintain secondary quote evidence when present.
+- Final regenerated English report:
+  - provider `ollama`;
+  - model `gemma2:2b`;
+  - rows `96`;
+  - `raw`: quality `0.239236`, certainty `0.152083`, claim support `0.041667`, expected support `0.0`, compression `1.0`, workload `1.394167`;
+  - `rag`: quality `0.804861`, certainty `0.807465`, claim support `0.677083`, expected support `0.756944`, compression `1.0`, workload `1.144167`;
+  - `compiled`: quality `0.763542`, certainty `0.760417`, claim support `0.770833`, expected support `0.4375`, compression `1.615971`, workload `0.601667`;
+  - `graph-compiled`: quality `0.735417`, certainty `0.733681`, claim support `0.694444`, expected support `0.4375`, compression `0.397598`, workload `1.644167`, graph edge support `0.861111`, path coverage `0.463134`, multi-hop path success `0.5`.
+- Final regenerated Spanish report:
+  - provider `mock`;
+  - rows `96`;
+  - `graph-compiled`: quality `0.744792`, certainty `0.760069`, claim support `0.680556`, expected support `0.5625`, compression `0.44124`, workload `1.704167`, path coverage `0.453212`.
+- Interpretation:
+  - the hardening improves `graph-compiled` versus graph v1 on English Ollama quality (`0.735417` vs `0.705208`) and claim support (`0.694444` vs `0.583333`);
+  - it still does not beat `compiled`, especially on compression and prompt workload;
+  - the next technical target is a query-aware graph packet budgeter that selects fewer prompt claim cards and only keeps paths that add expected-claim coverage.

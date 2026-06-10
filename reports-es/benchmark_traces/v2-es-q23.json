@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-06-09T20:40:56Z",
+  "generated_at": "2026-06-10T00:02:11Z",
   "model": "mock",
   "provider": "mock",
   "query": "\u00bfQu\u00e9 exactamente deber\u00eda inspeccionar un revisor para confiar en el benchmark?",
@@ -38,7 +38,7 @@
       "graph_task_packet": {},
       "hard_question_retention": 0.0,
       "input_token_count": 79,
-      "latency_ms": 0.005,
+      "latency_ms": 0.004,
       "mode": "raw",
       "model": "mock",
       "multi_hop_path_success": 0.0,
@@ -239,7 +239,7 @@
       "graph_task_packet": {},
       "hard_question_retention": 0.0,
       "input_token_count": 32,
-      "latency_ms": 0.004,
+      "latency_ms": 0.005,
       "mode": "compiled",
       "model": "mock",
       "multi_hop_path_success": 0.0,
@@ -285,11 +285,11 @@
     {
       "abstention_correctness": 1.0,
       "abstention_rate": 0.0,
-      "answer": "El revisor deber\u00eda poder inspeccionar base de datos, consulta, prompt, respuesta, citas y puntaje de benchmark. El benchmark deber\u00eda incluir preguntas que no se responden con una sola b\u00fasqueda de frase exacta. El benchmark deber\u00eda penalizar respuestas no respaldadas que carecen de citas v\u00e1lidas. El revisor deber\u00eda poder inspeccionar base de datos, consulta, prompt, respuesta, citas y puntaje depends_on poder inspeccionar base de datos, consulta, prompt, respuesta, citas y puntaje de benchmark. El revisor deber\u00eda poder inspeccionar base de datos, consulta, prompt, respuesta, citas y puntaje depends_on El benchmark deber\u00eda incluir preguntas que no se responden con una sola b\u00fasqueda de. Citations: b31abd06-bfd5-5b80-b5f5-7a756a216963",
-      "answer_quality_per_input_token": 0.576923,
+      "answer": "El revisor deber\u00eda poder inspeccionar base de datos, consulta, prompt, respuesta, citas y puntaje de benchmark. El benchmark deber\u00eda incluir preguntas que no se responden con una sola b\u00fasqueda de frase exacta. El benchmark deber\u00eda penalizar respuestas no respaldadas que carecen de citas v\u00e1lidas. Citations: b31abd06-bfd5-5b80-b5f5-7a756a216963",
+      "answer_quality_per_input_token": 0.219298,
       "answer_relevance": 0.454545,
       "category": "observability",
-      "certainty_score": 0.735,
+      "certainty_score": 0.641667,
       "citation_id_validity": 1.0,
       "citation_validity": 1.0,
       "citations": [
@@ -300,10 +300,17 @@
           "claim_id": "cand-2956b546",
           "claim_text": "El revisor deber\u00eda poder inspeccionar base de datos, consulta, prompt, respuesta, citas y puntaje de benchmark",
           "claim_type": "requirement",
+          "coverage_terms": [
+            "benchmark",
+            "deber\u00eda",
+            "inspeccionar",
+            "revisor"
+          ],
           "evidence_id": "b31abd06-bfd5-5b80-b5f5-7a756a216963",
           "frame_id": "fr-cb4e3226",
           "graph_origin": "base_compiled",
           "graph_score": 0.86,
+          "quote": "",
           "source_id": "doc-4d90d78fa392",
           "support_hash": "8648196f86c05f733da571205a5c1d6311cc079dbd055df203a5c50cdac0d0ce",
           "support_status": "supported"
@@ -316,6 +323,7 @@
           "frame_id": "fr-895f5abb",
           "graph_origin": "graph_retrieval",
           "graph_score": 0.572143,
+          "quote": "",
           "source_id": "doc-4d90d78fa392",
           "support_hash": "131cd0beddc100f9297f6c501736e82b8fd8986f1569edd0c2f26265243929d8",
           "support_status": "supported"
@@ -328,14 +336,15 @@
           "frame_id": "fr-a8d37991",
           "graph_origin": "graph_retrieval",
           "graph_score": 0.572143,
+          "quote": "",
           "source_id": "doc-da3fa9dd67c5",
           "support_hash": "019cafcd21a4f7af3fd806022f00e8e09c232c8a1c7518d4ad466e18cf03ee70",
           "support_status": "supported"
         }
       ],
-      "claim_support_rate": 0.6,
+      "claim_support_rate": 0.333333,
       "complexity_score": 2.0,
-      "context_compression_ratio": 0.759615,
+      "context_compression_ratio": 0.519737,
       "contradiction_cluster_count": 0,
       "contradiction_surface_rate": 0.0,
       "coverage_summary": {
@@ -347,7 +356,7 @@
         ],
         "graph_conflicts": 0,
         "graph_selected_claims": 3,
-        "graph_selected_paths": 2,
+        "graph_selected_paths": 3,
         "missing_terms": [
           "confiar",
           "exactamente",
@@ -364,7 +373,7 @@
         ]
       },
       "difficulty": "medium",
-      "direct_answer_rate": 0.0,
+      "direct_answer_rate": 1.0,
       "eval_count": null,
       "expected_claim_coverage": 0.5,
       "expected_claim_support_rate": 0.5,
@@ -372,97 +381,72 @@
         "El revisor deber\u00eda inspeccionar base de datos, consulta, prompt, respuesta, citas y score de benchmark.",
         "Trace Explorer muestra consulta, BD y conteos de datos almacenados, y prompt enviado al modelo."
       ],
-      "extra_claim_rate": 0.4,
+      "extra_claim_rate": 0.666667,
       "graph_edge_support_rate": 1.0,
       "graph_node_recall": 0.5,
       "graph_task_packet": {
         "activated_node_count": 20,
         "claim_cards": [
           {
-            "claim_id": "cand-2956b546",
             "claim_text": "El revisor deber\u00eda poder inspeccionar base de datos, consulta, prompt, respuesta, citas y puntaje de benchmark",
-            "claim_type": "requirement",
-            "evidence_id": "b31abd06-bfd5-5b80-b5f5-7a756a216963",
-            "frame_id": "fr-cb4e3226",
-            "graph_origin": "base_compiled",
-            "graph_score": 0.86,
-            "source_id": "doc-4d90d78fa392",
-            "support_hash": "8648196f86c05f733da571205a5c1d6311cc079dbd055df203a5c50cdac0d0ce",
-            "support_status": "supported"
+            "evidence_id": "b31abd06-bfd5-5b80-b5f5-7a756a216963"
           },
           {
-            "claim_id": "cand-bf687ae9",
-            "claim_text": "El benchmark deber\u00eda incluir preguntas que no se responden con una sola b\u00fasqueda de frase exacta",
-            "claim_type": "requirement",
-            "evidence_id": "",
-            "frame_id": "fr-895f5abb",
-            "graph_origin": "graph_retrieval",
-            "graph_score": 0.572143,
-            "source_id": "doc-4d90d78fa392",
-            "support_hash": "131cd0beddc100f9297f6c501736e82b8fd8986f1569edd0c2f26265243929d8",
-            "support_status": "supported"
+            "claim_text": "El benchmark deber\u00eda incluir preguntas que no se responden con una sola b\u00fasqueda de frase exacta"
           },
           {
-            "claim_id": "cand-ee8a0df8",
-            "claim_text": "El benchmark deber\u00eda penalizar respuestas no respaldadas que carecen de citas v\u00e1lidas",
-            "claim_type": "requirement",
-            "evidence_id": "",
-            "frame_id": "fr-a8d37991",
-            "graph_origin": "graph_retrieval",
-            "graph_score": 0.572143,
-            "source_id": "doc-da3fa9dd67c5",
-            "support_hash": "019cafcd21a4f7af3fd806022f00e8e09c232c8a1c7518d4ad466e18cf03ee70",
-            "support_status": "supported"
+            "claim_text": "El benchmark deber\u00eda penalizar respuestas no respaldadas que carecen de citas v\u00e1lidas"
           }
         ],
         "conflict_cards": [],
-        "instruction": "Use these paths only; do not infer beyond the graph packet.",
+        "instruction": "Answer from claim_cards first. Use path_cards only as connectors. Do not infer beyond this packet.",
         "objective": "\u00bfQu\u00e9 exactamente deber\u00eda inspeccionar un revisor para confiar en el benchmark?",
         "path_cards": [
           {
             "evidence_id": "b31abd06-bfd5-5b80-b5f5-7a756a216963",
-            "path_id": "path-4b4decc5",
             "relation": "depends_on",
-            "score": 0.855428,
-            "source_label": "El revisor deber\u00eda poder inspeccionar base de datos, consulta, prompt, respuesta, citas y puntaje",
-            "support_hash": "08df08bbf19b2f9e8a1d86f02a4f4e4d4ff8eee2fcf45b5ac82adf92f7bbdd63",
-            "target_label": "poder inspeccionar base de datos, consulta, prompt, respuesta, citas y puntaje de benchmark",
-            "target_type": "entity"
+            "source_label": "El revisor deber\u00eda poder inspeccionar base de datos, consulta, prompt,",
+            "support_hash": "e2f369b84cad373ad1e2098d1b576c2426963c7f12ff288c6417e132bd21f8ee",
+            "target_label": "El benchmark deber\u00eda incluir preguntas que no se responden con"
           },
           {
             "evidence_id": "b31abd06-bfd5-5b80-b5f5-7a756a216963",
-            "path_id": "path-e47f77ca",
             "relation": "depends_on",
-            "score": 0.837429,
-            "source_label": "El revisor deber\u00eda poder inspeccionar base de datos, consulta, prompt, respuesta, citas y puntaje",
+            "source_label": "El revisor deber\u00eda poder inspeccionar base de datos, consulta, prompt,",
+            "support_hash": "3f2b1fbfec4dd4595e5fdeb6a3f7b33e64dc948ee79aa06788953a7fa799e575",
+            "target_label": "El benchmark deber\u00eda penalizar respuestas no respaldadas que carecen de"
+          },
+          {
+            "evidence_id": "b31abd06-bfd5-5b80-b5f5-7a756a216963",
+            "relation": "depends_on",
+            "source_label": "El benchmark deber\u00eda incluir preguntas que no se responden con",
             "support_hash": "e2f369b84cad373ad1e2098d1b576c2426963c7f12ff288c6417e132bd21f8ee",
-            "target_label": "El benchmark deber\u00eda incluir preguntas que no se responden con una sola b\u00fasqueda de",
-            "target_type": "claim"
+            "target_label": "El revisor deber\u00eda poder inspeccionar base de datos, consulta, prompt,"
           }
         ],
         "selected_edge_count": 2,
-        "selected_node_count": 4,
-        "token_estimate": 104
+        "selected_node_count": 3,
+        "token_estimate": 152
       },
       "hard_question_retention": 0.0,
-      "input_token_count": 104,
-      "latency_ms": 0.01,
+      "input_token_count": 152,
+      "latency_ms": 0.013,
       "mode": "graph-compiled",
       "model": "mock",
       "multi_hop_path_success": 0.0,
-      "noise_filtering_gain": -0.189873,
+      "noise_filtering_gain": -0.308017,
       "parse_status": "valid_json",
       "path_coverage": 0.571429,
-      "prompt": "Use only the compact Graph Task Packet. Follow path_cards when combining facts. Every factual sentence must cite an evidence_id from mandatory_citations. Surface conflict_cards explicitly and do not infer beyond this graph packet.\nReturn strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.\ncitations must be an array of evidence_id strings and may be empty.\n\nQuestion:\n\u00bfQu\u00e9 exactamente deber\u00eda inspeccionar un revisor para confiar en el benchmark?\n\nContext:\n{\n  \"graph_task_packet\": {\n    \"activated_node_count\": 20,\n    \"claim_cards\": [\n      {\n        \"claim_id\": \"cand-2956b546\",\n        \"claim_text\": \"El revisor deber\\u00eda poder inspeccionar base de datos, consulta, prompt, respuesta, citas y puntaje de benchmark\",\n        \"claim_type\": \"requirement\",\n        \"evidence_id\": \"b31abd06-bfd5-5b80-b5f5-7a756a216963\",\n        \"frame_id\": \"fr-cb4e3226\",\n        \"graph_origin\": \"base_compiled\",\n        \"graph_score\": 0.86,\n        \"source_id\": \"doc-4d90d78fa392\",\n        \"support_hash\": \"8648196f86c05f733da571205a5c1d6311cc079dbd055df203a5c50cdac0d0ce\",\n        \"support_status\": \"supported\"\n      },\n      {\n        \"claim_id\": \"cand-bf687ae9\",\n        \"claim_text\": \"El benchmark deber\\u00eda incluir preguntas que no se responden con una sola b\\u00fasqueda de frase exacta\",\n        \"claim_type\": \"requirement\",\n        \"evidence_id\": \"\",\n        \"frame_id\": \"fr-895f5abb\",\n        \"graph_origin\": \"graph_retrieval\",\n        \"graph_score\": 0.572143,\n        \"source_id\": \"doc-4d90d78fa392\",\n        \"support_hash\": \"131cd0beddc100f9297f6c501736e82b8fd8986f1569edd0c2f26265243929d8\",\n        \"support_status\": \"supported\"\n      },\n      {\n        \"claim_id\": \"cand-ee8a0df8\",\n        \"claim_text\": \"El benchmark deber\\u00eda penalizar respuestas no respaldadas que carecen de citas v\\u00e1lidas\",\n        \"claim_type\": \"requirement\",\n        \"evidence_id\": \"\",\n        \"frame_id\": \"fr-a8d37991\",\n        \"graph_origin\": \"graph_retrieval\",\n        \"graph_score\": 0.572143,\n        \"source_id\": \"doc-da3fa9dd67c5\",\n        \"support_hash\": \"019cafcd21a4f7af3fd806022f00e8e09c232c8a1c7518d4ad466e18cf03ee70\",\n        \"support_status\": \"supported\"\n      }\n    ],\n    \"conflict_cards\": [],\n    \"instruction\": \"Use these paths only; do not infer beyond the graph packet.\",\n    \"objective\": \"\\u00bfQu\\u00e9 exactamente deber\\u00eda inspeccionar un revisor para confiar en el benchmark?\",\n    \"path_cards\": [\n      {\n        \"evidence_id\": \"b31abd06-bfd5-5b80-b5f5-7a756a216963\",\n        \"path_id\": \"path-4b4decc5\",\n        \"relation\": \"depends_on\",\n        \"score\": 0.855428,\n        \"source_label\": \"El revisor deber\\u00eda poder inspeccionar base de datos, consulta, prompt, respuesta, citas y puntaje\",\n        \"support_hash\": \"08df08bbf19b2f9e8a1d86f02a4f4e4d4ff8eee2fcf45b5ac82adf92f7bbdd63\",\n        \"target_label\": \"poder inspeccionar base de datos, consulta, prompt, respuesta, citas y puntaje de benchmark\",\n        \"target_type\": \"entity\"\n      },\n      {\n        \"evidence_id\": \"b31abd06-bfd5-5b80-b5f5-7a756a216963\",\n        \"path_id\": \"path-e47f77ca\",\n        \"relation\": \"depends_on\",\n        \"score\": 0.837429,\n        \"source_label\": \"El revisor deber\\u00eda poder inspeccionar base de datos, consulta, prompt, respuesta, citas y puntaje\",\n        \"support_hash\": \"e2f369b84cad373ad1e2098d1b576c2426963c7f12ff288c6417e132bd21f8ee\",\n        \"target_label\": \"El benchmark deber\\u00eda incluir preguntas que no se responden con una sola b\\u00fasqueda de\",\n        \"target_type\": \"claim\"\n      }\n    ],\n    \"selected_edge_count\": 2,\n    \"selected_node_count\": 4,\n    \"token_estimate\": 104\n  },\n  \"mandatory_citations\": [\n    \"b31abd06-bfd5-5b80-b5f5-7a756a216963\"\n  ],\n  \"objective\": \"\\u00bfQu\\u00e9 exactamente deber\\u00eda inspeccionar un revisor para confiar en el benchmark?\",\n  \"output_contract\": {\n    \"citation_format\": \"evidence_id\",\n    \"format\": \"verdict_with_evidence\",\n    \"max_tokens\": 700,\n    \"required_fields\": [\n      \"answer\",\n      \"citations\",\n      \"unsupported_claims\"\n    ]\n  },\n  \"uncertainty_notes\": []\n}\n",
+      "prompt": "Use only the compact Graph Task Packet. Answer primarily from claim_cards. Use path_cards only to connect claim_cards, resolve multi-hop questions, or surface conflicts. Every factual sentence must cite an evidence_id from mandatory_citations. Do not cite path_cards without a matching claim_card or evidence_id, and do not infer beyond this graph packet.\nReturn strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.\ncitations must be an array of evidence_id strings and may be empty.\n\nQuestion:\n\u00bfQu\u00e9 exactamente deber\u00eda inspeccionar un revisor para confiar en el benchmark?\n\nContext:\n{\n  \"graph_task_packet\": {\n    \"activated_node_count\": 20,\n    \"claim_cards\": [\n      {\n        \"claim_text\": \"El revisor deber\\u00eda poder inspeccionar base de datos, consulta, prompt, respuesta, citas y puntaje de benchmark\",\n        \"evidence_id\": \"b31abd06-bfd5-5b80-b5f5-7a756a216963\"\n      },\n      {\n        \"claim_text\": \"El benchmark deber\\u00eda incluir preguntas que no se responden con una sola b\\u00fasqueda de frase exacta\"\n      },\n      {\n        \"claim_text\": \"El benchmark deber\\u00eda penalizar respuestas no respaldadas que carecen de citas v\\u00e1lidas\"\n      }\n    ],\n    \"conflict_cards\": [],\n    \"instruction\": \"Answer from claim_cards first. Use path_cards only as connectors. Do not infer beyond this packet.\",\n    \"objective\": \"\\u00bfQu\\u00e9 exactamente deber\\u00eda inspeccionar un revisor para confiar en el benchmark?\",\n    \"path_cards\": [\n      {\n        \"evidence_id\": \"b31abd06-bfd5-5b80-b5f5-7a756a216963\",\n        \"relation\": \"depends_on\",\n        \"source_label\": \"El revisor deber\\u00eda poder inspeccionar base de datos, consulta, prompt,\",\n        \"support_hash\": \"e2f369b84cad373ad1e2098d1b576c2426963c7f12ff288c6417e132bd21f8ee\",\n        \"target_label\": \"El benchmark deber\\u00eda incluir preguntas que no se responden con\"\n      },\n      {\n        \"evidence_id\": \"b31abd06-bfd5-5b80-b5f5-7a756a216963\",\n        \"relation\": \"depends_on\",\n        \"source_label\": \"El revisor deber\\u00eda poder inspeccionar base de datos, consulta, prompt,\",\n        \"support_hash\": \"3f2b1fbfec4dd4595e5fdeb6a3f7b33e64dc948ee79aa06788953a7fa799e575\",\n        \"target_label\": \"El benchmark deber\\u00eda penalizar respuestas no respaldadas que carecen de\"\n      },\n      {\n        \"evidence_id\": \"b31abd06-bfd5-5b80-b5f5-7a756a216963\",\n        \"relation\": \"depends_on\",\n        \"source_label\": \"El benchmark deber\\u00eda incluir preguntas que no se responden con\",\n        \"support_hash\": \"e2f369b84cad373ad1e2098d1b576c2426963c7f12ff288c6417e132bd21f8ee\",\n        \"target_label\": \"El revisor deber\\u00eda poder inspeccionar base de datos, consulta, prompt,\"\n      }\n    ],\n    \"selected_edge_count\": 2,\n    \"selected_node_count\": 3,\n    \"token_estimate\": 152\n  },\n  \"mandatory_citations\": [\n    \"b31abd06-bfd5-5b80-b5f5-7a756a216963\"\n  ],\n  \"objective\": \"\\u00bfQu\\u00e9 exactamente deber\\u00eda inspeccionar un revisor para confiar en el benchmark?\",\n  \"output_contract\": {\n    \"citation_format\": \"evidence_id\",\n    \"format\": \"verdict_with_evidence\",\n    \"max_tokens\": 700,\n    \"required_fields\": [\n      \"answer\",\n      \"citations\",\n      \"unsupported_claims\"\n    ]\n  },\n  \"uncertainty_notes\": []\n}\n",
       "prompt_eval_count": null,
-      "prompt_workload_score": 1.06,
+      "prompt_workload_score": 1.54,
       "provider": "mock",
-      "quality_per_1k_input_tokens": 5.913462,
-      "quality_score": 0.615,
+      "quality_per_1k_input_tokens": 4.002191,
+      "quality_score": 0.608333,
       "query": "\u00bfQu\u00e9 exactamente deber\u00eda inspeccionar un revisor para confiar en el benchmark?",
       "question_id": "v2-es-q23",
       "raw_provider_response": {
-        "answer": "El revisor deber\u00eda poder inspeccionar base de datos, consulta, prompt, respuesta, citas y puntaje de benchmark. El benchmark deber\u00eda incluir preguntas que no se responden con una sola b\u00fasqueda de frase exacta. El benchmark deber\u00eda penalizar respuestas no respaldadas que carecen de citas v\u00e1lidas. El revisor deber\u00eda poder inspeccionar base de datos, consulta, prompt, respuesta, citas y puntaje depends_on poder inspeccionar base de datos, consulta, prompt, respuesta, citas y puntaje de benchmark. El revisor deber\u00eda poder inspeccionar base de datos, consulta, prompt, respuesta, citas y puntaje depends_on El benchmark deber\u00eda incluir preguntas que no se responden con una sola b\u00fasqueda de. Citations: b31abd06-bfd5-5b80-b5f5-7a756a216963",
+        "answer": "El revisor deber\u00eda poder inspeccionar base de datos, consulta, prompt, respuesta, citas y puntaje de benchmark. El benchmark deber\u00eda incluir preguntas que no se responden con una sola b\u00fasqueda de frase exacta. El benchmark deber\u00eda penalizar respuestas no respaldadas que carecen de citas v\u00e1lidas. Citations: b31abd06-bfd5-5b80-b5f5-7a756a216963",
         "citations": [
           "b31abd06-bfd5-5b80-b5f5-7a756a216963"
         ],
@@ -476,8 +460,8 @@
         "18_notas_revision_reclutador.md"
       ],
       "semantic_support_similarity": 0.0,
-      "small_model_efficiency_score": 0.481481,
-      "supported_claims_per_100_input_tokens": 2.884615,
+      "small_model_efficiency_score": 0.437487,
+      "supported_claims_per_100_input_tokens": 0.657894,
       "thinking": "",
       "thinking_enabled": false,
       "thinking_enabled_rate": 0.0,
@@ -485,7 +469,7 @@
       "thinking_overhead_ratio": 0.0,
       "thinking_quality_gain": 0.0,
       "thinking_tokens_estimate": 0.0,
-      "unsupported_claim_rate": 0.4,
+      "unsupported_claim_rate": 0.666667,
       "unsupported_claims": [],
       "valid_json_rate": 1.0
     }

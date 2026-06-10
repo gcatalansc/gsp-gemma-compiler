@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -328,23 +328,23 @@ Context:
       <h3>Unsupported claim rate</h3>
       <div class="metric">1.0</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">102</div></div>
+    <div><h3>Input tokens</h3><div class="metric">150</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">0.529412</div>
+      <div class="metric">0.36</div>
     </div>
     <div>
       <h3>Workload</h3>
-      <div class="metric">1.04</div>
+      <div class="metric">1.52</div>
     </div>
     <div>
       <h3>Small model efficiency</h3>
-      <div class="metric">0.300471</div>
+      <div class="metric">0.28</div>
     </div>
   </div>
 
   <h3>Prompt</h3>
-  <pre>Use only the compact Graph Task Packet. Follow path_cards when combining facts. Every factual sentence must cite an evidence_id from mandatory_citations. Surface conflict_cards explicitly and do not infer beyond this graph packet.
+  <pre>Use only the compact Graph Task Packet. Answer primarily from claim_cards. Use path_cards only to connect claim_cards, resolve multi-hop questions, or surface conflicts. Every factual sentence must cite an evidence_id from mandatory_citations. Do not cite path_cards without a matching claim_card or evidence_id, and do not infer beyond this graph packet.
 Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
@@ -357,73 +357,49 @@ Context:
     &quot;activated_node_count&quot;: 20,
     &quot;claim_cards&quot;: [
       {
-        &quot;claim_id&quot;: &quot;cand-4311b2ab&quot;,
         &quot;claim_text&quot;: &quot;The interactive Trace Explorer is written to `reports/ui/index.html`&quot;,
-        &quot;claim_type&quot;: &quot;location&quot;,
         &quot;evidence_id&quot;: &quot;9cb93571-78c0-5771-8665-db7967c38515&quot;,
-        &quot;frame_id&quot;: &quot;fr-93226b39&quot;,
-        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
-        &quot;graph_score&quot;: 0.86,
-        &quot;source_id&quot;: &quot;doc-409dcdd0778d&quot;,
-        &quot;support_hash&quot;: &quot;be7a953afda0329c6b2d0f1e5f08bc2190043bc7b3bf951d6b833ba8fba5f8d6&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;secondary_evidence_id&quot;: &quot;d49c9fdb-5e91-5061-a78d-7e36d5f58e48&quot;,
+        &quot;secondary_quote&quot;: &quot;The Trace Explorer UI must show the prompt sent to the model&quot;
       },
       {
-        &quot;claim_id&quot;: &quot;cand-3e810e60&quot;,
-        &quot;claim_text&quot;: &quot;The release owner must attach `reports/benchmark.md`, `reports/metrics.json`, and the Trace Explorer screenshot to the release checklist&quot;,
-        &quot;claim_type&quot;: &quot;requirement&quot;,
-        &quot;evidence_id&quot;: &quot;&quot;,
-        &quot;frame_id&quot;: &quot;fr-b92dbb25&quot;,
-        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
-        &quot;graph_score&quot;: 0.58,
-        &quot;source_id&quot;: &quot;doc-fd9d117b92b5&quot;,
-        &quot;support_hash&quot;: &quot;72d0f06ad01188b749dd9cc8a4683ff007e4a4266729d552ffae6d8de45dfcae&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;claim_text&quot;: &quot;The release owner must attach `reports/benchmark.md`, `reports/metrics.json`, and the Trace Explorer screenshot to the release checklist&quot;
       },
       {
-        &quot;claim_id&quot;: &quot;cand-2a943a5f&quot;,
-        &quot;claim_text&quot;: &quot;Trace reports must make provenance auditable by linking retrieved evidence to compiled context&quot;,
-        &quot;claim_type&quot;: &quot;requirement&quot;,
-        &quot;evidence_id&quot;: &quot;&quot;,
-        &quot;frame_id&quot;: &quot;fr-0bd4e39f&quot;,
-        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
-        &quot;graph_score&quot;: 0.525,
-        &quot;source_id&quot;: &quot;doc-3b0c8101be96&quot;,
-        &quot;support_hash&quot;: &quot;871a7de8d2ca0f1251a5183fc2d004bfced186eecd9b26eb8943e03df5bb1329&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;claim_text&quot;: &quot;Trace reports must make provenance auditable by linking retrieved evidence to compiled context&quot;
       }
     ],
     &quot;conflict_cards&quot;: [],
-    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;instruction&quot;: &quot;Answer from claim_cards first. Use path_cards only as connectors. Do not infer beyond this packet.&quot;,
     &quot;objective&quot;: &quot;Why should publication wait if reports, CI, and Trace Explorer tell different stories?&quot;,
     &quot;path_cards&quot;: [
       {
-        &quot;evidence_id&quot;: &quot;&quot;,
-        &quot;path_id&quot;: &quot;path-4a1dea54&quot;,
         &quot;relation&quot;: &quot;depends_on&quot;,
-        &quot;score&quot;: 0.859,
-        &quot;source_label&quot;: &quot;The release owner must attach `reports/benchmark.md`, `reports/metrics.json`, and the Trace Explorer screenshot to the&quot;,
-        &quot;support_hash&quot;: &quot;72d0f06ad01188b749dd9cc8a4683ff007e4a4266729d552ffae6d8de45dfcae&quot;,
-        &quot;target_label&quot;: &quot;attach `reports/benchmark.md`, `reports/metrics.json`, and the Trace Explorer screenshot to the release checklist&quot;,
-        &quot;target_type&quot;: &quot;entity&quot;
+        &quot;source_label&quot;: &quot;The release owner must attach `reports/benchmark.md`, `reports/metrics.json`, and the Trace&quot;,
+        &quot;support_hash&quot;: &quot;916955d8fea763d6c99776050aec90ed6dd78bd2bfb36c8b7bbdab600c898008&quot;,
+        &quot;target_label&quot;: &quot;The final prompt for a single traced query must be&quot;
       },
       {
-        &quot;evidence_id&quot;: &quot;&quot;,
-        &quot;path_id&quot;: &quot;path-719e9e80&quot;,
         &quot;relation&quot;: &quot;depends_on&quot;,
-        &quot;score&quot;: 0.834,
-        &quot;source_label&quot;: &quot;The release owner must attach `reports/benchmark.md`, `reports/metrics.json`, and the Trace Explorer screenshot to the&quot;,
-        &quot;support_hash&quot;: &quot;916955d8fea763d6c99776050aec90ed6dd78bd2bfb36c8b7bbdab600c898008&quot;,
-        &quot;target_label&quot;: &quot;The final prompt for a single traced query must be visible in `reports/trace.json`&quot;,
-        &quot;target_type&quot;: &quot;claim&quot;
+        &quot;source_label&quot;: &quot;The release owner must attach `reports/benchmark.md`, `reports/metrics.json`, and the Trace&quot;,
+        &quot;support_hash&quot;: &quot;18680534752f3529debb03ffa35f09fba47523228b95926a6c810e540597332e&quot;,
+        &quot;target_label&quot;: &quot;Contract validation must pass before any benchmark report is accepted&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;9cb93571-78c0-5771-8665-db7967c38515&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;source_label&quot;: &quot;The interactive Trace Explorer is written to `reports/ui/index.html`&quot;,
+        &quot;support_hash&quot;: &quot;403f141ebf49f74555bf7b1e66888df8a35d7280886e0458e8d0b2cbc0998a05&quot;,
+        &quot;target_label&quot;: &quot;Single query traces are written to `reports/trace.json` and `reports/trace.html`&quot;
       }
     ],
-    &quot;selected_edge_count&quot;: 2,
-    &quot;selected_node_count&quot;: 5,
-    &quot;token_estimate&quot;: 102
+    &quot;selected_edge_count&quot;: 3,
+    &quot;selected_node_count&quot;: 6,
+    &quot;token_estimate&quot;: 150
   },
   &quot;mandatory_citations&quot;: [
-    &quot;9cb93571-78c0-5771-8665-db7967c38515&quot;
+    &quot;9cb93571-78c0-5771-8665-db7967c38515&quot;,
+    &quot;d49c9fdb-5e91-5061-a78d-7e36d5f58e48&quot;
   ],
   &quot;objective&quot;: &quot;Why should publication wait if reports, CI, and Trace Explorer tell different stories?&quot;,
   &quot;output_contract&quot;: {
@@ -441,7 +417,7 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;Publication should wait if reports, CI, and Trace Explorer tell different stories. This is because the release owner must attach `reports/benchmark.md`, `reports/metrics.json`, and the Trace Explorer screenshot to the release checklist.&quot;,
+  &quot;answer&quot;: &quot;Publication should wait if reports, CI, and Trace Explorer tell different stories. The release owner must attach `reports/benchmark.md`, `reports/metrics.json`, and the Trace Explorer screenshot to the release checklist.&quot;,
   &quot;citations&quot;: [
     &quot;9cb93571-78c0-5771-8665-db7967c38515&quot;
   ],
@@ -450,10 +426,21 @@ Context:
       &quot;claim_id&quot;: &quot;cand-4311b2ab&quot;,
       &quot;claim_text&quot;: &quot;The interactive Trace Explorer is written to `reports/ui/index.html`&quot;,
       &quot;claim_type&quot;: &quot;location&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;explorer&quot;,
+        &quot;reports&quot;,
+        &quot;trace&quot;
+      ],
       &quot;evidence_id&quot;: &quot;9cb93571-78c0-5771-8665-db7967c38515&quot;,
       &quot;frame_id&quot;: &quot;fr-93226b39&quot;,
       &quot;graph_origin&quot;: &quot;base_compiled&quot;,
       &quot;graph_score&quot;: 0.86,
+      &quot;quote&quot;: &quot;&quot;,
+      &quot;secondary_quote&quot;: {
+        &quot;evidence_id&quot;: &quot;d49c9fdb-5e91-5061-a78d-7e36d5f58e48&quot;,
+        &quot;quote&quot;: &quot;The Trace Explorer UI must show the prompt sent to the model&quot;,
+        &quot;source_id&quot;: &quot;doc-0a4f486f54d4&quot;
+      },
       &quot;source_id&quot;: &quot;doc-409dcdd0778d&quot;,
       &quot;support_hash&quot;: &quot;be7a953afda0329c6b2d0f1e5f08bc2190043bc7b3bf951d6b833ba8fba5f8d6&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
@@ -466,6 +453,7 @@ Context:
       &quot;frame_id&quot;: &quot;fr-b92dbb25&quot;,
       &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
       &quot;graph_score&quot;: 0.58,
+      &quot;quote&quot;: &quot;&quot;,
       &quot;source_id&quot;: &quot;doc-fd9d117b92b5&quot;,
       &quot;support_hash&quot;: &quot;72d0f06ad01188b749dd9cc8a4683ff007e4a4266729d552ffae6d8de45dfcae&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
@@ -478,6 +466,7 @@ Context:
       &quot;frame_id&quot;: &quot;fr-0bd4e39f&quot;,
       &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
       &quot;graph_score&quot;: 0.525,
+      &quot;quote&quot;: &quot;&quot;,
       &quot;source_id&quot;: &quot;doc-3b0c8101be96&quot;,
       &quot;support_hash&quot;: &quot;871a7de8d2ca0f1251a5183fc2d004bfced186eecd9b26eb8943e03df5bb1329&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
@@ -491,7 +480,7 @@ Context:
     ],
     &quot;graph_conflicts&quot;: 0,
     &quot;graph_selected_claims&quot;: 3,
-    &quot;graph_selected_paths&quot;: 2,
+    &quot;graph_selected_paths&quot;: 3,
     &quot;missing_terms&quot;: [
       &quot;different&quot;,
       &quot;publication&quot;,
@@ -518,70 +507,45 @@ Context:
     &quot;activated_node_count&quot;: 20,
     &quot;claim_cards&quot;: [
       {
-        &quot;claim_id&quot;: &quot;cand-4311b2ab&quot;,
         &quot;claim_text&quot;: &quot;The interactive Trace Explorer is written to `reports/ui/index.html`&quot;,
-        &quot;claim_type&quot;: &quot;location&quot;,
         &quot;evidence_id&quot;: &quot;9cb93571-78c0-5771-8665-db7967c38515&quot;,
-        &quot;frame_id&quot;: &quot;fr-93226b39&quot;,
-        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
-        &quot;graph_score&quot;: 0.86,
-        &quot;source_id&quot;: &quot;doc-409dcdd0778d&quot;,
-        &quot;support_hash&quot;: &quot;be7a953afda0329c6b2d0f1e5f08bc2190043bc7b3bf951d6b833ba8fba5f8d6&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;secondary_evidence_id&quot;: &quot;d49c9fdb-5e91-5061-a78d-7e36d5f58e48&quot;,
+        &quot;secondary_quote&quot;: &quot;The Trace Explorer UI must show the prompt sent to the model&quot;
       },
       {
-        &quot;claim_id&quot;: &quot;cand-3e810e60&quot;,
-        &quot;claim_text&quot;: &quot;The release owner must attach `reports/benchmark.md`, `reports/metrics.json`, and the Trace Explorer screenshot to the release checklist&quot;,
-        &quot;claim_type&quot;: &quot;requirement&quot;,
-        &quot;evidence_id&quot;: &quot;&quot;,
-        &quot;frame_id&quot;: &quot;fr-b92dbb25&quot;,
-        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
-        &quot;graph_score&quot;: 0.58,
-        &quot;source_id&quot;: &quot;doc-fd9d117b92b5&quot;,
-        &quot;support_hash&quot;: &quot;72d0f06ad01188b749dd9cc8a4683ff007e4a4266729d552ffae6d8de45dfcae&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;claim_text&quot;: &quot;The release owner must attach `reports/benchmark.md`, `reports/metrics.json`, and the Trace Explorer screenshot to the release checklist&quot;
       },
       {
-        &quot;claim_id&quot;: &quot;cand-2a943a5f&quot;,
-        &quot;claim_text&quot;: &quot;Trace reports must make provenance auditable by linking retrieved evidence to compiled context&quot;,
-        &quot;claim_type&quot;: &quot;requirement&quot;,
-        &quot;evidence_id&quot;: &quot;&quot;,
-        &quot;frame_id&quot;: &quot;fr-0bd4e39f&quot;,
-        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
-        &quot;graph_score&quot;: 0.525,
-        &quot;source_id&quot;: &quot;doc-3b0c8101be96&quot;,
-        &quot;support_hash&quot;: &quot;871a7de8d2ca0f1251a5183fc2d004bfced186eecd9b26eb8943e03df5bb1329&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;claim_text&quot;: &quot;Trace reports must make provenance auditable by linking retrieved evidence to compiled context&quot;
       }
     ],
     &quot;conflict_cards&quot;: [],
-    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;instruction&quot;: &quot;Answer from claim_cards first. Use path_cards only as connectors. Do not infer beyond this packet.&quot;,
     &quot;objective&quot;: &quot;Why should publication wait if reports, CI, and Trace Explorer tell different stories?&quot;,
     &quot;path_cards&quot;: [
       {
-        &quot;evidence_id&quot;: &quot;&quot;,
-        &quot;path_id&quot;: &quot;path-4a1dea54&quot;,
         &quot;relation&quot;: &quot;depends_on&quot;,
-        &quot;score&quot;: 0.859,
-        &quot;source_label&quot;: &quot;The release owner must attach `reports/benchmark.md`, `reports/metrics.json`, and the Trace Explorer screenshot to the&quot;,
-        &quot;support_hash&quot;: &quot;72d0f06ad01188b749dd9cc8a4683ff007e4a4266729d552ffae6d8de45dfcae&quot;,
-        &quot;target_label&quot;: &quot;attach `reports/benchmark.md`, `reports/metrics.json`, and the Trace Explorer screenshot to the release checklist&quot;,
-        &quot;target_type&quot;: &quot;entity&quot;
+        &quot;source_label&quot;: &quot;The release owner must attach `reports/benchmark.md`, `reports/metrics.json`, and the Trace&quot;,
+        &quot;support_hash&quot;: &quot;916955d8fea763d6c99776050aec90ed6dd78bd2bfb36c8b7bbdab600c898008&quot;,
+        &quot;target_label&quot;: &quot;The final prompt for a single traced query must be&quot;
       },
       {
-        &quot;evidence_id&quot;: &quot;&quot;,
-        &quot;path_id&quot;: &quot;path-719e9e80&quot;,
         &quot;relation&quot;: &quot;depends_on&quot;,
-        &quot;score&quot;: 0.834,
-        &quot;source_label&quot;: &quot;The release owner must attach `reports/benchmark.md`, `reports/metrics.json`, and the Trace Explorer screenshot to the&quot;,
-        &quot;support_hash&quot;: &quot;916955d8fea763d6c99776050aec90ed6dd78bd2bfb36c8b7bbdab600c898008&quot;,
-        &quot;target_label&quot;: &quot;The final prompt for a single traced query must be visible in `reports/trace.json`&quot;,
-        &quot;target_type&quot;: &quot;claim&quot;
+        &quot;source_label&quot;: &quot;The release owner must attach `reports/benchmark.md`, `reports/metrics.json`, and the Trace&quot;,
+        &quot;support_hash&quot;: &quot;18680534752f3529debb03ffa35f09fba47523228b95926a6c810e540597332e&quot;,
+        &quot;target_label&quot;: &quot;Contract validation must pass before any benchmark report is accepted&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;9cb93571-78c0-5771-8665-db7967c38515&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;source_label&quot;: &quot;The interactive Trace Explorer is written to `reports/ui/index.html`&quot;,
+        &quot;support_hash&quot;: &quot;403f141ebf49f74555bf7b1e66888df8a35d7280886e0458e8d0b2cbc0998a05&quot;,
+        &quot;target_label&quot;: &quot;Single query traces are written to `reports/trace.json` and `reports/trace.html`&quot;
       }
     ],
-    &quot;selected_edge_count&quot;: 2,
-    &quot;selected_node_count&quot;: 5,
-    &quot;token_estimate&quot;: 102
+    &quot;selected_edge_count&quot;: 3,
+    &quot;selected_node_count&quot;: 6,
+    &quot;token_estimate&quot;: 150
   },
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []

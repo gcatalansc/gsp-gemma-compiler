@@ -360,7 +360,7 @@
             ]
           },
           "resolution_status": "local_only",
-          "timestamp": "2026-06-09T20:40:51Z",
+          "timestamp": "2026-06-10T00:02:04Z",
           "type_id": "local_entity"
         },
         {
@@ -388,7 +388,7 @@
             ]
           },
           "resolution_status": "local_only",
-          "timestamp": "2026-06-09T20:40:51Z",
+          "timestamp": "2026-06-10T00:02:04Z",
           "type_id": "requirement_target"
         },
         {
@@ -416,7 +416,7 @@
             ]
           },
           "resolution_status": "local_only",
-          "timestamp": "2026-06-09T20:40:51Z",
+          "timestamp": "2026-06-10T00:02:04Z",
           "type_id": "local_entity"
         },
         {
@@ -444,7 +444,7 @@
             ]
           },
           "resolution_status": "local_only",
-          "timestamp": "2026-06-09T20:40:51Z",
+          "timestamp": "2026-06-10T00:02:04Z",
           "type_id": "requirement_target"
         },
         {
@@ -472,7 +472,7 @@
             ]
           },
           "resolution_status": "local_only",
-          "timestamp": "2026-06-09T20:40:51Z",
+          "timestamp": "2026-06-10T00:02:04Z",
           "type_id": "local_entity"
         },
         {
@@ -500,7 +500,7 @@
             ]
           },
           "resolution_status": "local_only",
-          "timestamp": "2026-06-09T20:40:51Z",
+          "timestamp": "2026-06-10T00:02:04Z",
           "type_id": "requirement_target"
         },
         {
@@ -528,7 +528,7 @@
             ]
           },
           "resolution_status": "local_only",
-          "timestamp": "2026-06-09T20:40:51Z",
+          "timestamp": "2026-06-10T00:02:04Z",
           "type_id": "local_entity"
         },
         {
@@ -556,7 +556,7 @@
             ]
           },
           "resolution_status": "local_only",
-          "timestamp": "2026-06-09T20:40:51Z",
+          "timestamp": "2026-06-10T00:02:04Z",
           "type_id": "requirement_target"
         },
         {
@@ -584,7 +584,7 @@
             ]
           },
           "resolution_status": "local_only",
-          "timestamp": "2026-06-09T20:40:51Z",
+          "timestamp": "2026-06-10T00:02:04Z",
           "type_id": "requirement_target"
         }
       ],
@@ -633,7 +633,7 @@
             "surface_text": "Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus"
           },
           "temporal": {
-            "asserted_at": "2026-06-09T20:40:51Z"
+            "asserted_at": "2026-06-10T00:02:04Z"
           },
           "validation_state": {
             "contradiction_status": "none",
@@ -686,7 +686,7 @@
             "surface_text": "La UI debe exponer evidencia recuperada y chunks almacenados del corpus"
           },
           "temporal": {
-            "asserted_at": "2026-06-09T20:40:51Z"
+            "asserted_at": "2026-06-10T00:02:04Z"
           },
           "validation_state": {
             "contradiction_status": "none",
@@ -739,7 +739,7 @@
             "surface_text": "Los reportes de traza deben hacer auditable la provenance enlazando evidencia recuperada con contexto compilado"
           },
           "temporal": {
-            "asserted_at": "2026-06-09T20:40:51Z"
+            "asserted_at": "2026-06-10T00:02:04Z"
           },
           "validation_state": {
             "contradiction_status": "none",
@@ -792,7 +792,7 @@
             "surface_text": "Trace Explorer UI debe mostrar los conteos de BD y datos almacenados"
           },
           "temporal": {
-            "asserted_at": "2026-06-09T20:40:51Z"
+            "asserted_at": "2026-06-10T00:02:04Z"
           },
           "validation_state": {
             "contradiction_status": "none",
@@ -845,7 +845,7 @@
             "surface_text": "Trace Explorer debe mostrar la consulta seleccionada, el resumen de datos almacenados y el prompt enviado al modelo"
           },
           "temporal": {
-            "asserted_at": "2026-06-09T20:40:51Z"
+            "asserted_at": "2026-06-10T00:02:04Z"
           },
           "validation_state": {
             "contradiction_status": "none",
@@ -1024,10 +1024,10 @@
       "relations": [],
       "request_id": "f58d7827-09e6-5bbe-a918-d3f638a48b95",
       "schema_version": "gsp-core",
-      "timestamp": "2026-06-09T20:40:51Z",
+      "timestamp": "2026-06-10T00:02:04Z",
       "uncertainty_map": {
         "compilation_bundle_ref": "bundle://compilation/f58d7827-09e6-5bbe-a918-d3f638a48b95",
-        "generated_at": "2026-06-09T20:40:51Z",
+        "generated_at": "2026-06-10T00:02:04Z",
         "items": [],
         "request_id": "f58d7827-09e6-5bbe-a918-d3f638a48b95",
         "summary": {
@@ -1918,7 +1918,7 @@
           "text": "El portfolio deber\u00eda mostrar cu\u00e1ndo el contexto compilado ayuda y cu\u00e1ndo la evidencia es insuficiente"
         }
       ],
-      "checked_count": 6,
+      "checked_count": 5,
       "claim_nodes": [
         {
           "activation_score": 0.635,
@@ -2026,7 +2026,7 @@
       "conflict_cards": [],
       "failed_count": 0,
       "failures": [],
-      "generated_at": "2026-06-09T20:40:51Z",
+      "generated_at": "2026-06-10T00:02:05Z",
       "graph_version": "gspgemma-semantic-graph-v1",
       "normalized_query": "\u00bfc\u00f3mo conecta un revisor los chunks almacenados, la evidencia recuperada y los prompts finales del modelo?",
       "path_cards": [
@@ -2058,7 +2058,7 @@
             ]
           },
           "relation": "depends_on",
-          "score": 0.911,
+          "score": 1.211,
           "source_label": "Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus",
           "source_node": "fr-10c9f268",
           "support_hash": "2962bca1ae9442941e7dc98ef0005ec261aa99af822e64153fa1683017846d28",
@@ -2069,9 +2069,10 @@
         {
           "evidence_id": "9b23523a-3467-5c66-a467-a88f49a39b3e",
           "evidence_ids": [
-            "9b23523a-3467-5c66-a467-a88f49a39b3e"
+            "9b23523a-3467-5c66-a467-a88f49a39b3e",
+            "f366b151-571f-591a-868a-3980c2be76f3"
           ],
-          "path_id": "path-1226081c",
+          "path_id": "path-f2d850ad",
           "provenance": {
             "support": [
               {
@@ -2080,29 +2081,79 @@
                 "span": {
                   "end": 513,
                   "start": 415
+                }
+              },
+              {
+                "evidence_id": "f366b151-571f-591a-868a-3980c2be76f3",
+                "source_id": "doc-734327a4edcb",
+                "span": {
+                  "end": 308,
+                  "start": 192
                 }
               }
             ]
           },
           "relation": "depends_on",
-          "score": 0.884,
+          "score": 1.161,
           "source_label": "Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus",
           "source_node": "fr-10c9f268",
-          "support_hash": "0c2d7962333a3602d4086a86218a13a6909ccc076a3e6bc3255a284c36ef0086",
-          "target_label": "mostrar la evidencia recuperada separada de los chunks almacenados del corpus",
-          "target_node": "ent-08a8558a",
-          "target_type": "entity"
+          "support_hash": "ea54557d42c279f9e59a0f834624cd78aee106f7230ddb943f762ed74a766d5d",
+          "target_label": "Trace Explorer debe mostrar la consulta seleccionada, el resumen de datos almacenados y el prompt enviado al modelo",
+          "target_node": "fr-55044899",
+          "target_type": "claim"
+        },
+        {
+          "evidence_id": "9b23523a-3467-5c66-a467-a88f49a39b3e",
+          "evidence_ids": [
+            "9b23523a-3467-5c66-a467-a88f49a39b3e",
+            "573a6201-65b2-5aca-9ebb-75732e6c101f"
+          ],
+          "path_id": "path-478ac88e",
+          "provenance": {
+            "support": [
+              {
+                "evidence_id": "9b23523a-3467-5c66-a467-a88f49a39b3e",
+                "source_id": "doc-2364a8d77202",
+                "span": {
+                  "end": 513,
+                  "start": 415
+                }
+              },
+              {
+                "evidence_id": "573a6201-65b2-5aca-9ebb-75732e6c101f",
+                "source_id": "doc-0a4f486f54d4",
+                "span": {
+                  "end": 344,
+                  "start": 272
+                }
+              }
+            ]
+          },
+          "relation": "depends_on",
+          "score": 1.211,
+          "source_label": "La UI debe exponer evidencia recuperada y chunks almacenados del corpus",
+          "source_node": "fr-31e0e22b",
+          "support_hash": "2962bca1ae9442941e7dc98ef0005ec261aa99af822e64153fa1683017846d28",
+          "target_label": "Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus",
+          "target_node": "fr-10c9f268",
+          "target_type": "claim"
         }
       ],
       "query": "\u00bfC\u00f3mo conecta un revisor los chunks almacenados, la evidencia recuperada y los prompts finales del modelo?",
       "selected_edges": [
         {
-          "confidence": 0.82,
-          "edge_id": "edge-8080ad59",
+          "confidence": 0.88,
+          "edge_id": "edge-0d3f3f4e",
           "edge_type": "depends_on",
           "metadata": {
-            "kind": "claim_argument",
-            "role": "object"
+            "kind": "lexical_or_source_path",
+            "overlap_terms": [
+              "almacenados",
+              "debe",
+              "explorer",
+              "mostrar",
+              "trace"
+            ]
           },
           "provenance": {
             "support": [
@@ -2113,12 +2164,20 @@
                   "end": 513,
                   "start": 415
                 }
+              },
+              {
+                "evidence_id": "f366b151-571f-591a-868a-3980c2be76f3",
+                "source_id": "doc-734327a4edcb",
+                "span": {
+                  "end": 308,
+                  "start": 192
+                }
               }
             ]
           },
           "source_node": "fr-10c9f268",
-          "support_hash": "0c2d7962333a3602d4086a86218a13a6909ccc076a3e6bc3255a284c36ef0086",
-          "target_node": "ent-08a8558a"
+          "support_hash": "ea54557d42c279f9e59a0f834624cd78aee106f7230ddb943f762ed74a766d5d",
+          "target_node": "fr-55044899"
         },
         {
           "confidence": 0.88,
@@ -2161,33 +2220,6 @@
         }
       ],
       "selected_nodes": [
-        {
-          "activation_score": 0.0,
-          "label": "mostrar la evidencia recuperada separada de los chunks almacenados del corpus",
-          "metadata": {
-            "evidence_id": "9b23523a-3467-5c66-a467-a88f49a39b3e",
-            "source_id": "doc-2364a8d77202",
-            "type_id": "requirement_target"
-          },
-          "node_id": "ent-08a8558a",
-          "node_type": "entity",
-          "provenance": {
-            "support": [
-              {
-                "evidence_id": "9b23523a-3467-5c66-a467-a88f49a39b3e",
-                "source_id": "doc-2364a8d77202",
-                "span": {
-                  "end": 513,
-                  "start": 415
-                }
-              }
-            ]
-          },
-          "query_overlap": 0.0,
-          "score": 0.86,
-          "support_hash": "0c2d7962333a3602d4086a86218a13a6909ccc076a3e6bc3255a284c36ef0086",
-          "text": "mostrar la evidencia recuperada separada de los chunks almacenados del corpus"
-        },
         {
           "activation_score": 0.0,
           "label": "Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus",
@@ -2293,7 +2325,7 @@
       ],
       "status": "pass",
       "token_budget": 420,
-      "token_estimate": 195
+      "token_estimate": 290
     },
     "graph_task_projection_bundle": {
       "abstention_policy": {
@@ -2331,7 +2363,13 @@
         {
           "block_id": "gpath-002",
           "role": "constraint",
-          "source_ref": "graph-path://path-1226081c",
+          "source_ref": "graph-path://path-f2d850ad",
+          "tokens": 42
+        },
+        {
+          "block_id": "gpath-003",
+          "role": "constraint",
+          "source_ref": "graph-path://path-478ac88e",
           "tokens": 39
         }
       ],
@@ -2358,10 +2396,22 @@
             "claim_id": "cand-cd91e247",
             "claim_text": "La UI debe exponer evidencia recuperada y chunks almacenados del corpus",
             "claim_type": "requirement",
+            "coverage_terms": [
+              "almacenados",
+              "chunks",
+              "evidencia",
+              "recuperada"
+            ],
             "evidence_id": "91dff269-4b64-5a7e-ae51-7627cb5508b5",
             "frame_id": "fr-93c348cd",
             "graph_origin": "base_compiled",
             "graph_score": 0.86,
+            "quote": "",
+            "secondary_quote": {
+              "evidence_id": "9f9fd69f-6364-5d98-ab86-827247e73a59",
+              "quote": "Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus",
+              "source_id": "doc-2364a8d77202"
+            },
             "source_id": "doc-0a4f486f54d4",
             "support_hash": "334c28dd2586a55c1a3aab9f2e9c3a85f4c8da8af36a9bf187ada224e02ea8e3",
             "support_status": "supported"
@@ -2370,10 +2420,20 @@
             "claim_id": "cand-72c883f2",
             "claim_text": "Trace Explorer debe mostrar la consulta seleccionada, el resumen de datos almacenados y el prompt enviado al modelo",
             "claim_type": "requirement",
+            "coverage_terms": [
+              "almacenados",
+              "modelo"
+            ],
             "evidence_id": "5b37644b-7075-594e-a8a5-f3540c3926ea",
             "frame_id": "fr-ecbbe87e",
             "graph_origin": "base_compiled",
             "graph_score": 0.86,
+            "quote": "",
+            "secondary_quote": {
+              "evidence_id": "9f9fd69f-6364-5d98-ab86-827247e73a59",
+              "quote": "Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus",
+              "source_id": "doc-2364a8d77202"
+            },
             "source_id": "doc-734327a4edcb",
             "support_hash": "7305649f4f6df7c9da5b680c9572c31dfc4cbf16ebefea51db15ab1269a1ba90",
             "support_status": "supported"
@@ -2386,6 +2446,7 @@
             "frame_id": "fr-10c9f268",
             "graph_origin": "graph_retrieval",
             "graph_score": 0.635,
+            "quote": "",
             "source_id": "doc-2364a8d77202",
             "support_hash": "0c2d7962333a3602d4086a86218a13a6909ccc076a3e6bc3255a284c36ef0086",
             "support_status": "supported"
@@ -2401,7 +2462,7 @@
           ],
           "graph_conflicts": 0,
           "graph_selected_claims": 3,
-          "graph_selected_paths": 2,
+          "graph_selected_paths": 3,
           "missing_terms": [
             "conecta",
             "c\u00f3mo",
@@ -2426,70 +2487,51 @@
           "activated_node_count": 20,
           "claim_cards": [
             {
-              "claim_id": "cand-cd91e247",
               "claim_text": "La UI debe exponer evidencia recuperada y chunks almacenados del corpus",
-              "claim_type": "requirement",
               "evidence_id": "91dff269-4b64-5a7e-ae51-7627cb5508b5",
-              "frame_id": "fr-93c348cd",
-              "graph_origin": "base_compiled",
-              "graph_score": 0.86,
-              "source_id": "doc-0a4f486f54d4",
-              "support_hash": "334c28dd2586a55c1a3aab9f2e9c3a85f4c8da8af36a9bf187ada224e02ea8e3",
-              "support_status": "supported"
+              "secondary_evidence_id": "9f9fd69f-6364-5d98-ab86-827247e73a59",
+              "secondary_quote": "Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus"
             },
             {
-              "claim_id": "cand-72c883f2",
               "claim_text": "Trace Explorer debe mostrar la consulta seleccionada, el resumen de datos almacenados y el prompt enviado al modelo",
-              "claim_type": "requirement",
               "evidence_id": "5b37644b-7075-594e-a8a5-f3540c3926ea",
-              "frame_id": "fr-ecbbe87e",
-              "graph_origin": "base_compiled",
-              "graph_score": 0.86,
-              "source_id": "doc-734327a4edcb",
-              "support_hash": "7305649f4f6df7c9da5b680c9572c31dfc4cbf16ebefea51db15ab1269a1ba90",
-              "support_status": "supported"
+              "secondary_evidence_id": "9f9fd69f-6364-5d98-ab86-827247e73a59",
+              "secondary_quote": "Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus"
             },
             {
-              "claim_id": "cand-15bac2c7",
               "claim_text": "Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus",
-              "claim_type": "requirement",
-              "evidence_id": "9f9fd69f-6364-5d98-ab86-827247e73a59",
-              "frame_id": "fr-10c9f268",
-              "graph_origin": "graph_retrieval",
-              "graph_score": 0.635,
-              "source_id": "doc-2364a8d77202",
-              "support_hash": "0c2d7962333a3602d4086a86218a13a6909ccc076a3e6bc3255a284c36ef0086",
-              "support_status": "supported"
+              "evidence_id": "9f9fd69f-6364-5d98-ab86-827247e73a59"
             }
           ],
           "conflict_cards": [],
-          "instruction": "Use these paths only; do not infer beyond the graph packet.",
+          "instruction": "Answer from claim_cards first. Use path_cards only as connectors. Do not infer beyond this packet.",
           "objective": "\u00bfC\u00f3mo conecta un revisor los chunks almacenados, la evidencia recuperada y los prompts finales del modelo?",
           "path_cards": [
             {
               "evidence_id": "9f9fd69f-6364-5d98-ab86-827247e73a59",
-              "path_id": "path-0dd34c47",
               "relation": "depends_on",
-              "score": 0.911,
-              "source_label": "Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus",
+              "source_label": "Trace Explorer debe mostrar la evidencia recuperada separada de los",
               "support_hash": "2962bca1ae9442941e7dc98ef0005ec261aa99af822e64153fa1683017846d28",
-              "target_label": "La UI debe exponer evidencia recuperada y chunks almacenados del corpus",
-              "target_type": "claim"
+              "target_label": "La UI debe exponer evidencia recuperada y chunks almacenados del"
             },
             {
               "evidence_id": "9f9fd69f-6364-5d98-ab86-827247e73a59",
-              "path_id": "path-1226081c",
               "relation": "depends_on",
-              "score": 0.884,
-              "source_label": "Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus",
-              "support_hash": "0c2d7962333a3602d4086a86218a13a6909ccc076a3e6bc3255a284c36ef0086",
-              "target_label": "mostrar la evidencia recuperada separada de los chunks almacenados del corpus",
-              "target_type": "entity"
+              "source_label": "Trace Explorer debe mostrar la evidencia recuperada separada de los",
+              "support_hash": "ea54557d42c279f9e59a0f834624cd78aee106f7230ddb943f762ed74a766d5d",
+              "target_label": "Trace Explorer debe mostrar la consulta seleccionada, el resumen de"
+            },
+            {
+              "evidence_id": "9f9fd69f-6364-5d98-ab86-827247e73a59",
+              "relation": "depends_on",
+              "source_label": "La UI debe exponer evidencia recuperada y chunks almacenados del",
+              "support_hash": "2962bca1ae9442941e7dc98ef0005ec261aa99af822e64153fa1683017846d28",
+              "target_label": "Trace Explorer debe mostrar la evidencia recuperada separada de los"
             }
           ],
           "selected_edge_count": 2,
-          "selected_node_count": 4,
-          "token_estimate": 98
+          "selected_node_count": 3,
+          "token_estimate": 183
         },
         "is_multi_hop": true,
         "require_citations": true,
@@ -2627,7 +2669,7 @@
     },
     "uncertainty_map": {
       "compilation_bundle_ref": "bundle://compilation/f58d7827-09e6-5bbe-a918-d3f638a48b95",
-      "generated_at": "2026-06-09T20:40:51Z",
+      "generated_at": "2026-06-10T00:02:04Z",
       "items": [],
       "request_id": "f58d7827-09e6-5bbe-a918-d3f638a48b95",
       "summary": {
@@ -2638,7 +2680,7 @@
     "validation_report": {
       "compilation_bundle_ref": "bundle://compilation/f58d7827-09e6-5bbe-a918-d3f638a48b95",
       "contradiction_clusters": [],
-      "generated_at": "2026-06-09T20:40:51Z",
+      "generated_at": "2026-06-10T00:02:04Z",
       "inferred_facts": [],
       "notes": [
         "deterministic MVP validator"
@@ -2801,12 +2843,12 @@
       }
     ]
   },
-  "generated_at": "2026-06-09T20:40:51Z",
+  "generated_at": "2026-06-10T00:02:05Z",
   "mode_traces": [
     {
       "answer": {
         "citations": [],
-        "latency_ms": 0.006,
+        "latency_ms": 0.005,
         "model": "mock",
         "parse_status": "valid_json",
         "provider": "mock",
@@ -2850,7 +2892,7 @@
         "graph_node_recall": 0.0,
         "hard_question_retention": 0.0,
         "input_token_count": 70,
-        "latency_ms": 0.006,
+        "latency_ms": 0.005,
         "multi_hop_path_success": 0.0,
         "noise_filtering_gain": 0.0,
         "path_coverage": 0.0,
@@ -2879,7 +2921,7 @@
           "c93cd4d5-5d26-5aab-9187-f62c9d434d70",
           "5b37644b-7075-594e-a8a5-f3540c3926ea"
         ],
-        "latency_ms": 0.006,
+        "latency_ms": 0.005,
         "model": "mock",
         "parse_status": "valid_json",
         "provider": "mock",
@@ -2929,7 +2971,7 @@
         "graph_node_recall": 0.0,
         "hard_question_retention": 0.0,
         "input_token_count": 70,
-        "latency_ms": 0.006,
+        "latency_ms": 0.005,
         "multi_hop_path_success": 0.0,
         "noise_filtering_gain": 0.0,
         "path_coverage": 0.0,
@@ -3109,12 +3151,12 @@
           "91dff269-4b64-5a7e-ae51-7627cb5508b5",
           "9f9fd69f-6364-5d98-ab86-827247e73a59"
         ],
-        "latency_ms": 0.013,
+        "latency_ms": 0.009,
         "model": "mock",
         "parse_status": "valid_json",
         "provider": "mock",
         "raw_provider_response": {
-          "answer": "La UI debe exponer evidencia recuperada y chunks almacenados del corpus. Trace Explorer debe mostrar la consulta seleccionada, el resumen de datos almacenados y el prompt enviado al modelo. Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus. Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus depends_on La UI debe exponer evidencia recuperada y chunks almacenados del corpus. Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus depends_on mostrar la evidencia recuperada separada de los chunks almacenados del corpus. Citations: 5b37644b-7075-594e-a8a5-f3540c3926ea, 91dff269-4b64-5a7e-ae51-7627cb5508b5, 9f9fd69f-6364-5d98-ab86-827247e73a59",
+          "answer": "La UI debe exponer evidencia recuperada y chunks almacenados del corpus. Trace Explorer debe mostrar la consulta seleccionada, el resumen de datos almacenados y el prompt enviado al modelo. Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus. Citations: 5b37644b-7075-594e-a8a5-f3540c3926ea, 91dff269-4b64-5a7e-ae51-7627cb5508b5, 9f9fd69f-6364-5d98-ab86-827247e73a59",
           "citations": [
             "5b37644b-7075-594e-a8a5-f3540c3926ea",
             "91dff269-4b64-5a7e-ae51-7627cb5508b5",
@@ -3125,7 +3167,7 @@
           "query": "\u00bfC\u00f3mo conecta un revisor los chunks almacenados, la evidencia recuperada y los prompts finales del modelo?",
           "unsupported_claims": []
         },
-        "text": "La UI debe exponer evidencia recuperada y chunks almacenados del corpus. Trace Explorer debe mostrar la consulta seleccionada, el resumen de datos almacenados y el prompt enviado al modelo. Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus. Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus depends_on La UI debe exponer evidencia recuperada y chunks almacenados del corpus. Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus depends_on mostrar la evidencia recuperada separada de los chunks almacenados del corpus. Citations: 5b37644b-7075-594e-a8a5-f3540c3926ea, 91dff269-4b64-5a7e-ae51-7627cb5508b5, 9f9fd69f-6364-5d98-ab86-827247e73a59",
+        "text": "La UI debe exponer evidencia recuperada y chunks almacenados del corpus. Trace Explorer debe mostrar la consulta seleccionada, el resumen de datos almacenados y el prompt enviado al modelo. Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus. Citations: 5b37644b-7075-594e-a8a5-f3540c3926ea, 91dff269-4b64-5a7e-ae51-7627cb5508b5, 9f9fd69f-6364-5d98-ab86-827247e73a59",
         "thinking": "",
         "thinking_enabled": false,
         "thinking_latency_ms": 0.0,
@@ -3138,70 +3180,51 @@
             "activated_node_count": 20,
             "claim_cards": [
               {
-                "claim_id": "cand-cd91e247",
                 "claim_text": "La UI debe exponer evidencia recuperada y chunks almacenados del corpus",
-                "claim_type": "requirement",
                 "evidence_id": "91dff269-4b64-5a7e-ae51-7627cb5508b5",
-                "frame_id": "fr-93c348cd",
-                "graph_origin": "base_compiled",
-                "graph_score": 0.86,
-                "source_id": "doc-0a4f486f54d4",
-                "support_hash": "334c28dd2586a55c1a3aab9f2e9c3a85f4c8da8af36a9bf187ada224e02ea8e3",
-                "support_status": "supported"
+                "secondary_evidence_id": "9f9fd69f-6364-5d98-ab86-827247e73a59",
+                "secondary_quote": "Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus"
               },
               {
-                "claim_id": "cand-72c883f2",
                 "claim_text": "Trace Explorer debe mostrar la consulta seleccionada, el resumen de datos almacenados y el prompt enviado al modelo",
-                "claim_type": "requirement",
                 "evidence_id": "5b37644b-7075-594e-a8a5-f3540c3926ea",
-                "frame_id": "fr-ecbbe87e",
-                "graph_origin": "base_compiled",
-                "graph_score": 0.86,
-                "source_id": "doc-734327a4edcb",
-                "support_hash": "7305649f4f6df7c9da5b680c9572c31dfc4cbf16ebefea51db15ab1269a1ba90",
-                "support_status": "supported"
+                "secondary_evidence_id": "9f9fd69f-6364-5d98-ab86-827247e73a59",
+                "secondary_quote": "Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus"
               },
               {
-                "claim_id": "cand-15bac2c7",
                 "claim_text": "Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus",
-                "claim_type": "requirement",
-                "evidence_id": "9f9fd69f-6364-5d98-ab86-827247e73a59",
-                "frame_id": "fr-10c9f268",
-                "graph_origin": "graph_retrieval",
-                "graph_score": 0.635,
-                "source_id": "doc-2364a8d77202",
-                "support_hash": "0c2d7962333a3602d4086a86218a13a6909ccc076a3e6bc3255a284c36ef0086",
-                "support_status": "supported"
+                "evidence_id": "9f9fd69f-6364-5d98-ab86-827247e73a59"
               }
             ],
             "conflict_cards": [],
-            "instruction": "Use these paths only; do not infer beyond the graph packet.",
+            "instruction": "Answer from claim_cards first. Use path_cards only as connectors. Do not infer beyond this packet.",
             "objective": "\u00bfC\u00f3mo conecta un revisor los chunks almacenados, la evidencia recuperada y los prompts finales del modelo?",
             "path_cards": [
               {
                 "evidence_id": "9f9fd69f-6364-5d98-ab86-827247e73a59",
-                "path_id": "path-0dd34c47",
                 "relation": "depends_on",
-                "score": 0.911,
-                "source_label": "Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus",
+                "source_label": "Trace Explorer debe mostrar la evidencia recuperada separada de los",
                 "support_hash": "2962bca1ae9442941e7dc98ef0005ec261aa99af822e64153fa1683017846d28",
-                "target_label": "La UI debe exponer evidencia recuperada y chunks almacenados del corpus",
-                "target_type": "claim"
+                "target_label": "La UI debe exponer evidencia recuperada y chunks almacenados del"
               },
               {
                 "evidence_id": "9f9fd69f-6364-5d98-ab86-827247e73a59",
-                "path_id": "path-1226081c",
                 "relation": "depends_on",
-                "score": 0.884,
-                "source_label": "Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus",
-                "support_hash": "0c2d7962333a3602d4086a86218a13a6909ccc076a3e6bc3255a284c36ef0086",
-                "target_label": "mostrar la evidencia recuperada separada de los chunks almacenados del corpus",
-                "target_type": "entity"
+                "source_label": "Trace Explorer debe mostrar la evidencia recuperada separada de los",
+                "support_hash": "ea54557d42c279f9e59a0f834624cd78aee106f7230ddb943f762ed74a766d5d",
+                "target_label": "Trace Explorer debe mostrar la consulta seleccionada, el resumen de"
+              },
+              {
+                "evidence_id": "9f9fd69f-6364-5d98-ab86-827247e73a59",
+                "relation": "depends_on",
+                "source_label": "La UI debe exponer evidencia recuperada y chunks almacenados del",
+                "support_hash": "2962bca1ae9442941e7dc98ef0005ec261aa99af822e64153fa1683017846d28",
+                "target_label": "Trace Explorer debe mostrar la evidencia recuperada separada de los"
               }
             ],
             "selected_edge_count": 2,
-            "selected_node_count": 4,
-            "token_estimate": 98
+            "selected_node_count": 3,
+            "token_estimate": 183
           },
           "mandatory_citations": [
             "5b37644b-7075-594e-a8a5-f3540c3926ea",
@@ -3226,34 +3249,34 @@
       "metrics": {
         "abstention_correctness": 1.0,
         "abstention_rate": 0.0,
-        "answer_quality_per_input_token": 1.020408,
+        "answer_quality_per_input_token": 0.546448,
         "answer_relevance": 0.6,
         "certainty_score": 0.75,
         "citation_id_validity": 1.0,
         "citation_validity": 1.0,
         "claim_support_rate": 1.0,
         "complexity_score": 0.0,
-        "context_compression_ratio": 0.714286,
+        "context_compression_ratio": 0.382514,
         "contradiction_cluster_count": 0,
         "contradiction_surface_rate": 0.0,
-        "direct_answer_rate": 0.0,
+        "direct_answer_rate": 1.0,
         "expected_claim_coverage": 0.0,
         "expected_claim_support_rate": 0.0,
         "extra_claim_rate": 1.0,
         "graph_edge_support_rate": 1.0,
         "graph_node_recall": 0.0,
         "hard_question_retention": 0.0,
-        "input_token_count": 98,
-        "latency_ms": 0.013,
+        "input_token_count": 183,
+        "latency_ms": 0.009,
         "multi_hop_path_success": 0.0,
-        "noise_filtering_gain": -0.4,
+        "noise_filtering_gain": -1.614286,
         "path_coverage": 0.4,
-        "prompt_workload_score": 1.0,
-        "quality_per_1k_input_tokens": 6.122449,
-        "quality_score": 0.6,
+        "prompt_workload_score": 1.85,
+        "quality_per_1k_input_tokens": 3.825137,
+        "quality_score": 0.7,
         "semantic_support_similarity": 0.0,
-        "small_model_efficiency_score": 0.660714,
-        "supported_claims_per_100_input_tokens": 5.102041,
+        "small_model_efficiency_score": 0.722876,
+        "supported_claims_per_100_input_tokens": 1.639344,
         "thinking_enabled_rate": 0.0,
         "thinking_overhead_ratio": 0.0,
         "thinking_quality_gain": 0.0,
@@ -3262,7 +3285,7 @@
         "valid_json_rate": 1.0
       },
       "mode": "graph-compiled",
-      "prompt": "Use only the compact Graph Task Packet. Follow path_cards when combining facts. Every factual sentence must cite an evidence_id from mandatory_citations. Surface conflict_cards explicitly and do not infer beyond this graph packet.\nReturn strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.\ncitations must be an array of evidence_id strings and may be empty.\n\nQuestion:\n\u00bfC\u00f3mo conecta un revisor los chunks almacenados, la evidencia recuperada y los prompts finales del modelo?\n\nContext:\n{\n  \"graph_task_packet\": {\n    \"activated_node_count\": 20,\n    \"claim_cards\": [\n      {\n        \"claim_id\": \"cand-cd91e247\",\n        \"claim_text\": \"La UI debe exponer evidencia recuperada y chunks almacenados del corpus\",\n        \"claim_type\": \"requirement\",\n        \"evidence_id\": \"91dff269-4b64-5a7e-ae51-7627cb5508b5\",\n        \"frame_id\": \"fr-93c348cd\",\n        \"graph_origin\": \"base_compiled\",\n        \"graph_score\": 0.86,\n        \"source_id\": \"doc-0a4f486f54d4\",\n        \"support_hash\": \"334c28dd2586a55c1a3aab9f2e9c3a85f4c8da8af36a9bf187ada224e02ea8e3\",\n        \"support_status\": \"supported\"\n      },\n      {\n        \"claim_id\": \"cand-72c883f2\",\n        \"claim_text\": \"Trace Explorer debe mostrar la consulta seleccionada, el resumen de datos almacenados y el prompt enviado al modelo\",\n        \"claim_type\": \"requirement\",\n        \"evidence_id\": \"5b37644b-7075-594e-a8a5-f3540c3926ea\",\n        \"frame_id\": \"fr-ecbbe87e\",\n        \"graph_origin\": \"base_compiled\",\n        \"graph_score\": 0.86,\n        \"source_id\": \"doc-734327a4edcb\",\n        \"support_hash\": \"7305649f4f6df7c9da5b680c9572c31dfc4cbf16ebefea51db15ab1269a1ba90\",\n        \"support_status\": \"supported\"\n      },\n      {\n        \"claim_id\": \"cand-15bac2c7\",\n        \"claim_text\": \"Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus\",\n        \"claim_type\": \"requirement\",\n        \"evidence_id\": \"9f9fd69f-6364-5d98-ab86-827247e73a59\",\n        \"frame_id\": \"fr-10c9f268\",\n        \"graph_origin\": \"graph_retrieval\",\n        \"graph_score\": 0.635,\n        \"source_id\": \"doc-2364a8d77202\",\n        \"support_hash\": \"0c2d7962333a3602d4086a86218a13a6909ccc076a3e6bc3255a284c36ef0086\",\n        \"support_status\": \"supported\"\n      }\n    ],\n    \"conflict_cards\": [],\n    \"instruction\": \"Use these paths only; do not infer beyond the graph packet.\",\n    \"objective\": \"\\u00bfC\\u00f3mo conecta un revisor los chunks almacenados, la evidencia recuperada y los prompts finales del modelo?\",\n    \"path_cards\": [\n      {\n        \"evidence_id\": \"9f9fd69f-6364-5d98-ab86-827247e73a59\",\n        \"path_id\": \"path-0dd34c47\",\n        \"relation\": \"depends_on\",\n        \"score\": 0.911,\n        \"source_label\": \"Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus\",\n        \"support_hash\": \"2962bca1ae9442941e7dc98ef0005ec261aa99af822e64153fa1683017846d28\",\n        \"target_label\": \"La UI debe exponer evidencia recuperada y chunks almacenados del corpus\",\n        \"target_type\": \"claim\"\n      },\n      {\n        \"evidence_id\": \"9f9fd69f-6364-5d98-ab86-827247e73a59\",\n        \"path_id\": \"path-1226081c\",\n        \"relation\": \"depends_on\",\n        \"score\": 0.884,\n        \"source_label\": \"Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus\",\n        \"support_hash\": \"0c2d7962333a3602d4086a86218a13a6909ccc076a3e6bc3255a284c36ef0086\",\n        \"target_label\": \"mostrar la evidencia recuperada separada de los chunks almacenados del corpus\",\n        \"target_type\": \"entity\"\n      }\n    ],\n    \"selected_edge_count\": 2,\n    \"selected_node_count\": 4,\n    \"token_estimate\": 98\n  },\n  \"mandatory_citations\": [\n    \"5b37644b-7075-594e-a8a5-f3540c3926ea\",\n    \"91dff269-4b64-5a7e-ae51-7627cb5508b5\",\n    \"9f9fd69f-6364-5d98-ab86-827247e73a59\"\n  ],\n  \"objective\": \"\\u00bfC\\u00f3mo conecta un revisor los chunks almacenados, la evidencia recuperada y los prompts finales del modelo?\",\n  \"output_contract\": {\n    \"citation_format\": \"evidence_id\",\n    \"format\": \"verdict_with_evidence\",\n    \"max_tokens\": 700,\n    \"required_fields\": [\n      \"answer\",\n      \"citations\",\n      \"unsupported_claims\"\n    ]\n  },\n  \"uncertainty_notes\": []\n}\n"
+      "prompt": "Use only the compact Graph Task Packet. Answer primarily from claim_cards. Use path_cards only to connect claim_cards, resolve multi-hop questions, or surface conflicts. Every factual sentence must cite an evidence_id from mandatory_citations. Do not cite path_cards without a matching claim_card or evidence_id, and do not infer beyond this graph packet.\nReturn strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.\ncitations must be an array of evidence_id strings and may be empty.\n\nQuestion:\n\u00bfC\u00f3mo conecta un revisor los chunks almacenados, la evidencia recuperada y los prompts finales del modelo?\n\nContext:\n{\n  \"graph_task_packet\": {\n    \"activated_node_count\": 20,\n    \"claim_cards\": [\n      {\n        \"claim_text\": \"La UI debe exponer evidencia recuperada y chunks almacenados del corpus\",\n        \"evidence_id\": \"91dff269-4b64-5a7e-ae51-7627cb5508b5\",\n        \"secondary_evidence_id\": \"9f9fd69f-6364-5d98-ab86-827247e73a59\",\n        \"secondary_quote\": \"Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus\"\n      },\n      {\n        \"claim_text\": \"Trace Explorer debe mostrar la consulta seleccionada, el resumen de datos almacenados y el prompt enviado al modelo\",\n        \"evidence_id\": \"5b37644b-7075-594e-a8a5-f3540c3926ea\",\n        \"secondary_evidence_id\": \"9f9fd69f-6364-5d98-ab86-827247e73a59\",\n        \"secondary_quote\": \"Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus\"\n      },\n      {\n        \"claim_text\": \"Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus\",\n        \"evidence_id\": \"9f9fd69f-6364-5d98-ab86-827247e73a59\"\n      }\n    ],\n    \"conflict_cards\": [],\n    \"instruction\": \"Answer from claim_cards first. Use path_cards only as connectors. Do not infer beyond this packet.\",\n    \"objective\": \"\\u00bfC\\u00f3mo conecta un revisor los chunks almacenados, la evidencia recuperada y los prompts finales del modelo?\",\n    \"path_cards\": [\n      {\n        \"evidence_id\": \"9f9fd69f-6364-5d98-ab86-827247e73a59\",\n        \"relation\": \"depends_on\",\n        \"source_label\": \"Trace Explorer debe mostrar la evidencia recuperada separada de los\",\n        \"support_hash\": \"2962bca1ae9442941e7dc98ef0005ec261aa99af822e64153fa1683017846d28\",\n        \"target_label\": \"La UI debe exponer evidencia recuperada y chunks almacenados del\"\n      },\n      {\n        \"evidence_id\": \"9f9fd69f-6364-5d98-ab86-827247e73a59\",\n        \"relation\": \"depends_on\",\n        \"source_label\": \"Trace Explorer debe mostrar la evidencia recuperada separada de los\",\n        \"support_hash\": \"ea54557d42c279f9e59a0f834624cd78aee106f7230ddb943f762ed74a766d5d\",\n        \"target_label\": \"Trace Explorer debe mostrar la consulta seleccionada, el resumen de\"\n      },\n      {\n        \"evidence_id\": \"9f9fd69f-6364-5d98-ab86-827247e73a59\",\n        \"relation\": \"depends_on\",\n        \"source_label\": \"La UI debe exponer evidencia recuperada y chunks almacenados del\",\n        \"support_hash\": \"2962bca1ae9442941e7dc98ef0005ec261aa99af822e64153fa1683017846d28\",\n        \"target_label\": \"Trace Explorer debe mostrar la evidencia recuperada separada de los\"\n      }\n    ],\n    \"selected_edge_count\": 2,\n    \"selected_node_count\": 3,\n    \"token_estimate\": 183\n  },\n  \"mandatory_citations\": [\n    \"5b37644b-7075-594e-a8a5-f3540c3926ea\",\n    \"91dff269-4b64-5a7e-ae51-7627cb5508b5\",\n    \"9f9fd69f-6364-5d98-ab86-827247e73a59\"\n  ],\n  \"objective\": \"\\u00bfC\\u00f3mo conecta un revisor los chunks almacenados, la evidencia recuperada y los prompts finales del modelo?\",\n  \"output_contract\": {\n    \"citation_format\": \"evidence_id\",\n    \"format\": \"verdict_with_evidence\",\n    \"max_tokens\": 700,\n    \"required_fields\": [\n      \"answer\",\n      \"citations\",\n      \"unsupported_claims\"\n    ]\n  },\n  \"uncertainty_notes\": []\n}\n"
     }
   ],
   "model": "mock",

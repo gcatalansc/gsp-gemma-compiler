@@ -638,7 +638,7 @@ def graph_retrieve(
     db_path: Path,
     token_budget: int = 420,
     max_claims: int = 3,
-    max_paths: int = 2,
+    max_paths: int = 3,
 ) -> dict[str, Any]:
     graph = load_graph_from_sqlite(db_path)
     nodes = {item["node_id"]: item for item in graph["nodes"]}
@@ -677,7 +677,16 @@ def graph_retrieve(
             if not target:
                 continue
             target_overlap = query_overlap_score(query_terms, target)
-            edge_bonus = 0.2 if edge_item["edge_type"] in {"depends_on", "contradicts"} else 0.0
+            target_type = str(target.get("node_type", ""))
+            edge_bonus = 0.0
+            if edge_item["edge_type"] in {"contradicts", "depends_on"}:
+                edge_bonus += 0.28
+            if target_type == "claim":
+                edge_bonus += 0.22
+            elif target_type in {"entity", "concept"}:
+                edge_bonus += 0.1
+            elif target_type == "evidence":
+                edge_bonus -= 0.25
             score = round(
                 edge_item["confidence"] * 0.45
                 + float(target.get("score", 0.0)) * 0.25
@@ -801,9 +810,26 @@ def graph_packet_token_estimate(
     path_cards: list[dict[str, Any]],
     conflict_cards: list[dict[str, Any]],
 ) -> int:
+    claim_surfaces = []
+    for item in claims:
+        secondary = item.get("secondary_quote") or {}
+        secondary_quote = (
+            secondary.get("quote", "") if isinstance(secondary, dict) else str(secondary)
+        )
+        claim_surfaces.append(
+            " ".join(
+                [
+                    str(item.get("label", "")),
+                    str(item.get("claim", "")),
+                    str(item.get("claim_text", "")),
+                    str(item.get("quote", "")),
+                    secondary_quote,
+                ]
+            ).strip()
+        )
     text = json.dumps(
         {
-            "claims": [item.get("label", "") for item in claims],
+            "claims": claim_surfaces,
             "paths": path_cards,
             "conflicts": conflict_cards,
         },
@@ -819,6 +845,38 @@ def short_text(value: Any, *, max_words: int = 14) -> str:
     return " ".join(words[:max_words])
 
 
+def compact_quote(claim_text: Any, quote: Any, *, max_words: int = 18) -> str:
+    claim = str(claim_text)
+    source_quote = str(quote or "")
+    if not source_quote or normalize_text(source_quote) == normalize_text(claim):
+        return ""
+    return short_text(source_quote, max_words=max_words)
+
+
+def prompt_claim_card(card: dict[str, Any]) -> dict[str, Any]:
+    prompt_card = {
+        "claim_text": card.get("claim_text", ""),
+        "evidence_id": card.get("evidence_id", ""),
+    }
+    if card.get("quote"):
+        prompt_card["quote"] = card["quote"]
+    if secondary := card.get("secondary_quote"):
+        prompt_card["secondary_evidence_id"] = secondary.get("evidence_id", "")
+        prompt_card["secondary_quote"] = secondary.get("quote", "")
+    return {key: value for key, value in prompt_card.items() if value}
+
+
+def prompt_path_card(path: dict[str, Any]) -> dict[str, Any]:
+    prompt_card = {
+        "source_label": short_text(path.get("source_label", ""), max_words=10),
+        "relation": path.get("relation", ""),
+        "target_label": short_text(path.get("target_label", ""), max_words=10),
+        "evidence_id": path.get("evidence_id", ""),
+        "support_hash": path.get("support_hash", ""),
+    }
+    return {key: value for key, value in prompt_card.items() if value}
+
+
 def build_graph_task_projection(
     *,
     query: str,
@@ -829,7 +887,8 @@ def build_graph_task_projection(
     claim_cards = []
     mandatory_citations: list[str] = []
     seen_claim_keys: set[str] = set()
-    for card in base_projection.get("profile", {}).get("claim_cards", [])[:3]:
+    base_claim_cards = list(base_projection.get("profile", {}).get("claim_cards", []))
+    for card in base_claim_cards:
         claim_key = normalize_text(
             f"{card.get('claim_text', '')} {card.get('evidence_id', '')}"
         )
@@ -839,22 +898,34 @@ def build_graph_task_projection(
         evidence_id = str(card.get("evidence_id", ""))
         if evidence_id:
             mandatory_citations.append(evidence_id)
+        claim_text = str(card.get("claim_text", ""))
         claim_cards.append(
             {
                 "claim_id": str(card.get("claim_id", "")),
                 "frame_id": str(card.get("frame_id", "")),
-                "claim_text": str(card.get("claim_text", "")),
+                "claim_text": claim_text,
                 "claim_type": str(card.get("claim_type", "claim")),
                 "evidence_id": evidence_id,
+                "quote": compact_quote(claim_text, card.get("quote", "")),
                 "source_id": str(card.get("source_id", "")),
                 "support_hash": str(card.get("support_hash", "")),
                 "support_status": str(card.get("support_status", "supported")),
+                "coverage_terms": list(card.get("coverage_terms", [])),
                 "graph_score": 0.86,
                 "graph_origin": "base_compiled",
             }
         )
+        if secondary := card.get("secondary_quote"):
+            secondary_evidence_id = str(secondary.get("evidence_id", ""))
+            if secondary_evidence_id:
+                mandatory_citations.append(secondary_evidence_id)
+            claim_cards[-1]["secondary_quote"] = {
+                "evidence_id": secondary_evidence_id,
+                "quote": short_text(secondary.get("quote", ""), max_words=20),
+                "source_id": str(secondary.get("source_id", "")),
+            }
 
-    max_claim_cards = max(3, len(claim_cards))
+    max_claim_cards = max(5, len(claim_cards))
     for node_item in graph_retrieval.get("claim_nodes", []):
         if len(claim_cards) >= max_claim_cards:
             break
@@ -879,6 +950,10 @@ def build_graph_task_projection(
             "graph_score": node_item.get("activation_score", node_item.get("score", 0.0)),
             "graph_origin": "graph_retrieval",
         }
+        graph_card["quote"] = compact_quote(
+            graph_card["claim_text"],
+            metadata.get("quote") or node_item.get("text", ""),
+        )
         claim_key = normalize_text(f"{graph_card['claim_text']} {graph_card['evidence_id']}")
         if claim_key in seen_claim_keys:
             continue
@@ -933,18 +1008,21 @@ def build_graph_task_projection(
     mandatory_citations = sorted({item for item in mandatory_citations if item})
     graph_packet = {
         "objective": query,
-        "claim_cards": claim_cards,
-        "path_cards": compact_path_cards,
+        "claim_cards": [prompt_claim_card(card) for card in claim_cards],
+        "path_cards": [prompt_path_card(path) for path in compact_path_cards],
         "conflict_cards": compact_conflict_cards,
         "activated_node_count": len(graph_retrieval.get("activated_nodes", [])),
         "selected_node_count": len(graph_retrieval.get("selected_nodes", [])),
         "selected_edge_count": len(graph_retrieval.get("selected_edges", [])),
         "token_estimate": graph_packet_token_estimate(
-            claim_cards,
-            compact_path_cards,
+            [prompt_claim_card(card) for card in claim_cards],
+            [prompt_path_card(path) for path in compact_path_cards],
             compact_conflict_cards,
         ),
-        "instruction": "Use these paths only; do not infer beyond the graph packet.",
+        "instruction": (
+            "Answer from claim_cards first. Use path_cards only as connectors. "
+            "Do not infer beyond this packet."
+        ),
     }
     injected_blocks = []
     for index, card in enumerate(claim_cards, start=1):

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-06-09T20:40:56Z",
+  "generated_at": "2026-06-10T00:02:11Z",
   "model": "mock",
   "provider": "mock",
   "query": "\u00bfPor qu\u00e9 un LLM libre no puede ser la autoridad primaria de canonizaci\u00f3n?",
@@ -38,7 +38,7 @@
       "graph_task_packet": {},
       "hard_question_retention": 0.0,
       "input_token_count": 74,
-      "latency_ms": 0.005,
+      "latency_ms": 0.004,
       "mode": "raw",
       "model": "mock",
       "multi_hop_path_success": 0.0,
@@ -286,11 +286,11 @@
     {
       "abstention_correctness": 1.0,
       "abstention_rate": 0.0,
-      "answer": "Un LLM libre no debe ser la autoridad primaria de canonizaci\u00f3n. El prompt final de una consulta trazada debe ser visible en `reports/trace.json`. El prompt final enviado al modelo debe ser visible en `reports/model_runs.jsonl`. Un LLM libre no debe ser la autoridad primaria de canonizaci\u00f3n depends_on ser la autoridad primaria de canonizaci\u00f3n. Un LLM libre no debe ser la autoridad primaria de canonizaci\u00f3n supports doc-85e3efc9fdb0-chunk-002. Citations: f75a8019-7362-5174-bb26-6f61493d6578",
-      "answer_quality_per_input_token": 0.540541,
+      "answer": "Un LLM libre no debe ser la autoridad primaria de canonizaci\u00f3n. El prompt final de una consulta trazada debe ser visible en `reports/trace.json`. El prompt final enviado al modelo debe ser visible en `reports/model_runs.jsonl`. Citations: f75a8019-7362-5174-bb26-6f61493d6578",
+      "answer_quality_per_input_token": 0.245098,
       "answer_relevance": 0.769231,
       "category": "negative_constraint",
-      "certainty_score": 0.665,
+      "certainty_score": 0.641667,
       "citation_id_validity": 1.0,
       "citation_validity": 1.0,
       "citations": [
@@ -301,10 +301,19 @@
           "claim_id": "cand-5f6b1a53",
           "claim_text": "Un LLM libre no debe ser la autoridad primaria de canonizaci\u00f3n",
           "claim_type": "negative_constraint",
+          "coverage_terms": [
+            "autoridad",
+            "canonizaci\u00f3n",
+            "libre",
+            "llm",
+            "primaria",
+            "ser"
+          ],
           "evidence_id": "f75a8019-7362-5174-bb26-6f61493d6578",
           "frame_id": "fr-e88fd6c8",
           "graph_origin": "base_compiled",
           "graph_score": 0.86,
+          "quote": "",
           "source_id": "doc-85e3efc9fdb0",
           "support_hash": "b85a5f3eea9df208b38692363232a491ad277a6c7421699b469f59b87c7486c5",
           "support_status": "supported"
@@ -317,6 +326,7 @@
           "frame_id": "fr-04e9871f",
           "graph_origin": "graph_retrieval",
           "graph_score": 0.48375,
+          "quote": "",
           "source_id": "doc-734327a4edcb",
           "support_hash": "7c9db128bcb1a52fe07d28fb7f64c17aac653232141246c6e98b5b0968e140ec",
           "support_status": "supported"
@@ -329,14 +339,15 @@
           "frame_id": "fr-afc5c3f3",
           "graph_origin": "graph_retrieval",
           "graph_score": 0.48375,
+          "quote": "",
           "source_id": "doc-734327a4edcb",
           "support_hash": "a89846cf7d782afa8ea424e076aeed780b9a532adf3ff25e3b66cccde9acd4f2",
           "support_status": "supported"
         }
       ],
-      "claim_support_rate": 0.4,
+      "claim_support_rate": 0.333333,
       "complexity_score": 2.0,
-      "context_compression_ratio": 1.0,
+      "context_compression_ratio": 0.544118,
       "contradiction_cluster_count": 0,
       "contradiction_surface_rate": 0.0,
       "coverage_summary": {
@@ -350,7 +361,7 @@
         ],
         "graph_conflicts": 0,
         "graph_selected_claims": 3,
-        "graph_selected_paths": 2,
+        "graph_selected_paths": 3,
         "missing_terms": [
           "puede",
           "qu\u00e9"
@@ -367,7 +378,7 @@
         ]
       },
       "difficulty": "medium",
-      "direct_answer_rate": 0.0,
+      "direct_answer_rate": 1.0,
       "eval_count": null,
       "expected_claim_coverage": 0.5,
       "expected_claim_support_rate": 0.5,
@@ -375,97 +386,72 @@
         "Un LLM libre no debe ser la autoridad primaria de canonizaci\u00f3n.",
         "El compilador debe usar extracci\u00f3n determinista de candidatos como n\u00facleo can\u00f3nico."
       ],
-      "extra_claim_rate": 0.4,
+      "extra_claim_rate": 0.666667,
       "graph_edge_support_rate": 1.0,
       "graph_node_recall": 0.5,
       "graph_task_packet": {
         "activated_node_count": 20,
         "claim_cards": [
           {
-            "claim_id": "cand-5f6b1a53",
             "claim_text": "Un LLM libre no debe ser la autoridad primaria de canonizaci\u00f3n",
-            "claim_type": "negative_constraint",
-            "evidence_id": "f75a8019-7362-5174-bb26-6f61493d6578",
-            "frame_id": "fr-e88fd6c8",
-            "graph_origin": "base_compiled",
-            "graph_score": 0.86,
-            "source_id": "doc-85e3efc9fdb0",
-            "support_hash": "b85a5f3eea9df208b38692363232a491ad277a6c7421699b469f59b87c7486c5",
-            "support_status": "supported"
+            "evidence_id": "f75a8019-7362-5174-bb26-6f61493d6578"
           },
           {
-            "claim_id": "cand-8bd7dc6e",
-            "claim_text": "El prompt final de una consulta trazada debe ser visible en `reports/trace.json`",
-            "claim_type": "requirement",
-            "evidence_id": "",
-            "frame_id": "fr-04e9871f",
-            "graph_origin": "graph_retrieval",
-            "graph_score": 0.48375,
-            "source_id": "doc-734327a4edcb",
-            "support_hash": "7c9db128bcb1a52fe07d28fb7f64c17aac653232141246c6e98b5b0968e140ec",
-            "support_status": "supported"
+            "claim_text": "El prompt final de una consulta trazada debe ser visible en `reports/trace.json`"
           },
           {
-            "claim_id": "cand-7db52d84",
-            "claim_text": "El prompt final enviado al modelo debe ser visible en `reports/model_runs.jsonl`",
-            "claim_type": "requirement",
-            "evidence_id": "",
-            "frame_id": "fr-afc5c3f3",
-            "graph_origin": "graph_retrieval",
-            "graph_score": 0.48375,
-            "source_id": "doc-734327a4edcb",
-            "support_hash": "a89846cf7d782afa8ea424e076aeed780b9a532adf3ff25e3b66cccde9acd4f2",
-            "support_status": "supported"
+            "claim_text": "El prompt final enviado al modelo debe ser visible en `reports/model_runs.jsonl`"
           }
         ],
         "conflict_cards": [],
-        "instruction": "Use these paths only; do not infer beyond the graph packet.",
+        "instruction": "Answer from claim_cards first. Use path_cards only as connectors. Do not infer beyond this packet.",
         "objective": "\u00bfPor qu\u00e9 un LLM libre no puede ser la autoridad primaria de canonizaci\u00f3n?",
         "path_cards": [
           {
             "evidence_id": "f75a8019-7362-5174-bb26-6f61493d6578",
-            "path_id": "path-84a86028",
             "relation": "depends_on",
-            "score": 0.909,
-            "source_label": "Un LLM libre no debe ser la autoridad primaria de canonizaci\u00f3n",
+            "source_label": "Un LLM libre no debe ser la autoridad primaria de",
             "support_hash": "8f7529c465568eeb1e761bd3cc8789476d78ef6d428afe2b9e06786587f90b36",
-            "target_label": "ser la autoridad primaria de canonizaci\u00f3n",
-            "target_type": "entity"
+            "target_label": "ser la autoridad primaria de canonizaci\u00f3n"
           },
           {
             "evidence_id": "f75a8019-7362-5174-bb26-6f61493d6578",
-            "path_id": "path-781a1285",
-            "relation": "supports",
-            "score": 0.8785,
-            "source_label": "Un LLM libre no debe ser la autoridad primaria de canonizaci\u00f3n",
-            "support_hash": "8f7529c465568eeb1e761bd3cc8789476d78ef6d428afe2b9e06786587f90b36",
-            "target_label": "doc-85e3efc9fdb0-chunk-002",
-            "target_type": "evidence"
+            "relation": "depends_on",
+            "source_label": "Un LLM libre no debe ser la autoridad primaria de",
+            "support_hash": "247c50511dcb9d472476f950a75709f5944ad02506390dae6cdabe5ca2972bdf",
+            "target_label": "Semantic Compilation no es un wrapper de prompt alrededor de"
+          },
+          {
+            "evidence_id": "f75a8019-7362-5174-bb26-6f61493d6578",
+            "relation": "depends_on",
+            "source_label": "El prompt final de una consulta trazada debe ser visible",
+            "support_hash": "bdc1292d2b86dd2735b6acd6bacca19987975630785f28911a51202f56557833",
+            "target_label": "Un LLM libre no debe ser la autoridad primaria de"
           }
         ],
-        "selected_edge_count": 2,
+        "selected_edge_count": 3,
         "selected_node_count": 5,
-        "token_estimate": 74
+        "token_estimate": 136
       },
       "hard_question_retention": 0.0,
-      "input_token_count": 74,
-      "latency_ms": 0.01,
+      "input_token_count": 136,
+      "latency_ms": 0.007,
       "mode": "graph-compiled",
       "model": "mock",
       "multi_hop_path_success": 0.0,
-      "noise_filtering_gain": 0.0,
+      "noise_filtering_gain": -0.279279,
       "parse_status": "valid_json",
       "path_coverage": 0.75,
-      "prompt": "Use only the compact Graph Task Packet. Follow path_cards when combining facts. Every factual sentence must cite an evidence_id from mandatory_citations. Surface conflict_cards explicitly and do not infer beyond this graph packet.\nReturn strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.\ncitations must be an array of evidence_id strings and may be empty.\n\nQuestion:\n\u00bfPor qu\u00e9 un LLM libre no puede ser la autoridad primaria de canonizaci\u00f3n?\n\nContext:\n{\n  \"graph_task_packet\": {\n    \"activated_node_count\": 20,\n    \"claim_cards\": [\n      {\n        \"claim_id\": \"cand-5f6b1a53\",\n        \"claim_text\": \"Un LLM libre no debe ser la autoridad primaria de canonizaci\\u00f3n\",\n        \"claim_type\": \"negative_constraint\",\n        \"evidence_id\": \"f75a8019-7362-5174-bb26-6f61493d6578\",\n        \"frame_id\": \"fr-e88fd6c8\",\n        \"graph_origin\": \"base_compiled\",\n        \"graph_score\": 0.86,\n        \"source_id\": \"doc-85e3efc9fdb0\",\n        \"support_hash\": \"b85a5f3eea9df208b38692363232a491ad277a6c7421699b469f59b87c7486c5\",\n        \"support_status\": \"supported\"\n      },\n      {\n        \"claim_id\": \"cand-8bd7dc6e\",\n        \"claim_text\": \"El prompt final de una consulta trazada debe ser visible en `reports/trace.json`\",\n        \"claim_type\": \"requirement\",\n        \"evidence_id\": \"\",\n        \"frame_id\": \"fr-04e9871f\",\n        \"graph_origin\": \"graph_retrieval\",\n        \"graph_score\": 0.48375,\n        \"source_id\": \"doc-734327a4edcb\",\n        \"support_hash\": \"7c9db128bcb1a52fe07d28fb7f64c17aac653232141246c6e98b5b0968e140ec\",\n        \"support_status\": \"supported\"\n      },\n      {\n        \"claim_id\": \"cand-7db52d84\",\n        \"claim_text\": \"El prompt final enviado al modelo debe ser visible en `reports/model_runs.jsonl`\",\n        \"claim_type\": \"requirement\",\n        \"evidence_id\": \"\",\n        \"frame_id\": \"fr-afc5c3f3\",\n        \"graph_origin\": \"graph_retrieval\",\n        \"graph_score\": 0.48375,\n        \"source_id\": \"doc-734327a4edcb\",\n        \"support_hash\": \"a89846cf7d782afa8ea424e076aeed780b9a532adf3ff25e3b66cccde9acd4f2\",\n        \"support_status\": \"supported\"\n      }\n    ],\n    \"conflict_cards\": [],\n    \"instruction\": \"Use these paths only; do not infer beyond the graph packet.\",\n    \"objective\": \"\\u00bfPor qu\\u00e9 un LLM libre no puede ser la autoridad primaria de canonizaci\\u00f3n?\",\n    \"path_cards\": [\n      {\n        \"evidence_id\": \"f75a8019-7362-5174-bb26-6f61493d6578\",\n        \"path_id\": \"path-84a86028\",\n        \"relation\": \"depends_on\",\n        \"score\": 0.909,\n        \"source_label\": \"Un LLM libre no debe ser la autoridad primaria de canonizaci\\u00f3n\",\n        \"support_hash\": \"8f7529c465568eeb1e761bd3cc8789476d78ef6d428afe2b9e06786587f90b36\",\n        \"target_label\": \"ser la autoridad primaria de canonizaci\\u00f3n\",\n        \"target_type\": \"entity\"\n      },\n      {\n        \"evidence_id\": \"f75a8019-7362-5174-bb26-6f61493d6578\",\n        \"path_id\": \"path-781a1285\",\n        \"relation\": \"supports\",\n        \"score\": 0.8785,\n        \"source_label\": \"Un LLM libre no debe ser la autoridad primaria de canonizaci\\u00f3n\",\n        \"support_hash\": \"8f7529c465568eeb1e761bd3cc8789476d78ef6d428afe2b9e06786587f90b36\",\n        \"target_label\": \"doc-85e3efc9fdb0-chunk-002\",\n        \"target_type\": \"evidence\"\n      }\n    ],\n    \"selected_edge_count\": 2,\n    \"selected_node_count\": 5,\n    \"token_estimate\": 74\n  },\n  \"mandatory_citations\": [\n    \"f75a8019-7362-5174-bb26-6f61493d6578\"\n  ],\n  \"objective\": \"\\u00bfPor qu\\u00e9 un LLM libre no puede ser la autoridad primaria de canonizaci\\u00f3n?\",\n  \"output_contract\": {\n    \"citation_format\": \"evidence_id\",\n    \"format\": \"verdict_with_evidence\",\n    \"max_tokens\": 700,\n    \"required_fields\": [\n      \"answer\",\n      \"citations\",\n      \"unsupported_claims\"\n    ]\n  },\n  \"uncertainty_notes\": []\n}\n",
+      "prompt": "Use only the compact Graph Task Packet. Answer primarily from claim_cards. Use path_cards only to connect claim_cards, resolve multi-hop questions, or surface conflicts. Every factual sentence must cite an evidence_id from mandatory_citations. Do not cite path_cards without a matching claim_card or evidence_id, and do not infer beyond this graph packet.\nReturn strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.\ncitations must be an array of evidence_id strings and may be empty.\n\nQuestion:\n\u00bfPor qu\u00e9 un LLM libre no puede ser la autoridad primaria de canonizaci\u00f3n?\n\nContext:\n{\n  \"graph_task_packet\": {\n    \"activated_node_count\": 20,\n    \"claim_cards\": [\n      {\n        \"claim_text\": \"Un LLM libre no debe ser la autoridad primaria de canonizaci\\u00f3n\",\n        \"evidence_id\": \"f75a8019-7362-5174-bb26-6f61493d6578\"\n      },\n      {\n        \"claim_text\": \"El prompt final de una consulta trazada debe ser visible en `reports/trace.json`\"\n      },\n      {\n        \"claim_text\": \"El prompt final enviado al modelo debe ser visible en `reports/model_runs.jsonl`\"\n      }\n    ],\n    \"conflict_cards\": [],\n    \"instruction\": \"Answer from claim_cards first. Use path_cards only as connectors. Do not infer beyond this packet.\",\n    \"objective\": \"\\u00bfPor qu\\u00e9 un LLM libre no puede ser la autoridad primaria de canonizaci\\u00f3n?\",\n    \"path_cards\": [\n      {\n        \"evidence_id\": \"f75a8019-7362-5174-bb26-6f61493d6578\",\n        \"relation\": \"depends_on\",\n        \"source_label\": \"Un LLM libre no debe ser la autoridad primaria de\",\n        \"support_hash\": \"8f7529c465568eeb1e761bd3cc8789476d78ef6d428afe2b9e06786587f90b36\",\n        \"target_label\": \"ser la autoridad primaria de canonizaci\\u00f3n\"\n      },\n      {\n        \"evidence_id\": \"f75a8019-7362-5174-bb26-6f61493d6578\",\n        \"relation\": \"depends_on\",\n        \"source_label\": \"Un LLM libre no debe ser la autoridad primaria de\",\n        \"support_hash\": \"247c50511dcb9d472476f950a75709f5944ad02506390dae6cdabe5ca2972bdf\",\n        \"target_label\": \"Semantic Compilation no es un wrapper de prompt alrededor de\"\n      },\n      {\n        \"evidence_id\": \"f75a8019-7362-5174-bb26-6f61493d6578\",\n        \"relation\": \"depends_on\",\n        \"source_label\": \"El prompt final de una consulta trazada debe ser visible\",\n        \"support_hash\": \"bdc1292d2b86dd2735b6acd6bacca19987975630785f28911a51202f56557833\",\n        \"target_label\": \"Un LLM libre no debe ser la autoridad primaria de\"\n      }\n    ],\n    \"selected_edge_count\": 3,\n    \"selected_node_count\": 5,\n    \"token_estimate\": 136\n  },\n  \"mandatory_citations\": [\n    \"f75a8019-7362-5174-bb26-6f61493d6578\"\n  ],\n  \"objective\": \"\\u00bfPor qu\\u00e9 un LLM libre no puede ser la autoridad primaria de canonizaci\\u00f3n?\",\n  \"output_contract\": {\n    \"citation_format\": \"evidence_id\",\n    \"format\": \"verdict_with_evidence\",\n    \"max_tokens\": 700,\n    \"required_fields\": [\n      \"answer\",\n      \"citations\",\n      \"unsupported_claims\"\n    ]\n  },\n  \"uncertainty_notes\": []\n}\n",
       "prompt_eval_count": null,
-      "prompt_workload_score": 0.76,
+      "prompt_workload_score": 1.38,
       "provider": "mock",
-      "quality_per_1k_input_tokens": 7.364865,
-      "quality_score": 0.545,
+      "quality_per_1k_input_tokens": 4.473037,
+      "quality_score": 0.608333,
       "query": "\u00bfPor qu\u00e9 un LLM libre no puede ser la autoridad primaria de canonizaci\u00f3n?",
       "question_id": "v2-es-q16",
       "raw_provider_response": {
-        "answer": "Un LLM libre no debe ser la autoridad primaria de canonizaci\u00f3n. El prompt final de una consulta trazada debe ser visible en `reports/trace.json`. El prompt final enviado al modelo debe ser visible en `reports/model_runs.jsonl`. Un LLM libre no debe ser la autoridad primaria de canonizaci\u00f3n depends_on ser la autoridad primaria de canonizaci\u00f3n. Un LLM libre no debe ser la autoridad primaria de canonizaci\u00f3n supports doc-85e3efc9fdb0-chunk-002. Citations: f75a8019-7362-5174-bb26-6f61493d6578",
+        "answer": "Un LLM libre no debe ser la autoridad primaria de canonizaci\u00f3n. El prompt final de una consulta trazada debe ser visible en `reports/trace.json`. El prompt final enviado al modelo debe ser visible en `reports/model_runs.jsonl`. Citations: f75a8019-7362-5174-bb26-6f61493d6578",
         "citations": [
           "f75a8019-7362-5174-bb26-6f61493d6578"
         ],
@@ -478,8 +464,8 @@
         "08_semantic_compilation_core.md"
       ],
       "semantic_support_similarity": 0.0,
-      "small_model_efficiency_score": 0.411,
-      "supported_claims_per_100_input_tokens": 2.702703,
+      "small_model_efficiency_score": 0.442706,
+      "supported_claims_per_100_input_tokens": 0.735293,
       "thinking": "",
       "thinking_enabled": false,
       "thinking_enabled_rate": 0.0,
@@ -487,7 +473,7 @@
       "thinking_overhead_ratio": 0.0,
       "thinking_quality_gain": 0.0,
       "thinking_tokens_estimate": 0.0,
-      "unsupported_claim_rate": 0.6,
+      "unsupported_claim_rate": 0.666667,
       "unsupported_claims": [],
       "valid_json_rate": 1.0
     }

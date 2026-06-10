@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -415,23 +415,23 @@ Context:
       <h3>Unsupported claim rate</h3>
       <div class="metric">0.0</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">96</div></div>
+    <div><h3>Input tokens</h3><div class="metric">174</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">0.770833</div>
+      <div class="metric">0.425287</div>
     </div>
     <div>
       <h3>Workload</h3>
-      <div class="metric">0.98</div>
+      <div class="metric">1.76</div>
     </div>
     <div>
       <h3>Small model efficiency</h3>
-      <div class="metric">0.764042</div>
+      <div class="metric">0.727264</div>
     </div>
   </div>
 
   <h3>Prompt</h3>
-  <pre>Use only the compact Graph Task Packet. Follow path_cards when combining facts. Every factual sentence must cite an evidence_id from mandatory_citations. Surface conflict_cards explicitly and do not infer beyond this graph packet.
+  <pre>Use only the compact Graph Task Packet. Answer primarily from claim_cards. Use path_cards only to connect claim_cards, resolve multi-hop questions, or surface conflicts. Every factual sentence must cite an evidence_id from mandatory_citations. Do not cite path_cards without a matching claim_card or evidence_id, and do not infer beyond this graph packet.
 Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
@@ -444,73 +444,55 @@ Context:
     &quot;activated_node_count&quot;: 20,
     &quot;claim_cards&quot;: [
       {
-        &quot;claim_id&quot;: &quot;cand-03ab89df&quot;,
         &quot;claim_text&quot;: &quot;The release checklist now requires checking provider, model, row count, and dataset path before publication&quot;,
-        &quot;claim_type&quot;: &quot;model_config&quot;,
-        &quot;evidence_id&quot;: &quot;ad73da07-ee97-51d2-b118-db4ef3c70bd6&quot;,
-        &quot;frame_id&quot;: &quot;fr-8c178a12&quot;,
-        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
-        &quot;graph_score&quot;: 0.86,
-        &quot;source_id&quot;: &quot;doc-418b0662d4b0&quot;,
-        &quot;support_hash&quot;: &quot;f65cc4c47817397685c47ee5fbb05f346efbce00eaf049783ecd57bbccbe6880&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;evidence_id&quot;: &quot;ad73da07-ee97-51d2-b118-db4ef3c70bd6&quot;
       },
       {
-        &quot;claim_id&quot;: &quot;cand-8bdbfc57&quot;,
         &quot;claim_text&quot;: &quot;After the correction, tests should use a temporary reports directory when possible&quot;,
-        &quot;claim_type&quot;: &quot;location&quot;,
-        &quot;evidence_id&quot;: &quot;41b7f23e-47c5-5ab1-9af9-d5c89c63ac8b&quot;,
-        &quot;frame_id&quot;: &quot;fr-f2621708&quot;,
-        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
-        &quot;graph_score&quot;: 0.86,
-        &quot;source_id&quot;: &quot;doc-418b0662d4b0&quot;,
-        &quot;support_hash&quot;: &quot;11723abf0e868d0ddd734da5a0da3b9fca16353166294ecf8d8266cab7439bf8&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;evidence_id&quot;: &quot;41b7f23e-47c5-5ab1-9af9-d5c89c63ac8b&quot;
       },
       {
-        &quot;claim_id&quot;: &quot;cand-bf641de5&quot;,
         &quot;claim_text&quot;: &quot;The project log must be updated when report semantics or benchmark data changes materially&quot;,
-        &quot;claim_type&quot;: &quot;requirement&quot;,
-        &quot;evidence_id&quot;: &quot;ced65fd3-4008-598e-a9ea-e4b5d4c6ec01&quot;,
-        &quot;frame_id&quot;: &quot;fr-8f4226c2&quot;,
-        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
-        &quot;graph_score&quot;: 0.86,
-        &quot;source_id&quot;: &quot;doc-418b0662d4b0&quot;,
-        &quot;support_hash&quot;: &quot;2a8f7cc46008788b98f53ace3b98c9807d67dcc8d3cc0fe8e770bc8c23cb73b0&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;evidence_id&quot;: &quot;ced65fd3-4008-598e-a9ea-e4b5d4c6ec01&quot;
+      },
+      {
+        &quot;claim_text&quot;: &quot;The incident showed that tests can mutate the default reports directory if `GSPGEMMA_REPORTS_DIR` is not isolated&quot;,
+        &quot;evidence_id&quot;: &quot;493a3f95-74d8-523f-9a5e-20d8fed541c8&quot;
+      },
+      {
+        &quot;claim_text&quot;: &quot;Contract validation must pass before any benchmark report is accepted for publication&quot;
       }
     ],
     &quot;conflict_cards&quot;: [],
-    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;instruction&quot;: &quot;Answer from claim_cards first. Use path_cards only as connectors. Do not infer beyond this packet.&quot;,
     &quot;objective&quot;: &quot;After the May incident, what must be checked before publication?&quot;,
     &quot;path_cards&quot;: [
       {
-        &quot;evidence_id&quot;: &quot;&quot;,
-        &quot;path_id&quot;: &quot;path-a2f28f89&quot;,
         &quot;relation&quot;: &quot;depends_on&quot;,
-        &quot;score&quot;: 0.8735,
-        &quot;source_label&quot;: &quot;Contract validation must pass before any benchmark report is accepted for publication&quot;,
+        &quot;source_label&quot;: &quot;Contract validation must pass before any benchmark report is accepted&quot;,
         &quot;support_hash&quot;: &quot;7bc287bf6363b967a1e6f638618e5774001ecb548e95ce0784f50d1e1c0e4702&quot;,
-        &quot;target_label&quot;: &quot;Upstream hash verification must pass before release tagging because the repository claims exact GSP&quot;,
-        &quot;target_type&quot;: &quot;claim&quot;
+        &quot;target_label&quot;: &quot;Upstream hash verification must pass before release tagging because the&quot;
       },
       {
-        &quot;evidence_id&quot;: &quot;&quot;,
-        &quot;path_id&quot;: &quot;path-e6227733&quot;,
         &quot;relation&quot;: &quot;depends_on&quot;,
-        &quot;score&quot;: 0.8735,
-        &quot;source_label&quot;: &quot;Contract validation must pass before any benchmark report is accepted for publication&quot;,
+        &quot;source_label&quot;: &quot;Contract validation must pass before any benchmark report is accepted&quot;,
         &quot;support_hash&quot;: &quot;ce4d6a5e8d6f4cd5cd828d7b70b362515f860e52c16c01d00f4a63ea24114205&quot;,
-        &quot;target_label&quot;: &quot;Fixture replay must pass before benchmark execution is considered valid&quot;,
-        &quot;target_type&quot;: &quot;claim&quot;
+        &quot;target_label&quot;: &quot;Fixture replay must pass before benchmark execution is considered valid&quot;
+      },
+      {
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;source_label&quot;: &quot;EvidenceBundle must validate against the upstream `evidence.bundle` schema before compilation&quot;,
+        &quot;support_hash&quot;: &quot;707d3a91abf4e27c06205de71aef19f5dd4ecc217c2e5d69299d338a8e0037b6&quot;,
+        &quot;target_label&quot;: &quot;CandidateBundle must validate against the upstream `candidate.bundle` schema before benchmark&quot;
       }
     ],
-    &quot;selected_edge_count&quot;: 2,
-    &quot;selected_node_count&quot;: 4,
-    &quot;token_estimate&quot;: 96
+    &quot;selected_edge_count&quot;: 3,
+    &quot;selected_node_count&quot;: 5,
+    &quot;token_estimate&quot;: 174
   },
   &quot;mandatory_citations&quot;: [
     &quot;41b7f23e-47c5-5ab1-9af9-d5c89c63ac8b&quot;,
+    &quot;493a3f95-74d8-523f-9a5e-20d8fed541c8&quot;,
     &quot;ad73da07-ee97-51d2-b118-db4ef3c70bd6&quot;,
     &quot;ced65fd3-4008-598e-a9ea-e4b5d4c6ec01&quot;
   ],
@@ -539,10 +521,15 @@ Context:
       &quot;claim_id&quot;: &quot;cand-03ab89df&quot;,
       &quot;claim_text&quot;: &quot;The release checklist now requires checking provider, model, row count, and dataset path before publication&quot;,
       &quot;claim_type&quot;: &quot;model_config&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;before&quot;,
+        &quot;publication&quot;
+      ],
       &quot;evidence_id&quot;: &quot;ad73da07-ee97-51d2-b118-db4ef3c70bd6&quot;,
       &quot;frame_id&quot;: &quot;fr-8c178a12&quot;,
       &quot;graph_origin&quot;: &quot;base_compiled&quot;,
       &quot;graph_score&quot;: 0.86,
+      &quot;quote&quot;: &quot;&quot;,
       &quot;source_id&quot;: &quot;doc-418b0662d4b0&quot;,
       &quot;support_hash&quot;: &quot;f65cc4c47817397685c47ee5fbb05f346efbce00eaf049783ecd57bbccbe6880&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
@@ -551,10 +538,14 @@ Context:
       &quot;claim_id&quot;: &quot;cand-8bdbfc57&quot;,
       &quot;claim_text&quot;: &quot;After the correction, tests should use a temporary reports directory when possible&quot;,
       &quot;claim_type&quot;: &quot;location&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;after&quot;
+      ],
       &quot;evidence_id&quot;: &quot;41b7f23e-47c5-5ab1-9af9-d5c89c63ac8b&quot;,
       &quot;frame_id&quot;: &quot;fr-f2621708&quot;,
       &quot;graph_origin&quot;: &quot;base_compiled&quot;,
       &quot;graph_score&quot;: 0.86,
+      &quot;quote&quot;: &quot;&quot;,
       &quot;source_id&quot;: &quot;doc-418b0662d4b0&quot;,
       &quot;support_hash&quot;: &quot;11723abf0e868d0ddd734da5a0da3b9fca16353166294ecf8d8266cab7439bf8&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
@@ -563,12 +554,45 @@ Context:
       &quot;claim_id&quot;: &quot;cand-bf641de5&quot;,
       &quot;claim_text&quot;: &quot;The project log must be updated when report semantics or benchmark data changes materially&quot;,
       &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;must&quot;
+      ],
       &quot;evidence_id&quot;: &quot;ced65fd3-4008-598e-a9ea-e4b5d4c6ec01&quot;,
       &quot;frame_id&quot;: &quot;fr-8f4226c2&quot;,
       &quot;graph_origin&quot;: &quot;base_compiled&quot;,
       &quot;graph_score&quot;: 0.86,
+      &quot;quote&quot;: &quot;&quot;,
       &quot;source_id&quot;: &quot;doc-418b0662d4b0&quot;,
       &quot;support_hash&quot;: &quot;2a8f7cc46008788b98f53ace3b98c9807d67dcc8d3cc0fe8e770bc8c23cb73b0&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-0b33a21f&quot;,
+      &quot;claim_text&quot;: &quot;The incident showed that tests can mutate the default reports directory if `GSPGEMMA_REPORTS_DIR` is not isolated&quot;,
+      &quot;claim_type&quot;: &quot;location&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;incident&quot;
+      ],
+      &quot;evidence_id&quot;: &quot;493a3f95-74d8-523f-9a5e-20d8fed541c8&quot;,
+      &quot;frame_id&quot;: &quot;fr-4c4c8c75&quot;,
+      &quot;graph_origin&quot;: &quot;base_compiled&quot;,
+      &quot;graph_score&quot;: 0.86,
+      &quot;quote&quot;: &quot;&quot;,
+      &quot;source_id&quot;: &quot;doc-418b0662d4b0&quot;,
+      &quot;support_hash&quot;: &quot;93bb90ec4cf38ffbbdcb73fb08e352019ed16bbf7b700a86afea3cefa611b4c7&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-42802a0b&quot;,
+      &quot;claim_text&quot;: &quot;Contract validation must pass before any benchmark report is accepted for publication&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;&quot;,
+      &quot;frame_id&quot;: &quot;fr-171b5d46&quot;,
+      &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+      &quot;graph_score&quot;: 0.62125,
+      &quot;quote&quot;: &quot;&quot;,
+      &quot;source_id&quot;: &quot;doc-fd9d117b92b5&quot;,
+      &quot;support_hash&quot;: &quot;fed09dec89501f3163189fc991e1fd6ee88778ba0875d0f059befed625afa94b&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
     }
   ],
@@ -581,8 +605,8 @@ Context:
       &quot;publication&quot;
     ],
     &quot;graph_conflicts&quot;: 0,
-    &quot;graph_selected_claims&quot;: 3,
-    &quot;graph_selected_paths&quot;: 2,
+    &quot;graph_selected_claims&quot;: 5,
+    &quot;graph_selected_paths&quot;: 3,
     &quot;missing_terms&quot;: [
       &quot;checked&quot;,
       &quot;may&quot;,
@@ -603,70 +627,51 @@ Context:
     &quot;activated_node_count&quot;: 20,
     &quot;claim_cards&quot;: [
       {
-        &quot;claim_id&quot;: &quot;cand-03ab89df&quot;,
         &quot;claim_text&quot;: &quot;The release checklist now requires checking provider, model, row count, and dataset path before publication&quot;,
-        &quot;claim_type&quot;: &quot;model_config&quot;,
-        &quot;evidence_id&quot;: &quot;ad73da07-ee97-51d2-b118-db4ef3c70bd6&quot;,
-        &quot;frame_id&quot;: &quot;fr-8c178a12&quot;,
-        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
-        &quot;graph_score&quot;: 0.86,
-        &quot;source_id&quot;: &quot;doc-418b0662d4b0&quot;,
-        &quot;support_hash&quot;: &quot;f65cc4c47817397685c47ee5fbb05f346efbce00eaf049783ecd57bbccbe6880&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;evidence_id&quot;: &quot;ad73da07-ee97-51d2-b118-db4ef3c70bd6&quot;
       },
       {
-        &quot;claim_id&quot;: &quot;cand-8bdbfc57&quot;,
         &quot;claim_text&quot;: &quot;After the correction, tests should use a temporary reports directory when possible&quot;,
-        &quot;claim_type&quot;: &quot;location&quot;,
-        &quot;evidence_id&quot;: &quot;41b7f23e-47c5-5ab1-9af9-d5c89c63ac8b&quot;,
-        &quot;frame_id&quot;: &quot;fr-f2621708&quot;,
-        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
-        &quot;graph_score&quot;: 0.86,
-        &quot;source_id&quot;: &quot;doc-418b0662d4b0&quot;,
-        &quot;support_hash&quot;: &quot;11723abf0e868d0ddd734da5a0da3b9fca16353166294ecf8d8266cab7439bf8&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;evidence_id&quot;: &quot;41b7f23e-47c5-5ab1-9af9-d5c89c63ac8b&quot;
       },
       {
-        &quot;claim_id&quot;: &quot;cand-bf641de5&quot;,
         &quot;claim_text&quot;: &quot;The project log must be updated when report semantics or benchmark data changes materially&quot;,
-        &quot;claim_type&quot;: &quot;requirement&quot;,
-        &quot;evidence_id&quot;: &quot;ced65fd3-4008-598e-a9ea-e4b5d4c6ec01&quot;,
-        &quot;frame_id&quot;: &quot;fr-8f4226c2&quot;,
-        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
-        &quot;graph_score&quot;: 0.86,
-        &quot;source_id&quot;: &quot;doc-418b0662d4b0&quot;,
-        &quot;support_hash&quot;: &quot;2a8f7cc46008788b98f53ace3b98c9807d67dcc8d3cc0fe8e770bc8c23cb73b0&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;evidence_id&quot;: &quot;ced65fd3-4008-598e-a9ea-e4b5d4c6ec01&quot;
+      },
+      {
+        &quot;claim_text&quot;: &quot;The incident showed that tests can mutate the default reports directory if `GSPGEMMA_REPORTS_DIR` is not isolated&quot;,
+        &quot;evidence_id&quot;: &quot;493a3f95-74d8-523f-9a5e-20d8fed541c8&quot;
+      },
+      {
+        &quot;claim_text&quot;: &quot;Contract validation must pass before any benchmark report is accepted for publication&quot;
       }
     ],
     &quot;conflict_cards&quot;: [],
-    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;instruction&quot;: &quot;Answer from claim_cards first. Use path_cards only as connectors. Do not infer beyond this packet.&quot;,
     &quot;objective&quot;: &quot;After the May incident, what must be checked before publication?&quot;,
     &quot;path_cards&quot;: [
       {
-        &quot;evidence_id&quot;: &quot;&quot;,
-        &quot;path_id&quot;: &quot;path-a2f28f89&quot;,
         &quot;relation&quot;: &quot;depends_on&quot;,
-        &quot;score&quot;: 0.8735,
-        &quot;source_label&quot;: &quot;Contract validation must pass before any benchmark report is accepted for publication&quot;,
+        &quot;source_label&quot;: &quot;Contract validation must pass before any benchmark report is accepted&quot;,
         &quot;support_hash&quot;: &quot;7bc287bf6363b967a1e6f638618e5774001ecb548e95ce0784f50d1e1c0e4702&quot;,
-        &quot;target_label&quot;: &quot;Upstream hash verification must pass before release tagging because the repository claims exact GSP&quot;,
-        &quot;target_type&quot;: &quot;claim&quot;
+        &quot;target_label&quot;: &quot;Upstream hash verification must pass before release tagging because the&quot;
       },
       {
-        &quot;evidence_id&quot;: &quot;&quot;,
-        &quot;path_id&quot;: &quot;path-e6227733&quot;,
         &quot;relation&quot;: &quot;depends_on&quot;,
-        &quot;score&quot;: 0.8735,
-        &quot;source_label&quot;: &quot;Contract validation must pass before any benchmark report is accepted for publication&quot;,
+        &quot;source_label&quot;: &quot;Contract validation must pass before any benchmark report is accepted&quot;,
         &quot;support_hash&quot;: &quot;ce4d6a5e8d6f4cd5cd828d7b70b362515f860e52c16c01d00f4a63ea24114205&quot;,
-        &quot;target_label&quot;: &quot;Fixture replay must pass before benchmark execution is considered valid&quot;,
-        &quot;target_type&quot;: &quot;claim&quot;
+        &quot;target_label&quot;: &quot;Fixture replay must pass before benchmark execution is considered valid&quot;
+      },
+      {
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;source_label&quot;: &quot;EvidenceBundle must validate against the upstream `evidence.bundle` schema before compilation&quot;,
+        &quot;support_hash&quot;: &quot;707d3a91abf4e27c06205de71aef19f5dd4ecc217c2e5d69299d338a8e0037b6&quot;,
+        &quot;target_label&quot;: &quot;CandidateBundle must validate against the upstream `candidate.bundle` schema before benchmark&quot;
       }
     ],
-    &quot;selected_edge_count&quot;: 2,
-    &quot;selected_node_count&quot;: 4,
-    &quot;token_estimate&quot;: 96
+    &quot;selected_edge_count&quot;: 3,
+    &quot;selected_node_count&quot;: 5,
+    &quot;token_estimate&quot;: 174
   },
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []

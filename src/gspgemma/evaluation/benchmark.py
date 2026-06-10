@@ -546,7 +546,7 @@ def graph_node_recall(
         projection_bundle.get("profile", {}).get("claim_cards", []),
     )
     claim_text = " ".join(
-        str(card.get("claim_text", ""))
+        str(card.get("claim_text") or card.get("claim", ""))
         for card in cards
     )
     graph_terms = claim_tokens(claim_text)
@@ -586,9 +586,9 @@ def path_coverage(
     query_terms = claim_tokens(query)
     path_terms = claim_tokens(
         " ".join(
-            f"{path.get('source_label', '')} "
+            f"{path.get('source_label', path.get('from', ''))} "
             f"{path.get('relation', '')} "
-            f"{path.get('target_label', '')}"
+            f"{path.get('target_label', path.get('to', ''))}"
             for path in path_cards
         )
     )
@@ -670,9 +670,11 @@ def build_prompt(
     if mode == "graph-compiled":
         context = graph_projection_context(projection_bundle)
         instruction = (
-            "Use only the compact Graph Task Packet. Follow path_cards when combining facts. "
-            "Every factual sentence must cite an evidence_id from mandatory_citations. "
-            "Surface conflict_cards explicitly and do not infer beyond this graph packet."
+            "Use only the compact Graph Task Packet. Answer primarily from claim_cards. "
+            "Use path_cards only to connect claim_cards, resolve multi-hop questions, or surface "
+            "conflicts. Every factual sentence must cite an evidence_id from mandatory_citations. "
+            "Do not cite path_cards without a matching claim_card or evidence_id, and do not "
+            "infer beyond this graph packet."
         )
     elif mode == "compiled":
         context = projection_context(projection_bundle)

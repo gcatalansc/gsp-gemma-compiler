@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -46,7 +46,7 @@
   <main>
 <section>
   <h2>Question</h2>
-  <pre>Â¿QuÃ© tablas SQLite guardan documentos, chunks y texto para retrieval sparse?</pre>
+  <pre>¿Qué tablas SQLite guardan documentos, chunks y texto para retrieval sparse?</pre>
   <p class="muted">
     Provider: mock
     | Model: mock
@@ -85,13 +85,13 @@ Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
-Â¿QuÃ© tablas SQLite guardan documentos, chunks y texto para retrieval sparse?
+¿Qué tablas SQLite guardan documentos, chunks y texto para retrieval sparse?
 
 Context:
 La base SQLite almacena documentos en una tabla `documents` y chunks en una tabla `chunks`.
-El store RAG local usa SQLite FTS5 para recuperaciÃ³n sparse reproducible.
-El retriever debe exponer evidence IDs, chunk IDs, URI de fuente, ruta de secciÃ³n, spans de texto y puntajes sparse.
-La tabla virtual `chunks_fts` debe poblarse desde el texto del chunk, el tÃ­tulo y la ruta de secciÃ³n.
+El store RAG local usa SQLite FTS5 para recuperación sparse reproducible.
+El retriever debe exponer evidence IDs, chunk IDs, URI de fuente, ruta de sección, spans de texto y puntajes sparse.
+La tabla virtual `chunks_fts` debe poblarse desde el texto del chunk, el título y la ruta de sección.
 Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus.
 </pre>
   <h3>Answer</h3>
@@ -138,13 +138,13 @@ Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
-Â¿QuÃ© tablas SQLite guardan documentos, chunks y texto para retrieval sparse?
+¿Qué tablas SQLite guardan documentos, chunks y texto para retrieval sparse?
 
 Context:
 [ea4e4ee5-9f8a-5e43-bf2b-8dd9106c60a3] La base SQLite almacena documentos en una tabla `documents` y chunks en una tabla `chunks`.
-[2aeafb95-b31d-57b7-9c1e-99e40ec3c45f] El store RAG local usa SQLite FTS5 para recuperaciÃ³n sparse reproducible.
-[e4f3168d-caf4-5b01-b218-c91449dd3136] El retriever debe exponer evidence IDs, chunk IDs, URI de fuente, ruta de secciÃ³n, spans de texto y puntajes sparse.
-[bd774215-31b7-5698-8d45-5ba111eee542] La tabla virtual `chunks_fts` debe poblarse desde el texto del chunk, el tÃ­tulo y la ruta de secciÃ³n.
+[2aeafb95-b31d-57b7-9c1e-99e40ec3c45f] El store RAG local usa SQLite FTS5 para recuperación sparse reproducible.
+[e4f3168d-caf4-5b01-b218-c91449dd3136] El retriever debe exponer evidence IDs, chunk IDs, URI de fuente, ruta de sección, spans de texto y puntajes sparse.
+[bd774215-31b7-5698-8d45-5ba111eee542] La tabla virtual `chunks_fts` debe poblarse desde el texto del chunk, el título y la ruta de sección.
 [58cf2070-b451-5044-9640-678dacbb8c2a] Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus.
 </pre>
   <h3>Answer</h3>
@@ -197,7 +197,7 @@ Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
-Â¿QuÃ© tablas SQLite guardan documentos, chunks y texto para retrieval sparse?
+¿Qué tablas SQLite guardan documentos, chunks y texto para retrieval sparse?
 
 Context:
 {
@@ -342,35 +342,35 @@ Context:
   <h2>Mode: graph-compiled</h2>
 
   <div class="grid">
-    <div><h3>Quality</h3><div class="metric">0.626667</div></div>
-    <div><h3>Certainty</h3><div class="metric">0.776667</div></div>
+    <div><h3>Quality</h3><div class="metric">0.75</div></div>
+    <div><h3>Certainty</h3><div class="metric">0.8</div></div>
     <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
     <div>
       <h3>Unsupported claim rate</h3>
-      <div class="metric">0.4</div>
+      <div class="metric">0.333333</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">102</div></div>
+    <div><h3>Input tokens</h3><div class="metric">163</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">0.764706</div>
+      <div class="metric">0.478528</div>
     </div>
     <div>
       <h3>Workload</h3>
-      <div class="metric">1.04</div>
+      <div class="metric">1.65</div>
     </div>
     <div>
       <h3>Small model efficiency</h3>
-      <div class="metric">0.482235</div>
+      <div class="metric">0.582677</div>
     </div>
   </div>
 
   <h3>Prompt</h3>
-  <pre>Use only the compact Graph Task Packet. Follow path_cards when combining facts. Every factual sentence must cite an evidence_id from mandatory_citations. Surface conflict_cards explicitly and do not infer beyond this graph packet.
+  <pre>Use only the compact Graph Task Packet. Answer primarily from claim_cards. Use path_cards only to connect claim_cards, resolve multi-hop questions, or surface conflicts. Every factual sentence must cite an evidence_id from mandatory_citations. Do not cite path_cards without a matching claim_card or evidence_id, and do not infer beyond this graph packet.
 Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
-Â¿QuÃ© tablas SQLite guardan documentos, chunks y texto para retrieval sparse?
+¿Qué tablas SQLite guardan documentos, chunks y texto para retrieval sparse?
 
 Context:
 {
@@ -378,72 +378,49 @@ Context:
     &quot;activated_node_count&quot;: 20,
     &quot;claim_cards&quot;: [
       {
-        &quot;claim_id&quot;: &quot;cand-2f7db7cd&quot;,
         &quot;claim_text&quot;: &quot;La base SQLite almacena documentos en una tabla `documents` y chunks en una tabla `chunks`&quot;,
-        &quot;claim_type&quot;: &quot;fact&quot;,
-        &quot;evidence_id&quot;: &quot;ea4e4ee5-9f8a-5e43-bf2b-8dd9106c60a3&quot;,
-        &quot;frame_id&quot;: &quot;fr-9590f62e&quot;,
-        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
-        &quot;graph_score&quot;: 0.86,
-        &quot;source_id&quot;: &quot;doc-2364a8d77202&quot;,
-        &quot;support_hash&quot;: &quot;01503b8d1fbb9493d17413e59416bdb0ef1cf1b3f2bcd769f79a6fa4b0a2ea7c&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;evidence_id&quot;: &quot;ea4e4ee5-9f8a-5e43-bf2b-8dd9106c60a3&quot;
       },
       {
-        &quot;claim_id&quot;: &quot;cand-d3c1bf72&quot;,
         &quot;claim_text&quot;: &quot;El retriever debe exponer evidence IDs, chunk IDs, URI de fuente, ruta de secci\u00f3n, spans de texto y puntajes sparse&quot;,
-        &quot;claim_type&quot;: &quot;requirement&quot;,
-        &quot;evidence_id&quot;: &quot;e4f3168d-caf4-5b01-b218-c91449dd3136&quot;,
-        &quot;frame_id&quot;: &quot;fr-4b6996ac&quot;,
-        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
-        &quot;graph_score&quot;: 0.86,
-        &quot;source_id&quot;: &quot;doc-2364a8d77202&quot;,
-        &quot;support_hash&quot;: &quot;7ad1c22d1d1e4cde66cc496bb6ab9f8256c1099f7f37af8adcd74b47b5e09b7c&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;evidence_id&quot;: &quot;e4f3168d-caf4-5b01-b218-c91449dd3136&quot;
       },
       {
-        &quot;claim_id&quot;: &quot;cand-c4755b42&quot;,
-        &quot;claim_text&quot;: &quot;Los items de EvidenceBundle deben incluir URI de fuente, chunk ID, span de texto y puntajes de retrieval&quot;,
-        &quot;claim_type&quot;: &quot;requirement&quot;,
-        &quot;evidence_id&quot;: &quot;&quot;,
-        &quot;frame_id&quot;: &quot;fr-4954fbbc&quot;,
-        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
-        &quot;graph_score&quot;: 0.537222,
-        &quot;source_id&quot;: &quot;doc-0758d26862e8&quot;,
-        &quot;support_hash&quot;: &quot;b75a16f5201a7ec320c28e5e8b6697590f80e0d475c8c239a98fb8af304433d9&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;claim_text&quot;: &quot;Los items de EvidenceBundle deben incluir URI de fuente, chunk ID, span de texto y puntajes de retrieval&quot;
       }
     ],
     &quot;conflict_cards&quot;: [],
-    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;instruction&quot;: &quot;Answer from claim_cards first. Use path_cards only as connectors. Do not infer beyond this packet.&quot;,
     &quot;objective&quot;: &quot;\u00bfQu\u00e9 tablas SQLite guardan documentos, chunks y texto para retrieval sparse?&quot;,
     &quot;path_cards&quot;: [
       {
         &quot;evidence_id&quot;: &quot;ea4e4ee5-9f8a-5e43-bf2b-8dd9106c60a3&quot;,
-        &quot;path_id&quot;: &quot;path-9e9d8743&quot;,
         &quot;relation&quot;: &quot;depends_on&quot;,
-        &quot;score&quot;: 0.857555,
-        &quot;source_label&quot;: &quot;La base SQLite almacena documentos en una tabla `documents` y chunks en una tabla&quot;,
+        &quot;source_label&quot;: &quot;La base SQLite almacena documentos en una tabla `documents` y&quot;,
         &quot;support_hash&quot;: &quot;d353e7651ca11d46b5ae97441518af04d8c343d50b34ec0ca54d3a1a6d2f4925&quot;,
-        &quot;target_label&quot;: &quot;La tabla virtual `chunks_fts` debe poblarse desde el texto del chunk, el t\u00edtulo y&quot;,
-        &quot;target_type&quot;: &quot;claim&quot;
+        &quot;target_label&quot;: &quot;La tabla virtual `chunks_fts` debe poblarse desde el texto del&quot;
       },
       {
-        &quot;evidence_id&quot;: &quot;ea4e4ee5-9f8a-5e43-bf2b-8dd9106c60a3&quot;,
-        &quot;path_id&quot;: &quot;path-375ec776&quot;,
+        &quot;evidence_id&quot;: &quot;2aeafb95-b31d-57b7-9c1e-99e40ec3c45f&quot;,
         &quot;relation&quot;: &quot;depends_on&quot;,
-        &quot;score&quot;: 0.819556,
-        &quot;source_label&quot;: &quot;La base SQLite almacena documentos en una tabla `documents` y chunks en una tabla&quot;,
-        &quot;support_hash&quot;: &quot;9e9a390e3f05c90501a23bbfe0fe22525a70d5122a14f231217d1aede17a9c16&quot;,
-        &quot;target_label&quot;: &quot;documentos en una tabla `documents` y chunks en una tabla `chunks`&quot;,
-        &quot;target_type&quot;: &quot;entity&quot;
+        &quot;source_label&quot;: &quot;La base SQLite almacena documentos en una tabla `documents` y&quot;,
+        &quot;support_hash&quot;: &quot;b1203bedee8be3fb3e568e9c7e0ec6f1a5a48526005fd23def6e2fb015a55ddf&quot;,
+        &quot;target_label&quot;: &quot;El store RAG local usa SQLite FTS5 para recuperaci\u00f3n sparse&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;e4f3168d-caf4-5b01-b218-c91449dd3136&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;source_label&quot;: &quot;Los items de EvidenceBundle deben incluir URI de fuente, chunk&quot;,
+        &quot;support_hash&quot;: &quot;07a0c3d34581b51093f2f84826a0f255f3ad0d13d85028d4dbb130e2a455084d&quot;,
+        &quot;target_label&quot;: &quot;El retriever debe exponer evidence IDs, chunk IDs, URI de&quot;
       }
     ],
-    &quot;selected_edge_count&quot;: 2,
+    &quot;selected_edge_count&quot;: 3,
     &quot;selected_node_count&quot;: 5,
-    &quot;token_estimate&quot;: 102
+    &quot;token_estimate&quot;: 163
   },
   &quot;mandatory_citations&quot;: [
+    &quot;2aeafb95-b31d-57b7-9c1e-99e40ec3c45f&quot;,
     &quot;e4f3168d-caf4-5b01-b218-c91449dd3136&quot;,
     &quot;ea4e4ee5-9f8a-5e43-bf2b-8dd9106c60a3&quot;
   ],
@@ -463,8 +440,9 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;La base SQLite almacena documentos en una tabla `documents` y chunks en una tabla `chunks`. El retriever debe exponer evidence IDs, chunk IDs, URI de fuente, ruta de secci\u00f3n, spans de texto y puntajes sparse. Los items de EvidenceBundle deben incluir URI de fuente, chunk ID, span de texto y puntajes de retrieval. La base SQLite almacena documentos en una tabla `documents` y chunks en una tabla depends_on La tabla virtual `chunks_fts` debe poblarse desde el texto del chunk, el t\u00edtulo y. La base SQLite almacena documentos en una tabla `documents` y chunks en una tabla depends_on documentos en una tabla `documents` y chunks en una tabla `chunks`. Citations: e4f3168d-caf4-5b01-b218-c91449dd3136, ea4e4ee5-9f8a-5e43-bf2b-8dd9106c60a3&quot;,
+  &quot;answer&quot;: &quot;La base SQLite almacena documentos en una tabla `documents` y chunks en una tabla `chunks`. El retriever debe exponer evidence IDs, chunk IDs, URI de fuente, ruta de secci\u00f3n, spans de texto y puntajes sparse. Los items de EvidenceBundle deben incluir URI de fuente, chunk ID, span de texto y puntajes de retrieval. Citations: 2aeafb95-b31d-57b7-9c1e-99e40ec3c45f, e4f3168d-caf4-5b01-b218-c91449dd3136, ea4e4ee5-9f8a-5e43-bf2b-8dd9106c60a3&quot;,
   &quot;citations&quot;: [
+    &quot;2aeafb95-b31d-57b7-9c1e-99e40ec3c45f&quot;,
     &quot;e4f3168d-caf4-5b01-b218-c91449dd3136&quot;,
     &quot;ea4e4ee5-9f8a-5e43-bf2b-8dd9106c60a3&quot;
   ],
@@ -473,10 +451,16 @@ Context:
       &quot;claim_id&quot;: &quot;cand-2f7db7cd&quot;,
       &quot;claim_text&quot;: &quot;La base SQLite almacena documentos en una tabla `documents` y chunks en una tabla `chunks`&quot;,
       &quot;claim_type&quot;: &quot;fact&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;chunks&quot;,
+        &quot;documentos&quot;,
+        &quot;sqlite&quot;
+      ],
       &quot;evidence_id&quot;: &quot;ea4e4ee5-9f8a-5e43-bf2b-8dd9106c60a3&quot;,
       &quot;frame_id&quot;: &quot;fr-9590f62e&quot;,
       &quot;graph_origin&quot;: &quot;base_compiled&quot;,
       &quot;graph_score&quot;: 0.86,
+      &quot;quote&quot;: &quot;&quot;,
       &quot;source_id&quot;: &quot;doc-2364a8d77202&quot;,
       &quot;support_hash&quot;: &quot;01503b8d1fbb9493d17413e59416bdb0ef1cf1b3f2bcd769f79a6fa4b0a2ea7c&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
@@ -485,10 +469,15 @@ Context:
       &quot;claim_id&quot;: &quot;cand-d3c1bf72&quot;,
       &quot;claim_text&quot;: &quot;El retriever debe exponer evidence IDs, chunk IDs, URI de fuente, ruta de secci\u00f3n, spans de texto y puntajes sparse&quot;,
       &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;sparse&quot;,
+        &quot;texto&quot;
+      ],
       &quot;evidence_id&quot;: &quot;e4f3168d-caf4-5b01-b218-c91449dd3136&quot;,
       &quot;frame_id&quot;: &quot;fr-4b6996ac&quot;,
       &quot;graph_origin&quot;: &quot;base_compiled&quot;,
       &quot;graph_score&quot;: 0.86,
+      &quot;quote&quot;: &quot;&quot;,
       &quot;source_id&quot;: &quot;doc-2364a8d77202&quot;,
       &quot;support_hash&quot;: &quot;7ad1c22d1d1e4cde66cc496bb6ab9f8256c1099f7f37af8adcd74b47b5e09b7c&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
@@ -501,6 +490,7 @@ Context:
       &quot;frame_id&quot;: &quot;fr-4954fbbc&quot;,
       &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
       &quot;graph_score&quot;: 0.537222,
+      &quot;quote&quot;: &quot;&quot;,
       &quot;source_id&quot;: &quot;doc-0758d26862e8&quot;,
       &quot;support_hash&quot;: &quot;b75a16f5201a7ec320c28e5e8b6697590f80e0d475c8c239a98fb8af304433d9&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
@@ -516,7 +506,7 @@ Context:
     ],
     &quot;graph_conflicts&quot;: 0,
     &quot;graph_selected_claims&quot;: 3,
-    &quot;graph_selected_paths&quot;: 2,
+    &quot;graph_selected_paths&quot;: 3,
     &quot;missing_terms&quot;: [
       &quot;guardan&quot;,
       &quot;qu\u00e9&quot;,
@@ -539,70 +529,46 @@ Context:
     &quot;activated_node_count&quot;: 20,
     &quot;claim_cards&quot;: [
       {
-        &quot;claim_id&quot;: &quot;cand-2f7db7cd&quot;,
         &quot;claim_text&quot;: &quot;La base SQLite almacena documentos en una tabla `documents` y chunks en una tabla `chunks`&quot;,
-        &quot;claim_type&quot;: &quot;fact&quot;,
-        &quot;evidence_id&quot;: &quot;ea4e4ee5-9f8a-5e43-bf2b-8dd9106c60a3&quot;,
-        &quot;frame_id&quot;: &quot;fr-9590f62e&quot;,
-        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
-        &quot;graph_score&quot;: 0.86,
-        &quot;source_id&quot;: &quot;doc-2364a8d77202&quot;,
-        &quot;support_hash&quot;: &quot;01503b8d1fbb9493d17413e59416bdb0ef1cf1b3f2bcd769f79a6fa4b0a2ea7c&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;evidence_id&quot;: &quot;ea4e4ee5-9f8a-5e43-bf2b-8dd9106c60a3&quot;
       },
       {
-        &quot;claim_id&quot;: &quot;cand-d3c1bf72&quot;,
         &quot;claim_text&quot;: &quot;El retriever debe exponer evidence IDs, chunk IDs, URI de fuente, ruta de secci\u00f3n, spans de texto y puntajes sparse&quot;,
-        &quot;claim_type&quot;: &quot;requirement&quot;,
-        &quot;evidence_id&quot;: &quot;e4f3168d-caf4-5b01-b218-c91449dd3136&quot;,
-        &quot;frame_id&quot;: &quot;fr-4b6996ac&quot;,
-        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
-        &quot;graph_score&quot;: 0.86,
-        &quot;source_id&quot;: &quot;doc-2364a8d77202&quot;,
-        &quot;support_hash&quot;: &quot;7ad1c22d1d1e4cde66cc496bb6ab9f8256c1099f7f37af8adcd74b47b5e09b7c&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;evidence_id&quot;: &quot;e4f3168d-caf4-5b01-b218-c91449dd3136&quot;
       },
       {
-        &quot;claim_id&quot;: &quot;cand-c4755b42&quot;,
-        &quot;claim_text&quot;: &quot;Los items de EvidenceBundle deben incluir URI de fuente, chunk ID, span de texto y puntajes de retrieval&quot;,
-        &quot;claim_type&quot;: &quot;requirement&quot;,
-        &quot;evidence_id&quot;: &quot;&quot;,
-        &quot;frame_id&quot;: &quot;fr-4954fbbc&quot;,
-        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
-        &quot;graph_score&quot;: 0.537222,
-        &quot;source_id&quot;: &quot;doc-0758d26862e8&quot;,
-        &quot;support_hash&quot;: &quot;b75a16f5201a7ec320c28e5e8b6697590f80e0d475c8c239a98fb8af304433d9&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;claim_text&quot;: &quot;Los items de EvidenceBundle deben incluir URI de fuente, chunk ID, span de texto y puntajes de retrieval&quot;
       }
     ],
     &quot;conflict_cards&quot;: [],
-    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;instruction&quot;: &quot;Answer from claim_cards first. Use path_cards only as connectors. Do not infer beyond this packet.&quot;,
     &quot;objective&quot;: &quot;\u00bfQu\u00e9 tablas SQLite guardan documentos, chunks y texto para retrieval sparse?&quot;,
     &quot;path_cards&quot;: [
       {
         &quot;evidence_id&quot;: &quot;ea4e4ee5-9f8a-5e43-bf2b-8dd9106c60a3&quot;,
-        &quot;path_id&quot;: &quot;path-9e9d8743&quot;,
         &quot;relation&quot;: &quot;depends_on&quot;,
-        &quot;score&quot;: 0.857555,
-        &quot;source_label&quot;: &quot;La base SQLite almacena documentos en una tabla `documents` y chunks en una tabla&quot;,
+        &quot;source_label&quot;: &quot;La base SQLite almacena documentos en una tabla `documents` y&quot;,
         &quot;support_hash&quot;: &quot;d353e7651ca11d46b5ae97441518af04d8c343d50b34ec0ca54d3a1a6d2f4925&quot;,
-        &quot;target_label&quot;: &quot;La tabla virtual `chunks_fts` debe poblarse desde el texto del chunk, el t\u00edtulo y&quot;,
-        &quot;target_type&quot;: &quot;claim&quot;
+        &quot;target_label&quot;: &quot;La tabla virtual `chunks_fts` debe poblarse desde el texto del&quot;
       },
       {
-        &quot;evidence_id&quot;: &quot;ea4e4ee5-9f8a-5e43-bf2b-8dd9106c60a3&quot;,
-        &quot;path_id&quot;: &quot;path-375ec776&quot;,
+        &quot;evidence_id&quot;: &quot;2aeafb95-b31d-57b7-9c1e-99e40ec3c45f&quot;,
         &quot;relation&quot;: &quot;depends_on&quot;,
-        &quot;score&quot;: 0.819556,
-        &quot;source_label&quot;: &quot;La base SQLite almacena documentos en una tabla `documents` y chunks en una tabla&quot;,
-        &quot;support_hash&quot;: &quot;9e9a390e3f05c90501a23bbfe0fe22525a70d5122a14f231217d1aede17a9c16&quot;,
-        &quot;target_label&quot;: &quot;documentos en una tabla `documents` y chunks en una tabla `chunks`&quot;,
-        &quot;target_type&quot;: &quot;entity&quot;
+        &quot;source_label&quot;: &quot;La base SQLite almacena documentos en una tabla `documents` y&quot;,
+        &quot;support_hash&quot;: &quot;b1203bedee8be3fb3e568e9c7e0ec6f1a5a48526005fd23def6e2fb015a55ddf&quot;,
+        &quot;target_label&quot;: &quot;El store RAG local usa SQLite FTS5 para recuperaci\u00f3n sparse&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;e4f3168d-caf4-5b01-b218-c91449dd3136&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;source_label&quot;: &quot;Los items de EvidenceBundle deben incluir URI de fuente, chunk&quot;,
+        &quot;support_hash&quot;: &quot;07a0c3d34581b51093f2f84826a0f255f3ad0d13d85028d4dbb130e2a455084d&quot;,
+        &quot;target_label&quot;: &quot;El retriever debe exponer evidence IDs, chunk IDs, URI de&quot;
       }
     ],
-    &quot;selected_edge_count&quot;: 2,
+    &quot;selected_edge_count&quot;: 3,
     &quot;selected_node_count&quot;: 5,
-    &quot;token_estimate&quot;: 102
+    &quot;token_estimate&quot;: 163
   },
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []

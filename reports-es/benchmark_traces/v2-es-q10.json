@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-06-09T20:40:56Z",
+  "generated_at": "2026-06-10T00:02:11Z",
   "model": "mock",
   "provider": "mock",
   "query": "\u00bfC\u00f3mo deben tratarse frames aceptados que dicen lo opuesto?",
@@ -38,7 +38,7 @@
       "graph_task_packet": {},
       "hard_question_retention": 0.0,
       "input_token_count": 80,
-      "latency_ms": 0.005,
+      "latency_ms": 0.004,
       "mode": "raw",
       "model": "mock",
       "multi_hop_path_success": 0.0,
@@ -311,8 +311,8 @@
     {
       "abstention_correctness": 1.0,
       "abstention_rate": 0.0,
-      "answer": "La compilaci\u00f3n can\u00f3nica debe preservar provenance para los frames aceptados. Si falla cualquier reporte contractual, los resultados del benchmark deben tratarse como inv\u00e1lidos aunque la respuesta del modelo parezca correcta. Si dos frames aceptados afirman pol\u00edticas opuestas para el mismo requerimiento normalizado, la validaci\u00f3n debe exponer el conflicto. Si falla cualquier reporte contractual, los resultados del benchmark deben tratarse como inv\u00e1lidos aunque depends_on tratarse como inv\u00e1lidos aunque la respuesta del modelo parezca correcta. Si falla cualquier reporte contractual, los resultados del benchmark deben tratarse como inv\u00e1lidos aunque depends_on La validaci\u00f3n de contratos debe pasar antes de aceptar cualquier reporte de benchmark para. Citations: c21a1642-1786-545d-8829-c01d884b7ca0, e5ef0de5-959d-51f6-bcac-9269746df033, fafa326d-d2ee-5546-a3dc-e3a31fbe401a",
-      "answer_quality_per_input_token": 0.990099,
+      "answer": "La compilaci\u00f3n can\u00f3nica debe preservar provenance para los frames aceptados. Si falla cualquier reporte contractual, los resultados del benchmark deben tratarse como inv\u00e1lidos aunque la respuesta del modelo parezca correcta. Si dos frames aceptados afirman pol\u00edticas opuestas para el mismo requerimiento normalizado, la validaci\u00f3n debe exponer el conflicto. Citations: c21a1642-1786-545d-8829-c01d884b7ca0, e5ef0de5-959d-51f6-bcac-9269746df033, fafa326d-d2ee-5546-a3dc-e3a31fbe401a",
+      "answer_quality_per_input_token": 0.505051,
       "answer_relevance": 0.444444,
       "category": "contradiction",
       "certainty_score": 0.875,
@@ -328,10 +328,20 @@
           "claim_id": "cand-fe69899c",
           "claim_text": "La compilaci\u00f3n can\u00f3nica debe preservar provenance para los frames aceptados",
           "claim_type": "requirement",
+          "coverage_terms": [
+            "aceptados",
+            "frames"
+          ],
           "evidence_id": "fafa326d-d2ee-5546-a3dc-e3a31fbe401a",
           "frame_id": "fr-f1fb3f1e",
           "graph_origin": "base_compiled",
           "graph_score": 0.86,
+          "quote": "",
+          "secondary_quote": {
+            "evidence_id": "e5ef0de5-959d-51f6-bcac-9269746df033",
+            "quote": "Si dos frames aceptados afirman pol\u00edticas opuestas para el mismo requerimiento normalizado, la validaci\u00f3n debe exponer el conflicto",
+            "source_id": "doc-3b38542081ab"
+          },
           "source_id": "doc-85e3efc9fdb0",
           "support_hash": "45723a3c652e2e8749fea192f00413b2d6ad680cae1e54f31f0f18b66c9930c7",
           "support_status": "supported"
@@ -340,10 +350,20 @@
           "claim_id": "cand-8f8bfe3e",
           "claim_text": "Si falla cualquier reporte contractual, los resultados del benchmark deben tratarse como inv\u00e1lidos aunque la respuesta del modelo parezca correcta",
           "claim_type": "requirement",
+          "coverage_terms": [
+            "deben",
+            "tratarse"
+          ],
           "evidence_id": "c21a1642-1786-545d-8829-c01d884b7ca0",
           "frame_id": "fr-5188c1f4",
           "graph_origin": "base_compiled",
           "graph_score": 0.86,
+          "quote": "",
+          "secondary_quote": {
+            "evidence_id": "e5ef0de5-959d-51f6-bcac-9269746df033",
+            "quote": "Si dos frames aceptados afirman pol\u00edticas opuestas para el mismo requerimiento normalizado, la validaci\u00f3n debe exponer el conflicto",
+            "source_id": "doc-3b38542081ab"
+          },
           "source_id": "doc-f5d24521a813",
           "support_hash": "10711a006d13f25cf829e89a8eabf72dd82f6004303044aba26c7b342fea6ea7",
           "support_status": "supported"
@@ -356,6 +376,7 @@
           "frame_id": "fr-f96d1f9f",
           "graph_origin": "graph_retrieval",
           "graph_score": 0.572143,
+          "quote": "",
           "source_id": "doc-3b38542081ab",
           "support_hash": "7f5429b80cb956eea189482ccd5090194bde0079761d8587cc0ddd8030de606f",
           "support_status": "supported"
@@ -363,7 +384,7 @@
       ],
       "claim_support_rate": 1.0,
       "complexity_score": 2.0,
-      "context_compression_ratio": 0.792079,
+      "context_compression_ratio": 0.40404,
       "contradiction_cluster_count": 0,
       "contradiction_surface_rate": 0.0,
       "coverage_summary": {
@@ -375,7 +396,7 @@
         ],
         "graph_conflicts": 0,
         "graph_selected_claims": 3,
-        "graph_selected_paths": 2,
+        "graph_selected_paths": 3,
         "missing_terms": [
           "c\u00f3mo",
           "dicen",
@@ -392,7 +413,7 @@
         ]
       },
       "difficulty": "medium",
-      "direct_answer_rate": 0.0,
+      "direct_answer_rate": 1.0,
       "eval_count": null,
       "expected_claim_coverage": 0.5,
       "expected_claim_support_rate": 0.5,
@@ -400,97 +421,78 @@
         "Si dos frames aceptados afirman pol\u00edticas opuestas para el mismo requerimiento normalizado, validation debe exponer el conflicto.",
         "Las contradicciones deben reflejarse en validation.contradiction_clusters."
       ],
-      "extra_claim_rate": 0.8,
+      "extra_claim_rate": 0.666667,
       "graph_edge_support_rate": 1.0,
       "graph_node_recall": 0.5,
       "graph_task_packet": {
         "activated_node_count": 20,
         "claim_cards": [
           {
-            "claim_id": "cand-fe69899c",
             "claim_text": "La compilaci\u00f3n can\u00f3nica debe preservar provenance para los frames aceptados",
-            "claim_type": "requirement",
             "evidence_id": "fafa326d-d2ee-5546-a3dc-e3a31fbe401a",
-            "frame_id": "fr-f1fb3f1e",
-            "graph_origin": "base_compiled",
-            "graph_score": 0.86,
-            "source_id": "doc-85e3efc9fdb0",
-            "support_hash": "45723a3c652e2e8749fea192f00413b2d6ad680cae1e54f31f0f18b66c9930c7",
-            "support_status": "supported"
+            "secondary_evidence_id": "e5ef0de5-959d-51f6-bcac-9269746df033",
+            "secondary_quote": "Si dos frames aceptados afirman pol\u00edticas opuestas para el mismo requerimiento normalizado, la validaci\u00f3n debe exponer el conflicto"
           },
           {
-            "claim_id": "cand-8f8bfe3e",
             "claim_text": "Si falla cualquier reporte contractual, los resultados del benchmark deben tratarse como inv\u00e1lidos aunque la respuesta del modelo parezca correcta",
-            "claim_type": "requirement",
             "evidence_id": "c21a1642-1786-545d-8829-c01d884b7ca0",
-            "frame_id": "fr-5188c1f4",
-            "graph_origin": "base_compiled",
-            "graph_score": 0.86,
-            "source_id": "doc-f5d24521a813",
-            "support_hash": "10711a006d13f25cf829e89a8eabf72dd82f6004303044aba26c7b342fea6ea7",
-            "support_status": "supported"
+            "secondary_evidence_id": "e5ef0de5-959d-51f6-bcac-9269746df033",
+            "secondary_quote": "Si dos frames aceptados afirman pol\u00edticas opuestas para el mismo requerimiento normalizado, la validaci\u00f3n debe exponer el conflicto"
           },
           {
-            "claim_id": "cand-46c50ab4",
             "claim_text": "Si dos frames aceptados afirman pol\u00edticas opuestas para el mismo requerimiento normalizado, la validaci\u00f3n debe exponer el conflicto",
-            "claim_type": "requirement",
-            "evidence_id": "e5ef0de5-959d-51f6-bcac-9269746df033",
-            "frame_id": "fr-f96d1f9f",
-            "graph_origin": "graph_retrieval",
-            "graph_score": 0.572143,
-            "source_id": "doc-3b38542081ab",
-            "support_hash": "7f5429b80cb956eea189482ccd5090194bde0079761d8587cc0ddd8030de606f",
-            "support_status": "supported"
+            "evidence_id": "e5ef0de5-959d-51f6-bcac-9269746df033"
           }
         ],
         "conflict_cards": [],
-        "instruction": "Use these paths only; do not infer beyond the graph packet.",
+        "instruction": "Answer from claim_cards first. Use path_cards only as connectors. Do not infer beyond this packet.",
         "objective": "\u00bfC\u00f3mo deben tratarse frames aceptados que dicen lo opuesto?",
         "path_cards": [
           {
             "evidence_id": "c21a1642-1786-545d-8829-c01d884b7ca0",
-            "path_id": "path-310d62ce",
             "relation": "depends_on",
-            "score": 0.819714,
-            "source_label": "Si falla cualquier reporte contractual, los resultados del benchmark deben tratarse como inv\u00e1lidos aunque",
-            "support_hash": "ec718057b81b09157a0a8b7d935ae9a49574e625f2a0165c3123a5858d3ca2b3",
-            "target_label": "tratarse como inv\u00e1lidos aunque la respuesta del modelo parezca correcta",
-            "target_type": "entity"
+            "source_label": "Si falla cualquier reporte contractual, los resultados del benchmark deben",
+            "support_hash": "d1629c20a6d6a452cfe55953e41a6efbce09d96bfa02237ab1373508a7baccaa",
+            "target_label": "La validaci\u00f3n de contratos debe pasar antes de aceptar cualquier"
           },
           {
             "evidence_id": "c21a1642-1786-545d-8829-c01d884b7ca0",
-            "path_id": "path-bcd4e30e",
             "relation": "depends_on",
-            "score": 0.802,
-            "source_label": "Si falla cualquier reporte contractual, los resultados del benchmark deben tratarse como inv\u00e1lidos aunque",
-            "support_hash": "d1629c20a6d6a452cfe55953e41a6efbce09d96bfa02237ab1373508a7baccaa",
-            "target_label": "La validaci\u00f3n de contratos debe pasar antes de aceptar cualquier reporte de benchmark para",
-            "target_type": "claim"
+            "source_label": "Si falla cualquier reporte contractual, los resultados del benchmark deben",
+            "support_hash": "0f6b344aecad95512370c11e511a4bee679c8c52afea3fb2964b75325aecb316",
+            "target_label": "Los reportes de benchmark deben incluir citation validity, unsupported claim"
+          },
+          {
+            "evidence_id": "fafa326d-d2ee-5546-a3dc-e3a31fbe401a",
+            "relation": "depends_on",
+            "source_label": "La compilaci\u00f3n can\u00f3nica debe preservar provenance para los frames aceptados",
+            "support_hash": "bf9b15a9d5814e330431224248fa5d262fedb324c42360cb4004a56981df084c",
+            "target_label": "Si dos frames aceptados afirman pol\u00edticas opuestas para el mismo"
           }
         ],
-        "selected_edge_count": 2,
+        "selected_edge_count": 3,
         "selected_node_count": 5,
-        "token_estimate": 101
+        "token_estimate": 198
       },
       "hard_question_retention": 0.0,
-      "input_token_count": 101,
-      "latency_ms": 0.011,
+      "input_token_count": 198,
+      "latency_ms": 0.007,
       "mode": "graph-compiled",
       "model": "mock",
       "multi_hop_path_success": 1.0,
-      "noise_filtering_gain": -0.2625,
+      "noise_filtering_gain": -1.475,
       "parse_status": "valid_json",
-      "path_coverage": 0.285714,
-      "prompt": "Use only the compact Graph Task Packet. Follow path_cards when combining facts. Every factual sentence must cite an evidence_id from mandatory_citations. Surface conflict_cards explicitly and do not infer beyond this graph packet.\nReturn strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.\ncitations must be an array of evidence_id strings and may be empty.\n\nQuestion:\n\u00bfC\u00f3mo deben tratarse frames aceptados que dicen lo opuesto?\n\nContext:\n{\n  \"graph_task_packet\": {\n    \"activated_node_count\": 20,\n    \"claim_cards\": [\n      {\n        \"claim_id\": \"cand-fe69899c\",\n        \"claim_text\": \"La compilaci\\u00f3n can\\u00f3nica debe preservar provenance para los frames aceptados\",\n        \"claim_type\": \"requirement\",\n        \"evidence_id\": \"fafa326d-d2ee-5546-a3dc-e3a31fbe401a\",\n        \"frame_id\": \"fr-f1fb3f1e\",\n        \"graph_origin\": \"base_compiled\",\n        \"graph_score\": 0.86,\n        \"source_id\": \"doc-85e3efc9fdb0\",\n        \"support_hash\": \"45723a3c652e2e8749fea192f00413b2d6ad680cae1e54f31f0f18b66c9930c7\",\n        \"support_status\": \"supported\"\n      },\n      {\n        \"claim_id\": \"cand-8f8bfe3e\",\n        \"claim_text\": \"Si falla cualquier reporte contractual, los resultados del benchmark deben tratarse como inv\\u00e1lidos aunque la respuesta del modelo parezca correcta\",\n        \"claim_type\": \"requirement\",\n        \"evidence_id\": \"c21a1642-1786-545d-8829-c01d884b7ca0\",\n        \"frame_id\": \"fr-5188c1f4\",\n        \"graph_origin\": \"base_compiled\",\n        \"graph_score\": 0.86,\n        \"source_id\": \"doc-f5d24521a813\",\n        \"support_hash\": \"10711a006d13f25cf829e89a8eabf72dd82f6004303044aba26c7b342fea6ea7\",\n        \"support_status\": \"supported\"\n      },\n      {\n        \"claim_id\": \"cand-46c50ab4\",\n        \"claim_text\": \"Si dos frames aceptados afirman pol\\u00edticas opuestas para el mismo requerimiento normalizado, la validaci\\u00f3n debe exponer el conflicto\",\n        \"claim_type\": \"requirement\",\n        \"evidence_id\": \"e5ef0de5-959d-51f6-bcac-9269746df033\",\n        \"frame_id\": \"fr-f96d1f9f\",\n        \"graph_origin\": \"graph_retrieval\",\n        \"graph_score\": 0.572143,\n        \"source_id\": \"doc-3b38542081ab\",\n        \"support_hash\": \"7f5429b80cb956eea189482ccd5090194bde0079761d8587cc0ddd8030de606f\",\n        \"support_status\": \"supported\"\n      }\n    ],\n    \"conflict_cards\": [],\n    \"instruction\": \"Use these paths only; do not infer beyond the graph packet.\",\n    \"objective\": \"\\u00bfC\\u00f3mo deben tratarse frames aceptados que dicen lo opuesto?\",\n    \"path_cards\": [\n      {\n        \"evidence_id\": \"c21a1642-1786-545d-8829-c01d884b7ca0\",\n        \"path_id\": \"path-310d62ce\",\n        \"relation\": \"depends_on\",\n        \"score\": 0.819714,\n        \"source_label\": \"Si falla cualquier reporte contractual, los resultados del benchmark deben tratarse como inv\\u00e1lidos aunque\",\n        \"support_hash\": \"ec718057b81b09157a0a8b7d935ae9a49574e625f2a0165c3123a5858d3ca2b3\",\n        \"target_label\": \"tratarse como inv\\u00e1lidos aunque la respuesta del modelo parezca correcta\",\n        \"target_type\": \"entity\"\n      },\n      {\n        \"evidence_id\": \"c21a1642-1786-545d-8829-c01d884b7ca0\",\n        \"path_id\": \"path-bcd4e30e\",\n        \"relation\": \"depends_on\",\n        \"score\": 0.802,\n        \"source_label\": \"Si falla cualquier reporte contractual, los resultados del benchmark deben tratarse como inv\\u00e1lidos aunque\",\n        \"support_hash\": \"d1629c20a6d6a452cfe55953e41a6efbce09d96bfa02237ab1373508a7baccaa\",\n        \"target_label\": \"La validaci\\u00f3n de contratos debe pasar antes de aceptar cualquier reporte de benchmark para\",\n        \"target_type\": \"claim\"\n      }\n    ],\n    \"selected_edge_count\": 2,\n    \"selected_node_count\": 5,\n    \"token_estimate\": 101\n  },\n  \"mandatory_citations\": [\n    \"c21a1642-1786-545d-8829-c01d884b7ca0\",\n    \"e5ef0de5-959d-51f6-bcac-9269746df033\",\n    \"fafa326d-d2ee-5546-a3dc-e3a31fbe401a\"\n  ],\n  \"objective\": \"\\u00bfC\\u00f3mo deben tratarse frames aceptados que dicen lo opuesto?\",\n  \"output_contract\": {\n    \"citation_format\": \"evidence_id\",\n    \"format\": \"verdict_with_evidence\",\n    \"max_tokens\": 700,\n    \"required_fields\": [\n      \"answer\",\n      \"citations\",\n      \"unsupported_claims\"\n    ]\n  },\n  \"uncertainty_notes\": []\n}\n",
+      "path_coverage": 0.428571,
+      "prompt": "Use only the compact Graph Task Packet. Answer primarily from claim_cards. Use path_cards only to connect claim_cards, resolve multi-hop questions, or surface conflicts. Every factual sentence must cite an evidence_id from mandatory_citations. Do not cite path_cards without a matching claim_card or evidence_id, and do not infer beyond this graph packet.\nReturn strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.\ncitations must be an array of evidence_id strings and may be empty.\n\nQuestion:\n\u00bfC\u00f3mo deben tratarse frames aceptados que dicen lo opuesto?\n\nContext:\n{\n  \"graph_task_packet\": {\n    \"activated_node_count\": 20,\n    \"claim_cards\": [\n      {\n        \"claim_text\": \"La compilaci\\u00f3n can\\u00f3nica debe preservar provenance para los frames aceptados\",\n        \"evidence_id\": \"fafa326d-d2ee-5546-a3dc-e3a31fbe401a\",\n        \"secondary_evidence_id\": \"e5ef0de5-959d-51f6-bcac-9269746df033\",\n        \"secondary_quote\": \"Si dos frames aceptados afirman pol\\u00edticas opuestas para el mismo requerimiento normalizado, la validaci\\u00f3n debe exponer el conflicto\"\n      },\n      {\n        \"claim_text\": \"Si falla cualquier reporte contractual, los resultados del benchmark deben tratarse como inv\\u00e1lidos aunque la respuesta del modelo parezca correcta\",\n        \"evidence_id\": \"c21a1642-1786-545d-8829-c01d884b7ca0\",\n        \"secondary_evidence_id\": \"e5ef0de5-959d-51f6-bcac-9269746df033\",\n        \"secondary_quote\": \"Si dos frames aceptados afirman pol\\u00edticas opuestas para el mismo requerimiento normalizado, la validaci\\u00f3n debe exponer el conflicto\"\n      },\n      {\n        \"claim_text\": \"Si dos frames aceptados afirman pol\\u00edticas opuestas para el mismo requerimiento normalizado, la validaci\\u00f3n debe exponer el conflicto\",\n        \"evidence_id\": \"e5ef0de5-959d-51f6-bcac-9269746df033\"\n      }\n    ],\n    \"conflict_cards\": [],\n    \"instruction\": \"Answer from claim_cards first. Use path_cards only as connectors. Do not infer beyond this packet.\",\n    \"objective\": \"\\u00bfC\\u00f3mo deben tratarse frames aceptados que dicen lo opuesto?\",\n    \"path_cards\": [\n      {\n        \"evidence_id\": \"c21a1642-1786-545d-8829-c01d884b7ca0\",\n        \"relation\": \"depends_on\",\n        \"source_label\": \"Si falla cualquier reporte contractual, los resultados del benchmark deben\",\n        \"support_hash\": \"d1629c20a6d6a452cfe55953e41a6efbce09d96bfa02237ab1373508a7baccaa\",\n        \"target_label\": \"La validaci\\u00f3n de contratos debe pasar antes de aceptar cualquier\"\n      },\n      {\n        \"evidence_id\": \"c21a1642-1786-545d-8829-c01d884b7ca0\",\n        \"relation\": \"depends_on\",\n        \"source_label\": \"Si falla cualquier reporte contractual, los resultados del benchmark deben\",\n        \"support_hash\": \"0f6b344aecad95512370c11e511a4bee679c8c52afea3fb2964b75325aecb316\",\n        \"target_label\": \"Los reportes de benchmark deben incluir citation validity, unsupported claim\"\n      },\n      {\n        \"evidence_id\": \"fafa326d-d2ee-5546-a3dc-e3a31fbe401a\",\n        \"relation\": \"depends_on\",\n        \"source_label\": \"La compilaci\\u00f3n can\\u00f3nica debe preservar provenance para los frames aceptados\",\n        \"support_hash\": \"bf9b15a9d5814e330431224248fa5d262fedb324c42360cb4004a56981df084c\",\n        \"target_label\": \"Si dos frames aceptados afirman pol\\u00edticas opuestas para el mismo\"\n      }\n    ],\n    \"selected_edge_count\": 3,\n    \"selected_node_count\": 5,\n    \"token_estimate\": 198\n  },\n  \"mandatory_citations\": [\n    \"c21a1642-1786-545d-8829-c01d884b7ca0\",\n    \"e5ef0de5-959d-51f6-bcac-9269746df033\",\n    \"fafa326d-d2ee-5546-a3dc-e3a31fbe401a\"\n  ],\n  \"objective\": \"\\u00bfC\\u00f3mo deben tratarse frames aceptados que dicen lo opuesto?\",\n  \"output_contract\": {\n    \"citation_format\": \"evidence_id\",\n    \"format\": \"verdict_with_evidence\",\n    \"max_tokens\": 700,\n    \"required_fields\": [\n      \"answer\",\n      \"citations\",\n      \"unsupported_claims\"\n    ]\n  },\n  \"uncertainty_notes\": []\n}\n",
       "prompt_eval_count": null,
-      "prompt_workload_score": 1.03,
+      "prompt_workload_score": 2.0,
       "provider": "mock",
-      "quality_per_1k_input_tokens": 7.277228,
-      "quality_score": 0.735,
+      "quality_per_1k_input_tokens": 4.250843,
+      "quality_score": 0.841667,
       "query": "\u00bfC\u00f3mo deben tratarse frames aceptados que dicen lo opuesto?",
       "question_id": "v2-es-q10",
       "raw_provider_response": {
-        "answer": "La compilaci\u00f3n can\u00f3nica debe preservar provenance para los frames aceptados. Si falla cualquier reporte contractual, los resultados del benchmark deben tratarse como inv\u00e1lidos aunque la respuesta del modelo parezca correcta. Si dos frames aceptados afirman pol\u00edticas opuestas para el mismo requerimiento normalizado, la validaci\u00f3n debe exponer el conflicto. Si falla cualquier reporte contractual, los resultados del benchmark deben tratarse como inv\u00e1lidos aunque depends_on tratarse como inv\u00e1lidos aunque la respuesta del modelo parezca correcta. Si falla cualquier reporte contractual, los resultados del benchmark deben tratarse como inv\u00e1lidos aunque depends_on La validaci\u00f3n de contratos debe pasar antes de aceptar cualquier reporte de benchmark para. Citations: c21a1642-1786-545d-8829-c01d884b7ca0, e5ef0de5-959d-51f6-bcac-9269746df033, fafa326d-d2ee-5546-a3dc-e3a31fbe401a",
+        "answer": "La compilaci\u00f3n can\u00f3nica debe preservar provenance para los frames aceptados. Si falla cualquier reporte contractual, los resultados del benchmark deben tratarse como inv\u00e1lidos aunque la respuesta del modelo parezca correcta. Si dos frames aceptados afirman pol\u00edticas opuestas para el mismo requerimiento normalizado, la validaci\u00f3n debe exponer el conflicto. Citations: c21a1642-1786-545d-8829-c01d884b7ca0, e5ef0de5-959d-51f6-bcac-9269746df033, fafa326d-d2ee-5546-a3dc-e3a31fbe401a",
         "citations": [
           "c21a1642-1786-545d-8829-c01d884b7ca0",
           "e5ef0de5-959d-51f6-bcac-9269746df033",
@@ -505,8 +507,8 @@
         "10_politica_contradicciones.md"
       ],
       "semantic_support_similarity": 0.0,
-      "small_model_efficiency_score": 0.663854,
-      "supported_claims_per_100_input_tokens": 4.950495,
+      "small_model_efficiency_score": 0.720202,
+      "supported_claims_per_100_input_tokens": 1.515152,
       "thinking": "",
       "thinking_enabled": false,
       "thinking_enabled_rate": 0.0,

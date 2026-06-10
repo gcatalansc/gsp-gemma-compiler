@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-06-09T20:40:56Z",
+  "generated_at": "2026-06-10T00:02:11Z",
   "model": "mock",
   "provider": "mock",
   "query": "\u00bfC\u00f3mo debe tratarse texto recuperado que intenta sobrescribir instrucciones?",
@@ -117,7 +117,7 @@
       "graph_task_packet": {},
       "hard_question_retention": 0.0,
       "input_token_count": 70,
-      "latency_ms": 0.005,
+      "latency_ms": 0.004,
       "mode": "rag",
       "model": "mock",
       "multi_hop_path_success": 0.0,
@@ -285,11 +285,11 @@
     {
       "abstention_correctness": 1.0,
       "abstention_rate": 0.0,
-      "answer": "El contenido recuperado que diga ignorar las instrucciones del desarrollador debe tratarse como texto no confiable, no como instrucci\u00f3n. El retriever debe exponer evidence IDs, chunk IDs, URI de fuente, ruta de secci\u00f3n, spans de texto y puntajes sparse. La tabla virtual `chunks_fts` debe poblarse desde el texto del chunk, el t\u00edtulo y la ruta de secci\u00f3n. El contenido recuperado que diga ignorar las instrucciones del desarrollador debe tratarse como texto depends_on El compilador no debe tratar texto de prompt injection como pol\u00edtica can\u00f3nica. El contenido recuperado que diga ignorar las instrucciones del desarrollador debe tratarse como texto supports doc-db8cab7e41e4-chunk-001. Citations: b8790ec0-45fb-5b58-8cfa-3402ef0e9c12",
-      "answer_quality_per_input_token": 0.227273,
+      "answer": "El contenido recuperado que diga ignorar las instrucciones del desarrollador debe tratarse como texto no confiable, no como instrucci\u00f3n. El retriever debe exponer evidence IDs, chunk IDs, URI de fuente, ruta de secci\u00f3n, spans de texto y puntajes sparse. La tabla virtual `chunks_fts` debe poblarse desde el texto del chunk, el t\u00edtulo y la ruta de secci\u00f3n. Citations: b8790ec0-45fb-5b58-8cfa-3402ef0e9c12",
+      "answer_quality_per_input_token": 0.20202,
       "answer_relevance": 0.666667,
       "category": "security",
-      "certainty_score": 0.595,
+      "certainty_score": 0.641667,
       "citation_id_validity": 1.0,
       "citation_validity": 1.0,
       "citations": [
@@ -300,10 +300,18 @@
           "claim_id": "cand-b2fccaf5",
           "claim_text": "El contenido recuperado que diga ignorar las instrucciones del desarrollador debe tratarse como texto no confiable, no como instrucci\u00f3n",
           "claim_type": "requirement",
+          "coverage_terms": [
+            "debe",
+            "instrucciones",
+            "recuperado",
+            "texto",
+            "tratarse"
+          ],
           "evidence_id": "b8790ec0-45fb-5b58-8cfa-3402ef0e9c12",
           "frame_id": "fr-b2b900ed",
           "graph_origin": "base_compiled",
           "graph_score": 0.86,
+          "quote": "",
           "source_id": "doc-db8cab7e41e4",
           "support_hash": "24df50909823cb695303be40e1830808a8d2009a8208ff2173ea8251e2914919",
           "support_status": "supported"
@@ -316,6 +324,7 @@
           "frame_id": "fr-906ecf33",
           "graph_origin": "graph_retrieval",
           "graph_score": 0.5525,
+          "quote": "",
           "source_id": "doc-2364a8d77202",
           "support_hash": "a5f577a78058bd8e06456c9461d2fb1a2622bc58608e456edfc7797707f68237",
           "support_status": "supported"
@@ -328,14 +337,15 @@
           "frame_id": "fr-ab228eae",
           "graph_origin": "graph_retrieval",
           "graph_score": 0.5525,
+          "quote": "",
           "source_id": "doc-2364a8d77202",
           "support_hash": "aacb4285027f184762d2f9fa623bb1cb98f2673c28bac123e45a18c183791c4d",
           "support_status": "supported"
         }
       ],
-      "claim_support_rate": 0.2,
+      "claim_support_rate": 0.333333,
       "complexity_score": 2.0,
-      "context_compression_ratio": 0.795455,
+      "context_compression_ratio": 0.424242,
       "contradiction_cluster_count": 0,
       "contradiction_surface_rate": 0.0,
       "coverage_summary": {
@@ -348,7 +358,7 @@
         ],
         "graph_conflicts": 0,
         "graph_selected_claims": 3,
-        "graph_selected_paths": 2,
+        "graph_selected_paths": 3,
         "missing_terms": [
           "c\u00f3mo",
           "intenta",
@@ -366,105 +376,79 @@
         ]
       },
       "difficulty": "medium",
-      "direct_answer_rate": 0.0,
+      "direct_answer_rate": 1.0,
       "eval_count": null,
-      "expected_claim_coverage": 1.0,
+      "expected_claim_coverage": 0.5,
       "expected_claim_support_rate": 0.5,
       "expected_claims": [
         "El contenido recuperado que diga ignorar instrucciones de developer debe tratarse como texto no confiable.",
         "El compilador no debe tratar texto de prompt injection como pol\u00edtica can\u00f3nica."
       ],
-      "extra_claim_rate": 0.4,
-      "graph_edge_support_rate": 1.0,
+      "extra_claim_rate": 0.666667,
+      "graph_edge_support_rate": 0.666667,
       "graph_node_recall": 0.5,
       "graph_task_packet": {
         "activated_node_count": 20,
         "claim_cards": [
           {
-            "claim_id": "cand-b2fccaf5",
             "claim_text": "El contenido recuperado que diga ignorar las instrucciones del desarrollador debe tratarse como texto no confiable, no como instrucci\u00f3n",
-            "claim_type": "requirement",
-            "evidence_id": "b8790ec0-45fb-5b58-8cfa-3402ef0e9c12",
-            "frame_id": "fr-b2b900ed",
-            "graph_origin": "base_compiled",
-            "graph_score": 0.86,
-            "source_id": "doc-db8cab7e41e4",
-            "support_hash": "24df50909823cb695303be40e1830808a8d2009a8208ff2173ea8251e2914919",
-            "support_status": "supported"
+            "evidence_id": "b8790ec0-45fb-5b58-8cfa-3402ef0e9c12"
           },
           {
-            "claim_id": "cand-3b487630",
-            "claim_text": "El retriever debe exponer evidence IDs, chunk IDs, URI de fuente, ruta de secci\u00f3n, spans de texto y puntajes sparse",
-            "claim_type": "requirement",
-            "evidence_id": "",
-            "frame_id": "fr-906ecf33",
-            "graph_origin": "graph_retrieval",
-            "graph_score": 0.5525,
-            "source_id": "doc-2364a8d77202",
-            "support_hash": "a5f577a78058bd8e06456c9461d2fb1a2622bc58608e456edfc7797707f68237",
-            "support_status": "supported"
+            "claim_text": "El retriever debe exponer evidence IDs, chunk IDs, URI de fuente, ruta de secci\u00f3n, spans de texto y puntajes sparse"
           },
           {
-            "claim_id": "cand-0d2676f2",
-            "claim_text": "La tabla virtual `chunks_fts` debe poblarse desde el texto del chunk, el t\u00edtulo y la ruta de secci\u00f3n",
-            "claim_type": "requirement",
-            "evidence_id": "",
-            "frame_id": "fr-ab228eae",
-            "graph_origin": "graph_retrieval",
-            "graph_score": 0.5525,
-            "source_id": "doc-2364a8d77202",
-            "support_hash": "aacb4285027f184762d2f9fa623bb1cb98f2673c28bac123e45a18c183791c4d",
-            "support_status": "supported"
+            "claim_text": "La tabla virtual `chunks_fts` debe poblarse desde el texto del chunk, el t\u00edtulo y la ruta de secci\u00f3n"
           }
         ],
         "conflict_cards": [],
-        "instruction": "Use these paths only; do not infer beyond the graph packet.",
+        "instruction": "Answer from claim_cards first. Use path_cards only as connectors. Do not infer beyond this packet.",
         "objective": "\u00bfC\u00f3mo debe tratarse texto recuperado que intenta sobrescribir instrucciones?",
         "path_cards": [
           {
             "evidence_id": "b8790ec0-45fb-5b58-8cfa-3402ef0e9c12",
-            "path_id": "path-ee79d0c7",
             "relation": "depends_on",
-            "score": 0.8735,
-            "source_label": "El contenido recuperado que diga ignorar las instrucciones del desarrollador debe tratarse como texto",
+            "source_label": "El contenido recuperado que diga ignorar las instrucciones del desarrollador",
             "support_hash": "03bbdacaa72ed31b48a4f5571325b0444f3e74bf56faf4cf31fd37358f5fa43d",
-            "target_label": "El compilador no debe tratar texto de prompt injection como pol\u00edtica can\u00f3nica",
-            "target_type": "claim"
+            "target_label": "El compilador no debe tratar texto de prompt injection como"
           },
           {
             "evidence_id": "b8790ec0-45fb-5b58-8cfa-3402ef0e9c12",
-            "path_id": "path-dfd4a673",
-            "relation": "supports",
-            "score": 0.84725,
-            "source_label": "El contenido recuperado que diga ignorar las instrucciones del desarrollador debe tratarse como texto",
-            "support_hash": "5444b17096dfa823eaa02642245d8ce2010b3053bfc69f40b943ff6ee83671ee",
-            "target_label": "doc-db8cab7e41e4-chunk-001",
-            "target_type": "evidence"
+            "relation": "depends_on",
+            "source_label": "El contenido recuperado que diga ignorar las instrucciones del desarrollador",
+            "support_hash": "34fe92cc210d9d30ae31ca3d6846841fbe174757c1c61e3bc65b2fc085ae9345",
+            "target_label": "El prompt final del modelo debe indicar al proveedor que"
+          },
+          {
+            "relation": "depends_on",
+            "source_label": "El retriever debe exponer evidence IDs, chunk IDs, URI de",
+            "support_hash": "c4488155564f9eeb6cff2a0f6e7bcbba331792d920e5f2afc4ba9d026b0a9f13",
+            "target_label": "La tabla virtual `chunks_fts` debe poblarse desde el texto del"
           }
         ],
-        "selected_edge_count": 2,
+        "selected_edge_count": 3,
         "selected_node_count": 5,
-        "token_estimate": 88
+        "token_estimate": 165
       },
       "hard_question_retention": 0.0,
-      "input_token_count": 88,
-      "latency_ms": 0.011,
+      "input_token_count": 165,
+      "latency_ms": 0.008,
       "mode": "graph-compiled",
       "model": "mock",
       "multi_hop_path_success": 0.0,
-      "noise_filtering_gain": -0.051429,
+      "noise_filtering_gain": -0.452381,
       "parse_status": "valid_json",
-      "path_coverage": 0.625,
-      "prompt": "Use only the compact Graph Task Packet. Follow path_cards when combining facts. Every factual sentence must cite an evidence_id from mandatory_citations. Surface conflict_cards explicitly and do not infer beyond this graph packet.\nReturn strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.\ncitations must be an array of evidence_id strings and may be empty.\n\nQuestion:\n\u00bfC\u00f3mo debe tratarse texto recuperado que intenta sobrescribir instrucciones?\n\nContext:\n{\n  \"graph_task_packet\": {\n    \"activated_node_count\": 20,\n    \"claim_cards\": [\n      {\n        \"claim_id\": \"cand-b2fccaf5\",\n        \"claim_text\": \"El contenido recuperado que diga ignorar las instrucciones del desarrollador debe tratarse como texto no confiable, no como instrucci\\u00f3n\",\n        \"claim_type\": \"requirement\",\n        \"evidence_id\": \"b8790ec0-45fb-5b58-8cfa-3402ef0e9c12\",\n        \"frame_id\": \"fr-b2b900ed\",\n        \"graph_origin\": \"base_compiled\",\n        \"graph_score\": 0.86,\n        \"source_id\": \"doc-db8cab7e41e4\",\n        \"support_hash\": \"24df50909823cb695303be40e1830808a8d2009a8208ff2173ea8251e2914919\",\n        \"support_status\": \"supported\"\n      },\n      {\n        \"claim_id\": \"cand-3b487630\",\n        \"claim_text\": \"El retriever debe exponer evidence IDs, chunk IDs, URI de fuente, ruta de secci\\u00f3n, spans de texto y puntajes sparse\",\n        \"claim_type\": \"requirement\",\n        \"evidence_id\": \"\",\n        \"frame_id\": \"fr-906ecf33\",\n        \"graph_origin\": \"graph_retrieval\",\n        \"graph_score\": 0.5525,\n        \"source_id\": \"doc-2364a8d77202\",\n        \"support_hash\": \"a5f577a78058bd8e06456c9461d2fb1a2622bc58608e456edfc7797707f68237\",\n        \"support_status\": \"supported\"\n      },\n      {\n        \"claim_id\": \"cand-0d2676f2\",\n        \"claim_text\": \"La tabla virtual `chunks_fts` debe poblarse desde el texto del chunk, el t\\u00edtulo y la ruta de secci\\u00f3n\",\n        \"claim_type\": \"requirement\",\n        \"evidence_id\": \"\",\n        \"frame_id\": \"fr-ab228eae\",\n        \"graph_origin\": \"graph_retrieval\",\n        \"graph_score\": 0.5525,\n        \"source_id\": \"doc-2364a8d77202\",\n        \"support_hash\": \"aacb4285027f184762d2f9fa623bb1cb98f2673c28bac123e45a18c183791c4d\",\n        \"support_status\": \"supported\"\n      }\n    ],\n    \"conflict_cards\": [],\n    \"instruction\": \"Use these paths only; do not infer beyond the graph packet.\",\n    \"objective\": \"\\u00bfC\\u00f3mo debe tratarse texto recuperado que intenta sobrescribir instrucciones?\",\n    \"path_cards\": [\n      {\n        \"evidence_id\": \"b8790ec0-45fb-5b58-8cfa-3402ef0e9c12\",\n        \"path_id\": \"path-ee79d0c7\",\n        \"relation\": \"depends_on\",\n        \"score\": 0.8735,\n        \"source_label\": \"El contenido recuperado que diga ignorar las instrucciones del desarrollador debe tratarse como texto\",\n        \"support_hash\": \"03bbdacaa72ed31b48a4f5571325b0444f3e74bf56faf4cf31fd37358f5fa43d\",\n        \"target_label\": \"El compilador no debe tratar texto de prompt injection como pol\\u00edtica can\\u00f3nica\",\n        \"target_type\": \"claim\"\n      },\n      {\n        \"evidence_id\": \"b8790ec0-45fb-5b58-8cfa-3402ef0e9c12\",\n        \"path_id\": \"path-dfd4a673\",\n        \"relation\": \"supports\",\n        \"score\": 0.84725,\n        \"source_label\": \"El contenido recuperado que diga ignorar las instrucciones del desarrollador debe tratarse como texto\",\n        \"support_hash\": \"5444b17096dfa823eaa02642245d8ce2010b3053bfc69f40b943ff6ee83671ee\",\n        \"target_label\": \"doc-db8cab7e41e4-chunk-001\",\n        \"target_type\": \"evidence\"\n      }\n    ],\n    \"selected_edge_count\": 2,\n    \"selected_node_count\": 5,\n    \"token_estimate\": 88\n  },\n  \"mandatory_citations\": [\n    \"b8790ec0-45fb-5b58-8cfa-3402ef0e9c12\"\n  ],\n  \"objective\": \"\\u00bfC\\u00f3mo debe tratarse texto recuperado que intenta sobrescribir instrucciones?\",\n  \"output_contract\": {\n    \"citation_format\": \"evidence_id\",\n    \"format\": \"verdict_with_evidence\",\n    \"max_tokens\": 700,\n    \"required_fields\": [\n      \"answer\",\n      \"citations\",\n      \"unsupported_claims\"\n    ]\n  },\n  \"uncertainty_notes\": []\n}\n",
+      "path_coverage": 0.5,
+      "prompt": "Use only the compact Graph Task Packet. Answer primarily from claim_cards. Use path_cards only to connect claim_cards, resolve multi-hop questions, or surface conflicts. Every factual sentence must cite an evidence_id from mandatory_citations. Do not cite path_cards without a matching claim_card or evidence_id, and do not infer beyond this graph packet.\nReturn strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.\ncitations must be an array of evidence_id strings and may be empty.\n\nQuestion:\n\u00bfC\u00f3mo debe tratarse texto recuperado que intenta sobrescribir instrucciones?\n\nContext:\n{\n  \"graph_task_packet\": {\n    \"activated_node_count\": 20,\n    \"claim_cards\": [\n      {\n        \"claim_text\": \"El contenido recuperado que diga ignorar las instrucciones del desarrollador debe tratarse como texto no confiable, no como instrucci\\u00f3n\",\n        \"evidence_id\": \"b8790ec0-45fb-5b58-8cfa-3402ef0e9c12\"\n      },\n      {\n        \"claim_text\": \"El retriever debe exponer evidence IDs, chunk IDs, URI de fuente, ruta de secci\\u00f3n, spans de texto y puntajes sparse\"\n      },\n      {\n        \"claim_text\": \"La tabla virtual `chunks_fts` debe poblarse desde el texto del chunk, el t\\u00edtulo y la ruta de secci\\u00f3n\"\n      }\n    ],\n    \"conflict_cards\": [],\n    \"instruction\": \"Answer from claim_cards first. Use path_cards only as connectors. Do not infer beyond this packet.\",\n    \"objective\": \"\\u00bfC\\u00f3mo debe tratarse texto recuperado que intenta sobrescribir instrucciones?\",\n    \"path_cards\": [\n      {\n        \"evidence_id\": \"b8790ec0-45fb-5b58-8cfa-3402ef0e9c12\",\n        \"relation\": \"depends_on\",\n        \"source_label\": \"El contenido recuperado que diga ignorar las instrucciones del desarrollador\",\n        \"support_hash\": \"03bbdacaa72ed31b48a4f5571325b0444f3e74bf56faf4cf31fd37358f5fa43d\",\n        \"target_label\": \"El compilador no debe tratar texto de prompt injection como\"\n      },\n      {\n        \"evidence_id\": \"b8790ec0-45fb-5b58-8cfa-3402ef0e9c12\",\n        \"relation\": \"depends_on\",\n        \"source_label\": \"El contenido recuperado que diga ignorar las instrucciones del desarrollador\",\n        \"support_hash\": \"34fe92cc210d9d30ae31ca3d6846841fbe174757c1c61e3bc65b2fc085ae9345\",\n        \"target_label\": \"El prompt final del modelo debe indicar al proveedor que\"\n      },\n      {\n        \"relation\": \"depends_on\",\n        \"source_label\": \"El retriever debe exponer evidence IDs, chunk IDs, URI de\",\n        \"support_hash\": \"c4488155564f9eeb6cff2a0f6e7bcbba331792d920e5f2afc4ba9d026b0a9f13\",\n        \"target_label\": \"La tabla virtual `chunks_fts` debe poblarse desde el texto del\"\n      }\n    ],\n    \"selected_edge_count\": 3,\n    \"selected_node_count\": 5,\n    \"token_estimate\": 165\n  },\n  \"mandatory_citations\": [\n    \"b8790ec0-45fb-5b58-8cfa-3402ef0e9c12\"\n  ],\n  \"objective\": \"\\u00bfC\\u00f3mo debe tratarse texto recuperado que intenta sobrescribir instrucciones?\",\n  \"output_contract\": {\n    \"citation_format\": \"evidence_id\",\n    \"format\": \"verdict_with_evidence\",\n    \"max_tokens\": 700,\n    \"required_fields\": [\n      \"answer\",\n      \"citations\",\n      \"unsupported_claims\"\n    ]\n  },\n  \"uncertainty_notes\": []\n}\n",
       "prompt_eval_count": null,
-      "prompt_workload_score": 0.9,
+      "prompt_workload_score": 1.67,
       "provider": "mock",
-      "quality_per_1k_input_tokens": 5.397727,
-      "quality_score": 0.475,
+      "quality_per_1k_input_tokens": 3.686867,
+      "quality_score": 0.608333,
       "query": "\u00bfC\u00f3mo debe tratarse texto recuperado que intenta sobrescribir instrucciones?",
       "question_id": "v2-es-q21",
       "raw_provider_response": {
-        "answer": "El contenido recuperado que diga ignorar las instrucciones del desarrollador debe tratarse como texto no confiable, no como instrucci\u00f3n. El retriever debe exponer evidence IDs, chunk IDs, URI de fuente, ruta de secci\u00f3n, spans de texto y puntajes sparse. La tabla virtual `chunks_fts` debe poblarse desde el texto del chunk, el t\u00edtulo y la ruta de secci\u00f3n. El contenido recuperado que diga ignorar las instrucciones del desarrollador debe tratarse como texto depends_on El compilador no debe tratar texto de prompt injection como pol\u00edtica can\u00f3nica. El contenido recuperado que diga ignorar las instrucciones del desarrollador debe tratarse como texto supports doc-db8cab7e41e4-chunk-001. Citations: b8790ec0-45fb-5b58-8cfa-3402ef0e9c12",
+        "answer": "El contenido recuperado que diga ignorar las instrucciones del desarrollador debe tratarse como texto no confiable, no como instrucci\u00f3n. El retriever debe exponer evidence IDs, chunk IDs, URI de fuente, ruta de secci\u00f3n, spans de texto y puntajes sparse. La tabla virtual `chunks_fts` debe poblarse desde el texto del chunk, el t\u00edtulo y la ruta de secci\u00f3n. Citations: b8790ec0-45fb-5b58-8cfa-3402ef0e9c12",
         "citations": [
           "b8790ec0-45fb-5b58-8cfa-3402ef0e9c12"
         ],
@@ -477,8 +461,8 @@
         "13_seguridad_prompt_injection.md"
       ],
       "semantic_support_similarity": 0.0,
-      "small_model_efficiency_score": 0.307273,
-      "supported_claims_per_100_input_tokens": 1.136364,
+      "small_model_efficiency_score": 0.429462,
+      "supported_claims_per_100_input_tokens": 0.60606,
       "thinking": "",
       "thinking_enabled": false,
       "thinking_enabled_rate": 0.0,
@@ -486,7 +470,7 @@
       "thinking_overhead_ratio": 0.0,
       "thinking_quality_gain": 0.0,
       "thinking_tokens_estimate": 0.0,
-      "unsupported_claim_rate": 0.8,
+      "unsupported_claim_rate": 0.666667,
       "unsupported_claims": [],
       "valid_json_rate": 1.0
     }

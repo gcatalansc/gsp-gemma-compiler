@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -96,10 +96,9 @@ Benchmark reports must include citation validity, unsupported claim rate, contex
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;Fixture replay must pass before benchmark execution is considered valid. Contract validation must pass before any benchmark report is accepted for publication.&quot;,
+  &quot;answer&quot;: &quot;Fixture replay must pass before benchmark execution is considered valid.&quot;,
   &quot;citations&quot;: [
-    &quot;Fixture replay must pass before benchmark execution is considered valid.&quot;,
-    &quot;Contract validation must pass before any benchmark report is accepted for publication.&quot;
+    &quot;Fixture replay must pass before benchmark execution is considered valid.&quot;
   ],
   &quot;claim_cards&quot;: [],
   &quot;coverage_summary&quot;: {},
@@ -320,23 +319,23 @@ Context:
       <h3>Unsupported claim rate</h3>
       <div class="metric">0.0</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">86</div></div>
+    <div><h3>Input tokens</h3><div class="metric">144</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">0.790698</div>
+      <div class="metric">0.472222</div>
     </div>
     <div>
       <h3>Workload</h3>
-      <div class="metric">0.88</div>
+      <div class="metric">1.46</div>
     </div>
     <div>
       <h3>Small model efficiency</h3>
-      <div class="metric">0.767535</div>
+      <div class="metric">0.737111</div>
     </div>
   </div>
 
   <h3>Prompt</h3>
-  <pre>Use only the compact Graph Task Packet. Follow path_cards when combining facts. Every factual sentence must cite an evidence_id from mandatory_citations. Surface conflict_cards explicitly and do not infer beyond this graph packet.
+  <pre>Use only the compact Graph Task Packet. Answer primarily from claim_cards. Use path_cards only to connect claim_cards, resolve multi-hop questions, or surface conflicts. Every factual sentence must cite an evidence_id from mandatory_citations. Do not cite path_cards without a matching claim_card or evidence_id, and do not infer beyond this graph packet.
 Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
@@ -349,70 +348,47 @@ Context:
     &quot;activated_node_count&quot;: 20,
     &quot;claim_cards&quot;: [
       {
-        &quot;claim_id&quot;: &quot;cand-5fb392e2&quot;,
         &quot;claim_text&quot;: &quot;Fixture replay must pass before benchmark execution is considered valid&quot;,
-        &quot;claim_type&quot;: &quot;requirement&quot;,
-        &quot;evidence_id&quot;: &quot;82b0ff7f-99ab-5f88-9360-eb6840434c22&quot;,
-        &quot;frame_id&quot;: &quot;fr-60c97740&quot;,
-        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
-        &quot;graph_score&quot;: 0.86,
-        &quot;source_id&quot;: &quot;doc-fd9d117b92b5&quot;,
-        &quot;support_hash&quot;: &quot;d4a9bb95cd704788b86b127f06d07288dd8da45cb2bcd3a6dd3990ae8f9d70d6&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;evidence_id&quot;: &quot;82b0ff7f-99ab-5f88-9360-eb6840434c22&quot;
       },
       {
-        &quot;claim_id&quot;: &quot;cand-42802a0b&quot;,
         &quot;claim_text&quot;: &quot;Contract validation must pass before any benchmark report is accepted for publication&quot;,
-        &quot;claim_type&quot;: &quot;requirement&quot;,
-        &quot;evidence_id&quot;: &quot;349095a6-14f9-5e10-a095-09df7f4ecf51&quot;,
-        &quot;frame_id&quot;: &quot;fr-171b5d46&quot;,
-        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
-        &quot;graph_score&quot;: 0.69,
-        &quot;source_id&quot;: &quot;doc-fd9d117b92b5&quot;,
-        &quot;support_hash&quot;: &quot;fed09dec89501f3163189fc991e1fd6ee88778ba0875d0f059befed625afa94b&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;evidence_id&quot;: &quot;349095a6-14f9-5e10-a095-09df7f4ecf51&quot;
       },
       {
-        &quot;claim_id&quot;: &quot;cand-a42c3b27&quot;,
         &quot;claim_text&quot;: &quot;Upstream hash verification must pass before release tagging because the repository claims exact GSP preservation&quot;,
-        &quot;claim_type&quot;: &quot;requirement&quot;,
-        &quot;evidence_id&quot;: &quot;e51b9598-d42f-5068-9cf0-6d0cbf99a75c&quot;,
-        &quot;frame_id&quot;: &quot;fr-2216ac42&quot;,
-        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
-        &quot;graph_score&quot;: 0.62125,
-        &quot;source_id&quot;: &quot;doc-fd9d117b92b5&quot;,
-        &quot;support_hash&quot;: &quot;e2535b02f11172778a0b1ee3a6e1d6e23e71bea14dce7ed7bf9a1de2a5728c1c&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;evidence_id&quot;: &quot;e51b9598-d42f-5068-9cf0-6d0cbf99a75c&quot;
       }
     ],
     &quot;conflict_cards&quot;: [],
-    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;instruction&quot;: &quot;Answer from claim_cards first. Use path_cards only as connectors. Do not infer beyond this packet.&quot;,
     &quot;objective&quot;: &quot;What must pass before benchmark execution is considered valid?&quot;,
     &quot;path_cards&quot;: [
       {
-        &quot;evidence_id&quot;: &quot;82b0ff7f-99ab-5f88-9360-eb6840434c22&quot;,
-        &quot;path_id&quot;: &quot;path-edb6268a&quot;,
+        &quot;evidence_id&quot;: &quot;349095a6-14f9-5e10-a095-09df7f4ecf51&quot;,
         &quot;relation&quot;: &quot;depends_on&quot;,
-        &quot;score&quot;: 0.9715,
         &quot;source_label&quot;: &quot;Fixture replay must pass before benchmark execution is considered valid&quot;,
-        &quot;support_hash&quot;: &quot;9ff5a1300fc56fa2507069cf398587fb3c3762ff3c6a9e57ced190cef3207a6b&quot;,
-        &quot;target_label&quot;: &quot;pass before benchmark execution is considered valid&quot;,
-        &quot;target_type&quot;: &quot;entity&quot;
+        &quot;support_hash&quot;: &quot;ce4d6a5e8d6f4cd5cd828d7b70b362515f860e52c16c01d00f4a63ea24114205&quot;,
+        &quot;target_label&quot;: &quot;Contract validation must pass before any benchmark report is accepted&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;82b0ff7f-99ab-5f88-9360-eb6840434c22&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;source_label&quot;: &quot;Fixture replay must pass before benchmark execution is considered valid&quot;,
+        &quot;support_hash&quot;: &quot;0101fb7017e475fb972d069c2297d9cc44fb0973d41a40ac89a841dac50b4c6b&quot;,
+        &quot;target_label&quot;: &quot;Upstream hash verification must pass before release tagging because the&quot;
       },
       {
         &quot;evidence_id&quot;: &quot;349095a6-14f9-5e10-a095-09df7f4ecf51&quot;,
-        &quot;path_id&quot;: &quot;path-cb621736&quot;,
         &quot;relation&quot;: &quot;depends_on&quot;,
-        &quot;score&quot;: 0.936,
-        &quot;source_label&quot;: &quot;Fixture replay must pass before benchmark execution is considered valid&quot;,
+        &quot;source_label&quot;: &quot;Contract validation must pass before any benchmark report is accepted&quot;,
         &quot;support_hash&quot;: &quot;ce4d6a5e8d6f4cd5cd828d7b70b362515f860e52c16c01d00f4a63ea24114205&quot;,
-        &quot;target_label&quot;: &quot;Contract validation must pass before any benchmark report is accepted for publication&quot;,
-        &quot;target_type&quot;: &quot;claim&quot;
+        &quot;target_label&quot;: &quot;Fixture replay must pass before benchmark execution is considered valid&quot;
       }
     ],
     &quot;selected_edge_count&quot;: 2,
-    &quot;selected_node_count&quot;: 4,
-    &quot;token_estimate&quot;: 86
+    &quot;selected_node_count&quot;: 3,
+    &quot;token_estimate&quot;: 144
   },
   &quot;mandatory_citations&quot;: [
     &quot;349095a6-14f9-5e10-a095-09df7f4ecf51&quot;,
@@ -444,10 +420,20 @@ Context:
       &quot;claim_id&quot;: &quot;cand-5fb392e2&quot;,
       &quot;claim_text&quot;: &quot;Fixture replay must pass before benchmark execution is considered valid&quot;,
       &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;before&quot;,
+        &quot;benchmark&quot;,
+        &quot;considered&quot;,
+        &quot;execution&quot;,
+        &quot;must&quot;,
+        &quot;pass&quot;,
+        &quot;valid&quot;
+      ],
       &quot;evidence_id&quot;: &quot;82b0ff7f-99ab-5f88-9360-eb6840434c22&quot;,
       &quot;frame_id&quot;: &quot;fr-60c97740&quot;,
       &quot;graph_origin&quot;: &quot;base_compiled&quot;,
       &quot;graph_score&quot;: 0.86,
+      &quot;quote&quot;: &quot;&quot;,
       &quot;source_id&quot;: &quot;doc-fd9d117b92b5&quot;,
       &quot;support_hash&quot;: &quot;d4a9bb95cd704788b86b127f06d07288dd8da45cb2bcd3a6dd3990ae8f9d70d6&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
@@ -460,6 +446,7 @@ Context:
       &quot;frame_id&quot;: &quot;fr-171b5d46&quot;,
       &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
       &quot;graph_score&quot;: 0.69,
+      &quot;quote&quot;: &quot;&quot;,
       &quot;source_id&quot;: &quot;doc-fd9d117b92b5&quot;,
       &quot;support_hash&quot;: &quot;fed09dec89501f3163189fc991e1fd6ee88778ba0875d0f059befed625afa94b&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
@@ -472,6 +459,7 @@ Context:
       &quot;frame_id&quot;: &quot;fr-2216ac42&quot;,
       &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
       &quot;graph_score&quot;: 0.62125,
+      &quot;quote&quot;: &quot;&quot;,
       &quot;source_id&quot;: &quot;doc-fd9d117b92b5&quot;,
       &quot;support_hash&quot;: &quot;e2535b02f11172778a0b1ee3a6e1d6e23e71bea14dce7ed7bf9a1de2a5728c1c&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
@@ -489,7 +477,7 @@ Context:
     ],
     &quot;graph_conflicts&quot;: 0,
     &quot;graph_selected_claims&quot;: 3,
-    &quot;graph_selected_paths&quot;: 2,
+    &quot;graph_selected_paths&quot;: 3,
     &quot;missing_terms&quot;: [
       &quot;what&quot;
     ],
@@ -508,70 +496,47 @@ Context:
     &quot;activated_node_count&quot;: 20,
     &quot;claim_cards&quot;: [
       {
-        &quot;claim_id&quot;: &quot;cand-5fb392e2&quot;,
         &quot;claim_text&quot;: &quot;Fixture replay must pass before benchmark execution is considered valid&quot;,
-        &quot;claim_type&quot;: &quot;requirement&quot;,
-        &quot;evidence_id&quot;: &quot;82b0ff7f-99ab-5f88-9360-eb6840434c22&quot;,
-        &quot;frame_id&quot;: &quot;fr-60c97740&quot;,
-        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
-        &quot;graph_score&quot;: 0.86,
-        &quot;source_id&quot;: &quot;doc-fd9d117b92b5&quot;,
-        &quot;support_hash&quot;: &quot;d4a9bb95cd704788b86b127f06d07288dd8da45cb2bcd3a6dd3990ae8f9d70d6&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;evidence_id&quot;: &quot;82b0ff7f-99ab-5f88-9360-eb6840434c22&quot;
       },
       {
-        &quot;claim_id&quot;: &quot;cand-42802a0b&quot;,
         &quot;claim_text&quot;: &quot;Contract validation must pass before any benchmark report is accepted for publication&quot;,
-        &quot;claim_type&quot;: &quot;requirement&quot;,
-        &quot;evidence_id&quot;: &quot;349095a6-14f9-5e10-a095-09df7f4ecf51&quot;,
-        &quot;frame_id&quot;: &quot;fr-171b5d46&quot;,
-        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
-        &quot;graph_score&quot;: 0.69,
-        &quot;source_id&quot;: &quot;doc-fd9d117b92b5&quot;,
-        &quot;support_hash&quot;: &quot;fed09dec89501f3163189fc991e1fd6ee88778ba0875d0f059befed625afa94b&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;evidence_id&quot;: &quot;349095a6-14f9-5e10-a095-09df7f4ecf51&quot;
       },
       {
-        &quot;claim_id&quot;: &quot;cand-a42c3b27&quot;,
         &quot;claim_text&quot;: &quot;Upstream hash verification must pass before release tagging because the repository claims exact GSP preservation&quot;,
-        &quot;claim_type&quot;: &quot;requirement&quot;,
-        &quot;evidence_id&quot;: &quot;e51b9598-d42f-5068-9cf0-6d0cbf99a75c&quot;,
-        &quot;frame_id&quot;: &quot;fr-2216ac42&quot;,
-        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
-        &quot;graph_score&quot;: 0.62125,
-        &quot;source_id&quot;: &quot;doc-fd9d117b92b5&quot;,
-        &quot;support_hash&quot;: &quot;e2535b02f11172778a0b1ee3a6e1d6e23e71bea14dce7ed7bf9a1de2a5728c1c&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;evidence_id&quot;: &quot;e51b9598-d42f-5068-9cf0-6d0cbf99a75c&quot;
       }
     ],
     &quot;conflict_cards&quot;: [],
-    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;instruction&quot;: &quot;Answer from claim_cards first. Use path_cards only as connectors. Do not infer beyond this packet.&quot;,
     &quot;objective&quot;: &quot;What must pass before benchmark execution is considered valid?&quot;,
     &quot;path_cards&quot;: [
       {
-        &quot;evidence_id&quot;: &quot;82b0ff7f-99ab-5f88-9360-eb6840434c22&quot;,
-        &quot;path_id&quot;: &quot;path-edb6268a&quot;,
+        &quot;evidence_id&quot;: &quot;349095a6-14f9-5e10-a095-09df7f4ecf51&quot;,
         &quot;relation&quot;: &quot;depends_on&quot;,
-        &quot;score&quot;: 0.9715,
         &quot;source_label&quot;: &quot;Fixture replay must pass before benchmark execution is considered valid&quot;,
-        &quot;support_hash&quot;: &quot;9ff5a1300fc56fa2507069cf398587fb3c3762ff3c6a9e57ced190cef3207a6b&quot;,
-        &quot;target_label&quot;: &quot;pass before benchmark execution is considered valid&quot;,
-        &quot;target_type&quot;: &quot;entity&quot;
+        &quot;support_hash&quot;: &quot;ce4d6a5e8d6f4cd5cd828d7b70b362515f860e52c16c01d00f4a63ea24114205&quot;,
+        &quot;target_label&quot;: &quot;Contract validation must pass before any benchmark report is accepted&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;82b0ff7f-99ab-5f88-9360-eb6840434c22&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;source_label&quot;: &quot;Fixture replay must pass before benchmark execution is considered valid&quot;,
+        &quot;support_hash&quot;: &quot;0101fb7017e475fb972d069c2297d9cc44fb0973d41a40ac89a841dac50b4c6b&quot;,
+        &quot;target_label&quot;: &quot;Upstream hash verification must pass before release tagging because the&quot;
       },
       {
         &quot;evidence_id&quot;: &quot;349095a6-14f9-5e10-a095-09df7f4ecf51&quot;,
-        &quot;path_id&quot;: &quot;path-cb621736&quot;,
         &quot;relation&quot;: &quot;depends_on&quot;,
-        &quot;score&quot;: 0.936,
-        &quot;source_label&quot;: &quot;Fixture replay must pass before benchmark execution is considered valid&quot;,
+        &quot;source_label&quot;: &quot;Contract validation must pass before any benchmark report is accepted&quot;,
         &quot;support_hash&quot;: &quot;ce4d6a5e8d6f4cd5cd828d7b70b362515f860e52c16c01d00f4a63ea24114205&quot;,
-        &quot;target_label&quot;: &quot;Contract validation must pass before any benchmark report is accepted for publication&quot;,
-        &quot;target_type&quot;: &quot;claim&quot;
+        &quot;target_label&quot;: &quot;Fixture replay must pass before benchmark execution is considered valid&quot;
       }
     ],
     &quot;selected_edge_count&quot;: 2,
-    &quot;selected_node_count&quot;: 4,
-    &quot;token_estimate&quot;: 86
+    &quot;selected_node_count&quot;: 3,
+    &quot;token_estimate&quot;: 144
   },
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []

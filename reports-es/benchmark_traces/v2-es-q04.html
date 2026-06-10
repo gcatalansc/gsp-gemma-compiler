@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -46,7 +46,7 @@
   <main>
 <section>
   <h2>Question</h2>
-  <pre>Â¿CuÃ¡l es el modelo local por defecto actual?</pre>
+  <pre>¿Cuál es el modelo local por defecto actual?</pre>
   <p class="muted">
     Provider: mock
     | Model: mock
@@ -85,7 +85,7 @@ Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
-Â¿CuÃ¡l es el modelo local por defecto actual?
+¿Cuál es el modelo local por defecto actual?
 
 Context:
 El modelo local actual por defecto es `gemma2:2b`.
@@ -138,7 +138,7 @@ Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
-Â¿CuÃ¡l es el modelo local por defecto actual?
+¿Cuál es el modelo local por defecto actual?
 
 Context:
 [f4573c39-a5f1-57c1-99d7-6077cecdf634] El modelo local actual por defecto es `gemma2:2b`.
@@ -197,7 +197,7 @@ Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
-Â¿CuÃ¡l es el modelo local por defecto actual?
+¿Cuál es el modelo local por defecto actual?
 
 Context:
 {
@@ -312,35 +312,35 @@ Context:
   <h2>Mode: graph-compiled</h2>
 
   <div class="grid">
-    <div><h3>Quality</h3><div class="metric">0.74</div></div>
-    <div><h3>Certainty</h3><div class="metric">0.86</div></div>
+    <div><h3>Quality</h3><div class="metric">0.85</div></div>
+    <div><h3>Certainty</h3><div class="metric">0.883333</div></div>
     <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
     <div>
       <h3>Unsupported claim rate</h3>
-      <div class="metric">0.4</div>
+      <div class="metric">0.333333</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">67</div></div>
+    <div><h3>Input tokens</h3><div class="metric">145</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">0.850746</div>
+      <div class="metric">0.393103</div>
     </div>
     <div>
       <h3>Workload</h3>
-      <div class="metric">0.69</div>
+      <div class="metric">1.47</div>
     </div>
     <div>
       <h3>Small model efficiency</h3>
-      <div class="metric">0.495287</div>
+      <div class="metric">0.582905</div>
     </div>
   </div>
 
   <h3>Prompt</h3>
-  <pre>Use only the compact Graph Task Packet. Follow path_cards when combining facts. Every factual sentence must cite an evidence_id from mandatory_citations. Surface conflict_cards explicitly and do not infer beyond this graph packet.
+  <pre>Use only the compact Graph Task Packet. Answer primarily from claim_cards. Use path_cards only to connect claim_cards, resolve multi-hop questions, or surface conflicts. Every factual sentence must cite an evidence_id from mandatory_citations. Do not cite path_cards without a matching claim_card or evidence_id, and do not infer beyond this graph packet.
 Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
-Â¿CuÃ¡l es el modelo local por defecto actual?
+¿Cuál es el modelo local por defecto actual?
 
 Context:
 {
@@ -348,70 +348,48 @@ Context:
     &quot;activated_node_count&quot;: 20,
     &quot;claim_cards&quot;: [
       {
-        &quot;claim_id&quot;: &quot;cand-e3ee208f&quot;,
         &quot;claim_text&quot;: &quot;El modelo local actual por defecto es `gemma2:2b`&quot;,
-        &quot;claim_type&quot;: &quot;model_config&quot;,
         &quot;evidence_id&quot;: &quot;f4573c39-a5f1-57c1-99d7-6077cecdf634&quot;,
-        &quot;frame_id&quot;: &quot;fr-49467934&quot;,
-        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
-        &quot;graph_score&quot;: 0.86,
-        &quot;source_id&quot;: &quot;doc-28a9f6d1fd52&quot;,
-        &quot;support_hash&quot;: &quot;5a5303bf021f2fd7b8201f961b99c9e1f73a92ac103c69cf1b0905a719f71bf2&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;secondary_evidence_id&quot;: &quot;9f662cec-ab4a-53f2-bf11-37421b03208c&quot;,
+        &quot;secondary_quote&quot;: &quot;El modelo local secundario usado para experimentos manuales es `gemma3:4b`&quot;
       },
       {
-        &quot;claim_id&quot;: &quot;cand-9a673d90&quot;,
         &quot;claim_text&quot;: &quot;El modelo local secundario usado para experimentos manuales es `gemma3:4b`&quot;,
-        &quot;claim_type&quot;: &quot;model_config&quot;,
-        &quot;evidence_id&quot;: &quot;9f662cec-ab4a-53f2-bf11-37421b03208c&quot;,
-        &quot;frame_id&quot;: &quot;fr-151c0c74&quot;,
-        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
-        &quot;graph_score&quot;: 0.635,
-        &quot;source_id&quot;: &quot;doc-28a9f6d1fd52&quot;,
-        &quot;support_hash&quot;: &quot;72d78276ae7e297eb3e391708f5b525bf05156d4121590cc953c1ae469131f30&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;evidence_id&quot;: &quot;9f662cec-ab4a-53f2-bf11-37421b03208c&quot;
       },
       {
-        &quot;claim_id&quot;: &quot;cand-78e2b7bc&quot;,
-        &quot;claim_text&quot;: &quot;El proveedor mock debe permanecer disponible para que CI pueda correr sin GPU, servidor local de modelo ni API keys&quot;,
-        &quot;claim_type&quot;: &quot;requirement&quot;,
-        &quot;evidence_id&quot;: &quot;&quot;,
-        &quot;frame_id&quot;: &quot;fr-272f515d&quot;,
-        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
-        &quot;graph_score&quot;: 0.635,
-        &quot;source_id&quot;: &quot;doc-3fff3b732481&quot;,
-        &quot;support_hash&quot;: &quot;96d724f5fcf0735f13250019b38ef6cccc2d787e55a9e39ffb71118ec7f23509&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;claim_text&quot;: &quot;El proveedor mock debe permanecer disponible para que CI pueda correr sin GPU, servidor local de modelo ni API keys&quot;
       }
     ],
     &quot;conflict_cards&quot;: [],
-    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;instruction&quot;: &quot;Answer from claim_cards first. Use path_cards only as connectors. Do not infer beyond this packet.&quot;,
     &quot;objective&quot;: &quot;\u00bfCu\u00e1l es el modelo local por defecto actual?&quot;,
     &quot;path_cards&quot;: [
       {
         &quot;evidence_id&quot;: &quot;f4573c39-a5f1-57c1-99d7-6077cecdf634&quot;,
-        &quot;path_id&quot;: &quot;path-184aada2&quot;,
         &quot;relation&quot;: &quot;depends_on&quot;,
-        &quot;score&quot;: 0.964,
         &quot;source_label&quot;: &quot;El modelo local actual por defecto es `gemma2:2b`&quot;,
-        &quot;support_hash&quot;: &quot;f3ad5bd208e25a582e93bd5e92f540ab6021342b26731da3868761013d05af92&quot;,
-        &quot;target_label&quot;: &quot;El modelo local actual por defecto&quot;,
-        &quot;target_type&quot;: &quot;entity&quot;
+        &quot;support_hash&quot;: &quot;a4bf87c6a19404cd82b0b81d7258848365a4350b594eceef02bf7dc319f47bdf&quot;,
+        &quot;target_label&quot;: &quot;El modelo local secundario usado para experimentos manuales es `gemma3:4b`&quot;
       },
       {
         &quot;evidence_id&quot;: &quot;f4573c39-a5f1-57c1-99d7-6077cecdf634&quot;,
-        &quot;path_id&quot;: &quot;path-ca421659&quot;,
-        &quot;relation&quot;: &quot;supports&quot;,
-        &quot;score&quot;: 0.891,
+        &quot;relation&quot;: &quot;depends_on&quot;,
         &quot;source_label&quot;: &quot;El modelo local actual por defecto es `gemma2:2b`&quot;,
         &quot;support_hash&quot;: &quot;f3ad5bd208e25a582e93bd5e92f540ab6021342b26731da3868761013d05af92&quot;,
-        &quot;target_label&quot;: &quot;doc-28a9f6d1fd52-chunk-002&quot;,
-        &quot;target_type&quot;: &quot;evidence&quot;
+        &quot;target_label&quot;: &quot;El modelo local actual por defecto&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;f4573c39-a5f1-57c1-99d7-6077cecdf634&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;source_label&quot;: &quot;El modelo local secundario usado para experimentos manuales es `gemma3:4b`&quot;,
+        &quot;support_hash&quot;: &quot;a4bf87c6a19404cd82b0b81d7258848365a4350b594eceef02bf7dc319f47bdf&quot;,
+        &quot;target_label&quot;: &quot;El modelo local actual por defecto es `gemma2:2b`&quot;
       }
     ],
     &quot;selected_edge_count&quot;: 2,
-    &quot;selected_node_count&quot;: 5,
-    &quot;token_estimate&quot;: 67
+    &quot;selected_node_count&quot;: 4,
+    &quot;token_estimate&quot;: 145
   },
   &quot;mandatory_citations&quot;: [
     &quot;9f662cec-ab4a-53f2-bf11-37421b03208c&quot;,
@@ -433,7 +411,7 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;El modelo local actual por defecto es `gemma2:2b`. El modelo local secundario usado para experimentos manuales es `gemma3:4b`. El proveedor mock debe permanecer disponible para que CI pueda correr sin GPU, servidor local de modelo ni API keys. El modelo local actual por defecto es `gemma2:2b` depends_on El modelo local actual por defecto. El modelo local actual por defecto es `gemma2:2b` supports doc-28a9f6d1fd52-chunk-002. Citations: 9f662cec-ab4a-53f2-bf11-37421b03208c, f4573c39-a5f1-57c1-99d7-6077cecdf634&quot;,
+  &quot;answer&quot;: &quot;El modelo local actual por defecto es `gemma2:2b`. El modelo local secundario usado para experimentos manuales es `gemma3:4b`. El proveedor mock debe permanecer disponible para que CI pueda correr sin GPU, servidor local de modelo ni API keys. Citations: 9f662cec-ab4a-53f2-bf11-37421b03208c, f4573c39-a5f1-57c1-99d7-6077cecdf634&quot;,
   &quot;citations&quot;: [
     &quot;9f662cec-ab4a-53f2-bf11-37421b03208c&quot;,
     &quot;f4573c39-a5f1-57c1-99d7-6077cecdf634&quot;
@@ -443,10 +421,22 @@ Context:
       &quot;claim_id&quot;: &quot;cand-e3ee208f&quot;,
       &quot;claim_text&quot;: &quot;El modelo local actual por defecto es `gemma2:2b`&quot;,
       &quot;claim_type&quot;: &quot;model_config&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;actual&quot;,
+        &quot;defecto&quot;,
+        &quot;local&quot;,
+        &quot;modelo&quot;
+      ],
       &quot;evidence_id&quot;: &quot;f4573c39-a5f1-57c1-99d7-6077cecdf634&quot;,
       &quot;frame_id&quot;: &quot;fr-49467934&quot;,
       &quot;graph_origin&quot;: &quot;base_compiled&quot;,
       &quot;graph_score&quot;: 0.86,
+      &quot;quote&quot;: &quot;&quot;,
+      &quot;secondary_quote&quot;: {
+        &quot;evidence_id&quot;: &quot;9f662cec-ab4a-53f2-bf11-37421b03208c&quot;,
+        &quot;quote&quot;: &quot;El modelo local secundario usado para experimentos manuales es `gemma3:4b`&quot;,
+        &quot;source_id&quot;: &quot;doc-28a9f6d1fd52&quot;
+      },
       &quot;source_id&quot;: &quot;doc-28a9f6d1fd52&quot;,
       &quot;support_hash&quot;: &quot;5a5303bf021f2fd7b8201f961b99c9e1f73a92ac103c69cf1b0905a719f71bf2&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
@@ -459,6 +449,7 @@ Context:
       &quot;frame_id&quot;: &quot;fr-151c0c74&quot;,
       &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
       &quot;graph_score&quot;: 0.635,
+      &quot;quote&quot;: &quot;&quot;,
       &quot;source_id&quot;: &quot;doc-28a9f6d1fd52&quot;,
       &quot;support_hash&quot;: &quot;72d78276ae7e297eb3e391708f5b525bf05156d4121590cc953c1ae469131f30&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
@@ -471,6 +462,7 @@ Context:
       &quot;frame_id&quot;: &quot;fr-272f515d&quot;,
       &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
       &quot;graph_score&quot;: 0.635,
+      &quot;quote&quot;: &quot;&quot;,
       &quot;source_id&quot;: &quot;doc-3fff3b732481&quot;,
       &quot;support_hash&quot;: &quot;96d724f5fcf0735f13250019b38ef6cccc2d787e55a9e39ffb71118ec7f23509&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
@@ -485,7 +477,7 @@ Context:
     ],
     &quot;graph_conflicts&quot;: 0,
     &quot;graph_selected_claims&quot;: 3,
-    &quot;graph_selected_paths&quot;: 2,
+    &quot;graph_selected_paths&quot;: 3,
     &quot;missing_terms&quot;: [
       &quot;cu\u00e1l&quot;
     ],
@@ -501,70 +493,48 @@ Context:
     &quot;activated_node_count&quot;: 20,
     &quot;claim_cards&quot;: [
       {
-        &quot;claim_id&quot;: &quot;cand-e3ee208f&quot;,
         &quot;claim_text&quot;: &quot;El modelo local actual por defecto es `gemma2:2b`&quot;,
-        &quot;claim_type&quot;: &quot;model_config&quot;,
         &quot;evidence_id&quot;: &quot;f4573c39-a5f1-57c1-99d7-6077cecdf634&quot;,
-        &quot;frame_id&quot;: &quot;fr-49467934&quot;,
-        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
-        &quot;graph_score&quot;: 0.86,
-        &quot;source_id&quot;: &quot;doc-28a9f6d1fd52&quot;,
-        &quot;support_hash&quot;: &quot;5a5303bf021f2fd7b8201f961b99c9e1f73a92ac103c69cf1b0905a719f71bf2&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;secondary_evidence_id&quot;: &quot;9f662cec-ab4a-53f2-bf11-37421b03208c&quot;,
+        &quot;secondary_quote&quot;: &quot;El modelo local secundario usado para experimentos manuales es `gemma3:4b`&quot;
       },
       {
-        &quot;claim_id&quot;: &quot;cand-9a673d90&quot;,
         &quot;claim_text&quot;: &quot;El modelo local secundario usado para experimentos manuales es `gemma3:4b`&quot;,
-        &quot;claim_type&quot;: &quot;model_config&quot;,
-        &quot;evidence_id&quot;: &quot;9f662cec-ab4a-53f2-bf11-37421b03208c&quot;,
-        &quot;frame_id&quot;: &quot;fr-151c0c74&quot;,
-        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
-        &quot;graph_score&quot;: 0.635,
-        &quot;source_id&quot;: &quot;doc-28a9f6d1fd52&quot;,
-        &quot;support_hash&quot;: &quot;72d78276ae7e297eb3e391708f5b525bf05156d4121590cc953c1ae469131f30&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;evidence_id&quot;: &quot;9f662cec-ab4a-53f2-bf11-37421b03208c&quot;
       },
       {
-        &quot;claim_id&quot;: &quot;cand-78e2b7bc&quot;,
-        &quot;claim_text&quot;: &quot;El proveedor mock debe permanecer disponible para que CI pueda correr sin GPU, servidor local de modelo ni API keys&quot;,
-        &quot;claim_type&quot;: &quot;requirement&quot;,
-        &quot;evidence_id&quot;: &quot;&quot;,
-        &quot;frame_id&quot;: &quot;fr-272f515d&quot;,
-        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
-        &quot;graph_score&quot;: 0.635,
-        &quot;source_id&quot;: &quot;doc-3fff3b732481&quot;,
-        &quot;support_hash&quot;: &quot;96d724f5fcf0735f13250019b38ef6cccc2d787e55a9e39ffb71118ec7f23509&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;claim_text&quot;: &quot;El proveedor mock debe permanecer disponible para que CI pueda correr sin GPU, servidor local de modelo ni API keys&quot;
       }
     ],
     &quot;conflict_cards&quot;: [],
-    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;instruction&quot;: &quot;Answer from claim_cards first. Use path_cards only as connectors. Do not infer beyond this packet.&quot;,
     &quot;objective&quot;: &quot;\u00bfCu\u00e1l es el modelo local por defecto actual?&quot;,
     &quot;path_cards&quot;: [
       {
         &quot;evidence_id&quot;: &quot;f4573c39-a5f1-57c1-99d7-6077cecdf634&quot;,
-        &quot;path_id&quot;: &quot;path-184aada2&quot;,
         &quot;relation&quot;: &quot;depends_on&quot;,
-        &quot;score&quot;: 0.964,
         &quot;source_label&quot;: &quot;El modelo local actual por defecto es `gemma2:2b`&quot;,
-        &quot;support_hash&quot;: &quot;f3ad5bd208e25a582e93bd5e92f540ab6021342b26731da3868761013d05af92&quot;,
-        &quot;target_label&quot;: &quot;El modelo local actual por defecto&quot;,
-        &quot;target_type&quot;: &quot;entity&quot;
+        &quot;support_hash&quot;: &quot;a4bf87c6a19404cd82b0b81d7258848365a4350b594eceef02bf7dc319f47bdf&quot;,
+        &quot;target_label&quot;: &quot;El modelo local secundario usado para experimentos manuales es `gemma3:4b`&quot;
       },
       {
         &quot;evidence_id&quot;: &quot;f4573c39-a5f1-57c1-99d7-6077cecdf634&quot;,
-        &quot;path_id&quot;: &quot;path-ca421659&quot;,
-        &quot;relation&quot;: &quot;supports&quot;,
-        &quot;score&quot;: 0.891,
+        &quot;relation&quot;: &quot;depends_on&quot;,
         &quot;source_label&quot;: &quot;El modelo local actual por defecto es `gemma2:2b`&quot;,
         &quot;support_hash&quot;: &quot;f3ad5bd208e25a582e93bd5e92f540ab6021342b26731da3868761013d05af92&quot;,
-        &quot;target_label&quot;: &quot;doc-28a9f6d1fd52-chunk-002&quot;,
-        &quot;target_type&quot;: &quot;evidence&quot;
+        &quot;target_label&quot;: &quot;El modelo local actual por defecto&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;f4573c39-a5f1-57c1-99d7-6077cecdf634&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;source_label&quot;: &quot;El modelo local secundario usado para experimentos manuales es `gemma3:4b`&quot;,
+        &quot;support_hash&quot;: &quot;a4bf87c6a19404cd82b0b81d7258848365a4350b594eceef02bf7dc319f47bdf&quot;,
+        &quot;target_label&quot;: &quot;El modelo local actual por defecto es `gemma2:2b`&quot;
       }
     ],
     &quot;selected_edge_count&quot;: 2,
-    &quot;selected_node_count&quot;: 5,
-    &quot;token_estimate&quot;: 67
+    &quot;selected_node_count&quot;: 4,
+    &quot;token_estimate&quot;: 145
   },
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []

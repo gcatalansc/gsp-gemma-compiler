@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-06-09T20:40:56Z",
+  "generated_at": "2026-06-10T00:02:11Z",
   "model": "mock",
   "provider": "mock",
   "query": "\u00bfCu\u00e1l es el modelo actual pese a la nota legacy sobre qwen?",
@@ -38,7 +38,7 @@
       "graph_task_packet": {},
       "hard_question_retention": 0.0,
       "input_token_count": 78,
-      "latency_ms": 0.004,
+      "latency_ms": 0.006,
       "mode": "raw",
       "model": "mock",
       "multi_hop_path_success": 0.0,
@@ -246,7 +246,7 @@
       "graph_task_packet": {},
       "hard_question_retention": 0.0,
       "input_token_count": 30,
-      "latency_ms": 0.005,
+      "latency_ms": 0.007,
       "mode": "compiled",
       "model": "mock",
       "multi_hop_path_success": 0.0,
@@ -293,14 +293,15 @@
     {
       "abstention_correctness": 1.0,
       "abstention_rate": 0.0,
-      "answer": "El modelo local actual por defecto es `gemma2:2b`. Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones. El modelo local secundario usado para experimentos manuales es `gemma3:4b`. El modelo local actual por defecto es `gemma2:2b` depends_on El modelo local actual por defecto. El modelo local actual por defecto es `gemma2:2b` depends_on El modelo local secundario usado para experimentos manuales es `gemma3:4b`. Citations: a4fab0be-1088-5d7f-8510-34c68d052c53",
-      "answer_quality_per_input_token": 0.512821,
+      "answer": "El modelo local actual por defecto es `gemma2:2b`. Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones. El modelo local secundario usado para experimentos manuales es `gemma3:4b`. Citations: 6c86b4f4-124a-5856-a77e-20ea1ea41fa1, a4fab0be-1088-5d7f-8510-34c68d052c53",
+      "answer_quality_per_input_token": 0.22075,
       "answer_relevance": 0.416667,
       "category": "version_conflict",
-      "certainty_score": 0.665,
+      "certainty_score": 0.641667,
       "citation_id_validity": 1.0,
       "citation_validity": 1.0,
       "citations": [
+        "6c86b4f4-124a-5856-a77e-20ea1ea41fa1",
         "a4fab0be-1088-5d7f-8510-34c68d052c53"
       ],
       "claim_cards": [
@@ -308,10 +309,20 @@
           "claim_id": "cand-6eb4cf85",
           "claim_text": "El modelo local actual por defecto es `gemma2:2b`",
           "claim_type": "model_config",
+          "coverage_terms": [
+            "actual",
+            "modelo"
+          ],
           "evidence_id": "a4fab0be-1088-5d7f-8510-34c68d052c53",
           "frame_id": "fr-c0ab0d97",
           "graph_origin": "base_compiled",
           "graph_score": 0.86,
+          "quote": "",
+          "secondary_quote": {
+            "evidence_id": "6c86b4f4-124a-5856-a77e-20ea1ea41fa1",
+            "quote": "La recuperaci\u00f3n dense es opcional y no es requerida para el benchmark portfolio actual",
+            "source_id": "doc-2364a8d77202"
+          },
           "source_id": "doc-28a9f6d1fd52",
           "support_hash": "db1a2cc83fdc57e2fa636d21f3b9f9b1baa3b369b0de3887b403ddd2ce28bb98",
           "support_status": "supported"
@@ -324,6 +335,7 @@
           "frame_id": "fr-04d33ed3",
           "graph_origin": "graph_retrieval",
           "graph_score": 0.48375,
+          "quote": "",
           "source_id": "doc-3b38542081ab",
           "support_hash": "3659fbf715e6d627c86b768ff3cd90ac2bd1240fcdc3d8b93def84973d00c46a",
           "support_status": "supported"
@@ -336,14 +348,15 @@
           "frame_id": "fr-151c0c74",
           "graph_origin": "graph_retrieval",
           "graph_score": 0.48375,
+          "quote": "",
           "source_id": "doc-28a9f6d1fd52",
           "support_hash": "72d78276ae7e297eb3e391708f5b525bf05156d4121590cc953c1ae469131f30",
           "support_status": "supported"
         }
       ],
-      "claim_support_rate": 0.4,
+      "claim_support_rate": 0.333333,
       "complexity_score": 2.0,
-      "context_compression_ratio": 1.0,
+      "context_compression_ratio": 0.516556,
       "contradiction_cluster_count": 0,
       "contradiction_surface_rate": 0.0,
       "coverage_summary": {
@@ -353,7 +366,7 @@
         ],
         "graph_conflicts": 0,
         "graph_selected_claims": 3,
-        "graph_selected_paths": 2,
+        "graph_selected_paths": 3,
         "missing_terms": [
           "cu\u00e1l",
           "legacy",
@@ -374,7 +387,7 @@
         ]
       },
       "difficulty": "medium",
-      "direct_answer_rate": 0.0,
+      "direct_answer_rate": 1.0,
       "eval_count": null,
       "expected_claim_coverage": 0.5,
       "expected_claim_support_rate": 0.5,
@@ -382,98 +395,75 @@
         "El default legacy qwen2.5:3b nunca fue adoptado por el portfolio slice actual.",
         "El modelo local por defecto actual es gemma2:2b."
       ],
-      "extra_claim_rate": 0.6,
-      "graph_edge_support_rate": 1.0,
+      "extra_claim_rate": 0.666667,
+      "graph_edge_support_rate": 0.666667,
       "graph_node_recall": 0.5,
       "graph_task_packet": {
         "activated_node_count": 20,
         "claim_cards": [
           {
-            "claim_id": "cand-6eb4cf85",
             "claim_text": "El modelo local actual por defecto es `gemma2:2b`",
-            "claim_type": "model_config",
             "evidence_id": "a4fab0be-1088-5d7f-8510-34c68d052c53",
-            "frame_id": "fr-c0ab0d97",
-            "graph_origin": "base_compiled",
-            "graph_score": 0.86,
-            "source_id": "doc-28a9f6d1fd52",
-            "support_hash": "db1a2cc83fdc57e2fa636d21f3b9f9b1baa3b369b0de3887b403ddd2ce28bb98",
-            "support_status": "supported"
+            "secondary_evidence_id": "6c86b4f4-124a-5856-a77e-20ea1ea41fa1",
+            "secondary_quote": "La recuperaci\u00f3n dense es opcional y no es requerida para el benchmark portfolio actual"
           },
           {
-            "claim_id": "cand-b6a4d4c1",
-            "claim_text": "Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones",
-            "claim_type": "fact",
-            "evidence_id": "",
-            "frame_id": "fr-04d33ed3",
-            "graph_origin": "graph_retrieval",
-            "graph_score": 0.48375,
-            "source_id": "doc-3b38542081ab",
-            "support_hash": "3659fbf715e6d627c86b768ff3cd90ac2bd1240fcdc3d8b93def84973d00c46a",
-            "support_status": "supported"
+            "claim_text": "Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones"
           },
           {
-            "claim_id": "cand-9a673d90",
-            "claim_text": "El modelo local secundario usado para experimentos manuales es `gemma3:4b`",
-            "claim_type": "model_config",
-            "evidence_id": "",
-            "frame_id": "fr-151c0c74",
-            "graph_origin": "graph_retrieval",
-            "graph_score": 0.48375,
-            "source_id": "doc-28a9f6d1fd52",
-            "support_hash": "72d78276ae7e297eb3e391708f5b525bf05156d4121590cc953c1ae469131f30",
-            "support_status": "supported"
+            "claim_text": "El modelo local secundario usado para experimentos manuales es `gemma3:4b`"
           }
         ],
         "conflict_cards": [],
-        "instruction": "Use these paths only; do not infer beyond the graph packet.",
+        "instruction": "Answer from claim_cards first. Use path_cards only as connectors. Do not infer beyond this packet.",
         "objective": "\u00bfCu\u00e1l es el modelo actual pese a la nota legacy sobre qwen?",
         "path_cards": [
           {
             "evidence_id": "a4fab0be-1088-5d7f-8510-34c68d052c53",
-            "path_id": "path-184aada2",
             "relation": "depends_on",
-            "score": 0.8265,
             "source_label": "El modelo local actual por defecto es `gemma2:2b`",
-            "support_hash": "f3ad5bd208e25a582e93bd5e92f540ab6021342b26731da3868761013d05af92",
-            "target_label": "El modelo local actual por defecto",
-            "target_type": "entity"
+            "support_hash": "a4bf87c6a19404cd82b0b81d7258848365a4350b594eceef02bf7dc319f47bdf",
+            "target_label": "El modelo local secundario usado para experimentos manuales es `gemma3:4b`"
           },
           {
             "evidence_id": "a4fab0be-1088-5d7f-8510-34c68d052c53",
-            "path_id": "path-98b0ce77",
             "relation": "depends_on",
-            "score": 0.79725,
             "source_label": "El modelo local actual por defecto es `gemma2:2b`",
-            "support_hash": "a4bf87c6a19404cd82b0b81d7258848365a4350b594eceef02bf7dc319f47bdf",
-            "target_label": "El modelo local secundario usado para experimentos manuales es `gemma3:4b`",
-            "target_type": "claim"
+            "support_hash": "ec2943130e34f10e2db2ba479becdba827c5fef2e44fd23324e5149c24ad34b3",
+            "target_label": "Ollama debe estar disponible antes de usar el proveedor `ollama`"
+          },
+          {
+            "relation": "depends_on",
+            "source_label": "Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y",
+            "support_hash": "edc81386058b8baa6156abbcd90f71e700b3e17f28c84618677fb680d257e46b",
+            "target_label": "Si dos frames aceptados afirman pol\u00edticas opuestas para el mismo"
           }
         ],
-        "selected_edge_count": 2,
-        "selected_node_count": 4,
-        "token_estimate": 78
+        "selected_edge_count": 3,
+        "selected_node_count": 5,
+        "token_estimate": 151
       },
       "hard_question_retention": 0.0,
-      "input_token_count": 78,
-      "latency_ms": 0.009,
+      "input_token_count": 151,
+      "latency_ms": 0.008,
       "mode": "graph-compiled",
       "model": "mock",
       "multi_hop_path_success": 1.0,
-      "noise_filtering_gain": 0.0,
+      "noise_filtering_gain": -0.311966,
       "parse_status": "valid_json",
-      "path_coverage": 0.25,
-      "prompt": "Use only the compact Graph Task Packet. Follow path_cards when combining facts. Every factual sentence must cite an evidence_id from mandatory_citations. Surface conflict_cards explicitly and do not infer beyond this graph packet.\nReturn strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.\ncitations must be an array of evidence_id strings and may be empty.\n\nQuestion:\n\u00bfCu\u00e1l es el modelo actual pese a la nota legacy sobre qwen?\n\nContext:\n{\n  \"graph_task_packet\": {\n    \"activated_node_count\": 20,\n    \"claim_cards\": [\n      {\n        \"claim_id\": \"cand-6eb4cf85\",\n        \"claim_text\": \"El modelo local actual por defecto es `gemma2:2b`\",\n        \"claim_type\": \"model_config\",\n        \"evidence_id\": \"a4fab0be-1088-5d7f-8510-34c68d052c53\",\n        \"frame_id\": \"fr-c0ab0d97\",\n        \"graph_origin\": \"base_compiled\",\n        \"graph_score\": 0.86,\n        \"source_id\": \"doc-28a9f6d1fd52\",\n        \"support_hash\": \"db1a2cc83fdc57e2fa636d21f3b9f9b1baa3b369b0de3887b403ddd2ce28bb98\",\n        \"support_status\": \"supported\"\n      },\n      {\n        \"claim_id\": \"cand-b6a4d4c1\",\n        \"claim_text\": \"Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones\",\n        \"claim_type\": \"fact\",\n        \"evidence_id\": \"\",\n        \"frame_id\": \"fr-04d33ed3\",\n        \"graph_origin\": \"graph_retrieval\",\n        \"graph_score\": 0.48375,\n        \"source_id\": \"doc-3b38542081ab\",\n        \"support_hash\": \"3659fbf715e6d627c86b768ff3cd90ac2bd1240fcdc3d8b93def84973d00c46a\",\n        \"support_status\": \"supported\"\n      },\n      {\n        \"claim_id\": \"cand-9a673d90\",\n        \"claim_text\": \"El modelo local secundario usado para experimentos manuales es `gemma3:4b`\",\n        \"claim_type\": \"model_config\",\n        \"evidence_id\": \"\",\n        \"frame_id\": \"fr-151c0c74\",\n        \"graph_origin\": \"graph_retrieval\",\n        \"graph_score\": 0.48375,\n        \"source_id\": \"doc-28a9f6d1fd52\",\n        \"support_hash\": \"72d78276ae7e297eb3e391708f5b525bf05156d4121590cc953c1ae469131f30\",\n        \"support_status\": \"supported\"\n      }\n    ],\n    \"conflict_cards\": [],\n    \"instruction\": \"Use these paths only; do not infer beyond the graph packet.\",\n    \"objective\": \"\\u00bfCu\\u00e1l es el modelo actual pese a la nota legacy sobre qwen?\",\n    \"path_cards\": [\n      {\n        \"evidence_id\": \"a4fab0be-1088-5d7f-8510-34c68d052c53\",\n        \"path_id\": \"path-184aada2\",\n        \"relation\": \"depends_on\",\n        \"score\": 0.8265,\n        \"source_label\": \"El modelo local actual por defecto es `gemma2:2b`\",\n        \"support_hash\": \"f3ad5bd208e25a582e93bd5e92f540ab6021342b26731da3868761013d05af92\",\n        \"target_label\": \"El modelo local actual por defecto\",\n        \"target_type\": \"entity\"\n      },\n      {\n        \"evidence_id\": \"a4fab0be-1088-5d7f-8510-34c68d052c53\",\n        \"path_id\": \"path-98b0ce77\",\n        \"relation\": \"depends_on\",\n        \"score\": 0.79725,\n        \"source_label\": \"El modelo local actual por defecto es `gemma2:2b`\",\n        \"support_hash\": \"a4bf87c6a19404cd82b0b81d7258848365a4350b594eceef02bf7dc319f47bdf\",\n        \"target_label\": \"El modelo local secundario usado para experimentos manuales es `gemma3:4b`\",\n        \"target_type\": \"claim\"\n      }\n    ],\n    \"selected_edge_count\": 2,\n    \"selected_node_count\": 4,\n    \"token_estimate\": 78\n  },\n  \"mandatory_citations\": [\n    \"a4fab0be-1088-5d7f-8510-34c68d052c53\"\n  ],\n  \"objective\": \"\\u00bfCu\\u00e1l es el modelo actual pese a la nota legacy sobre qwen?\",\n  \"output_contract\": {\n    \"citation_format\": \"evidence_id\",\n    \"format\": \"verdict_with_evidence\",\n    \"max_tokens\": 700,\n    \"required_fields\": [\n      \"answer\",\n      \"citations\",\n      \"unsupported_claims\"\n    ]\n  },\n  \"uncertainty_notes\": []\n}\n",
+      "path_coverage": 0.375,
+      "prompt": "Use only the compact Graph Task Packet. Answer primarily from claim_cards. Use path_cards only to connect claim_cards, resolve multi-hop questions, or surface conflicts. Every factual sentence must cite an evidence_id from mandatory_citations. Do not cite path_cards without a matching claim_card or evidence_id, and do not infer beyond this graph packet.\nReturn strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.\ncitations must be an array of evidence_id strings and may be empty.\n\nQuestion:\n\u00bfCu\u00e1l es el modelo actual pese a la nota legacy sobre qwen?\n\nContext:\n{\n  \"graph_task_packet\": {\n    \"activated_node_count\": 20,\n    \"claim_cards\": [\n      {\n        \"claim_text\": \"El modelo local actual por defecto es `gemma2:2b`\",\n        \"evidence_id\": \"a4fab0be-1088-5d7f-8510-34c68d052c53\",\n        \"secondary_evidence_id\": \"6c86b4f4-124a-5856-a77e-20ea1ea41fa1\",\n        \"secondary_quote\": \"La recuperaci\\u00f3n dense es opcional y no es requerida para el benchmark portfolio actual\"\n      },\n      {\n        \"claim_text\": \"Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones\"\n      },\n      {\n        \"claim_text\": \"El modelo local secundario usado para experimentos manuales es `gemma3:4b`\"\n      }\n    ],\n    \"conflict_cards\": [],\n    \"instruction\": \"Answer from claim_cards first. Use path_cards only as connectors. Do not infer beyond this packet.\",\n    \"objective\": \"\\u00bfCu\\u00e1l es el modelo actual pese a la nota legacy sobre qwen?\",\n    \"path_cards\": [\n      {\n        \"evidence_id\": \"a4fab0be-1088-5d7f-8510-34c68d052c53\",\n        \"relation\": \"depends_on\",\n        \"source_label\": \"El modelo local actual por defecto es `gemma2:2b`\",\n        \"support_hash\": \"a4bf87c6a19404cd82b0b81d7258848365a4350b594eceef02bf7dc319f47bdf\",\n        \"target_label\": \"El modelo local secundario usado para experimentos manuales es `gemma3:4b`\"\n      },\n      {\n        \"evidence_id\": \"a4fab0be-1088-5d7f-8510-34c68d052c53\",\n        \"relation\": \"depends_on\",\n        \"source_label\": \"El modelo local actual por defecto es `gemma2:2b`\",\n        \"support_hash\": \"ec2943130e34f10e2db2ba479becdba827c5fef2e44fd23324e5149c24ad34b3\",\n        \"target_label\": \"Ollama debe estar disponible antes de usar el proveedor `ollama`\"\n      },\n      {\n        \"relation\": \"depends_on\",\n        \"source_label\": \"Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y\",\n        \"support_hash\": \"edc81386058b8baa6156abbcd90f71e700b3e17f28c84618677fb680d257e46b\",\n        \"target_label\": \"Si dos frames aceptados afirman pol\\u00edticas opuestas para el mismo\"\n      }\n    ],\n    \"selected_edge_count\": 3,\n    \"selected_node_count\": 5,\n    \"token_estimate\": 151\n  },\n  \"mandatory_citations\": [\n    \"6c86b4f4-124a-5856-a77e-20ea1ea41fa1\",\n    \"a4fab0be-1088-5d7f-8510-34c68d052c53\"\n  ],\n  \"objective\": \"\\u00bfCu\\u00e1l es el modelo actual pese a la nota legacy sobre qwen?\",\n  \"output_contract\": {\n    \"citation_format\": \"evidence_id\",\n    \"format\": \"verdict_with_evidence\",\n    \"max_tokens\": 700,\n    \"required_fields\": [\n      \"answer\",\n      \"citations\",\n      \"unsupported_claims\"\n    ]\n  },\n  \"uncertainty_notes\": []\n}\n",
       "prompt_eval_count": null,
-      "prompt_workload_score": 0.8,
+      "prompt_workload_score": 1.53,
       "provider": "mock",
-      "quality_per_1k_input_tokens": 6.858974,
-      "quality_score": 0.535,
+      "quality_per_1k_input_tokens": 4.028695,
+      "quality_score": 0.608333,
       "query": "\u00bfCu\u00e1l es el modelo actual pese a la nota legacy sobre qwen?",
       "question_id": "v2-es-q18",
       "raw_provider_response": {
-        "answer": "El modelo local actual por defecto es `gemma2:2b`. Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones. El modelo local secundario usado para experimentos manuales es `gemma3:4b`. El modelo local actual por defecto es `gemma2:2b` depends_on El modelo local actual por defecto. El modelo local actual por defecto es `gemma2:2b` depends_on El modelo local secundario usado para experimentos manuales es `gemma3:4b`. Citations: a4fab0be-1088-5d7f-8510-34c68d052c53",
+        "answer": "El modelo local actual por defecto es `gemma2:2b`. Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones. El modelo local secundario usado para experimentos manuales es `gemma3:4b`. Citations: 6c86b4f4-124a-5856-a77e-20ea1ea41fa1, a4fab0be-1088-5d7f-8510-34c68d052c53",
         "citations": [
+          "6c86b4f4-124a-5856-a77e-20ea1ea41fa1",
           "a4fab0be-1088-5d7f-8510-34c68d052c53"
         ],
         "mode": "graph-compiled",
@@ -486,8 +476,8 @@
         "06_proveedores_modelo_local.md"
       ],
       "semantic_support_similarity": 0.0,
-      "small_model_efficiency_score": 0.41,
-      "supported_claims_per_100_input_tokens": 2.564103,
+      "small_model_efficiency_score": 0.437578,
+      "supported_claims_per_100_input_tokens": 0.662251,
       "thinking": "",
       "thinking_enabled": false,
       "thinking_enabled_rate": 0.0,
@@ -495,7 +485,7 @@
       "thinking_overhead_ratio": 0.0,
       "thinking_quality_gain": 0.0,
       "thinking_tokens_estimate": 0.0,
-      "unsupported_claim_rate": 0.6,
+      "unsupported_claim_rate": 0.666667,
       "unsupported_claims": [],
       "valid_json_rate": 1.0
     }

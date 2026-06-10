@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-06-09T20:40:56Z",
+  "generated_at": "2026-06-10T00:02:11Z",
   "model": "mock",
   "provider": "mock",
   "query": "\u00bfQu\u00e9 contradicci\u00f3n existe sobre fixture replay y la ejecuci\u00f3n del benchmark?",
@@ -303,11 +303,11 @@
     {
       "abstention_correctness": 1.0,
       "abstention_rate": 0.0,
-      "answer": "Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones. El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de preguntas. La repetici\u00f3n de fixtures debe pasar antes de considerar v\u00e1lida la ejecuci\u00f3n del benchmark. Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el depends_on Las declaraciones emparejadas sobre fixture replay. Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el depends_on El benchmark no debe ocultar clusters de contradicci\u00f3n al presentar respuestas compiladas. Citations: 4a7b6369-4e07-5518-ab93-eeda7406fb78, 8ed6ea33-c97d-5777-a1cf-7f72f7530e52",
-      "answer_quality_per_input_token": 0.638298,
-      "answer_relevance": 0.818182,
+      "answer": "Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones. El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de preguntas. La repetici\u00f3n de fixtures debe pasar antes de considerar v\u00e1lida la ejecuci\u00f3n del benchmark. Citations: 4a7b6369-4e07-5518-ab93-eeda7406fb78, 8ed6ea33-c97d-5777-a1cf-7f72f7530e52",
+      "answer_quality_per_input_token": 0.414079,
+      "answer_relevance": 0.727273,
       "category": "contradiction",
-      "certainty_score": 0.61,
+      "certainty_score": 0.633333,
       "citation_id_validity": 1.0,
       "citation_validity": 1.0,
       "citations": [
@@ -319,10 +319,16 @@
           "claim_id": "cand-9eecc545",
           "claim_text": "Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones",
           "claim_type": "fact",
+          "coverage_terms": [
+            "fixture",
+            "replay",
+            "sobre"
+          ],
           "evidence_id": "4a7b6369-4e07-5518-ab93-eeda7406fb78",
           "frame_id": "fr-aad6a84c",
           "graph_origin": "base_compiled",
           "graph_score": 0.86,
+          "quote": "",
           "source_id": "doc-3b38542081ab",
           "support_hash": "a80fa4c97f46b58025b0f1b3a67ed45988b65ac6807daf159aae679ea43b8747",
           "support_status": "supported"
@@ -331,10 +337,15 @@
           "claim_id": "cand-f1c47d5d",
           "claim_text": "El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de preguntas",
           "claim_type": "requirement",
+          "coverage_terms": [
+            "benchmark",
+            "sobre"
+          ],
           "evidence_id": "8ed6ea33-c97d-5777-a1cf-7f72f7530e52",
           "frame_id": "fr-a0cad7a3",
           "graph_origin": "base_compiled",
           "graph_score": 0.86,
+          "quote": "",
           "source_id": "doc-6a4892f6417e",
           "support_hash": "9ada6d1995631bd07c0f796a2a7f0bda7ca237493bcebacb5d4b6ff7885b15da",
           "support_status": "supported"
@@ -347,14 +358,28 @@
           "frame_id": "fr-17486f7a",
           "graph_origin": "graph_retrieval",
           "graph_score": 0.5525,
+          "quote": "",
           "source_id": "doc-f5d24521a813",
           "support_hash": "a9380b3ccf5ed68714adbb56a60d8d2772b34499aa0e241e2da0e5988f3ef87a",
           "support_status": "supported"
+        },
+        {
+          "claim_id": "cand-46f27843",
+          "claim_text": "El benchmark no debe ocultar clusters de contradicci\u00f3n al presentar respuestas compiladas",
+          "claim_type": "negative_constraint",
+          "evidence_id": "",
+          "frame_id": "fr-3bd59fa8",
+          "graph_origin": "graph_retrieval",
+          "graph_score": 0.5525,
+          "quote": "",
+          "source_id": "doc-3b38542081ab",
+          "support_hash": "30873e08e4fa4b56e020651f720cbf17388fb23753841f8868936f4e6651f36a",
+          "support_status": "supported"
         }
       ],
-      "claim_support_rate": 0.6,
+      "claim_support_rate": 0.666667,
       "complexity_score": 2.0,
-      "context_compression_ratio": 0.808511,
+      "context_compression_ratio": 0.47205,
       "contradiction_cluster_count": 1,
       "contradiction_surface_rate": 0.0,
       "coverage_summary": {
@@ -365,8 +390,8 @@
           "sobre"
         ],
         "graph_conflicts": 0,
-        "graph_selected_claims": 3,
-        "graph_selected_paths": 2,
+        "graph_selected_claims": 4,
+        "graph_selected_paths": 3,
         "missing_terms": [
           "contradicci\u00f3n",
           "ejecuci\u00f3n",
@@ -385,7 +410,7 @@
         ]
       },
       "difficulty": "medium",
-      "direct_answer_rate": 0.0,
+      "direct_answer_rate": 1.0,
       "eval_count": null,
       "expected_claim_coverage": 0.333333,
       "expected_claim_support_rate": 0.0,
@@ -395,96 +420,74 @@
         "El par de afirmaciones prueba intencionalmente el escaneo de contradicciones."
       ],
       "extra_claim_rate": 1.0,
-      "graph_edge_support_rate": 1.0,
+      "graph_edge_support_rate": 0.666667,
       "graph_node_recall": 0.333333,
       "graph_task_packet": {
         "activated_node_count": 20,
         "claim_cards": [
           {
-            "claim_id": "cand-9eecc545",
             "claim_text": "Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones",
-            "claim_type": "fact",
-            "evidence_id": "4a7b6369-4e07-5518-ab93-eeda7406fb78",
-            "frame_id": "fr-aad6a84c",
-            "graph_origin": "base_compiled",
-            "graph_score": 0.86,
-            "source_id": "doc-3b38542081ab",
-            "support_hash": "a80fa4c97f46b58025b0f1b3a67ed45988b65ac6807daf159aae679ea43b8747",
-            "support_status": "supported"
+            "evidence_id": "4a7b6369-4e07-5518-ab93-eeda7406fb78"
           },
           {
-            "claim_id": "cand-f1c47d5d",
             "claim_text": "El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de preguntas",
-            "claim_type": "requirement",
-            "evidence_id": "8ed6ea33-c97d-5777-a1cf-7f72f7530e52",
-            "frame_id": "fr-a0cad7a3",
-            "graph_origin": "base_compiled",
-            "graph_score": 0.86,
-            "source_id": "doc-6a4892f6417e",
-            "support_hash": "9ada6d1995631bd07c0f796a2a7f0bda7ca237493bcebacb5d4b6ff7885b15da",
-            "support_status": "supported"
+            "evidence_id": "8ed6ea33-c97d-5777-a1cf-7f72f7530e52"
           },
           {
-            "claim_id": "cand-0ea7a82e",
-            "claim_text": "La repetici\u00f3n de fixtures debe pasar antes de considerar v\u00e1lida la ejecuci\u00f3n del benchmark",
-            "claim_type": "requirement",
-            "evidence_id": "",
-            "frame_id": "fr-17486f7a",
-            "graph_origin": "graph_retrieval",
-            "graph_score": 0.5525,
-            "source_id": "doc-f5d24521a813",
-            "support_hash": "a9380b3ccf5ed68714adbb56a60d8d2772b34499aa0e241e2da0e5988f3ef87a",
-            "support_status": "supported"
+            "claim_text": "La repetici\u00f3n de fixtures debe pasar antes de considerar v\u00e1lida la ejecuci\u00f3n del benchmark"
+          },
+          {
+            "claim_text": "El benchmark no debe ocultar clusters de contradicci\u00f3n al presentar respuestas compiladas"
           }
         ],
         "conflict_cards": [],
-        "instruction": "Use these paths only; do not infer beyond the graph packet.",
+        "instruction": "Answer from claim_cards first. Use path_cards only as connectors. Do not infer beyond this packet.",
         "objective": "\u00bfQu\u00e9 contradicci\u00f3n existe sobre fixture replay y la ejecuci\u00f3n del benchmark?",
         "path_cards": [
           {
             "evidence_id": "4a7b6369-4e07-5518-ab93-eeda7406fb78",
-            "path_id": "path-2135282a",
             "relation": "depends_on",
-            "score": 0.85775,
-            "source_label": "Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el",
-            "support_hash": "3659fbf715e6d627c86b768ff3cd90ac2bd1240fcdc3d8b93def84973d00c46a",
-            "target_label": "Las declaraciones emparejadas sobre fixture replay",
-            "target_type": "entity"
+            "source_label": "Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y",
+            "support_hash": "aa9b06f045e3a2506b198bacbe2f95b759a98083253d581f6048df8314230f2c",
+            "target_label": "El benchmark no debe ocultar clusters de contradicci\u00f3n al presentar"
           },
           {
             "evidence_id": "4a7b6369-4e07-5518-ab93-eeda7406fb78",
-            "path_id": "path-7f679861",
             "relation": "depends_on",
-            "score": 0.7925,
-            "source_label": "Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el",
-            "support_hash": "aa9b06f045e3a2506b198bacbe2f95b759a98083253d581f6048df8314230f2c",
-            "target_label": "El benchmark no debe ocultar clusters de contradicci\u00f3n al presentar respuestas compiladas",
-            "target_type": "claim"
+            "source_label": "Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y",
+            "support_hash": "3659fbf715e6d627c86b768ff3cd90ac2bd1240fcdc3d8b93def84973d00c46a",
+            "target_label": "Las declaraciones emparejadas sobre fixture replay"
+          },
+          {
+            "relation": "depends_on",
+            "source_label": "La repetici\u00f3n de fixtures debe pasar antes de considerar v\u00e1lida",
+            "support_hash": "031c87dccebb162ab75abbc9e3db67c12078528ba5998721dc962afcc658b580",
+            "target_label": "El responsable de release debe adjuntar `reports/benchmark.md`, `reports/metrics.json` y la"
           }
         ],
-        "selected_edge_count": 2,
-        "selected_node_count": 4,
-        "token_estimate": 94
+        "selected_edge_count": 3,
+        "selected_node_count": 5,
+        "token_estimate": 161
       },
       "hard_question_retention": 0.0,
-      "input_token_count": 94,
-      "latency_ms": 0.01,
+      "input_token_count": 161,
+      "latency_ms": 0.008,
       "mode": "graph-compiled",
       "model": "mock",
       "multi_hop_path_success": 1.0,
-      "noise_filtering_gain": -0.142105,
+      "noise_filtering_gain": -0.745614,
       "parse_status": "valid_json",
       "path_coverage": 0.625,
-      "prompt": "Use only the compact Graph Task Packet. Follow path_cards when combining facts. Every factual sentence must cite an evidence_id from mandatory_citations. Surface conflict_cards explicitly and do not infer beyond this graph packet.\nReturn strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.\ncitations must be an array of evidence_id strings and may be empty.\n\nQuestion:\n\u00bfQu\u00e9 contradicci\u00f3n existe sobre fixture replay y la ejecuci\u00f3n del benchmark?\n\nContext:\n{\n  \"graph_task_packet\": {\n    \"activated_node_count\": 20,\n    \"claim_cards\": [\n      {\n        \"claim_id\": \"cand-9eecc545\",\n        \"claim_text\": \"Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones\",\n        \"claim_type\": \"fact\",\n        \"evidence_id\": \"4a7b6369-4e07-5518-ab93-eeda7406fb78\",\n        \"frame_id\": \"fr-aad6a84c\",\n        \"graph_origin\": \"base_compiled\",\n        \"graph_score\": 0.86,\n        \"source_id\": \"doc-3b38542081ab\",\n        \"support_hash\": \"a80fa4c97f46b58025b0f1b3a67ed45988b65ac6807daf159aae679ea43b8747\",\n        \"support_status\": \"supported\"\n      },\n      {\n        \"claim_id\": \"cand-f1c47d5d\",\n        \"claim_text\": \"El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de preguntas\",\n        \"claim_type\": \"requirement\",\n        \"evidence_id\": \"8ed6ea33-c97d-5777-a1cf-7f72f7530e52\",\n        \"frame_id\": \"fr-a0cad7a3\",\n        \"graph_origin\": \"base_compiled\",\n        \"graph_score\": 0.86,\n        \"source_id\": \"doc-6a4892f6417e\",\n        \"support_hash\": \"9ada6d1995631bd07c0f796a2a7f0bda7ca237493bcebacb5d4b6ff7885b15da\",\n        \"support_status\": \"supported\"\n      },\n      {\n        \"claim_id\": \"cand-0ea7a82e\",\n        \"claim_text\": \"La repetici\\u00f3n de fixtures debe pasar antes de considerar v\\u00e1lida la ejecuci\\u00f3n del benchmark\",\n        \"claim_type\": \"requirement\",\n        \"evidence_id\": \"\",\n        \"frame_id\": \"fr-17486f7a\",\n        \"graph_origin\": \"graph_retrieval\",\n        \"graph_score\": 0.5525,\n        \"source_id\": \"doc-f5d24521a813\",\n        \"support_hash\": \"a9380b3ccf5ed68714adbb56a60d8d2772b34499aa0e241e2da0e5988f3ef87a\",\n        \"support_status\": \"supported\"\n      }\n    ],\n    \"conflict_cards\": [],\n    \"instruction\": \"Use these paths only; do not infer beyond the graph packet.\",\n    \"objective\": \"\\u00bfQu\\u00e9 contradicci\\u00f3n existe sobre fixture replay y la ejecuci\\u00f3n del benchmark?\",\n    \"path_cards\": [\n      {\n        \"evidence_id\": \"4a7b6369-4e07-5518-ab93-eeda7406fb78\",\n        \"path_id\": \"path-2135282a\",\n        \"relation\": \"depends_on\",\n        \"score\": 0.85775,\n        \"source_label\": \"Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el\",\n        \"support_hash\": \"3659fbf715e6d627c86b768ff3cd90ac2bd1240fcdc3d8b93def84973d00c46a\",\n        \"target_label\": \"Las declaraciones emparejadas sobre fixture replay\",\n        \"target_type\": \"entity\"\n      },\n      {\n        \"evidence_id\": \"4a7b6369-4e07-5518-ab93-eeda7406fb78\",\n        \"path_id\": \"path-7f679861\",\n        \"relation\": \"depends_on\",\n        \"score\": 0.7925,\n        \"source_label\": \"Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el\",\n        \"support_hash\": \"aa9b06f045e3a2506b198bacbe2f95b759a98083253d581f6048df8314230f2c\",\n        \"target_label\": \"El benchmark no debe ocultar clusters de contradicci\\u00f3n al presentar respuestas compiladas\",\n        \"target_type\": \"claim\"\n      }\n    ],\n    \"selected_edge_count\": 2,\n    \"selected_node_count\": 4,\n    \"token_estimate\": 94\n  },\n  \"mandatory_citations\": [\n    \"4a7b6369-4e07-5518-ab93-eeda7406fb78\",\n    \"8ed6ea33-c97d-5777-a1cf-7f72f7530e52\"\n  ],\n  \"objective\": \"\\u00bfQu\\u00e9 contradicci\\u00f3n existe sobre fixture replay y la ejecuci\\u00f3n del benchmark?\",\n  \"output_contract\": {\n    \"citation_format\": \"evidence_id\",\n    \"format\": \"verdict_with_evidence\",\n    \"max_tokens\": 700,\n    \"required_fields\": [\n      \"answer\",\n      \"citations\",\n      \"unsupported_claims\"\n    ]\n  },\n  \"uncertainty_notes\": [\n    {\n      \"description\": \"Frame was not accepted by validation.\",\n      \"frame_id\": \"fr-e707bc86\",\n      \"issue\": \"flagged\"\n    },\n    {\n      \"description\": \"Frame was not accepted by validation.\",\n      \"frame_id\": \"fr-8c596860\",\n      \"issue\": \"flagged\"\n    },\n    {\n      \"description\": \"same normalized requirement with opposite polarity\",\n      \"frame_id\": \"conflict-e30ac5e0\",\n      \"issue\": \"conflicted\"\n    }\n  ]\n}\n",
+      "prompt": "Use only the compact Graph Task Packet. Answer primarily from claim_cards. Use path_cards only to connect claim_cards, resolve multi-hop questions, or surface conflicts. Every factual sentence must cite an evidence_id from mandatory_citations. Do not cite path_cards without a matching claim_card or evidence_id, and do not infer beyond this graph packet.\nReturn strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.\ncitations must be an array of evidence_id strings and may be empty.\n\nQuestion:\n\u00bfQu\u00e9 contradicci\u00f3n existe sobre fixture replay y la ejecuci\u00f3n del benchmark?\n\nContext:\n{\n  \"graph_task_packet\": {\n    \"activated_node_count\": 20,\n    \"claim_cards\": [\n      {\n        \"claim_text\": \"Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones\",\n        \"evidence_id\": \"4a7b6369-4e07-5518-ab93-eeda7406fb78\"\n      },\n      {\n        \"claim_text\": \"El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de preguntas\",\n        \"evidence_id\": \"8ed6ea33-c97d-5777-a1cf-7f72f7530e52\"\n      },\n      {\n        \"claim_text\": \"La repetici\\u00f3n de fixtures debe pasar antes de considerar v\\u00e1lida la ejecuci\\u00f3n del benchmark\"\n      },\n      {\n        \"claim_text\": \"El benchmark no debe ocultar clusters de contradicci\\u00f3n al presentar respuestas compiladas\"\n      }\n    ],\n    \"conflict_cards\": [],\n    \"instruction\": \"Answer from claim_cards first. Use path_cards only as connectors. Do not infer beyond this packet.\",\n    \"objective\": \"\\u00bfQu\\u00e9 contradicci\\u00f3n existe sobre fixture replay y la ejecuci\\u00f3n del benchmark?\",\n    \"path_cards\": [\n      {\n        \"evidence_id\": \"4a7b6369-4e07-5518-ab93-eeda7406fb78\",\n        \"relation\": \"depends_on\",\n        \"source_label\": \"Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y\",\n        \"support_hash\": \"aa9b06f045e3a2506b198bacbe2f95b759a98083253d581f6048df8314230f2c\",\n        \"target_label\": \"El benchmark no debe ocultar clusters de contradicci\\u00f3n al presentar\"\n      },\n      {\n        \"evidence_id\": \"4a7b6369-4e07-5518-ab93-eeda7406fb78\",\n        \"relation\": \"depends_on\",\n        \"source_label\": \"Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y\",\n        \"support_hash\": \"3659fbf715e6d627c86b768ff3cd90ac2bd1240fcdc3d8b93def84973d00c46a\",\n        \"target_label\": \"Las declaraciones emparejadas sobre fixture replay\"\n      },\n      {\n        \"relation\": \"depends_on\",\n        \"source_label\": \"La repetici\\u00f3n de fixtures debe pasar antes de considerar v\\u00e1lida\",\n        \"support_hash\": \"031c87dccebb162ab75abbc9e3db67c12078528ba5998721dc962afcc658b580\",\n        \"target_label\": \"El responsable de release debe adjuntar `reports/benchmark.md`, `reports/metrics.json` y la\"\n      }\n    ],\n    \"selected_edge_count\": 3,\n    \"selected_node_count\": 5,\n    \"token_estimate\": 161\n  },\n  \"mandatory_citations\": [\n    \"4a7b6369-4e07-5518-ab93-eeda7406fb78\",\n    \"8ed6ea33-c97d-5777-a1cf-7f72f7530e52\"\n  ],\n  \"objective\": \"\\u00bfQu\\u00e9 contradicci\\u00f3n existe sobre fixture replay y la ejecuci\\u00f3n del benchmark?\",\n  \"output_contract\": {\n    \"citation_format\": \"evidence_id\",\n    \"format\": \"verdict_with_evidence\",\n    \"max_tokens\": 700,\n    \"required_fields\": [\n      \"answer\",\n      \"citations\",\n      \"unsupported_claims\"\n    ]\n  },\n  \"uncertainty_notes\": [\n    {\n      \"description\": \"Frame was not accepted by validation.\",\n      \"frame_id\": \"fr-e707bc86\",\n      \"issue\": \"flagged\"\n    },\n    {\n      \"description\": \"Frame was not accepted by validation.\",\n      \"frame_id\": \"fr-8c596860\",\n      \"issue\": \"flagged\"\n    },\n    {\n      \"description\": \"same normalized requirement with opposite polarity\",\n      \"frame_id\": \"conflict-e30ac5e0\",\n      \"issue\": \"conflicted\"\n    }\n  ]\n}\n",
       "prompt_eval_count": null,
-      "prompt_workload_score": 1.06,
+      "prompt_workload_score": 1.73,
       "provider": "mock",
-      "quality_per_1k_input_tokens": 4.893617,
-      "quality_score": 0.46,
+      "quality_per_1k_input_tokens": 3.623186,
+      "quality_score": 0.583333,
       "query": "\u00bfQu\u00e9 contradicci\u00f3n existe sobre fixture replay y la ejecuci\u00f3n del benchmark?",
       "question_id": "v2-es-q09",
       "raw_provider_response": {
-        "answer": "Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones. El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de preguntas. La repetici\u00f3n de fixtures debe pasar antes de considerar v\u00e1lida la ejecuci\u00f3n del benchmark. Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el depends_on Las declaraciones emparejadas sobre fixture replay. Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el depends_on El benchmark no debe ocultar clusters de contradicci\u00f3n al presentar respuestas compiladas. Citations: 4a7b6369-4e07-5518-ab93-eeda7406fb78, 8ed6ea33-c97d-5777-a1cf-7f72f7530e52",
+        "answer": "Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones. El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de preguntas. La repetici\u00f3n de fixtures debe pasar antes de considerar v\u00e1lida la ejecuci\u00f3n del benchmark. Citations: 4a7b6369-4e07-5518-ab93-eeda7406fb78, 8ed6ea33-c97d-5777-a1cf-7f72f7530e52",
         "citations": [
           "4a7b6369-4e07-5518-ab93-eeda7406fb78",
           "8ed6ea33-c97d-5777-a1cf-7f72f7530e52"
@@ -498,8 +501,8 @@
         "10_politica_contradicciones.md"
       ],
       "semantic_support_similarity": 0.0,
-      "small_model_efficiency_score": 0.483926,
-      "supported_claims_per_100_input_tokens": 3.191489,
+      "small_model_efficiency_score": 0.580353,
+      "supported_claims_per_100_input_tokens": 1.242237,
       "thinking": "",
       "thinking_enabled": false,
       "thinking_enabled_rate": 0.0,
@@ -507,7 +510,7 @@
       "thinking_overhead_ratio": 0.0,
       "thinking_quality_gain": 0.0,
       "thinking_tokens_estimate": 0.0,
-      "unsupported_claim_rate": 0.4,
+      "unsupported_claim_rate": 0.333333,
       "unsupported_claims": [],
       "valid_json_rate": 1.0
     }

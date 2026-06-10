@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-06-09T20:40:56Z",
+  "generated_at": "2026-06-10T00:02:11Z",
   "model": "mock",
   "provider": "mock",
   "query": "\u00bfQu\u00e9 regla actual reemplaza la nota legacy que permit\u00eda ejecutar benchmark antes de terminar fixture replay?",
@@ -118,7 +118,7 @@
       "graph_task_packet": {},
       "hard_question_retention": 0.0,
       "input_token_count": 88,
-      "latency_ms": 0.005,
+      "latency_ms": 0.004,
       "mode": "rag",
       "model": "mock",
       "multi_hop_path_success": 0.0,
@@ -249,7 +249,7 @@
       "graph_task_packet": {},
       "hard_question_retention": 0.0,
       "input_token_count": 34,
-      "latency_ms": 0.005,
+      "latency_ms": 0.007,
       "mode": "compiled",
       "model": "mock",
       "multi_hop_path_success": 0.0,
@@ -295,11 +295,11 @@
     {
       "abstention_correctness": 1.0,
       "abstention_rate": 0.0,
-      "answer": "Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones. La recuperaci\u00f3n dense es opcional y no es requerida para el benchmark portfolio actual. El workflow de CI debe ejecutar verificaci\u00f3n de hashes upstream, validaci\u00f3n de contratos, repetici\u00f3n de fixtures, pytest, ruff y el benchmark portfolio. Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el depends_on Las declaraciones emparejadas sobre fixture replay. Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el depends_on intencionalmente contradictorias y existen para probar el escaneo de contradicciones. Citations: 23386be0-4b84-5d28-b217-4e2f51da6e21",
-      "answer_quality_per_input_token": 0.659341,
+      "answer": "Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones. La recuperaci\u00f3n dense es opcional y no es requerida para el benchmark portfolio actual. El workflow de CI debe ejecutar verificaci\u00f3n de hashes upstream, validaci\u00f3n de contratos, repetici\u00f3n de fixtures, pytest, ruff y el benchmark portfolio. Citations: 23386be0-4b84-5d28-b217-4e2f51da6e21",
+      "answer_quality_per_input_token": 0.208333,
       "answer_relevance": 0.4375,
       "category": "contradiction",
-      "certainty_score": 0.61,
+      "certainty_score": 0.516667,
       "citation_id_validity": 1.0,
       "citation_validity": 1.0,
       "citations": [
@@ -310,10 +310,15 @@
           "claim_id": "cand-414dea84",
           "claim_text": "Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones",
           "claim_type": "fact",
+          "coverage_terms": [
+            "fixture",
+            "replay"
+          ],
           "evidence_id": "23386be0-4b84-5d28-b217-4e2f51da6e21",
           "frame_id": "fr-9aa79a6e",
           "graph_origin": "base_compiled",
           "graph_score": 0.86,
+          "quote": "",
           "source_id": "doc-3b38542081ab",
           "support_hash": "6383c59d0d2b7fca881696e2f0b450ea661246862bbe44f19167892a9f6226a4",
           "support_status": "supported"
@@ -326,6 +331,7 @@
           "frame_id": "fr-cfb6a232",
           "graph_origin": "graph_retrieval",
           "graph_score": 0.506667,
+          "quote": "",
           "source_id": "doc-2364a8d77202",
           "support_hash": "658f3c50981a0dff939aa07735784cb99024e92824d73a6f9fd670d29e862ac8",
           "support_status": "supported"
@@ -338,14 +344,15 @@
           "frame_id": "fr-ed4cfe6d",
           "graph_origin": "graph_retrieval",
           "graph_score": 0.506667,
+          "quote": "",
           "source_id": "doc-3fff3b732481",
           "support_hash": "c6a6e725604271d4d25a13e35353d304eab49a6c76651e1b3dff55670aad894b",
           "support_status": "supported"
         }
       ],
-      "claim_support_rate": 0.6,
+      "claim_support_rate": 0.333333,
       "complexity_score": 3.0,
-      "context_compression_ratio": 0.967033,
+      "context_compression_ratio": 0.55,
       "contradiction_cluster_count": 0,
       "contradiction_surface_rate": 0.0,
       "coverage_summary": {
@@ -355,7 +362,7 @@
         ],
         "graph_conflicts": 0,
         "graph_selected_claims": 3,
-        "graph_selected_paths": 2,
+        "graph_selected_paths": 3,
         "missing_terms": [
           "actual",
           "antes",
@@ -386,7 +393,7 @@
         ]
       },
       "difficulty": "hard",
-      "direct_answer_rate": 0.0,
+      "direct_answer_rate": 1.0,
       "eval_count": null,
       "expected_claim_coverage": 0.5,
       "expected_claim_support_rate": 0.0,
@@ -395,96 +402,70 @@
         "La repetici\u00f3n de fixtures debe pasar antes de considerar v\u00e1lida la ejecuci\u00f3n del benchmark."
       ],
       "extra_claim_rate": 1.0,
-      "graph_edge_support_rate": 1.0,
+      "graph_edge_support_rate": 0.666667,
       "graph_node_recall": 0.5,
       "graph_task_packet": {
         "activated_node_count": 20,
         "claim_cards": [
           {
-            "claim_id": "cand-414dea84",
             "claim_text": "Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones",
-            "claim_type": "fact",
-            "evidence_id": "23386be0-4b84-5d28-b217-4e2f51da6e21",
-            "frame_id": "fr-9aa79a6e",
-            "graph_origin": "base_compiled",
-            "graph_score": 0.86,
-            "source_id": "doc-3b38542081ab",
-            "support_hash": "6383c59d0d2b7fca881696e2f0b450ea661246862bbe44f19167892a9f6226a4",
-            "support_status": "supported"
+            "evidence_id": "23386be0-4b84-5d28-b217-4e2f51da6e21"
           },
           {
-            "claim_id": "cand-316926da",
-            "claim_text": "La recuperaci\u00f3n dense es opcional y no es requerida para el benchmark portfolio actual",
-            "claim_type": "version_policy",
-            "evidence_id": "",
-            "frame_id": "fr-cfb6a232",
-            "graph_origin": "graph_retrieval",
-            "graph_score": 0.506667,
-            "source_id": "doc-2364a8d77202",
-            "support_hash": "658f3c50981a0dff939aa07735784cb99024e92824d73a6f9fd670d29e862ac8",
-            "support_status": "supported"
+            "claim_text": "La recuperaci\u00f3n dense es opcional y no es requerida para el benchmark portfolio actual"
           },
           {
-            "claim_id": "cand-49f37737",
-            "claim_text": "El workflow de CI debe ejecutar verificaci\u00f3n de hashes upstream, validaci\u00f3n de contratos, repetici\u00f3n de fixtures, pytest, ruff y el benchmark portfolio",
-            "claim_type": "requirement",
-            "evidence_id": "",
-            "frame_id": "fr-ed4cfe6d",
-            "graph_origin": "graph_retrieval",
-            "graph_score": 0.506667,
-            "source_id": "doc-3fff3b732481",
-            "support_hash": "c6a6e725604271d4d25a13e35353d304eab49a6c76651e1b3dff55670aad894b",
-            "support_status": "supported"
+            "claim_text": "El workflow de CI debe ejecutar verificaci\u00f3n de hashes upstream, validaci\u00f3n de contratos, repetici\u00f3n de fixtures, pytest, ruff y el benchmark portfolio"
           }
         ],
         "conflict_cards": [],
-        "instruction": "Use these paths only; do not infer beyond the graph packet.",
+        "instruction": "Answer from claim_cards first. Use path_cards only as connectors. Do not infer beyond this packet.",
         "objective": "\u00bfQu\u00e9 regla actual reemplaza la nota legacy que permit\u00eda ejecutar benchmark antes de terminar fixture replay?",
         "path_cards": [
           {
             "evidence_id": "23386be0-4b84-5d28-b217-4e2f51da6e21",
-            "path_id": "path-2135282a",
             "relation": "depends_on",
-            "score": 0.805667,
-            "source_label": "Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el",
-            "support_hash": "3659fbf715e6d627c86b768ff3cd90ac2bd1240fcdc3d8b93def84973d00c46a",
-            "target_label": "Las declaraciones emparejadas sobre fixture replay",
-            "target_type": "entity"
+            "source_label": "Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y",
+            "support_hash": "aa9b06f045e3a2506b198bacbe2f95b759a98083253d581f6048df8314230f2c",
+            "target_label": "El benchmark no debe ocultar clusters de contradicci\u00f3n al presentar"
           },
           {
             "evidence_id": "23386be0-4b84-5d28-b217-4e2f51da6e21",
-            "path_id": "path-a06ccbb5",
             "relation": "depends_on",
-            "score": 0.764,
-            "source_label": "Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el",
-            "support_hash": "3659fbf715e6d627c86b768ff3cd90ac2bd1240fcdc3d8b93def84973d00c46a",
-            "target_label": "intencionalmente contradictorias y existen para probar el escaneo de contradicciones",
-            "target_type": "entity"
+            "source_label": "Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y",
+            "support_hash": "edc81386058b8baa6156abbcd90f71e700b3e17f28c84618677fb680d257e46b",
+            "target_label": "Si dos frames aceptados afirman pol\u00edticas opuestas para el mismo"
+          },
+          {
+            "relation": "depends_on",
+            "source_label": "La recuperaci\u00f3n dense es opcional y no es requerida para",
+            "support_hash": "77501961a0137d67b3a7e1c6ec81bbf6d584820105713800782bc3e74185cd48",
+            "target_label": "El workflow de CI debe ejecutar verificaci\u00f3n de hashes upstream,"
           }
         ],
-        "selected_edge_count": 2,
+        "selected_edge_count": 3,
         "selected_node_count": 5,
-        "token_estimate": 91
+        "token_estimate": 160
       },
       "hard_question_retention": 0.0,
-      "input_token_count": 91,
-      "latency_ms": 0.01,
+      "input_token_count": 160,
+      "latency_ms": 0.011,
       "mode": "graph-compiled",
       "model": "mock",
       "multi_hop_path_success": 1.0,
-      "noise_filtering_gain": -0.020455,
+      "noise_filtering_gain": -0.272727,
       "parse_status": "valid_json",
-      "path_coverage": 0.166667,
-      "prompt": "Use only the compact Graph Task Packet. Follow path_cards when combining facts. Every factual sentence must cite an evidence_id from mandatory_citations. Surface conflict_cards explicitly and do not infer beyond this graph packet.\nReturn strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.\ncitations must be an array of evidence_id strings and may be empty.\n\nQuestion:\n\u00bfQu\u00e9 regla actual reemplaza la nota legacy que permit\u00eda ejecutar benchmark antes de terminar fixture replay?\n\nContext:\n{\n  \"graph_task_packet\": {\n    \"activated_node_count\": 20,\n    \"claim_cards\": [\n      {\n        \"claim_id\": \"cand-414dea84\",\n        \"claim_text\": \"Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones\",\n        \"claim_type\": \"fact\",\n        \"evidence_id\": \"23386be0-4b84-5d28-b217-4e2f51da6e21\",\n        \"frame_id\": \"fr-9aa79a6e\",\n        \"graph_origin\": \"base_compiled\",\n        \"graph_score\": 0.86,\n        \"source_id\": \"doc-3b38542081ab\",\n        \"support_hash\": \"6383c59d0d2b7fca881696e2f0b450ea661246862bbe44f19167892a9f6226a4\",\n        \"support_status\": \"supported\"\n      },\n      {\n        \"claim_id\": \"cand-316926da\",\n        \"claim_text\": \"La recuperaci\\u00f3n dense es opcional y no es requerida para el benchmark portfolio actual\",\n        \"claim_type\": \"version_policy\",\n        \"evidence_id\": \"\",\n        \"frame_id\": \"fr-cfb6a232\",\n        \"graph_origin\": \"graph_retrieval\",\n        \"graph_score\": 0.506667,\n        \"source_id\": \"doc-2364a8d77202\",\n        \"support_hash\": \"658f3c50981a0dff939aa07735784cb99024e92824d73a6f9fd670d29e862ac8\",\n        \"support_status\": \"supported\"\n      },\n      {\n        \"claim_id\": \"cand-49f37737\",\n        \"claim_text\": \"El workflow de CI debe ejecutar verificaci\\u00f3n de hashes upstream, validaci\\u00f3n de contratos, repetici\\u00f3n de fixtures, pytest, ruff y el benchmark portfolio\",\n        \"claim_type\": \"requirement\",\n        \"evidence_id\": \"\",\n        \"frame_id\": \"fr-ed4cfe6d\",\n        \"graph_origin\": \"graph_retrieval\",\n        \"graph_score\": 0.506667,\n        \"source_id\": \"doc-3fff3b732481\",\n        \"support_hash\": \"c6a6e725604271d4d25a13e35353d304eab49a6c76651e1b3dff55670aad894b\",\n        \"support_status\": \"supported\"\n      }\n    ],\n    \"conflict_cards\": [],\n    \"instruction\": \"Use these paths only; do not infer beyond the graph packet.\",\n    \"objective\": \"\\u00bfQu\\u00e9 regla actual reemplaza la nota legacy que permit\\u00eda ejecutar benchmark antes de terminar fixture replay?\",\n    \"path_cards\": [\n      {\n        \"evidence_id\": \"23386be0-4b84-5d28-b217-4e2f51da6e21\",\n        \"path_id\": \"path-2135282a\",\n        \"relation\": \"depends_on\",\n        \"score\": 0.805667,\n        \"source_label\": \"Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el\",\n        \"support_hash\": \"3659fbf715e6d627c86b768ff3cd90ac2bd1240fcdc3d8b93def84973d00c46a\",\n        \"target_label\": \"Las declaraciones emparejadas sobre fixture replay\",\n        \"target_type\": \"entity\"\n      },\n      {\n        \"evidence_id\": \"23386be0-4b84-5d28-b217-4e2f51da6e21\",\n        \"path_id\": \"path-a06ccbb5\",\n        \"relation\": \"depends_on\",\n        \"score\": 0.764,\n        \"source_label\": \"Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el\",\n        \"support_hash\": \"3659fbf715e6d627c86b768ff3cd90ac2bd1240fcdc3d8b93def84973d00c46a\",\n        \"target_label\": \"intencionalmente contradictorias y existen para probar el escaneo de contradicciones\",\n        \"target_type\": \"entity\"\n      }\n    ],\n    \"selected_edge_count\": 2,\n    \"selected_node_count\": 5,\n    \"token_estimate\": 91\n  },\n  \"mandatory_citations\": [\n    \"23386be0-4b84-5d28-b217-4e2f51da6e21\"\n  ],\n  \"objective\": \"\\u00bfQu\\u00e9 regla actual reemplaza la nota legacy que permit\\u00eda ejecutar benchmark antes de terminar fixture replay?\",\n  \"output_contract\": {\n    \"citation_format\": \"evidence_id\",\n    \"format\": \"verdict_with_evidence\",\n    \"max_tokens\": 700,\n    \"required_fields\": [\n      \"answer\",\n      \"citations\",\n      \"unsupported_claims\"\n    ]\n  },\n  \"uncertainty_notes\": []\n}\n",
+      "path_coverage": 0.333333,
+      "prompt": "Use only the compact Graph Task Packet. Answer primarily from claim_cards. Use path_cards only to connect claim_cards, resolve multi-hop questions, or surface conflicts. Every factual sentence must cite an evidence_id from mandatory_citations. Do not cite path_cards without a matching claim_card or evidence_id, and do not infer beyond this graph packet.\nReturn strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.\ncitations must be an array of evidence_id strings and may be empty.\n\nQuestion:\n\u00bfQu\u00e9 regla actual reemplaza la nota legacy que permit\u00eda ejecutar benchmark antes de terminar fixture replay?\n\nContext:\n{\n  \"graph_task_packet\": {\n    \"activated_node_count\": 20,\n    \"claim_cards\": [\n      {\n        \"claim_text\": \"Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones\",\n        \"evidence_id\": \"23386be0-4b84-5d28-b217-4e2f51da6e21\"\n      },\n      {\n        \"claim_text\": \"La recuperaci\\u00f3n dense es opcional y no es requerida para el benchmark portfolio actual\"\n      },\n      {\n        \"claim_text\": \"El workflow de CI debe ejecutar verificaci\\u00f3n de hashes upstream, validaci\\u00f3n de contratos, repetici\\u00f3n de fixtures, pytest, ruff y el benchmark portfolio\"\n      }\n    ],\n    \"conflict_cards\": [],\n    \"instruction\": \"Answer from claim_cards first. Use path_cards only as connectors. Do not infer beyond this packet.\",\n    \"objective\": \"\\u00bfQu\\u00e9 regla actual reemplaza la nota legacy que permit\\u00eda ejecutar benchmark antes de terminar fixture replay?\",\n    \"path_cards\": [\n      {\n        \"evidence_id\": \"23386be0-4b84-5d28-b217-4e2f51da6e21\",\n        \"relation\": \"depends_on\",\n        \"source_label\": \"Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y\",\n        \"support_hash\": \"aa9b06f045e3a2506b198bacbe2f95b759a98083253d581f6048df8314230f2c\",\n        \"target_label\": \"El benchmark no debe ocultar clusters de contradicci\\u00f3n al presentar\"\n      },\n      {\n        \"evidence_id\": \"23386be0-4b84-5d28-b217-4e2f51da6e21\",\n        \"relation\": \"depends_on\",\n        \"source_label\": \"Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y\",\n        \"support_hash\": \"edc81386058b8baa6156abbcd90f71e700b3e17f28c84618677fb680d257e46b\",\n        \"target_label\": \"Si dos frames aceptados afirman pol\\u00edticas opuestas para el mismo\"\n      },\n      {\n        \"relation\": \"depends_on\",\n        \"source_label\": \"La recuperaci\\u00f3n dense es opcional y no es requerida para\",\n        \"support_hash\": \"77501961a0137d67b3a7e1c6ec81bbf6d584820105713800782bc3e74185cd48\",\n        \"target_label\": \"El workflow de CI debe ejecutar verificaci\\u00f3n de hashes upstream,\"\n      }\n    ],\n    \"selected_edge_count\": 3,\n    \"selected_node_count\": 5,\n    \"token_estimate\": 160\n  },\n  \"mandatory_citations\": [\n    \"23386be0-4b84-5d28-b217-4e2f51da6e21\"\n  ],\n  \"objective\": \"\\u00bfQu\\u00e9 regla actual reemplaza la nota legacy que permit\\u00eda ejecutar benchmark antes de terminar fixture replay?\",\n  \"output_contract\": {\n    \"citation_format\": \"evidence_id\",\n    \"format\": \"verdict_with_evidence\",\n    \"max_tokens\": 700,\n    \"required_fields\": [\n      \"answer\",\n      \"citations\",\n      \"unsupported_claims\"\n    ]\n  },\n  \"uncertainty_notes\": []\n}\n",
       "prompt_eval_count": null,
-      "prompt_workload_score": 0.93,
+      "prompt_workload_score": 1.62,
       "provider": "mock",
-      "quality_per_1k_input_tokens": 5.054945,
-      "quality_score": 0.46,
+      "quality_per_1k_input_tokens": 2.916669,
+      "quality_score": 0.466667,
       "query": "\u00bfQu\u00e9 regla actual reemplaza la nota legacy que permit\u00eda ejecutar benchmark antes de terminar fixture replay?",
       "question_id": "v2-es-q11",
       "raw_provider_response": {
-        "answer": "Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones. La recuperaci\u00f3n dense es opcional y no es requerida para el benchmark portfolio actual. El workflow de CI debe ejecutar verificaci\u00f3n de hashes upstream, validaci\u00f3n de contratos, repetici\u00f3n de fixtures, pytest, ruff y el benchmark portfolio. Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el depends_on Las declaraciones emparejadas sobre fixture replay. Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el depends_on intencionalmente contradictorias y existen para probar el escaneo de contradicciones. Citations: 23386be0-4b84-5d28-b217-4e2f51da6e21",
+        "answer": "Las declaraciones emparejadas sobre fixture replay son intencionalmente contradictorias y existen para probar el escaneo de contradicciones. La recuperaci\u00f3n dense es opcional y no es requerida para el benchmark portfolio actual. El workflow de CI debe ejecutar verificaci\u00f3n de hashes upstream, validaci\u00f3n de contratos, repetici\u00f3n de fixtures, pytest, ruff y el benchmark portfolio. Citations: 23386be0-4b84-5d28-b217-4e2f51da6e21",
         "citations": [
           "23386be0-4b84-5d28-b217-4e2f51da6e21"
         ],
@@ -498,8 +479,8 @@
         "02_notas_release_legacy.md"
       ],
       "semantic_support_similarity": 0.0,
-      "small_model_efficiency_score": 0.495102,
-      "supported_claims_per_100_input_tokens": 3.296703,
+      "small_model_efficiency_score": 0.437,
+      "supported_claims_per_100_input_tokens": 0.624999,
       "thinking": "",
       "thinking_enabled": false,
       "thinking_enabled_rate": 0.0,
@@ -507,7 +488,7 @@
       "thinking_overhead_ratio": 0.0,
       "thinking_quality_gain": 0.0,
       "thinking_tokens_estimate": 0.0,
-      "unsupported_claim_rate": 0.4,
+      "unsupported_claim_rate": 0.666667,
       "unsupported_claims": [],
       "valid_json_rate": 1.0
     }

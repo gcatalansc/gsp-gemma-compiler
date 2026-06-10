@@ -22,20 +22,12 @@ def answer_with_mock(
         else:
             packet = projection_bundle.get("profile", {}).get("graph_task_packet", {})
             claim_cards = packet.get("claim_cards", [])
-            path_cards = packet.get("path_cards", [])
             claim_texts = [
-                str(card.get("claim_text", "")).rstrip(".")
+                str(card.get("claim_text") or card.get("claim", "")).rstrip(".")
                 for card in claim_cards[:3]
-                if card.get("claim_text")
+                if card.get("claim_text") or card.get("claim")
             ]
-            path_texts = [
-                (
-                    f"{path.get('source_label', '')} {path.get('relation', '')} "
-                    f"{path.get('target_label', '')}"
-                ).strip()
-                for path in path_cards[:2]
-            ]
-            evidence_text = ". ".join(claim_texts + path_texts)
+            evidence_text = ". ".join(claim_texts)
             if not evidence_text:
                 evidence_text = f"Graph-compiled evidence supports the answer to: {query}"
             citation_text = ", ".join(citations)

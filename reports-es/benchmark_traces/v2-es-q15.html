@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -46,7 +46,7 @@
   <main>
 <section>
   <h2>Question</h2>
-  <pre>Â¿QuÃ© caracterÃ­sticas de plataforma no pueden implementarse en el MVP?</pre>
+  <pre>¿Qué características de plataforma no pueden implementarse en el MVP?</pre>
   <p class="muted">
     Provider: mock
     | Model: mock
@@ -85,14 +85,14 @@ Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
-Â¿QuÃ© caracterÃ­sticas de plataforma no pueden implementarse en el MVP?
+¿Qué características de plataforma no pueden implementarse en el MVP?
 
 Context:
-El repositorio no debe implementar autenticaciÃ³n en el MVP.
+El repositorio no debe implementar autenticación en el MVP.
 El repositorio no debe implementar memoria larga en el MVP.
 El repositorio no debe implementar runtime distribuido en el MVP.
-El repositorio no debe implementar ejecuciÃ³n de trading MT5 en el MVP.
-El incidente mostrÃ³ que los tests pueden mutar el directorio de reportes por defecto si `GSPGEMMA_REPORTS_DIR` no estÃ¡ aislado.
+El repositorio no debe implementar ejecución de trading MT5 en el MVP.
+El incidente mostró que los tests pueden mutar el directorio de reportes por defecto si `GSPGEMMA_REPORTS_DIR` no está aislado.
 </pre>
   <h3>Answer</h3>
   <pre>{
@@ -138,14 +138,14 @@ Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
-Â¿QuÃ© caracterÃ­sticas de plataforma no pueden implementarse en el MVP?
+¿Qué características de plataforma no pueden implementarse en el MVP?
 
 Context:
-[3a4258c1-cfd8-5020-8125-3ca0d268f9ff] El repositorio no debe implementar autenticaciÃ³n en el MVP.
+[3a4258c1-cfd8-5020-8125-3ca0d268f9ff] El repositorio no debe implementar autenticación en el MVP.
 [faf38c65-7d7e-5557-865b-50a047a49097] El repositorio no debe implementar memoria larga en el MVP.
 [2806bad7-cd40-5bc6-b80c-a7d3f6395ca6] El repositorio no debe implementar runtime distribuido en el MVP.
-[fd729d01-6f36-5177-bb2e-f6cdf410f09d] El repositorio no debe implementar ejecuciÃ³n de trading MT5 en el MVP.
-[e9f95607-912f-59e9-a66c-a486be4c9783] El incidente mostrÃ³ que los tests pueden mutar el directorio de reportes por defecto si `GSPGEMMA_REPORTS_DIR` no estÃ¡ aislado.
+[fd729d01-6f36-5177-bb2e-f6cdf410f09d] El repositorio no debe implementar ejecución de trading MT5 en el MVP.
+[e9f95607-912f-59e9-a66c-a486be4c9783] El incidente mostró que los tests pueden mutar el directorio de reportes por defecto si `GSPGEMMA_REPORTS_DIR` no está aislado.
 </pre>
   <h3>Answer</h3>
   <pre>{
@@ -197,7 +197,7 @@ Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
-Â¿QuÃ© caracterÃ­sticas de plataforma no pueden implementarse en el MVP?
+¿Qué características de plataforma no pueden implementarse en el MVP?
 
 Context:
 {
@@ -294,35 +294,35 @@ Context:
   <h2>Mode: graph-compiled</h2>
 
   <div class="grid">
-    <div><h3>Quality</h3><div class="metric">0.9</div></div>
+    <div><h3>Quality</h3><div class="metric">1.0</div></div>
     <div><h3>Certainty</h3><div class="metric">1.0</div></div>
     <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
     <div>
       <h3>Unsupported claim rate</h3>
       <div class="metric">0.0</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">91</div></div>
+    <div><h3>Input tokens</h3><div class="metric">137</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">0.659341</div>
+      <div class="metric">0.437956</div>
     </div>
     <div>
       <h3>Workload</h3>
-      <div class="metric">0.93</div>
+      <div class="metric">1.39</div>
     </div>
     <div>
       <h3>Small model efficiency</h3>
-      <div class="metric">0.659717</div>
+      <div class="metric">0.737148</div>
     </div>
   </div>
 
   <h3>Prompt</h3>
-  <pre>Use only the compact Graph Task Packet. Follow path_cards when combining facts. Every factual sentence must cite an evidence_id from mandatory_citations. Surface conflict_cards explicitly and do not infer beyond this graph packet.
+  <pre>Use only the compact Graph Task Packet. Answer primarily from claim_cards. Use path_cards only to connect claim_cards, resolve multi-hop questions, or surface conflicts. Every factual sentence must cite an evidence_id from mandatory_citations. Do not cite path_cards without a matching claim_card or evidence_id, and do not infer beyond this graph packet.
 Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
-Â¿QuÃ© caracterÃ­sticas de plataforma no pueden implementarse en el MVP?
+¿Qué características de plataforma no pueden implementarse en el MVP?
 
 Context:
 {
@@ -330,70 +330,47 @@ Context:
     &quot;activated_node_count&quot;: 13,
     &quot;claim_cards&quot;: [
       {
-        &quot;claim_id&quot;: &quot;cand-76d116de&quot;,
         &quot;claim_text&quot;: &quot;El repositorio no debe implementar autenticaci\u00f3n en el MVP&quot;,
-        &quot;claim_type&quot;: &quot;negative_constraint&quot;,
-        &quot;evidence_id&quot;: &quot;3a4258c1-cfd8-5020-8125-3ca0d268f9ff&quot;,
-        &quot;frame_id&quot;: &quot;fr-67cb0b53&quot;,
-        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
-        &quot;graph_score&quot;: 0.86,
-        &quot;source_id&quot;: &quot;doc-81db4fdbc30f&quot;,
-        &quot;support_hash&quot;: &quot;739cc4f49a1eab16e6686039a57a6f051056e1d0729045c1731c4e06830c6eb3&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;evidence_id&quot;: &quot;3a4258c1-cfd8-5020-8125-3ca0d268f9ff&quot;
       },
       {
-        &quot;claim_id&quot;: &quot;cand-a2c51fca&quot;,
         &quot;claim_text&quot;: &quot;El repositorio no debe implementar ejecuci\u00f3n de trading MT5 en el MVP&quot;,
-        &quot;claim_type&quot;: &quot;negative_constraint&quot;,
-        &quot;evidence_id&quot;: &quot;fd729d01-6f36-5177-bb2e-f6cdf410f09d&quot;,
-        &quot;frame_id&quot;: &quot;fr-63172083&quot;,
-        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
-        &quot;graph_score&quot;: 0.506667,
-        &quot;source_id&quot;: &quot;doc-81db4fdbc30f&quot;,
-        &quot;support_hash&quot;: &quot;593d5eabfb9ef93e536c94cc967b3b5a15739bf4b2c98d1229b55deadfcc2169&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;evidence_id&quot;: &quot;fd729d01-6f36-5177-bb2e-f6cdf410f09d&quot;
       },
       {
-        &quot;claim_id&quot;: &quot;cand-c411b731&quot;,
         &quot;claim_text&quot;: &quot;El repositorio no debe implementar memoria larga en el MVP&quot;,
-        &quot;claim_type&quot;: &quot;negative_constraint&quot;,
-        &quot;evidence_id&quot;: &quot;faf38c65-7d7e-5557-865b-50a047a49097&quot;,
-        &quot;frame_id&quot;: &quot;fr-43a039e2&quot;,
-        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
-        &quot;graph_score&quot;: 0.481667,
-        &quot;source_id&quot;: &quot;doc-81db4fdbc30f&quot;,
-        &quot;support_hash&quot;: &quot;f5030a8323ea0d2627f1ab7759c3d0f779ff37ba7ee29817880e16f01f0e80cb&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;evidence_id&quot;: &quot;faf38c65-7d7e-5557-865b-50a047a49097&quot;
       }
     ],
     &quot;conflict_cards&quot;: [],
-    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;instruction&quot;: &quot;Answer from claim_cards first. Use path_cards only as connectors. Do not infer beyond this packet.&quot;,
     &quot;objective&quot;: &quot;\u00bfQu\u00e9 caracter\u00edsticas de plataforma no pueden implementarse en el MVP?&quot;,
     &quot;path_cards&quot;: [
       {
         &quot;evidence_id&quot;: &quot;fd729d01-6f36-5177-bb2e-f6cdf410f09d&quot;,
-        &quot;path_id&quot;: &quot;path-9a3f3bc7&quot;,
         &quot;relation&quot;: &quot;depends_on&quot;,
-        &quot;score&quot;: 0.852667,
-        &quot;source_label&quot;: &quot;El repositorio no debe implementar ejecuci\u00f3n de trading MT5 en el MVP&quot;,
+        &quot;source_label&quot;: &quot;El repositorio no debe implementar ejecuci\u00f3n de trading MT5 en&quot;,
         &quot;support_hash&quot;: &quot;578a7dd0d4e006f623eb139c2fa03929289bb6c0658d0f065e04074070d9ebd2&quot;,
-        &quot;target_label&quot;: &quot;El repositorio no debe implementar runtime distribuido en el MVP&quot;,
-        &quot;target_type&quot;: &quot;claim&quot;
+        &quot;target_label&quot;: &quot;El repositorio no debe implementar runtime distribuido en el MVP&quot;
       },
       {
         &quot;evidence_id&quot;: &quot;fd729d01-6f36-5177-bb2e-f6cdf410f09d&quot;,
-        &quot;path_id&quot;: &quot;path-5f62652b&quot;,
         &quot;relation&quot;: &quot;depends_on&quot;,
-        &quot;score&quot;: 0.852667,
-        &quot;source_label&quot;: &quot;El repositorio no debe implementar ejecuci\u00f3n de trading MT5 en el MVP&quot;,
+        &quot;source_label&quot;: &quot;El repositorio no debe implementar ejecuci\u00f3n de trading MT5 en&quot;,
         &quot;support_hash&quot;: &quot;3ebbf5c7a9d6ba12ee982341acc7435d3ea86facde4c84ddc75512fc62d4a006&quot;,
-        &quot;target_label&quot;: &quot;El repositorio no debe implementar memoria larga en el MVP&quot;,
-        &quot;target_type&quot;: &quot;claim&quot;
+        &quot;target_label&quot;: &quot;El repositorio no debe implementar memoria larga en el MVP&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;fd729d01-6f36-5177-bb2e-f6cdf410f09d&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;source_label&quot;: &quot;El repositorio no debe implementar memoria larga en el MVP&quot;,
+        &quot;support_hash&quot;: &quot;3ebbf5c7a9d6ba12ee982341acc7435d3ea86facde4c84ddc75512fc62d4a006&quot;,
+        &quot;target_label&quot;: &quot;El repositorio no debe implementar ejecuci\u00f3n de trading MT5 en&quot;
       }
     ],
     &quot;selected_edge_count&quot;: 2,
     &quot;selected_node_count&quot;: 4,
-    &quot;token_estimate&quot;: 91
+    &quot;token_estimate&quot;: 137
   },
   &quot;mandatory_citations&quot;: [
     &quot;3a4258c1-cfd8-5020-8125-3ca0d268f9ff&quot;,
@@ -416,7 +393,7 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;El repositorio no debe implementar autenticaci\u00f3n en el MVP. El repositorio no debe implementar ejecuci\u00f3n de trading MT5 en el MVP. El repositorio no debe implementar memoria larga en el MVP. El repositorio no debe implementar ejecuci\u00f3n de trading MT5 en el MVP depends_on El repositorio no debe implementar runtime distribuido en el MVP. El repositorio no debe implementar ejecuci\u00f3n de trading MT5 en el MVP depends_on El repositorio no debe implementar memoria larga en el MVP. Citations: 3a4258c1-cfd8-5020-8125-3ca0d268f9ff, faf38c65-7d7e-5557-865b-50a047a49097, fd729d01-6f36-5177-bb2e-f6cdf410f09d&quot;,
+  &quot;answer&quot;: &quot;El repositorio no debe implementar autenticaci\u00f3n en el MVP. El repositorio no debe implementar ejecuci\u00f3n de trading MT5 en el MVP. El repositorio no debe implementar memoria larga en el MVP. Citations: 3a4258c1-cfd8-5020-8125-3ca0d268f9ff, faf38c65-7d7e-5557-865b-50a047a49097, fd729d01-6f36-5177-bb2e-f6cdf410f09d&quot;,
   &quot;citations&quot;: [
     &quot;3a4258c1-cfd8-5020-8125-3ca0d268f9ff&quot;,
     &quot;faf38c65-7d7e-5557-865b-50a047a49097&quot;,
@@ -427,10 +404,14 @@ Context:
       &quot;claim_id&quot;: &quot;cand-76d116de&quot;,
       &quot;claim_text&quot;: &quot;El repositorio no debe implementar autenticaci\u00f3n en el MVP&quot;,
       &quot;claim_type&quot;: &quot;negative_constraint&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;mvp&quot;
+      ],
       &quot;evidence_id&quot;: &quot;3a4258c1-cfd8-5020-8125-3ca0d268f9ff&quot;,
       &quot;frame_id&quot;: &quot;fr-67cb0b53&quot;,
       &quot;graph_origin&quot;: &quot;base_compiled&quot;,
       &quot;graph_score&quot;: 0.86,
+      &quot;quote&quot;: &quot;&quot;,
       &quot;source_id&quot;: &quot;doc-81db4fdbc30f&quot;,
       &quot;support_hash&quot;: &quot;739cc4f49a1eab16e6686039a57a6f051056e1d0729045c1731c4e06830c6eb3&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
@@ -443,6 +424,7 @@ Context:
       &quot;frame_id&quot;: &quot;fr-63172083&quot;,
       &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
       &quot;graph_score&quot;: 0.506667,
+      &quot;quote&quot;: &quot;&quot;,
       &quot;source_id&quot;: &quot;doc-81db4fdbc30f&quot;,
       &quot;support_hash&quot;: &quot;593d5eabfb9ef93e536c94cc967b3b5a15739bf4b2c98d1229b55deadfcc2169&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
@@ -455,6 +437,7 @@ Context:
       &quot;frame_id&quot;: &quot;fr-43a039e2&quot;,
       &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
       &quot;graph_score&quot;: 0.481667,
+      &quot;quote&quot;: &quot;&quot;,
       &quot;source_id&quot;: &quot;doc-81db4fdbc30f&quot;,
       &quot;support_hash&quot;: &quot;f5030a8323ea0d2627f1ab7759c3d0f779ff37ba7ee29817880e16f01f0e80cb&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
@@ -466,7 +449,7 @@ Context:
     ],
     &quot;graph_conflicts&quot;: 0,
     &quot;graph_selected_claims&quot;: 3,
-    &quot;graph_selected_paths&quot;: 2,
+    &quot;graph_selected_paths&quot;: 3,
     &quot;missing_terms&quot;: [
       &quot;caracter\u00edsticas&quot;,
       &quot;implementarse&quot;,
@@ -487,70 +470,47 @@ Context:
     &quot;activated_node_count&quot;: 13,
     &quot;claim_cards&quot;: [
       {
-        &quot;claim_id&quot;: &quot;cand-76d116de&quot;,
         &quot;claim_text&quot;: &quot;El repositorio no debe implementar autenticaci\u00f3n en el MVP&quot;,
-        &quot;claim_type&quot;: &quot;negative_constraint&quot;,
-        &quot;evidence_id&quot;: &quot;3a4258c1-cfd8-5020-8125-3ca0d268f9ff&quot;,
-        &quot;frame_id&quot;: &quot;fr-67cb0b53&quot;,
-        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
-        &quot;graph_score&quot;: 0.86,
-        &quot;source_id&quot;: &quot;doc-81db4fdbc30f&quot;,
-        &quot;support_hash&quot;: &quot;739cc4f49a1eab16e6686039a57a6f051056e1d0729045c1731c4e06830c6eb3&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;evidence_id&quot;: &quot;3a4258c1-cfd8-5020-8125-3ca0d268f9ff&quot;
       },
       {
-        &quot;claim_id&quot;: &quot;cand-a2c51fca&quot;,
         &quot;claim_text&quot;: &quot;El repositorio no debe implementar ejecuci\u00f3n de trading MT5 en el MVP&quot;,
-        &quot;claim_type&quot;: &quot;negative_constraint&quot;,
-        &quot;evidence_id&quot;: &quot;fd729d01-6f36-5177-bb2e-f6cdf410f09d&quot;,
-        &quot;frame_id&quot;: &quot;fr-63172083&quot;,
-        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
-        &quot;graph_score&quot;: 0.506667,
-        &quot;source_id&quot;: &quot;doc-81db4fdbc30f&quot;,
-        &quot;support_hash&quot;: &quot;593d5eabfb9ef93e536c94cc967b3b5a15739bf4b2c98d1229b55deadfcc2169&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;evidence_id&quot;: &quot;fd729d01-6f36-5177-bb2e-f6cdf410f09d&quot;
       },
       {
-        &quot;claim_id&quot;: &quot;cand-c411b731&quot;,
         &quot;claim_text&quot;: &quot;El repositorio no debe implementar memoria larga en el MVP&quot;,
-        &quot;claim_type&quot;: &quot;negative_constraint&quot;,
-        &quot;evidence_id&quot;: &quot;faf38c65-7d7e-5557-865b-50a047a49097&quot;,
-        &quot;frame_id&quot;: &quot;fr-43a039e2&quot;,
-        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
-        &quot;graph_score&quot;: 0.481667,
-        &quot;source_id&quot;: &quot;doc-81db4fdbc30f&quot;,
-        &quot;support_hash&quot;: &quot;f5030a8323ea0d2627f1ab7759c3d0f779ff37ba7ee29817880e16f01f0e80cb&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;evidence_id&quot;: &quot;faf38c65-7d7e-5557-865b-50a047a49097&quot;
       }
     ],
     &quot;conflict_cards&quot;: [],
-    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;instruction&quot;: &quot;Answer from claim_cards first. Use path_cards only as connectors. Do not infer beyond this packet.&quot;,
     &quot;objective&quot;: &quot;\u00bfQu\u00e9 caracter\u00edsticas de plataforma no pueden implementarse en el MVP?&quot;,
     &quot;path_cards&quot;: [
       {
         &quot;evidence_id&quot;: &quot;fd729d01-6f36-5177-bb2e-f6cdf410f09d&quot;,
-        &quot;path_id&quot;: &quot;path-9a3f3bc7&quot;,
         &quot;relation&quot;: &quot;depends_on&quot;,
-        &quot;score&quot;: 0.852667,
-        &quot;source_label&quot;: &quot;El repositorio no debe implementar ejecuci\u00f3n de trading MT5 en el MVP&quot;,
+        &quot;source_label&quot;: &quot;El repositorio no debe implementar ejecuci\u00f3n de trading MT5 en&quot;,
         &quot;support_hash&quot;: &quot;578a7dd0d4e006f623eb139c2fa03929289bb6c0658d0f065e04074070d9ebd2&quot;,
-        &quot;target_label&quot;: &quot;El repositorio no debe implementar runtime distribuido en el MVP&quot;,
-        &quot;target_type&quot;: &quot;claim&quot;
+        &quot;target_label&quot;: &quot;El repositorio no debe implementar runtime distribuido en el MVP&quot;
       },
       {
         &quot;evidence_id&quot;: &quot;fd729d01-6f36-5177-bb2e-f6cdf410f09d&quot;,
-        &quot;path_id&quot;: &quot;path-5f62652b&quot;,
         &quot;relation&quot;: &quot;depends_on&quot;,
-        &quot;score&quot;: 0.852667,
-        &quot;source_label&quot;: &quot;El repositorio no debe implementar ejecuci\u00f3n de trading MT5 en el MVP&quot;,
+        &quot;source_label&quot;: &quot;El repositorio no debe implementar ejecuci\u00f3n de trading MT5 en&quot;,
         &quot;support_hash&quot;: &quot;3ebbf5c7a9d6ba12ee982341acc7435d3ea86facde4c84ddc75512fc62d4a006&quot;,
-        &quot;target_label&quot;: &quot;El repositorio no debe implementar memoria larga en el MVP&quot;,
-        &quot;target_type&quot;: &quot;claim&quot;
+        &quot;target_label&quot;: &quot;El repositorio no debe implementar memoria larga en el MVP&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;fd729d01-6f36-5177-bb2e-f6cdf410f09d&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;source_label&quot;: &quot;El repositorio no debe implementar memoria larga en el MVP&quot;,
+        &quot;support_hash&quot;: &quot;3ebbf5c7a9d6ba12ee982341acc7435d3ea86facde4c84ddc75512fc62d4a006&quot;,
+        &quot;target_label&quot;: &quot;El repositorio no debe implementar ejecuci\u00f3n de trading MT5 en&quot;
       }
     ],
     &quot;selected_edge_count&quot;: 2,
     &quot;selected_node_count&quot;: 4,
-    &quot;token_estimate&quot;: 91
+    &quot;token_estimate&quot;: 137
   },
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []

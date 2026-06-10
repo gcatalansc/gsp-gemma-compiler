@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-06-09T20:40:56Z",
+  "generated_at": "2026-06-10T00:02:11Z",
   "model": "mock",
   "provider": "mock",
   "query": "\u00bfCu\u00e1l es el modelo local por defecto actual?",
@@ -37,7 +37,7 @@
       "graph_task_packet": {},
       "hard_question_retention": 0.0,
       "input_token_count": 57,
-      "latency_ms": 0.006,
+      "latency_ms": 0.004,
       "mode": "raw",
       "model": "mock",
       "multi_hop_path_success": 0.0,
@@ -115,7 +115,7 @@
       "graph_task_packet": {},
       "hard_question_retention": 0.0,
       "input_token_count": 57,
-      "latency_ms": 0.007,
+      "latency_ms": 0.004,
       "mode": "rag",
       "model": "mock",
       "multi_hop_path_success": 0.0,
@@ -237,7 +237,7 @@
       "graph_task_packet": {},
       "hard_question_retention": 0.0,
       "input_token_count": 26,
-      "latency_ms": 0.009,
+      "latency_ms": 0.005,
       "mode": "compiled",
       "model": "mock",
       "multi_hop_path_success": 0.0,
@@ -283,11 +283,11 @@
     {
       "abstention_correctness": 1.0,
       "abstention_rate": 0.0,
-      "answer": "El modelo local actual por defecto es `gemma2:2b`. El modelo local secundario usado para experimentos manuales es `gemma3:4b`. El proveedor mock debe permanecer disponible para que CI pueda correr sin GPU, servidor local de modelo ni API keys. El modelo local actual por defecto es `gemma2:2b` depends_on El modelo local actual por defecto. El modelo local actual por defecto es `gemma2:2b` supports doc-28a9f6d1fd52-chunk-002. Citations: 9f662cec-ab4a-53f2-bf11-37421b03208c, f4573c39-a5f1-57c1-99d7-6077cecdf634",
-      "answer_quality_per_input_token": 0.895522,
+      "answer": "El modelo local actual por defecto es `gemma2:2b`. El modelo local secundario usado para experimentos manuales es `gemma3:4b`. El proveedor mock debe permanecer disponible para que CI pueda correr sin GPU, servidor local de modelo ni API keys. Citations: 9f662cec-ab4a-53f2-bf11-37421b03208c, f4573c39-a5f1-57c1-99d7-6077cecdf634",
+      "answer_quality_per_input_token": 0.45977,
       "answer_relevance": 0.875,
       "category": "direct",
-      "certainty_score": 0.86,
+      "certainty_score": 0.883333,
       "citation_id_validity": 1.0,
       "citation_validity": 1.0,
       "citations": [
@@ -299,10 +299,22 @@
           "claim_id": "cand-e3ee208f",
           "claim_text": "El modelo local actual por defecto es `gemma2:2b`",
           "claim_type": "model_config",
+          "coverage_terms": [
+            "actual",
+            "defecto",
+            "local",
+            "modelo"
+          ],
           "evidence_id": "f4573c39-a5f1-57c1-99d7-6077cecdf634",
           "frame_id": "fr-49467934",
           "graph_origin": "base_compiled",
           "graph_score": 0.86,
+          "quote": "",
+          "secondary_quote": {
+            "evidence_id": "9f662cec-ab4a-53f2-bf11-37421b03208c",
+            "quote": "El modelo local secundario usado para experimentos manuales es `gemma3:4b`",
+            "source_id": "doc-28a9f6d1fd52"
+          },
           "source_id": "doc-28a9f6d1fd52",
           "support_hash": "5a5303bf021f2fd7b8201f961b99c9e1f73a92ac103c69cf1b0905a719f71bf2",
           "support_status": "supported"
@@ -315,6 +327,7 @@
           "frame_id": "fr-151c0c74",
           "graph_origin": "graph_retrieval",
           "graph_score": 0.635,
+          "quote": "",
           "source_id": "doc-28a9f6d1fd52",
           "support_hash": "72d78276ae7e297eb3e391708f5b525bf05156d4121590cc953c1ae469131f30",
           "support_status": "supported"
@@ -327,14 +340,15 @@
           "frame_id": "fr-272f515d",
           "graph_origin": "graph_retrieval",
           "graph_score": 0.635,
+          "quote": "",
           "source_id": "doc-3fff3b732481",
           "support_hash": "96d724f5fcf0735f13250019b38ef6cccc2d787e55a9e39ffb71118ec7f23509",
           "support_status": "supported"
         }
       ],
-      "claim_support_rate": 0.6,
+      "claim_support_rate": 0.666667,
       "complexity_score": 1.0,
-      "context_compression_ratio": 0.850746,
+      "context_compression_ratio": 0.393103,
       "contradiction_cluster_count": 0,
       "contradiction_surface_rate": 0.0,
       "coverage_summary": {
@@ -346,7 +360,7 @@
         ],
         "graph_conflicts": 0,
         "graph_selected_claims": 3,
-        "graph_selected_paths": 2,
+        "graph_selected_paths": 3,
         "missing_terms": [
           "cu\u00e1l"
         ],
@@ -359,104 +373,82 @@
         ]
       },
       "difficulty": "easy",
-      "direct_answer_rate": 0.0,
+      "direct_answer_rate": 1.0,
       "eval_count": null,
       "expected_claim_coverage": 1.0,
       "expected_claim_support_rate": 1.0,
       "expected_claims": [
         "El modelo local por defecto actual es gemma2:2b."
       ],
-      "extra_claim_rate": 0.4,
+      "extra_claim_rate": 0.666667,
       "graph_edge_support_rate": 1.0,
       "graph_node_recall": 1.0,
       "graph_task_packet": {
         "activated_node_count": 20,
         "claim_cards": [
           {
-            "claim_id": "cand-e3ee208f",
             "claim_text": "El modelo local actual por defecto es `gemma2:2b`",
-            "claim_type": "model_config",
             "evidence_id": "f4573c39-a5f1-57c1-99d7-6077cecdf634",
-            "frame_id": "fr-49467934",
-            "graph_origin": "base_compiled",
-            "graph_score": 0.86,
-            "source_id": "doc-28a9f6d1fd52",
-            "support_hash": "5a5303bf021f2fd7b8201f961b99c9e1f73a92ac103c69cf1b0905a719f71bf2",
-            "support_status": "supported"
+            "secondary_evidence_id": "9f662cec-ab4a-53f2-bf11-37421b03208c",
+            "secondary_quote": "El modelo local secundario usado para experimentos manuales es `gemma3:4b`"
           },
           {
-            "claim_id": "cand-9a673d90",
             "claim_text": "El modelo local secundario usado para experimentos manuales es `gemma3:4b`",
-            "claim_type": "model_config",
-            "evidence_id": "9f662cec-ab4a-53f2-bf11-37421b03208c",
-            "frame_id": "fr-151c0c74",
-            "graph_origin": "graph_retrieval",
-            "graph_score": 0.635,
-            "source_id": "doc-28a9f6d1fd52",
-            "support_hash": "72d78276ae7e297eb3e391708f5b525bf05156d4121590cc953c1ae469131f30",
-            "support_status": "supported"
+            "evidence_id": "9f662cec-ab4a-53f2-bf11-37421b03208c"
           },
           {
-            "claim_id": "cand-78e2b7bc",
-            "claim_text": "El proveedor mock debe permanecer disponible para que CI pueda correr sin GPU, servidor local de modelo ni API keys",
-            "claim_type": "requirement",
-            "evidence_id": "",
-            "frame_id": "fr-272f515d",
-            "graph_origin": "graph_retrieval",
-            "graph_score": 0.635,
-            "source_id": "doc-3fff3b732481",
-            "support_hash": "96d724f5fcf0735f13250019b38ef6cccc2d787e55a9e39ffb71118ec7f23509",
-            "support_status": "supported"
+            "claim_text": "El proveedor mock debe permanecer disponible para que CI pueda correr sin GPU, servidor local de modelo ni API keys"
           }
         ],
         "conflict_cards": [],
-        "instruction": "Use these paths only; do not infer beyond the graph packet.",
+        "instruction": "Answer from claim_cards first. Use path_cards only as connectors. Do not infer beyond this packet.",
         "objective": "\u00bfCu\u00e1l es el modelo local por defecto actual?",
         "path_cards": [
           {
             "evidence_id": "f4573c39-a5f1-57c1-99d7-6077cecdf634",
-            "path_id": "path-184aada2",
             "relation": "depends_on",
-            "score": 0.964,
             "source_label": "El modelo local actual por defecto es `gemma2:2b`",
-            "support_hash": "f3ad5bd208e25a582e93bd5e92f540ab6021342b26731da3868761013d05af92",
-            "target_label": "El modelo local actual por defecto",
-            "target_type": "entity"
+            "support_hash": "a4bf87c6a19404cd82b0b81d7258848365a4350b594eceef02bf7dc319f47bdf",
+            "target_label": "El modelo local secundario usado para experimentos manuales es `gemma3:4b`"
           },
           {
             "evidence_id": "f4573c39-a5f1-57c1-99d7-6077cecdf634",
-            "path_id": "path-ca421659",
-            "relation": "supports",
-            "score": 0.891,
+            "relation": "depends_on",
             "source_label": "El modelo local actual por defecto es `gemma2:2b`",
             "support_hash": "f3ad5bd208e25a582e93bd5e92f540ab6021342b26731da3868761013d05af92",
-            "target_label": "doc-28a9f6d1fd52-chunk-002",
-            "target_type": "evidence"
+            "target_label": "El modelo local actual por defecto"
+          },
+          {
+            "evidence_id": "f4573c39-a5f1-57c1-99d7-6077cecdf634",
+            "relation": "depends_on",
+            "source_label": "El modelo local secundario usado para experimentos manuales es `gemma3:4b`",
+            "support_hash": "a4bf87c6a19404cd82b0b81d7258848365a4350b594eceef02bf7dc319f47bdf",
+            "target_label": "El modelo local actual por defecto es `gemma2:2b`"
           }
         ],
         "selected_edge_count": 2,
-        "selected_node_count": 5,
-        "token_estimate": 67
+        "selected_node_count": 4,
+        "token_estimate": 145
       },
       "hard_question_retention": 0.0,
-      "input_token_count": 67,
-      "latency_ms": 0.016,
+      "input_token_count": 145,
+      "latency_ms": 0.007,
       "mode": "graph-compiled",
       "model": "mock",
       "multi_hop_path_success": 0.0,
-      "noise_filtering_gain": -0.105263,
+      "noise_filtering_gain": -1.02924,
       "parse_status": "valid_json",
       "path_coverage": 0.8,
-      "prompt": "Use only the compact Graph Task Packet. Follow path_cards when combining facts. Every factual sentence must cite an evidence_id from mandatory_citations. Surface conflict_cards explicitly and do not infer beyond this graph packet.\nReturn strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.\ncitations must be an array of evidence_id strings and may be empty.\n\nQuestion:\n\u00bfCu\u00e1l es el modelo local por defecto actual?\n\nContext:\n{\n  \"graph_task_packet\": {\n    \"activated_node_count\": 20,\n    \"claim_cards\": [\n      {\n        \"claim_id\": \"cand-e3ee208f\",\n        \"claim_text\": \"El modelo local actual por defecto es `gemma2:2b`\",\n        \"claim_type\": \"model_config\",\n        \"evidence_id\": \"f4573c39-a5f1-57c1-99d7-6077cecdf634\",\n        \"frame_id\": \"fr-49467934\",\n        \"graph_origin\": \"base_compiled\",\n        \"graph_score\": 0.86,\n        \"source_id\": \"doc-28a9f6d1fd52\",\n        \"support_hash\": \"5a5303bf021f2fd7b8201f961b99c9e1f73a92ac103c69cf1b0905a719f71bf2\",\n        \"support_status\": \"supported\"\n      },\n      {\n        \"claim_id\": \"cand-9a673d90\",\n        \"claim_text\": \"El modelo local secundario usado para experimentos manuales es `gemma3:4b`\",\n        \"claim_type\": \"model_config\",\n        \"evidence_id\": \"9f662cec-ab4a-53f2-bf11-37421b03208c\",\n        \"frame_id\": \"fr-151c0c74\",\n        \"graph_origin\": \"graph_retrieval\",\n        \"graph_score\": 0.635,\n        \"source_id\": \"doc-28a9f6d1fd52\",\n        \"support_hash\": \"72d78276ae7e297eb3e391708f5b525bf05156d4121590cc953c1ae469131f30\",\n        \"support_status\": \"supported\"\n      },\n      {\n        \"claim_id\": \"cand-78e2b7bc\",\n        \"claim_text\": \"El proveedor mock debe permanecer disponible para que CI pueda correr sin GPU, servidor local de modelo ni API keys\",\n        \"claim_type\": \"requirement\",\n        \"evidence_id\": \"\",\n        \"frame_id\": \"fr-272f515d\",\n        \"graph_origin\": \"graph_retrieval\",\n        \"graph_score\": 0.635,\n        \"source_id\": \"doc-3fff3b732481\",\n        \"support_hash\": \"96d724f5fcf0735f13250019b38ef6cccc2d787e55a9e39ffb71118ec7f23509\",\n        \"support_status\": \"supported\"\n      }\n    ],\n    \"conflict_cards\": [],\n    \"instruction\": \"Use these paths only; do not infer beyond the graph packet.\",\n    \"objective\": \"\\u00bfCu\\u00e1l es el modelo local por defecto actual?\",\n    \"path_cards\": [\n      {\n        \"evidence_id\": \"f4573c39-a5f1-57c1-99d7-6077cecdf634\",\n        \"path_id\": \"path-184aada2\",\n        \"relation\": \"depends_on\",\n        \"score\": 0.964,\n        \"source_label\": \"El modelo local actual por defecto es `gemma2:2b`\",\n        \"support_hash\": \"f3ad5bd208e25a582e93bd5e92f540ab6021342b26731da3868761013d05af92\",\n        \"target_label\": \"El modelo local actual por defecto\",\n        \"target_type\": \"entity\"\n      },\n      {\n        \"evidence_id\": \"f4573c39-a5f1-57c1-99d7-6077cecdf634\",\n        \"path_id\": \"path-ca421659\",\n        \"relation\": \"supports\",\n        \"score\": 0.891,\n        \"source_label\": \"El modelo local actual por defecto es `gemma2:2b`\",\n        \"support_hash\": \"f3ad5bd208e25a582e93bd5e92f540ab6021342b26731da3868761013d05af92\",\n        \"target_label\": \"doc-28a9f6d1fd52-chunk-002\",\n        \"target_type\": \"evidence\"\n      }\n    ],\n    \"selected_edge_count\": 2,\n    \"selected_node_count\": 5,\n    \"token_estimate\": 67\n  },\n  \"mandatory_citations\": [\n    \"9f662cec-ab4a-53f2-bf11-37421b03208c\",\n    \"f4573c39-a5f1-57c1-99d7-6077cecdf634\"\n  ],\n  \"objective\": \"\\u00bfCu\\u00e1l es el modelo local por defecto actual?\",\n  \"output_contract\": {\n    \"citation_format\": \"evidence_id\",\n    \"format\": \"verdict_with_evidence\",\n    \"max_tokens\": 700,\n    \"required_fields\": [\n      \"answer\",\n      \"citations\",\n      \"unsupported_claims\"\n    ]\n  },\n  \"uncertainty_notes\": []\n}\n",
+      "prompt": "Use only the compact Graph Task Packet. Answer primarily from claim_cards. Use path_cards only to connect claim_cards, resolve multi-hop questions, or surface conflicts. Every factual sentence must cite an evidence_id from mandatory_citations. Do not cite path_cards without a matching claim_card or evidence_id, and do not infer beyond this graph packet.\nReturn strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.\ncitations must be an array of evidence_id strings and may be empty.\n\nQuestion:\n\u00bfCu\u00e1l es el modelo local por defecto actual?\n\nContext:\n{\n  \"graph_task_packet\": {\n    \"activated_node_count\": 20,\n    \"claim_cards\": [\n      {\n        \"claim_text\": \"El modelo local actual por defecto es `gemma2:2b`\",\n        \"evidence_id\": \"f4573c39-a5f1-57c1-99d7-6077cecdf634\",\n        \"secondary_evidence_id\": \"9f662cec-ab4a-53f2-bf11-37421b03208c\",\n        \"secondary_quote\": \"El modelo local secundario usado para experimentos manuales es `gemma3:4b`\"\n      },\n      {\n        \"claim_text\": \"El modelo local secundario usado para experimentos manuales es `gemma3:4b`\",\n        \"evidence_id\": \"9f662cec-ab4a-53f2-bf11-37421b03208c\"\n      },\n      {\n        \"claim_text\": \"El proveedor mock debe permanecer disponible para que CI pueda correr sin GPU, servidor local de modelo ni API keys\"\n      }\n    ],\n    \"conflict_cards\": [],\n    \"instruction\": \"Answer from claim_cards first. Use path_cards only as connectors. Do not infer beyond this packet.\",\n    \"objective\": \"\\u00bfCu\\u00e1l es el modelo local por defecto actual?\",\n    \"path_cards\": [\n      {\n        \"evidence_id\": \"f4573c39-a5f1-57c1-99d7-6077cecdf634\",\n        \"relation\": \"depends_on\",\n        \"source_label\": \"El modelo local actual por defecto es `gemma2:2b`\",\n        \"support_hash\": \"a4bf87c6a19404cd82b0b81d7258848365a4350b594eceef02bf7dc319f47bdf\",\n        \"target_label\": \"El modelo local secundario usado para experimentos manuales es `gemma3:4b`\"\n      },\n      {\n        \"evidence_id\": \"f4573c39-a5f1-57c1-99d7-6077cecdf634\",\n        \"relation\": \"depends_on\",\n        \"source_label\": \"El modelo local actual por defecto es `gemma2:2b`\",\n        \"support_hash\": \"f3ad5bd208e25a582e93bd5e92f540ab6021342b26731da3868761013d05af92\",\n        \"target_label\": \"El modelo local actual por defecto\"\n      },\n      {\n        \"evidence_id\": \"f4573c39-a5f1-57c1-99d7-6077cecdf634\",\n        \"relation\": \"depends_on\",\n        \"source_label\": \"El modelo local secundario usado para experimentos manuales es `gemma3:4b`\",\n        \"support_hash\": \"a4bf87c6a19404cd82b0b81d7258848365a4350b594eceef02bf7dc319f47bdf\",\n        \"target_label\": \"El modelo local actual por defecto es `gemma2:2b`\"\n      }\n    ],\n    \"selected_edge_count\": 2,\n    \"selected_node_count\": 4,\n    \"token_estimate\": 145\n  },\n  \"mandatory_citations\": [\n    \"9f662cec-ab4a-53f2-bf11-37421b03208c\",\n    \"f4573c39-a5f1-57c1-99d7-6077cecdf634\"\n  ],\n  \"objective\": \"\\u00bfCu\\u00e1l es el modelo local por defecto actual?\",\n  \"output_contract\": {\n    \"citation_format\": \"evidence_id\",\n    \"format\": \"verdict_with_evidence\",\n    \"max_tokens\": 700,\n    \"required_fields\": [\n      \"answer\",\n      \"citations\",\n      \"unsupported_claims\"\n    ]\n  },\n  \"uncertainty_notes\": []\n}\n",
       "prompt_eval_count": null,
-      "prompt_workload_score": 0.69,
+      "prompt_workload_score": 1.47,
       "provider": "mock",
-      "quality_per_1k_input_tokens": 11.044776,
-      "quality_score": 0.74,
+      "quality_per_1k_input_tokens": 5.862069,
+      "quality_score": 0.85,
       "query": "\u00bfCu\u00e1l es el modelo local por defecto actual?",
       "question_id": "v2-es-q04",
       "raw_provider_response": {
-        "answer": "El modelo local actual por defecto es `gemma2:2b`. El modelo local secundario usado para experimentos manuales es `gemma3:4b`. El proveedor mock debe permanecer disponible para que CI pueda correr sin GPU, servidor local de modelo ni API keys. El modelo local actual por defecto es `gemma2:2b` depends_on El modelo local actual por defecto. El modelo local actual por defecto es `gemma2:2b` supports doc-28a9f6d1fd52-chunk-002. Citations: 9f662cec-ab4a-53f2-bf11-37421b03208c, f4573c39-a5f1-57c1-99d7-6077cecdf634",
+        "answer": "El modelo local actual por defecto es `gemma2:2b`. El modelo local secundario usado para experimentos manuales es `gemma3:4b`. El proveedor mock debe permanecer disponible para que CI pueda correr sin GPU, servidor local de modelo ni API keys. Citations: 9f662cec-ab4a-53f2-bf11-37421b03208c, f4573c39-a5f1-57c1-99d7-6077cecdf634",
         "citations": [
           "9f662cec-ab4a-53f2-bf11-37421b03208c",
           "f4573c39-a5f1-57c1-99d7-6077cecdf634"
@@ -470,8 +462,8 @@
         "06_proveedores_modelo_local.md"
       ],
       "semantic_support_similarity": 0.0,
-      "small_model_efficiency_score": 0.495287,
-      "supported_claims_per_100_input_tokens": 4.477612,
+      "small_model_efficiency_score": 0.582905,
+      "supported_claims_per_100_input_tokens": 1.379311,
       "thinking": "",
       "thinking_enabled": false,
       "thinking_enabled_rate": 0.0,
@@ -479,7 +471,7 @@
       "thinking_overhead_ratio": 0.0,
       "thinking_quality_gain": 0.0,
       "thinking_tokens_estimate": 0.0,
-      "unsupported_claim_rate": 0.4,
+      "unsupported_claim_rate": 0.333333,
       "unsupported_claims": [],
       "valid_json_rate": 1.0
     }

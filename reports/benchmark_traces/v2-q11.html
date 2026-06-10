@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -383,23 +383,23 @@ Context:
       <h3>Unsupported claim rate</h3>
       <div class="metric">1.0</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">104</div></div>
+    <div><h3>Input tokens</h3><div class="metric">168</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">0.490385</div>
+      <div class="metric">0.303571</div>
     </div>
     <div>
       <h3>Workload</h3>
-      <div class="metric">1.16</div>
+      <div class="metric">1.8</div>
     </div>
     <div>
       <h3>Small model efficiency</h3>
-      <div class="metric">0.295519</div>
+      <div class="metric">0.270179</div>
     </div>
   </div>
 
   <h3>Prompt</h3>
-  <pre>Use only the compact Graph Task Packet. Follow path_cards when combining facts. Every factual sentence must cite an evidence_id from mandatory_citations. Surface conflict_cards explicitly and do not infer beyond this graph packet.
+  <pre>Use only the compact Graph Task Packet. Answer primarily from claim_cards. Use path_cards only to connect claim_cards, resolve multi-hop questions, or surface conflicts. Every factual sentence must cite an evidence_id from mandatory_citations. Do not cite path_cards without a matching claim_card or evidence_id, and do not infer beyond this graph packet.
 Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
@@ -412,40 +412,19 @@ Context:
     &quot;activated_node_count&quot;: 20,
     &quot;claim_cards&quot;: [
       {
-        &quot;claim_id&quot;: &quot;cand-93eacf71&quot;,
         &quot;claim_text&quot;: &quot;Fixture replay must pass before benchmark execution is considered valid&quot;,
-        &quot;claim_type&quot;: &quot;requirement&quot;,
-        &quot;evidence_id&quot;: &quot;c0277e93-adcb-5a68-9782-021dac0b5772&quot;,
-        &quot;frame_id&quot;: &quot;fr-24b7dd84&quot;,
-        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
-        &quot;graph_score&quot;: 0.86,
-        &quot;source_id&quot;: &quot;doc-fd9d117b92b5&quot;,
-        &quot;support_hash&quot;: &quot;d5ef78e2e4645e82beabe28ff15e29d26b31a96e2fb510a861c6ac95c5cddbae&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;evidence_id&quot;: &quot;c0277e93-adcb-5a68-9782-021dac0b5772&quot;
       },
       {
-        &quot;claim_id&quot;: &quot;cand-737b3a67&quot;,
         &quot;claim_text&quot;: &quot;Current documentation supersedes this file when release policy conflicts with these historical notes&quot;,
-        &quot;claim_type&quot;: &quot;version_policy&quot;,
-        &quot;evidence_id&quot;: &quot;14edea6a-31e0-58b4-8137-c086c1adf1e7&quot;,
-        &quot;frame_id&quot;: &quot;fr-724c2c4d&quot;,
-        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
-        &quot;graph_score&quot;: 0.86,
-        &quot;source_id&quot;: &quot;doc-4e0886d11f6b&quot;,
-        &quot;support_hash&quot;: &quot;e77ed2f5e0b53a610ac40b2d2060df01b5bdd9fc26ba7d93ff1c78170fe336b0&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;evidence_id&quot;: &quot;14edea6a-31e0-58b4-8137-c086c1adf1e7&quot;
       },
       {
-        &quot;claim_id&quot;: &quot;cand-aa2e14f3&quot;,
-        &quot;claim_text&quot;: &quot;The CI workflow must run upstream hash verification, contract validation, fixture replay, pytest, ruff, and the portfolio benchmark&quot;,
-        &quot;claim_type&quot;: &quot;requirement&quot;,
-        &quot;evidence_id&quot;: &quot;&quot;,
-        &quot;frame_id&quot;: &quot;fr-502e0ce4&quot;,
-        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
-        &quot;graph_score&quot;: 0.561667,
-        &quot;source_id&quot;: &quot;doc-3fff3b732481&quot;,
-        &quot;support_hash&quot;: &quot;ca024af22f2c3d30696a63fca14e11726bd4f18638d821ae613e0877444bee7f&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;claim_text&quot;: &quot;The CI workflow must run upstream hash verification, contract validation, fixture replay, pytest, ruff, and the portfolio benchmark&quot;
+      },
+      {
+        &quot;claim_text&quot;: &quot;Benchmark execution must proceed when fixture replay fails&quot;,
+        &quot;evidence_id&quot;: &quot;0383bf08-5a32-51d7-b26b-19caa532147a&quot;
       }
     ],
     &quot;conflict_cards&quot;: [
@@ -459,33 +438,34 @@ Context:
         &quot;target_node&quot;: &quot;fr-fd806705&quot;
       }
     ],
-    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;instruction&quot;: &quot;Answer from claim_cards first. Use path_cards only as connectors. Do not infer beyond this packet.&quot;,
     &quot;objective&quot;: &quot;Which current rule supersedes the legacy note that benchmark execution could run before fixture replay finished?&quot;,
     &quot;path_cards&quot;: [
       {
         &quot;evidence_id&quot;: &quot;c0277e93-adcb-5a68-9782-021dac0b5772&quot;,
-        &quot;path_id&quot;: &quot;path-d689ce6f&quot;,
         &quot;relation&quot;: &quot;depends_on&quot;,
-        &quot;score&quot;: 0.850667,
         &quot;source_label&quot;: &quot;Fixture replay must pass before benchmark execution is considered valid&quot;,
         &quot;support_hash&quot;: &quot;6f2696c0b3d0b4f5061a354e2b45ee0add925b21cfbadf6e6e2f607497523ee7&quot;,
-        &quot;target_label&quot;: &quot;The CI workflow must run upstream hash verification, contract validation, fixture replay, pytest, ruff,&quot;,
-        &quot;target_type&quot;: &quot;claim&quot;
+        &quot;target_label&quot;: &quot;The CI workflow must run upstream hash verification, contract validation,&quot;
       },
       {
         &quot;evidence_id&quot;: &quot;c0277e93-adcb-5a68-9782-021dac0b5772&quot;,
-        &quot;path_id&quot;: &quot;path-cb621736&quot;,
         &quot;relation&quot;: &quot;depends_on&quot;,
-        &quot;score&quot;: 0.844333,
         &quot;source_label&quot;: &quot;Fixture replay must pass before benchmark execution is considered valid&quot;,
         &quot;support_hash&quot;: &quot;ce4d6a5e8d6f4cd5cd828d7b70b362515f860e52c16c01d00f4a63ea24114205&quot;,
-        &quot;target_label&quot;: &quot;Contract validation must pass before any benchmark report is accepted for publication&quot;,
-        &quot;target_type&quot;: &quot;claim&quot;
+        &quot;target_label&quot;: &quot;Contract validation must pass before any benchmark report is accepted&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;c0277e93-adcb-5a68-9782-021dac0b5772&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;source_label&quot;: &quot;The CI workflow must run upstream hash verification, contract validation,&quot;,
+        &quot;support_hash&quot;: &quot;6f2696c0b3d0b4f5061a354e2b45ee0add925b21cfbadf6e6e2f607497523ee7&quot;,
+        &quot;target_label&quot;: &quot;Fixture replay must pass before benchmark execution is considered valid&quot;
       }
     ],
     &quot;selected_edge_count&quot;: 2,
     &quot;selected_node_count&quot;: 4,
-    &quot;token_estimate&quot;: 104
+    &quot;token_estimate&quot;: 168
   },
   &quot;mandatory_citations&quot;: [
     &quot;0383bf08-5a32-51d7-b26b-19caa532147a&quot;,
@@ -529,7 +509,7 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;The current documentation supersedes the legacy note that benchmark execution could run before fixture replay finished. This is stated in the claim card &#x27;Current documentation supersedes this file when release policy conflicts with these historical notes&#x27; and evidence_id &#x27;14edea6a-31e0-58b4-8137-c086c1adf1e7&#x27;.&quot;,
+  &quot;answer&quot;: &quot;The current documentation supersedes the legacy note that benchmark execution could run before fixture replay finished.&quot;,
   &quot;citations&quot;: [
     &quot;14edea6a-31e0-58b4-8137-c086c1adf1e7&quot;
   ],
@@ -538,10 +518,18 @@ Context:
       &quot;claim_id&quot;: &quot;cand-93eacf71&quot;,
       &quot;claim_text&quot;: &quot;Fixture replay must pass before benchmark execution is considered valid&quot;,
       &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;before&quot;,
+        &quot;benchmark&quot;,
+        &quot;execution&quot;,
+        &quot;fixture&quot;,
+        &quot;replay&quot;
+      ],
       &quot;evidence_id&quot;: &quot;c0277e93-adcb-5a68-9782-021dac0b5772&quot;,
       &quot;frame_id&quot;: &quot;fr-24b7dd84&quot;,
       &quot;graph_origin&quot;: &quot;base_compiled&quot;,
       &quot;graph_score&quot;: 0.86,
+      &quot;quote&quot;: &quot;&quot;,
       &quot;source_id&quot;: &quot;doc-fd9d117b92b5&quot;,
       &quot;support_hash&quot;: &quot;d5ef78e2e4645e82beabe28ff15e29d26b31a96e2fb510a861c6ac95c5cddbae&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
@@ -550,10 +538,15 @@ Context:
       &quot;claim_id&quot;: &quot;cand-737b3a67&quot;,
       &quot;claim_text&quot;: &quot;Current documentation supersedes this file when release policy conflicts with these historical notes&quot;,
       &quot;claim_type&quot;: &quot;version_policy&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;current&quot;,
+        &quot;supersedes&quot;
+      ],
       &quot;evidence_id&quot;: &quot;14edea6a-31e0-58b4-8137-c086c1adf1e7&quot;,
       &quot;frame_id&quot;: &quot;fr-724c2c4d&quot;,
       &quot;graph_origin&quot;: &quot;base_compiled&quot;,
       &quot;graph_score&quot;: 0.86,
+      &quot;quote&quot;: &quot;&quot;,
       &quot;source_id&quot;: &quot;doc-4e0886d11f6b&quot;,
       &quot;support_hash&quot;: &quot;e77ed2f5e0b53a610ac40b2d2060df01b5bdd9fc26ba7d93ff1c78170fe336b0&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
@@ -566,8 +559,22 @@ Context:
       &quot;frame_id&quot;: &quot;fr-502e0ce4&quot;,
       &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
       &quot;graph_score&quot;: 0.561667,
+      &quot;quote&quot;: &quot;&quot;,
       &quot;source_id&quot;: &quot;doc-3fff3b732481&quot;,
       &quot;support_hash&quot;: &quot;ca024af22f2c3d30696a63fca14e11726bd4f18638d821ae613e0877444bee7f&quot;,
+      &quot;support_status&quot;: &quot;supported&quot;
+    },
+    {
+      &quot;claim_id&quot;: &quot;cand-8f8db411&quot;,
+      &quot;claim_text&quot;: &quot;Benchmark execution must proceed when fixture replay fails&quot;,
+      &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;evidence_id&quot;: &quot;0383bf08-5a32-51d7-b26b-19caa532147a&quot;,
+      &quot;frame_id&quot;: &quot;fr-0d21af85&quot;,
+      &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
+      &quot;graph_score&quot;: 0.501667,
+      &quot;quote&quot;: &quot;&quot;,
+      &quot;source_id&quot;: &quot;doc-b0d70b9f39a5&quot;,
+      &quot;support_hash&quot;: &quot;a7b0d2edc0d525969b18fd1e54fc6f33dcc11801e170289ae097ccd62d59ac2a&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
     }
   ],
@@ -582,8 +589,8 @@ Context:
       &quot;supersedes&quot;
     ],
     &quot;graph_conflicts&quot;: 1,
-    &quot;graph_selected_claims&quot;: 3,
-    &quot;graph_selected_paths&quot;: 2,
+    &quot;graph_selected_claims&quot;: 4,
+    &quot;graph_selected_paths&quot;: 3,
     &quot;missing_terms&quot;: [
       &quot;could&quot;,
       &quot;finished&quot;,
@@ -616,40 +623,19 @@ Context:
     &quot;activated_node_count&quot;: 20,
     &quot;claim_cards&quot;: [
       {
-        &quot;claim_id&quot;: &quot;cand-93eacf71&quot;,
         &quot;claim_text&quot;: &quot;Fixture replay must pass before benchmark execution is considered valid&quot;,
-        &quot;claim_type&quot;: &quot;requirement&quot;,
-        &quot;evidence_id&quot;: &quot;c0277e93-adcb-5a68-9782-021dac0b5772&quot;,
-        &quot;frame_id&quot;: &quot;fr-24b7dd84&quot;,
-        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
-        &quot;graph_score&quot;: 0.86,
-        &quot;source_id&quot;: &quot;doc-fd9d117b92b5&quot;,
-        &quot;support_hash&quot;: &quot;d5ef78e2e4645e82beabe28ff15e29d26b31a96e2fb510a861c6ac95c5cddbae&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;evidence_id&quot;: &quot;c0277e93-adcb-5a68-9782-021dac0b5772&quot;
       },
       {
-        &quot;claim_id&quot;: &quot;cand-737b3a67&quot;,
         &quot;claim_text&quot;: &quot;Current documentation supersedes this file when release policy conflicts with these historical notes&quot;,
-        &quot;claim_type&quot;: &quot;version_policy&quot;,
-        &quot;evidence_id&quot;: &quot;14edea6a-31e0-58b4-8137-c086c1adf1e7&quot;,
-        &quot;frame_id&quot;: &quot;fr-724c2c4d&quot;,
-        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
-        &quot;graph_score&quot;: 0.86,
-        &quot;source_id&quot;: &quot;doc-4e0886d11f6b&quot;,
-        &quot;support_hash&quot;: &quot;e77ed2f5e0b53a610ac40b2d2060df01b5bdd9fc26ba7d93ff1c78170fe336b0&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;evidence_id&quot;: &quot;14edea6a-31e0-58b4-8137-c086c1adf1e7&quot;
       },
       {
-        &quot;claim_id&quot;: &quot;cand-aa2e14f3&quot;,
-        &quot;claim_text&quot;: &quot;The CI workflow must run upstream hash verification, contract validation, fixture replay, pytest, ruff, and the portfolio benchmark&quot;,
-        &quot;claim_type&quot;: &quot;requirement&quot;,
-        &quot;evidence_id&quot;: &quot;&quot;,
-        &quot;frame_id&quot;: &quot;fr-502e0ce4&quot;,
-        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
-        &quot;graph_score&quot;: 0.561667,
-        &quot;source_id&quot;: &quot;doc-3fff3b732481&quot;,
-        &quot;support_hash&quot;: &quot;ca024af22f2c3d30696a63fca14e11726bd4f18638d821ae613e0877444bee7f&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;claim_text&quot;: &quot;The CI workflow must run upstream hash verification, contract validation, fixture replay, pytest, ruff, and the portfolio benchmark&quot;
+      },
+      {
+        &quot;claim_text&quot;: &quot;Benchmark execution must proceed when fixture replay fails&quot;,
+        &quot;evidence_id&quot;: &quot;0383bf08-5a32-51d7-b26b-19caa532147a&quot;
       }
     ],
     &quot;conflict_cards&quot;: [
@@ -663,33 +649,34 @@ Context:
         &quot;target_node&quot;: &quot;fr-fd806705&quot;
       }
     ],
-    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;instruction&quot;: &quot;Answer from claim_cards first. Use path_cards only as connectors. Do not infer beyond this packet.&quot;,
     &quot;objective&quot;: &quot;Which current rule supersedes the legacy note that benchmark execution could run before fixture replay finished?&quot;,
     &quot;path_cards&quot;: [
       {
         &quot;evidence_id&quot;: &quot;c0277e93-adcb-5a68-9782-021dac0b5772&quot;,
-        &quot;path_id&quot;: &quot;path-d689ce6f&quot;,
         &quot;relation&quot;: &quot;depends_on&quot;,
-        &quot;score&quot;: 0.850667,
         &quot;source_label&quot;: &quot;Fixture replay must pass before benchmark execution is considered valid&quot;,
         &quot;support_hash&quot;: &quot;6f2696c0b3d0b4f5061a354e2b45ee0add925b21cfbadf6e6e2f607497523ee7&quot;,
-        &quot;target_label&quot;: &quot;The CI workflow must run upstream hash verification, contract validation, fixture replay, pytest, ruff,&quot;,
-        &quot;target_type&quot;: &quot;claim&quot;
+        &quot;target_label&quot;: &quot;The CI workflow must run upstream hash verification, contract validation,&quot;
       },
       {
         &quot;evidence_id&quot;: &quot;c0277e93-adcb-5a68-9782-021dac0b5772&quot;,
-        &quot;path_id&quot;: &quot;path-cb621736&quot;,
         &quot;relation&quot;: &quot;depends_on&quot;,
-        &quot;score&quot;: 0.844333,
         &quot;source_label&quot;: &quot;Fixture replay must pass before benchmark execution is considered valid&quot;,
         &quot;support_hash&quot;: &quot;ce4d6a5e8d6f4cd5cd828d7b70b362515f860e52c16c01d00f4a63ea24114205&quot;,
-        &quot;target_label&quot;: &quot;Contract validation must pass before any benchmark report is accepted for publication&quot;,
-        &quot;target_type&quot;: &quot;claim&quot;
+        &quot;target_label&quot;: &quot;Contract validation must pass before any benchmark report is accepted&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;c0277e93-adcb-5a68-9782-021dac0b5772&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;source_label&quot;: &quot;The CI workflow must run upstream hash verification, contract validation,&quot;,
+        &quot;support_hash&quot;: &quot;6f2696c0b3d0b4f5061a354e2b45ee0add925b21cfbadf6e6e2f607497523ee7&quot;,
+        &quot;target_label&quot;: &quot;Fixture replay must pass before benchmark execution is considered valid&quot;
       }
     ],
     &quot;selected_edge_count&quot;: 2,
     &quot;selected_node_count&quot;: 4,
-    &quot;token_estimate&quot;: 104
+    &quot;token_estimate&quot;: 168
   },
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []

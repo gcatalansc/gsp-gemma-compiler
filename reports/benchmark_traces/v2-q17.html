@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -302,30 +302,30 @@ Context:
   <h2>Mode: graph-compiled</h2>
 
   <div class="grid">
-    <div><h3>Quality</h3><div class="metric">1.0</div></div>
-    <div><h3>Certainty</h3><div class="metric">1.0</div></div>
+    <div><h3>Quality</h3><div class="metric">0.4</div></div>
+    <div><h3>Certainty</h3><div class="metric">0.4</div></div>
     <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
     <div>
       <h3>Unsupported claim rate</h3>
-      <div class="metric">0.0</div>
+      <div class="metric">1.0</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">75</div></div>
+    <div><h3>Input tokens</h3><div class="metric">141</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">0.826667</div>
+      <div class="metric">0.439716</div>
     </div>
     <div>
       <h3>Workload</h3>
-      <div class="metric">0.77</div>
+      <div class="metric">1.43</div>
     </div>
     <div>
       <h3>Small model efficiency</h3>
-      <div class="metric">0.772083</div>
+      <div class="metric">0.286236</div>
     </div>
   </div>
 
   <h3>Prompt</h3>
-  <pre>Use only the compact Graph Task Packet. Follow path_cards when combining facts. Every factual sentence must cite an evidence_id from mandatory_citations. Surface conflict_cards explicitly and do not infer beyond this graph packet.
+  <pre>Use only the compact Graph Task Packet. Answer primarily from claim_cards. Use path_cards only to connect claim_cards, resolve multi-hop questions, or surface conflicts. Every factual sentence must cite an evidence_id from mandatory_citations. Do not cite path_cards without a matching claim_card or evidence_id, and do not infer beyond this graph packet.
 Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
@@ -338,70 +338,47 @@ Context:
     &quot;activated_node_count&quot;: 20,
     &quot;claim_cards&quot;: [
       {
-        &quot;claim_id&quot;: &quot;cand-6230b0f9&quot;,
         &quot;claim_text&quot;: &quot;The benchmark must not hide contradiction clusters when presenting compiled answers&quot;,
-        &quot;claim_type&quot;: &quot;negative_constraint&quot;,
-        &quot;evidence_id&quot;: &quot;d374bbd0-d404-52d6-acbe-3b1f25429a5d&quot;,
-        &quot;frame_id&quot;: &quot;fr-3bca7ed5&quot;,
-        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
-        &quot;graph_score&quot;: 0.86,
-        &quot;source_id&quot;: &quot;doc-b0d70b9f39a5&quot;,
-        &quot;support_hash&quot;: &quot;6ce286084828168889211663cdcadcfdbf848da0ef1e44cefc2fcc591599b3a6&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;evidence_id&quot;: &quot;d374bbd0-d404-52d6-acbe-3b1f25429a5d&quot;
       },
       {
-        &quot;claim_id&quot;: &quot;cand-c50eea30&quot;,
         &quot;claim_text&quot;: &quot;The portfolio should show when compiled context helps and when evidence is insufficient&quot;,
-        &quot;claim_type&quot;: &quot;fact&quot;,
-        &quot;evidence_id&quot;: &quot;881343b8-30bb-52cd-9902-f7680691b0ea&quot;,
-        &quot;frame_id&quot;: &quot;fr-12038883&quot;,
-        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
-        &quot;graph_score&quot;: 0.572143,
-        &quot;source_id&quot;: &quot;doc-d0bfc79efc32&quot;,
-        &quot;support_hash&quot;: &quot;4c8e31c9a876ed77f9bcab91407dc0982c226ec8a2e51d2cdae517f4386d7761&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;evidence_id&quot;: &quot;881343b8-30bb-52cd-9902-f7680691b0ea&quot;
       },
       {
-        &quot;claim_id&quot;: &quot;cand-29252016&quot;,
         &quot;claim_text&quot;: &quot;Compiled task projections must include mandatory citations when accepted evidence supports the answer&quot;,
-        &quot;claim_type&quot;: &quot;requirement&quot;,
-        &quot;evidence_id&quot;: &quot;2cc03596-8b4f-53b7-a8c7-5c300dad9ea1&quot;,
-        &quot;frame_id&quot;: &quot;fr-567b32e5&quot;,
-        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
-        &quot;graph_score&quot;: 0.572143,
-        &quot;source_id&quot;: &quot;doc-85e3efc9fdb0&quot;,
-        &quot;support_hash&quot;: &quot;27189d94380f14f1c700abcd1ffd591604d55e4834794e5925bae89615efca36&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;evidence_id&quot;: &quot;2cc03596-8b4f-53b7-a8c7-5c300dad9ea1&quot;
       }
     ],
     &quot;conflict_cards&quot;: [],
-    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;instruction&quot;: &quot;Answer from claim_cards first. Use path_cards only as connectors. Do not infer beyond this packet.&quot;,
     &quot;objective&quot;: &quot;What cannot be hidden when presenting compiled answers?&quot;,
     &quot;path_cards&quot;: [
       {
-        &quot;evidence_id&quot;: &quot;d374bbd0-d404-52d6-acbe-3b1f25429a5d&quot;,
-        &quot;path_id&quot;: &quot;path-214d19cd&quot;,
+        &quot;evidence_id&quot;: &quot;2cc03596-8b4f-53b7-a8c7-5c300dad9ea1&quot;,
         &quot;relation&quot;: &quot;depends_on&quot;,
-        &quot;score&quot;: 0.926857,
-        &quot;source_label&quot;: &quot;The benchmark must not hide contradiction clusters when presenting compiled answers&quot;,
-        &quot;support_hash&quot;: &quot;8137f8758a355169dc2871e4a3fe4c78cb1baf49286671142fb841b90bf1936e&quot;,
-        &quot;target_label&quot;: &quot;hide contradiction clusters when presenting compiled answers&quot;,
-        &quot;target_type&quot;: &quot;entity&quot;
+        &quot;source_label&quot;: &quot;The benchmark must not hide contradiction clusters when presenting compiled&quot;,
+        &quot;support_hash&quot;: &quot;acd095fd5f9f96336776aa0ee9843e8f8b4c67d8d56733a9155ee378513c1531&quot;,
+        &quot;target_label&quot;: &quot;Compiled task projections must include mandatory citations when accepted evidence&quot;
       },
       {
         &quot;evidence_id&quot;: &quot;d374bbd0-d404-52d6-acbe-3b1f25429a5d&quot;,
-        &quot;path_id&quot;: &quot;path-8e38080d&quot;,
-        &quot;relation&quot;: &quot;supports&quot;,
-        &quot;score&quot;: 0.833857,
-        &quot;source_label&quot;: &quot;The benchmark must not hide contradiction clusters when presenting compiled answers&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;source_label&quot;: &quot;The benchmark must not hide contradiction clusters when presenting compiled&quot;,
         &quot;support_hash&quot;: &quot;8137f8758a355169dc2871e4a3fe4c78cb1baf49286671142fb841b90bf1936e&quot;,
-        &quot;target_label&quot;: &quot;doc-b0d70b9f39a5-chunk-002&quot;,
-        &quot;target_type&quot;: &quot;evidence&quot;
+        &quot;target_label&quot;: &quot;hide contradiction clusters when presenting compiled answers&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;d374bbd0-d404-52d6-acbe-3b1f25429a5d&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;source_label&quot;: &quot;The portfolio should show when compiled context helps and when&quot;,
+        &quot;support_hash&quot;: &quot;bbbc5459eddda833047abb7abe8ce547c5358c54dd3f54ac7532d0d911461b77&quot;,
+        &quot;target_label&quot;: &quot;The benchmark must not hide contradiction clusters when presenting compiled&quot;
       }
     ],
-    &quot;selected_edge_count&quot;: 2,
-    &quot;selected_node_count&quot;: 5,
-    &quot;token_estimate&quot;: 75
+    &quot;selected_edge_count&quot;: 3,
+    &quot;selected_node_count&quot;: 4,
+    &quot;token_estimate&quot;: 141
   },
   &quot;mandatory_citations&quot;: [
     &quot;2cc03596-8b4f-53b7-a8c7-5c300dad9ea1&quot;,
@@ -424,21 +401,26 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;Contradiction clusters cannot be hidden when presenting compiled answers.&quot;,
+  &quot;answer&quot;: &quot;The benchmark must not hide contradiction clusters when presenting compiled answers.&quot;,
   &quot;citations&quot;: [
-    &quot;2cc03596-8b4f-53b7-a8c7-5c300dad9ea1&quot;,
-    &quot;881343b8-30bb-52cd-9902-f7680691b0ea&quot;,
-    &quot;d374bbd0-d404-52d6-acbe-3b1f25429a5d&quot;
+    &quot;2cc03596-8b4f-53b7-a8c7-5c300dad9ea1&quot;
   ],
   &quot;claim_cards&quot;: [
     {
       &quot;claim_id&quot;: &quot;cand-6230b0f9&quot;,
       &quot;claim_text&quot;: &quot;The benchmark must not hide contradiction clusters when presenting compiled answers&quot;,
       &quot;claim_type&quot;: &quot;negative_constraint&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;answers&quot;,
+        &quot;compiled&quot;,
+        &quot;presenting&quot;,
+        &quot;when&quot;
+      ],
       &quot;evidence_id&quot;: &quot;d374bbd0-d404-52d6-acbe-3b1f25429a5d&quot;,
       &quot;frame_id&quot;: &quot;fr-3bca7ed5&quot;,
       &quot;graph_origin&quot;: &quot;base_compiled&quot;,
       &quot;graph_score&quot;: 0.86,
+      &quot;quote&quot;: &quot;&quot;,
       &quot;source_id&quot;: &quot;doc-b0d70b9f39a5&quot;,
       &quot;support_hash&quot;: &quot;6ce286084828168889211663cdcadcfdbf848da0ef1e44cefc2fcc591599b3a6&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
@@ -451,6 +433,7 @@ Context:
       &quot;frame_id&quot;: &quot;fr-12038883&quot;,
       &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
       &quot;graph_score&quot;: 0.572143,
+      &quot;quote&quot;: &quot;&quot;,
       &quot;source_id&quot;: &quot;doc-d0bfc79efc32&quot;,
       &quot;support_hash&quot;: &quot;4c8e31c9a876ed77f9bcab91407dc0982c226ec8a2e51d2cdae517f4386d7761&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
@@ -463,6 +446,7 @@ Context:
       &quot;frame_id&quot;: &quot;fr-567b32e5&quot;,
       &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
       &quot;graph_score&quot;: 0.572143,
+      &quot;quote&quot;: &quot;&quot;,
       &quot;source_id&quot;: &quot;doc-85e3efc9fdb0&quot;,
       &quot;support_hash&quot;: &quot;27189d94380f14f1c700abcd1ffd591604d55e4834794e5925bae89615efca36&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
@@ -477,7 +461,7 @@ Context:
     ],
     &quot;graph_conflicts&quot;: 0,
     &quot;graph_selected_claims&quot;: 3,
-    &quot;graph_selected_paths&quot;: 2,
+    &quot;graph_selected_paths&quot;: 3,
     &quot;missing_terms&quot;: [
       &quot;cannot&quot;,
       &quot;hidden&quot;,
@@ -497,70 +481,47 @@ Context:
     &quot;activated_node_count&quot;: 20,
     &quot;claim_cards&quot;: [
       {
-        &quot;claim_id&quot;: &quot;cand-6230b0f9&quot;,
         &quot;claim_text&quot;: &quot;The benchmark must not hide contradiction clusters when presenting compiled answers&quot;,
-        &quot;claim_type&quot;: &quot;negative_constraint&quot;,
-        &quot;evidence_id&quot;: &quot;d374bbd0-d404-52d6-acbe-3b1f25429a5d&quot;,
-        &quot;frame_id&quot;: &quot;fr-3bca7ed5&quot;,
-        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
-        &quot;graph_score&quot;: 0.86,
-        &quot;source_id&quot;: &quot;doc-b0d70b9f39a5&quot;,
-        &quot;support_hash&quot;: &quot;6ce286084828168889211663cdcadcfdbf848da0ef1e44cefc2fcc591599b3a6&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;evidence_id&quot;: &quot;d374bbd0-d404-52d6-acbe-3b1f25429a5d&quot;
       },
       {
-        &quot;claim_id&quot;: &quot;cand-c50eea30&quot;,
         &quot;claim_text&quot;: &quot;The portfolio should show when compiled context helps and when evidence is insufficient&quot;,
-        &quot;claim_type&quot;: &quot;fact&quot;,
-        &quot;evidence_id&quot;: &quot;881343b8-30bb-52cd-9902-f7680691b0ea&quot;,
-        &quot;frame_id&quot;: &quot;fr-12038883&quot;,
-        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
-        &quot;graph_score&quot;: 0.572143,
-        &quot;source_id&quot;: &quot;doc-d0bfc79efc32&quot;,
-        &quot;support_hash&quot;: &quot;4c8e31c9a876ed77f9bcab91407dc0982c226ec8a2e51d2cdae517f4386d7761&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;evidence_id&quot;: &quot;881343b8-30bb-52cd-9902-f7680691b0ea&quot;
       },
       {
-        &quot;claim_id&quot;: &quot;cand-29252016&quot;,
         &quot;claim_text&quot;: &quot;Compiled task projections must include mandatory citations when accepted evidence supports the answer&quot;,
-        &quot;claim_type&quot;: &quot;requirement&quot;,
-        &quot;evidence_id&quot;: &quot;2cc03596-8b4f-53b7-a8c7-5c300dad9ea1&quot;,
-        &quot;frame_id&quot;: &quot;fr-567b32e5&quot;,
-        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
-        &quot;graph_score&quot;: 0.572143,
-        &quot;source_id&quot;: &quot;doc-85e3efc9fdb0&quot;,
-        &quot;support_hash&quot;: &quot;27189d94380f14f1c700abcd1ffd591604d55e4834794e5925bae89615efca36&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;evidence_id&quot;: &quot;2cc03596-8b4f-53b7-a8c7-5c300dad9ea1&quot;
       }
     ],
     &quot;conflict_cards&quot;: [],
-    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;instruction&quot;: &quot;Answer from claim_cards first. Use path_cards only as connectors. Do not infer beyond this packet.&quot;,
     &quot;objective&quot;: &quot;What cannot be hidden when presenting compiled answers?&quot;,
     &quot;path_cards&quot;: [
       {
-        &quot;evidence_id&quot;: &quot;d374bbd0-d404-52d6-acbe-3b1f25429a5d&quot;,
-        &quot;path_id&quot;: &quot;path-214d19cd&quot;,
+        &quot;evidence_id&quot;: &quot;2cc03596-8b4f-53b7-a8c7-5c300dad9ea1&quot;,
         &quot;relation&quot;: &quot;depends_on&quot;,
-        &quot;score&quot;: 0.926857,
-        &quot;source_label&quot;: &quot;The benchmark must not hide contradiction clusters when presenting compiled answers&quot;,
-        &quot;support_hash&quot;: &quot;8137f8758a355169dc2871e4a3fe4c78cb1baf49286671142fb841b90bf1936e&quot;,
-        &quot;target_label&quot;: &quot;hide contradiction clusters when presenting compiled answers&quot;,
-        &quot;target_type&quot;: &quot;entity&quot;
+        &quot;source_label&quot;: &quot;The benchmark must not hide contradiction clusters when presenting compiled&quot;,
+        &quot;support_hash&quot;: &quot;acd095fd5f9f96336776aa0ee9843e8f8b4c67d8d56733a9155ee378513c1531&quot;,
+        &quot;target_label&quot;: &quot;Compiled task projections must include mandatory citations when accepted evidence&quot;
       },
       {
         &quot;evidence_id&quot;: &quot;d374bbd0-d404-52d6-acbe-3b1f25429a5d&quot;,
-        &quot;path_id&quot;: &quot;path-8e38080d&quot;,
-        &quot;relation&quot;: &quot;supports&quot;,
-        &quot;score&quot;: 0.833857,
-        &quot;source_label&quot;: &quot;The benchmark must not hide contradiction clusters when presenting compiled answers&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;source_label&quot;: &quot;The benchmark must not hide contradiction clusters when presenting compiled&quot;,
         &quot;support_hash&quot;: &quot;8137f8758a355169dc2871e4a3fe4c78cb1baf49286671142fb841b90bf1936e&quot;,
-        &quot;target_label&quot;: &quot;doc-b0d70b9f39a5-chunk-002&quot;,
-        &quot;target_type&quot;: &quot;evidence&quot;
+        &quot;target_label&quot;: &quot;hide contradiction clusters when presenting compiled answers&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;d374bbd0-d404-52d6-acbe-3b1f25429a5d&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;source_label&quot;: &quot;The portfolio should show when compiled context helps and when&quot;,
+        &quot;support_hash&quot;: &quot;bbbc5459eddda833047abb7abe8ce547c5358c54dd3f54ac7532d0d911461b77&quot;,
+        &quot;target_label&quot;: &quot;The benchmark must not hide contradiction clusters when presenting compiled&quot;
       }
     ],
-    &quot;selected_edge_count&quot;: 2,
-    &quot;selected_node_count&quot;: 5,
-    &quot;token_estimate&quot;: 75
+    &quot;selected_edge_count&quot;: 3,
+    &quot;selected_node_count&quot;: 4,
+    &quot;token_estimate&quot;: 141
   },
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []

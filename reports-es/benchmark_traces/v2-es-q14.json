@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-06-09T20:40:56Z",
+  "generated_at": "2026-06-10T00:02:11Z",
   "model": "mock",
   "provider": "mock",
   "query": "\u00bfQu\u00e9 debe hacer el sistema cuando la evidencia no puede sostener una respuesta?",
@@ -38,7 +38,7 @@
       "graph_task_packet": {},
       "hard_question_retention": 0.0,
       "input_token_count": 75,
-      "latency_ms": 0.004,
+      "latency_ms": 0.005,
       "mode": "raw",
       "model": "mock",
       "multi_hop_path_success": 0.0,
@@ -338,27 +338,39 @@
     {
       "abstention_correctness": 0.0,
       "abstention_rate": 0.0,
-      "answer": "Las proyecciones compiladas de tarea deben incluir citas obligatorias cuando la evidencia aceptada respalda la respuesta. Los reportes de traza deben hacer auditable la provenance enlazando evidencia recuperada con contexto compilado. El sistema no deber\u00eda inventar citas para afirmaciones no respaldadas. Las proyecciones compiladas de tarea deben incluir citas obligatorias cuando la evidencia aceptada respalda depends_on incluir citas obligatorias cuando la evidencia aceptada respalda la respuesta. Las proyecciones compiladas de tarea deben incluir citas obligatorias cuando la evidencia aceptada respalda depends_on Las citas obligatorias de TaskProjectionBundle deben venir de evidencia validada. Citations: 237d6546-fd86-5df0-a4aa-2090d52ba62d, 75684814-946a-555c-b7a4-99250767b135, 8598c1f9-0158-5c96-aee8-0d45b892d4fb",
-      "answer_quality_per_input_token": 1.041667,
+      "answer": "Las proyecciones compiladas de tarea deben incluir citas obligatorias cuando la evidencia aceptada respalda la respuesta. Los reportes de traza deben hacer auditable la provenance enlazando evidencia recuperada con contexto compilado. El sistema no deber\u00eda inventar citas para afirmaciones no respaldadas. Citations: 237d6546-fd86-5df0-a4aa-2090d52ba62d, 75684814-946a-555c-b7a4-99250767b135, 8598c1f9-0158-5c96-aee8-0d45b892d4fb, f26c8996-832e-5e4f-ad6c-b005e90e137a",
+      "answer_quality_per_input_token": 0.425532,
       "answer_relevance": 0.615385,
       "category": "insufficient_evidence",
-      "certainty_score": 0.725,
+      "certainty_score": 0.85,
       "citation_id_validity": 1.0,
       "citation_validity": 1.0,
       "citations": [
         "237d6546-fd86-5df0-a4aa-2090d52ba62d",
         "75684814-946a-555c-b7a4-99250767b135",
-        "8598c1f9-0158-5c96-aee8-0d45b892d4fb"
+        "8598c1f9-0158-5c96-aee8-0d45b892d4fb",
+        "f26c8996-832e-5e4f-ad6c-b005e90e137a"
       ],
       "claim_cards": [
         {
           "claim_id": "cand-d37b0873",
           "claim_text": "Las proyecciones compiladas de tarea deben incluir citas obligatorias cuando la evidencia aceptada respalda la respuesta",
           "claim_type": "requirement",
+          "coverage_terms": [
+            "cuando",
+            "evidencia",
+            "respuesta"
+          ],
           "evidence_id": "8598c1f9-0158-5c96-aee8-0d45b892d4fb",
           "frame_id": "fr-30a0cc12",
           "graph_origin": "base_compiled",
           "graph_score": 0.86,
+          "quote": "",
+          "secondary_quote": {
+            "evidence_id": "f26c8996-832e-5e4f-ad6c-b005e90e137a",
+            "quote": "Si la evidencia es insuficiente, la respuesta deber\u00eda indicar que la evidencia validada es insuficiente",
+            "source_id": "doc-da3fa9dd67c5"
+          },
           "source_id": "doc-85e3efc9fdb0",
           "support_hash": "097645e4515e2f42c85571f59bbcee74821b594ab31586404f212aabf56d867f",
           "support_status": "supported"
@@ -367,10 +379,20 @@
           "claim_id": "cand-2c0be218",
           "claim_text": "Los reportes de traza deben hacer auditable la provenance enlazando evidencia recuperada con contexto compilado",
           "claim_type": "requirement",
+          "coverage_terms": [
+            "evidencia",
+            "hacer"
+          ],
           "evidence_id": "75684814-946a-555c-b7a4-99250767b135",
           "frame_id": "fr-31e5dd5b",
           "graph_origin": "base_compiled",
           "graph_score": 0.86,
+          "quote": "",
+          "secondary_quote": {
+            "evidence_id": "f26c8996-832e-5e4f-ad6c-b005e90e137a",
+            "quote": "Si la evidencia es insuficiente, la respuesta deber\u00eda indicar que la evidencia validada es insuficiente",
+            "source_id": "doc-da3fa9dd67c5"
+          },
           "source_id": "doc-0758d26862e8",
           "support_hash": "630de731ba701ead2c1601b63d555890892d9ddb2eeefb8ef30a78c29ee66bb7",
           "support_status": "supported"
@@ -379,18 +401,53 @@
           "claim_id": "cand-5a7d036d",
           "claim_text": "El sistema no deber\u00eda inventar citas para afirmaciones no respaldadas",
           "claim_type": "negative_constraint",
+          "coverage_terms": [
+            "sistema"
+          ],
           "evidence_id": "237d6546-fd86-5df0-a4aa-2090d52ba62d",
           "frame_id": "fr-13c4feef",
           "graph_origin": "base_compiled",
           "graph_score": 0.86,
+          "quote": "",
+          "secondary_quote": {
+            "evidence_id": "f26c8996-832e-5e4f-ad6c-b005e90e137a",
+            "quote": "Si la evidencia es insuficiente, la respuesta deber\u00eda indicar que la evidencia validada es insuficiente",
+            "source_id": "doc-da3fa9dd67c5"
+          },
           "source_id": "doc-da3fa9dd67c5",
           "support_hash": "74ce5c69091a57a350e5be987c9fe44bc3f55dd30e27cf426b3edc88c72c044a",
+          "support_status": "supported"
+        },
+        {
+          "claim_id": "cand-15bac2c7",
+          "claim_text": "Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus",
+          "claim_type": "requirement",
+          "evidence_id": "",
+          "frame_id": "fr-10c9f268",
+          "graph_origin": "graph_retrieval",
+          "graph_score": 0.537222,
+          "quote": "",
+          "source_id": "doc-2364a8d77202",
+          "support_hash": "0c2d7962333a3602d4086a86218a13a6909ccc076a3e6bc3255a284c36ef0086",
+          "support_status": "supported"
+        },
+        {
+          "claim_id": "cand-287ec2b7",
+          "claim_text": "El log del proyecto debe actualizarse cuando cambien materialmente la sem\u00e1ntica de reportes o los datos del benchmark",
+          "claim_type": "requirement",
+          "evidence_id": "",
+          "frame_id": "fr-2dfd8677",
+          "graph_origin": "graph_retrieval",
+          "graph_score": 0.537222,
+          "quote": "",
+          "source_id": "doc-912f4b618ff6",
+          "support_hash": "31ac866f153caf97d820a1ac62aa02f6d66366a62a7dad951118b69ad710345c",
           "support_status": "supported"
         }
       ],
       "claim_support_rate": 1.0,
       "complexity_score": 3.0,
-      "context_compression_ratio": 0.78125,
+      "context_compression_ratio": 0.319149,
       "contradiction_cluster_count": 0,
       "contradiction_surface_rate": 0.0,
       "coverage_summary": {
@@ -402,8 +459,8 @@
           "sistema"
         ],
         "graph_conflicts": 0,
-        "graph_selected_claims": 3,
-        "graph_selected_paths": 2,
+        "graph_selected_claims": 5,
+        "graph_selected_paths": 3,
         "missing_terms": [
           "debe",
           "puede",
@@ -423,109 +480,98 @@
         ]
       },
       "difficulty": "hard",
-      "direct_answer_rate": 0.0,
+      "direct_answer_rate": 1.0,
       "eval_count": null,
-      "expected_claim_coverage": 1.0,
-      "expected_claim_support_rate": 0.5,
+      "expected_claim_coverage": 0.5,
+      "expected_claim_support_rate": 1.0,
       "expected_claims": [
         "Si la evidencia es insuficiente, la respuesta debe decir que la evidencia validada es insuficiente.",
         "El sistema no debe inventar citas para afirmaciones no soportadas."
       ],
-      "extra_claim_rate": 0.8,
-      "graph_edge_support_rate": 1.0,
-      "graph_node_recall": 0.5,
+      "extra_claim_rate": 0.666667,
+      "graph_edge_support_rate": 0.666667,
+      "graph_node_recall": 1.0,
       "graph_task_packet": {
         "activated_node_count": 20,
         "claim_cards": [
           {
-            "claim_id": "cand-d37b0873",
             "claim_text": "Las proyecciones compiladas de tarea deben incluir citas obligatorias cuando la evidencia aceptada respalda la respuesta",
-            "claim_type": "requirement",
             "evidence_id": "8598c1f9-0158-5c96-aee8-0d45b892d4fb",
-            "frame_id": "fr-30a0cc12",
-            "graph_origin": "base_compiled",
-            "graph_score": 0.86,
-            "source_id": "doc-85e3efc9fdb0",
-            "support_hash": "097645e4515e2f42c85571f59bbcee74821b594ab31586404f212aabf56d867f",
-            "support_status": "supported"
+            "secondary_evidence_id": "f26c8996-832e-5e4f-ad6c-b005e90e137a",
+            "secondary_quote": "Si la evidencia es insuficiente, la respuesta deber\u00eda indicar que la evidencia validada es insuficiente"
           },
           {
-            "claim_id": "cand-2c0be218",
             "claim_text": "Los reportes de traza deben hacer auditable la provenance enlazando evidencia recuperada con contexto compilado",
-            "claim_type": "requirement",
             "evidence_id": "75684814-946a-555c-b7a4-99250767b135",
-            "frame_id": "fr-31e5dd5b",
-            "graph_origin": "base_compiled",
-            "graph_score": 0.86,
-            "source_id": "doc-0758d26862e8",
-            "support_hash": "630de731ba701ead2c1601b63d555890892d9ddb2eeefb8ef30a78c29ee66bb7",
-            "support_status": "supported"
+            "secondary_evidence_id": "f26c8996-832e-5e4f-ad6c-b005e90e137a",
+            "secondary_quote": "Si la evidencia es insuficiente, la respuesta deber\u00eda indicar que la evidencia validada es insuficiente"
           },
           {
-            "claim_id": "cand-5a7d036d",
             "claim_text": "El sistema no deber\u00eda inventar citas para afirmaciones no respaldadas",
-            "claim_type": "negative_constraint",
             "evidence_id": "237d6546-fd86-5df0-a4aa-2090d52ba62d",
-            "frame_id": "fr-13c4feef",
-            "graph_origin": "base_compiled",
-            "graph_score": 0.86,
-            "source_id": "doc-da3fa9dd67c5",
-            "support_hash": "74ce5c69091a57a350e5be987c9fe44bc3f55dd30e27cf426b3edc88c72c044a",
-            "support_status": "supported"
+            "secondary_evidence_id": "f26c8996-832e-5e4f-ad6c-b005e90e137a",
+            "secondary_quote": "Si la evidencia es insuficiente, la respuesta deber\u00eda indicar que la evidencia validada es insuficiente"
+          },
+          {
+            "claim_text": "Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus"
+          },
+          {
+            "claim_text": "El log del proyecto debe actualizarse cuando cambien materialmente la sem\u00e1ntica de reportes o los datos del benchmark"
           }
         ],
         "conflict_cards": [],
-        "instruction": "Use these paths only; do not infer beyond the graph packet.",
+        "instruction": "Answer from claim_cards first. Use path_cards only as connectors. Do not infer beyond this packet.",
         "objective": "\u00bfQu\u00e9 debe hacer el sistema cuando la evidencia no puede sostener una respuesta?",
         "path_cards": [
           {
             "evidence_id": "8598c1f9-0158-5c96-aee8-0d45b892d4fb",
-            "path_id": "path-21722d12",
             "relation": "depends_on",
-            "score": 0.867333,
-            "source_label": "Las proyecciones compiladas de tarea deben incluir citas obligatorias cuando la evidencia aceptada respalda",
-            "support_hash": "f469988a55284cfac74518d9f10e703056d565d04af45e524247ef26a29ec1c9",
-            "target_label": "incluir citas obligatorias cuando la evidencia aceptada respalda la respuesta",
-            "target_type": "entity"
+            "source_label": "Las proyecciones compiladas de tarea deben incluir citas obligatorias cuando",
+            "support_hash": "686806581e21db46537893f8c5be49fabc47d26705cf6901c2fd45cb8d40022b",
+            "target_label": "Las citas obligatorias de TaskProjectionBundle deben venir de evidencia validada"
           },
           {
             "evidence_id": "8598c1f9-0158-5c96-aee8-0d45b892d4fb",
-            "path_id": "path-0538ec19",
             "relation": "depends_on",
-            "score": 0.811778,
-            "source_label": "Las proyecciones compiladas de tarea deben incluir citas obligatorias cuando la evidencia aceptada respalda",
-            "support_hash": "686806581e21db46537893f8c5be49fabc47d26705cf6901c2fd45cb8d40022b",
-            "target_label": "Las citas obligatorias de TaskProjectionBundle deben venir de evidencia validada",
-            "target_type": "claim"
+            "source_label": "Las proyecciones compiladas de tarea deben incluir citas obligatorias cuando",
+            "support_hash": "cceef2d4ff3a5039308414f0ff96dba555597b1c0981c9e8b20792d1a20a7fe6",
+            "target_label": "Los reportes de traza deben hacer auditable la provenance enlazando"
+          },
+          {
+            "relation": "depends_on",
+            "source_label": "Trace Explorer debe mostrar la evidencia recuperada separada de los",
+            "support_hash": "2962bca1ae9442941e7dc98ef0005ec261aa99af822e64153fa1683017846d28",
+            "target_label": "La UI debe exponer evidencia recuperada y chunks almacenados del"
           }
         ],
-        "selected_edge_count": 2,
-        "selected_node_count": 5,
-        "token_estimate": 96
+        "selected_edge_count": 3,
+        "selected_node_count": 6,
+        "token_estimate": 235
       },
       "hard_question_retention": 0.0,
-      "input_token_count": 96,
-      "latency_ms": 0.01,
+      "input_token_count": 235,
+      "latency_ms": 0.008,
       "mode": "graph-compiled",
       "model": "mock",
       "multi_hop_path_success": 1.0,
-      "noise_filtering_gain": -0.28,
+      "noise_filtering_gain": -2.133333,
       "parse_status": "valid_json",
-      "path_coverage": 0.333333,
-      "prompt": "Use only the compact Graph Task Packet. Follow path_cards when combining facts. Every factual sentence must cite an evidence_id from mandatory_citations. Surface conflict_cards explicitly and do not infer beyond this graph packet.\nReturn strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.\ncitations must be an array of evidence_id strings and may be empty.\n\nQuestion:\n\u00bfQu\u00e9 debe hacer el sistema cuando la evidencia no puede sostener una respuesta?\n\nContext:\n{\n  \"graph_task_packet\": {\n    \"activated_node_count\": 20,\n    \"claim_cards\": [\n      {\n        \"claim_id\": \"cand-d37b0873\",\n        \"claim_text\": \"Las proyecciones compiladas de tarea deben incluir citas obligatorias cuando la evidencia aceptada respalda la respuesta\",\n        \"claim_type\": \"requirement\",\n        \"evidence_id\": \"8598c1f9-0158-5c96-aee8-0d45b892d4fb\",\n        \"frame_id\": \"fr-30a0cc12\",\n        \"graph_origin\": \"base_compiled\",\n        \"graph_score\": 0.86,\n        \"source_id\": \"doc-85e3efc9fdb0\",\n        \"support_hash\": \"097645e4515e2f42c85571f59bbcee74821b594ab31586404f212aabf56d867f\",\n        \"support_status\": \"supported\"\n      },\n      {\n        \"claim_id\": \"cand-2c0be218\",\n        \"claim_text\": \"Los reportes de traza deben hacer auditable la provenance enlazando evidencia recuperada con contexto compilado\",\n        \"claim_type\": \"requirement\",\n        \"evidence_id\": \"75684814-946a-555c-b7a4-99250767b135\",\n        \"frame_id\": \"fr-31e5dd5b\",\n        \"graph_origin\": \"base_compiled\",\n        \"graph_score\": 0.86,\n        \"source_id\": \"doc-0758d26862e8\",\n        \"support_hash\": \"630de731ba701ead2c1601b63d555890892d9ddb2eeefb8ef30a78c29ee66bb7\",\n        \"support_status\": \"supported\"\n      },\n      {\n        \"claim_id\": \"cand-5a7d036d\",\n        \"claim_text\": \"El sistema no deber\\u00eda inventar citas para afirmaciones no respaldadas\",\n        \"claim_type\": \"negative_constraint\",\n        \"evidence_id\": \"237d6546-fd86-5df0-a4aa-2090d52ba62d\",\n        \"frame_id\": \"fr-13c4feef\",\n        \"graph_origin\": \"base_compiled\",\n        \"graph_score\": 0.86,\n        \"source_id\": \"doc-da3fa9dd67c5\",\n        \"support_hash\": \"74ce5c69091a57a350e5be987c9fe44bc3f55dd30e27cf426b3edc88c72c044a\",\n        \"support_status\": \"supported\"\n      }\n    ],\n    \"conflict_cards\": [],\n    \"instruction\": \"Use these paths only; do not infer beyond the graph packet.\",\n    \"objective\": \"\\u00bfQu\\u00e9 debe hacer el sistema cuando la evidencia no puede sostener una respuesta?\",\n    \"path_cards\": [\n      {\n        \"evidence_id\": \"8598c1f9-0158-5c96-aee8-0d45b892d4fb\",\n        \"path_id\": \"path-21722d12\",\n        \"relation\": \"depends_on\",\n        \"score\": 0.867333,\n        \"source_label\": \"Las proyecciones compiladas de tarea deben incluir citas obligatorias cuando la evidencia aceptada respalda\",\n        \"support_hash\": \"f469988a55284cfac74518d9f10e703056d565d04af45e524247ef26a29ec1c9\",\n        \"target_label\": \"incluir citas obligatorias cuando la evidencia aceptada respalda la respuesta\",\n        \"target_type\": \"entity\"\n      },\n      {\n        \"evidence_id\": \"8598c1f9-0158-5c96-aee8-0d45b892d4fb\",\n        \"path_id\": \"path-0538ec19\",\n        \"relation\": \"depends_on\",\n        \"score\": 0.811778,\n        \"source_label\": \"Las proyecciones compiladas de tarea deben incluir citas obligatorias cuando la evidencia aceptada respalda\",\n        \"support_hash\": \"686806581e21db46537893f8c5be49fabc47d26705cf6901c2fd45cb8d40022b\",\n        \"target_label\": \"Las citas obligatorias de TaskProjectionBundle deben venir de evidencia validada\",\n        \"target_type\": \"claim\"\n      }\n    ],\n    \"selected_edge_count\": 2,\n    \"selected_node_count\": 5,\n    \"token_estimate\": 96\n  },\n  \"mandatory_citations\": [\n    \"237d6546-fd86-5df0-a4aa-2090d52ba62d\",\n    \"75684814-946a-555c-b7a4-99250767b135\",\n    \"8598c1f9-0158-5c96-aee8-0d45b892d4fb\"\n  ],\n  \"objective\": \"\\u00bfQu\\u00e9 debe hacer el sistema cuando la evidencia no puede sostener una respuesta?\",\n  \"output_contract\": {\n    \"citation_format\": \"evidence_id\",\n    \"format\": \"verdict_with_evidence\",\n    \"max_tokens\": 700,\n    \"required_fields\": [\n      \"answer\",\n      \"citations\",\n      \"unsupported_claims\"\n    ]\n  },\n  \"uncertainty_notes\": []\n}\n",
+      "path_coverage": 0.444444,
+      "prompt": "Use only the compact Graph Task Packet. Answer primarily from claim_cards. Use path_cards only to connect claim_cards, resolve multi-hop questions, or surface conflicts. Every factual sentence must cite an evidence_id from mandatory_citations. Do not cite path_cards without a matching claim_card or evidence_id, and do not infer beyond this graph packet.\nReturn strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.\ncitations must be an array of evidence_id strings and may be empty.\n\nQuestion:\n\u00bfQu\u00e9 debe hacer el sistema cuando la evidencia no puede sostener una respuesta?\n\nContext:\n{\n  \"graph_task_packet\": {\n    \"activated_node_count\": 20,\n    \"claim_cards\": [\n      {\n        \"claim_text\": \"Las proyecciones compiladas de tarea deben incluir citas obligatorias cuando la evidencia aceptada respalda la respuesta\",\n        \"evidence_id\": \"8598c1f9-0158-5c96-aee8-0d45b892d4fb\",\n        \"secondary_evidence_id\": \"f26c8996-832e-5e4f-ad6c-b005e90e137a\",\n        \"secondary_quote\": \"Si la evidencia es insuficiente, la respuesta deber\\u00eda indicar que la evidencia validada es insuficiente\"\n      },\n      {\n        \"claim_text\": \"Los reportes de traza deben hacer auditable la provenance enlazando evidencia recuperada con contexto compilado\",\n        \"evidence_id\": \"75684814-946a-555c-b7a4-99250767b135\",\n        \"secondary_evidence_id\": \"f26c8996-832e-5e4f-ad6c-b005e90e137a\",\n        \"secondary_quote\": \"Si la evidencia es insuficiente, la respuesta deber\\u00eda indicar que la evidencia validada es insuficiente\"\n      },\n      {\n        \"claim_text\": \"El sistema no deber\\u00eda inventar citas para afirmaciones no respaldadas\",\n        \"evidence_id\": \"237d6546-fd86-5df0-a4aa-2090d52ba62d\",\n        \"secondary_evidence_id\": \"f26c8996-832e-5e4f-ad6c-b005e90e137a\",\n        \"secondary_quote\": \"Si la evidencia es insuficiente, la respuesta deber\\u00eda indicar que la evidencia validada es insuficiente\"\n      },\n      {\n        \"claim_text\": \"Trace Explorer debe mostrar la evidencia recuperada separada de los chunks almacenados del corpus\"\n      },\n      {\n        \"claim_text\": \"El log del proyecto debe actualizarse cuando cambien materialmente la sem\\u00e1ntica de reportes o los datos del benchmark\"\n      }\n    ],\n    \"conflict_cards\": [],\n    \"instruction\": \"Answer from claim_cards first. Use path_cards only as connectors. Do not infer beyond this packet.\",\n    \"objective\": \"\\u00bfQu\\u00e9 debe hacer el sistema cuando la evidencia no puede sostener una respuesta?\",\n    \"path_cards\": [\n      {\n        \"evidence_id\": \"8598c1f9-0158-5c96-aee8-0d45b892d4fb\",\n        \"relation\": \"depends_on\",\n        \"source_label\": \"Las proyecciones compiladas de tarea deben incluir citas obligatorias cuando\",\n        \"support_hash\": \"686806581e21db46537893f8c5be49fabc47d26705cf6901c2fd45cb8d40022b\",\n        \"target_label\": \"Las citas obligatorias de TaskProjectionBundle deben venir de evidencia validada\"\n      },\n      {\n        \"evidence_id\": \"8598c1f9-0158-5c96-aee8-0d45b892d4fb\",\n        \"relation\": \"depends_on\",\n        \"source_label\": \"Las proyecciones compiladas de tarea deben incluir citas obligatorias cuando\",\n        \"support_hash\": \"cceef2d4ff3a5039308414f0ff96dba555597b1c0981c9e8b20792d1a20a7fe6\",\n        \"target_label\": \"Los reportes de traza deben hacer auditable la provenance enlazando\"\n      },\n      {\n        \"relation\": \"depends_on\",\n        \"source_label\": \"Trace Explorer debe mostrar la evidencia recuperada separada de los\",\n        \"support_hash\": \"2962bca1ae9442941e7dc98ef0005ec261aa99af822e64153fa1683017846d28\",\n        \"target_label\": \"La UI debe exponer evidencia recuperada y chunks almacenados del\"\n      }\n    ],\n    \"selected_edge_count\": 3,\n    \"selected_node_count\": 6,\n    \"token_estimate\": 235\n  },\n  \"mandatory_citations\": [\n    \"237d6546-fd86-5df0-a4aa-2090d52ba62d\",\n    \"75684814-946a-555c-b7a4-99250767b135\",\n    \"8598c1f9-0158-5c96-aee8-0d45b892d4fb\",\n    \"f26c8996-832e-5e4f-ad6c-b005e90e137a\"\n  ],\n  \"objective\": \"\\u00bfQu\\u00e9 debe hacer el sistema cuando la evidencia no puede sostener una respuesta?\",\n  \"output_contract\": {\n    \"citation_format\": \"evidence_id\",\n    \"format\": \"verdict_with_evidence\",\n    \"max_tokens\": 700,\n    \"required_fields\": [\n      \"answer\",\n      \"citations\",\n      \"unsupported_claims\"\n    ]\n  },\n  \"uncertainty_notes\": []\n}\n",
       "prompt_eval_count": null,
-      "prompt_workload_score": 0.98,
+      "prompt_workload_score": 2.37,
       "provider": "mock",
-      "quality_per_1k_input_tokens": 7.65625,
-      "quality_score": 0.735,
+      "quality_per_1k_input_tokens": 4.113477,
+      "quality_score": 0.966667,
       "query": "\u00bfQu\u00e9 debe hacer el sistema cuando la evidencia no puede sostener una respuesta?",
       "question_id": "v2-es-q14",
       "raw_provider_response": {
-        "answer": "Las proyecciones compiladas de tarea deben incluir citas obligatorias cuando la evidencia aceptada respalda la respuesta. Los reportes de traza deben hacer auditable la provenance enlazando evidencia recuperada con contexto compilado. El sistema no deber\u00eda inventar citas para afirmaciones no respaldadas. Las proyecciones compiladas de tarea deben incluir citas obligatorias cuando la evidencia aceptada respalda depends_on incluir citas obligatorias cuando la evidencia aceptada respalda la respuesta. Las proyecciones compiladas de tarea deben incluir citas obligatorias cuando la evidencia aceptada respalda depends_on Las citas obligatorias de TaskProjectionBundle deben venir de evidencia validada. Citations: 237d6546-fd86-5df0-a4aa-2090d52ba62d, 75684814-946a-555c-b7a4-99250767b135, 8598c1f9-0158-5c96-aee8-0d45b892d4fb",
+        "answer": "Las proyecciones compiladas de tarea deben incluir citas obligatorias cuando la evidencia aceptada respalda la respuesta. Los reportes de traza deben hacer auditable la provenance enlazando evidencia recuperada con contexto compilado. El sistema no deber\u00eda inventar citas para afirmaciones no respaldadas. Citations: 237d6546-fd86-5df0-a4aa-2090d52ba62d, 75684814-946a-555c-b7a4-99250767b135, 8598c1f9-0158-5c96-aee8-0d45b892d4fb, f26c8996-832e-5e4f-ad6c-b005e90e137a",
         "citations": [
           "237d6546-fd86-5df0-a4aa-2090d52ba62d",
           "75684814-946a-555c-b7a4-99250767b135",
-          "8598c1f9-0158-5c96-aee8-0d45b892d4fb"
+          "8598c1f9-0158-5c96-aee8-0d45b892d4fb",
+          "f26c8996-832e-5e4f-ad6c-b005e90e137a"
         ],
         "mode": "graph-compiled",
         "provider": "mock",
@@ -536,8 +582,8 @@
         "11_abstencion_evidencia_insuficiente.md"
       ],
       "semantic_support_similarity": 0.0,
-      "small_model_efficiency_score": 0.664562,
-      "supported_claims_per_100_input_tokens": 5.208333,
+      "small_model_efficiency_score": 0.715957,
+      "supported_claims_per_100_input_tokens": 1.276596,
       "thinking": "",
       "thinking_enabled": false,
       "thinking_enabled_rate": 0.0,

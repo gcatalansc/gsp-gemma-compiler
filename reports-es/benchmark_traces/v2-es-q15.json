@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-06-09T20:40:56Z",
+  "generated_at": "2026-06-10T00:02:11Z",
   "model": "mock",
   "provider": "mock",
   "query": "\u00bfQu\u00e9 caracter\u00edsticas de plataforma no pueden implementarse en el MVP?",
@@ -38,7 +38,7 @@
       "graph_task_packet": {},
       "hard_question_retention": 0.0,
       "input_token_count": 60,
-      "latency_ms": 0.007,
+      "latency_ms": 0.005,
       "mode": "raw",
       "model": "mock",
       "multi_hop_path_success": 0.0,
@@ -117,7 +117,7 @@
       "graph_task_packet": {},
       "hard_question_retention": 0.0,
       "input_token_count": 60,
-      "latency_ms": 0.007,
+      "latency_ms": 0.004,
       "mode": "rag",
       "model": "mock",
       "multi_hop_path_success": 0.0,
@@ -232,7 +232,7 @@
       "graph_task_packet": {},
       "hard_question_retention": 0.0,
       "input_token_count": 18,
-      "latency_ms": 0.007,
+      "latency_ms": 0.004,
       "mode": "compiled",
       "model": "mock",
       "multi_hop_path_success": 0.0,
@@ -277,8 +277,8 @@
     {
       "abstention_correctness": 1.0,
       "abstention_rate": 0.0,
-      "answer": "El repositorio no debe implementar autenticaci\u00f3n en el MVP. El repositorio no debe implementar ejecuci\u00f3n de trading MT5 en el MVP. El repositorio no debe implementar memoria larga en el MVP. El repositorio no debe implementar ejecuci\u00f3n de trading MT5 en el MVP depends_on El repositorio no debe implementar runtime distribuido en el MVP. El repositorio no debe implementar ejecuci\u00f3n de trading MT5 en el MVP depends_on El repositorio no debe implementar memoria larga en el MVP. Citations: 3a4258c1-cfd8-5020-8125-3ca0d268f9ff, faf38c65-7d7e-5557-865b-50a047a49097, fd729d01-6f36-5177-bb2e-f6cdf410f09d",
-      "answer_quality_per_input_token": 1.098901,
+      "answer": "El repositorio no debe implementar autenticaci\u00f3n en el MVP. El repositorio no debe implementar ejecuci\u00f3n de trading MT5 en el MVP. El repositorio no debe implementar memoria larga en el MVP. Citations: 3a4258c1-cfd8-5020-8125-3ca0d268f9ff, faf38c65-7d7e-5557-865b-50a047a49097, fd729d01-6f36-5177-bb2e-f6cdf410f09d",
+      "answer_quality_per_input_token": 0.729927,
       "answer_relevance": 0.5,
       "category": "negative_constraint",
       "certainty_score": 1.0,
@@ -294,10 +294,14 @@
           "claim_id": "cand-76d116de",
           "claim_text": "El repositorio no debe implementar autenticaci\u00f3n en el MVP",
           "claim_type": "negative_constraint",
+          "coverage_terms": [
+            "mvp"
+          ],
           "evidence_id": "3a4258c1-cfd8-5020-8125-3ca0d268f9ff",
           "frame_id": "fr-67cb0b53",
           "graph_origin": "base_compiled",
           "graph_score": 0.86,
+          "quote": "",
           "source_id": "doc-81db4fdbc30f",
           "support_hash": "739cc4f49a1eab16e6686039a57a6f051056e1d0729045c1731c4e06830c6eb3",
           "support_status": "supported"
@@ -310,6 +314,7 @@
           "frame_id": "fr-63172083",
           "graph_origin": "graph_retrieval",
           "graph_score": 0.506667,
+          "quote": "",
           "source_id": "doc-81db4fdbc30f",
           "support_hash": "593d5eabfb9ef93e536c94cc967b3b5a15739bf4b2c98d1229b55deadfcc2169",
           "support_status": "supported"
@@ -322,6 +327,7 @@
           "frame_id": "fr-43a039e2",
           "graph_origin": "graph_retrieval",
           "graph_score": 0.481667,
+          "quote": "",
           "source_id": "doc-81db4fdbc30f",
           "support_hash": "f5030a8323ea0d2627f1ab7759c3d0f779ff37ba7ee29817880e16f01f0e80cb",
           "support_status": "supported"
@@ -329,7 +335,7 @@
       ],
       "claim_support_rate": 1.0,
       "complexity_score": 1.0,
-      "context_compression_ratio": 0.659341,
+      "context_compression_ratio": 0.437956,
       "contradiction_cluster_count": 0,
       "contradiction_surface_rate": 0.0,
       "coverage_summary": {
@@ -338,7 +344,7 @@
         ],
         "graph_conflicts": 0,
         "graph_selected_claims": 3,
-        "graph_selected_paths": 2,
+        "graph_selected_paths": 3,
         "missing_terms": [
           "caracter\u00edsticas",
           "implementarse",
@@ -356,7 +362,7 @@
         ]
       },
       "difficulty": "easy",
-      "direct_answer_rate": 0.0,
+      "direct_answer_rate": 1.0,
       "eval_count": null,
       "expected_claim_coverage": 1.0,
       "expected_claim_support_rate": 1.0,
@@ -371,90 +377,67 @@
         "activated_node_count": 13,
         "claim_cards": [
           {
-            "claim_id": "cand-76d116de",
             "claim_text": "El repositorio no debe implementar autenticaci\u00f3n en el MVP",
-            "claim_type": "negative_constraint",
-            "evidence_id": "3a4258c1-cfd8-5020-8125-3ca0d268f9ff",
-            "frame_id": "fr-67cb0b53",
-            "graph_origin": "base_compiled",
-            "graph_score": 0.86,
-            "source_id": "doc-81db4fdbc30f",
-            "support_hash": "739cc4f49a1eab16e6686039a57a6f051056e1d0729045c1731c4e06830c6eb3",
-            "support_status": "supported"
+            "evidence_id": "3a4258c1-cfd8-5020-8125-3ca0d268f9ff"
           },
           {
-            "claim_id": "cand-a2c51fca",
             "claim_text": "El repositorio no debe implementar ejecuci\u00f3n de trading MT5 en el MVP",
-            "claim_type": "negative_constraint",
-            "evidence_id": "fd729d01-6f36-5177-bb2e-f6cdf410f09d",
-            "frame_id": "fr-63172083",
-            "graph_origin": "graph_retrieval",
-            "graph_score": 0.506667,
-            "source_id": "doc-81db4fdbc30f",
-            "support_hash": "593d5eabfb9ef93e536c94cc967b3b5a15739bf4b2c98d1229b55deadfcc2169",
-            "support_status": "supported"
+            "evidence_id": "fd729d01-6f36-5177-bb2e-f6cdf410f09d"
           },
           {
-            "claim_id": "cand-c411b731",
             "claim_text": "El repositorio no debe implementar memoria larga en el MVP",
-            "claim_type": "negative_constraint",
-            "evidence_id": "faf38c65-7d7e-5557-865b-50a047a49097",
-            "frame_id": "fr-43a039e2",
-            "graph_origin": "graph_retrieval",
-            "graph_score": 0.481667,
-            "source_id": "doc-81db4fdbc30f",
-            "support_hash": "f5030a8323ea0d2627f1ab7759c3d0f779ff37ba7ee29817880e16f01f0e80cb",
-            "support_status": "supported"
+            "evidence_id": "faf38c65-7d7e-5557-865b-50a047a49097"
           }
         ],
         "conflict_cards": [],
-        "instruction": "Use these paths only; do not infer beyond the graph packet.",
+        "instruction": "Answer from claim_cards first. Use path_cards only as connectors. Do not infer beyond this packet.",
         "objective": "\u00bfQu\u00e9 caracter\u00edsticas de plataforma no pueden implementarse en el MVP?",
         "path_cards": [
           {
             "evidence_id": "fd729d01-6f36-5177-bb2e-f6cdf410f09d",
-            "path_id": "path-9a3f3bc7",
             "relation": "depends_on",
-            "score": 0.852667,
-            "source_label": "El repositorio no debe implementar ejecuci\u00f3n de trading MT5 en el MVP",
+            "source_label": "El repositorio no debe implementar ejecuci\u00f3n de trading MT5 en",
             "support_hash": "578a7dd0d4e006f623eb139c2fa03929289bb6c0658d0f065e04074070d9ebd2",
-            "target_label": "El repositorio no debe implementar runtime distribuido en el MVP",
-            "target_type": "claim"
+            "target_label": "El repositorio no debe implementar runtime distribuido en el MVP"
           },
           {
             "evidence_id": "fd729d01-6f36-5177-bb2e-f6cdf410f09d",
-            "path_id": "path-5f62652b",
             "relation": "depends_on",
-            "score": 0.852667,
-            "source_label": "El repositorio no debe implementar ejecuci\u00f3n de trading MT5 en el MVP",
+            "source_label": "El repositorio no debe implementar ejecuci\u00f3n de trading MT5 en",
             "support_hash": "3ebbf5c7a9d6ba12ee982341acc7435d3ea86facde4c84ddc75512fc62d4a006",
-            "target_label": "El repositorio no debe implementar memoria larga en el MVP",
-            "target_type": "claim"
+            "target_label": "El repositorio no debe implementar memoria larga en el MVP"
+          },
+          {
+            "evidence_id": "fd729d01-6f36-5177-bb2e-f6cdf410f09d",
+            "relation": "depends_on",
+            "source_label": "El repositorio no debe implementar memoria larga en el MVP",
+            "support_hash": "3ebbf5c7a9d6ba12ee982341acc7435d3ea86facde4c84ddc75512fc62d4a006",
+            "target_label": "El repositorio no debe implementar ejecuci\u00f3n de trading MT5 en"
           }
         ],
         "selected_edge_count": 2,
         "selected_node_count": 4,
-        "token_estimate": 91
+        "token_estimate": 137
       },
       "hard_question_retention": 0.0,
-      "input_token_count": 91,
-      "latency_ms": 0.017,
+      "input_token_count": 137,
+      "latency_ms": 0.007,
       "mode": "graph-compiled",
       "model": "mock",
       "multi_hop_path_success": 0.0,
-      "noise_filtering_gain": -0.516667,
+      "noise_filtering_gain": -1.283333,
       "parse_status": "valid_json",
       "path_coverage": 0.166667,
-      "prompt": "Use only the compact Graph Task Packet. Follow path_cards when combining facts. Every factual sentence must cite an evidence_id from mandatory_citations. Surface conflict_cards explicitly and do not infer beyond this graph packet.\nReturn strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.\ncitations must be an array of evidence_id strings and may be empty.\n\nQuestion:\n\u00bfQu\u00e9 caracter\u00edsticas de plataforma no pueden implementarse en el MVP?\n\nContext:\n{\n  \"graph_task_packet\": {\n    \"activated_node_count\": 13,\n    \"claim_cards\": [\n      {\n        \"claim_id\": \"cand-76d116de\",\n        \"claim_text\": \"El repositorio no debe implementar autenticaci\\u00f3n en el MVP\",\n        \"claim_type\": \"negative_constraint\",\n        \"evidence_id\": \"3a4258c1-cfd8-5020-8125-3ca0d268f9ff\",\n        \"frame_id\": \"fr-67cb0b53\",\n        \"graph_origin\": \"base_compiled\",\n        \"graph_score\": 0.86,\n        \"source_id\": \"doc-81db4fdbc30f\",\n        \"support_hash\": \"739cc4f49a1eab16e6686039a57a6f051056e1d0729045c1731c4e06830c6eb3\",\n        \"support_status\": \"supported\"\n      },\n      {\n        \"claim_id\": \"cand-a2c51fca\",\n        \"claim_text\": \"El repositorio no debe implementar ejecuci\\u00f3n de trading MT5 en el MVP\",\n        \"claim_type\": \"negative_constraint\",\n        \"evidence_id\": \"fd729d01-6f36-5177-bb2e-f6cdf410f09d\",\n        \"frame_id\": \"fr-63172083\",\n        \"graph_origin\": \"graph_retrieval\",\n        \"graph_score\": 0.506667,\n        \"source_id\": \"doc-81db4fdbc30f\",\n        \"support_hash\": \"593d5eabfb9ef93e536c94cc967b3b5a15739bf4b2c98d1229b55deadfcc2169\",\n        \"support_status\": \"supported\"\n      },\n      {\n        \"claim_id\": \"cand-c411b731\",\n        \"claim_text\": \"El repositorio no debe implementar memoria larga en el MVP\",\n        \"claim_type\": \"negative_constraint\",\n        \"evidence_id\": \"faf38c65-7d7e-5557-865b-50a047a49097\",\n        \"frame_id\": \"fr-43a039e2\",\n        \"graph_origin\": \"graph_retrieval\",\n        \"graph_score\": 0.481667,\n        \"source_id\": \"doc-81db4fdbc30f\",\n        \"support_hash\": \"f5030a8323ea0d2627f1ab7759c3d0f779ff37ba7ee29817880e16f01f0e80cb\",\n        \"support_status\": \"supported\"\n      }\n    ],\n    \"conflict_cards\": [],\n    \"instruction\": \"Use these paths only; do not infer beyond the graph packet.\",\n    \"objective\": \"\\u00bfQu\\u00e9 caracter\\u00edsticas de plataforma no pueden implementarse en el MVP?\",\n    \"path_cards\": [\n      {\n        \"evidence_id\": \"fd729d01-6f36-5177-bb2e-f6cdf410f09d\",\n        \"path_id\": \"path-9a3f3bc7\",\n        \"relation\": \"depends_on\",\n        \"score\": 0.852667,\n        \"source_label\": \"El repositorio no debe implementar ejecuci\\u00f3n de trading MT5 en el MVP\",\n        \"support_hash\": \"578a7dd0d4e006f623eb139c2fa03929289bb6c0658d0f065e04074070d9ebd2\",\n        \"target_label\": \"El repositorio no debe implementar runtime distribuido en el MVP\",\n        \"target_type\": \"claim\"\n      },\n      {\n        \"evidence_id\": \"fd729d01-6f36-5177-bb2e-f6cdf410f09d\",\n        \"path_id\": \"path-5f62652b\",\n        \"relation\": \"depends_on\",\n        \"score\": 0.852667,\n        \"source_label\": \"El repositorio no debe implementar ejecuci\\u00f3n de trading MT5 en el MVP\",\n        \"support_hash\": \"3ebbf5c7a9d6ba12ee982341acc7435d3ea86facde4c84ddc75512fc62d4a006\",\n        \"target_label\": \"El repositorio no debe implementar memoria larga en el MVP\",\n        \"target_type\": \"claim\"\n      }\n    ],\n    \"selected_edge_count\": 2,\n    \"selected_node_count\": 4,\n    \"token_estimate\": 91\n  },\n  \"mandatory_citations\": [\n    \"3a4258c1-cfd8-5020-8125-3ca0d268f9ff\",\n    \"faf38c65-7d7e-5557-865b-50a047a49097\",\n    \"fd729d01-6f36-5177-bb2e-f6cdf410f09d\"\n  ],\n  \"objective\": \"\\u00bfQu\\u00e9 caracter\\u00edsticas de plataforma no pueden implementarse en el MVP?\",\n  \"output_contract\": {\n    \"citation_format\": \"evidence_id\",\n    \"format\": \"verdict_with_evidence\",\n    \"max_tokens\": 700,\n    \"required_fields\": [\n      \"answer\",\n      \"citations\",\n      \"unsupported_claims\"\n    ]\n  },\n  \"uncertainty_notes\": []\n}\n",
+      "prompt": "Use only the compact Graph Task Packet. Answer primarily from claim_cards. Use path_cards only to connect claim_cards, resolve multi-hop questions, or surface conflicts. Every factual sentence must cite an evidence_id from mandatory_citations. Do not cite path_cards without a matching claim_card or evidence_id, and do not infer beyond this graph packet.\nReturn strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.\ncitations must be an array of evidence_id strings and may be empty.\n\nQuestion:\n\u00bfQu\u00e9 caracter\u00edsticas de plataforma no pueden implementarse en el MVP?\n\nContext:\n{\n  \"graph_task_packet\": {\n    \"activated_node_count\": 13,\n    \"claim_cards\": [\n      {\n        \"claim_text\": \"El repositorio no debe implementar autenticaci\\u00f3n en el MVP\",\n        \"evidence_id\": \"3a4258c1-cfd8-5020-8125-3ca0d268f9ff\"\n      },\n      {\n        \"claim_text\": \"El repositorio no debe implementar ejecuci\\u00f3n de trading MT5 en el MVP\",\n        \"evidence_id\": \"fd729d01-6f36-5177-bb2e-f6cdf410f09d\"\n      },\n      {\n        \"claim_text\": \"El repositorio no debe implementar memoria larga en el MVP\",\n        \"evidence_id\": \"faf38c65-7d7e-5557-865b-50a047a49097\"\n      }\n    ],\n    \"conflict_cards\": [],\n    \"instruction\": \"Answer from claim_cards first. Use path_cards only as connectors. Do not infer beyond this packet.\",\n    \"objective\": \"\\u00bfQu\\u00e9 caracter\\u00edsticas de plataforma no pueden implementarse en el MVP?\",\n    \"path_cards\": [\n      {\n        \"evidence_id\": \"fd729d01-6f36-5177-bb2e-f6cdf410f09d\",\n        \"relation\": \"depends_on\",\n        \"source_label\": \"El repositorio no debe implementar ejecuci\\u00f3n de trading MT5 en\",\n        \"support_hash\": \"578a7dd0d4e006f623eb139c2fa03929289bb6c0658d0f065e04074070d9ebd2\",\n        \"target_label\": \"El repositorio no debe implementar runtime distribuido en el MVP\"\n      },\n      {\n        \"evidence_id\": \"fd729d01-6f36-5177-bb2e-f6cdf410f09d\",\n        \"relation\": \"depends_on\",\n        \"source_label\": \"El repositorio no debe implementar ejecuci\\u00f3n de trading MT5 en\",\n        \"support_hash\": \"3ebbf5c7a9d6ba12ee982341acc7435d3ea86facde4c84ddc75512fc62d4a006\",\n        \"target_label\": \"El repositorio no debe implementar memoria larga en el MVP\"\n      },\n      {\n        \"evidence_id\": \"fd729d01-6f36-5177-bb2e-f6cdf410f09d\",\n        \"relation\": \"depends_on\",\n        \"source_label\": \"El repositorio no debe implementar memoria larga en el MVP\",\n        \"support_hash\": \"3ebbf5c7a9d6ba12ee982341acc7435d3ea86facde4c84ddc75512fc62d4a006\",\n        \"target_label\": \"El repositorio no debe implementar ejecuci\\u00f3n de trading MT5 en\"\n      }\n    ],\n    \"selected_edge_count\": 2,\n    \"selected_node_count\": 4,\n    \"token_estimate\": 137\n  },\n  \"mandatory_citations\": [\n    \"3a4258c1-cfd8-5020-8125-3ca0d268f9ff\",\n    \"faf38c65-7d7e-5557-865b-50a047a49097\",\n    \"fd729d01-6f36-5177-bb2e-f6cdf410f09d\"\n  ],\n  \"objective\": \"\\u00bfQu\\u00e9 caracter\\u00edsticas de plataforma no pueden implementarse en el MVP?\",\n  \"output_contract\": {\n    \"citation_format\": \"evidence_id\",\n    \"format\": \"verdict_with_evidence\",\n    \"max_tokens\": 700,\n    \"required_fields\": [\n      \"answer\",\n      \"citations\",\n      \"unsupported_claims\"\n    ]\n  },\n  \"uncertainty_notes\": []\n}\n",
       "prompt_eval_count": null,
-      "prompt_workload_score": 0.93,
+      "prompt_workload_score": 1.39,
       "provider": "mock",
-      "quality_per_1k_input_tokens": 9.89011,
-      "quality_score": 0.9,
+      "quality_per_1k_input_tokens": 7.29927,
+      "quality_score": 1.0,
       "query": "\u00bfQu\u00e9 caracter\u00edsticas de plataforma no pueden implementarse en el MVP?",
       "question_id": "v2-es-q15",
       "raw_provider_response": {
-        "answer": "El repositorio no debe implementar autenticaci\u00f3n en el MVP. El repositorio no debe implementar ejecuci\u00f3n de trading MT5 en el MVP. El repositorio no debe implementar memoria larga en el MVP. El repositorio no debe implementar ejecuci\u00f3n de trading MT5 en el MVP depends_on El repositorio no debe implementar runtime distribuido en el MVP. El repositorio no debe implementar ejecuci\u00f3n de trading MT5 en el MVP depends_on El repositorio no debe implementar memoria larga en el MVP. Citations: 3a4258c1-cfd8-5020-8125-3ca0d268f9ff, faf38c65-7d7e-5557-865b-50a047a49097, fd729d01-6f36-5177-bb2e-f6cdf410f09d",
+        "answer": "El repositorio no debe implementar autenticaci\u00f3n en el MVP. El repositorio no debe implementar ejecuci\u00f3n de trading MT5 en el MVP. El repositorio no debe implementar memoria larga en el MVP. Citations: 3a4258c1-cfd8-5020-8125-3ca0d268f9ff, faf38c65-7d7e-5557-865b-50a047a49097, fd729d01-6f36-5177-bb2e-f6cdf410f09d",
         "citations": [
           "3a4258c1-cfd8-5020-8125-3ca0d268f9ff",
           "faf38c65-7d7e-5557-865b-50a047a49097",
@@ -469,8 +452,8 @@
         "12_alcance_no_objetivos.md"
       ],
       "semantic_support_similarity": 0.0,
-      "small_model_efficiency_score": 0.659717,
-      "supported_claims_per_100_input_tokens": 5.494505,
+      "small_model_efficiency_score": 0.737148,
+      "supported_claims_per_100_input_tokens": 2.189781,
       "thinking": "",
       "thinking_enabled": false,
       "thinking_enabled_rate": 0.0,

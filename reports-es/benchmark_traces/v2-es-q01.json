@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-06-09T20:40:56Z",
+  "generated_at": "2026-06-10T00:02:11Z",
   "model": "mock",
   "provider": "mock",
   "query": "\u00bfQu\u00e9 debe pasar antes de considerar v\u00e1lida la ejecuci\u00f3n del benchmark?",
@@ -38,7 +38,7 @@
       "graph_task_packet": {},
       "hard_question_retention": 0.0,
       "input_token_count": 74,
-      "latency_ms": 0.007,
+      "latency_ms": 0.006,
       "mode": "raw",
       "model": "mock",
       "multi_hop_path_success": 0.0,
@@ -118,7 +118,7 @@
       "graph_task_packet": {},
       "hard_question_retention": 0.0,
       "input_token_count": 74,
-      "latency_ms": 0.008,
+      "latency_ms": 0.006,
       "mode": "rag",
       "model": "mock",
       "multi_hop_path_success": 0.0,
@@ -244,7 +244,7 @@
       "graph_task_packet": {},
       "hard_question_retention": 0.0,
       "input_token_count": 28,
-      "latency_ms": 0.008,
+      "latency_ms": 0.006,
       "mode": "compiled",
       "model": "mock",
       "multi_hop_path_success": 0.0,
@@ -290,11 +290,11 @@
     {
       "abstention_correctness": 1.0,
       "abstention_rate": 0.0,
-      "answer": "La repetici\u00f3n de fixtures debe pasar antes de considerar v\u00e1lida la ejecuci\u00f3n del benchmark. La validaci\u00f3n de contratos debe pasar antes de aceptar cualquier reporte de benchmark para publicaci\u00f3n. GitHub Actions debe usar el proveedor mock para la ejecuci\u00f3n del benchmark. La repetici\u00f3n de fixtures debe pasar antes de considerar v\u00e1lida la ejecuci\u00f3n del benchmark depends_on pasar antes de considerar v\u00e1lida la ejecuci\u00f3n del benchmark. La repetici\u00f3n de fixtures debe pasar antes de considerar v\u00e1lida la ejecuci\u00f3n del benchmark depends_on La validaci\u00f3n de contratos debe pasar antes de aceptar cualquier reporte de benchmark para. Citations: 1d0ddab2-70fd-5569-a425-763bb347f9f7, 9b9437d7-609a-599f-9485-70a43c81d241",
-      "answer_quality_per_input_token": 0.606061,
+      "answer": "La repetici\u00f3n de fixtures debe pasar antes de considerar v\u00e1lida la ejecuci\u00f3n del benchmark. La validaci\u00f3n de contratos debe pasar antes de aceptar cualquier reporte de benchmark para publicaci\u00f3n. GitHub Actions debe usar el proveedor mock para la ejecuci\u00f3n del benchmark. Citations: 1d0ddab2-70fd-5569-a425-763bb347f9f7, 9b9437d7-609a-599f-9485-70a43c81d241",
+      "answer_quality_per_input_token": 0.447428,
       "answer_relevance": 0.909091,
       "category": "direct",
-      "certainty_score": 0.86,
+      "certainty_score": 0.883333,
       "citation_id_validity": 1.0,
       "citation_validity": 1.0,
       "citations": [
@@ -306,10 +306,20 @@
           "claim_id": "cand-faf18b38",
           "claim_text": "La repetici\u00f3n de fixtures debe pasar antes de considerar v\u00e1lida la ejecuci\u00f3n del benchmark",
           "claim_type": "requirement",
+          "coverage_terms": [
+            "antes",
+            "benchmark",
+            "considerar",
+            "debe",
+            "ejecuci\u00f3n",
+            "pasar",
+            "v\u00e1lida"
+          ],
           "evidence_id": "9b9437d7-609a-599f-9485-70a43c81d241",
           "frame_id": "fr-2463e215",
           "graph_origin": "base_compiled",
           "graph_score": 0.86,
+          "quote": "",
           "source_id": "doc-f5d24521a813",
           "support_hash": "1e425a8b47c8a09a950a0e9c4d1e536a75e383c447cf9c1af2abf9bb0b993b24",
           "support_status": "supported"
@@ -322,6 +332,7 @@
           "frame_id": "fr-1df769d3",
           "graph_origin": "graph_retrieval",
           "graph_score": 0.650714,
+          "quote": "",
           "source_id": "doc-f5d24521a813",
           "support_hash": "67ef3b07b77b3c28b22e45f6f3151eed5785d6470ef2fc390ded2a1111a0b02a",
           "support_status": "supported"
@@ -334,14 +345,15 @@
           "frame_id": "fr-77fec31e",
           "graph_origin": "graph_retrieval",
           "graph_score": 0.650714,
+          "quote": "",
           "source_id": "doc-3fff3b732481",
           "support_hash": "6ba2f4bb448056ffdbe26176fd3fb2162d569b04b56169203224dcfda36eaf09",
           "support_status": "supported"
         }
       ],
-      "claim_support_rate": 0.6,
+      "claim_support_rate": 0.666667,
       "complexity_score": 1.0,
-      "context_compression_ratio": 0.747475,
+      "context_compression_ratio": 0.496644,
       "contradiction_cluster_count": 0,
       "contradiction_surface_rate": 0.0,
       "coverage_summary": {
@@ -356,7 +368,7 @@
         ],
         "graph_conflicts": 0,
         "graph_selected_claims": 3,
-        "graph_selected_paths": 2,
+        "graph_selected_paths": 3,
         "missing_terms": [
           "qu\u00e9"
         ],
@@ -372,7 +384,7 @@
         ]
       },
       "difficulty": "easy",
-      "direct_answer_rate": 0.0,
+      "direct_answer_rate": 1.0,
       "eval_count": null,
       "expected_claim_coverage": 1.0,
       "expected_claim_support_rate": 1.0,
@@ -380,97 +392,73 @@
         "La repetici\u00f3n de fixtures debe pasar antes de considerar v\u00e1lida la ejecuci\u00f3n del benchmark.",
         "La validaci\u00f3n de contratos debe pasar antes de aceptar reportes de benchmark."
       ],
-      "extra_claim_rate": 0.2,
+      "extra_claim_rate": 0.333333,
       "graph_edge_support_rate": 1.0,
       "graph_node_recall": 1.0,
       "graph_task_packet": {
         "activated_node_count": 20,
         "claim_cards": [
           {
-            "claim_id": "cand-faf18b38",
             "claim_text": "La repetici\u00f3n de fixtures debe pasar antes de considerar v\u00e1lida la ejecuci\u00f3n del benchmark",
-            "claim_type": "requirement",
-            "evidence_id": "9b9437d7-609a-599f-9485-70a43c81d241",
-            "frame_id": "fr-2463e215",
-            "graph_origin": "base_compiled",
-            "graph_score": 0.86,
-            "source_id": "doc-f5d24521a813",
-            "support_hash": "1e425a8b47c8a09a950a0e9c4d1e536a75e383c447cf9c1af2abf9bb0b993b24",
-            "support_status": "supported"
+            "evidence_id": "9b9437d7-609a-599f-9485-70a43c81d241"
           },
           {
-            "claim_id": "cand-6da6d341",
             "claim_text": "La validaci\u00f3n de contratos debe pasar antes de aceptar cualquier reporte de benchmark para publicaci\u00f3n",
-            "claim_type": "requirement",
-            "evidence_id": "1d0ddab2-70fd-5569-a425-763bb347f9f7",
-            "frame_id": "fr-1df769d3",
-            "graph_origin": "graph_retrieval",
-            "graph_score": 0.650714,
-            "source_id": "doc-f5d24521a813",
-            "support_hash": "67ef3b07b77b3c28b22e45f6f3151eed5785d6470ef2fc390ded2a1111a0b02a",
-            "support_status": "supported"
+            "evidence_id": "1d0ddab2-70fd-5569-a425-763bb347f9f7"
           },
           {
-            "claim_id": "cand-1db885d0",
-            "claim_text": "GitHub Actions debe usar el proveedor mock para la ejecuci\u00f3n del benchmark",
-            "claim_type": "requirement",
-            "evidence_id": "",
-            "frame_id": "fr-77fec31e",
-            "graph_origin": "graph_retrieval",
-            "graph_score": 0.650714,
-            "source_id": "doc-3fff3b732481",
-            "support_hash": "6ba2f4bb448056ffdbe26176fd3fb2162d569b04b56169203224dcfda36eaf09",
-            "support_status": "supported"
+            "claim_text": "GitHub Actions debe usar el proveedor mock para la ejecuci\u00f3n del benchmark"
           }
         ],
         "conflict_cards": [],
-        "instruction": "Use these paths only; do not infer beyond the graph packet.",
+        "instruction": "Answer from claim_cards first. Use path_cards only as connectors. Do not infer beyond this packet.",
         "objective": "\u00bfQu\u00e9 debe pasar antes de considerar v\u00e1lida la ejecuci\u00f3n del benchmark?",
         "path_cards": [
           {
-            "evidence_id": "9b9437d7-609a-599f-9485-70a43c81d241",
-            "path_id": "path-86bb7475",
+            "evidence_id": "1d0ddab2-70fd-5569-a425-763bb347f9f7",
             "relation": "depends_on",
-            "score": 0.962571,
-            "source_label": "La repetici\u00f3n de fixtures debe pasar antes de considerar v\u00e1lida la ejecuci\u00f3n del benchmark",
-            "support_hash": "a9380b3ccf5ed68714adbb56a60d8d2772b34499aa0e241e2da0e5988f3ef87a",
-            "target_label": "pasar antes de considerar v\u00e1lida la ejecuci\u00f3n del benchmark",
-            "target_type": "entity"
+            "source_label": "La repetici\u00f3n de fixtures debe pasar antes de considerar v\u00e1lida",
+            "support_hash": "cd606e043a1a02c242de713d186f4b83e76a3bd03537043368549cd01f29dfa4",
+            "target_label": "La validaci\u00f3n de contratos debe pasar antes de aceptar cualquier"
+          },
+          {
+            "evidence_id": "9b9437d7-609a-599f-9485-70a43c81d241",
+            "relation": "depends_on",
+            "source_label": "La repetici\u00f3n de fixtures debe pasar antes de considerar v\u00e1lida",
+            "support_hash": "031c87dccebb162ab75abbc9e3db67c12078528ba5998721dc962afcc658b580",
+            "target_label": "El responsable de release debe adjuntar `reports/benchmark.md`, `reports/metrics.json` y la"
           },
           {
             "evidence_id": "1d0ddab2-70fd-5569-a425-763bb347f9f7",
-            "path_id": "path-73ab4a79",
             "relation": "depends_on",
-            "score": 0.909143,
-            "source_label": "La repetici\u00f3n de fixtures debe pasar antes de considerar v\u00e1lida la ejecuci\u00f3n del benchmark",
+            "source_label": "La validaci\u00f3n de contratos debe pasar antes de aceptar cualquier",
             "support_hash": "cd606e043a1a02c242de713d186f4b83e76a3bd03537043368549cd01f29dfa4",
-            "target_label": "La validaci\u00f3n de contratos debe pasar antes de aceptar cualquier reporte de benchmark para",
-            "target_type": "claim"
+            "target_label": "La repetici\u00f3n de fixtures debe pasar antes de considerar v\u00e1lida"
           }
         ],
         "selected_edge_count": 2,
         "selected_node_count": 4,
-        "token_estimate": 99
+        "token_estimate": 149
       },
       "hard_question_retention": 0.0,
-      "input_token_count": 99,
-      "latency_ms": 0.018,
+      "input_token_count": 149,
+      "latency_ms": 0.009,
       "mode": "graph-compiled",
       "model": "mock",
       "multi_hop_path_success": 0.0,
-      "noise_filtering_gain": -0.202703,
+      "noise_filtering_gain": -0.675676,
       "parse_status": "valid_json",
-      "path_coverage": 0.857143,
-      "prompt": "Use only the compact Graph Task Packet. Follow path_cards when combining facts. Every factual sentence must cite an evidence_id from mandatory_citations. Surface conflict_cards explicitly and do not infer beyond this graph packet.\nReturn strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.\ncitations must be an array of evidence_id strings and may be empty.\n\nQuestion:\n\u00bfQu\u00e9 debe pasar antes de considerar v\u00e1lida la ejecuci\u00f3n del benchmark?\n\nContext:\n{\n  \"graph_task_packet\": {\n    \"activated_node_count\": 20,\n    \"claim_cards\": [\n      {\n        \"claim_id\": \"cand-faf18b38\",\n        \"claim_text\": \"La repetici\\u00f3n de fixtures debe pasar antes de considerar v\\u00e1lida la ejecuci\\u00f3n del benchmark\",\n        \"claim_type\": \"requirement\",\n        \"evidence_id\": \"9b9437d7-609a-599f-9485-70a43c81d241\",\n        \"frame_id\": \"fr-2463e215\",\n        \"graph_origin\": \"base_compiled\",\n        \"graph_score\": 0.86,\n        \"source_id\": \"doc-f5d24521a813\",\n        \"support_hash\": \"1e425a8b47c8a09a950a0e9c4d1e536a75e383c447cf9c1af2abf9bb0b993b24\",\n        \"support_status\": \"supported\"\n      },\n      {\n        \"claim_id\": \"cand-6da6d341\",\n        \"claim_text\": \"La validaci\\u00f3n de contratos debe pasar antes de aceptar cualquier reporte de benchmark para publicaci\\u00f3n\",\n        \"claim_type\": \"requirement\",\n        \"evidence_id\": \"1d0ddab2-70fd-5569-a425-763bb347f9f7\",\n        \"frame_id\": \"fr-1df769d3\",\n        \"graph_origin\": \"graph_retrieval\",\n        \"graph_score\": 0.650714,\n        \"source_id\": \"doc-f5d24521a813\",\n        \"support_hash\": \"67ef3b07b77b3c28b22e45f6f3151eed5785d6470ef2fc390ded2a1111a0b02a\",\n        \"support_status\": \"supported\"\n      },\n      {\n        \"claim_id\": \"cand-1db885d0\",\n        \"claim_text\": \"GitHub Actions debe usar el proveedor mock para la ejecuci\\u00f3n del benchmark\",\n        \"claim_type\": \"requirement\",\n        \"evidence_id\": \"\",\n        \"frame_id\": \"fr-77fec31e\",\n        \"graph_origin\": \"graph_retrieval\",\n        \"graph_score\": 0.650714,\n        \"source_id\": \"doc-3fff3b732481\",\n        \"support_hash\": \"6ba2f4bb448056ffdbe26176fd3fb2162d569b04b56169203224dcfda36eaf09\",\n        \"support_status\": \"supported\"\n      }\n    ],\n    \"conflict_cards\": [],\n    \"instruction\": \"Use these paths only; do not infer beyond the graph packet.\",\n    \"objective\": \"\\u00bfQu\\u00e9 debe pasar antes de considerar v\\u00e1lida la ejecuci\\u00f3n del benchmark?\",\n    \"path_cards\": [\n      {\n        \"evidence_id\": \"9b9437d7-609a-599f-9485-70a43c81d241\",\n        \"path_id\": \"path-86bb7475\",\n        \"relation\": \"depends_on\",\n        \"score\": 0.962571,\n        \"source_label\": \"La repetici\\u00f3n de fixtures debe pasar antes de considerar v\\u00e1lida la ejecuci\\u00f3n del benchmark\",\n        \"support_hash\": \"a9380b3ccf5ed68714adbb56a60d8d2772b34499aa0e241e2da0e5988f3ef87a\",\n        \"target_label\": \"pasar antes de considerar v\\u00e1lida la ejecuci\\u00f3n del benchmark\",\n        \"target_type\": \"entity\"\n      },\n      {\n        \"evidence_id\": \"1d0ddab2-70fd-5569-a425-763bb347f9f7\",\n        \"path_id\": \"path-73ab4a79\",\n        \"relation\": \"depends_on\",\n        \"score\": 0.909143,\n        \"source_label\": \"La repetici\\u00f3n de fixtures debe pasar antes de considerar v\\u00e1lida la ejecuci\\u00f3n del benchmark\",\n        \"support_hash\": \"cd606e043a1a02c242de713d186f4b83e76a3bd03537043368549cd01f29dfa4\",\n        \"target_label\": \"La validaci\\u00f3n de contratos debe pasar antes de aceptar cualquier reporte de benchmark para\",\n        \"target_type\": \"claim\"\n      }\n    ],\n    \"selected_edge_count\": 2,\n    \"selected_node_count\": 4,\n    \"token_estimate\": 99\n  },\n  \"mandatory_citations\": [\n    \"1d0ddab2-70fd-5569-a425-763bb347f9f7\",\n    \"9b9437d7-609a-599f-9485-70a43c81d241\"\n  ],\n  \"objective\": \"\\u00bfQu\\u00e9 debe pasar antes de considerar v\\u00e1lida la ejecuci\\u00f3n del benchmark?\",\n  \"output_contract\": {\n    \"citation_format\": \"evidence_id\",\n    \"format\": \"verdict_with_evidence\",\n    \"max_tokens\": 700,\n    \"required_fields\": [\n      \"answer\",\n      \"citations\",\n      \"unsupported_claims\"\n    ]\n  },\n  \"uncertainty_notes\": []\n}\n",
+      "path_coverage": 0.714286,
+      "prompt": "Use only the compact Graph Task Packet. Answer primarily from claim_cards. Use path_cards only to connect claim_cards, resolve multi-hop questions, or surface conflicts. Every factual sentence must cite an evidence_id from mandatory_citations. Do not cite path_cards without a matching claim_card or evidence_id, and do not infer beyond this graph packet.\nReturn strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.\ncitations must be an array of evidence_id strings and may be empty.\n\nQuestion:\n\u00bfQu\u00e9 debe pasar antes de considerar v\u00e1lida la ejecuci\u00f3n del benchmark?\n\nContext:\n{\n  \"graph_task_packet\": {\n    \"activated_node_count\": 20,\n    \"claim_cards\": [\n      {\n        \"claim_text\": \"La repetici\\u00f3n de fixtures debe pasar antes de considerar v\\u00e1lida la ejecuci\\u00f3n del benchmark\",\n        \"evidence_id\": \"9b9437d7-609a-599f-9485-70a43c81d241\"\n      },\n      {\n        \"claim_text\": \"La validaci\\u00f3n de contratos debe pasar antes de aceptar cualquier reporte de benchmark para publicaci\\u00f3n\",\n        \"evidence_id\": \"1d0ddab2-70fd-5569-a425-763bb347f9f7\"\n      },\n      {\n        \"claim_text\": \"GitHub Actions debe usar el proveedor mock para la ejecuci\\u00f3n del benchmark\"\n      }\n    ],\n    \"conflict_cards\": [],\n    \"instruction\": \"Answer from claim_cards first. Use path_cards only as connectors. Do not infer beyond this packet.\",\n    \"objective\": \"\\u00bfQu\\u00e9 debe pasar antes de considerar v\\u00e1lida la ejecuci\\u00f3n del benchmark?\",\n    \"path_cards\": [\n      {\n        \"evidence_id\": \"1d0ddab2-70fd-5569-a425-763bb347f9f7\",\n        \"relation\": \"depends_on\",\n        \"source_label\": \"La repetici\\u00f3n de fixtures debe pasar antes de considerar v\\u00e1lida\",\n        \"support_hash\": \"cd606e043a1a02c242de713d186f4b83e76a3bd03537043368549cd01f29dfa4\",\n        \"target_label\": \"La validaci\\u00f3n de contratos debe pasar antes de aceptar cualquier\"\n      },\n      {\n        \"evidence_id\": \"9b9437d7-609a-599f-9485-70a43c81d241\",\n        \"relation\": \"depends_on\",\n        \"source_label\": \"La repetici\\u00f3n de fixtures debe pasar antes de considerar v\\u00e1lida\",\n        \"support_hash\": \"031c87dccebb162ab75abbc9e3db67c12078528ba5998721dc962afcc658b580\",\n        \"target_label\": \"El responsable de release debe adjuntar `reports/benchmark.md`, `reports/metrics.json` y la\"\n      },\n      {\n        \"evidence_id\": \"1d0ddab2-70fd-5569-a425-763bb347f9f7\",\n        \"relation\": \"depends_on\",\n        \"source_label\": \"La validaci\\u00f3n de contratos debe pasar antes de aceptar cualquier\",\n        \"support_hash\": \"cd606e043a1a02c242de713d186f4b83e76a3bd03537043368549cd01f29dfa4\",\n        \"target_label\": \"La repetici\\u00f3n de fixtures debe pasar antes de considerar v\\u00e1lida\"\n      }\n    ],\n    \"selected_edge_count\": 2,\n    \"selected_node_count\": 4,\n    \"token_estimate\": 149\n  },\n  \"mandatory_citations\": [\n    \"1d0ddab2-70fd-5569-a425-763bb347f9f7\",\n    \"9b9437d7-609a-599f-9485-70a43c81d241\"\n  ],\n  \"objective\": \"\\u00bfQu\\u00e9 debe pasar antes de considerar v\\u00e1lida la ejecuci\\u00f3n del benchmark?\",\n  \"output_contract\": {\n    \"citation_format\": \"evidence_id\",\n    \"format\": \"verdict_with_evidence\",\n    \"max_tokens\": 700,\n    \"required_fields\": [\n      \"answer\",\n      \"citations\",\n      \"unsupported_claims\"\n    ]\n  },\n  \"uncertainty_notes\": []\n}\n",
       "prompt_eval_count": null,
-      "prompt_workload_score": 1.01,
+      "prompt_workload_score": 1.51,
       "provider": "mock",
-      "quality_per_1k_input_tokens": 7.575758,
-      "quality_score": 0.75,
+      "quality_per_1k_input_tokens": 5.816557,
+      "quality_score": 0.866667,
       "query": "\u00bfQu\u00e9 debe pasar antes de considerar v\u00e1lida la ejecuci\u00f3n del benchmark?",
       "question_id": "v2-es-q01",
       "raw_provider_response": {
-        "answer": "La repetici\u00f3n de fixtures debe pasar antes de considerar v\u00e1lida la ejecuci\u00f3n del benchmark. La validaci\u00f3n de contratos debe pasar antes de aceptar cualquier reporte de benchmark para publicaci\u00f3n. GitHub Actions debe usar el proveedor mock para la ejecuci\u00f3n del benchmark. La repetici\u00f3n de fixtures debe pasar antes de considerar v\u00e1lida la ejecuci\u00f3n del benchmark depends_on pasar antes de considerar v\u00e1lida la ejecuci\u00f3n del benchmark. La repetici\u00f3n de fixtures debe pasar antes de considerar v\u00e1lida la ejecuci\u00f3n del benchmark depends_on La validaci\u00f3n de contratos debe pasar antes de aceptar cualquier reporte de benchmark para. Citations: 1d0ddab2-70fd-5569-a425-763bb347f9f7, 9b9437d7-609a-599f-9485-70a43c81d241",
+        "answer": "La repetici\u00f3n de fixtures debe pasar antes de considerar v\u00e1lida la ejecuci\u00f3n del benchmark. La validaci\u00f3n de contratos debe pasar antes de aceptar cualquier reporte de benchmark para publicaci\u00f3n. GitHub Actions debe usar el proveedor mock para la ejecuci\u00f3n del benchmark. Citations: 1d0ddab2-70fd-5569-a425-763bb347f9f7, 9b9437d7-609a-599f-9485-70a43c81d241",
         "citations": [
           "1d0ddab2-70fd-5569-a425-763bb347f9f7",
           "9b9437d7-609a-599f-9485-70a43c81d241"
@@ -485,8 +473,8 @@
         "03_contratos_schema.md"
       ],
       "semantic_support_similarity": 0.0,
-      "small_model_efficiency_score": 0.482124,
-      "supported_claims_per_100_input_tokens": 3.030303,
+      "small_model_efficiency_score": 0.587082,
+      "supported_claims_per_100_input_tokens": 1.342283,
       "thinking": "",
       "thinking_enabled": false,
       "thinking_enabled_rate": 0.0,
@@ -494,7 +482,7 @@
       "thinking_overhead_ratio": 0.0,
       "thinking_quality_gain": 0.0,
       "thinking_tokens_estimate": 0.0,
-      "unsupported_claim_rate": 0.4,
+      "unsupported_claim_rate": 0.333333,
       "unsupported_claims": [],
       "valid_json_rate": 1.0
     }

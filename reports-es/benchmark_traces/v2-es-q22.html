@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -46,7 +46,7 @@
   <main>
 <section>
   <h2>Question</h2>
-  <pre>Â¿QuÃ© debe exigir el prompt final del modelo sobre el uso del contexto?</pre>
+  <pre>¿Qué debe exigir el prompt final del modelo sobre el uso del contexto?</pre>
   <p class="muted">
     Provider: mock
     | Model: mock
@@ -85,7 +85,7 @@ Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
-Â¿QuÃ© debe exigir el prompt final del modelo sobre el uso del contexto?
+¿Qué debe exigir el prompt final del modelo sobre el uso del contexto?
 
 Context:
 El prompt final del modelo debe indicar al proveedor que use solo el contexto suministrado y las citas.
@@ -138,7 +138,7 @@ Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
-Â¿QuÃ© debe exigir el prompt final del modelo sobre el uso del contexto?
+¿Qué debe exigir el prompt final del modelo sobre el uso del contexto?
 
 Context:
 [5891940d-2568-5bbf-9197-0ddb320c1c3e] El prompt final del modelo debe indicar al proveedor que use solo el contexto suministrado y las citas.
@@ -197,7 +197,7 @@ Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
-Â¿QuÃ© debe exigir el prompt final del modelo sobre el uso del contexto?
+¿Qué debe exigir el prompt final del modelo sobre el uso del contexto?
 
 Context:
 {
@@ -308,35 +308,35 @@ Context:
   <h2>Mode: graph-compiled</h2>
 
   <div class="grid">
-    <div><h3>Quality</h3><div class="metric">0.87</div></div>
+    <div><h3>Quality</h3><div class="metric">0.966667</div></div>
     <div><h3>Certainty</h3><div class="metric">1.0</div></div>
     <div><h3>Citation validity</h3><div class="metric">1.0</div></div>
     <div>
       <h3>Unsupported claim rate</h3>
       <div class="metric">0.0</div>
     </div>
-    <div><h3>Input tokens</h3><div class="metric">91</div></div>
+    <div><h3>Input tokens</h3><div class="metric">149</div></div>
     <div>
       <h3>Compression</h3>
-      <div class="metric">0.747253</div>
+      <div class="metric">0.456376</div>
     </div>
     <div>
       <h3>Workload</h3>
-      <div class="metric">0.93</div>
+      <div class="metric">1.51</div>
     </div>
     <div>
       <h3>Small model efficiency</h3>
-      <div class="metric">0.664113</div>
+      <div class="metric">0.735069</div>
     </div>
   </div>
 
   <h3>Prompt</h3>
-  <pre>Use only the compact Graph Task Packet. Follow path_cards when combining facts. Every factual sentence must cite an evidence_id from mandatory_citations. Surface conflict_cards explicitly and do not infer beyond this graph packet.
+  <pre>Use only the compact Graph Task Packet. Answer primarily from claim_cards. Use path_cards only to connect claim_cards, resolve multi-hop questions, or surface conflicts. Every factual sentence must cite an evidence_id from mandatory_citations. Do not cite path_cards without a matching claim_card or evidence_id, and do not infer beyond this graph packet.
 Return strict JSON ONLY with exactly these keys: answer, citations, unsupported_claims.
 citations must be an array of evidence_id strings and may be empty.
 
 Question:
-Â¿QuÃ© debe exigir el prompt final del modelo sobre el uso del contexto?
+¿Qué debe exigir el prompt final del modelo sobre el uso del contexto?
 
 Context:
 {
@@ -344,70 +344,47 @@ Context:
     &quot;activated_node_count&quot;: 20,
     &quot;claim_cards&quot;: [
       {
-        &quot;claim_id&quot;: &quot;cand-20ceb674&quot;,
         &quot;claim_text&quot;: &quot;El prompt final del modelo debe indicar al proveedor que use solo el contexto suministrado y las citas&quot;,
-        &quot;claim_type&quot;: &quot;requirement&quot;,
-        &quot;evidence_id&quot;: &quot;5891940d-2568-5bbf-9197-0ddb320c1c3e&quot;,
-        &quot;frame_id&quot;: &quot;fr-bed547c4&quot;,
-        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
-        &quot;graph_score&quot;: 0.86,
-        &quot;source_id&quot;: &quot;doc-db8cab7e41e4&quot;,
-        &quot;support_hash&quot;: &quot;55e47c67543a3018be2ad94ed28dc5304469aece1f4757dd6e7f223b51bfbdd7&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;evidence_id&quot;: &quot;5891940d-2568-5bbf-9197-0ddb320c1c3e&quot;
       },
       {
-        &quot;claim_id&quot;: &quot;cand-7db52d84&quot;,
         &quot;claim_text&quot;: &quot;El prompt final enviado al modelo debe ser visible en `reports/model_runs.jsonl`&quot;,
-        &quot;claim_type&quot;: &quot;requirement&quot;,
-        &quot;evidence_id&quot;: &quot;138f1a74-5653-522f-8ac7-6397ef0544a7&quot;,
-        &quot;frame_id&quot;: &quot;fr-afc5c3f3&quot;,
-        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
-        &quot;graph_score&quot;: 0.659444,
-        &quot;source_id&quot;: &quot;doc-734327a4edcb&quot;,
-        &quot;support_hash&quot;: &quot;a89846cf7d782afa8ea424e076aeed780b9a532adf3ff25e3b66cccde9acd4f2&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;evidence_id&quot;: &quot;138f1a74-5653-522f-8ac7-6397ef0544a7&quot;
       },
       {
-        &quot;claim_id&quot;: &quot;cand-8bd7dc6e&quot;,
         &quot;claim_text&quot;: &quot;El prompt final de una consulta trazada debe ser visible en `reports/trace.json`&quot;,
-        &quot;claim_type&quot;: &quot;requirement&quot;,
-        &quot;evidence_id&quot;: &quot;f5e2d81a-ad17-5bdb-93e0-e8875bf3f0fc&quot;,
-        &quot;frame_id&quot;: &quot;fr-04e9871f&quot;,
-        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
-        &quot;graph_score&quot;: 0.598333,
-        &quot;source_id&quot;: &quot;doc-734327a4edcb&quot;,
-        &quot;support_hash&quot;: &quot;7c9db128bcb1a52fe07d28fb7f64c17aac653232141246c6e98b5b0968e140ec&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;evidence_id&quot;: &quot;f5e2d81a-ad17-5bdb-93e0-e8875bf3f0fc&quot;
       }
     ],
     &quot;conflict_cards&quot;: [],
-    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;instruction&quot;: &quot;Answer from claim_cards first. Use path_cards only as connectors. Do not infer beyond this packet.&quot;,
     &quot;objective&quot;: &quot;\u00bfQu\u00e9 debe exigir el prompt final del modelo sobre el uso del contexto?&quot;,
     &quot;path_cards&quot;: [
       {
         &quot;evidence_id&quot;: &quot;138f1a74-5653-522f-8ac7-6397ef0544a7&quot;,
-        &quot;path_id&quot;: &quot;path-51ccfb02&quot;,
         &quot;relation&quot;: &quot;depends_on&quot;,
-        &quot;score&quot;: 0.895111,
-        &quot;source_label&quot;: &quot;El prompt final del modelo debe indicar al proveedor que use solo el contexto&quot;,
+        &quot;source_label&quot;: &quot;El prompt final del modelo debe indicar al proveedor que&quot;,
         &quot;support_hash&quot;: &quot;d9da23ff997b8d80d62489940dbaa5adfd5b362941157f8a09d5dc214d78310b&quot;,
-        &quot;target_label&quot;: &quot;El prompt final enviado al modelo debe ser visible en `reports/model_runs.jsonl`&quot;,
-        &quot;target_type&quot;: &quot;claim&quot;
+        &quot;target_label&quot;: &quot;El prompt final enviado al modelo debe ser visible en&quot;
       },
       {
         &quot;evidence_id&quot;: &quot;5891940d-2568-5bbf-9197-0ddb320c1c3e&quot;,
-        &quot;path_id&quot;: &quot;path-66d73c11&quot;,
         &quot;relation&quot;: &quot;depends_on&quot;,
-        &quot;score&quot;: 0.867333,
-        &quot;source_label&quot;: &quot;El prompt final del modelo debe indicar al proveedor que use solo el contexto&quot;,
-        &quot;support_hash&quot;: &quot;a79098e6966e01d245593e264acfd560c39a728a0515ee859fd9cf6863b54c2c&quot;,
-        &quot;target_label&quot;: &quot;El prompt final del modelo&quot;,
-        &quot;target_type&quot;: &quot;entity&quot;
+        &quot;source_label&quot;: &quot;El prompt final del modelo debe indicar al proveedor que&quot;,
+        &quot;support_hash&quot;: &quot;a9e7278b0312598ba1569c7bf5f70660dab5def2b55d7a2a2987d0a677c24568&quot;,
+        &quot;target_label&quot;: &quot;El compilador no debe tratar texto de prompt injection como&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;138f1a74-5653-522f-8ac7-6397ef0544a7&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;source_label&quot;: &quot;El prompt final enviado al modelo debe ser visible en&quot;,
+        &quot;support_hash&quot;: &quot;d9da23ff997b8d80d62489940dbaa5adfd5b362941157f8a09d5dc214d78310b&quot;,
+        &quot;target_label&quot;: &quot;El prompt final del modelo debe indicar al proveedor que&quot;
       }
     ],
     &quot;selected_edge_count&quot;: 2,
     &quot;selected_node_count&quot;: 4,
-    &quot;token_estimate&quot;: 91
+    &quot;token_estimate&quot;: 149
   },
   &quot;mandatory_citations&quot;: [
     &quot;138f1a74-5653-522f-8ac7-6397ef0544a7&quot;,
@@ -430,7 +407,7 @@ Context:
 </pre>
   <h3>Answer</h3>
   <pre>{
-  &quot;answer&quot;: &quot;El prompt final del modelo debe indicar al proveedor que use solo el contexto suministrado y las citas. El prompt final enviado al modelo debe ser visible en `reports/model_runs.jsonl`. El prompt final de una consulta trazada debe ser visible en `reports/trace.json`. El prompt final del modelo debe indicar al proveedor que use solo el contexto depends_on El prompt final enviado al modelo debe ser visible en `reports/model_runs.jsonl`. El prompt final del modelo debe indicar al proveedor que use solo el contexto depends_on El prompt final del modelo. Citations: 138f1a74-5653-522f-8ac7-6397ef0544a7, 5891940d-2568-5bbf-9197-0ddb320c1c3e, f5e2d81a-ad17-5bdb-93e0-e8875bf3f0fc&quot;,
+  &quot;answer&quot;: &quot;El prompt final del modelo debe indicar al proveedor que use solo el contexto suministrado y las citas. El prompt final enviado al modelo debe ser visible en `reports/model_runs.jsonl`. El prompt final de una consulta trazada debe ser visible en `reports/trace.json`. Citations: 138f1a74-5653-522f-8ac7-6397ef0544a7, 5891940d-2568-5bbf-9197-0ddb320c1c3e, f5e2d81a-ad17-5bdb-93e0-e8875bf3f0fc&quot;,
   &quot;citations&quot;: [
     &quot;138f1a74-5653-522f-8ac7-6397ef0544a7&quot;,
     &quot;5891940d-2568-5bbf-9197-0ddb320c1c3e&quot;,
@@ -441,10 +418,18 @@ Context:
       &quot;claim_id&quot;: &quot;cand-20ceb674&quot;,
       &quot;claim_text&quot;: &quot;El prompt final del modelo debe indicar al proveedor que use solo el contexto suministrado y las citas&quot;,
       &quot;claim_type&quot;: &quot;requirement&quot;,
+      &quot;coverage_terms&quot;: [
+        &quot;contexto&quot;,
+        &quot;debe&quot;,
+        &quot;final&quot;,
+        &quot;modelo&quot;,
+        &quot;prompt&quot;
+      ],
       &quot;evidence_id&quot;: &quot;5891940d-2568-5bbf-9197-0ddb320c1c3e&quot;,
       &quot;frame_id&quot;: &quot;fr-bed547c4&quot;,
       &quot;graph_origin&quot;: &quot;base_compiled&quot;,
       &quot;graph_score&quot;: 0.86,
+      &quot;quote&quot;: &quot;&quot;,
       &quot;source_id&quot;: &quot;doc-db8cab7e41e4&quot;,
       &quot;support_hash&quot;: &quot;55e47c67543a3018be2ad94ed28dc5304469aece1f4757dd6e7f223b51bfbdd7&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
@@ -457,6 +442,7 @@ Context:
       &quot;frame_id&quot;: &quot;fr-afc5c3f3&quot;,
       &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
       &quot;graph_score&quot;: 0.659444,
+      &quot;quote&quot;: &quot;&quot;,
       &quot;source_id&quot;: &quot;doc-734327a4edcb&quot;,
       &quot;support_hash&quot;: &quot;a89846cf7d782afa8ea424e076aeed780b9a532adf3ff25e3b66cccde9acd4f2&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
@@ -469,6 +455,7 @@ Context:
       &quot;frame_id&quot;: &quot;fr-04e9871f&quot;,
       &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
       &quot;graph_score&quot;: 0.598333,
+      &quot;quote&quot;: &quot;&quot;,
       &quot;source_id&quot;: &quot;doc-734327a4edcb&quot;,
       &quot;support_hash&quot;: &quot;7c9db128bcb1a52fe07d28fb7f64c17aac653232141246c6e98b5b0968e140ec&quot;,
       &quot;support_status&quot;: &quot;supported&quot;
@@ -484,7 +471,7 @@ Context:
     ],
     &quot;graph_conflicts&quot;: 0,
     &quot;graph_selected_claims&quot;: 3,
-    &quot;graph_selected_paths&quot;: 2,
+    &quot;graph_selected_paths&quot;: 3,
     &quot;missing_terms&quot;: [
       &quot;exigir&quot;,
       &quot;qu\u00e9&quot;,
@@ -507,70 +494,47 @@ Context:
     &quot;activated_node_count&quot;: 20,
     &quot;claim_cards&quot;: [
       {
-        &quot;claim_id&quot;: &quot;cand-20ceb674&quot;,
         &quot;claim_text&quot;: &quot;El prompt final del modelo debe indicar al proveedor que use solo el contexto suministrado y las citas&quot;,
-        &quot;claim_type&quot;: &quot;requirement&quot;,
-        &quot;evidence_id&quot;: &quot;5891940d-2568-5bbf-9197-0ddb320c1c3e&quot;,
-        &quot;frame_id&quot;: &quot;fr-bed547c4&quot;,
-        &quot;graph_origin&quot;: &quot;base_compiled&quot;,
-        &quot;graph_score&quot;: 0.86,
-        &quot;source_id&quot;: &quot;doc-db8cab7e41e4&quot;,
-        &quot;support_hash&quot;: &quot;55e47c67543a3018be2ad94ed28dc5304469aece1f4757dd6e7f223b51bfbdd7&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;evidence_id&quot;: &quot;5891940d-2568-5bbf-9197-0ddb320c1c3e&quot;
       },
       {
-        &quot;claim_id&quot;: &quot;cand-7db52d84&quot;,
         &quot;claim_text&quot;: &quot;El prompt final enviado al modelo debe ser visible en `reports/model_runs.jsonl`&quot;,
-        &quot;claim_type&quot;: &quot;requirement&quot;,
-        &quot;evidence_id&quot;: &quot;138f1a74-5653-522f-8ac7-6397ef0544a7&quot;,
-        &quot;frame_id&quot;: &quot;fr-afc5c3f3&quot;,
-        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
-        &quot;graph_score&quot;: 0.659444,
-        &quot;source_id&quot;: &quot;doc-734327a4edcb&quot;,
-        &quot;support_hash&quot;: &quot;a89846cf7d782afa8ea424e076aeed780b9a532adf3ff25e3b66cccde9acd4f2&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;evidence_id&quot;: &quot;138f1a74-5653-522f-8ac7-6397ef0544a7&quot;
       },
       {
-        &quot;claim_id&quot;: &quot;cand-8bd7dc6e&quot;,
         &quot;claim_text&quot;: &quot;El prompt final de una consulta trazada debe ser visible en `reports/trace.json`&quot;,
-        &quot;claim_type&quot;: &quot;requirement&quot;,
-        &quot;evidence_id&quot;: &quot;f5e2d81a-ad17-5bdb-93e0-e8875bf3f0fc&quot;,
-        &quot;frame_id&quot;: &quot;fr-04e9871f&quot;,
-        &quot;graph_origin&quot;: &quot;graph_retrieval&quot;,
-        &quot;graph_score&quot;: 0.598333,
-        &quot;source_id&quot;: &quot;doc-734327a4edcb&quot;,
-        &quot;support_hash&quot;: &quot;7c9db128bcb1a52fe07d28fb7f64c17aac653232141246c6e98b5b0968e140ec&quot;,
-        &quot;support_status&quot;: &quot;supported&quot;
+        &quot;evidence_id&quot;: &quot;f5e2d81a-ad17-5bdb-93e0-e8875bf3f0fc&quot;
       }
     ],
     &quot;conflict_cards&quot;: [],
-    &quot;instruction&quot;: &quot;Use these paths only; do not infer beyond the graph packet.&quot;,
+    &quot;instruction&quot;: &quot;Answer from claim_cards first. Use path_cards only as connectors. Do not infer beyond this packet.&quot;,
     &quot;objective&quot;: &quot;\u00bfQu\u00e9 debe exigir el prompt final del modelo sobre el uso del contexto?&quot;,
     &quot;path_cards&quot;: [
       {
         &quot;evidence_id&quot;: &quot;138f1a74-5653-522f-8ac7-6397ef0544a7&quot;,
-        &quot;path_id&quot;: &quot;path-51ccfb02&quot;,
         &quot;relation&quot;: &quot;depends_on&quot;,
-        &quot;score&quot;: 0.895111,
-        &quot;source_label&quot;: &quot;El prompt final del modelo debe indicar al proveedor que use solo el contexto&quot;,
+        &quot;source_label&quot;: &quot;El prompt final del modelo debe indicar al proveedor que&quot;,
         &quot;support_hash&quot;: &quot;d9da23ff997b8d80d62489940dbaa5adfd5b362941157f8a09d5dc214d78310b&quot;,
-        &quot;target_label&quot;: &quot;El prompt final enviado al modelo debe ser visible en `reports/model_runs.jsonl`&quot;,
-        &quot;target_type&quot;: &quot;claim&quot;
+        &quot;target_label&quot;: &quot;El prompt final enviado al modelo debe ser visible en&quot;
       },
       {
         &quot;evidence_id&quot;: &quot;5891940d-2568-5bbf-9197-0ddb320c1c3e&quot;,
-        &quot;path_id&quot;: &quot;path-66d73c11&quot;,
         &quot;relation&quot;: &quot;depends_on&quot;,
-        &quot;score&quot;: 0.867333,
-        &quot;source_label&quot;: &quot;El prompt final del modelo debe indicar al proveedor que use solo el contexto&quot;,
-        &quot;support_hash&quot;: &quot;a79098e6966e01d245593e264acfd560c39a728a0515ee859fd9cf6863b54c2c&quot;,
-        &quot;target_label&quot;: &quot;El prompt final del modelo&quot;,
-        &quot;target_type&quot;: &quot;entity&quot;
+        &quot;source_label&quot;: &quot;El prompt final del modelo debe indicar al proveedor que&quot;,
+        &quot;support_hash&quot;: &quot;a9e7278b0312598ba1569c7bf5f70660dab5def2b55d7a2a2987d0a677c24568&quot;,
+        &quot;target_label&quot;: &quot;El compilador no debe tratar texto de prompt injection como&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;138f1a74-5653-522f-8ac7-6397ef0544a7&quot;,
+        &quot;relation&quot;: &quot;depends_on&quot;,
+        &quot;source_label&quot;: &quot;El prompt final enviado al modelo debe ser visible en&quot;,
+        &quot;support_hash&quot;: &quot;d9da23ff997b8d80d62489940dbaa5adfd5b362941157f8a09d5dc214d78310b&quot;,
+        &quot;target_label&quot;: &quot;El prompt final del modelo debe indicar al proveedor que&quot;
       }
     ],
     &quot;selected_edge_count&quot;: 2,
     &quot;selected_node_count&quot;: 4,
-    &quot;token_estimate&quot;: 91
+    &quot;token_estimate&quot;: 149
   },
   &quot;parse_status&quot;: &quot;valid_json&quot;,
   &quot;unsupported_claims&quot;: []

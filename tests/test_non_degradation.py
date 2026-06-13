@@ -12,7 +12,7 @@ from gspgemma.contracts.guards import (
     assert_no_local_schema_shadows,
 )
 from gspgemma.contracts.hashes import verify_upstream_hashes
-from gspgemma.paths import FIXTURE_ROOT
+from gspgemma.paths import FIXTURE_ROOT, PROJECT_ROOT, UPSTREAM_ROOT
 
 
 def compilation_bundle_valid_min() -> dict[str, object]:
@@ -24,6 +24,12 @@ def compilation_bundle_valid_min() -> dict[str, object]:
 
 def test_no_local_public_schema_shadows_upstream() -> None:
     assert_no_local_schema_shadows()
+
+
+def test_upstream_is_external_to_implementation_repo() -> None:
+    assert not (PROJECT_ROOT / "upstream_gsp_exact").exists()
+    assert UPSTREAM_ROOT != PROJECT_ROOT / "upstream_gsp_exact"
+    assert (UPSTREAM_ROOT / "HASH_MANIFEST.csv").exists()
 
 
 def test_upstream_hash_manifest_matches_files() -> None:

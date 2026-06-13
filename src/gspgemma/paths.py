@@ -5,7 +5,31 @@ from pathlib import Path
 
 PACKAGE_ROOT = Path(__file__).resolve().parent
 PROJECT_ROOT = PACKAGE_ROOT.parents[1]
-UPSTREAM_ROOT = PROJECT_ROOT / "upstream_gsp_exact"
+UPSTREAM_ENV_VAR = "GSPGEMMA_UPSTREAM_ROOT"
+LEGACY_SPEC_ROOT = (
+    PROJECT_ROOT.parent
+    / "gsp_gemma_portfolio_slice_fix_04"
+    / "gsp_gemma_portfolio_slice"
+    / "upstream_gsp_exact"
+)
+
+
+def discover_upstream_root() -> Path:
+    override = os.environ.get(UPSTREAM_ENV_VAR)
+    if override:
+        return Path(override).expanduser().resolve()
+    candidates = [
+        PROJECT_ROOT / "upstream_gsp_exact",
+        LEGACY_SPEC_ROOT,
+        PROJECT_ROOT.parent / "upstream_gsp_exact",
+    ]
+    for candidate in candidates:
+        if (candidate / "HASH_MANIFEST.csv").exists():
+            return candidate.resolve()
+    return candidates[0]
+
+
+UPSTREAM_ROOT = discover_upstream_root()
 GSP_ROOT = UPSTREAM_ROOT / "core" / "gsp"
 SCHEMA_ROOT = GSP_ROOT / "schemas"
 FIXTURE_ROOT = GSP_ROOT / "fixtures" / "contracts"
@@ -19,6 +43,8 @@ def resolve_project_path(path: Path | str) -> Path:
     candidate = Path(path)
     if candidate.is_absolute():
         return candidate
+    if candidate.parts and candidate.parts[0] == "upstream_gsp_exact":
+        return UPSTREAM_ROOT.parent / candidate
     return PROJECT_ROOT / candidate
 
 

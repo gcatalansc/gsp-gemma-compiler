@@ -24,6 +24,18 @@ def test_parse_json_answer_accepts_model_json() -> None:
     assert parsed["citations"] == ["evidence-1"]
 
 
+def test_parse_json_answer_joins_answer_lists() -> None:
+    parsed = parse_json_answer(
+        '{"answer":["First supported sentence.","Second supported sentence."],"citations":["e1"]}',
+        mode="compiled",
+        query="Q?",
+    )
+
+    assert parsed["parse_status"] == "valid_json"
+    assert parsed["answer"] == "First supported sentence. Second supported sentence."
+    assert parsed["citations"] == ["e1"]
+
+
 def test_parse_json_answer_accepts_fenced_json() -> None:
     parsed = parse_json_answer(
         '```json\n{"answer":"ok","citations":[]}\n```',
@@ -66,6 +78,21 @@ def test_parse_json_answer_degrades_invalid_json() -> None:
     assert parsed["citations"] == []
 
 
+def test_parse_compiled_text_answer_extracts_inline_citations() -> None:
+    parsed = parse_json_answer(
+        "- documents: `documents` table [e-doc]\n"
+        "- chunks: `chunks` table [e-chunks]\n"
+        "- sparse retrieval text: `chunks_fts` virtual table [e-fts]",
+        mode="compiled",
+        query="Which SQLite tables hold documents, chunks, and sparse retrieval text?",
+    )
+
+    assert parsed["parse_status"] == "structured_text"
+    assert parsed["structured_output_validity"] == 1.0
+    assert parsed["citations"] == ["e-doc", "e-chunks", "e-fts"]
+    assert "`chunks_fts` virtual table" in parsed["answer"]
+
+
 def test_ollama_provider_builds_generate_payload_and_parses_response() -> None:
     calls: list[dict[str, Any]] = []
 
@@ -98,7 +125,7 @@ def test_ollama_provider_builds_generate_payload_and_parses_response() -> None:
     payload = calls[0]["json"]
     assert payload["model"] == "gemma2:2b"
     assert payload["stream"] is False
-    assert payload["format"] == "json"
+    assert "format" not in payload
     assert payload["options"]["temperature"] == 0.0
     assert "Prompt body" in payload["prompt"]
     assert answer["provider"] == "ollama"

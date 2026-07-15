@@ -11,3 +11,7 @@ Legacy notes mention a manual reviewer as the final authority for contradictions
 Current documentation supersedes this file when release policy conflicts with these historical notes.
 
 The deprecated process is kept only to test version conflict retrieval and contradiction handling.
+
+Legacy manual review notes require Markdown-only publication approval.
+
+Legacy manual review notes are obsolete for current release policy.

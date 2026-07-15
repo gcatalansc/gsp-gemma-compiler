@@ -8,7 +8,8 @@ from typing import Any
 import httpx
 
 DEFAULT_OLLAMA_BASE_URL = "http://localhost:11434"
-DEFAULT_OLLAMA_MODEL = "gemma2:2b"
+DEFAULT_OLLAMA_MODEL = "gemma4:e2b"
+DEFAULT_OLLAMA_MATRIX_MODELS = ["gemma4:e2b", "gemma4:e4b"]
 THINKING_MODES = {"off", "on", "auto"}
 
 
@@ -85,6 +86,25 @@ def repair_json_text(raw_text: str) -> str:
     return re.sub(r",\s*([}\]])", r"\1", extract_json_object(raw_text))
 
 
+def inline_citations(raw_text: str) -> list[str]:
+    citations = []
+    for match in re.findall(r"\[([A-Za-z0-9][A-Za-z0-9_.:-]{1,120})\]", raw_text):
+        if match not in citations:
+            citations.append(match)
+    return citations
+
+
+def partial_json_answer(raw_text: str) -> str:
+    match = re.search(
+        r'"answer"\s*:\s*"(?P<answer>.*?)(?:",\s*"citations"|"\s*[,}])',
+        raw_text,
+        flags=re.DOTALL,
+    )
+    if not match:
+        return raw_text.strip()
+    return match.group("answer").replace('\\"', '"').strip()
+
+
 def parse_json_answer(raw_text: str, *, mode: str, query: str) -> dict[str, Any]:
     try:
         parsed = json.loads(repair_json_text(raw_text))
@@ -92,7 +112,9 @@ def parse_json_answer(raw_text: str, *, mode: str, query: str) -> dict[str, Any]
             raise ValueError("model JSON root must be an object")
         answer = parsed.get("answer", "")
         citations = parsed.get("citations", [])
-        if not isinstance(answer, str):
+        if isinstance(answer, list):
+            answer = " ".join(str(item).strip() for item in answer if str(item).strip())
+        elif not isinstance(answer, str):
             answer = str(answer)
         if not isinstance(citations, list):
             citations = []
@@ -102,11 +124,13 @@ def parse_json_answer(raw_text: str, *, mode: str, query: str) -> dict[str, Any]
             unsupported_claims = []
         unsupported_claims = [str(claim) for claim in unsupported_claims]
         parse_status = "valid_json"
+        structured_output_validity = 1.0
     except Exception:  # noqa: BLE001 - invalid model output must degrade into a reportable answer
-        answer = raw_text.strip()
-        citations = []
+        answer = partial_json_answer(raw_text) if mode == "compiled" else raw_text.strip()
+        citations = inline_citations(answer) if mode == "compiled" else []
         unsupported_claims = []
-        parse_status = "invalid_json"
+        parse_status = "structured_text" if mode == "compiled" and answer else "invalid_json"
+        structured_output_validity = 1.0 if mode == "compiled" and answer else 0.0
 
     return {
         "mode": mode,
@@ -116,6 +140,7 @@ def parse_json_answer(raw_text: str, *, mode: str, query: str) -> dict[str, Any]
         "citations": citations,
         "unsupported_claims": unsupported_claims,
         "parse_status": parse_status,
+        "structured_output_validity": structured_output_validity,
     }
 
 
@@ -148,12 +173,13 @@ class OllamaProvider:
             "model": self.model,
             "prompt": final_prompt,
             "stream": False,
-            "format": "json",
             "think": thinking_enabled,
             "options": {
                 "temperature": self.temperature,
             },
         }
+        if mode != "compiled":
+            payload["format"] = "json"
         started = time.perf_counter()
         try:
             response = self.client.post(f"{self.base_url}/api/generate", json=payload)

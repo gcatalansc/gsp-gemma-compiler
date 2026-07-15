@@ -223,6 +223,7 @@ def run_trace(
             answer=answer,
             raw_token_count=raw_token_count,
             contradiction_cluster_count=contradiction_cluster_count,
+            compiled=compiled,
         )
         mode_traces.append(
             {
@@ -577,6 +578,12 @@ def render_benchmark_trace_html(trace_payload: dict[str, Any]) -> str:
 <section>
   <h2>Mode: {html.escape(row['mode'])}</h2>
   {metric_cards(row)}
+  <h3>Input Context Sent To Prompt Builder</h3>
+  {json_block(row.get('input_context', {}))}
+  <h3>Retrieved Evidence Items</h3>
+  {json_block(row.get('evidence_items', []))}
+  <h3>Bundle Snapshot</h3>
+  {json_block(row.get('bundle_snapshot', {}))}
   <h3>Prompt</h3>
   <pre>{html.escape(row.get('prompt', ''))}</pre>
   <h3>Answer</h3>

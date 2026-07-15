@@ -5,3 +5,14 @@ __pycache__/
 *.py[cod]
 *.egg-info/
 reports-ci/
+.tmp*/
+.uv-cache/
+reports/
+reports-es/
+reports-*/
+!reports-release/
+!reports-release/**
+*.sqlite
+human_review_results.json
+CHATGPT_APP_IMPROVEMENT_DOSSIER.md
+reports-compiled-v3-depth5-summary.json

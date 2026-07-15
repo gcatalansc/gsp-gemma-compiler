@@ -1,0 +1,7 @@
+{
+  "contract_package": "upstream_gsp_exact",
+  "lock_version": 1,
+  "hash_manifest_sha256": "c6ca0f6df33bda69e7e73eb201058884a3111bce506c9328aca5c421836e2e8c",
+  "source_env": "GSPGEMMA_UPSTREAM_ARCHIVE",
+  "notes": "The canonical package remains external. CI downloads an immutable archive configured by repository variable or secret and verifies this manifest digest before contract gates run."
+}

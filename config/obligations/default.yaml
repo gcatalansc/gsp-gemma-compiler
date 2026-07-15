@@ -1,0 +1,50 @@
+version: obligation-profile-v1
+obligations:
+  - key: deliverable
+    label: produce the requested deliverable or decision
+    query_markers: [plan, design, propose, create, develop, explain, compare, audit, diagnose, decide]
+    evidence_markers: [plan, design, implementation, decision, recommendation, workflow, procedure]
+  - key: audience
+    label: adapt the answer to the named audience or operator
+    query_markers: [recruiter, reviewer, operator, user, customer, team, management, audience]
+    evidence_markers: [recruiter, reviewer, operator, user, customer, team, management]
+  - key: constraints
+    label: preserve explicit constraints, scope, and non-goals
+    query_markers: [constraint, constraints, scope, limit, limits, only, without, must, should, requirement]
+    evidence_markers: [constraint, scope, limit, limited, only, must, should, required, deferred, non-goal]
+  - key: evidence
+    label: bind conclusions to inspectable evidence
+    query_markers: [evidence, source, citation, citations, prove, support, trace, verifiable]
+    evidence_markers: [evidence, source, citation, citations, provenance, report, trace]
+  - key: decision_criteria
+    label: state the criteria used to compare or decide
+    query_markers: [criteria, compare, choose, decide, prioritize, trade-off, tradeoff]
+    evidence_markers: [criteria, compare, priority, score, threshold, trade-off, tradeoff]
+  - key: uncertainty
+    label: expose missing evidence, uncertainty, and answer boundaries
+    query_markers: [uncertain, uncertainty, insufficient, missing, unknown, cannot know, limitation]
+    evidence_markers: [uncertain, insufficient, missing, unknown, unsupported, not supported, limitation]
+  - key: sequence
+    label: provide an ordered sequence with dependencies
+    query_markers: [plan, steps, sequence, roadmap, stages, phases, implement, rollout]
+    evidence_markers: [first, then, next, before, after, depends, stage, phase, step]
+  - key: verification
+    label: define validation checks and acceptance conditions
+    query_markers: [verify, validate, test, acceptance, audit, check, gate, success]
+    evidence_markers: [verify, validate, test, acceptance, check, gate, pass, fail]
+  - key: risks
+    label: identify risks, failure modes, and mitigations
+    query_markers: [risk, risks, failure, fail, diagnose, issue, problem, mitigation]
+    evidence_markers: [risk, failure, fail, issue, problem, mitigation, fallback]
+  - key: output_shape
+    label: respect the requested output form and level of detail
+    query_markers: [table, list, bullets, report, summary, detailed, concise, format]
+    evidence_markers: [table, list, report, summary, section, field, format]
+  - key: versioning
+    label: resolve current, legacy, deprecated, and superseded information
+    query_markers: [version, current, legacy, deprecated, superseded, obsolete, contradiction, conflict]
+    evidence_markers: [version, current, legacy, deprecated, superseded, obsolete, contradiction, conflict]
+  - key: negative_constraints
+    label: preserve prohibitions and explicit must-not rules
+    query_markers: [must not, should not, cannot, prohibited, forbidden, no debe]
+    evidence_markers: [must not, should not, cannot, prohibited, forbidden, no debe]

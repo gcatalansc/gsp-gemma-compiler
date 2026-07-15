@@ -25,15 +25,17 @@ http://localhost:11434
 
 ## Pull Models
 
-Use Gemma 2B as the default reliable profile:
+Use Gemma 4 E2B and E4B as the primary local benchmark profiles:
+
+```powershell
+ollama pull gemma4:e2b
+ollama pull gemma4:e4b
+```
+
+Legacy models from earlier project runs may still exist locally:
 
 ```powershell
 ollama pull gemma2:2b
-```
-
-Use Gemma 3 4B as the stronger local profile if memory and speed are acceptable:
-
-```powershell
 ollama pull gemma3:4b
 ```
 
@@ -44,7 +46,7 @@ The CLI accepts any installed Ollama model through `--model`.
 ```powershell
 curl.exe http://localhost:11434/api/generate `
   -H "Content-Type: application/json" `
-  -d "{\"model\":\"gemma2:2b\",\"prompt\":\"Return JSON: {\\\"answer\\\":\\\"ok\\\",\\\"citations\\\":[]}\",\"stream\":false}"
+  -d "{\"model\":\"gemma4:e2b\",\"prompt\":\"Return JSON: {\\\"answer\\\":\\\"ok\\\",\\\"citations\\\":[]}\",\"stream\":false}"
 ```
 
 ## Project Commands
@@ -54,15 +56,13 @@ uv run python -m gspgemma validate-contracts
 uv run python -m gspgemma fixture-replay
 uv run python -m gspgemma ingest examples/eval_corpus_v2 --store sqlite
 uv run python -m gspgemma graph-build examples/eval_corpus_v2 --store sqlite
-uv run python -m gspgemma benchmark --dataset examples/qa_gold_v2.json --corpus-dir examples/eval_corpus_v2 --store sqlite --provider ollama --model gemma2:2b
+uv run python -m gspgemma benchmark --dataset examples/qa_gold_v2.json --corpus-dir examples/eval_corpus_v2 --store sqlite --provider ollama --model gemma4:e2b --think auto
 ```
 
-Optional Gemma 4 thinking matrix:
+Gemma 4 thinking matrix:
 
 ```powershell
-ollama pull gemma4:e2b
-ollama pull gemma4:e4b
-uv run python -m gspgemma benchmark-matrix --dataset examples/qa_gold_v2.json --corpus-dir examples/eval_corpus_v2 --store sqlite --provider ollama --models gemma2:2b,gemma3:4b,gemma4:e2b,gemma4:e4b --thinking-modes off,on --skip-missing-models
+uv run python -m gspgemma benchmark-matrix --dataset examples/qa_gold_v2.json --corpus-dir examples/eval_corpus_v2 --store sqlite --provider ollama --models gemma4:e2b,gemma4:e4b --thinking-modes off,on
 ```
 
 Gemma 4 thinking is treated as an experiment variable. It is not used to canonicalize GSP
@@ -72,7 +72,7 @@ Spanish reports:
 
 ```powershell
 uv run python -m gspgemma --reports-dir reports-es ingest examples/eval_corpus_v2_es --store sqlite
-uv run python -m gspgemma --reports-dir reports-es benchmark --dataset examples/qa_gold_v2_es.json --corpus-dir examples/eval_corpus_v2_es --store sqlite --provider ollama --model gemma2:2b
+uv run python -m gspgemma --reports-dir reports-es benchmark --dataset examples/qa_gold_v2_es.json --corpus-dir examples/eval_corpus_v2_es --store sqlite --provider ollama --model gemma4:e2b --think auto
 uv run python -m gspgemma ui --reports reports --build-only
 ```
 

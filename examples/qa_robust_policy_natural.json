@@ -1,0 +1,502 @@
+[
+  {
+    "id": "policy-natural-q01",
+    "category": "development",
+    "development_type": "implementation_planning",
+    "difficulty": "hard",
+    "query": "A release owner needs a policy-compliant publication plan. What sequence of checks should happen before benchmark results are accepted?",
+    "expected_claims": [
+      "Contract validation MUST pass before a benchmark can be published.",
+      "Fixture replay MUST pass before benchmark execution is accepted.",
+      "Expected claims MUST remain post-hoc and MUST NOT appear in comparable runtime prompts.",
+      "Compiled answers MUST cite evidence IDs from selected evidence.",
+      "The UI MAY explain reports but MUST NOT replace compiler execution or schema validation.",
+      "Current policy supersedes legacy notes when release gates disagree.",
+      "Mock benchmarks are allowed in CI."
+    ],
+    "relevant_sources": [
+      "01_current_policy.md",
+      "02_legacy_policy.md",
+      "03_exceptions.md",
+      "04_prohibitions.md",
+      "05_conditions.md"
+    ],
+    "natural_question": true,
+    "template_risk": "low_no_fixed_suffix"
+  },
+  {
+    "id": "policy-natural-q02",
+    "category": "development",
+    "development_type": "e2e_audit",
+    "difficulty": "hard",
+    "query": "Audit the policy path from contract gates to UI claims. What evidence should a reviewer inspect before accepting the demo?",
+    "expected_claims": [
+      "Fixture replay MUST pass before benchmark execution is accepted.",
+      "Expected claims MUST remain post-hoc and MUST NOT appear in comparable runtime prompts.",
+      "Compiled answers MUST cite evidence IDs from selected evidence.",
+      "The UI MAY explain reports but MUST NOT replace compiler execution or schema validation.",
+      "Current policy supersedes legacy notes when release gates disagree.",
+      "Mock benchmarks are allowed in CI.",
+      "Missing external models may be skipped in cross-model robustness reports."
+    ],
+    "relevant_sources": [
+      "01_current_policy.md",
+      "02_legacy_policy.md",
+      "03_exceptions.md",
+      "04_prohibitions.md",
+      "05_conditions.md"
+    ],
+    "natural_question": true,
+    "template_risk": "low_no_fixed_suffix"
+  },
+  {
+    "id": "policy-natural-q03",
+    "category": "development",
+    "development_type": "failure_diagnosis",
+    "difficulty": "hard",
+    "query": "Diagnose what went wrong if a policy report mixes mock and Ollama results, hides a RAG win, or publishes after fixture replay fails.",
+    "expected_claims": [
+      "Expected claims MUST remain post-hoc and MUST NOT appear in comparable runtime prompts.",
+      "Compiled answers MUST cite evidence IDs from selected evidence.",
+      "The UI MAY explain reports but MUST NOT replace compiler execution or schema validation.",
+      "Current policy supersedes legacy notes when release gates disagree.",
+      "Mock benchmarks are allowed in CI.",
+      "Missing external models may be skipped in cross-model robustness reports.",
+      "Oracle runs may use expected claims only when explicitly marked non-comparable."
+    ],
+    "relevant_sources": [
+      "01_current_policy.md",
+      "02_legacy_policy.md",
+      "03_exceptions.md",
+      "04_prohibitions.md",
+      "05_conditions.md"
+    ],
+    "natural_question": true,
+    "template_risk": "low_no_fixed_suffix"
+  },
+  {
+    "id": "policy-natural-q04",
+    "category": "development",
+    "development_type": "fix_prioritization",
+    "difficulty": "hard",
+    "query": "Prioritize policy fixes for a portfolio release where contract gates, expected claims, and deferred features are being confused.",
+    "expected_claims": [
+      "Compiled answers MUST cite evidence IDs from selected evidence.",
+      "The UI MAY explain reports but MUST NOT replace compiler execution or schema validation.",
+      "Current policy supersedes legacy notes when release gates disagree.",
+      "Mock benchmarks are allowed in CI.",
+      "Missing external models may be skipped in cross-model robustness reports.",
+      "Oracle runs may use expected claims only when explicitly marked non-comparable.",
+      "The portfolio slice MUST NOT implement authentication."
+    ],
+    "relevant_sources": [
+      "01_current_policy.md",
+      "02_legacy_policy.md",
+      "03_exceptions.md",
+      "04_prohibitions.md",
+      "05_conditions.md"
+    ],
+    "natural_question": true,
+    "template_risk": "low_no_fixed_suffix"
+  },
+  {
+    "id": "policy-natural-q05",
+    "category": "development",
+    "development_type": "insufficient_evidence",
+    "difficulty": "hard",
+    "query": "What should the answer say when the policy corpus does not prove production connector support or dense retrieval quality?",
+    "expected_claims": [
+      "The UI MAY explain reports but MUST NOT replace compiler execution or schema validation.",
+      "Current policy supersedes legacy notes when release gates disagree.",
+      "Mock benchmarks are allowed in CI.",
+      "Missing external models may be skipped in cross-model robustness reports.",
+      "Oracle runs may use expected claims only when explicitly marked non-comparable.",
+      "The portfolio slice MUST NOT implement authentication.",
+      "The portfolio slice MUST NOT implement MT5 trading execution."
+    ],
+    "relevant_sources": [
+      "01_current_policy.md",
+      "02_legacy_policy.md",
+      "03_exceptions.md",
+      "04_prohibitions.md",
+      "05_conditions.md"
+    ],
+    "natural_question": true,
+    "template_risk": "low_no_fixed_suffix"
+  },
+  {
+    "id": "policy-natural-q06",
+    "category": "development",
+    "development_type": "route_comparison",
+    "difficulty": "hard",
+    "query": "Compare how policy evidence should be handled by RAG and compiled when the answer must preserve MUST and MUST_NOT rules.",
+    "expected_claims": [
+      "Current policy supersedes legacy notes when release gates disagree.",
+      "Mock benchmarks are allowed in CI.",
+      "Missing external models may be skipped in cross-model robustness reports.",
+      "Oracle runs may use expected claims only when explicitly marked non-comparable.",
+      "The portfolio slice MUST NOT implement authentication.",
+      "The portfolio slice MUST NOT implement MT5 trading execution.",
+      "If evidence is insufficient, the answer must say that validated evidence is insufficient."
+    ],
+    "relevant_sources": [
+      "01_current_policy.md",
+      "02_legacy_policy.md",
+      "03_exceptions.md",
+      "04_prohibitions.md",
+      "05_conditions.md"
+    ],
+    "natural_question": true,
+    "template_risk": "low_no_fixed_suffix"
+  },
+  {
+    "id": "policy-natural-q07",
+    "category": "development",
+    "development_type": "constraint_decision",
+    "difficulty": "hard",
+    "query": "Decide which requested features are blocked by the policy slice and which are allowed only as local or diagnostic paths.",
+    "expected_claims": [
+      "Mock benchmarks are allowed in CI.",
+      "Missing external models may be skipped in cross-model robustness reports.",
+      "Oracle runs may use expected claims only when explicitly marked non-comparable.",
+      "The portfolio slice MUST NOT implement authentication.",
+      "The portfolio slice MUST NOT implement MT5 trading execution.",
+      "If evidence is insufficient, the answer must say that validated evidence is insufficient.",
+      "If RAG wins on a row, the row must be audited rather than hidden."
+    ],
+    "relevant_sources": [
+      "01_current_policy.md",
+      "02_legacy_policy.md",
+      "03_exceptions.md",
+      "04_prohibitions.md",
+      "05_conditions.md"
+    ],
+    "natural_question": true,
+    "template_risk": "low_no_fixed_suffix"
+  },
+  {
+    "id": "policy-natural-q08",
+    "category": "development",
+    "development_type": "version_contradiction",
+    "difficulty": "hard",
+    "query": "Older policy notes allow manual review and graph-first demos. Which current rules override them, and how should the conflict be cited?",
+    "expected_claims": [
+      "Contract validation MUST pass before a benchmark can be published.",
+      "Fixture replay MUST pass before benchmark execution is accepted.",
+      "Expected claims MUST remain post-hoc and MUST NOT appear in comparable runtime prompts.",
+      "Compiled answers MUST cite evidence IDs from selected evidence.",
+      "The UI MAY explain reports but MUST NOT replace compiler execution or schema validation.",
+      "Current policy supersedes legacy notes when release gates disagree.",
+      "Mock benchmarks are allowed in CI."
+    ],
+    "relevant_sources": [
+      "01_current_policy.md",
+      "02_legacy_policy.md",
+      "03_exceptions.md",
+      "04_prohibitions.md",
+      "05_conditions.md"
+    ],
+    "natural_question": true,
+    "template_risk": "low_no_fixed_suffix"
+  },
+  {
+    "id": "policy-natural-q09",
+    "category": "development",
+    "development_type": "multi_stage_plan",
+    "difficulty": "hard",
+    "query": "Build a policy-safe multi-stage plan for publishing benchmark results, from contract gates through human review.",
+    "expected_claims": [
+      "Fixture replay MUST pass before benchmark execution is accepted.",
+      "Expected claims MUST remain post-hoc and MUST NOT appear in comparable runtime prompts.",
+      "Compiled answers MUST cite evidence IDs from selected evidence.",
+      "The UI MAY explain reports but MUST NOT replace compiler execution or schema validation.",
+      "Current policy supersedes legacy notes when release gates disagree.",
+      "Mock benchmarks are allowed in CI.",
+      "Missing external models may be skipped in cross-model robustness reports."
+    ],
+    "relevant_sources": [
+      "01_current_policy.md",
+      "02_legacy_policy.md",
+      "03_exceptions.md",
+      "04_prohibitions.md",
+      "05_conditions.md"
+    ],
+    "natural_question": true,
+    "template_risk": "low_no_fixed_suffix"
+  },
+  {
+    "id": "policy-natural-q10",
+    "category": "development",
+    "development_type": "recruiter_explanation",
+    "difficulty": "hard",
+    "query": "Explain the policy discipline of the project to a recruiter: what is allowed, what is prohibited, and why that matters for AI engineering.",
+    "expected_claims": [
+      "Expected claims MUST remain post-hoc and MUST NOT appear in comparable runtime prompts.",
+      "Compiled answers MUST cite evidence IDs from selected evidence.",
+      "The UI MAY explain reports but MUST NOT replace compiler execution or schema validation.",
+      "Current policy supersedes legacy notes when release gates disagree.",
+      "Mock benchmarks are allowed in CI.",
+      "Missing external models may be skipped in cross-model robustness reports.",
+      "Oracle runs may use expected claims only when explicitly marked non-comparable."
+    ],
+    "relevant_sources": [
+      "01_current_policy.md",
+      "02_legacy_policy.md",
+      "03_exceptions.md",
+      "04_prohibitions.md",
+      "05_conditions.md"
+    ],
+    "natural_question": true,
+    "template_risk": "low_no_fixed_suffix"
+  },
+  {
+    "id": "policy-natural-q11",
+    "category": "development",
+    "development_type": "implementation_planning",
+    "difficulty": "hard",
+    "query": "Use the policy documents to design a release flow that separates CI allowances, local demos, oracle runs, and primary results.",
+    "expected_claims": [
+      "Compiled answers MUST cite evidence IDs from selected evidence.",
+      "The UI MAY explain reports but MUST NOT replace compiler execution or schema validation.",
+      "Current policy supersedes legacy notes when release gates disagree.",
+      "Mock benchmarks are allowed in CI.",
+      "Missing external models may be skipped in cross-model robustness reports.",
+      "Oracle runs may use expected claims only when explicitly marked non-comparable.",
+      "The portfolio slice MUST NOT implement authentication."
+    ],
+    "relevant_sources": [
+      "01_current_policy.md",
+      "02_legacy_policy.md",
+      "03_exceptions.md",
+      "04_prohibitions.md",
+      "05_conditions.md"
+    ],
+    "natural_question": true,
+    "template_risk": "low_no_fixed_suffix"
+  },
+  {
+    "id": "policy-natural-q12",
+    "category": "development",
+    "development_type": "e2e_audit",
+    "difficulty": "hard",
+    "query": "A reviewer suspects the UI is being used as validation. How should the policy audit correct that?",
+    "expected_claims": [
+      "The UI MAY explain reports but MUST NOT replace compiler execution or schema validation.",
+      "Current policy supersedes legacy notes when release gates disagree.",
+      "Mock benchmarks are allowed in CI.",
+      "Missing external models may be skipped in cross-model robustness reports.",
+      "Oracle runs may use expected claims only when explicitly marked non-comparable.",
+      "The portfolio slice MUST NOT implement authentication.",
+      "The portfolio slice MUST NOT implement MT5 trading execution."
+    ],
+    "relevant_sources": [
+      "01_current_policy.md",
+      "02_legacy_policy.md",
+      "03_exceptions.md",
+      "04_prohibitions.md",
+      "05_conditions.md"
+    ],
+    "natural_question": true,
+    "template_risk": "low_no_fixed_suffix"
+  },
+  {
+    "id": "policy-natural-q13",
+    "category": "development",
+    "development_type": "failure_diagnosis",
+    "difficulty": "hard",
+    "query": "Which policy failures would make a benchmark non-publication-ready, even if the answers sound fluent?",
+    "expected_claims": [
+      "Current policy supersedes legacy notes when release gates disagree.",
+      "Mock benchmarks are allowed in CI.",
+      "Missing external models may be skipped in cross-model robustness reports.",
+      "Oracle runs may use expected claims only when explicitly marked non-comparable.",
+      "The portfolio slice MUST NOT implement authentication.",
+      "The portfolio slice MUST NOT implement MT5 trading execution.",
+      "If evidence is insufficient, the answer must say that validated evidence is insufficient."
+    ],
+    "relevant_sources": [
+      "01_current_policy.md",
+      "02_legacy_policy.md",
+      "03_exceptions.md",
+      "04_prohibitions.md",
+      "05_conditions.md"
+    ],
+    "natural_question": true,
+    "template_risk": "low_no_fixed_suffix"
+  },
+  {
+    "id": "policy-natural-q14",
+    "category": "development",
+    "development_type": "fix_prioritization",
+    "difficulty": "hard",
+    "query": "What should be fixed first when policy, UI narrative, and benchmark claims disagree?",
+    "expected_claims": [
+      "Mock benchmarks are allowed in CI.",
+      "Missing external models may be skipped in cross-model robustness reports.",
+      "Oracle runs may use expected claims only when explicitly marked non-comparable.",
+      "The portfolio slice MUST NOT implement authentication.",
+      "The portfolio slice MUST NOT implement MT5 trading execution.",
+      "If evidence is insufficient, the answer must say that validated evidence is insufficient.",
+      "If RAG wins on a row, the row must be audited rather than hidden."
+    ],
+    "relevant_sources": [
+      "01_current_policy.md",
+      "02_legacy_policy.md",
+      "03_exceptions.md",
+      "04_prohibitions.md",
+      "05_conditions.md"
+    ],
+    "natural_question": true,
+    "template_risk": "low_no_fixed_suffix"
+  },
+  {
+    "id": "policy-natural-q15",
+    "category": "development",
+    "development_type": "insufficient_evidence",
+    "difficulty": "hard",
+    "query": "A stakeholder asks for a production-readiness claim from policy docs alone. What conservative answer is supported?",
+    "expected_claims": [
+      "Contract validation MUST pass before a benchmark can be published.",
+      "Fixture replay MUST pass before benchmark execution is accepted.",
+      "Expected claims MUST remain post-hoc and MUST NOT appear in comparable runtime prompts.",
+      "Compiled answers MUST cite evidence IDs from selected evidence.",
+      "The UI MAY explain reports but MUST NOT replace compiler execution or schema validation.",
+      "Current policy supersedes legacy notes when release gates disagree.",
+      "Mock benchmarks are allowed in CI."
+    ],
+    "relevant_sources": [
+      "01_current_policy.md",
+      "02_legacy_policy.md",
+      "03_exceptions.md",
+      "04_prohibitions.md",
+      "05_conditions.md"
+    ],
+    "natural_question": true,
+    "template_risk": "low_no_fixed_suffix"
+  },
+  {
+    "id": "policy-natural-q16",
+    "category": "development",
+    "development_type": "route_comparison",
+    "difficulty": "hard",
+    "query": "Where can RAG compete, and where does compiled add value for policy decisions with gates and prohibitions?",
+    "expected_claims": [
+      "Fixture replay MUST pass before benchmark execution is accepted.",
+      "Expected claims MUST remain post-hoc and MUST NOT appear in comparable runtime prompts.",
+      "Compiled answers MUST cite evidence IDs from selected evidence.",
+      "The UI MAY explain reports but MUST NOT replace compiler execution or schema validation.",
+      "Current policy supersedes legacy notes when release gates disagree.",
+      "Mock benchmarks are allowed in CI.",
+      "Missing external models may be skipped in cross-model robustness reports."
+    ],
+    "relevant_sources": [
+      "01_current_policy.md",
+      "02_legacy_policy.md",
+      "03_exceptions.md",
+      "04_prohibitions.md",
+      "05_conditions.md"
+    ],
+    "natural_question": true,
+    "template_risk": "low_no_fixed_suffix"
+  },
+  {
+    "id": "policy-natural-q17",
+    "category": "development",
+    "development_type": "constraint_decision",
+    "difficulty": "hard",
+    "query": "Use the policy corpus to decide what the portfolio must not implement, even if it would make the demo look bigger.",
+    "expected_claims": [
+      "Expected claims MUST remain post-hoc and MUST NOT appear in comparable runtime prompts.",
+      "Compiled answers MUST cite evidence IDs from selected evidence.",
+      "The UI MAY explain reports but MUST NOT replace compiler execution or schema validation.",
+      "Current policy supersedes legacy notes when release gates disagree.",
+      "Mock benchmarks are allowed in CI.",
+      "Missing external models may be skipped in cross-model robustness reports.",
+      "Oracle runs may use expected claims only when explicitly marked non-comparable."
+    ],
+    "relevant_sources": [
+      "01_current_policy.md",
+      "02_legacy_policy.md",
+      "03_exceptions.md",
+      "04_prohibitions.md",
+      "05_conditions.md"
+    ],
+    "natural_question": true,
+    "template_risk": "low_no_fixed_suffix"
+  },
+  {
+    "id": "policy-natural-q18",
+    "category": "development",
+    "development_type": "version_contradiction",
+    "difficulty": "hard",
+    "query": "Resolve a policy disagreement between legacy notes and current release gates without hiding either side.",
+    "expected_claims": [
+      "Compiled answers MUST cite evidence IDs from selected evidence.",
+      "The UI MAY explain reports but MUST NOT replace compiler execution or schema validation.",
+      "Current policy supersedes legacy notes when release gates disagree.",
+      "Mock benchmarks are allowed in CI.",
+      "Missing external models may be skipped in cross-model robustness reports.",
+      "Oracle runs may use expected claims only when explicitly marked non-comparable.",
+      "The portfolio slice MUST NOT implement authentication."
+    ],
+    "relevant_sources": [
+      "01_current_policy.md",
+      "02_legacy_policy.md",
+      "03_exceptions.md",
+      "04_prohibitions.md",
+      "05_conditions.md"
+    ],
+    "natural_question": true,
+    "template_risk": "low_no_fixed_suffix"
+  },
+  {
+    "id": "policy-natural-q19",
+    "category": "development",
+    "development_type": "multi_stage_plan",
+    "difficulty": "hard",
+    "query": "What staged process keeps expected claims post-hoc while still producing useful reports for a recruiter?",
+    "expected_claims": [
+      "The UI MAY explain reports but MUST NOT replace compiler execution or schema validation.",
+      "Current policy supersedes legacy notes when release gates disagree.",
+      "Mock benchmarks are allowed in CI.",
+      "Missing external models may be skipped in cross-model robustness reports.",
+      "Oracle runs may use expected claims only when explicitly marked non-comparable.",
+      "The portfolio slice MUST NOT implement authentication.",
+      "The portfolio slice MUST NOT implement MT5 trading execution."
+    ],
+    "relevant_sources": [
+      "01_current_policy.md",
+      "02_legacy_policy.md",
+      "03_exceptions.md",
+      "04_prohibitions.md",
+      "05_conditions.md"
+    ],
+    "natural_question": true,
+    "template_risk": "low_no_fixed_suffix"
+  },
+  {
+    "id": "policy-natural-q20",
+    "category": "development",
+    "development_type": "recruiter_explanation",
+    "difficulty": "hard",
+    "query": "How should the portfolio narrative present policy constraints as engineering rigor instead of missing product features?",
+    "expected_claims": [
+      "Current policy supersedes legacy notes when release gates disagree.",
+      "Mock benchmarks are allowed in CI.",
+      "Missing external models may be skipped in cross-model robustness reports.",
+      "Oracle runs may use expected claims only when explicitly marked non-comparable.",
+      "The portfolio slice MUST NOT implement authentication.",
+      "The portfolio slice MUST NOT implement MT5 trading execution.",
+      "If evidence is insufficient, the answer must say that validated evidence is insufficient."
+    ],
+    "relevant_sources": [
+      "01_current_policy.md",
+      "02_legacy_policy.md",
+      "03_exceptions.md",
+      "04_prohibitions.md",
+      "05_conditions.md"
+    ],
+    "natural_question": true,
+    "template_risk": "low_no_fixed_suffix"
+  }
+]

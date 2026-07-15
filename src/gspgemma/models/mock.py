@@ -36,12 +36,21 @@ def answer_with_mock(
         if projection_bundle["abstention_policy"]["should_abstain"]:
             answer = "Insufficient validated compiled evidence to answer confidently."
         else:
+            answer_units = projection_bundle.get("profile", {}).get("answer_units", [])
             claim_cards = projection_bundle.get("profile", {}).get("claim_cards", [])
-            claim_text = (
-                str(claim_cards[0].get("claim_text", ""))
-                if claim_cards
-                else f"Compiled evidence supports the answer to: {query}"
-            )
+            unit_claims = [
+                str(unit.get("claim_text", "")).rstrip(".")
+                for unit in answer_units[:3]
+                if unit.get("claim_text")
+            ]
+            if unit_claims:
+                claim_text = ". ".join(unit_claims)
+            else:
+                claim_text = (
+                    str(claim_cards[0].get("claim_text", ""))
+                    if claim_cards
+                    else f"Compiled evidence supports the answer to: {query}"
+                )
             citation_text = ", ".join(citations)
             answer = f"{claim_text}. Citations: {citation_text}"
     elif mode == "rag" and evidence_bundle:

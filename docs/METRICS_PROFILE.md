@@ -29,7 +29,7 @@ from `reports/ui/index.html` through the language selector.
 
 ## Metrics
 
-### input_token_count
+### input_token_count (legacy context estimate)
 
 Estimated input token count for the mode.
 
@@ -38,6 +38,25 @@ Estimated input token count for the mode.
 - `graph-compiled`: tokens in graph-projected injected blocks.
 
 The estimator is intentionally deterministic and local: whitespace token count with a lower bound of 1.
+It must not be used for release token-efficiency claims because it excludes instructions,
+output contracts, and provider serialization.
+
+### prompt_token_count / output_token_count / total_model_token_count
+
+Provider-reported token counts from Ollama (`prompt_eval_count` and `eval_count`).
+For the mock provider, the same fields use a deterministic whitespace estimate.
+`total_model_token_count` is their sum and is the release denominator for token efficiency.
+
+### pipeline stage latency
+
+Every row persists retrieval, compilation, projection, generation, finalization,
+evaluation, and total pipeline milliseconds. RAG has zero compilation/projection cost;
+compiled includes those deterministic stages.
+
+### quality_per_1k_total_model_tokens
+
+`quality_score / total_model_token_count * 1000`. This replaces the old projected-context
+ratio in release claims. `quality_per_1k_input_tokens` remains legacy compatibility only.
 
 ### citation_validity
 
@@ -67,6 +86,9 @@ The evaluator splits the answer into simple claims and checks whether cited evid
 compiled claim cards, contains enough overlapping non-stopword terms to support each claim.
 Version/model tokens containing digits must match exactly, so `gemma2:2b` is not treated as
 support for `qwen2.5:3b`.
+Composite claims may be supported by multiple citations when the aggregate cited text covers
+the claim. This prevents a valid multi-citation answer from being penalized because no single
+citation contains every term.
 
 ### unsupported_claim_rate
 
@@ -111,6 +133,23 @@ Whether the provider returned parseable JSON with `answer` and `citations`.
 
 - `1.0`: provider output was valid JSON.
 - `0.0`: provider output was preserved as text fallback with empty citations.
+
+For `compiled`, this field is legacy compatibility only. The v3 compiled prompt
+intentionally allows structured prose with inline citations instead of forcing JSON output.
+Use `structured_output_validity` to judge whether the output was accepted by the parser and
+post-answer verifier.
+
+### structured_output_validity
+
+Whether the mode produced a parseable, auditable answer structure for benchmark scoring.
+
+- `1.0`: JSON, structured text, or deterministic compiled finalization yielded answer text
+  plus citations that can be checked.
+- `0.0`: the output could not be converted into an auditable answer payload.
+
+For `raw` and `rag`, this usually matches JSON validity. For `compiled`, it is the primary
+format-validity metric because the model receives an answer plan and may return structured
+text with inline citations.
 
 ### abstention_rate
 
@@ -157,6 +196,9 @@ Whether the answer is concise and starts directly with substantive content.
 - `1.0`: direct answer with at most three extracted answer claims.
 - `0.0`: empty, prefaced, refusal-like, or overly broad answer surface.
 
+Clean bullet or numbered enumerations also count as direct answers even when they contain more
+than three units, because enumeration questions can require four or more cited items.
+
 ### small_model_efficiency_score
 
 Composite portfolio metric for Gemma-class local models.
@@ -177,6 +219,25 @@ not replace deterministic citation validity or claim support.
 Deterministic answer quality score. It combines claim support, expected-claim support, citation
 ID validity, valid JSON, directness, unsupported-claim penalty, and extra-claim penalty.
 
+### quality_content
+
+Diagnostic content-quality score. It intentionally excludes `claim_support_rate` and
+`unsupported_claim_rate` from the headline quality formula because those fields can be
+partly guaranteed by compiled citation binding and finalization. The remaining components
+are renormalized:
+
+```text
+quality_content =
+  (expected_support * 0.25
+   + citation_id_validity * 0.15
+   + structured_output_validity * 0.10
+   + direct_answer_rate * 0.10
+   + (1 - extra_claim_rate) * 0.05) / 0.65
+```
+
+This is a diagnostic metric for auditing whether `compiled` improves information coverage,
+not only structural support/citation mechanics.
+
 ### certainty_score
 
 Grounded certainty proxy. It rewards supported cited answers and correct abstention behavior.
@@ -186,6 +247,58 @@ to be confident.
 ### complexity_score
 
 Dataset-derived complexity value: `easy = 1`, `medium = 2`, `hard = 3`.
+
+### answer_unit_coverage_rate
+
+Compiled-plan coverage metric. For `compiled` and `graph-compiled`, it measures the fraction
+of required `answer_units` from the executable `TaskProjectionBundle.profile` plan that are
+either answered with a valid required citation or explicitly listed in `unsupported_claims`.
+For `raw` and `rag`, the value is `0.0` because those modes do not receive a compiled answer
+plan. Human-facing reports and the Trace Explorer show this as `N/A` for RAG because it is
+not a neutral text-quality metric for that mode; the JSON field remains numeric for
+backward-compatible aggregation.
+
+### post_answer_verifier_pass_rate
+
+Deterministic verifier result for compiled answer plans.
+
+- `1.0`: every required answer unit was covered and cited, with no invalid citations.
+- `0.0`: at least one required unit was missing, cited incorrectly, or the mode has no compiled
+  answer plan.
+
+In `compiled` v3, the comparable primary row may include a deterministic finalization step that
+uses only selected claim cards, required units, quotes, and citations already present in the
+`TaskProjectionBundle`. It does not read `expected_claims` and therefore is not an oracle repair.
+
+### repair_needed_rate
+
+Whether the post-answer verifier generated a deterministic repair candidate.
+
+- `1.0`: the primary compiled answer missed at least one required unit and a candidate repair
+  was produced.
+- `0.0`: no repair was needed, no compiled plan existed, or repair was not possible.
+
+The repair candidate is audit data. It is not applied to the primary comparable answer.
+
+### repair_candidate_unit_coverage_rate
+
+Answer-unit coverage that the deterministic repair candidate would achieve if inspected as a
+separate output. This is a diagnostic upper bound for local repair, not a replacement for the
+primary answer metrics.
+
+### model_repair_run_rate
+
+Whether the explicit non-primary model repair protocol produced a model repair candidate.
+
+- `1.0`: protocol `answer_plan_repair_eval` generated a repair candidate for the row.
+- `0.0`: model repair was not requested, was not needed, was not applicable, or could not run.
+
+This is separate from deterministic repair and never mutates the primary answer.
+
+### model_repair_candidate_unit_coverage_rate
+
+Answer-unit coverage achieved by the non-primary model repair candidate. It is only meaningful
+for protocol `answer_plan_repair_eval`; comparable primary protocol runs keep it at `0.0`.
 
 ### expected_claim_coverage
 
@@ -262,6 +375,9 @@ Whether a graph-compiled row surfaced conflict cards when contradiction clusters
 
 - `rows`: per-question, per-mode metric records.
 - `metrics`: arithmetic mean per mode for each metric.
+- `diagnostic_metrics`: arithmetic mean per mode without comparable-eligibility filtering.
+  This exists for non-primary protocols such as `answer_plan_repair_eval`; do not use it as
+  the official comparable benchmark table.
 - `metrics_by_difficulty`: arithmetic mean per difficulty and mode.
 - `complexity_stress`: quality retention and degradation by difficulty.
 - `gsp_scope_overview`: compact view of quality, certainty, complexity, efficiency, graph, and thinking.
@@ -274,11 +390,15 @@ Whether a graph-compiled row surfaced conflict cards when contradiction clusters
 
 `model_runs.jsonl` stores prompts, answers, citations, parse status, latency, token counts when available, and raw provider response per row.
 
-Compiled rows also include `unsupported_claims` and `claim_cards` in benchmark traces. A claim
-card is the compact compiled unit sent to the model: claim text, evidence ID, supporting quote,
-source ID, support hash, and support status.
+Compiled rows also include `unsupported_claims`, `claim_cards`, `answer_plan`, and optional
+`compiled_finalization` in benchmark traces. A claim card is the compact compiled unit sent to
+the model: claim text, canonical answer text, evidence ID, supporting quote, source ID, support
+hash, local context, scope, condition, modality, and support status.
 For multi-hop, contradiction, and version-conflict questions, compiled rows may include one
 `secondary_quote` per claim card plus a `coverage_summary` with query terms covered and missing.
+The v3 compiled prompt sends `ANSWER_PLAN`, `QUESTION_SLOTS`, `REQUIRED_UNITS`,
+`ANSWER_BLUEPRINT`, `CLAIM_CARDS`, `CITATION_BINDINGS`, and `FORBIDDEN_OUTPUTS` instead of a
+plain claim dump.
 
 Graph-compiled rows also include `graph_task_packet`: selected claim cards, path cards,
 conflict cards, mandatory citations, selected node/edge counts, and the explicit instruction
@@ -288,7 +408,14 @@ not to infer beyond the packet. The offline graph remains richer than what the L
 
 `benchmark_traces/` stores one navigable HTML/JSON trace per benchmark question. These traces explain the rows behind the aggregate metrics.
 
-`ui/index.html` is the interactive Trace Explorer. It loads the generated report data embedded by `gspgemma ui` or by the benchmark command and provides mode tabs, prompt/answer panels, metrics, evidence inspection, and corpus chunk search.
+`ui/index.html` is the interactive Trace Explorer. It loads the generated report data embedded
+by `gspgemma ui` or by the benchmark command and provides mode tabs, prompt/answer panels,
+compiled plan/finalization panels, metrics, evidence inspection, and corpus chunk search.
+
+`REPORT_QUESTION_DEPTH_AUDIT.md` classifies benchmark questions as `short_answer`,
+`multi_part`, or `development` using query length, expected claim count, and expected answer
+surface. It exists to disclose whether a run mainly tests compact factual precision or also
+tests long-form planning and synthesis.
 
 When both `reports/` and `reports-es/` exist, `gspgemma ui --reports reports --build-only`
 embeds both variants. The selector changes the benchmark rows, stored corpus chunks,

@@ -37,6 +37,69 @@ def seed_reports(root) -> None:
         ),
         encoding="utf-8",
     )
+    (root / "dataset_robustness_audit.json").write_text(
+        json.dumps(
+            {
+                "implemented_total": 66,
+                "exact_distribution_total": 66,
+                "status": "pass",
+            }
+        ),
+        encoding="utf-8",
+    )
+    (root / "topk_sensitivity.json").write_text(
+        json.dumps(
+            {
+                "runs": [
+                    {
+                        "model": "mock",
+                        "top_k": 8,
+                        "metrics": {
+                            "rag": {"quality_score": 0.7},
+                            "compiled": {"quality_score": 0.9},
+                        },
+                    }
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    (root / "compiled_ablation.json").write_text(
+        json.dumps(
+            {
+                "metrics": {
+                    "compiled_full": {
+                        "quality_score": 0.9,
+                        "claim_support_rate": 1.0,
+                        "unsupported_claim_rate": 0.0,
+                    },
+                    "compiled_no_answer_units": {
+                        "quality_score": 0.4,
+                        "claim_support_rate": 0.5,
+                        "unsupported_claim_rate": 0.5,
+                    },
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
+    (root / "statistical_robustness.json").write_text(
+        json.dumps({"combined": {"quality_score": {"mean": 0.2, "ci_low": 0.1, "ci_high": 0.3}}}),
+        encoding="utf-8",
+    )
+    (root / "cross_model_generalization.json").write_text(
+        json.dumps(
+            {
+                "conclusion": "architecture_portable_signal",
+                "families_with_compiled_win": ["gemma", "mock"],
+            }
+        ),
+        encoding="utf-8",
+    )
+    (root / "human_eval_pack.json").write_text(
+        json.dumps({"checked_count": 2}),
+        encoding="utf-8",
+    )
     (root / "trace.json").write_text(
         json.dumps(
             {
@@ -60,12 +123,60 @@ def seed_reports(root) -> None:
                     {
                         "mode": "raw",
                         "category": "direct",
+                        "development_type": "implementation_planning",
                         "difficulty": "easy",
                         "prompt": "raw prompt",
                         "answer": "raw answer",
+                        "primary_answer_before_finalization": "raw answer before finalizer",
+                        "compiled_finalization": {
+                            "status": "applied",
+                            "added_units": ["unit-001"],
+                        },
                         "citations": [],
                         "claim_cards": [],
                         "coverage_summary": {},
+                        "bundle_snapshot": {
+                            "task_projection_bundle": {
+                                "profile": {
+                                    "answer_plan": {
+                                        "plan_id": "gspgemma-answer-plan-v3",
+                                        "question_slots": [{"slot_id": "slot-001"}],
+                                        "coverage_matrix": [
+                                            {
+                                                "slot_id": "slot-001",
+                                                "covered": True,
+                                            }
+                                        ],
+                                    },
+                                    "answer_units": [
+                                        {
+                                            "unit_id": "unit-001",
+                                            "canonical_answer": "canonical answer",
+                                        }
+                                    ],
+                                    "answer_contract": {
+                                        "contract_id": "gspgemma-answer-contract-v3"
+                                    },
+                                    "answer_skeleton": {
+                                        "skeleton_id": "gspgemma-answer-skeleton-v3"
+                                    },
+                                }
+                            }
+                        },
+                        "post_answer_verification": {
+                            "status": "fail",
+                            "uncovered_units": [{"unit_id": "unit-001"}],
+                        },
+                        "repair_attempt": {
+                            "status": "candidate_generated",
+                            "candidate_unit_coverage_rate": 1.0,
+                        },
+                        "model_repair_attempt": {
+                            "status": "candidate_generated",
+                            "prompt": "repair prompt",
+                            "candidate_answer": {"citations": ["e1"]},
+                        },
+                        "model_repair_candidate_unit_coverage_rate": 1.0,
                         "unsupported_claims": [],
                         "citation_validity": 0.0,
                         "citation_id_validity": 0.0,
@@ -86,6 +197,112 @@ def seed_reports(root) -> None:
                         "complexity_score": 1.0,
                         "expected_claim_coverage": 0.0,
                         "expected_claim_support_rate": 0.0,
+                        "extra_claim_rate": 0.0,
+                        "abstention_correctness": 1.0,
+                        "thinking_enabled_rate": 0.0,
+                        "thinking_tokens_estimate": 0.0,
+                        "thinking_overhead_ratio": 0.0,
+                        "thinking_quality_gain": 0.0,
+                    },
+                    {
+                        "mode": "rag",
+                        "category": "development",
+                        "development_type": "multi_stage_plan",
+                        "difficulty": "hard",
+                        "prompt": "rag prompt",
+                        "answer": "rag answer",
+                        "citations": ["e1"],
+                        "claim_cards": [],
+                        "coverage_summary": {},
+                        "missed_expected_claims": [
+                            {"reason": "not_retrieved", "expected_claim": "missing"}
+                        ],
+                        "unsupported_claims": [],
+                        "citation_validity": 1.0,
+                        "citation_id_validity": 1.0,
+                        "claim_support_rate": 0.7,
+                        "unsupported_claim_rate": 0.3,
+                        "abstention_rate": 0.0,
+                        "input_token_count": 20,
+                        "context_compression_ratio": 1.0,
+                        "supported_claims_per_100_input_tokens": 3.5,
+                        "answer_quality_per_input_token": 0.03,
+                        "noise_filtering_gain": 0.0,
+                        "prompt_workload_score": 1.0,
+                        "direct_answer_rate": 1.0,
+                        "small_model_efficiency_score": 0.5,
+                        "semantic_support_similarity": 0.0,
+                        "quality_score": 0.8,
+                        "certainty_score": 0.7,
+                        "complexity_score": 1.0,
+                        "answer_unit_coverage_rate": 0.0,
+                        "expected_claim_coverage": 0.5,
+                        "expected_claim_support_rate": 0.4,
+                        "extra_claim_rate": 0.0,
+                        "abstention_correctness": 1.0,
+                        "thinking_enabled_rate": 0.0,
+                        "thinking_tokens_estimate": 0.0,
+                        "thinking_overhead_ratio": 0.0,
+                        "thinking_quality_gain": 0.0,
+                    },
+                    {
+                        "mode": "compiled",
+                        "category": "development",
+                        "development_type": "multi_stage_plan",
+                        "difficulty": "hard",
+                        "prompt": "compiled prompt",
+                        "answer": "compiled answer",
+                        "citations": ["e1"],
+                        "claim_cards": [{"claim_text": "compiled claim", "evidence_id": "e1"}],
+                        "coverage_summary": {"covered_terms": ["compiled"]},
+                        "selection_decision_log": {
+                            "version": "selection-decision-log-v3",
+                            "candidate_count": 3,
+                            "selected_count": 1,
+                            "rejected_count": 2,
+                            "limit": 10,
+                            "rejection_counts": {"available_not_selected": 2},
+                            "decisions": [
+                                {
+                                    "frame_id": "frame-001",
+                                    "claim_id": "claim-001",
+                                    "evidence_id": "e1",
+                                    "decision": "selected",
+                                    "reason": "selected_for_answer_plan",
+                                    "obligation_matches": ["reportability"],
+                                },
+                                {
+                                    "frame_id": "frame-002",
+                                    "claim_id": "claim-002",
+                                    "evidence_id": "e2",
+                                    "decision": "rejected",
+                                    "reason": "available_not_selected",
+                                    "obligation_matches": ["citation_binding"],
+                                },
+                            ],
+                        },
+                        "missed_expected_claims": [],
+                        "unsupported_claims": [],
+                        "citation_validity": 1.0,
+                        "citation_id_validity": 1.0,
+                        "claim_support_rate": 1.0,
+                        "unsupported_claim_rate": 0.0,
+                        "abstention_rate": 0.0,
+                        "input_token_count": 12,
+                        "context_compression_ratio": 1.5,
+                        "supported_claims_per_100_input_tokens": 8.3,
+                        "answer_quality_per_input_token": 0.08,
+                        "noise_filtering_gain": 0.5,
+                        "prompt_workload_score": 0.4,
+                        "direct_answer_rate": 1.0,
+                        "small_model_efficiency_score": 0.9,
+                        "semantic_support_similarity": 0.0,
+                        "quality_score": 0.9,
+                        "certainty_score": 0.9,
+                        "complexity_score": 1.0,
+                        "answer_unit_coverage_rate": 1.0,
+                        "expected_claim_coverage": 0.8,
+                        "expected_claim_support_rate": 0.7,
                         "extra_claim_rate": 0.0,
                         "abstention_correctness": 1.0,
                         "thinking_enabled_rate": 0.0,
@@ -180,6 +397,22 @@ def test_write_ui_assets_embeds_reports(tmp_path) -> None:
     assert "category:" in html
     assert "claim_cards" in html
     assert "coverage_summary" in html
+    assert "selection_decision_log" in html
+    assert "rejected_with_obligation_matches" in html
+    assert "model_repair_attempt" in html
+    assert "primary_unit_coverage" in html
+    assert "repair_prompt" in html
+    assert "answer_plan" in html
+    assert "compiled_finalization" in html
+    assert "primary_answer_before_finalization" in html
+    assert "Development Audit" in html
+    assert "Robustness" in html
+    assert "Top-k sensitivity" in html
+    assert "Ablations" in html
+    assert "architecture_portable_signal" in html
+    assert "answer units: N/A" in html
+    assert "multi_stage_plan" in html
+    assert "Critical Rows" in html
     assert "small_model_efficiency_score" in html
     assert "prompt_workload_score" in html
     assert "quality_score" in html

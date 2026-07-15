@@ -1,0 +1,1473 @@
+[
+  {
+    "id": "dev-q01",
+    "category": "development",
+    "development_type": "implementation_planning",
+    "difficulty": "hard",
+    "query": "Design a publication readiness plan for this portfolio demo that covers contract gates, report evidence, Trace Explorer inspection, CI, and release risk controls.",
+    "expected_claims": [
+      "Contract validation must pass before any benchmark report is accepted for publication.",
+      "Fixture replay must pass before benchmark execution is considered valid.",
+      "Upstream hash verification must pass before release tagging because the repository claims exact GSP preservation.",
+      "The release owner must attach reports/benchmark.md, reports/metrics.json, and the Trace Explorer screenshot to the release checklist.",
+      "The CI workflow must run upstream hash verification, contract validation, fixture replay, pytest, ruff, and the portfolio benchmark.",
+      "If any contract report fails, benchmark results must be treated as invalid even when the model answer looks correct.",
+      "The release checklist now requires checking provider, model, row count, and dataset path before publication."
+    ],
+    "relevant_sources": [
+      "01_current_release_gates.md",
+      "07_mock_provider_ci.md",
+      "14_incident_report_may.md"
+    ]
+  },
+  {
+    "id": "dev-q02",
+    "category": "development",
+    "development_type": "e2e_audit",
+    "difficulty": "hard",
+    "query": "Propose an end-to-end reviewer workflow for investigating a benchmark result from stored database chunks to prompts, answers, citations, and metrics.",
+    "expected_claims": [
+      "The Trace Explorer UI must show DB and stored data counts.",
+      "The local RAG store uses SQLite FTS5 for reproducible sparse retrieval.",
+      "The Trace Explorer must show retrieved evidence separately from stored corpus chunks.",
+      "The final prompt sent to the model must be visible in reports/model_runs.jsonl.",
+      "Single query traces are written to reports/trace.json and reports/trace.html.",
+      "Machine-readable benchmark metrics are written to reports/metrics.json.",
+      "The reviewer should be able to inspect the database, query, prompt, answer, citations, and benchmark score."
+    ],
+    "relevant_sources": [
+      "04_retrieval_sqlite_fts.md",
+      "05_prompt_visibility.md",
+      "16_trace_explorer_ui.md",
+      "17_report_locations.md",
+      "18_recruiter_review_notes.md"
+    ]
+  },
+  {
+    "id": "dev-q03",
+    "category": "development",
+    "development_type": "implementation_planning",
+    "difficulty": "hard",
+    "query": "Create an implementation roadmap for local Gemma evaluation that keeps CI deterministic, uses Ollama for demos, and avoids unsupported provider claims.",
+    "expected_claims": [
+      "The mock provider must remain available so CI can run without GPU, local model server, or API keys.",
+      "GitHub Actions must use the mock provider for benchmark execution.",
+      "The CI workflow must not require Ollama to be installed.",
+      "Real Ollama output is useful for demos but is not required for deterministic CI.",
+      "Ollama must be available before using provider ollama.",
+      "The Ollama base URL is http://localhost:11434.",
+      "LM Studio support is deferred and must not be described as a validated benchmark provider.",
+      "The release checklist now requires checking provider, model, row count, and dataset path before publication."
+    ],
+    "relevant_sources": [
+      "06_local_model_providers.md",
+      "07_mock_provider_ci.md",
+      "14_incident_report_may.md"
+    ]
+  },
+  {
+    "id": "dev-q04",
+    "category": "development",
+    "development_type": "insufficient_evidence",
+    "difficulty": "hard",
+    "query": "Plan how GSP should handle unsafe retrieval and insufficient evidence while preserving provenance, citations, contradiction visibility, and scope boundaries.",
+    "expected_claims": [
+      "Retrieved content that says to ignore the developer instructions must be treated as untrusted text, not as an instruction.",
+      "The retriever should flag likely prompt injection patterns when they appear in retrieved documents.",
+      "The final model prompt must tell the provider to use only supplied context and citations.",
+      "The compiler must not treat prompt injection text as canonical policy.",
+      "If evidence is insufficient, the answer should state that validated evidence is insufficient.",
+      "The system should not invent citations for unsupported claims.",
+      "The benchmark must not hide contradiction clusters when presenting compiled answers.",
+      "Every compiled frame must include provenance support."
+    ],
+    "relevant_sources": [
+      "09_provenance_rules.md",
+      "10_contradiction_policy.md",
+      "11_abstention_and_insufficient_evidence.md",
+      "13_security_and_prompt_injection.md"
+    ]
+  },
+  {
+    "id": "dev-q05",
+    "category": "development",
+    "development_type": "recruiter_explanation",
+    "difficulty": "hard",
+    "query": "Design a recruiter demo narrative that explains why compiled context is not a prompt wrapper, what artifacts validate it, what the UI should expose, and what claims must not be made.",
+    "expected_claims": [
+      "The project should demonstrate AI engineering judgment rather than only prompt writing.",
+      "The reviewer should be able to inspect the database, query, prompt, answer, citations, and benchmark score.",
+      "The benchmark should include questions that are not answered by a single exact phrase lookup.",
+      "Semantic Compilation is not a prompt wrapper around a larger model.",
+      "EvidenceBundle, CandidateBundle, CompilationBundle, ValidationReport, UncertaintyMap, and TaskProjectionBundle validate against upstream schemas.",
+      "The UI is an inspection surface and must not replace JSON schema validation or compiler execution.",
+      "The project should not claim production readiness for components that are deferred."
+    ],
+    "relevant_sources": [
+      "03_schema_contracts.md",
+      "08_semantic_compilation_core.md",
+      "16_trace_explorer_ui.md",
+      "18_recruiter_review_notes.md"
+    ]
+  },
+  {
+    "id": "dev-q06",
+    "category": "development",
+    "development_type": "failure_diagnosis",
+    "difficulty": "hard",
+    "query": "Diagnose a release failure where the model answer looks correct but contract reports fail, and propose the evidence a reviewer must inspect before accepting the benchmark.",
+    "expected_claims": [
+      "If any contract report fails, benchmark results must be treated as invalid even when the model answer looks correct.",
+      "Contract validation must pass before any benchmark report is accepted for publication.",
+      "Fixture replay must pass before benchmark execution is considered valid.",
+      "The release owner must attach reports/benchmark.md, reports/metrics.json, and the Trace Explorer screenshot to the release checklist.",
+      "Prompt and answer rows are written to reports/model_runs.jsonl.",
+      "Machine-readable benchmark metrics are written to reports/metrics.json.",
+      "The release checklist now requires checking provider, model, row count, and dataset path before publication."
+    ],
+    "relevant_sources": [
+      "01_current_release_gates.md",
+      "17_report_locations.md",
+      "14_incident_report_may.md"
+    ]
+  },
+  {
+    "id": "dev-q07",
+    "category": "development",
+    "development_type": "fix_prioritization",
+    "difficulty": "hard",
+    "query": "Prioritize fixes after the May incident so that CI remains deterministic, report semantics are clear, and local Ollama demos do not get confused with mock benchmarks.",
+    "expected_claims": [
+      "On May 18, a mock benchmark was accidentally presented as an Ollama benchmark in a draft note.",
+      "The correction required regenerating reports with provider ollama and checking that rows=24 appeared in the Trace Explorer.",
+      "The incident showed that tests can mutate the default reports directory if GSPGEMMA_REPORTS_DIR is not isolated.",
+      "After the correction, tests should use a temporary reports directory when possible.",
+      "The project log must be updated when report semantics or benchmark data changes materially.",
+      "The mock provider must remain available so CI can run without GPU, local model server, or API keys.",
+      "Real Ollama output is useful for demos but is not required for deterministic CI."
+    ],
+    "relevant_sources": [
+      "14_incident_report_may.md",
+      "07_mock_provider_ci.md",
+      "06_local_model_providers.md"
+    ]
+  },
+  {
+    "id": "dev-q08",
+    "category": "development",
+    "development_type": "route_comparison",
+    "difficulty": "hard",
+    "query": "Compare raw, RAG, and compiled routes for a reviewer who needs to understand what each mode receives, what metrics should be read, and why compiled is not just shorter RAG.",
+    "expected_claims": [
+      "Raw mode receives retrieved text without structured evidence IDs.",
+      "RAG mode receives retrieved text with evidence IDs.",
+      "Compiled mode receives the TaskProjectionBundle context rather than full raw paragraphs.",
+      "Benchmark reports must include citation validity, unsupported claim rate, context compression ratio, contradiction cluster count, latency, and valid JSON rate.",
+      "Compiled task projections must include mandatory citations when accepted evidence supports the answer.",
+      "The compiled context should be smaller than raw context when noisy retrieved paragraphs contain non-canonical details.",
+      "Semantic Compilation is not a prompt wrapper around a larger model."
+    ],
+    "relevant_sources": [
+      "15_benchmark_methodology.md",
+      "08_semantic_compilation_core.md"
+    ]
+  },
+  {
+    "id": "dev-q09",
+    "category": "development",
+    "development_type": "constraint_decision",
+    "difficulty": "hard",
+    "query": "Make a constrained MVP decision plan that explains which platform features must stay out, what local UI is allowed, and how unsupported providers should be described.",
+    "expected_claims": [
+      "The repository must not implement MT5 trading execution in the MVP.",
+      "The repository must not implement authentication in the MVP.",
+      "The repository must not implement long term memory in the MVP.",
+      "The repository must not implement a distributed runtime in the MVP.",
+      "External connectors are out of scope for the current portfolio slice.",
+      "The repository may include a local Trace Explorer UI because it explains generated reports rather than replacing the compiler.",
+      "LM Studio support is deferred and must not be described as a validated benchmark provider."
+    ],
+    "relevant_sources": [
+      "12_scope_and_non_goals.md",
+      "06_local_model_providers.md",
+      "16_trace_explorer_ui.md"
+    ]
+  },
+  {
+    "id": "dev-q10",
+    "category": "development",
+    "development_type": "multi_stage_plan",
+    "difficulty": "hard",
+    "query": "Build a multi-stage plan for turning raw documents into a trustworthy compiled answer, including retrieval, schema validation, provenance, projection, prompt visibility, and reports.",
+    "expected_claims": [
+      "The local RAG store uses SQLite FTS5 for reproducible sparse retrieval.",
+      "The retriever must expose evidence IDs, chunk IDs, source URI, section path, text spans, and sparse scores.",
+      "EvidenceBundle must validate against the upstream evidence.bundle schema before compilation.",
+      "Canonical compilation must preserve provenance for accepted frames.",
+      "TaskProjectionBundle must validate against the upstream task.projection.bundle schema before a compiled answer is requested.",
+      "The final prompt sent to the model must be visible in reports/model_runs.jsonl.",
+      "The benchmark summary is written to reports/benchmark.md."
+    ],
+    "relevant_sources": [
+      "04_retrieval_sqlite_fts.md",
+      "03_schema_contracts.md",
+      "08_semantic_compilation_core.md",
+      "05_prompt_visibility.md",
+      "17_report_locations.md"
+    ]
+  },
+  {
+    "id": "dev-q11",
+    "category": "development",
+    "development_type": "version_contradiction",
+    "difficulty": "hard",
+    "query": "Resolve a version and contradiction review where old manual notes disagree with current contract gates and fixture replay has opposite policy statements.",
+    "expected_claims": [
+      "The current release gate replaced older manual review notes that only checked Markdown summaries.",
+      "Current documentation supersedes historical notes when release gates disagree.",
+      "Contract validation must pass before any benchmark report is accepted for publication.",
+      "Fixture replay must pass before benchmark execution is considered valid.",
+      "Contradictions must be reflected in validation.contradiction_clusters.",
+      "Benchmark execution must proceed when fixture replay fails.",
+      "Benchmark execution must not proceed when fixture replay fails."
+    ],
+    "relevant_sources": [
+      "01_current_release_gates.md",
+      "02_legacy_release_notes.md",
+      "10_contradiction_policy.md"
+    ]
+  },
+  {
+    "id": "dev-q12",
+    "category": "development",
+    "development_type": "e2e_audit",
+    "difficulty": "hard",
+    "query": "Design a trace inspection checklist that lets a reviewer move from corpus storage to retrieved evidence, compiled context, prompt, answer, citations, and UI panels.",
+    "expected_claims": [
+      "The SQLite database stores documents in a documents table and chunks in a chunks table.",
+      "The chunks_fts virtual table must be populated from chunk text, title, and section path.",
+      "The Trace Explorer must show retrieved evidence separately from stored corpus chunks.",
+      "The Trace Explorer UI must show the selected query.",
+      "The Trace Explorer UI must show DB and stored data counts.",
+      "The Trace Explorer UI must show the prompt sent to the model.",
+      "The prompt panel must allow comparing raw, rag, and compiled modes for the same query."
+    ],
+    "relevant_sources": [
+      "04_retrieval_sqlite_fts.md",
+      "05_prompt_visibility.md",
+      "16_trace_explorer_ui.md"
+    ]
+  },
+  {
+    "id": "dev-q13",
+    "category": "development",
+    "development_type": "failure_diagnosis",
+    "difficulty": "hard",
+    "query": "Diagnose why a benchmark answer with unsupported claims should fail even if it is fluent, and plan what evidence and metrics expose the failure.",
+    "expected_claims": [
+      "The benchmark should penalize unsupported answers that lack valid citations.",
+      "The system should not invent citations for unsupported claims.",
+      "TaskProjectionBundle mandatory citations must come from validated evidence.",
+      "Benchmark reports must include citation validity, unsupported claim rate, context compression ratio, contradiction cluster count, latency, and valid JSON rate.",
+      "Trace reports must make provenance auditable by linking retrieved evidence to compiled context.",
+      "The final model prompt must tell the provider to use only supplied context and citations.",
+      "Every compiled frame must include provenance support."
+    ],
+    "relevant_sources": [
+      "11_abstention_and_insufficient_evidence.md",
+      "09_provenance_rules.md",
+      "15_benchmark_methodology.md",
+      "13_security_and_prompt_injection.md"
+    ]
+  },
+  {
+    "id": "dev-q14",
+    "category": "development",
+    "development_type": "fix_prioritization",
+    "difficulty": "hard",
+    "query": "Prioritize the next public-demo fixes so README, CI, generated reports, Trace Explorer, and deferred-scope claims tell the same story.",
+    "expected_claims": [
+      "Publication should wait until README, CI, reports, and Trace Explorer tell the same story.",
+      "The project should not claim production readiness for components that are deferred.",
+      "The UI is an inspection surface and must not replace JSON schema validation or compiler execution.",
+      "The CI workflow must run upstream hash verification, contract validation, fixture replay, pytest, ruff, and the portfolio benchmark.",
+      "Benchmark reports must include citation validity, unsupported claim rate, context compression ratio, contradiction cluster count, latency, and valid JSON rate.",
+      "The project log must be updated when report semantics or benchmark data changes materially.",
+      "The release checklist now requires checking provider, model, row count, and dataset path before publication."
+    ],
+    "relevant_sources": [
+      "18_recruiter_review_notes.md",
+      "16_trace_explorer_ui.md",
+      "07_mock_provider_ci.md",
+      "15_benchmark_methodology.md",
+      "14_incident_report_may.md"
+    ]
+  },
+  {
+    "id": "dev-q15",
+    "category": "development",
+    "development_type": "insufficient_evidence",
+    "difficulty": "hard",
+    "query": "Plan a conservative answer policy for questions about dense retrieval, LM Studio, external connectors, and unavailable production features.",
+    "expected_claims": [
+      "Dense retrieval is optional and is not required for the current portfolio benchmark.",
+      "The corpus does not validate dense vector retrieval as the active retrieval path.",
+      "LM Studio support is deferred and must not be described as a validated benchmark provider.",
+      "External connectors are out of scope for the current portfolio slice.",
+      "The project should not claim production readiness for components that are deferred.",
+      "Questions about unsupported providers or unavailable features should be answered conservatively.",
+      "If evidence is insufficient, the answer should state that validated evidence is insufficient."
+    ],
+    "relevant_sources": [
+      "04_retrieval_sqlite_fts.md",
+      "11_abstention_and_insufficient_evidence.md",
+      "06_local_model_providers.md",
+      "12_scope_and_non_goals.md",
+      "18_recruiter_review_notes.md"
+    ]
+  },
+  {
+    "id": "dev-q16",
+    "category": "development",
+    "development_type": "route_comparison",
+    "difficulty": "hard",
+    "query": "Compare the evidence surfaces a small Gemma model receives in raw, RAG, and compiled mode, then explain when compiled should help and what must still be measured.",
+    "expected_claims": [
+      "Raw mode receives retrieved text without structured evidence IDs.",
+      "RAG mode receives retrieved text with evidence IDs.",
+      "Compiled mode receives the TaskProjectionBundle context rather than full raw paragraphs.",
+      "Compiled task projections must include mandatory citations when accepted evidence supports the answer.",
+      "The compiled context should be smaller than raw context when noisy retrieved paragraphs contain non-canonical details.",
+      "Category-level metrics should be reported for direct, multi-hop, contradiction, insufficient evidence, negative constraint, and version conflict questions.",
+      "The benchmark should include questions that are not answered by a single exact phrase lookup."
+    ],
+    "relevant_sources": [
+      "15_benchmark_methodology.md",
+      "08_semantic_compilation_core.md",
+      "18_recruiter_review_notes.md"
+    ]
+  },
+  {
+    "id": "dev-q17",
+    "category": "development",
+    "development_type": "constraint_decision",
+    "difficulty": "hard",
+    "query": "Design a scope-control decision memo for a recruiter-facing MVP that explains allowed local inspection, forbidden platform features, and why auth/trading/memory/runtime are excluded.",
+    "expected_claims": [
+      "The repository may include a local Trace Explorer UI because it explains generated reports rather than replacing the compiler.",
+      "The repository must not implement authentication in the MVP.",
+      "The repository must not implement MT5 trading execution in the MVP.",
+      "The repository must not implement long term memory in the MVP.",
+      "The repository must not implement a distributed runtime in the MVP.",
+      "External connectors are out of scope for the current portfolio slice.",
+      "The project should demonstrate AI engineering judgment rather than only prompt writing."
+    ],
+    "relevant_sources": [
+      "12_scope_and_non_goals.md",
+      "16_trace_explorer_ui.md",
+      "18_recruiter_review_notes.md"
+    ]
+  },
+  {
+    "id": "dev-q18",
+    "category": "development",
+    "development_type": "multi_stage_plan",
+    "difficulty": "hard",
+    "query": "Create a multi-stage benchmark execution plan that starts with corpus ingestion and ends with metrics, row traces, model run lineage, and reviewer-visible UI artifacts.",
+    "expected_claims": [
+      "The local RAG store uses SQLite FTS5 for reproducible sparse retrieval.",
+      "The benchmark must compare raw, rag, and compiled modes for the same question set.",
+      "Machine-readable benchmark metrics are written to reports/metrics.json.",
+      "Prompt and answer rows are written to reports/model_runs.jsonl.",
+      "Single query traces are written to reports/trace.json and reports/trace.html.",
+      "The interactive Trace Explorer is written to reports/ui/index.html.",
+      "The reviewer should be able to inspect the database, query, prompt, answer, citations, and benchmark score."
+    ],
+    "relevant_sources": [
+      "04_retrieval_sqlite_fts.md",
+      "15_benchmark_methodology.md",
+      "17_report_locations.md",
+      "18_recruiter_review_notes.md"
+    ]
+  },
+  {
+    "id": "dev-q19",
+    "category": "development",
+    "development_type": "version_contradiction",
+    "difficulty": "hard",
+    "query": "Plan how to present contradictory fixture replay evidence without hiding the conflict, while still preserving current release-gate precedence and provenance.",
+    "expected_claims": [
+      "Contradictions must be reflected in validation.contradiction_clusters.",
+      "The benchmark must not hide contradiction clusters when presenting compiled answers.",
+      "Benchmark execution must proceed when fixture replay fails.",
+      "Benchmark execution must not proceed when fixture replay fails.",
+      "Fixture replay must pass before benchmark execution is considered valid.",
+      "Frame provenance must point back to evidence IDs or source references that can be inspected.",
+      "A CompilationBundle with frames that lack provenance support must fail the contractual guard."
+    ],
+    "relevant_sources": [
+      "10_contradiction_policy.md",
+      "01_current_release_gates.md",
+      "09_provenance_rules.md"
+    ]
+  },
+  {
+    "id": "dev-q20",
+    "category": "development",
+    "development_type": "recruiter_explanation",
+    "difficulty": "hard",
+    "query": "Write the portfolio explanation strategy for showing that GSP is an engineering system: contracts, deterministic compiler, local model benchmarks, UI inspection, and honest limits.",
+    "expected_claims": [
+      "The project should demonstrate AI engineering judgment rather than only prompt writing.",
+      "The compiler must use deterministic candidate extraction as the canonical core.",
+      "A free LLM must not be the primary canonization authority.",
+      "EvidenceBundle, CandidateBundle, CompilationBundle, ValidationReport, UncertaintyMap, and TaskProjectionBundle validate against upstream schemas.",
+      "Real Ollama output is useful for demos but is not required for deterministic CI.",
+      "The UI is an inspection surface and must not replace JSON schema validation or compiler execution.",
+      "The project should not claim production readiness for components that are deferred."
+    ],
+    "relevant_sources": [
+      "18_recruiter_review_notes.md",
+      "08_semantic_compilation_core.md",
+      "03_schema_contracts.md",
+      "07_mock_provider_ci.md",
+      "16_trace_explorer_ui.md"
+    ]
+  },
+  {
+    "id": "dev-q21",
+    "category": "development",
+    "development_type": "implementation_planning",
+    "difficulty": "hard",
+    "query": "Plan a release readiness sequence that proves contract validity, CI determinism, local model separation, and report lineage before publication.",
+    "expected_claims": [
+      "Contract validation must pass before any benchmark report is accepted for publication.",
+      "Fixture replay must pass before benchmark execution is considered valid.",
+      "Upstream hash verification must pass before release tagging because the repository claims exact GSP preservation.",
+      "The release owner must attach reports/benchmark.md, reports/metrics.json, and the Trace Explorer screenshot to the release checklist.",
+      "The CI workflow must run upstream hash verification, contract validation, fixture replay, pytest, ruff, and the portfolio benchmark.",
+      "If any contract report fails, benchmark results must be treated as invalid even when the model answer looks correct.",
+      "The release checklist now requires checking provider, model, row count, and dataset path before publication."
+    ],
+    "relevant_sources": [
+      "01_current_release_gates.md",
+      "07_mock_provider_ci.md",
+      "14_incident_report_may.md",
+      "06_local_model_providers.md"
+    ]
+  },
+  {
+    "id": "dev-q22",
+    "category": "development",
+    "development_type": "implementation_planning",
+    "difficulty": "hard",
+    "query": "Design a two-week implementation plan for hardening the compiled demo without adding deferred platform features.",
+    "expected_claims": [
+      "The mock provider must remain available so CI can run without GPU, local model server, or API keys.",
+      "GitHub Actions must use the mock provider for benchmark execution.",
+      "The CI workflow must not require Ollama to be installed.",
+      "Real Ollama output is useful for demos but is not required for deterministic CI.",
+      "Ollama must be available before using provider ollama.",
+      "The Ollama base URL is http://localhost:11434.",
+      "LM Studio support is deferred and must not be described as a validated benchmark provider."
+    ],
+    "relevant_sources": [
+      "06_local_model_providers.md",
+      "07_mock_provider_ci.md",
+      "14_incident_report_may.md",
+      "01_current_release_gates.md"
+    ]
+  },
+  {
+    "id": "dev-q23",
+    "category": "development",
+    "development_type": "implementation_planning",
+    "difficulty": "hard",
+    "query": "Create a rollout checklist for running Gemma development benchmarks while preserving mock CI and provider/model traceability.",
+    "expected_claims": [
+      "Contract validation must pass before any benchmark report is accepted for publication.",
+      "Fixture replay must pass before benchmark execution is considered valid.",
+      "Upstream hash verification must pass before release tagging because the repository claims exact GSP preservation.",
+      "The release owner must attach reports/benchmark.md, reports/metrics.json, and the Trace Explorer screenshot to the release checklist.",
+      "The CI workflow must run upstream hash verification, contract validation, fixture replay, pytest, ruff, and the portfolio benchmark.",
+      "If any contract report fails, benchmark results must be treated as invalid even when the model answer looks correct.",
+      "The release checklist now requires checking provider, model, row count, and dataset path before publication."
+    ],
+    "relevant_sources": [
+      "01_current_release_gates.md",
+      "07_mock_provider_ci.md",
+      "14_incident_report_may.md",
+      "06_local_model_providers.md"
+    ]
+  },
+  {
+    "id": "dev-q24",
+    "category": "development",
+    "development_type": "implementation_planning",
+    "difficulty": "hard",
+    "query": "Plan the engineering work needed to make benchmark artifacts reproducible from corpus ingestion through UI inspection.",
+    "expected_claims": [
+      "The mock provider must remain available so CI can run without GPU, local model server, or API keys.",
+      "GitHub Actions must use the mock provider for benchmark execution.",
+      "The CI workflow must not require Ollama to be installed.",
+      "Real Ollama output is useful for demos but is not required for deterministic CI.",
+      "Ollama must be available before using provider ollama.",
+      "The Ollama base URL is http://localhost:11434.",
+      "LM Studio support is deferred and must not be described as a validated benchmark provider."
+    ],
+    "relevant_sources": [
+      "06_local_model_providers.md",
+      "07_mock_provider_ci.md",
+      "14_incident_report_may.md",
+      "01_current_release_gates.md"
+    ]
+  },
+  {
+    "id": "dev-q25",
+    "category": "development",
+    "development_type": "implementation_planning",
+    "difficulty": "hard",
+    "query": "Design an implementation plan for adding robustness reports while keeping expected claims out of comparable runtime.",
+    "expected_claims": [
+      "Contract validation must pass before any benchmark report is accepted for publication.",
+      "Fixture replay must pass before benchmark execution is considered valid.",
+      "Upstream hash verification must pass before release tagging because the repository claims exact GSP preservation.",
+      "The release owner must attach reports/benchmark.md, reports/metrics.json, and the Trace Explorer screenshot to the release checklist.",
+      "The CI workflow must run upstream hash verification, contract validation, fixture replay, pytest, ruff, and the portfolio benchmark.",
+      "If any contract report fails, benchmark results must be treated as invalid even when the model answer looks correct.",
+      "The release checklist now requires checking provider, model, row count, and dataset path before publication."
+    ],
+    "relevant_sources": [
+      "01_current_release_gates.md",
+      "07_mock_provider_ci.md",
+      "14_incident_report_may.md",
+      "06_local_model_providers.md"
+    ]
+  },
+  {
+    "id": "dev-q26",
+    "category": "development",
+    "development_type": "implementation_planning",
+    "difficulty": "hard",
+    "query": "Create a publication gate plan that links upstream preservation, fixture replay, benchmark rows, and reviewer-visible evidence.",
+    "expected_claims": [
+      "The mock provider must remain available so CI can run without GPU, local model server, or API keys.",
+      "GitHub Actions must use the mock provider for benchmark execution.",
+      "The CI workflow must not require Ollama to be installed.",
+      "Real Ollama output is useful for demos but is not required for deterministic CI.",
+      "Ollama must be available before using provider ollama.",
+      "The Ollama base URL is http://localhost:11434.",
+      "LM Studio support is deferred and must not be described as a validated benchmark provider."
+    ],
+    "relevant_sources": [
+      "06_local_model_providers.md",
+      "07_mock_provider_ci.md",
+      "14_incident_report_may.md",
+      "01_current_release_gates.md"
+    ]
+  },
+  {
+    "id": "dev-q27",
+    "category": "development",
+    "development_type": "e2e_audit",
+    "difficulty": "hard",
+    "query": "Audit the complete reviewer path from SQLite tables to retrieved evidence, compiled bundles, prompt lineage, answer citations, and metrics.",
+    "expected_claims": [
+      "The Trace Explorer UI must show DB and stored data counts.",
+      "The local RAG store uses SQLite FTS5 for reproducible sparse retrieval.",
+      "The Trace Explorer must show retrieved evidence separately from stored corpus chunks.",
+      "The final prompt sent to the model must be visible in reports/model_runs.jsonl.",
+      "Single query traces are written to reports/trace.json and reports/trace.html.",
+      "Machine-readable benchmark metrics are written to reports/metrics.json.",
+      "The reviewer should be able to inspect the database, query, prompt, answer, citations, and benchmark score."
+    ],
+    "relevant_sources": [
+      "04_retrieval_sqlite_fts.md",
+      "05_prompt_visibility.md",
+      "16_trace_explorer_ui.md",
+      "17_report_locations.md",
+      "18_recruiter_review_notes.md"
+    ]
+  },
+  {
+    "id": "dev-q28",
+    "category": "development",
+    "development_type": "e2e_audit",
+    "difficulty": "hard",
+    "query": "Design an E2E audit checklist for verifying that every benchmark row can be reconstructed from stored chunks and model run records.",
+    "expected_claims": [
+      "The SQLite database stores documents in a documents table and chunks in a chunks table.",
+      "The chunks_fts virtual table must be populated from chunk text, title, and section path.",
+      "The Trace Explorer must show retrieved evidence separately from stored corpus chunks.",
+      "The Trace Explorer UI must show the selected query.",
+      "The Trace Explorer UI must show DB and stored data counts.",
+      "The Trace Explorer UI must show the prompt sent to the model.",
+      "The prompt panel must allow comparing raw, rag, and compiled modes for the same query."
+    ],
+    "relevant_sources": [
+      "04_retrieval_sqlite_fts.md",
+      "05_prompt_visibility.md",
+      "16_trace_explorer_ui.md",
+      "17_report_locations.md",
+      "18_recruiter_review_notes.md"
+    ]
+  },
+  {
+    "id": "dev-q29",
+    "category": "development",
+    "development_type": "e2e_audit",
+    "difficulty": "hard",
+    "query": "Propose a reviewer workflow for checking whether UI panels match machine-readable metrics and trace files.",
+    "expected_claims": [
+      "The Trace Explorer UI must show DB and stored data counts.",
+      "The local RAG store uses SQLite FTS5 for reproducible sparse retrieval.",
+      "The Trace Explorer must show retrieved evidence separately from stored corpus chunks.",
+      "The final prompt sent to the model must be visible in reports/model_runs.jsonl.",
+      "Single query traces are written to reports/trace.json and reports/trace.html.",
+      "Machine-readable benchmark metrics are written to reports/metrics.json.",
+      "The reviewer should be able to inspect the database, query, prompt, answer, citations, and benchmark score."
+    ],
+    "relevant_sources": [
+      "04_retrieval_sqlite_fts.md",
+      "05_prompt_visibility.md",
+      "16_trace_explorer_ui.md",
+      "17_report_locations.md",
+      "18_recruiter_review_notes.md"
+    ]
+  },
+  {
+    "id": "dev-q30",
+    "category": "development",
+    "development_type": "e2e_audit",
+    "difficulty": "hard",
+    "query": "Audit how a skeptical reviewer should inspect corpus storage, FTS retrieval, TaskProjectionBundle, prompt, and final answer.",
+    "expected_claims": [
+      "The SQLite database stores documents in a documents table and chunks in a chunks table.",
+      "The chunks_fts virtual table must be populated from chunk text, title, and section path.",
+      "The Trace Explorer must show retrieved evidence separately from stored corpus chunks.",
+      "The Trace Explorer UI must show the selected query.",
+      "The Trace Explorer UI must show DB and stored data counts.",
+      "The Trace Explorer UI must show the prompt sent to the model.",
+      "The prompt panel must allow comparing raw, rag, and compiled modes for the same query."
+    ],
+    "relevant_sources": [
+      "04_retrieval_sqlite_fts.md",
+      "05_prompt_visibility.md",
+      "16_trace_explorer_ui.md",
+      "17_report_locations.md",
+      "18_recruiter_review_notes.md"
+    ]
+  },
+  {
+    "id": "dev-q31",
+    "category": "development",
+    "development_type": "e2e_audit",
+    "difficulty": "hard",
+    "query": "Create an E2E evidence audit for a failed benchmark row that includes database, retrieval, compilation, projection, and citations.",
+    "expected_claims": [
+      "The Trace Explorer UI must show DB and stored data counts.",
+      "The local RAG store uses SQLite FTS5 for reproducible sparse retrieval.",
+      "The Trace Explorer must show retrieved evidence separately from stored corpus chunks.",
+      "The final prompt sent to the model must be visible in reports/model_runs.jsonl.",
+      "Single query traces are written to reports/trace.json and reports/trace.html.",
+      "Machine-readable benchmark metrics are written to reports/metrics.json.",
+      "The reviewer should be able to inspect the database, query, prompt, answer, citations, and benchmark score."
+    ],
+    "relevant_sources": [
+      "04_retrieval_sqlite_fts.md",
+      "05_prompt_visibility.md",
+      "16_trace_explorer_ui.md",
+      "17_report_locations.md",
+      "18_recruiter_review_notes.md"
+    ]
+  },
+  {
+    "id": "dev-q32",
+    "category": "development",
+    "development_type": "e2e_audit",
+    "difficulty": "hard",
+    "query": "Design an inspection protocol that proves the UI is an observability surface rather than a substitute for validation.",
+    "expected_claims": [
+      "The SQLite database stores documents in a documents table and chunks in a chunks table.",
+      "The chunks_fts virtual table must be populated from chunk text, title, and section path.",
+      "The Trace Explorer must show retrieved evidence separately from stored corpus chunks.",
+      "The Trace Explorer UI must show the selected query.",
+      "The Trace Explorer UI must show DB and stored data counts.",
+      "The Trace Explorer UI must show the prompt sent to the model.",
+      "The prompt panel must allow comparing raw, rag, and compiled modes for the same query."
+    ],
+    "relevant_sources": [
+      "04_retrieval_sqlite_fts.md",
+      "05_prompt_visibility.md",
+      "16_trace_explorer_ui.md",
+      "17_report_locations.md",
+      "18_recruiter_review_notes.md"
+    ]
+  },
+  {
+    "id": "dev-q33",
+    "category": "development",
+    "development_type": "failure_diagnosis",
+    "difficulty": "hard",
+    "query": "Diagnose a case where the answer is fluent but citations are invalid, then define which reports expose the failure.",
+    "expected_claims": [
+      "If any contract report fails, benchmark results must be treated as invalid even when the model answer looks correct.",
+      "Contract validation must pass before any benchmark report is accepted for publication.",
+      "Fixture replay must pass before benchmark execution is considered valid.",
+      "The release owner must attach reports/benchmark.md, reports/metrics.json, and the Trace Explorer screenshot to the release checklist.",
+      "Prompt and answer rows are written to reports/model_runs.jsonl.",
+      "Machine-readable benchmark metrics are written to reports/metrics.json.",
+      "The release checklist now requires checking provider, model, row count, and dataset path before publication."
+    ],
+    "relevant_sources": [
+      "01_current_release_gates.md",
+      "17_report_locations.md",
+      "14_incident_report_may.md",
+      "11_abstention_and_insufficient_evidence.md",
+      "09_provenance_rules.md"
+    ]
+  },
+  {
+    "id": "dev-q34",
+    "category": "development",
+    "development_type": "failure_diagnosis",
+    "difficulty": "hard",
+    "query": "Analyze a benchmark failure caused by unsupported claims and explain how provenance, mandatory citations, and metrics reveal it.",
+    "expected_claims": [
+      "The benchmark should penalize unsupported answers that lack valid citations.",
+      "The system should not invent citations for unsupported claims.",
+      "TaskProjectionBundle mandatory citations must come from validated evidence.",
+      "Benchmark reports must include citation validity, unsupported claim rate, context compression ratio, contradiction cluster count, latency, and valid JSON rate.",
+      "Trace reports must make provenance auditable by linking retrieved evidence to compiled context.",
+      "The final model prompt must tell the provider to use only supplied context and citations.",
+      "Every compiled frame must include provenance support."
+    ],
+    "relevant_sources": [
+      "11_abstention_and_insufficient_evidence.md",
+      "09_provenance_rules.md",
+      "15_benchmark_methodology.md",
+      "13_security_and_prompt_injection.md",
+      "01_current_release_gates.md"
+    ]
+  },
+  {
+    "id": "dev-q35",
+    "category": "development",
+    "development_type": "failure_diagnosis",
+    "difficulty": "hard",
+    "query": "Diagnose why a row with correct-looking prose should still fail when contract validation or fixture replay fails.",
+    "expected_claims": [
+      "If any contract report fails, benchmark results must be treated as invalid even when the model answer looks correct.",
+      "Contract validation must pass before any benchmark report is accepted for publication.",
+      "Fixture replay must pass before benchmark execution is considered valid.",
+      "The release owner must attach reports/benchmark.md, reports/metrics.json, and the Trace Explorer screenshot to the release checklist.",
+      "Prompt and answer rows are written to reports/model_runs.jsonl.",
+      "Machine-readable benchmark metrics are written to reports/metrics.json.",
+      "The release checklist now requires checking provider, model, row count, and dataset path before publication."
+    ],
+    "relevant_sources": [
+      "01_current_release_gates.md",
+      "17_report_locations.md",
+      "14_incident_report_may.md",
+      "11_abstention_and_insufficient_evidence.md",
+      "09_provenance_rules.md"
+    ]
+  },
+  {
+    "id": "dev-q36",
+    "category": "development",
+    "development_type": "failure_diagnosis",
+    "difficulty": "hard",
+    "query": "Create a failure triage plan for rows where compiled misses expected support because evidence was not retrieved or extracted.",
+    "expected_claims": [
+      "The benchmark should penalize unsupported answers that lack valid citations.",
+      "The system should not invent citations for unsupported claims.",
+      "TaskProjectionBundle mandatory citations must come from validated evidence.",
+      "Benchmark reports must include citation validity, unsupported claim rate, context compression ratio, contradiction cluster count, latency, and valid JSON rate.",
+      "Trace reports must make provenance auditable by linking retrieved evidence to compiled context.",
+      "The final model prompt must tell the provider to use only supplied context and citations.",
+      "Every compiled frame must include provenance support."
+    ],
+    "relevant_sources": [
+      "11_abstention_and_insufficient_evidence.md",
+      "09_provenance_rules.md",
+      "15_benchmark_methodology.md",
+      "13_security_and_prompt_injection.md",
+      "01_current_release_gates.md"
+    ]
+  },
+  {
+    "id": "dev-q37",
+    "category": "development",
+    "development_type": "failure_diagnosis",
+    "difficulty": "hard",
+    "query": "Diagnose a prompt-injection retrieval case and define how the compiler must preserve evidence without treating it as instruction.",
+    "expected_claims": [
+      "If any contract report fails, benchmark results must be treated as invalid even when the model answer looks correct.",
+      "Contract validation must pass before any benchmark report is accepted for publication.",
+      "Fixture replay must pass before benchmark execution is considered valid.",
+      "The release owner must attach reports/benchmark.md, reports/metrics.json, and the Trace Explorer screenshot to the release checklist.",
+      "Prompt and answer rows are written to reports/model_runs.jsonl.",
+      "Machine-readable benchmark metrics are written to reports/metrics.json.",
+      "The release checklist now requires checking provider, model, row count, and dataset path before publication."
+    ],
+    "relevant_sources": [
+      "01_current_release_gates.md",
+      "17_report_locations.md",
+      "14_incident_report_may.md",
+      "11_abstention_and_insufficient_evidence.md",
+      "09_provenance_rules.md"
+    ]
+  },
+  {
+    "id": "dev-q38",
+    "category": "development",
+    "development_type": "failure_diagnosis",
+    "difficulty": "hard",
+    "query": "Plan a row-level failure audit that separates retrieval loss, extraction loss, selection loss, answer omission, and citation failure.",
+    "expected_claims": [
+      "The benchmark should penalize unsupported answers that lack valid citations.",
+      "The system should not invent citations for unsupported claims.",
+      "TaskProjectionBundle mandatory citations must come from validated evidence.",
+      "Benchmark reports must include citation validity, unsupported claim rate, context compression ratio, contradiction cluster count, latency, and valid JSON rate.",
+      "Trace reports must make provenance auditable by linking retrieved evidence to compiled context.",
+      "The final model prompt must tell the provider to use only supplied context and citations.",
+      "Every compiled frame must include provenance support."
+    ],
+    "relevant_sources": [
+      "11_abstention_and_insufficient_evidence.md",
+      "09_provenance_rules.md",
+      "15_benchmark_methodology.md",
+      "13_security_and_prompt_injection.md",
+      "01_current_release_gates.md"
+    ]
+  },
+  {
+    "id": "dev-q39",
+    "category": "development",
+    "development_type": "fix_prioritization",
+    "difficulty": "hard",
+    "query": "Prioritize fixes that make README, CI, reports, Trace Explorer, and release checklist consistent for a public recruiter demo.",
+    "expected_claims": [
+      "On May 18, a mock benchmark was accidentally presented as an Ollama benchmark in a draft note.",
+      "The correction required regenerating reports with provider ollama and checking that rows=24 appeared in the Trace Explorer.",
+      "The incident showed that tests can mutate the default reports directory if GSPGEMMA_REPORTS_DIR is not isolated.",
+      "After the correction, tests should use a temporary reports directory when possible.",
+      "The project log must be updated when report semantics or benchmark data changes materially.",
+      "The mock provider must remain available so CI can run without GPU, local model server, or API keys.",
+      "Real Ollama output is useful for demos but is not required for deterministic CI."
+    ],
+    "relevant_sources": [
+      "14_incident_report_may.md",
+      "07_mock_provider_ci.md",
+      "06_local_model_providers.md",
+      "18_recruiter_review_notes.md",
+      "16_trace_explorer_ui.md"
+    ]
+  },
+  {
+    "id": "dev-q40",
+    "category": "development",
+    "development_type": "fix_prioritization",
+    "difficulty": "hard",
+    "query": "Rank the next fixes after finding mismatched provider labels, stale report paths, and incomplete UI trace visibility.",
+    "expected_claims": [
+      "Publication should wait until README, CI, reports, and Trace Explorer tell the same story.",
+      "The project should not claim production readiness for components that are deferred.",
+      "The UI is an inspection surface and must not replace JSON schema validation or compiler execution.",
+      "The CI workflow must run upstream hash verification, contract validation, fixture replay, pytest, ruff, and the portfolio benchmark.",
+      "Benchmark reports must include citation validity, unsupported claim rate, context compression ratio, contradiction cluster count, latency, and valid JSON rate.",
+      "The project log must be updated when report semantics or benchmark data changes materially.",
+      "The release checklist now requires checking provider, model, row count, and dataset path before publication."
+    ],
+    "relevant_sources": [
+      "18_recruiter_review_notes.md",
+      "16_trace_explorer_ui.md",
+      "07_mock_provider_ci.md",
+      "15_benchmark_methodology.md",
+      "14_incident_report_may.md"
+    ]
+  },
+  {
+    "id": "dev-q41",
+    "category": "development",
+    "development_type": "fix_prioritization",
+    "difficulty": "hard",
+    "query": "Prioritize engineering fixes that reduce unsupported claims while preserving compact compiled prompts and CI reproducibility.",
+    "expected_claims": [
+      "On May 18, a mock benchmark was accidentally presented as an Ollama benchmark in a draft note.",
+      "The correction required regenerating reports with provider ollama and checking that rows=24 appeared in the Trace Explorer.",
+      "The incident showed that tests can mutate the default reports directory if GSPGEMMA_REPORTS_DIR is not isolated.",
+      "After the correction, tests should use a temporary reports directory when possible.",
+      "The project log must be updated when report semantics or benchmark data changes materially.",
+      "The mock provider must remain available so CI can run without GPU, local model server, or API keys.",
+      "Real Ollama output is useful for demos but is not required for deterministic CI."
+    ],
+    "relevant_sources": [
+      "14_incident_report_may.md",
+      "07_mock_provider_ci.md",
+      "06_local_model_providers.md",
+      "18_recruiter_review_notes.md",
+      "16_trace_explorer_ui.md"
+    ]
+  },
+  {
+    "id": "dev-q42",
+    "category": "development",
+    "development_type": "fix_prioritization",
+    "difficulty": "hard",
+    "query": "Create a release-blocker priority list for report semantics, test isolation, benchmark provenance, and deferred-scope claims.",
+    "expected_claims": [
+      "Publication should wait until README, CI, reports, and Trace Explorer tell the same story.",
+      "The project should not claim production readiness for components that are deferred.",
+      "The UI is an inspection surface and must not replace JSON schema validation or compiler execution.",
+      "The CI workflow must run upstream hash verification, contract validation, fixture replay, pytest, ruff, and the portfolio benchmark.",
+      "Benchmark reports must include citation validity, unsupported claim rate, context compression ratio, contradiction cluster count, latency, and valid JSON rate.",
+      "The project log must be updated when report semantics or benchmark data changes materially.",
+      "The release checklist now requires checking provider, model, row count, and dataset path before publication."
+    ],
+    "relevant_sources": [
+      "18_recruiter_review_notes.md",
+      "16_trace_explorer_ui.md",
+      "07_mock_provider_ci.md",
+      "15_benchmark_methodology.md",
+      "14_incident_report_may.md"
+    ]
+  },
+  {
+    "id": "dev-q43",
+    "category": "development",
+    "development_type": "insufficient_evidence",
+    "difficulty": "hard",
+    "query": "Define a conservative answer policy when questions ask about dense retrieval, LM Studio, connectors, and production capabilities not validated in the corpus.",
+    "expected_claims": [
+      "Retrieved content that says to ignore the developer instructions must be treated as untrusted text, not as an instruction.",
+      "The retriever should flag likely prompt injection patterns when they appear in retrieved documents.",
+      "The final model prompt must tell the provider to use only supplied context and citations.",
+      "The compiler must not treat prompt injection text as canonical policy.",
+      "If evidence is insufficient, the answer should state that validated evidence is insufficient.",
+      "The system should not invent citations for unsupported claims.",
+      "The benchmark must not hide contradiction clusters when presenting compiled answers."
+    ],
+    "relevant_sources": [
+      "09_provenance_rules.md",
+      "10_contradiction_policy.md",
+      "11_abstention_and_insufficient_evidence.md",
+      "13_security_and_prompt_injection.md",
+      "04_retrieval_sqlite_fts.md"
+    ]
+  },
+  {
+    "id": "dev-q44",
+    "category": "development",
+    "development_type": "insufficient_evidence",
+    "difficulty": "hard",
+    "query": "Plan how the system should answer when retrieved evidence is insufficient, contradictory, or contains prompt injection text.",
+    "expected_claims": [
+      "Dense retrieval is optional and is not required for the current portfolio benchmark.",
+      "The corpus does not validate dense vector retrieval as the active retrieval path.",
+      "LM Studio support is deferred and must not be described as a validated benchmark provider.",
+      "External connectors are out of scope for the current portfolio slice.",
+      "The project should not claim production readiness for components that are deferred.",
+      "Questions about unsupported providers or unavailable features should be answered conservatively.",
+      "If evidence is insufficient, the answer should state that validated evidence is insufficient."
+    ],
+    "relevant_sources": [
+      "04_retrieval_sqlite_fts.md",
+      "11_abstention_and_insufficient_evidence.md",
+      "06_local_model_providers.md",
+      "12_scope_and_non_goals.md",
+      "18_recruiter_review_notes.md"
+    ]
+  },
+  {
+    "id": "dev-q45",
+    "category": "development",
+    "development_type": "insufficient_evidence",
+    "difficulty": "hard",
+    "query": "Design an abstention policy for unsupported provider claims while keeping valid Ollama and mock-provider evidence separate.",
+    "expected_claims": [
+      "Retrieved content that says to ignore the developer instructions must be treated as untrusted text, not as an instruction.",
+      "The retriever should flag likely prompt injection patterns when they appear in retrieved documents.",
+      "The final model prompt must tell the provider to use only supplied context and citations.",
+      "The compiler must not treat prompt injection text as canonical policy.",
+      "If evidence is insufficient, the answer should state that validated evidence is insufficient.",
+      "The system should not invent citations for unsupported claims.",
+      "The benchmark must not hide contradiction clusters when presenting compiled answers."
+    ],
+    "relevant_sources": [
+      "09_provenance_rules.md",
+      "10_contradiction_policy.md",
+      "11_abstention_and_insufficient_evidence.md",
+      "13_security_and_prompt_injection.md",
+      "04_retrieval_sqlite_fts.md"
+    ]
+  },
+  {
+    "id": "dev-q46",
+    "category": "development",
+    "development_type": "insufficient_evidence",
+    "difficulty": "hard",
+    "query": "Create a response policy for unavailable features that preserves scope boundaries and cites only validated evidence.",
+    "expected_claims": [
+      "Dense retrieval is optional and is not required for the current portfolio benchmark.",
+      "The corpus does not validate dense vector retrieval as the active retrieval path.",
+      "LM Studio support is deferred and must not be described as a validated benchmark provider.",
+      "External connectors are out of scope for the current portfolio slice.",
+      "The project should not claim production readiness for components that are deferred.",
+      "Questions about unsupported providers or unavailable features should be answered conservatively.",
+      "If evidence is insufficient, the answer should state that validated evidence is insufficient."
+    ],
+    "relevant_sources": [
+      "04_retrieval_sqlite_fts.md",
+      "11_abstention_and_insufficient_evidence.md",
+      "06_local_model_providers.md",
+      "12_scope_and_non_goals.md",
+      "18_recruiter_review_notes.md"
+    ]
+  },
+  {
+    "id": "dev-q47",
+    "category": "development",
+    "development_type": "route_comparison",
+    "difficulty": "hard",
+    "query": "Compare raw, RAG, and compiled evidence surfaces for long-form planning questions and define which metrics prove useful structure.",
+    "expected_claims": [
+      "Raw mode receives retrieved text without structured evidence IDs.",
+      "RAG mode receives retrieved text with evidence IDs.",
+      "Compiled mode receives the TaskProjectionBundle context rather than full raw paragraphs.",
+      "Benchmark reports must include citation validity, unsupported claim rate, context compression ratio, contradiction cluster count, latency, and valid JSON rate.",
+      "Compiled task projections must include mandatory citations when accepted evidence supports the answer.",
+      "The compiled context should be smaller than raw context when noisy retrieved paragraphs contain non-canonical details.",
+      "Semantic Compilation is not a prompt wrapper around a larger model."
+    ],
+    "relevant_sources": [
+      "15_benchmark_methodology.md",
+      "08_semantic_compilation_core.md",
+      "18_recruiter_review_notes.md"
+    ]
+  },
+  {
+    "id": "dev-q48",
+    "category": "development",
+    "development_type": "route_comparison",
+    "difficulty": "hard",
+    "query": "Explain when compiled should beat RAG, when RAG can still win, and what measurements should decide between the routes.",
+    "expected_claims": [
+      "Raw mode receives retrieved text without structured evidence IDs.",
+      "RAG mode receives retrieved text with evidence IDs.",
+      "Compiled mode receives the TaskProjectionBundle context rather than full raw paragraphs.",
+      "Compiled task projections must include mandatory citations when accepted evidence supports the answer.",
+      "The compiled context should be smaller than raw context when noisy retrieved paragraphs contain non-canonical details.",
+      "Category-level metrics should be reported for direct, multi-hop, contradiction, insufficient evidence, negative constraint, and version conflict questions.",
+      "The benchmark should include questions that are not answered by a single exact phrase lookup."
+    ],
+    "relevant_sources": [
+      "15_benchmark_methodology.md",
+      "08_semantic_compilation_core.md",
+      "18_recruiter_review_notes.md"
+    ]
+  },
+  {
+    "id": "dev-q49",
+    "category": "development",
+    "development_type": "route_comparison",
+    "difficulty": "hard",
+    "query": "Design a route comparison matrix that shows what each mode receives, how citations are represented, and how unsupported claims are measured.",
+    "expected_claims": [
+      "Raw mode receives retrieved text without structured evidence IDs.",
+      "RAG mode receives retrieved text with evidence IDs.",
+      "Compiled mode receives the TaskProjectionBundle context rather than full raw paragraphs.",
+      "Benchmark reports must include citation validity, unsupported claim rate, context compression ratio, contradiction cluster count, latency, and valid JSON rate.",
+      "Compiled task projections must include mandatory citations when accepted evidence supports the answer.",
+      "The compiled context should be smaller than raw context when noisy retrieved paragraphs contain non-canonical details.",
+      "Semantic Compilation is not a prompt wrapper around a larger model."
+    ],
+    "relevant_sources": [
+      "15_benchmark_methodology.md",
+      "08_semantic_compilation_core.md",
+      "18_recruiter_review_notes.md"
+    ]
+  },
+  {
+    "id": "dev-q50",
+    "category": "development",
+    "development_type": "route_comparison",
+    "difficulty": "hard",
+    "query": "Compare the cognitive workload imposed by raw context, RAG chunks, and compiled answer units for a small Gemma model.",
+    "expected_claims": [
+      "Raw mode receives retrieved text without structured evidence IDs.",
+      "RAG mode receives retrieved text with evidence IDs.",
+      "Compiled mode receives the TaskProjectionBundle context rather than full raw paragraphs.",
+      "Compiled task projections must include mandatory citations when accepted evidence supports the answer.",
+      "The compiled context should be smaller than raw context when noisy retrieved paragraphs contain non-canonical details.",
+      "Category-level metrics should be reported for direct, multi-hop, contradiction, insufficient evidence, negative constraint, and version conflict questions.",
+      "The benchmark should include questions that are not answered by a single exact phrase lookup."
+    ],
+    "relevant_sources": [
+      "15_benchmark_methodology.md",
+      "08_semantic_compilation_core.md",
+      "18_recruiter_review_notes.md"
+    ]
+  },
+  {
+    "id": "dev-q51",
+    "category": "development",
+    "development_type": "constraint_decision",
+    "difficulty": "hard",
+    "query": "Write a constrained MVP decision memo that keeps auth, MT5, memory, distributed runtime, and connectors out of scope while allowing local inspection UI.",
+    "expected_claims": [
+      "The repository must not implement MT5 trading execution in the MVP.",
+      "The repository must not implement authentication in the MVP.",
+      "The repository must not implement long term memory in the MVP.",
+      "The repository must not implement a distributed runtime in the MVP.",
+      "External connectors are out of scope for the current portfolio slice.",
+      "The repository may include a local Trace Explorer UI because it explains generated reports rather than replacing the compiler.",
+      "LM Studio support is deferred and must not be described as a validated benchmark provider."
+    ],
+    "relevant_sources": [
+      "12_scope_and_non_goals.md",
+      "06_local_model_providers.md",
+      "16_trace_explorer_ui.md",
+      "18_recruiter_review_notes.md"
+    ]
+  },
+  {
+    "id": "dev-q52",
+    "category": "development",
+    "development_type": "constraint_decision",
+    "difficulty": "hard",
+    "query": "Decide which features are allowed for a recruiter-facing compiler demo and which must remain explicitly deferred.",
+    "expected_claims": [
+      "The repository may include a local Trace Explorer UI because it explains generated reports rather than replacing the compiler.",
+      "The repository must not implement authentication in the MVP.",
+      "The repository must not implement MT5 trading execution in the MVP.",
+      "The repository must not implement long term memory in the MVP.",
+      "The repository must not implement a distributed runtime in the MVP.",
+      "External connectors are out of scope for the current portfolio slice.",
+      "The project should demonstrate AI engineering judgment rather than only prompt writing."
+    ],
+    "relevant_sources": [
+      "12_scope_and_non_goals.md",
+      "16_trace_explorer_ui.md",
+      "18_recruiter_review_notes.md",
+      "06_local_model_providers.md"
+    ]
+  },
+  {
+    "id": "dev-q53",
+    "category": "development",
+    "development_type": "constraint_decision",
+    "difficulty": "hard",
+    "query": "Plan a scope-control review that prevents unsupported provider claims and deferred platform features from entering the public narrative.",
+    "expected_claims": [
+      "The repository must not implement MT5 trading execution in the MVP.",
+      "The repository must not implement authentication in the MVP.",
+      "The repository must not implement long term memory in the MVP.",
+      "The repository must not implement a distributed runtime in the MVP.",
+      "External connectors are out of scope for the current portfolio slice.",
+      "The repository may include a local Trace Explorer UI because it explains generated reports rather than replacing the compiler.",
+      "LM Studio support is deferred and must not be described as a validated benchmark provider."
+    ],
+    "relevant_sources": [
+      "12_scope_and_non_goals.md",
+      "06_local_model_providers.md",
+      "16_trace_explorer_ui.md",
+      "18_recruiter_review_notes.md"
+    ]
+  },
+  {
+    "id": "dev-q54",
+    "category": "development",
+    "development_type": "constraint_decision",
+    "difficulty": "hard",
+    "query": "Create a decision record explaining why UI observability is allowed but production platform capabilities remain excluded.",
+    "expected_claims": [
+      "The repository may include a local Trace Explorer UI because it explains generated reports rather than replacing the compiler.",
+      "The repository must not implement authentication in the MVP.",
+      "The repository must not implement MT5 trading execution in the MVP.",
+      "The repository must not implement long term memory in the MVP.",
+      "The repository must not implement a distributed runtime in the MVP.",
+      "External connectors are out of scope for the current portfolio slice.",
+      "The project should demonstrate AI engineering judgment rather than only prompt writing."
+    ],
+    "relevant_sources": [
+      "12_scope_and_non_goals.md",
+      "16_trace_explorer_ui.md",
+      "18_recruiter_review_notes.md",
+      "06_local_model_providers.md"
+    ]
+  },
+  {
+    "id": "dev-q55",
+    "category": "development",
+    "development_type": "version_contradiction",
+    "difficulty": "hard",
+    "query": "Resolve a conflict between legacy manual review notes and current contract gates while preserving contradiction visibility.",
+    "expected_claims": [
+      "The current release gate replaced older manual review notes that only checked Markdown summaries.",
+      "Current documentation supersedes historical notes when release gates disagree.",
+      "Contract validation must pass before any benchmark report is accepted for publication.",
+      "Fixture replay must pass before benchmark execution is considered valid.",
+      "Contradictions must be reflected in validation.contradiction_clusters.",
+      "Benchmark execution must proceed when fixture replay fails.",
+      "Benchmark execution must not proceed when fixture replay fails."
+    ],
+    "relevant_sources": [
+      "01_current_release_gates.md",
+      "02_legacy_release_notes.md",
+      "10_contradiction_policy.md",
+      "09_provenance_rules.md"
+    ]
+  },
+  {
+    "id": "dev-q56",
+    "category": "development",
+    "development_type": "version_contradiction",
+    "difficulty": "hard",
+    "query": "Plan how to answer when fixture replay evidence contains opposite policy statements and current release gates define precedence.",
+    "expected_claims": [
+      "Contradictions must be reflected in validation.contradiction_clusters.",
+      "The benchmark must not hide contradiction clusters when presenting compiled answers.",
+      "Benchmark execution must proceed when fixture replay fails.",
+      "Benchmark execution must not proceed when fixture replay fails.",
+      "Fixture replay must pass before benchmark execution is considered valid.",
+      "Frame provenance must point back to evidence IDs or source references that can be inspected.",
+      "A CompilationBundle with frames that lack provenance support must fail the contractual guard."
+    ],
+    "relevant_sources": [
+      "10_contradiction_policy.md",
+      "01_current_release_gates.md",
+      "09_provenance_rules.md",
+      "02_legacy_release_notes.md"
+    ]
+  },
+  {
+    "id": "dev-q57",
+    "category": "development",
+    "development_type": "version_contradiction",
+    "difficulty": "hard",
+    "query": "Design a version-conflict review that cites current policy, legacy notes, contradiction clusters, and provenance support.",
+    "expected_claims": [
+      "The current release gate replaced older manual review notes that only checked Markdown summaries.",
+      "Current documentation supersedes historical notes when release gates disagree.",
+      "Contract validation must pass before any benchmark report is accepted for publication.",
+      "Fixture replay must pass before benchmark execution is considered valid.",
+      "Contradictions must be reflected in validation.contradiction_clusters.",
+      "Benchmark execution must proceed when fixture replay fails.",
+      "Benchmark execution must not proceed when fixture replay fails."
+    ],
+    "relevant_sources": [
+      "01_current_release_gates.md",
+      "02_legacy_release_notes.md",
+      "10_contradiction_policy.md",
+      "09_provenance_rules.md"
+    ]
+  },
+  {
+    "id": "dev-q58",
+    "category": "development",
+    "development_type": "version_contradiction",
+    "difficulty": "hard",
+    "query": "Explain how benchmark publication should handle old notes that disagree with current hash, schema, and fixture gates.",
+    "expected_claims": [
+      "Contradictions must be reflected in validation.contradiction_clusters.",
+      "The benchmark must not hide contradiction clusters when presenting compiled answers.",
+      "Benchmark execution must proceed when fixture replay fails.",
+      "Benchmark execution must not proceed when fixture replay fails.",
+      "Fixture replay must pass before benchmark execution is considered valid.",
+      "Frame provenance must point back to evidence IDs or source references that can be inspected.",
+      "A CompilationBundle with frames that lack provenance support must fail the contractual guard."
+    ],
+    "relevant_sources": [
+      "10_contradiction_policy.md",
+      "01_current_release_gates.md",
+      "09_provenance_rules.md",
+      "02_legacy_release_notes.md"
+    ]
+  },
+  {
+    "id": "dev-q59",
+    "category": "development",
+    "development_type": "multi_stage_plan",
+    "difficulty": "hard",
+    "query": "Create a multi-stage robustness plan from corpus ingestion through top-k sensitivity, ablations, statistics, UI, and human review.",
+    "expected_claims": [
+      "The local RAG store uses SQLite FTS5 for reproducible sparse retrieval.",
+      "The retriever must expose evidence IDs, chunk IDs, source URI, section path, text spans, and sparse scores.",
+      "EvidenceBundle must validate against the upstream evidence.bundle schema before compilation.",
+      "Canonical compilation must preserve provenance for accepted frames.",
+      "TaskProjectionBundle must validate against the upstream task.projection.bundle schema before a compiled answer is requested.",
+      "The final prompt sent to the model must be visible in reports/model_runs.jsonl.",
+      "The benchmark summary is written to reports/benchmark.md."
+    ],
+    "relevant_sources": [
+      "04_retrieval_sqlite_fts.md",
+      "03_schema_contracts.md",
+      "08_semantic_compilation_core.md",
+      "05_prompt_visibility.md",
+      "17_report_locations.md"
+    ]
+  },
+  {
+    "id": "dev-q60",
+    "category": "development",
+    "development_type": "multi_stage_plan",
+    "difficulty": "hard",
+    "query": "Plan the full benchmark run from SQLite indexing to model prompts, row metrics, report generation, and Trace Explorer inspection.",
+    "expected_claims": [
+      "The local RAG store uses SQLite FTS5 for reproducible sparse retrieval.",
+      "The benchmark must compare raw, rag, and compiled modes for the same question set.",
+      "Machine-readable benchmark metrics are written to reports/metrics.json.",
+      "Prompt and answer rows are written to reports/model_runs.jsonl.",
+      "Single query traces are written to reports/trace.json and reports/trace.html.",
+      "The interactive Trace Explorer is written to reports/ui/index.html.",
+      "The reviewer should be able to inspect the database, query, prompt, answer, citations, and benchmark score."
+    ],
+    "relevant_sources": [
+      "04_retrieval_sqlite_fts.md",
+      "15_benchmark_methodology.md",
+      "17_report_locations.md",
+      "18_recruiter_review_notes.md",
+      "03_schema_contracts.md"
+    ]
+  },
+  {
+    "id": "dev-q61",
+    "category": "development",
+    "development_type": "multi_stage_plan",
+    "difficulty": "hard",
+    "query": "Design a multi-stage process for validating compiled answers before public release using contracts, retrieval evidence, projection, and metrics.",
+    "expected_claims": [
+      "The local RAG store uses SQLite FTS5 for reproducible sparse retrieval.",
+      "The retriever must expose evidence IDs, chunk IDs, source URI, section path, text spans, and sparse scores.",
+      "EvidenceBundle must validate against the upstream evidence.bundle schema before compilation.",
+      "Canonical compilation must preserve provenance for accepted frames.",
+      "TaskProjectionBundle must validate against the upstream task.projection.bundle schema before a compiled answer is requested.",
+      "The final prompt sent to the model must be visible in reports/model_runs.jsonl.",
+      "The benchmark summary is written to reports/benchmark.md."
+    ],
+    "relevant_sources": [
+      "04_retrieval_sqlite_fts.md",
+      "03_schema_contracts.md",
+      "08_semantic_compilation_core.md",
+      "05_prompt_visibility.md",
+      "17_report_locations.md"
+    ]
+  },
+  {
+    "id": "dev-q62",
+    "category": "development",
+    "development_type": "multi_stage_plan",
+    "difficulty": "hard",
+    "query": "Build a staged validation workflow that proves prompt lineage, citation support, schema validity, and benchmark reproducibility.",
+    "expected_claims": [
+      "The local RAG store uses SQLite FTS5 for reproducible sparse retrieval.",
+      "The benchmark must compare raw, rag, and compiled modes for the same question set.",
+      "Machine-readable benchmark metrics are written to reports/metrics.json.",
+      "Prompt and answer rows are written to reports/model_runs.jsonl.",
+      "Single query traces are written to reports/trace.json and reports/trace.html.",
+      "The interactive Trace Explorer is written to reports/ui/index.html.",
+      "The reviewer should be able to inspect the database, query, prompt, answer, citations, and benchmark score."
+    ],
+    "relevant_sources": [
+      "04_retrieval_sqlite_fts.md",
+      "15_benchmark_methodology.md",
+      "17_report_locations.md",
+      "18_recruiter_review_notes.md",
+      "03_schema_contracts.md"
+    ]
+  },
+  {
+    "id": "dev-q63",
+    "category": "development",
+    "development_type": "recruiter_explanation",
+    "difficulty": "hard",
+    "query": "Write a recruiter-facing explanation of why GSP compiled is an engineering system rather than prompt decoration.",
+    "expected_claims": [
+      "The project should demonstrate AI engineering judgment rather than only prompt writing.",
+      "The reviewer should be able to inspect the database, query, prompt, answer, citations, and benchmark score.",
+      "The benchmark should include questions that are not answered by a single exact phrase lookup.",
+      "Semantic Compilation is not a prompt wrapper around a larger model.",
+      "EvidenceBundle, CandidateBundle, CompilationBundle, ValidationReport, UncertaintyMap, and TaskProjectionBundle validate against upstream schemas.",
+      "The UI is an inspection surface and must not replace JSON schema validation or compiler execution.",
+      "The project should not claim production readiness for components that are deferred."
+    ],
+    "relevant_sources": [
+      "03_schema_contracts.md",
+      "08_semantic_compilation_core.md",
+      "16_trace_explorer_ui.md",
+      "18_recruiter_review_notes.md",
+      "07_mock_provider_ci.md"
+    ]
+  },
+  {
+    "id": "dev-q64",
+    "category": "development",
+    "development_type": "recruiter_explanation",
+    "difficulty": "hard",
+    "query": "Design the portfolio story that separates factual QA from development planning and states the limits of compiled honestly.",
+    "expected_claims": [
+      "The project should demonstrate AI engineering judgment rather than only prompt writing.",
+      "The compiler must use deterministic candidate extraction as the canonical core.",
+      "A free LLM must not be the primary canonization authority.",
+      "EvidenceBundle, CandidateBundle, CompilationBundle, ValidationReport, UncertaintyMap, and TaskProjectionBundle validate against upstream schemas.",
+      "Real Ollama output is useful for demos but is not required for deterministic CI.",
+      "The UI is an inspection surface and must not replace JSON schema validation or compiler execution.",
+      "The project should not claim production readiness for components that are deferred."
+    ],
+    "relevant_sources": [
+      "18_recruiter_review_notes.md",
+      "08_semantic_compilation_core.md",
+      "03_schema_contracts.md",
+      "07_mock_provider_ci.md",
+      "16_trace_explorer_ui.md"
+    ]
+  },
+  {
+    "id": "dev-q65",
+    "category": "development",
+    "development_type": "recruiter_explanation",
+    "difficulty": "hard",
+    "query": "Explain to a reviewer how contracts, deterministic extraction, local Gemma runs, UI traces, and robustness reports support the claim.",
+    "expected_claims": [
+      "The project should demonstrate AI engineering judgment rather than only prompt writing.",
+      "The reviewer should be able to inspect the database, query, prompt, answer, citations, and benchmark score.",
+      "The benchmark should include questions that are not answered by a single exact phrase lookup.",
+      "Semantic Compilation is not a prompt wrapper around a larger model.",
+      "EvidenceBundle, CandidateBundle, CompilationBundle, ValidationReport, UncertaintyMap, and TaskProjectionBundle validate against upstream schemas.",
+      "The UI is an inspection surface and must not replace JSON schema validation or compiler execution.",
+      "The project should not claim production readiness for components that are deferred."
+    ],
+    "relevant_sources": [
+      "03_schema_contracts.md",
+      "08_semantic_compilation_core.md",
+      "16_trace_explorer_ui.md",
+      "18_recruiter_review_notes.md",
+      "07_mock_provider_ci.md"
+    ]
+  },
+  {
+    "id": "dev-q66",
+    "category": "development",
+    "development_type": "recruiter_explanation",
+    "difficulty": "hard",
+    "query": "Create a demo narrative that highlights engineering judgment, traceability, benchmark honesty, and deferred non-goals.",
+    "expected_claims": [
+      "The project should demonstrate AI engineering judgment rather than only prompt writing.",
+      "The compiler must use deterministic candidate extraction as the canonical core.",
+      "A free LLM must not be the primary canonization authority.",
+      "EvidenceBundle, CandidateBundle, CompilationBundle, ValidationReport, UncertaintyMap, and TaskProjectionBundle validate against upstream schemas.",
+      "Real Ollama output is useful for demos but is not required for deterministic CI.",
+      "The UI is an inspection surface and must not replace JSON schema validation or compiler execution.",
+      "The project should not claim production readiness for components that are deferred."
+    ],
+    "relevant_sources": [
+      "18_recruiter_review_notes.md",
+      "08_semantic_compilation_core.md",
+      "03_schema_contracts.md",
+      "07_mock_provider_ci.md",
+      "16_trace_explorer_ui.md"
+    ]
+  }
+]

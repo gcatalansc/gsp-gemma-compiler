@@ -1,0 +1,396 @@
+[
+  {
+    "id": "dev-es-q01",
+    "category": "development",
+    "development_type": "implementation_planning",
+    "difficulty": "hard",
+    "query": "Planifica una publicaci?n t?cnica que valide contratos, fixtures, hashes, evidencia de reportes y revisi?n visual antes de mostrar el portfolio.",
+    "expected_claims": [
+      "La validaci?n de contratos debe pasar antes de aceptar cualquier reporte de benchmark para publicaci?n.",
+      "La repetici?n de fixtures debe pasar antes de considerar v?lida la ejecuci?n del benchmark.",
+      "La verificaci?n de hashes upstream debe pasar antes de etiquetar una release porque el repositorio declara preservaci?n exacta de GSP.",
+      "El responsable de release debe adjuntar reports/benchmark.md, reports/metrics.json y la captura de Trace Explorer al checklist de publicaci?n.",
+      "Si falla cualquier reporte contractual, los resultados del benchmark deben tratarse como inv?lidos aunque la respuesta del modelo parezca correcta."
+    ],
+    "relevant_sources": [
+      "01_compuertas_release_actuales.md",
+      "17_ubicacion_reportes.md"
+    ]
+  },
+  {
+    "id": "dev-es-q02",
+    "category": "development",
+    "development_type": "implementation_planning",
+    "difficulty": "hard",
+    "query": "Dise?a una ruta de implementaci?n para demostrar GSP compiled con CI determinista, modelo local opcional y l?mites expl?citos.",
+    "expected_claims": [
+      "El compilador debe usar extracci?n determinista de candidatos como n?cleo can?nico.",
+      "Un LLM libre no debe ser la autoridad primaria de canonizaci?n.",
+      "La compilaci?n can?nica debe preservar provenance para los frames aceptados.",
+      "Las proyecciones compiladas de tarea deben incluir citas obligatorias cuando la evidencia aceptada respalda la respuesta.",
+      "Semantic Compilation no es un wrapper de prompt alrededor de un modelo m?s grande.",
+      "El proyecto deber?a demostrar criterio de ingenier?a de IA y no solo escritura de prompts."
+    ],
+    "relevant_sources": [
+      "08_semantic_compilation_core.md",
+      "07_mock_provider_ci.md",
+      "18_notas_revision_reclutador.md"
+    ]
+  },
+  {
+    "id": "dev-es-q03",
+    "category": "development",
+    "development_type": "e2e_audit",
+    "difficulty": "hard",
+    "query": "Prop?n una auditor?a de punta a punta desde chunks en SQLite hasta prompt final, respuesta, citas y m?tricas.",
+    "expected_claims": [
+      "Los prompts y respuestas se escriben en reports/model_runs.jsonl.",
+      "Las m?tricas legibles por m?quina se escriben en reports/metrics.json.",
+      "Las trazas de consulta ?nica se escriben en reports/trace.json y reports/trace.html.",
+      "El Trace Explorer interactivo se escribe en reports/ui/index.html.",
+      "El resumen de benchmark se escribe en reports/benchmark.md.",
+      "El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de preguntas.",
+      "El modo raw recibe texto recuperado sin evidence IDs estructurados."
+    ],
+    "relevant_sources": [
+      "04_retrieval_sqlite_fts.md",
+      "05_visibilidad_prompt.md",
+      "17_ubicacion_reportes.md"
+    ]
+  },
+  {
+    "id": "dev-es-q04",
+    "category": "development",
+    "development_type": "e2e_audit",
+    "difficulty": "hard",
+    "query": "Crea un checklist para que un revisor contraste UI, archivos JSON, evidence IDs y paneles de Trace Explorer.",
+    "expected_claims": [
+      "El proyecto deber?a demostrar criterio de ingenier?a de IA y no solo escritura de prompts.",
+      "El revisor deber?a poder inspeccionar base de datos, consulta, prompt, respuesta, citas y puntaje de benchmark.",
+      "Los prompts y respuestas se escriben en reports/model_runs.jsonl.",
+      "Las m?tricas legibles por m?quina se escriben en reports/metrics.json.",
+      "Las trazas de consulta ?nica se escriben en reports/trace.json y reports/trace.html."
+    ],
+    "relevant_sources": [
+      "16_trace_explorer_ui.md",
+      "17_ubicacion_reportes.md",
+      "18_notas_revision_reclutador.md"
+    ]
+  },
+  {
+    "id": "dev-es-q05",
+    "category": "development",
+    "development_type": "failure_diagnosis",
+    "difficulty": "hard",
+    "query": "Diagnostica por qu? una respuesta fluida debe fallar si no tiene citas v?lidas, provenance o reportes contractuales en pass.",
+    "expected_claims": [
+      "La validaci?n de contratos debe pasar antes de aceptar cualquier reporte de benchmark para publicaci?n.",
+      "La repetici?n de fixtures debe pasar antes de considerar v?lida la ejecuci?n del benchmark.",
+      "Si la evidencia es insuficiente, la respuesta debe declarar que la evidencia validada es insuficiente.",
+      "El sistema no debe inventar citas para claims no soportados.",
+      "La compilaci?n can?nica debe preservar provenance para los frames aceptados."
+    ],
+    "relevant_sources": [
+      "01_compuertas_release_actuales.md",
+      "09_reglas_provenance.md",
+      "11_abstencion_evidencia_insuficiente.md"
+    ]
+  },
+  {
+    "id": "dev-es-q06",
+    "category": "development",
+    "development_type": "failure_diagnosis",
+    "difficulty": "hard",
+    "query": "Explica c?mo separar un fallo de retrieval, extracci?n, selecci?n, respuesta y citaci?n en una fila compiled.",
+    "expected_claims": [
+      "El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de preguntas.",
+      "El modo raw recibe texto recuperado sin evidence IDs estructurados.",
+      "El modo RAG recibe texto recuperado con evidence IDs.",
+      "El modo compiled recibe el contexto TaskProjectionBundle en vez de p?rrafos raw completos.",
+      "Los reportes de benchmark deben incluir citation validity, unsupported claim rate, context compression ratio, contradiction cluster count, latency y valid JSON rate.",
+      "La compilaci?n can?nica debe preservar provenance para los frames aceptados.",
+      "Las proyecciones compiladas de tarea deben incluir citas obligatorias cuando la evidencia aceptada respalda la respuesta."
+    ],
+    "relevant_sources": [
+      "08_semantic_compilation_core.md",
+      "15_metodologia_benchmark.md"
+    ]
+  },
+  {
+    "id": "dev-es-q07",
+    "category": "development",
+    "development_type": "fix_prioritization",
+    "difficulty": "hard",
+    "query": "Prioriza arreglos para evitar confundir benchmark mock con Ollama y para mantener README, CI, reportes y UI coherentes.",
+    "expected_claims": [
+      "El proyecto no deber?a declarar preparaci?n productiva para componentes que est?n diferidos.",
+      "La validaci?n de contratos debe pasar antes de aceptar cualquier reporte de benchmark para publicaci?n.",
+      "La repetici?n de fixtures debe pasar antes de considerar v?lida la ejecuci?n del benchmark.",
+      "Los prompts y respuestas se escriben en reports/model_runs.jsonl.",
+      "Las m?tricas legibles por m?quina se escriben en reports/metrics.json."
+    ],
+    "relevant_sources": [
+      "14_incidente_mayo.md",
+      "18_notas_revision_reclutador.md",
+      "01_compuertas_release_actuales.md"
+    ]
+  },
+  {
+    "id": "dev-es-q08",
+    "category": "development",
+    "development_type": "fix_prioritization",
+    "difficulty": "hard",
+    "query": "Ordena los fixes que reducen claims no soportados sin romper trazabilidad, citas obligatorias y compresi?n del contexto compiled.",
+    "expected_claims": [
+      "La compilaci?n can?nica debe preservar provenance para los frames aceptados.",
+      "Las proyecciones compiladas de tarea deben incluir citas obligatorias cuando la evidencia aceptada respalda la respuesta.",
+      "Semantic Compilation no es un wrapper de prompt alrededor de un modelo m?s grande.",
+      "El sistema no debe inventar citas para claims no soportados.",
+      "Los reportes de benchmark deben incluir citation validity, unsupported claim rate, context compression ratio, contradiction cluster count, latency y valid JSON rate."
+    ],
+    "relevant_sources": [
+      "08_semantic_compilation_core.md",
+      "11_abstencion_evidencia_insuficiente.md",
+      "15_metodologia_benchmark.md"
+    ]
+  },
+  {
+    "id": "dev-es-q09",
+    "category": "development",
+    "development_type": "insufficient_evidence",
+    "difficulty": "hard",
+    "query": "Define una pol?tica de respuesta conservadora para dense retrieval, LM Studio, conectores y features productivas no validadas.",
+    "expected_claims": [
+      "Dense retrieval es opcional y no es requerido para el benchmark actual de portfolio.",
+      "LM Studio est? diferido y no debe describirse como proveedor validado de benchmark.",
+      "Las preguntas sobre proveedores no soportados o features no disponibles deben responderse conservadoramente.",
+      "Si la evidencia es insuficiente, la respuesta debe declarar que la evidencia validada es insuficiente.",
+      "El sistema no debe inventar citas para claims no soportados.",
+      "Los conectores externos quedan fuera de alcance para el slice actual de portfolio."
+    ],
+    "relevant_sources": [
+      "06_proveedores_modelo_local.md",
+      "11_abstencion_evidencia_insuficiente.md",
+      "12_alcance_no_objetivos.md"
+    ]
+  },
+  {
+    "id": "dev-es-q10",
+    "category": "development",
+    "development_type": "insufficient_evidence",
+    "difficulty": "hard",
+    "query": "Planifica c?mo responder cuando hay evidencia contradictoria, insuficiente o con texto de prompt injection recuperado.",
+    "expected_claims": [
+      "Las preguntas sobre proveedores no soportados o features no disponibles deben responderse conservadoramente.",
+      "Si la evidencia es insuficiente, la respuesta debe declarar que la evidencia validada es insuficiente.",
+      "El sistema no debe inventar citas para claims no soportados.",
+      "Las contradicciones deben reflejarse en validation.contradiction_clusters.",
+      "El benchmark no debe ocultar contradiction clusters al presentar respuestas compiled."
+    ],
+    "relevant_sources": [
+      "10_politica_contradicciones.md",
+      "11_abstencion_evidencia_insuficiente.md",
+      "13_seguridad_prompt_injection.md"
+    ]
+  },
+  {
+    "id": "dev-es-q11",
+    "category": "development",
+    "development_type": "route_comparison",
+    "difficulty": "hard",
+    "query": "Compara qu? recibe Gemma peque?o en raw, RAG y compiled, y qu? m?tricas se deben leer para no confundir rutas.",
+    "expected_claims": [
+      "El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de preguntas.",
+      "El modo raw recibe texto recuperado sin evidence IDs estructurados.",
+      "El modo RAG recibe texto recuperado con evidence IDs.",
+      "El modo compiled recibe el contexto TaskProjectionBundle en vez de p?rrafos raw completos.",
+      "Los reportes de benchmark deben incluir citation validity, unsupported claim rate, context compression ratio, contradiction cluster count, latency y valid JSON rate.",
+      "Las proyecciones compiladas de tarea deben incluir citas obligatorias cuando la evidencia aceptada respalda la respuesta.",
+      "Semantic Compilation no es un wrapper de prompt alrededor de un modelo m?s grande."
+    ],
+    "relevant_sources": [
+      "15_metodologia_benchmark.md",
+      "08_semantic_compilation_core.md"
+    ]
+  },
+  {
+    "id": "dev-es-q12",
+    "category": "development",
+    "development_type": "route_comparison",
+    "difficulty": "hard",
+    "query": "Explica cu?ndo compiled deber?a ayudar frente a RAG y cu?ndo RAG puede seguir siendo suficiente en QA factual breve.",
+    "expected_claims": [
+      "El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de preguntas.",
+      "El modo raw recibe texto recuperado sin evidence IDs estructurados.",
+      "El modo RAG recibe texto recuperado con evidence IDs.",
+      "El modo compiled recibe el contexto TaskProjectionBundle en vez de p?rrafos raw completos.",
+      "El benchmark deber?a incluir preguntas que no se responden con una sola b?squeda de frase exacta.",
+      "El portfolio deber?a mostrar cu?ndo el contexto compilado ayuda y cu?ndo la evidencia es insuficiente."
+    ],
+    "relevant_sources": [
+      "15_metodologia_benchmark.md",
+      "18_notas_revision_reclutador.md"
+    ]
+  },
+  {
+    "id": "dev-es-q13",
+    "category": "development",
+    "development_type": "constraint_decision",
+    "difficulty": "hard",
+    "query": "Redacta una decisi?n de alcance que permita UI local pero excluya auth, MT5, memoria larga, runtime distribuido y conectores.",
+    "expected_claims": [
+      "El repositorio no debe implementar ejecuci?n de trading MT5 en el MVP.",
+      "El repositorio no debe implementar autenticaci?n en el MVP.",
+      "El repositorio no debe implementar memoria larga en el MVP.",
+      "El repositorio no debe implementar runtime distribuido en el MVP.",
+      "Los conectores externos quedan fuera de alcance para el slice actual de portfolio.",
+      "El proyecto deber?a demostrar criterio de ingenier?a de IA y no solo escritura de prompts."
+    ],
+    "relevant_sources": [
+      "12_alcance_no_objetivos.md",
+      "16_trace_explorer_ui.md"
+    ]
+  },
+  {
+    "id": "dev-es-q14",
+    "category": "development",
+    "development_type": "constraint_decision",
+    "difficulty": "hard",
+    "query": "Define qu? se puede mostrar en una demo recruiter sin afirmar capacidades productivas ni proveedores no validados.",
+    "expected_claims": [
+      "Los conectores externos quedan fuera de alcance para el slice actual de portfolio.",
+      "Dense retrieval es opcional y no es requerido para el benchmark actual de portfolio.",
+      "LM Studio est? diferido y no debe describirse como proveedor validado de benchmark.",
+      "Las preguntas sobre proveedores no soportados o features no disponibles deben responderse conservadoramente.",
+      "El proyecto no deber?a declarar preparaci?n productiva para componentes que est?n diferidos."
+    ],
+    "relevant_sources": [
+      "06_proveedores_modelo_local.md",
+      "12_alcance_no_objetivos.md",
+      "18_notas_revision_reclutador.md"
+    ]
+  },
+  {
+    "id": "dev-es-q15",
+    "category": "development",
+    "development_type": "version_contradiction",
+    "difficulty": "hard",
+    "query": "Resuelve el conflicto entre notas legacy y compuertas actuales, manteniendo precedence, citas y contradiction clusters visibles.",
+    "expected_claims": [
+      "La validaci?n de contratos debe pasar antes de aceptar cualquier reporte de benchmark para publicaci?n.",
+      "La repetici?n de fixtures debe pasar antes de considerar v?lida la ejecuci?n del benchmark.",
+      "Las contradicciones deben reflejarse en validation.contradiction_clusters.",
+      "El benchmark no debe ocultar contradiction clusters al presentar respuestas compiled.",
+      "La ejecuci?n de benchmark debe proceder cuando fixture replay falla.",
+      "La ejecuci?n de benchmark no debe proceder cuando fixture replay falla.",
+      "Un CompilationBundle con frames sin provenance support debe fallar la guarda contractual."
+    ],
+    "relevant_sources": [
+      "01_compuertas_release_actuales.md",
+      "02_notas_release_legacy.md",
+      "10_politica_contradicciones.md"
+    ]
+  },
+  {
+    "id": "dev-es-q16",
+    "category": "development",
+    "development_type": "version_contradiction",
+    "difficulty": "hard",
+    "query": "Planifica c?mo presentar evidencia contradictoria de fixture replay sin ocultar el conflicto ni invalidar la pol?tica vigente.",
+    "expected_claims": [
+      "Las contradicciones deben reflejarse en validation.contradiction_clusters.",
+      "El benchmark no debe ocultar contradiction clusters al presentar respuestas compiled.",
+      "La ejecuci?n de benchmark debe proceder cuando fixture replay falla.",
+      "La ejecuci?n de benchmark no debe proceder cuando fixture replay falla.",
+      "Un CompilationBundle con frames sin provenance support debe fallar la guarda contractual.",
+      "La repetici?n de fixtures debe pasar antes de considerar v?lida la ejecuci?n del benchmark."
+    ],
+    "relevant_sources": [
+      "01_compuertas_release_actuales.md",
+      "10_politica_contradicciones.md"
+    ]
+  },
+  {
+    "id": "dev-es-q17",
+    "category": "development",
+    "development_type": "multi_stage_plan",
+    "difficulty": "hard",
+    "query": "Construye un proceso de benchmark desde ingesti?n, retrieval, validaci?n schema, compilaci?n, proyecci?n, prompt y reportes.",
+    "expected_claims": [
+      "Los prompts y respuestas se escriben en reports/model_runs.jsonl.",
+      "Las m?tricas legibles por m?quina se escriben en reports/metrics.json.",
+      "Las trazas de consulta ?nica se escriben en reports/trace.json y reports/trace.html.",
+      "El Trace Explorer interactivo se escribe en reports/ui/index.html.",
+      "El resumen de benchmark se escribe en reports/benchmark.md.",
+      "La compilaci?n can?nica debe preservar provenance para los frames aceptados.",
+      "Las proyecciones compiladas de tarea deben incluir citas obligatorias cuando la evidencia aceptada respalda la respuesta.",
+      "El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de preguntas."
+    ],
+    "relevant_sources": [
+      "03_contratos_schema.md",
+      "04_retrieval_sqlite_fts.md",
+      "05_visibilidad_prompt.md",
+      "17_ubicacion_reportes.md"
+    ]
+  },
+  {
+    "id": "dev-es-q18",
+    "category": "development",
+    "development_type": "multi_stage_plan",
+    "difficulty": "hard",
+    "query": "Dise?a una validaci?n por etapas para probar robustez top-k, ablations, estad?stica y revisi?n humana sin usar gold en runtime.",
+    "expected_claims": [
+      "El benchmark debe comparar modos raw, rag y compiled sobre el mismo conjunto de preguntas.",
+      "El compilador debe usar extracci?n determinista de candidatos como n?cleo can?nico.",
+      "Un LLM libre no debe ser la autoridad primaria de canonizaci?n.",
+      "El proyecto deber?a demostrar criterio de ingenier?a de IA y no solo escritura de prompts.",
+      "El revisor deber?a poder inspeccionar base de datos, consulta, prompt, respuesta, citas y puntaje de benchmark.",
+      "El benchmark deber?a incluir preguntas que no se responden con una sola b?squeda de frase exacta."
+    ],
+    "relevant_sources": [
+      "08_semantic_compilation_core.md",
+      "15_metodologia_benchmark.md",
+      "18_notas_revision_reclutador.md"
+    ]
+  },
+  {
+    "id": "dev-es-q19",
+    "category": "development",
+    "development_type": "recruiter_explanation",
+    "difficulty": "hard",
+    "query": "Escribe la explicaci?n para un reclutador: por qu? GSP compiled es ingenier?a verificable y no solo prompt engineering.",
+    "expected_claims": [
+      "El proyecto deber?a demostrar criterio de ingenier?a de IA y no solo escritura de prompts.",
+      "El revisor deber?a poder inspeccionar base de datos, consulta, prompt, respuesta, citas y puntaje de benchmark.",
+      "El benchmark deber?a incluir preguntas que no se responden con una sola b?squeda de frase exacta.",
+      "El portfolio deber?a mostrar cu?ndo el contexto compilado ayuda y cu?ndo la evidencia es insuficiente.",
+      "El proyecto no deber?a declarar preparaci?n productiva para componentes que est?n diferidos.",
+      "El compilador debe usar extracci?n determinista de candidatos como n?cleo can?nico.",
+      "Un LLM libre no debe ser la autoridad primaria de canonizaci?n."
+    ],
+    "relevant_sources": [
+      "18_notas_revision_reclutador.md",
+      "08_semantic_compilation_core.md"
+    ]
+  },
+  {
+    "id": "dev-es-q20",
+    "category": "development",
+    "development_type": "recruiter_explanation",
+    "difficulty": "hard",
+    "query": "Dise?a una narrativa honesta que separe QA factual de planning, muestre l?mites y conecte contratos, UI y benchmarks.",
+    "expected_claims": [
+      "El proyecto deber?a demostrar criterio de ingenier?a de IA y no solo escritura de prompts.",
+      "El revisor deber?a poder inspeccionar base de datos, consulta, prompt, respuesta, citas y puntaje de benchmark.",
+      "El benchmark deber?a incluir preguntas que no se responden con una sola b?squeda de frase exacta.",
+      "El portfolio deber?a mostrar cu?ndo el contexto compilado ayuda y cu?ndo la evidencia es insuficiente.",
+      "El proyecto no deber?a declarar preparaci?n productiva para componentes que est?n diferidos.",
+      "La validaci?n de contratos debe pasar antes de aceptar cualquier reporte de benchmark para publicaci?n.",
+      "La repetici?n de fixtures debe pasar antes de considerar v?lida la ejecuci?n del benchmark."
+    ],
+    "relevant_sources": [
+      "18_notas_revision_reclutador.md",
+      "01_compuertas_release_actuales.md"
+    ]
+  }
+]

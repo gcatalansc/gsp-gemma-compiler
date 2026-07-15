@@ -11,3 +11,7 @@ The release owner must attach `reports/benchmark.md`, `reports/metrics.json`, an
 If any contract report fails, benchmark results must be treated as invalid even when the model answer looks correct.
 
 The current release gate replaced older manual review notes that only checked Markdown summaries.
+
+Current release policy supersedes legacy manual review notes for publication decisions.
+
+Current release policy requires contract validation, fixture replay, and upstream hash verification before publication.

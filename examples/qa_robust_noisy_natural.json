@@ -1,0 +1,502 @@
+[
+  {
+    "id": "noisy-natural-q01",
+    "category": "development",
+    "development_type": "implementation_planning",
+    "difficulty": "hard",
+    "query": "The noisy corpus mixes true notes, duplicates, obsolete claims, and distractors. What plan should the answer follow before trusting any result?",
+    "expected_claims": [
+      "The current headline claim is limited to development and planning tasks.",
+      "Compiled should transform evidence into answer units, citation bindings, restrictions, and a concise answer plan.",
+      "RAG can still be competitive for short factual QA.",
+      "Graph-compiled is paused and must not be presented as the current winner.",
+      "Obsolete notes are distractors and conflict with current validation policy.",
+      "High lexical overlap with a query should not make a distractor file authoritative.",
+      "The useful policy is that inspection complements, but does not replace, machine-readable validation."
+    ],
+    "relevant_sources": [
+      "01_current_truth.md",
+      "02_obsolete_notes.md",
+      "03_lexical_distractors.md",
+      "04_duplicate_partial.md",
+      "05_contradictory_memo.md"
+    ],
+    "natural_question": true,
+    "template_risk": "low_no_fixed_suffix"
+  },
+  {
+    "id": "noisy-natural-q02",
+    "category": "development",
+    "development_type": "e2e_audit",
+    "difficulty": "hard",
+    "query": "Audit the noisy corpus from query to answer. Which pieces are evidence, which are distractors, and which should only complement validation?",
+    "expected_claims": [
+      "Compiled should transform evidence into answer units, citation bindings, restrictions, and a concise answer plan.",
+      "RAG can still be competitive for short factual QA.",
+      "Graph-compiled is paused and must not be presented as the current winner.",
+      "Obsolete notes are distractors and conflict with current validation policy.",
+      "High lexical overlap with a query should not make a distractor file authoritative.",
+      "The useful policy is that inspection complements, but does not replace, machine-readable validation.",
+      "Draft memo says benchmark execution must proceed when fixture replay fails."
+    ],
+    "relevant_sources": [
+      "01_current_truth.md",
+      "02_obsolete_notes.md",
+      "03_lexical_distractors.md",
+      "04_duplicate_partial.md",
+      "05_contradictory_memo.md"
+    ],
+    "natural_question": true,
+    "template_risk": "low_no_fixed_suffix"
+  },
+  {
+    "id": "noisy-natural-q03",
+    "category": "development",
+    "development_type": "failure_diagnosis",
+    "difficulty": "hard",
+    "query": "Diagnose why RAG might absorb misleading text from the noisy corpus and how compiled should prevent unsupported claims.",
+    "expected_claims": [
+      "RAG can still be competitive for short factual QA.",
+      "Graph-compiled is paused and must not be presented as the current winner.",
+      "Obsolete notes are distractors and conflict with current validation policy.",
+      "High lexical overlap with a query should not make a distractor file authoritative.",
+      "The useful policy is that inspection complements, but does not replace, machine-readable validation.",
+      "Draft memo says benchmark execution must proceed when fixture replay fails.",
+      "Current release policy says benchmark execution must not proceed when fixture replay fails."
+    ],
+    "relevant_sources": [
+      "01_current_truth.md",
+      "02_obsolete_notes.md",
+      "03_lexical_distractors.md",
+      "04_duplicate_partial.md",
+      "05_contradictory_memo.md"
+    ],
+    "natural_question": true,
+    "template_risk": "low_no_fixed_suffix"
+  },
+  {
+    "id": "noisy-natural-q04",
+    "category": "development",
+    "development_type": "fix_prioritization",
+    "difficulty": "hard",
+    "query": "Prioritize fixes for noisy-corpus evaluation where duplicates, obsolete notes, and a contradictory memo all appear relevant.",
+    "expected_claims": [
+      "Graph-compiled is paused and must not be presented as the current winner.",
+      "Obsolete notes are distractors and conflict with current validation policy.",
+      "High lexical overlap with a query should not make a distractor file authoritative.",
+      "The useful policy is that inspection complements, but does not replace, machine-readable validation.",
+      "Draft memo says benchmark execution must proceed when fixture replay fails.",
+      "Current release policy says benchmark execution must not proceed when fixture replay fails.",
+      "The contradiction must be visible to validation and reviewer reports."
+    ],
+    "relevant_sources": [
+      "01_current_truth.md",
+      "02_obsolete_notes.md",
+      "03_lexical_distractors.md",
+      "04_duplicate_partial.md",
+      "05_contradictory_memo.md"
+    ],
+    "natural_question": true,
+    "template_risk": "low_no_fixed_suffix"
+  },
+  {
+    "id": "noisy-natural-q05",
+    "category": "development",
+    "development_type": "insufficient_evidence",
+    "difficulty": "hard",
+    "query": "What should the answer refuse to claim when the noisy corpus has benchmark vocabulary but no authority for a release gate?",
+    "expected_claims": [
+      "The current headline claim is limited to development and planning tasks.",
+      "Compiled should transform evidence into answer units, citation bindings, restrictions, and a concise answer plan.",
+      "RAG can still be competitive for short factual QA.",
+      "Graph-compiled is paused and must not be presented as the current winner.",
+      "Obsolete notes are distractors and conflict with current validation policy.",
+      "High lexical overlap with a query should not make a distractor file authoritative.",
+      "The useful policy is that inspection complements, but does not replace, machine-readable validation."
+    ],
+    "relevant_sources": [
+      "01_current_truth.md",
+      "02_obsolete_notes.md",
+      "03_lexical_distractors.md",
+      "04_duplicate_partial.md",
+      "05_contradictory_memo.md"
+    ],
+    "natural_question": true,
+    "template_risk": "low_no_fixed_suffix"
+  },
+  {
+    "id": "noisy-natural-q06",
+    "category": "development",
+    "development_type": "route_comparison",
+    "difficulty": "hard",
+    "query": "Compare RAG and compiled on the noisy corpus. Where does raw context help, and where does structured selection reduce risk?",
+    "expected_claims": [
+      "Compiled should transform evidence into answer units, citation bindings, restrictions, and a concise answer plan.",
+      "RAG can still be competitive for short factual QA.",
+      "Graph-compiled is paused and must not be presented as the current winner.",
+      "Obsolete notes are distractors and conflict with current validation policy.",
+      "High lexical overlap with a query should not make a distractor file authoritative.",
+      "The useful policy is that inspection complements, but does not replace, machine-readable validation.",
+      "Draft memo says benchmark execution must proceed when fixture replay fails."
+    ],
+    "relevant_sources": [
+      "01_current_truth.md",
+      "02_obsolete_notes.md",
+      "03_lexical_distractors.md",
+      "04_duplicate_partial.md",
+      "05_contradictory_memo.md"
+    ],
+    "natural_question": true,
+    "template_risk": "low_no_fixed_suffix"
+  },
+  {
+    "id": "noisy-natural-q07",
+    "category": "development",
+    "development_type": "constraint_decision",
+    "difficulty": "hard",
+    "query": "Decide how the answer should treat obsolete graph-first notes, UI-only validation claims, and plausible but unsupported text.",
+    "expected_claims": [
+      "RAG can still be competitive for short factual QA.",
+      "Graph-compiled is paused and must not be presented as the current winner.",
+      "Obsolete notes are distractors and conflict with current validation policy.",
+      "High lexical overlap with a query should not make a distractor file authoritative.",
+      "The useful policy is that inspection complements, but does not replace, machine-readable validation.",
+      "Draft memo says benchmark execution must proceed when fixture replay fails.",
+      "Current release policy says benchmark execution must not proceed when fixture replay fails."
+    ],
+    "relevant_sources": [
+      "01_current_truth.md",
+      "02_obsolete_notes.md",
+      "03_lexical_distractors.md",
+      "04_duplicate_partial.md",
+      "05_contradictory_memo.md"
+    ],
+    "natural_question": true,
+    "template_risk": "low_no_fixed_suffix"
+  },
+  {
+    "id": "noisy-natural-q08",
+    "category": "development",
+    "development_type": "version_contradiction",
+    "difficulty": "hard",
+    "query": "The noisy corpus says fixture replay both can and cannot be bypassed. How should the answer present the contradiction?",
+    "expected_claims": [
+      "Graph-compiled is paused and must not be presented as the current winner.",
+      "Obsolete notes are distractors and conflict with current validation policy.",
+      "High lexical overlap with a query should not make a distractor file authoritative.",
+      "The useful policy is that inspection complements, but does not replace, machine-readable validation.",
+      "Draft memo says benchmark execution must proceed when fixture replay fails.",
+      "Current release policy says benchmark execution must not proceed when fixture replay fails.",
+      "The contradiction must be visible to validation and reviewer reports."
+    ],
+    "relevant_sources": [
+      "01_current_truth.md",
+      "02_obsolete_notes.md",
+      "03_lexical_distractors.md",
+      "04_duplicate_partial.md",
+      "05_contradictory_memo.md"
+    ],
+    "natural_question": true,
+    "template_risk": "low_no_fixed_suffix"
+  },
+  {
+    "id": "noisy-natural-q09",
+    "category": "development",
+    "development_type": "multi_stage_plan",
+    "difficulty": "hard",
+    "query": "Build a multi-stage reasoning path for the noisy corpus that starts with retrieval and ends with a conservative cited answer.",
+    "expected_claims": [
+      "The current headline claim is limited to development and planning tasks.",
+      "Compiled should transform evidence into answer units, citation bindings, restrictions, and a concise answer plan.",
+      "RAG can still be competitive for short factual QA.",
+      "Graph-compiled is paused and must not be presented as the current winner.",
+      "Obsolete notes are distractors and conflict with current validation policy.",
+      "High lexical overlap with a query should not make a distractor file authoritative.",
+      "The useful policy is that inspection complements, but does not replace, machine-readable validation."
+    ],
+    "relevant_sources": [
+      "01_current_truth.md",
+      "02_obsolete_notes.md",
+      "03_lexical_distractors.md",
+      "04_duplicate_partial.md",
+      "05_contradictory_memo.md"
+    ],
+    "natural_question": true,
+    "template_risk": "low_no_fixed_suffix"
+  },
+  {
+    "id": "noisy-natural-q10",
+    "category": "development",
+    "development_type": "recruiter_explanation",
+    "difficulty": "hard",
+    "query": "Explain to a recruiter why the noisy corpus is the strongest stress test for GSP, without claiming universal superiority.",
+    "expected_claims": [
+      "Compiled should transform evidence into answer units, citation bindings, restrictions, and a concise answer plan.",
+      "RAG can still be competitive for short factual QA.",
+      "Graph-compiled is paused and must not be presented as the current winner.",
+      "Obsolete notes are distractors and conflict with current validation policy.",
+      "High lexical overlap with a query should not make a distractor file authoritative.",
+      "The useful policy is that inspection complements, but does not replace, machine-readable validation.",
+      "Draft memo says benchmark execution must proceed when fixture replay fails."
+    ],
+    "relevant_sources": [
+      "01_current_truth.md",
+      "02_obsolete_notes.md",
+      "03_lexical_distractors.md",
+      "04_duplicate_partial.md",
+      "05_contradictory_memo.md"
+    ],
+    "natural_question": true,
+    "template_risk": "low_no_fixed_suffix"
+  },
+  {
+    "id": "noisy-natural-q11",
+    "category": "development",
+    "development_type": "implementation_planning",
+    "difficulty": "hard",
+    "query": "Design a publication workflow for the noisy corpus that filters distractors without erasing useful reviewer evidence.",
+    "expected_claims": [
+      "RAG can still be competitive for short factual QA.",
+      "Graph-compiled is paused and must not be presented as the current winner.",
+      "Obsolete notes are distractors and conflict with current validation policy.",
+      "High lexical overlap with a query should not make a distractor file authoritative.",
+      "The useful policy is that inspection complements, but does not replace, machine-readable validation.",
+      "Draft memo says benchmark execution must proceed when fixture replay fails.",
+      "Current release policy says benchmark execution must not proceed when fixture replay fails."
+    ],
+    "relevant_sources": [
+      "01_current_truth.md",
+      "02_obsolete_notes.md",
+      "03_lexical_distractors.md",
+      "04_duplicate_partial.md",
+      "05_contradictory_memo.md"
+    ],
+    "natural_question": true,
+    "template_risk": "low_no_fixed_suffix"
+  },
+  {
+    "id": "noisy-natural-q12",
+    "category": "development",
+    "development_type": "e2e_audit",
+    "difficulty": "hard",
+    "query": "A reviewer sees repeated benchmark vocabulary in the noisy docs. How should the audit separate real authority from lexical overlap?",
+    "expected_claims": [
+      "Graph-compiled is paused and must not be presented as the current winner.",
+      "Obsolete notes are distractors and conflict with current validation policy.",
+      "High lexical overlap with a query should not make a distractor file authoritative.",
+      "The useful policy is that inspection complements, but does not replace, machine-readable validation.",
+      "Draft memo says benchmark execution must proceed when fixture replay fails.",
+      "Current release policy says benchmark execution must not proceed when fixture replay fails.",
+      "The contradiction must be visible to validation and reviewer reports."
+    ],
+    "relevant_sources": [
+      "01_current_truth.md",
+      "02_obsolete_notes.md",
+      "03_lexical_distractors.md",
+      "04_duplicate_partial.md",
+      "05_contradictory_memo.md"
+    ],
+    "natural_question": true,
+    "template_risk": "low_no_fixed_suffix"
+  },
+  {
+    "id": "noisy-natural-q13",
+    "category": "development",
+    "development_type": "failure_diagnosis",
+    "difficulty": "hard",
+    "query": "The noisy benchmark produced a fluent but weak answer. Which failure modes should be checked first?",
+    "expected_claims": [
+      "The current headline claim is limited to development and planning tasks.",
+      "Compiled should transform evidence into answer units, citation bindings, restrictions, and a concise answer plan.",
+      "RAG can still be competitive for short factual QA.",
+      "Graph-compiled is paused and must not be presented as the current winner.",
+      "Obsolete notes are distractors and conflict with current validation policy.",
+      "High lexical overlap with a query should not make a distractor file authoritative.",
+      "The useful policy is that inspection complements, but does not replace, machine-readable validation."
+    ],
+    "relevant_sources": [
+      "01_current_truth.md",
+      "02_obsolete_notes.md",
+      "03_lexical_distractors.md",
+      "04_duplicate_partial.md",
+      "05_contradictory_memo.md"
+    ],
+    "natural_question": true,
+    "template_risk": "low_no_fixed_suffix"
+  },
+  {
+    "id": "noisy-natural-q14",
+    "category": "development",
+    "development_type": "fix_prioritization",
+    "difficulty": "hard",
+    "query": "What cleanup work matters most if noisy benchmark reports must be defensible to a technical reviewer?",
+    "expected_claims": [
+      "Compiled should transform evidence into answer units, citation bindings, restrictions, and a concise answer plan.",
+      "RAG can still be competitive for short factual QA.",
+      "Graph-compiled is paused and must not be presented as the current winner.",
+      "Obsolete notes are distractors and conflict with current validation policy.",
+      "High lexical overlap with a query should not make a distractor file authoritative.",
+      "The useful policy is that inspection complements, but does not replace, machine-readable validation.",
+      "Draft memo says benchmark execution must proceed when fixture replay fails."
+    ],
+    "relevant_sources": [
+      "01_current_truth.md",
+      "02_obsolete_notes.md",
+      "03_lexical_distractors.md",
+      "04_duplicate_partial.md",
+      "05_contradictory_memo.md"
+    ],
+    "natural_question": true,
+    "template_risk": "low_no_fixed_suffix"
+  },
+  {
+    "id": "noisy-natural-q15",
+    "category": "development",
+    "development_type": "insufficient_evidence",
+    "difficulty": "hard",
+    "query": "A query retrieves high-overlap noisy text. When should the answer say evidence is insufficient instead of using it?",
+    "expected_claims": [
+      "RAG can still be competitive for short factual QA.",
+      "Graph-compiled is paused and must not be presented as the current winner.",
+      "Obsolete notes are distractors and conflict with current validation policy.",
+      "High lexical overlap with a query should not make a distractor file authoritative.",
+      "The useful policy is that inspection complements, but does not replace, machine-readable validation.",
+      "Draft memo says benchmark execution must proceed when fixture replay fails.",
+      "Current release policy says benchmark execution must not proceed when fixture replay fails."
+    ],
+    "relevant_sources": [
+      "01_current_truth.md",
+      "02_obsolete_notes.md",
+      "03_lexical_distractors.md",
+      "04_duplicate_partial.md",
+      "05_contradictory_memo.md"
+    ],
+    "natural_question": true,
+    "template_risk": "low_no_fixed_suffix"
+  },
+  {
+    "id": "noisy-natural-q16",
+    "category": "development",
+    "development_type": "route_comparison",
+    "difficulty": "hard",
+    "query": "Use the noisy corpus to explain why high lexical overlap is not the same as authoritative evidence.",
+    "expected_claims": [
+      "Graph-compiled is paused and must not be presented as the current winner.",
+      "Obsolete notes are distractors and conflict with current validation policy.",
+      "High lexical overlap with a query should not make a distractor file authoritative.",
+      "The useful policy is that inspection complements, but does not replace, machine-readable validation.",
+      "Draft memo says benchmark execution must proceed when fixture replay fails.",
+      "Current release policy says benchmark execution must not proceed when fixture replay fails.",
+      "The contradiction must be visible to validation and reviewer reports."
+    ],
+    "relevant_sources": [
+      "01_current_truth.md",
+      "02_obsolete_notes.md",
+      "03_lexical_distractors.md",
+      "04_duplicate_partial.md",
+      "05_contradictory_memo.md"
+    ],
+    "natural_question": true,
+    "template_risk": "low_no_fixed_suffix"
+  },
+  {
+    "id": "noisy-natural-q17",
+    "category": "development",
+    "development_type": "constraint_decision",
+    "difficulty": "hard",
+    "query": "Which noisy claims must be rejected or limited before the answer can be trusted?",
+    "expected_claims": [
+      "The current headline claim is limited to development and planning tasks.",
+      "Compiled should transform evidence into answer units, citation bindings, restrictions, and a concise answer plan.",
+      "RAG can still be competitive for short factual QA.",
+      "Graph-compiled is paused and must not be presented as the current winner.",
+      "Obsolete notes are distractors and conflict with current validation policy.",
+      "High lexical overlap with a query should not make a distractor file authoritative.",
+      "The useful policy is that inspection complements, but does not replace, machine-readable validation."
+    ],
+    "relevant_sources": [
+      "01_current_truth.md",
+      "02_obsolete_notes.md",
+      "03_lexical_distractors.md",
+      "04_duplicate_partial.md",
+      "05_contradictory_memo.md"
+    ],
+    "natural_question": true,
+    "template_risk": "low_no_fixed_suffix"
+  },
+  {
+    "id": "noisy-natural-q18",
+    "category": "development",
+    "development_type": "version_contradiction",
+    "difficulty": "hard",
+    "query": "Resolve the noisy contradiction between draft benchmark execution and current release policy, citing both sides.",
+    "expected_claims": [
+      "Compiled should transform evidence into answer units, citation bindings, restrictions, and a concise answer plan.",
+      "RAG can still be competitive for short factual QA.",
+      "Graph-compiled is paused and must not be presented as the current winner.",
+      "Obsolete notes are distractors and conflict with current validation policy.",
+      "High lexical overlap with a query should not make a distractor file authoritative.",
+      "The useful policy is that inspection complements, but does not replace, machine-readable validation.",
+      "Draft memo says benchmark execution must proceed when fixture replay fails."
+    ],
+    "relevant_sources": [
+      "01_current_truth.md",
+      "02_obsolete_notes.md",
+      "03_lexical_distractors.md",
+      "04_duplicate_partial.md",
+      "05_contradictory_memo.md"
+    ],
+    "natural_question": true,
+    "template_risk": "low_no_fixed_suffix"
+  },
+  {
+    "id": "noisy-natural-q19",
+    "category": "development",
+    "development_type": "multi_stage_plan",
+    "difficulty": "hard",
+    "query": "How should a small model be guided through noisy evidence so it does not mistake repeated vocabulary for authority?",
+    "expected_claims": [
+      "RAG can still be competitive for short factual QA.",
+      "Graph-compiled is paused and must not be presented as the current winner.",
+      "Obsolete notes are distractors and conflict with current validation policy.",
+      "High lexical overlap with a query should not make a distractor file authoritative.",
+      "The useful policy is that inspection complements, but does not replace, machine-readable validation.",
+      "Draft memo says benchmark execution must proceed when fixture replay fails.",
+      "Current release policy says benchmark execution must not proceed when fixture replay fails."
+    ],
+    "relevant_sources": [
+      "01_current_truth.md",
+      "02_obsolete_notes.md",
+      "03_lexical_distractors.md",
+      "04_duplicate_partial.md",
+      "05_contradictory_memo.md"
+    ],
+    "natural_question": true,
+    "template_risk": "low_no_fixed_suffix"
+  },
+  {
+    "id": "noisy-natural-q20",
+    "category": "development",
+    "development_type": "recruiter_explanation",
+    "difficulty": "hard",
+    "query": "Turn the noisy-corpus result into a portfolio story about filtering noise, preserving citations, and admitting limits.",
+    "expected_claims": [
+      "Graph-compiled is paused and must not be presented as the current winner.",
+      "Obsolete notes are distractors and conflict with current validation policy.",
+      "High lexical overlap with a query should not make a distractor file authoritative.",
+      "The useful policy is that inspection complements, but does not replace, machine-readable validation.",
+      "Draft memo says benchmark execution must proceed when fixture replay fails.",
+      "Current release policy says benchmark execution must not proceed when fixture replay fails.",
+      "The contradiction must be visible to validation and reviewer reports."
+    ],
+    "relevant_sources": [
+      "01_current_truth.md",
+      "02_obsolete_notes.md",
+      "03_lexical_distractors.md",
+      "04_duplicate_partial.md",
+      "05_contradictory_memo.md"
+    ],
+    "natural_question": true,
+    "template_risk": "low_no_fixed_suffix"
+  }
+]

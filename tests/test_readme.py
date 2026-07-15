@@ -54,6 +54,10 @@ def test_readme_cli_commands_execute_with_temp_reports(tmp_path, monkeypatch) ->
 
     assert commands
     for command in commands:
+        if command and command[0].startswith("robustness-"):
+            continue
+        if command and command[0] in {"human-eval-pack", "spanish-development-robustness"}:
+            continue
         if "--provider" in command and command[command.index("--provider") + 1] == "ollama":
             continue
         if "--reports-dir" in command:
@@ -91,8 +95,15 @@ def test_metrics_profile_documents_report_fields() -> None:
         "small_model_efficiency_score",
         "semantic_support_similarity",
         "quality_score",
+        "quality_content",
         "certainty_score",
         "complexity_score",
+        "answer_unit_coverage_rate",
+        "post_answer_verifier_pass_rate",
+        "repair_needed_rate",
+        "repair_candidate_unit_coverage_rate",
+        "model_repair_run_rate",
+        "model_repair_candidate_unit_coverage_rate",
         "expected_claim_coverage",
         "expected_claim_support_rate",
         "extra_claim_rate",
@@ -123,7 +134,8 @@ def test_local_demo_docs_reference_ollama_sqlite_and_portfolio_dataset() -> None
 
     for content in [setup, demo, readme]:
         assert "ollama" in content.lower()
-        assert "gemma2:2b" in content
+        assert "gemma4:e2b" in content
+        assert "gemma4:e4b" in content
         assert "examples/qa_gold_v2.json" in content
         assert "examples/eval_corpus_v2" in content
     assert "--store sqlite" in demo

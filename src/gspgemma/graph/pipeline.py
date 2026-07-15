@@ -877,6 +877,38 @@ def prompt_path_card(path: dict[str, Any]) -> dict[str, Any]:
     return {key: value for key, value in prompt_card.items() if value}
 
 
+def path_touches_selected_claim(path: dict[str, Any], claim_cards: list[dict[str, Any]]) -> bool:
+    path_terms = token_set(
+        f"{path.get('source_label', '')} {path.get('target_label', '')}"
+    )
+    if not path_terms:
+        return False
+    for card in claim_cards:
+        claim_terms = token_set(
+            f"{card.get('claim_text', '')} {card.get('quote', '')}"
+        )
+        if len(path_terms & claim_terms) >= 2:
+            return True
+    return False
+
+
+def path_card_rejection_reason(
+    path: dict[str, Any],
+    *,
+    path_evidence: str,
+    claim_cards: list[dict[str, Any]],
+) -> str | None:
+    if not path_evidence:
+        return "missing_citable_evidence"
+    if path.get("relation") not in {"depends_on", "contradicts"}:
+        return "non_reasoning_relation"
+    if path.get("target_type") == "evidence":
+        return "evidence_node_not_reasoning_connector"
+    if not path_touches_selected_claim(path, claim_cards):
+        return "does_not_touch_selected_claim"
+    return None
+
+
 def build_graph_task_projection(
     *,
     query: str,
@@ -960,6 +992,7 @@ def build_graph_task_projection(
         seen_claim_keys.add(claim_key)
         claim_cards.append(graph_card)
     compact_path_cards = []
+    rejected_path_cards = []
     for path in graph_retrieval.get("path_cards", []):
         path_evidence = remap_evidence_id(
             str(path.get("evidence_id", "")),
@@ -967,8 +1000,22 @@ def build_graph_task_projection(
             evidence_bundle,
         )
         path_evidence = keep_only_query_evidence(path_evidence, evidence_bundle)
-        if path_evidence:
-            mandatory_citations.append(path_evidence)
+        rejection_reason = path_card_rejection_reason(
+            path,
+            path_evidence=path_evidence,
+            claim_cards=claim_cards,
+        )
+        if rejection_reason:
+            rejected_path_cards.append(
+                {
+                    "path_id": path.get("path_id", ""),
+                    "reason": rejection_reason,
+                    "relation": path.get("relation", ""),
+                    "target_type": path.get("target_type", ""),
+                }
+            )
+            continue
+        mandatory_citations.append(path_evidence)
         compact_path_cards.append(
             {
                 "path_id": path.get("path_id", ""),
@@ -1072,6 +1119,8 @@ def build_graph_task_projection(
                 **base_projection.get("profile", {}).get("coverage_summary", {}),
                 "graph_selected_claims": len(claim_cards),
                 "graph_selected_paths": len(compact_path_cards),
+                "graph_rejected_paths": len(rejected_path_cards),
+                "graph_rejected_path_cards": rejected_path_cards,
                 "graph_conflicts": len(compact_conflict_cards),
             },
         },

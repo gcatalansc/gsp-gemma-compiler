@@ -1,0 +1,34 @@
+version: obligation-profile-v1
+obligations:
+  - key: citation_binding
+    label: cite selected evidence and preserve evidence IDs
+    query_markers: [citation, citations, evidence id, evidence ids, cite, cited]
+    evidence_markers: [citation, citations, evidence id, evidence ids, cite, cited]
+  - key: limits_scope
+    label: state limits, deferred scope, and non-goals
+    query_markers: [limit, limits, scope, deferred, not claim, not implement]
+    evidence_markers: [limit, limited, scope, deferred, optional, not claim, must not]
+  - key: validation_gates
+    label: include validation gates and CI checks
+    query_markers: [gate, gates, validation, validate, checks, ci, pytest, ruff]
+    evidence_markers: [must pass, validation, fixture, pytest, ruff, ci route, ci]
+  - key: runtime_boundary
+    label: separate runtime evidence from post-hoc gold evaluation
+    query_markers: [gold, oracle, expected claims, runtime, comparable]
+    evidence_markers: [gold, oracle, expected_claims, runtime, comparable]
+  - key: mode_comparison
+    label: compare raw, RAG, and compiled on the same evidence
+    query_markers: [raw, rag, compiled, mode comparison]
+    evidence_markers: [raw, rag, compiled, mode, benchmark]
+  - key: reportability
+    label: preserve prompt, model, metric, and trace lineage
+    query_markers: [report, reportability, lineage, trace explorer, metrics]
+    evidence_markers: [report, lineage, trace, prompt, model output, metrics]
+  - key: human_or_reviewer_inspection
+    label: include the human reviewer or UI inspection path
+    query_markers: [reviewer, human, inspect, inspection, ui, trace explorer]
+    evidence_markers: [reviewer, inspect, inspection, ui, trace explorer]
+  - key: model_portability
+    label: state model-family and local-provider portability limits
+    query_markers: [model, models, ollama, provider, family, portable]
+    evidence_markers: [model, models, ollama, provider, external model families]

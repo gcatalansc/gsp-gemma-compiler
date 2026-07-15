@@ -37,6 +37,7 @@ REPORTS_ROOT = PROJECT_ROOT / "reports"
 REPORTS_ENV_VAR = "GSPGEMMA_REPORTS_DIR"
 HASH_MANIFEST = UPSTREAM_ROOT / "HASH_MANIFEST.csv"
 _REPORTS_ROOT_OVERRIDE: Path | None = None
+_REPORTS_ROOT_OVERRIDE_ENV: str | None = None
 
 
 def resolve_project_path(path: Path | str) -> Path:
@@ -49,8 +50,14 @@ def resolve_project_path(path: Path | str) -> Path:
 
 
 def reports_root() -> Path:
+    global _REPORTS_ROOT_OVERRIDE
+    global _REPORTS_ROOT_OVERRIDE_ENV
     if _REPORTS_ROOT_OVERRIDE is not None:
-        return _REPORTS_ROOT_OVERRIDE
+        if os.environ.get(REPORTS_ENV_VAR) != _REPORTS_ROOT_OVERRIDE_ENV:
+            _REPORTS_ROOT_OVERRIDE = None
+            _REPORTS_ROOT_OVERRIDE_ENV = None
+        else:
+            return _REPORTS_ROOT_OVERRIDE
     override = os.environ.get(REPORTS_ENV_VAR)
     if override:
         return resolve_project_path(override)
@@ -59,4 +66,6 @@ def reports_root() -> Path:
 
 def set_reports_root_override(path: Path | str | None) -> None:
     global _REPORTS_ROOT_OVERRIDE
+    global _REPORTS_ROOT_OVERRIDE_ENV
     _REPORTS_ROOT_OVERRIDE = resolve_project_path(path) if path is not None else None
+    _REPORTS_ROOT_OVERRIDE_ENV = os.environ.get(REPORTS_ENV_VAR) if path is not None else None

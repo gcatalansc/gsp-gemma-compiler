@@ -5,7 +5,14 @@ import sqlite3
 from pathlib import Path
 from typing import Any
 
-from gspgemma.retrieval.pipeline import deterministic_uuid, evidence_item, normalize_query, tokenize
+from gspgemma.retrieval.pipeline import (
+    deterministic_uuid,
+    evidence_item,
+    expanded_query_tokens,
+    expanded_retrieval_query,
+    lexical_score,
+    normalize_query,
+)
 
 
 def build_sqlite_store(index: dict[str, Any], db_path: Path) -> None:
@@ -104,7 +111,7 @@ def build_sqlite_store(index: dict[str, Any], db_path: Path) -> None:
 
 
 def fts_query(query: str) -> str:
-    tokens = tokenize(query)
+    tokens = expanded_query_tokens(expanded_retrieval_query(query))
     return " OR ".join(tokens) if tokens else query
 
 
@@ -113,8 +120,10 @@ def retrieve_evidence_sqlite(
     *,
     db_path: Path,
     top_k: int = 5,
+    scoring: str = "length_penalty",
 ) -> dict[str, Any]:
     normalized = normalize_query(query)
+    retrieval_query = expanded_retrieval_query(query)
     rows: list[sqlite3.Row]
     with sqlite3.connect(db_path) as connection:
         connection.row_factory = sqlite3.Row
@@ -137,11 +146,23 @@ def retrieve_evidence_sqlite(
             ORDER BY score DESC, chunks.chunk_id ASC
             LIMIT ?
             """,
-            (fts_query(query), top_k),
+            (fts_query(query), max(top_k * 6, 20)),
         ).fetchall()
 
     ranked = []
     for row in rows:
+        lexical = lexical_score(
+            expanded_query_tokens(retrieval_query),
+            " ".join(
+                [
+                    row["text"],
+                    row["title"],
+                    " ".join(json.loads(row["section_path_json"])),
+                ]
+            ),
+            scoring=scoring,
+        )
+        hybrid_score = round(float(row["score"]) + lexical, 6)
         ranked.append(
             {
                 "chunk": {
@@ -155,17 +176,19 @@ def retrieve_evidence_sqlite(
                     "span_end": row["span_end"],
                     "text": row["text"],
                 },
-                "score": round(float(row["score"]), 6),
+                "score": hybrid_score,
             }
         )
+    ranked.sort(key=lambda item: (-item["score"], item["chunk"]["chunk_id"]))
+    ranked = ranked[:top_k]
 
     items = [evidence_item(query, item) for item in ranked]
     confidence = round(min(1.0, sum(item["scores"]["sparse"] for item in items) / max(top_k, 1)), 6)
     return {
         "request_id": deterministic_uuid("gspgemma:retrieval-request", normalized),
         "normalized_query": normalized,
-        "rewritten_queries": [normalized],
-        "subqueries": [normalized],
+        "rewritten_queries": [normalize_query(retrieval_query)],
+        "subqueries": [normalize_query(retrieval_query)],
         "route_taken": ["sqlite_fts5"],
         "retrieval_confidence": confidence,
         "evidence_sufficiency": "sufficient" if items else "insufficient",

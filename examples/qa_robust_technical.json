@@ -1,0 +1,462 @@
+[
+  {
+    "id": "technical-q01",
+    "category": "development",
+    "development_type": "implementation_planning",
+    "difficulty": "hard",
+    "query": "Plan an implementation sequence for the technical robustness corpus while preserving citations, limits, and reportability.",
+    "expected_claims": [
+      "The project is a local evaluation pipeline for comparing raw, RAG, and compiled answer modes.",
+      "The reviewer should inspect database chunks, retrieved evidence, compiled packets, prompts, answers, citations, and metrics.",
+      "The demo must separate factual QA from development planning tasks.",
+      "The implementation must keep deterministic CI through the mock provider.",
+      "Version 0.4 added top-k sensitivity reports and compiled ablation reports.",
+      "Version 0.3 added answer units, answer blueprint, citation bindings, and deterministic finalization.",
+      "ADR-001 keeps the compiler deterministic at the canonical core."
+    ],
+    "relevant_sources": [
+      "01_readme_overview.md",
+      "02_changelog.md",
+      "03_architecture_decisions.md",
+      "04_ci_logs.md",
+      "05_api_and_deploy.md"
+    ]
+  },
+  {
+    "id": "technical-q02",
+    "category": "development",
+    "development_type": "e2e_audit",
+    "difficulty": "hard",
+    "query": "Audit end-to-end evidence for the technical robustness corpus while preserving citations, limits, and reportability.",
+    "expected_claims": [
+      "The reviewer should inspect database chunks, retrieved evidence, compiled packets, prompts, answers, citations, and metrics.",
+      "The demo must separate factual QA from development planning tasks.",
+      "The implementation must keep deterministic CI through the mock provider.",
+      "Version 0.4 added top-k sensitivity reports and compiled ablation reports.",
+      "Version 0.3 added answer units, answer blueprint, citation bindings, and deterministic finalization.",
+      "ADR-001 keeps the compiler deterministic at the canonical core.",
+      "ADR-002 keeps expected_claims outside comparable runtime prompts."
+    ],
+    "relevant_sources": [
+      "01_readme_overview.md",
+      "02_changelog.md",
+      "03_architecture_decisions.md",
+      "04_ci_logs.md",
+      "05_api_and_deploy.md"
+    ]
+  },
+  {
+    "id": "technical-q03",
+    "category": "development",
+    "development_type": "failure_diagnosis",
+    "difficulty": "hard",
+    "query": "Diagnose failure modes in the technical robustness corpus while preserving citations, limits, and reportability.",
+    "expected_claims": [
+      "The demo must separate factual QA from development planning tasks.",
+      "The implementation must keep deterministic CI through the mock provider.",
+      "Version 0.4 added top-k sensitivity reports and compiled ablation reports.",
+      "Version 0.3 added answer units, answer blueprint, citation bindings, and deterministic finalization.",
+      "ADR-001 keeps the compiler deterministic at the canonical core.",
+      "ADR-002 keeps expected_claims outside comparable runtime prompts.",
+      "ADR-003 treats ablations as diagnostic and not as replacements for the primary compiled mode."
+    ],
+    "relevant_sources": [
+      "01_readme_overview.md",
+      "02_changelog.md",
+      "03_architecture_decisions.md",
+      "04_ci_logs.md",
+      "05_api_and_deploy.md"
+    ]
+  },
+  {
+    "id": "technical-q04",
+    "category": "development",
+    "development_type": "fix_prioritization",
+    "difficulty": "hard",
+    "query": "Prioritize fixes for the technical robustness corpus while preserving citations, limits, and reportability.",
+    "expected_claims": [
+      "The implementation must keep deterministic CI through the mock provider.",
+      "Version 0.4 added top-k sensitivity reports and compiled ablation reports.",
+      "Version 0.3 added answer units, answer blueprint, citation bindings, and deterministic finalization.",
+      "ADR-001 keeps the compiler deterministic at the canonical core.",
+      "ADR-002 keeps expected_claims outside comparable runtime prompts.",
+      "ADR-003 treats ablations as diagnostic and not as replacements for the primary compiled mode.",
+      "The CI route must not require Ollama or external API keys."
+    ],
+    "relevant_sources": [
+      "01_readme_overview.md",
+      "02_changelog.md",
+      "03_architecture_decisions.md",
+      "04_ci_logs.md",
+      "05_api_and_deploy.md"
+    ]
+  },
+  {
+    "id": "technical-q05",
+    "category": "development",
+    "development_type": "insufficient_evidence",
+    "difficulty": "hard",
+    "query": "Define conservative behavior for the technical robustness corpus while preserving citations, limits, and reportability.",
+    "expected_claims": [
+      "Version 0.4 added top-k sensitivity reports and compiled ablation reports.",
+      "Version 0.3 added answer units, answer blueprint, citation bindings, and deterministic finalization.",
+      "ADR-001 keeps the compiler deterministic at the canonical core.",
+      "ADR-002 keeps expected_claims outside comparable runtime prompts.",
+      "ADR-003 treats ablations as diagnostic and not as replacements for the primary compiled mode.",
+      "The CI route must not require Ollama or external API keys.",
+      "The release owner must record the provider, model, dataset path, top-k value, and row count."
+    ],
+    "relevant_sources": [
+      "01_readme_overview.md",
+      "02_changelog.md",
+      "03_architecture_decisions.md",
+      "04_ci_logs.md",
+      "05_api_and_deploy.md"
+    ]
+  },
+  {
+    "id": "technical-q06",
+    "category": "development",
+    "development_type": "route_comparison",
+    "difficulty": "hard",
+    "query": "Compare RAG and compiled behavior in the technical robustness corpus while preserving citations, limits, and reportability.",
+    "expected_claims": [
+      "Version 0.3 added answer units, answer blueprint, citation bindings, and deterministic finalization.",
+      "ADR-001 keeps the compiler deterministic at the canonical core.",
+      "ADR-002 keeps expected_claims outside comparable runtime prompts.",
+      "ADR-003 treats ablations as diagnostic and not as replacements for the primary compiled mode.",
+      "The CI route must not require Ollama or external API keys.",
+      "The release owner must record the provider, model, dataset path, top-k value, and row count.",
+      "The CLI exposes robustness-audit, robustness-topk, robustness-ablation, robustness-stats, human-eval-pack, and spanish-development-robustness."
+    ],
+    "relevant_sources": [
+      "01_readme_overview.md",
+      "02_changelog.md",
+      "03_architecture_decisions.md",
+      "04_ci_logs.md",
+      "05_api_and_deploy.md"
+    ]
+  },
+  {
+    "id": "technical-q07",
+    "category": "development",
+    "development_type": "constraint_decision",
+    "difficulty": "hard",
+    "query": "Make a constrained decision about the technical robustness corpus while preserving citations, limits, and reportability.",
+    "expected_claims": [
+      "The project is a local evaluation pipeline for comparing raw, RAG, and compiled answer modes.",
+      "The reviewer should inspect database chunks, retrieved evidence, compiled packets, prompts, answers, citations, and metrics.",
+      "The demo must separate factual QA from development planning tasks.",
+      "The implementation must keep deterministic CI through the mock provider.",
+      "Version 0.4 added top-k sensitivity reports and compiled ablation reports.",
+      "Version 0.3 added answer units, answer blueprint, citation bindings, and deterministic finalization.",
+      "ADR-001 keeps the compiler deterministic at the canonical core."
+    ],
+    "relevant_sources": [
+      "01_readme_overview.md",
+      "02_changelog.md",
+      "03_architecture_decisions.md",
+      "04_ci_logs.md",
+      "05_api_and_deploy.md"
+    ]
+  },
+  {
+    "id": "technical-q08",
+    "category": "development",
+    "development_type": "version_contradiction",
+    "difficulty": "hard",
+    "query": "Resolve version or contradiction issues in the technical robustness corpus while preserving citations, limits, and reportability.",
+    "expected_claims": [
+      "The reviewer should inspect database chunks, retrieved evidence, compiled packets, prompts, answers, citations, and metrics.",
+      "The demo must separate factual QA from development planning tasks.",
+      "The implementation must keep deterministic CI through the mock provider.",
+      "Version 0.4 added top-k sensitivity reports and compiled ablation reports.",
+      "Version 0.3 added answer units, answer blueprint, citation bindings, and deterministic finalization.",
+      "ADR-001 keeps the compiler deterministic at the canonical core.",
+      "ADR-002 keeps expected_claims outside comparable runtime prompts."
+    ],
+    "relevant_sources": [
+      "01_readme_overview.md",
+      "02_changelog.md",
+      "03_architecture_decisions.md",
+      "04_ci_logs.md",
+      "05_api_and_deploy.md"
+    ]
+  },
+  {
+    "id": "technical-q09",
+    "category": "development",
+    "development_type": "multi_stage_plan",
+    "difficulty": "hard",
+    "query": "Create a multi-stage validation plan for the technical robustness corpus while preserving citations, limits, and reportability.",
+    "expected_claims": [
+      "The demo must separate factual QA from development planning tasks.",
+      "The implementation must keep deterministic CI through the mock provider.",
+      "Version 0.4 added top-k sensitivity reports and compiled ablation reports.",
+      "Version 0.3 added answer units, answer blueprint, citation bindings, and deterministic finalization.",
+      "ADR-001 keeps the compiler deterministic at the canonical core.",
+      "ADR-002 keeps expected_claims outside comparable runtime prompts.",
+      "ADR-003 treats ablations as diagnostic and not as replacements for the primary compiled mode."
+    ],
+    "relevant_sources": [
+      "01_readme_overview.md",
+      "02_changelog.md",
+      "03_architecture_decisions.md",
+      "04_ci_logs.md",
+      "05_api_and_deploy.md"
+    ]
+  },
+  {
+    "id": "technical-q10",
+    "category": "development",
+    "development_type": "recruiter_explanation",
+    "difficulty": "hard",
+    "query": "Explain to a recruiter how to inspect the technical robustness corpus while preserving citations, limits, and reportability.",
+    "expected_claims": [
+      "The implementation must keep deterministic CI through the mock provider.",
+      "Version 0.4 added top-k sensitivity reports and compiled ablation reports.",
+      "Version 0.3 added answer units, answer blueprint, citation bindings, and deterministic finalization.",
+      "ADR-001 keeps the compiler deterministic at the canonical core.",
+      "ADR-002 keeps expected_claims outside comparable runtime prompts.",
+      "ADR-003 treats ablations as diagnostic and not as replacements for the primary compiled mode.",
+      "The CI route must not require Ollama or external API keys."
+    ],
+    "relevant_sources": [
+      "01_readme_overview.md",
+      "02_changelog.md",
+      "03_architecture_decisions.md",
+      "04_ci_logs.md",
+      "05_api_and_deploy.md"
+    ]
+  },
+  {
+    "id": "technical-q11",
+    "category": "development",
+    "development_type": "implementation_planning",
+    "difficulty": "hard",
+    "query": "Plan an implementation sequence for the technical robustness corpus while preserving citations, limits, and reportability.",
+    "expected_claims": [
+      "Version 0.4 added top-k sensitivity reports and compiled ablation reports.",
+      "Version 0.3 added answer units, answer blueprint, citation bindings, and deterministic finalization.",
+      "ADR-001 keeps the compiler deterministic at the canonical core.",
+      "ADR-002 keeps expected_claims outside comparable runtime prompts.",
+      "ADR-003 treats ablations as diagnostic and not as replacements for the primary compiled mode.",
+      "The CI route must not require Ollama or external API keys.",
+      "The release owner must record the provider, model, dataset path, top-k value, and row count."
+    ],
+    "relevant_sources": [
+      "01_readme_overview.md",
+      "02_changelog.md",
+      "03_architecture_decisions.md",
+      "04_ci_logs.md",
+      "05_api_and_deploy.md"
+    ]
+  },
+  {
+    "id": "technical-q12",
+    "category": "development",
+    "development_type": "e2e_audit",
+    "difficulty": "hard",
+    "query": "Audit end-to-end evidence for the technical robustness corpus while preserving citations, limits, and reportability.",
+    "expected_claims": [
+      "Version 0.3 added answer units, answer blueprint, citation bindings, and deterministic finalization.",
+      "ADR-001 keeps the compiler deterministic at the canonical core.",
+      "ADR-002 keeps expected_claims outside comparable runtime prompts.",
+      "ADR-003 treats ablations as diagnostic and not as replacements for the primary compiled mode.",
+      "The CI route must not require Ollama or external API keys.",
+      "The release owner must record the provider, model, dataset path, top-k value, and row count.",
+      "The CLI exposes robustness-audit, robustness-topk, robustness-ablation, robustness-stats, human-eval-pack, and spanish-development-robustness."
+    ],
+    "relevant_sources": [
+      "01_readme_overview.md",
+      "02_changelog.md",
+      "03_architecture_decisions.md",
+      "04_ci_logs.md",
+      "05_api_and_deploy.md"
+    ]
+  },
+  {
+    "id": "technical-q13",
+    "category": "development",
+    "development_type": "failure_diagnosis",
+    "difficulty": "hard",
+    "query": "Diagnose failure modes in the technical robustness corpus while preserving citations, limits, and reportability.",
+    "expected_claims": [
+      "The project is a local evaluation pipeline for comparing raw, RAG, and compiled answer modes.",
+      "The reviewer should inspect database chunks, retrieved evidence, compiled packets, prompts, answers, citations, and metrics.",
+      "The demo must separate factual QA from development planning tasks.",
+      "The implementation must keep deterministic CI through the mock provider.",
+      "Version 0.4 added top-k sensitivity reports and compiled ablation reports.",
+      "Version 0.3 added answer units, answer blueprint, citation bindings, and deterministic finalization.",
+      "ADR-001 keeps the compiler deterministic at the canonical core."
+    ],
+    "relevant_sources": [
+      "01_readme_overview.md",
+      "02_changelog.md",
+      "03_architecture_decisions.md",
+      "04_ci_logs.md",
+      "05_api_and_deploy.md"
+    ]
+  },
+  {
+    "id": "technical-q14",
+    "category": "development",
+    "development_type": "fix_prioritization",
+    "difficulty": "hard",
+    "query": "Prioritize fixes for the technical robustness corpus while preserving citations, limits, and reportability.",
+    "expected_claims": [
+      "The reviewer should inspect database chunks, retrieved evidence, compiled packets, prompts, answers, citations, and metrics.",
+      "The demo must separate factual QA from development planning tasks.",
+      "The implementation must keep deterministic CI through the mock provider.",
+      "Version 0.4 added top-k sensitivity reports and compiled ablation reports.",
+      "Version 0.3 added answer units, answer blueprint, citation bindings, and deterministic finalization.",
+      "ADR-001 keeps the compiler deterministic at the canonical core.",
+      "ADR-002 keeps expected_claims outside comparable runtime prompts."
+    ],
+    "relevant_sources": [
+      "01_readme_overview.md",
+      "02_changelog.md",
+      "03_architecture_decisions.md",
+      "04_ci_logs.md",
+      "05_api_and_deploy.md"
+    ]
+  },
+  {
+    "id": "technical-q15",
+    "category": "development",
+    "development_type": "insufficient_evidence",
+    "difficulty": "hard",
+    "query": "Define conservative behavior for the technical robustness corpus while preserving citations, limits, and reportability.",
+    "expected_claims": [
+      "The demo must separate factual QA from development planning tasks.",
+      "The implementation must keep deterministic CI through the mock provider.",
+      "Version 0.4 added top-k sensitivity reports and compiled ablation reports.",
+      "Version 0.3 added answer units, answer blueprint, citation bindings, and deterministic finalization.",
+      "ADR-001 keeps the compiler deterministic at the canonical core.",
+      "ADR-002 keeps expected_claims outside comparable runtime prompts.",
+      "ADR-003 treats ablations as diagnostic and not as replacements for the primary compiled mode."
+    ],
+    "relevant_sources": [
+      "01_readme_overview.md",
+      "02_changelog.md",
+      "03_architecture_decisions.md",
+      "04_ci_logs.md",
+      "05_api_and_deploy.md"
+    ]
+  },
+  {
+    "id": "technical-q16",
+    "category": "development",
+    "development_type": "route_comparison",
+    "difficulty": "hard",
+    "query": "Compare RAG and compiled behavior in the technical robustness corpus while preserving citations, limits, and reportability.",
+    "expected_claims": [
+      "The implementation must keep deterministic CI through the mock provider.",
+      "Version 0.4 added top-k sensitivity reports and compiled ablation reports.",
+      "Version 0.3 added answer units, answer blueprint, citation bindings, and deterministic finalization.",
+      "ADR-001 keeps the compiler deterministic at the canonical core.",
+      "ADR-002 keeps expected_claims outside comparable runtime prompts.",
+      "ADR-003 treats ablations as diagnostic and not as replacements for the primary compiled mode.",
+      "The CI route must not require Ollama or external API keys."
+    ],
+    "relevant_sources": [
+      "01_readme_overview.md",
+      "02_changelog.md",
+      "03_architecture_decisions.md",
+      "04_ci_logs.md",
+      "05_api_and_deploy.md"
+    ]
+  },
+  {
+    "id": "technical-q17",
+    "category": "development",
+    "development_type": "constraint_decision",
+    "difficulty": "hard",
+    "query": "Make a constrained decision about the technical robustness corpus while preserving citations, limits, and reportability.",
+    "expected_claims": [
+      "Version 0.4 added top-k sensitivity reports and compiled ablation reports.",
+      "Version 0.3 added answer units, answer blueprint, citation bindings, and deterministic finalization.",
+      "ADR-001 keeps the compiler deterministic at the canonical core.",
+      "ADR-002 keeps expected_claims outside comparable runtime prompts.",
+      "ADR-003 treats ablations as diagnostic and not as replacements for the primary compiled mode.",
+      "The CI route must not require Ollama or external API keys.",
+      "The release owner must record the provider, model, dataset path, top-k value, and row count."
+    ],
+    "relevant_sources": [
+      "01_readme_overview.md",
+      "02_changelog.md",
+      "03_architecture_decisions.md",
+      "04_ci_logs.md",
+      "05_api_and_deploy.md"
+    ]
+  },
+  {
+    "id": "technical-q18",
+    "category": "development",
+    "development_type": "version_contradiction",
+    "difficulty": "hard",
+    "query": "Resolve version or contradiction issues in the technical robustness corpus while preserving citations, limits, and reportability.",
+    "expected_claims": [
+      "Version 0.3 added answer units, answer blueprint, citation bindings, and deterministic finalization.",
+      "ADR-001 keeps the compiler deterministic at the canonical core.",
+      "ADR-002 keeps expected_claims outside comparable runtime prompts.",
+      "ADR-003 treats ablations as diagnostic and not as replacements for the primary compiled mode.",
+      "The CI route must not require Ollama or external API keys.",
+      "The release owner must record the provider, model, dataset path, top-k value, and row count.",
+      "The CLI exposes robustness-audit, robustness-topk, robustness-ablation, robustness-stats, human-eval-pack, and spanish-development-robustness."
+    ],
+    "relevant_sources": [
+      "01_readme_overview.md",
+      "02_changelog.md",
+      "03_architecture_decisions.md",
+      "04_ci_logs.md",
+      "05_api_and_deploy.md"
+    ]
+  },
+  {
+    "id": "technical-q19",
+    "category": "development",
+    "development_type": "multi_stage_plan",
+    "difficulty": "hard",
+    "query": "Create a multi-stage validation plan for the technical robustness corpus while preserving citations, limits, and reportability.",
+    "expected_claims": [
+      "The project is a local evaluation pipeline for comparing raw, RAG, and compiled answer modes.",
+      "The reviewer should inspect database chunks, retrieved evidence, compiled packets, prompts, answers, citations, and metrics.",
+      "The demo must separate factual QA from development planning tasks.",
+      "The implementation must keep deterministic CI through the mock provider.",
+      "Version 0.4 added top-k sensitivity reports and compiled ablation reports.",
+      "Version 0.3 added answer units, answer blueprint, citation bindings, and deterministic finalization.",
+      "ADR-001 keeps the compiler deterministic at the canonical core."
+    ],
+    "relevant_sources": [
+      "01_readme_overview.md",
+      "02_changelog.md",
+      "03_architecture_decisions.md",
+      "04_ci_logs.md",
+      "05_api_and_deploy.md"
+    ]
+  },
+  {
+    "id": "technical-q20",
+    "category": "development",
+    "development_type": "recruiter_explanation",
+    "difficulty": "hard",
+    "query": "Explain to a recruiter how to inspect the technical robustness corpus while preserving citations, limits, and reportability.",
+    "expected_claims": [
+      "The reviewer should inspect database chunks, retrieved evidence, compiled packets, prompts, answers, citations, and metrics.",
+      "The demo must separate factual QA from development planning tasks.",
+      "The implementation must keep deterministic CI through the mock provider.",
+      "Version 0.4 added top-k sensitivity reports and compiled ablation reports.",
+      "Version 0.3 added answer units, answer blueprint, citation bindings, and deterministic finalization.",
+      "ADR-001 keeps the compiler deterministic at the canonical core.",
+      "ADR-002 keeps expected_claims outside comparable runtime prompts."
+    ],
+    "relevant_sources": [
+      "01_readme_overview.md",
+      "02_changelog.md",
+      "03_architecture_decisions.md",
+      "04_ci_logs.md",
+      "05_api_and_deploy.md"
+    ]
+  }
+]

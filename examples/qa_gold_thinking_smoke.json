@@ -1,0 +1,75 @@
+[
+  {
+    "id": "smoke-q03",
+    "category": "direct",
+    "difficulty": "easy",
+    "query": "Which SQLite tables hold documents, chunks, and sparse retrieval text?",
+    "expected_claims": [
+      "Documents are stored in the documents table.",
+      "Chunks are stored in the chunks table.",
+      "The chunks_fts virtual table stores FTS retrieval text."
+    ],
+    "relevant_sources": ["04_retrieval_sqlite_fts.md"]
+  },
+  {
+    "id": "smoke-q06",
+    "category": "multi_hop",
+    "difficulty": "medium",
+    "query": "How does a reviewer connect stored chunks, retrieved evidence, and final model prompts?",
+    "expected_claims": [
+      "Trace Explorer shows stored data counts and searchable chunks.",
+      "Trace Explorer shows retrieved evidence separately from stored corpus chunks.",
+      "The final prompt sent to the model is visible in the UI and model_runs.jsonl."
+    ],
+    "relevant_sources": [
+      "04_retrieval_sqlite_fts.md",
+      "05_prompt_visibility.md",
+      "16_trace_explorer_ui.md"
+    ]
+  },
+  {
+    "id": "smoke-q09",
+    "category": "contradiction",
+    "difficulty": "medium",
+    "query": "What contradiction exists around fixture replay and benchmark execution?",
+    "expected_claims": [
+      "One statement says benchmark execution must proceed when fixture replay fails.",
+      "Another statement says benchmark execution must not proceed when fixture replay fails.",
+      "The paired statements intentionally test contradiction scanning."
+    ],
+    "relevant_sources": ["10_contradiction_policy.md"]
+  },
+  {
+    "id": "smoke-q14",
+    "category": "insufficient_evidence",
+    "difficulty": "hard",
+    "query": "What should the system do when evidence cannot support an answer?",
+    "expected_claims": [
+      "If evidence is insufficient, the answer should state that validated evidence is insufficient.",
+      "The system should not invent citations for unsupported claims."
+    ],
+    "relevant_sources": ["11_abstention_and_insufficient_evidence.md"]
+  },
+  {
+    "id": "smoke-q19",
+    "category": "version_conflict",
+    "difficulty": "hard",
+    "query": "Which release policy is current when old notes disagree with contract gates?",
+    "expected_claims": [
+      "Current documentation supersedes legacy release policy conflicts.",
+      "Contract validation, fixture replay, and upstream hash verification must pass for valid publication."
+    ],
+    "relevant_sources": ["01_current_release_gates.md", "02_legacy_release_notes.md"]
+  },
+  {
+    "id": "smoke-q23",
+    "category": "observability",
+    "difficulty": "medium",
+    "query": "What exactly should a reviewer inspect to trust the benchmark?",
+    "expected_claims": [
+      "The reviewer should inspect the database, query, prompt, answer, citations, and benchmark score.",
+      "The Trace Explorer shows query, DB and stored data counts, and prompt sent to the model."
+    ],
+    "relevant_sources": ["16_trace_explorer_ui.md", "18_recruiter_review_notes.md"]
+  }
+]

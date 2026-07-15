@@ -9,13 +9,18 @@ from typing import Any
 from gspgemma.reports import utc_now
 from gspgemma.retrieval.pipeline import deterministic_uuid
 
-EXTRACTOR_VERSION = "gspgemma-claim-extractor-v3"
+EXTRACTOR_VERSION = "gspgemma-claim-extractor-v4"
 COMPILATION_VERSION = "gspgemma-deterministic-compiler-v2"
 SCHEMA_VERSION = "gsp-core"
 ONTOLOGY_VERSION = "core"
 REQUIREMENT_PATTERNS = [
     re.compile(
         r"(?P<subject>.+?)\s+must\s+(?P<post_negation>not\s+)?"
+        r"(?P<object>.+?)(?:\.(?=\s|$)|$)",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"(?P<subject>.+?)\s+should\s+(?P<post_negation>not\s+)?"
         r"(?P<object>.+?)(?:\.(?=\s|$)|$)",
         re.IGNORECASE,
     ),
@@ -35,7 +40,9 @@ REQUIREMENT_PATTERNS = [
 DECLARATIVE_PATTERNS = [
     re.compile(
         r"(?P<subject>.+?)\s+(?P<predicate>is|are|stores?|writes?|shows?|uses?|"
-        r"validates?|requires?|replaces?|supersedes?)\s+(?P<object>.+?)(?:\.(?=\s|$)|$)",
+        r"validates?|requires?|replaces?|supersedes?|receives?|includes?|"
+        r"exposes?|compares?|emits?|preserves?|contains?|remains?)\s+"
+        r"(?P<object>.+?)(?:\.(?=\s|$)|$)",
         re.IGNORECASE,
     ),
     re.compile(
@@ -48,6 +55,32 @@ DECLARATIVE_PATTERNS = [
     re.compile(
         r"(?P<subject>.+?)\s+(?P<predicate>se\s+almacena\s+en|se\s+guarda\s+en|"
         r"se\s+escribe\s+en|se\s+genera\s+bajo|se\s+muestra\s+en)\s+"
+        r"(?P<object>.+?)(?:\.(?=\s|$)|$)",
+        re.IGNORECASE,
+    ),
+]
+DOCUMENT_PATTERN_CLAIMS = [
+    re.compile(
+        r"(?P<subject>ADR-\d{3})\s+"
+        r"(?P<predicate>keeps|treats|requires)\s+"
+        r"(?P<object>.+?)(?:\.(?=\s|$)|$)",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"(?P<subject>Version\s+\d+(?:\.\d+)?)\s+"
+        r"(?P<predicate>added)\s+"
+        r"(?P<object>.+?)(?:\.(?=\s|$)|$)",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"(?P<subject>The\s+CI\s+route)\s+"
+        r"(?P<predicate>runs)\s+"
+        r"(?P<object>.+?)(?:\.(?=\s|$)|$)",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"(?P<subject>Missing\s+external\s+models)\s+"
+        r"(?P<predicate>may\s+be\s+skipped)\s+"
         r"(?P<object>.+?)(?:\.(?=\s|$)|$)",
         re.IGNORECASE,
     ),
@@ -71,6 +104,10 @@ class ExtractedClaim:
     object_text: str
     claim_type: str
     quote: str
+    local_context_before: str
+    local_context_after: str
+    scope: str
+    condition: str
     support_hash: str
     polarity: str
     confidence: float
@@ -83,6 +120,17 @@ class ExtractedClaim:
         )
 
 
+@dataclass(frozen=True)
+class ContradictionPair:
+    left: ExtractedClaim
+    right: ExtractedClaim
+    conflict_type: str
+    reason: str
+    canonical_entity: str
+    left_markers: tuple[str, ...] = ()
+    right_markers: tuple[str, ...] = ()
+
+
 def normalize_text(value: str) -> str:
     return " ".join(re.findall(r"[^\W_]+", value.casefold(), flags=re.UNICODE))
 
@@ -91,8 +139,163 @@ def display_name(value: str) -> str:
     return " ".join(value.strip().split()).rstrip(".")
 
 
+VERSION_CURRENT_MARKERS = {
+    "active",
+    "as of now",
+    "current",
+    "current policy",
+    "current rule",
+    "latest",
+    "now",
+    "vigente",
+}
+VERSION_LEGACY_MARKERS = {
+    "historical",
+    "legacy",
+    "legacy note",
+    "old",
+    "old note",
+    "previous",
+    "obsolete",
+    "outdated",
+}
+VERSION_DEPRECATED_MARKERS = {"deprecated", "deprecates", "retired", "removed"}
+VERSION_SUPERSEDED_MARKERS = {
+    "replaced",
+    "replaces",
+    "supersede",
+    "superseded",
+    "supersedes",
+    "overrides",
+}
+VERSION_ENTITY_STOPWORDS = {
+    "a",
+    "an",
+    "and",
+    "are",
+    "as",
+    "be",
+    "by",
+    "current",
+    "deprecated",
+    "for",
+    "from",
+    "historical",
+    "is",
+    "legacy",
+    "must",
+    "note",
+    "notes",
+    "obsolete",
+    "of",
+    "old",
+    "policy",
+    "previous",
+    "replaced",
+    "rule",
+    "should",
+    "superseded",
+    "supersedes",
+    "the",
+    "to",
+    "version",
+    "with",
+}
+
+
 def support_hash(evidence_id: str, quote: str) -> str:
     return sha256(f"{evidence_id}|{quote}".encode()).hexdigest()
+
+
+def compact_words(value: str, *, limit: int) -> str:
+    words = value.strip().split()
+    if not words:
+        return ""
+    return " ".join(words[-limit:])
+
+
+def compact_words_after(value: str, *, limit: int) -> str:
+    words = value.strip().split()
+    if not words:
+        return ""
+    return " ".join(words[:limit])
+
+
+def marker_hits(surface: str, markers: set[str]) -> tuple[str, ...]:
+    normalized = f" {normalize_text(surface)} "
+    hits = []
+    for marker in sorted(markers):
+        normalized_marker = normalize_text(marker)
+        if normalized_marker and f" {normalized_marker} " in normalized:
+            hits.append(marker)
+    return tuple(hits)
+
+
+def version_marker_roles(claim: ExtractedClaim) -> dict[str, tuple[str, ...]]:
+    surface = f"{claim.subject} {claim.predicate} {claim.object_text} {claim.quote}"
+    roles = {
+        "current": marker_hits(surface, VERSION_CURRENT_MARKERS),
+        "legacy": marker_hits(surface, VERSION_LEGACY_MARKERS),
+        "deprecated": marker_hits(surface, VERSION_DEPRECATED_MARKERS),
+        "superseded": marker_hits(surface, VERSION_SUPERSEDED_MARKERS),
+    }
+    return {key: value for key, value in roles.items() if value}
+
+
+def version_marker_list(roles: dict[str, tuple[str, ...]]) -> tuple[str, ...]:
+    markers = []
+    for role, hits in roles.items():
+        markers.extend(f"{role}:{hit}" for hit in hits)
+    return tuple(markers)
+
+
+def current_signal(roles: dict[str, tuple[str, ...]]) -> bool:
+    return bool(roles.get("current") or roles.get("superseded"))
+
+
+def legacy_signal(roles: dict[str, tuple[str, ...]]) -> bool:
+    return bool(roles.get("legacy") or roles.get("deprecated"))
+
+
+def version_entity_tokens(claim: ExtractedClaim) -> set[str]:
+    surface = normalize_text(f"{claim.subject} {claim.object_text}")
+    tokens = {
+        token
+        for token in surface.split()
+        if len(token) >= 4 and token not in VERSION_ENTITY_STOPWORDS
+    }
+    if tokens:
+        return tokens
+    quote_tokens = normalize_text(claim.quote).split()
+    return {
+        token
+        for token in quote_tokens
+        if len(token) >= 6 and token not in VERSION_ENTITY_STOPWORDS
+    }
+
+
+def shared_version_entity(left: ExtractedClaim, right: ExtractedClaim) -> str:
+    shared = sorted(version_entity_tokens(left) & version_entity_tokens(right))
+    return " ".join(shared[:6])
+
+
+def extract_condition(quote: str) -> str:
+    match = re.search(
+        r"\b(if|when|unless|cuando|si|salvo que|a menos que)\b(?P<condition>.+)",
+        quote,
+        flags=re.IGNORECASE,
+    )
+    return display_name(match.group(0)) if match else ""
+
+
+def modality_for_claim_type(claim_type: str, polarity: str) -> str:
+    if claim_type == "negative_constraint" or polarity == "negative":
+        return "conditional"
+    if claim_type == "requirement":
+        return "desired"
+    if claim_type == "version_policy":
+        return "reported"
+    return "asserted"
 
 
 def claim_type_for(predicate: str, text: str, *, is_requirement: bool) -> str:
@@ -113,10 +316,19 @@ def claim_type_for(predicate: str, text: str, *, is_requirement: bool) -> str:
             "actual",
             "current",
             "nota antigua",
+            "version",
+            "vigente",
+            "heredado",
+            "heredada",
+            "obsoleto",
+            "obsoleta",
             "reemplaza",
+            "prevalece",
+            "prevalecer",
             "supersedes",
             "diferido",
             "no validado",
+            "contradiccion",
         ]
     ):
         return "version_policy"
@@ -160,15 +372,27 @@ def extract_claims(evidence_bundle: dict[str, Any]) -> list[ExtractedClaim]:
                 match = next(
                     (
                         candidate
-                        for pattern in DECLARATIVE_PATTERNS
+                        for pattern in DOCUMENT_PATTERN_CLAIMS
                         if (candidate := pattern.search(sentence))
                     ),
                     None,
                 )
-                if not match:
-                    continue
-                predicate = normalize_text(match.group("predicate"))
-                polarity = "positive"
+                if match:
+                    predicate = normalize_text(match.group("predicate"))
+                    polarity = "positive"
+                else:
+                    match = next(
+                        (
+                            candidate
+                            for pattern in DECLARATIVE_PATTERNS
+                            if (candidate := pattern.search(sentence))
+                        ),
+                        None,
+                    )
+                    if not match:
+                        continue
+                    predicate = normalize_text(match.group("predicate"))
+                    polarity = "positive"
             subject = display_name(match.group("subject"))
             object_text = display_name(match.group("object"))
             quote = display_name(match.group(0))
@@ -176,7 +400,10 @@ def extract_claims(evidence_bundle: dict[str, Any]) -> list[ExtractedClaim]:
                 continue
             span_start = item.get("span_start", 0) + sentence_offset + match.start()
             span_end = item.get("span_start", 0) + sentence_offset + match.end()
+            local_start = sentence_offset + match.start()
+            local_end = sentence_offset + match.end()
             claim_id = stable_node_id("cand", f"{item['evidence_id']}:{quote}")
+            claim_type = claim_type_for(predicate, quote, is_requirement=is_requirement)
             claims.append(
                 ExtractedClaim(
                     candidate_id=claim_id,
@@ -188,8 +415,12 @@ def extract_claims(evidence_bundle: dict[str, Any]) -> list[ExtractedClaim]:
                     subject=subject,
                     predicate=predicate,
                     object_text=object_text,
-                    claim_type=claim_type_for(predicate, quote, is_requirement=is_requirement),
+                    claim_type=claim_type,
                     quote=quote,
+                    local_context_before=compact_words(text[:local_start], limit=8),
+                    local_context_after=compact_words_after(text[local_end:], limit=8),
+                    scope=subject,
+                    condition=extract_condition(quote),
                     support_hash=support_hash(item["evidence_id"], quote),
                     polarity=polarity,
                     confidence=0.86 if is_requirement else 0.78,
@@ -258,11 +489,15 @@ def build_candidate_bundle(
                     "claim_text": claim.text,
                     "claim_type": claim.claim_type,
                     "quote": claim.quote,
+                    "local_context_before": claim.local_context_before,
+                    "local_context_after": claim.local_context_after,
+                    "scope": claim.scope,
+                    "condition": claim.condition,
                     "support_hash": claim.support_hash,
                     "surface_text": claim.text,
                 },
                 "polarity": claim.polarity,
-                "modality": "asserted",
+                "modality": modality_for_claim_type(claim.claim_type, claim.polarity),
                 "temporal": {},
                 "support": [support_for_claim(claim, include_source=False)],
                 "scores": {"extraction": claim.confidence},
@@ -279,14 +514,63 @@ def build_candidate_bundle(
 
 def contradiction_pairs(
     claims: list[ExtractedClaim],
-) -> list[tuple[ExtractedClaim, ExtractedClaim]]:
-    pairs = []
+) -> list[ContradictionPair]:
+    pairs: list[ContradictionPair] = []
+    seen: set[tuple[str, str, str]] = set()
     for left_index, left in enumerate(claims):
         for right in claims[left_index + 1 :]:
             same_key = left.normalized_key == right.normalized_key
             different_polarity = left.polarity != right.polarity
             if same_key and different_polarity:
-                pairs.append((left, right))
+                pair_key = tuple(
+                    sorted([left.candidate_id, right.candidate_id])
+                    + ["polarity_contradiction"]
+                )
+                if pair_key not in seen:
+                    seen.add(pair_key)
+                    pairs.append(
+                        ContradictionPair(
+                            left=left,
+                            right=right,
+                            conflict_type="polarity_contradiction",
+                            reason="same normalized requirement with opposite polarity",
+                            canonical_entity=normalize_text(left.subject),
+                        )
+                    )
+                continue
+
+            left_roles = version_marker_roles(left)
+            right_roles = version_marker_roles(right)
+            if not left_roles or not right_roles:
+                continue
+            entity = shared_version_entity(left, right)
+            if not entity:
+                continue
+            has_current_vs_legacy = (
+                current_signal(left_roles)
+                and legacy_signal(right_roles)
+                or current_signal(right_roles)
+                and legacy_signal(left_roles)
+            )
+            if not has_current_vs_legacy:
+                continue
+            pair_key = tuple(
+                sorted([left.candidate_id, right.candidate_id]) + ["version_conflict"]
+            )
+            if pair_key in seen:
+                continue
+            seen.add(pair_key)
+            pairs.append(
+                ContradictionPair(
+                    left=left,
+                    right=right,
+                    conflict_type="version_conflict",
+                    reason="version_marker_conflict_same_entity",
+                    canonical_entity=entity,
+                    left_markers=version_marker_list(left_roles),
+                    right_markers=version_marker_list(right_roles),
+                )
+            )
     return pairs
 
 
@@ -297,18 +581,29 @@ def build_compilation_bundle(
 ) -> dict[str, Any]:
     generated_at = utc_now()
     pairs = contradiction_pairs(claims)
-    conflicted_candidate_ids = {claim.candidate_id for pair in pairs for claim in pair}
+    conflicted_candidate_ids = {
+        claim.candidate_id for pair in pairs for claim in [pair.left, pair.right]
+    }
     contradiction_clusters = [
         {
-            "cluster_id": stable_node_id("conflict", f"{left.candidate_id}:{right.candidate_id}"),
+            "cluster_id": stable_node_id(
+                "conflict",
+                f"{pair.conflict_type}:{pair.left.candidate_id}:{pair.right.candidate_id}",
+            ),
             "frame_ids": [
-                stable_node_id("fr", left.candidate_id),
-                stable_node_id("fr", right.candidate_id),
+                stable_node_id("fr", pair.left.candidate_id),
+                stable_node_id("fr", pair.right.candidate_id),
             ],
-            "evidence_ids": [left.evidence_id, right.evidence_id],
-            "reason": "same normalized requirement with opposite polarity",
+            "evidence_ids": [pair.left.evidence_id, pair.right.evidence_id],
+            "reason": pair.reason,
+            "conflict_type": pair.conflict_type,
+            "canonical_entity": pair.canonical_entity,
+            "left_markers": list(pair.left_markers),
+            "right_markers": list(pair.right_markers),
+            "left_claim": pair.left.text,
+            "right_claim": pair.right.text,
         }
-        for left, right in pairs
+        for pair in pairs
     ]
     entities = []
     frames = []
@@ -353,12 +648,16 @@ def build_compilation_bundle(
                     "claim_type": claim.claim_type,
                     "evidence_id": claim.evidence_id,
                     "quote": claim.quote,
+                    "local_context_before": claim.local_context_before,
+                    "local_context_after": claim.local_context_after,
+                    "scope": claim.scope,
+                    "condition": claim.condition,
                     "source_id": claim.source_id,
                     "support_hash": claim.support_hash,
                     "surface_text": claim.text,
                 },
                 "polarity": claim.polarity,
-                "modality": "asserted",
+                "modality": modality_for_claim_type(claim.claim_type, claim.polarity),
                 "temporal": {"asserted_at": generated_at},
                 "epistemic": {
                     "status": "conflicted" if is_conflicted else "observed",
@@ -381,15 +680,23 @@ def build_compilation_bundle(
             }
         )
 
-    for left, right in pairs:
+    for pair in pairs:
         relations.append(
             {
-                "relation_id": stable_node_id("rel", f"{left.candidate_id}:{right.candidate_id}"),
+                "relation_id": stable_node_id(
+                    "rel",
+                    f"{pair.conflict_type}:{pair.left.candidate_id}:{pair.right.candidate_id}",
+                ),
                 "relation_type": "contradicts",
-                "source_node": stable_node_id("fr", left.candidate_id),
-                "target_node": stable_node_id("fr", right.candidate_id),
+                "source_node": stable_node_id("fr", pair.left.candidate_id),
+                "target_node": stable_node_id("fr", pair.right.candidate_id),
                 "confidence": 0.91,
-                "provenance": {"support": [support_for_claim(left), support_for_claim(right)]},
+                "provenance": {
+                    "support": [
+                        support_for_claim(pair.left),
+                        support_for_claim(pair.right),
+                    ]
+                },
             }
         )
 

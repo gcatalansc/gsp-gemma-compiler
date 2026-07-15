@@ -28,6 +28,15 @@ def report_links(link_prefix: str) -> dict[str, str]:
         "trace_json": f"{link_prefix}trace.json",
         "corpus": f"{link_prefix}corpus_inspection.html",
         "index": f"{link_prefix}index.html",
+        "development_deep_audit": f"{link_prefix}REPORT_DEVELOPMENT_SIGNAL_DEEP_AUDIT.md",
+        "expected_gap": f"{link_prefix}REPORT_EXPECTED_SUPPORT_GAP_ANALYSIS.md",
+        "critical_row_audit": f"{link_prefix}REPORT_CRITICAL_ROW_VISUAL_AUDIT.md",
+        "dataset_robustness": f"{link_prefix}REPORT_DATASET_ROBUSTNESS_AUDIT.md",
+        "topk_sensitivity": f"{link_prefix}REPORT_TOPK_SENSITIVITY.md",
+        "compiled_ablation": f"{link_prefix}REPORT_COMPILED_ABLATION.md",
+        "statistical_robustness": f"{link_prefix}REPORT_STATISTICAL_ROBUSTNESS.md",
+        "cross_model": f"{link_prefix}REPORT_CROSS_MODEL_GENERALIZATION.md",
+        "human_eval": f"{link_prefix}REPORT_HUMAN_BLIND_EVAL.md",
     }
 
 
@@ -50,6 +59,12 @@ def load_single_ui_data(
         "metrics": read_json(reports_dir / "metrics.json", {}),
         "comparison": read_json(reports_dir / "trace.json", {}),
         "corpus": read_json(reports_dir / "corpus_inspection.json", {}),
+        "dataset_robustness": read_json(reports_dir / "dataset_robustness_audit.json", {}),
+        "topk_sensitivity": read_json(reports_dir / "topk_sensitivity.json", {}),
+        "compiled_ablation": read_json(reports_dir / "compiled_ablation.json", {}),
+        "statistical_robustness": read_json(reports_dir / "statistical_robustness.json", {}),
+        "cross_model": read_json(reports_dir / "cross_model_generalization.json", {}),
+        "human_eval": read_json(reports_dir / "human_eval_pack.json", {}),
         "benchmark_traces": benchmark_traces,
         "report_links": report_links(link_prefix),
     }
@@ -495,6 +510,8 @@ UI_HTML = r"""<!doctype html>
 
       <section class="grid audit-grid" id="auditPath"></section>
       <section class="grid summary-grid" id="summary"></section>
+      <section class="panel" id="developmentAudit"></section>
+      <section class="panel" id="robustnessAudit"></section>
       <section class="grid mode-grid" id="modeGrid"></section>
 
       <section class="grid layout-two">
@@ -618,6 +635,9 @@ UI_HTML = r"""<!doctype html>
           mode: item.mode,
           query: data.comparison?.query,
           prompt: item.prompt,
+          input_context: item.input_context || {},
+          evidence_items: data.comparison?.retrieval?.evidence_items || [],
+          bundle_snapshot: data.comparison?.bundles || {},
           answer: item.answer?.text,
           citations: item.answer?.citations || [],
           parse_status: item.answer?.parse_status,
@@ -723,6 +743,11 @@ UI_HTML = r"""<!doctype html>
       return `<span class="badge ${cls}">${fmt(value)}</span>`;
     }
 
+    function unitCoverageDisplay(row) {
+      if (!row || row.mode === "raw" || row.mode === "rag") return "N/A";
+      return fmt(row.answer_unit_coverage_rate);
+    }
+
     function renderSummary(question) {
       const metrics = currentData().metrics?.metrics || {};
       document.getElementById("summary").innerHTML = modes.map((mode) => {
@@ -738,8 +763,213 @@ UI_HTML = r"""<!doctype html>
           <span class="muted">citation validity</span>
           <div class="row"><span>Unsupported</span><strong>${fmt(unsupported)}</strong></div>
           <div class="row"><span>Compression</span><strong>${fmt(compression)}</strong></div>
+          <div class="row">
+            <span>answer units</span><strong>${unitCoverageDisplay(row)}</strong>
+          </div>
         </div>`;
       }).join("");
+    }
+
+    function developmentPairs() {
+      return benchmarkRows().map((question) => {
+        const rag = question.rows.find((row) => row.mode === "rag") || {};
+        const compiled = question.rows.find((row) => row.mode === "compiled") || {};
+        const delta = Number(compiled.quality_score || 0) - Number(rag.quality_score || 0);
+        const winner = delta > 0 ? "compiled" : delta < 0 ? "rag" : "tie";
+        return {
+          id: question.id,
+          query: question.query,
+          development_type:
+            compiled.development_type || rag.development_type || "not_applicable",
+          winner,
+          delta,
+          rag,
+          compiled,
+        };
+      }).filter((pair) => (
+        pair.rag.category === "development" || pair.compiled.category === "development"
+      ));
+    }
+
+    function renderDevelopmentAudit() {
+      const links = currentData().report_links || {};
+      const pairs = developmentPairs();
+      const counts = {};
+      pairs.forEach((pair) => {
+        counts[pair.development_type] = counts[pair.development_type]
+          || { compiled: 0, rag: 0, tie: 0 };
+        counts[pair.development_type][pair.winner] += 1;
+      });
+      const critical = pairs.filter((pair) => pair.winner !== "compiled");
+      const typeRows = Object.entries(counts).sort().map(([name, item]) => {
+        return `<tr>
+          <td>${escapeHtml(name)}</td>
+          <td>${item.compiled}</td>
+          <td>${item.rag}</td>
+          <td>${item.tie}</td>
+        </tr>`;
+      }).join("");
+      const criticalRows = critical.length ? critical.map((pair) => {
+        const missed = (pair.compiled.missed_expected_claims || [])
+          .map((item) => item.reason)
+          .filter(Boolean)
+          .join(", ") || "none";
+        return `<tr>
+          <td>${escapeHtml(pair.id)}</td>
+          <td>${escapeHtml(pair.development_type)}</td>
+          <td>${escapeHtml(pair.winner)}</td>
+          <td>${fmt(pair.delta)}</td>
+          <td>${escapeHtml(missed)}</td>
+        </tr>`;
+      }).join("") : `<tr><td colspan="5">No critical rows in current filters.</td></tr>`;
+      const deepAuditLink = links.development_deep_audit
+        || "../REPORT_DEVELOPMENT_SIGNAL_DEEP_AUDIT.md";
+      const gapAnalysisLink = links.expected_gap
+        || "../REPORT_EXPECTED_SUPPORT_GAP_ANALYSIS.md";
+      const criticalAuditLink = links.critical_row_audit
+        || "../REPORT_CRITICAL_ROW_VISUAL_AUDIT.md";
+      document.getElementById("developmentAudit").innerHTML = `
+        <h2>Development Audit</h2>
+        <p class="muted">
+          answer units: N/A for RAG because RAG does not emit an executable answer plan.
+          graph-compiled is not part of the current headline claim.
+        </p>
+        <div class="audit-detail">
+          <a
+            class="audit-link"
+            href="${escapeHtml(deepAuditLink)}"
+          >
+            Development deep audit
+          </a>
+          <a
+            class="audit-link"
+            href="${escapeHtml(gapAnalysisLink)}"
+          >
+            Expected support gap
+          </a>
+          <a
+            class="audit-link"
+            href="${escapeHtml(criticalAuditLink)}"
+          >
+            Critical row audit
+          </a>
+        </div>
+        <h3>Wins by development_type</h3>
+        <table>
+          <thead><tr><th>development_type</th><th>compiled</th><th>rag</th><th>tie</th></tr></thead>
+          <tbody>${typeRows || `<tr><td colspan="4">No development rows.</td></tr>`}</tbody>
+        </table>
+        <h3>Critical Rows</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>question</th><th>development_type</th><th>winner</th>
+              <th>delta</th><th>missed reasons</th>
+            </tr>
+          </thead>
+          <tbody>${criticalRows}</tbody>
+        </table>
+      `;
+    }
+
+    function renderRobustnessAudit() {
+      const data = currentData();
+      const links = data.report_links || {};
+      const dataset = data.dataset_robustness || {};
+      const topk = data.topk_sensitivity || {};
+      const ablation = data.compiled_ablation || {};
+      const stats = data.statistical_robustness || {};
+      const cross = data.cross_model || {};
+      const human = data.human_eval || {};
+      const topkRows = (topk.runs || []).slice(0, 8).map((run) => {
+        const rag = run.metrics?.rag || {};
+        const compiled = run.metrics?.compiled || {};
+        const delta = Number(compiled.quality_score || 0) - Number(rag.quality_score || 0);
+        return `<tr>
+          <td>${escapeHtml(run.model || "unknown")}</td>
+          <td>${escapeHtml(String(run.top_k))}</td>
+          <td>${fmt(rag.quality_score)}</td>
+          <td>${fmt(compiled.quality_score)}</td>
+          <td>${fmt(delta)}</td>
+        </tr>`;
+      }).join("");
+      const ablationRows = Object.entries(ablation.metrics || {}).map(([name, metrics]) => {
+        return `<tr>
+          <td>${escapeHtml(name)}</td>
+          <td>${fmt(metrics.quality_score)}</td>
+          <td>${fmt(metrics.claim_support_rate)}</td>
+          <td>${fmt(metrics.unsupported_claim_rate)}</td>
+        </tr>`;
+      }).join("");
+      const combined = stats.combined?.quality_score || {};
+      const robustLinks = [
+        ["Dataset", links.dataset_robustness],
+        ["Top-k", links.topk_sensitivity],
+        ["Ablation", links.compiled_ablation],
+        ["Stats", links.statistical_robustness],
+        ["Cross-model", links.cross_model],
+        ["Human eval", links.human_eval],
+      ].map(([label, href]) => {
+        return `<a class="audit-link" href="${escapeHtml(href || "#")}">${escapeHtml(label)}</a>`;
+      }).join("");
+      document.getElementById("robustnessAudit").innerHTML = `
+        <h2>Robustness</h2>
+        <p class="muted">
+          Public narrative: factual QA remains separate from development/planning.
+          graph-compiled is not part of the current robustness claim.
+        </p>
+        <div class="audit-detail">${robustLinks}</div>
+        <div class="summary-grid">
+          <div class="metric">
+            <span class="muted">dataset rows</span>
+            <span class="metric-value">${fmt(dataset.implemented_total)}</span>
+            <span class="muted">
+              target exact distribution: ${fmt(dataset.exact_distribution_total)}
+            </span>
+          </div>
+          <div class="metric">
+            <span class="muted">bootstrap quality delta</span>
+            <span class="metric-value">${fmt(combined.mean)}</span>
+            <span class="muted">CI ${fmt(combined.ci_low)} to ${fmt(combined.ci_high)}</span>
+          </div>
+          <div class="metric">
+            <span class="muted">cross-model</span>
+            <span class="metric-value">${escapeHtml(cross.conclusion || "pending")}</span>
+            <span class="muted">
+              ${(cross.families_with_compiled_win || []).join(", ")
+                || "no external signal yet"}
+            </span>
+          </div>
+          <div class="metric">
+            <span class="muted">human eval pairs</span>
+            <span class="metric-value">${fmt(human.checked_count)}</span>
+            <span class="muted">blind A/B package</span>
+          </div>
+        </div>
+        <h3>Top-k sensitivity</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>model</th><th>top_k</th><th>rag quality</th>
+              <th>compiled quality</th><th>delta</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${topkRows
+              || `<tr><td colspan="5">Run robustness-topk to populate this panel.</td></tr>`}
+          </tbody>
+        </table>
+        <h3>Ablations</h3>
+        <table>
+          <thead>
+            <tr><th>variant</th><th>quality</th><th>claim support</th><th>unsupported</th></tr>
+          </thead>
+          <tbody>
+            ${ablationRows
+              || `<tr><td colspan="4">Run robustness-ablation to populate this panel.</td></tr>`}
+          </tbody>
+        </table>
+      `;
     }
 
     function selectedPrompt(question) {
@@ -807,19 +1037,71 @@ UI_HTML = r"""<!doctype html>
 
     function tabContent(row, tab) {
       if (tab === "prompt") return `<pre>${escapeHtml(row.prompt || "")}</pre>`;
+      if (tab === "context") return `<pre>${json(row.input_context || {})}</pre>`;
+      if (tab === "evidence") return `<pre>${json(row.evidence_items || [])}</pre>`;
+      if (tab === "bundles") return `<pre>${json(row.bundle_snapshot || {})}</pre>`;
       if (tab === "answer") {
         return `<pre>${json({
           answer: row.answer,
+          primary_answer_before_finalization: row.primary_answer_before_finalization || null,
           citations: row.citations || [],
           unsupported_claims: row.unsupported_claims || [],
           parse_status: row.parse_status,
           provider: row.provider,
           model: row.model,
+          prompt_fallback_attempt: row.prompt_fallback_attempt || {},
+        })}</pre>`;
+      }
+      if (tab === "plan") {
+        const taskProjection = row.bundle_snapshot?.task_projection_bundle || {};
+        const profile = taskProjection.profile || {};
+        const answerPlan = profile.answer_plan || {};
+        return `<pre>${json({
+          answer_plan: answerPlan,
+          question_slots: answerPlan.question_slots || [],
+          coverage_matrix: answerPlan.coverage_matrix || [],
+          answer_units: profile.answer_units || [],
+          answer_contract: profile.answer_contract || {},
+          answer_skeleton: profile.answer_skeleton || {},
+          compiled_finalization: row.compiled_finalization || {},
+          primary_answer_before_finalization:
+            row.primary_answer_before_finalization || null,
+          post_answer_verification: row.post_answer_verification || {},
+        })}</pre>`;
+      }
+      if (tab === "repair") {
+        return `<pre>${json({
+          primary_answer: {
+            answer: row.answer,
+            answer_before_finalization:
+              row.primary_answer_before_finalization || null,
+            citations: row.citations || [],
+            unsupported_claims: row.unsupported_claims || [],
+            answer_unit_coverage_rate: row.answer_unit_coverage_rate,
+            verifier_status: row.post_answer_verification?.status,
+          },
+          missing_units: row.post_answer_verification?.uncovered_units || [],
+          repair_prompt: row.model_repair_attempt?.prompt || null,
+          deterministic_repair_attempt: row.repair_attempt || {},
+          model_repair_attempt: row.model_repair_attempt || {},
+          before_after: {
+            primary_unit_coverage: row.answer_unit_coverage_rate,
+            deterministic_repair_unit_coverage: row.repair_candidate_unit_coverage_rate,
+            model_repair_unit_coverage: row.model_repair_candidate_unit_coverage_rate,
+            verifier_status: row.post_answer_verification?.status,
+            model_repair_status: row.model_repair_attempt?.status,
+            citations_added: (row.model_repair_attempt?.candidate_answer?.citations || [])
+              .filter((item) => !(row.citations || []).includes(item)),
+          },
         })}</pre>`;
       }
       if (tab === "metrics") {
         return `<pre>${json({
-          input_token_count: row.input_token_count,
+          legacy_context_token_estimate: row.input_token_count,
+          provider_prompt_token_count: row.prompt_token_count ?? row.prompt_eval_count,
+          provider_output_token_count: row.output_token_count ?? row.eval_count,
+          provider_total_model_token_count: row.total_model_token_count,
+          context_token_estimate: row.complexity_profile?.context_tokens,
           citation_id_validity: row.citation_id_validity,
           citation_validity: row.citation_validity,
           claim_support_rate: row.claim_support_rate,
@@ -827,14 +1109,27 @@ UI_HTML = r"""<!doctype html>
           answer_relevance: row.answer_relevance,
           context_compression_ratio: row.context_compression_ratio,
           contradiction_cluster_count: row.contradiction_cluster_count,
+          version_conflict_summary: row.version_conflict_summary || {},
           latency_ms: row.latency_ms,
+          pipeline_timings_ms: row.pipeline_timings_ms || {},
+          quality_per_1k_total_model_tokens: row.quality_per_1k_total_model_tokens,
           valid_json_rate: row.valid_json_rate,
           abstention_rate: row.abstention_rate,
           quality_score: row.quality_score,
           certainty_score: row.certainty_score,
           complexity_score: row.complexity_score,
+          answer_unit_coverage_rate: row.answer_unit_coverage_rate,
+          post_answer_verifier_pass_rate: row.post_answer_verifier_pass_rate,
+          repair_needed_rate: row.repair_needed_rate,
+          repair_candidate_unit_coverage_rate: row.repair_candidate_unit_coverage_rate,
+          model_repair_run_rate: row.model_repair_run_rate,
+          model_repair_candidate_unit_coverage_rate: row.model_repair_candidate_unit_coverage_rate,
+          graph_route_recommended: row.graph_route_recommended,
+          route_reason: row.route_reason,
+          route_label: row.route_label,
           expected_claim_coverage: row.expected_claim_coverage,
           expected_claim_support_rate: row.expected_claim_support_rate,
+          missed_expected_claim_count: row.missed_expected_claim_count,
           extra_claim_rate: row.extra_claim_rate,
           abstention_correctness: row.abstention_correctness,
           supported_claims_per_100_input_tokens:
@@ -856,13 +1151,56 @@ UI_HTML = r"""<!doctype html>
           quality_per_1k_input_tokens: row.quality_per_1k_input_tokens,
           hard_question_retention: row.hard_question_retention,
           contradiction_surface_rate: row.contradiction_surface_rate,
+          complexity_profile: row.complexity_profile || {},
         })}</pre>`;
       }
       if (tab === "claims") {
         return `<pre>${json({
           coverage_summary: row.coverage_summary || {},
           claim_cards: row.claim_cards || [],
+          expected_claim_details: row.expected_claim_details || [],
+          missed_expected_claims: row.missed_expected_claims || [],
           unsupported_claims: row.unsupported_claims || [],
+        })}</pre>`;
+      }
+      if (tab === "selection") {
+        const log = row.selection_decision_log || {};
+        const decisions = log.decisions || [];
+        const selected = decisions.filter((item) => item.decision === "selected");
+        const rejected = decisions.filter((item) => item.decision === "rejected");
+        const rejectedWithObligations = rejected.filter((item) => {
+          return (item.obligation_matches || []).length > 0;
+        });
+        const obligationCounts = {};
+        rejectedWithObligations.forEach((item) => {
+          (item.obligation_matches || []).forEach((obligation) => {
+            obligationCounts[obligation] = (obligationCounts[obligation] || 0) + 1;
+          });
+        });
+        return `<pre>${json({
+          summary: {
+            version: log.version || "missing",
+            candidate_count: log.candidate_count || 0,
+            selected_count: log.selected_count || 0,
+            rejected_count: log.rejected_count || 0,
+            limit: log.limit || 0,
+            rejection_counts: log.rejection_counts || {},
+            rejected_with_obligation_matches: rejectedWithObligations.length,
+            rejected_obligation_counts: obligationCounts,
+            scoring_semantics: log.scoring_semantics || {},
+            sufficiency_gate: row.compiled_sufficiency_gate || {},
+          },
+          selection_steps: log.selection_steps || [],
+          selected_decisions: selected,
+          rejected_decisions: rejected,
+        })}</pre>`;
+      }
+      if (tab === "version") {
+        return `<pre>${json({
+          version_conflict_summary: row.version_conflict_summary || {},
+          contradiction_cluster_count: row.contradiction_cluster_count,
+          contradiction_surface_rate: row.contradiction_surface_rate,
+          route_reason: row.route_reason || {},
         })}</pre>`;
       }
       if (tab === "graph") {
@@ -873,11 +1211,38 @@ UI_HTML = r"""<!doctype html>
 
     function renderModeGrid(question) {
       document.getElementById("modeGrid").innerHTML = modes.map((mode) => {
-        const row = question.rows.find((item) => item.mode === mode) || { mode };
+      const row = question.rows.find((item) => item.mode === mode) || { mode };
         const tab = state.activeTab[mode] || "prompt";
         const tabNames = mode === "graph-compiled"
-          ? ["prompt", "answer", "graph", "claims", "metrics", "raw"]
-          : ["prompt", "answer", "claims", "metrics", "raw"];
+          ? [
+              "prompt",
+              "context",
+              "evidence",
+              "bundles",
+              "answer",
+              "plan",
+              "repair",
+              "graph",
+              "claims",
+              "selection",
+              "version",
+              "metrics",
+              "raw",
+            ]
+          : [
+              "prompt",
+              "context",
+              "evidence",
+              "bundles",
+              "answer",
+              "plan",
+              "repair",
+              "claims",
+              "selection",
+              "version",
+              "metrics",
+              "raw",
+            ];
         const tabs = tabNames.map((item) => {
           const active = tab === item ? "active" : "";
           return [
@@ -906,8 +1271,10 @@ UI_HTML = r"""<!doctype html>
       });
     }
 
-    function renderEvidence() {
-      const evidence = currentData().comparison?.retrieval?.evidence_items || [];
+    function renderEvidence(question = currentQuestion()) {
+      const evidence = question.rows?.find((row) => row.evidence_items?.length)?.evidence_items
+        || currentData().comparison?.retrieval?.evidence_items
+        || [];
       document.getElementById("evidenceList").innerHTML = evidence.length ? evidence.map((item) => {
         return `<div class="chunk">
           <strong>${escapeHtml(item.evidence_id)}</strong>
@@ -959,8 +1326,10 @@ UI_HTML = r"""<!doctype html>
       renderMeta();
       renderAuditPath(question);
       renderSummary(question);
+      renderDevelopmentAudit();
+      renderRobustnessAudit();
       renderModeGrid(question);
-      renderEvidence();
+      renderEvidence(question);
       renderChunks();
     }
 

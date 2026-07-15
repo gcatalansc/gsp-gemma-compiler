@@ -10,6 +10,7 @@ jobs:
     env:
       GSPGEMMA_REPORTS_DIR: reports-ci
       UV_FROZEN: "1"
+      GSPGEMMA_UPSTREAM_ARCHIVE: ${{ secrets.GSPGEMMA_UPSTREAM_ARCHIVE_URL }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -24,6 +25,11 @@ jobs:
 
       - name: Install dependencies
         run: uv sync --frozen
+
+      - name: Provision immutable canonical upstream package
+        run: |
+          test -n "$GSPGEMMA_UPSTREAM_ARCHIVE" || (echo "Configure GSPGEMMA_UPSTREAM_ARCHIVE_URL with the immutable upstream ZIP URL" && exit 1)
+          uv run python scripts/bootstrap_upstream.py --target "$RUNNER_TEMP/upstream_gsp_exact" --github-env "$GITHUB_ENV"
 
       - name: Verify canonical upstream hashes
         run: uv run python -m gspgemma verify-upstream-hashes

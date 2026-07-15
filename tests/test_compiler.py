@@ -103,6 +103,34 @@ def test_compile_evidence_surfaces_basic_contradictions() -> None:
     assert_upstream_valid("compilation.bundle", compilation)
 
 
+def test_compile_evidence_surfaces_version_marker_conflicts() -> None:
+    result = compile_evidence(
+        evidence_bundle(
+            [
+                "Current retention policy supersedes legacy retention notes.",
+                "Legacy retention notes require archive deletion.",
+            ]
+        )
+    )
+
+    compilation = result["compilation_bundle"]
+    clusters = compilation["validation"]["contradiction_clusters"]
+
+    assert compilation["validation"]["status"] == "partial"
+    assert any(cluster.get("conflict_type") == "version_conflict" for cluster in clusters)
+    version_cluster = next(
+        cluster for cluster in clusters if cluster.get("conflict_type") == "version_conflict"
+    )
+    assert version_cluster["reason"] == "version_marker_conflict_same_entity"
+    assert "retention" in version_cluster["canonical_entity"]
+    assert version_cluster["left_markers"] or version_cluster["right_markers"]
+    assert any(
+        frame["validation_state"]["contradiction_status"] == "local_conflict"
+        for frame in compilation["frames"]
+    )
+    assert_upstream_valid("compilation.bundle", compilation)
+
+
 def test_compile_evidence_supports_spanish_modal_requirements() -> None:
     result = compile_evidence(
         evidence_bundle(
@@ -161,6 +189,82 @@ def test_compile_evidence_extracts_declarative_claim_cards() -> None:
     assert frame["qualifiers"]["claim_text"] == "The current default local model is gemma2:2b"
     assert frame["qualifiers"]["evidence_id"]
     assert frame["qualifiers"]["support_hash"]
+    assert_upstream_valid("compilation.bundle", compilation)
+
+
+def test_compile_evidence_extracts_should_and_receives_claims() -> None:
+    result = compile_evidence(
+        evidence_bundle(
+            [
+                "Publication should wait until README and reports tell the same story.",
+                (
+                    "Compiled mode receives the TaskProjectionBundle context rather than "
+                    "raw paragraphs."
+                ),
+            ]
+        )
+    )
+
+    compilation = result["compilation_bundle"]
+    claim_texts = [frame["qualifiers"]["claim_text"] for frame in compilation["frames"]]
+
+    assert any("Publication should wait" in text for text in claim_texts)
+    assert any("Compiled mode receives" in text for text in claim_texts)
+    assert_upstream_valid("compilation.bundle", compilation)
+
+
+def test_compile_evidence_extracts_development_declarative_verbs() -> None:
+    result = compile_evidence(
+        evidence_bundle(
+            [
+                (
+                    "Benchmark reports include citation validity, unsupported claim "
+                    "rate, context compression ratio, latency, and valid JSON rate."
+                ),
+                "The retriever exposes evidence IDs, chunk IDs, source URI, and text spans.",
+                "The mock provider remains available for deterministic CI.",
+                "The benchmark compares raw, rag, and compiled modes.",
+            ]
+        )
+    )
+
+    claim_texts = [
+        frame["qualifiers"]["claim_text"]
+        for frame in result["compilation_bundle"]["frames"]
+    ]
+
+    assert any("Benchmark reports include citation validity" in text for text in claim_texts)
+    assert any("retriever exposes evidence IDs" in text for text in claim_texts)
+    assert any("mock provider remains available" in text for text in claim_texts)
+    assert any("benchmark compares raw" in text for text in claim_texts)
+    assert_upstream_valid("compilation.bundle", result["compilation_bundle"])
+
+
+def test_compile_evidence_extracts_precise_document_patterns() -> None:
+    result = compile_evidence(
+        evidence_bundle(
+            [
+                "ADR-001 keeps the compiler deterministic at the canonical core.",
+                (
+                    "ADR-003 treats ablations as diagnostic and not as replacements "
+                    "for the primary compiled mode."
+                ),
+                "Version 0.4 added top-k sensitivity reports and compiled ablation reports.",
+                "The CI route runs pytest, ruff, contract validation, and fixture replay.",
+                "Missing external models may be skipped in cross-model robustness reports.",
+            ]
+        )
+    )
+
+    compilation = result["compilation_bundle"]
+    claim_texts = [frame["qualifiers"]["claim_text"] for frame in compilation["frames"]]
+
+    assert any("ADR-001 keeps the compiler deterministic" in text for text in claim_texts)
+    assert any("ADR-003 treats ablations as diagnostic" in text for text in claim_texts)
+    assert any("Version 0.4 added top-k sensitivity reports" in text for text in claim_texts)
+    assert any("The CI route runs pytest" in text for text in claim_texts)
+    assert any("Missing external models may be skipped" in text for text in claim_texts)
+    assert all(frame["provenance"]["support"] for frame in compilation["frames"])
     assert_upstream_valid("compilation.bundle", compilation)
 
 

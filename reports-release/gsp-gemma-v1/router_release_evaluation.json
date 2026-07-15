@@ -1,0 +1,822 @@
+{
+  "status": "pass",
+  "source": "project:\\reports-release-run-v1\\metrics.json",
+  "question_count": 20,
+  "route_counts": {
+    "rag": 14,
+    "compiled": 6
+  },
+  "metrics": {
+    "rag": {
+      "quality_score": 0.729405,
+      "quality_content": 0.677931,
+      "expected_claim_support_rate": 0.314286,
+      "claim_support_rate": 0.825,
+      "unsupported_claim_rate": 0.175,
+      "prompt_token_count": 541.6,
+      "output_token_count": 127.15,
+      "total_model_token_count": 668.75,
+      "pipeline_latency_ms": 5696.9922,
+      "quality_per_1k_total_model_tokens": 1.106964
+    },
+    "compiled": {
+      "quality_score": 0.716348,
+      "quality_content": 0.598626,
+      "expected_claim_support_rate": 0.271428,
+      "claim_support_rate": 0.934975,
+      "unsupported_claim_rate": 0.065025,
+      "prompt_token_count": 1383.3,
+      "output_token_count": 190.5,
+      "total_model_token_count": 1573.8,
+      "pipeline_latency_ms": 6863.32715,
+      "quality_per_1k_total_model_tokens": 0.566247
+    },
+    "router_auto": {
+      "quality_score": 0.751565,
+      "quality_content": 0.651447,
+      "expected_claim_support_rate": 0.271428,
+      "claim_support_rate": 0.9375,
+      "unsupported_claim_rate": 0.0625,
+      "prompt_token_count": 848.4,
+      "output_token_count": 134.45,
+      "total_model_token_count": 982.85,
+      "pipeline_latency_ms": 5884.5146,
+      "quality_per_1k_total_model_tokens": 0.966467
+    }
+  },
+  "decisions": [
+    {
+      "question_id": "noisy-natural-q01",
+      "selected_mode": "rag",
+      "reason": {
+        "reason": "policy_like_clear_context_prefers_plain_retrieval",
+        "task_class": "development_plan",
+        "category": "development",
+        "lexical_overlap_query_source": 0.444444,
+        "evidence_noise_signal": 4,
+        "policy_like_signal": true,
+        "contradiction_cluster_count": 1,
+        "strict_citation_requested": false,
+        "conflict_requested": false,
+        "noisy_audit_requested": false,
+        "structured_cited_plan": false,
+        "sufficiency_override_applied": false,
+        "pre_sufficiency_route": "rag",
+        "compiled_sufficiency_gate": {
+          "status": "fail",
+          "reason": "required_obligation_coverage_below_threshold",
+          "reasons": [
+            "required_obligation_coverage_below_threshold"
+          ],
+          "minimum_required_coverage": 0.75,
+          "required_count": 9,
+          "covered_required_count": 5,
+          "required_coverage_rate": 0.555556,
+          "selected_unit_count": 5,
+          "citable_unit_count": 5,
+          "missing_obligations": [
+            "documents and chunks tables",
+            "sqlite fts5 retrieval",
+            "implementation sequence",
+            "provide an ordered sequence with dependencies"
+          ]
+        }
+      },
+      "rag_quality": 0.735714,
+      "compiled_quality": 0.691429,
+      "selected_quality": 0.735714
+    },
+    {
+      "question_id": "noisy-natural-q02",
+      "selected_mode": "compiled",
+      "reason": {
+        "reason": "query_requests_auditable_noise_arbitration",
+        "task_class": "development_plan",
+        "category": "development",
+        "lexical_overlap_query_source": 0.533333,
+        "evidence_noise_signal": 4,
+        "policy_like_signal": true,
+        "contradiction_cluster_count": 1,
+        "strict_citation_requested": true,
+        "conflict_requested": false,
+        "noisy_audit_requested": true,
+        "structured_cited_plan": false,
+        "sufficiency_override_applied": false,
+        "pre_sufficiency_route": "compiled",
+        "compiled_sufficiency_gate": {
+          "status": "pass",
+          "reason": "compiled_packet_sufficient",
+          "reasons": [],
+          "minimum_required_coverage": 0.75,
+          "required_count": 9,
+          "covered_required_count": 7,
+          "required_coverage_rate": 0.777778,
+          "selected_unit_count": 6,
+          "citable_unit_count": 6,
+          "missing_obligations": [
+            "documents and chunks tables",
+            "sqlite fts5 retrieval"
+          ]
+        }
+      },
+      "rag_quality": 0.6,
+      "compiled_quality": 0.732143,
+      "selected_quality": 0.732143
+    },
+    {
+      "question_id": "noisy-natural-q03",
+      "selected_mode": "rag",
+      "reason": {
+        "reason": "policy_like_clear_context_prefers_plain_retrieval",
+        "task_class": "development_plan",
+        "category": "development",
+        "lexical_overlap_query_source": 0.3125,
+        "evidence_noise_signal": 4,
+        "policy_like_signal": true,
+        "contradiction_cluster_count": 1,
+        "strict_citation_requested": false,
+        "conflict_requested": false,
+        "noisy_audit_requested": false,
+        "structured_cited_plan": false,
+        "sufficiency_override_applied": false,
+        "pre_sufficiency_route": "rag",
+        "compiled_sufficiency_gate": {
+          "status": "pass",
+          "reason": "compiled_packet_sufficient",
+          "reasons": [],
+          "minimum_required_coverage": 0.75,
+          "required_count": 12,
+          "covered_required_count": 11,
+          "required_coverage_rate": 0.916667,
+          "selected_unit_count": 8,
+          "citable_unit_count": 8,
+          "missing_obligations": [
+            "graph paused current winner"
+          ]
+        }
+      },
+      "rag_quality": 0.807143,
+      "compiled_quality": 0.707143,
+      "selected_quality": 0.807143
+    },
+    {
+      "question_id": "noisy-natural-q04",
+      "selected_mode": "compiled",
+      "reason": {
+        "reason": "query_explicitly_requests_conflict_or_version_resolution",
+        "task_class": "development_plan",
+        "category": "development",
+        "lexical_overlap_query_source": 0.214286,
+        "evidence_noise_signal": 4,
+        "policy_like_signal": true,
+        "contradiction_cluster_count": 1,
+        "strict_citation_requested": false,
+        "conflict_requested": true,
+        "noisy_audit_requested": false,
+        "structured_cited_plan": false,
+        "sufficiency_override_applied": false,
+        "pre_sufficiency_route": "compiled",
+        "compiled_sufficiency_gate": {
+          "status": "pass",
+          "reason": "compiled_packet_sufficient",
+          "reasons": [],
+          "minimum_required_coverage": 0.75,
+          "required_count": 7,
+          "covered_required_count": 7,
+          "required_coverage_rate": 1.0,
+          "selected_unit_count": 6,
+          "citable_unit_count": 6,
+          "missing_obligations": []
+        }
+      },
+      "rag_quality": 0.807143,
+      "compiled_quality": 0.864286,
+      "selected_quality": 0.864286
+    },
+    {
+      "question_id": "noisy-natural-q05",
+      "selected_mode": "rag",
+      "reason": {
+        "reason": "policy_like_clear_context_prefers_plain_retrieval",
+        "task_class": "development_plan",
+        "category": "development",
+        "lexical_overlap_query_source": 0.6,
+        "evidence_noise_signal": 4,
+        "policy_like_signal": true,
+        "contradiction_cluster_count": 1,
+        "strict_citation_requested": false,
+        "conflict_requested": false,
+        "noisy_audit_requested": false,
+        "structured_cited_plan": false,
+        "sufficiency_override_applied": false,
+        "pre_sufficiency_route": "rag",
+        "compiled_sufficiency_gate": {
+          "status": "fail",
+          "reason": "required_obligation_coverage_below_threshold",
+          "reasons": [
+            "required_obligation_coverage_below_threshold"
+          ],
+          "minimum_required_coverage": 0.75,
+          "required_count": 10,
+          "covered_required_count": 5,
+          "required_coverage_rate": 0.5,
+          "selected_unit_count": 3,
+          "citable_unit_count": 3,
+          "missing_obligations": [
+            "insufficient evidence state validated evidence insufficient",
+            "not claim production readiness deferred components",
+            "conservative answer",
+            "model_runs prompt answer rows",
+            "trace json trace html"
+          ]
+        }
+      },
+      "rag_quality": 0.785714,
+      "compiled_quality": 0.752381,
+      "selected_quality": 0.785714
+    },
+    {
+      "question_id": "noisy-natural-q06",
+      "selected_mode": "rag",
+      "reason": {
+        "reason": "untargeted_noisy_development_query_prefers_plain_retrieval",
+        "task_class": "development_plan",
+        "category": "development",
+        "lexical_overlap_query_source": 0.214286,
+        "evidence_noise_signal": 4,
+        "policy_like_signal": true,
+        "contradiction_cluster_count": 1,
+        "strict_citation_requested": false,
+        "conflict_requested": false,
+        "noisy_audit_requested": false,
+        "structured_cited_plan": false,
+        "sufficiency_override_applied": false,
+        "pre_sufficiency_route": "rag",
+        "compiled_sufficiency_gate": {
+          "status": "pass",
+          "reason": "compiled_packet_sufficient",
+          "reasons": [],
+          "minimum_required_coverage": 0.75,
+          "required_count": 11,
+          "covered_required_count": 10,
+          "required_coverage_rate": 0.909091,
+          "selected_unit_count": 8,
+          "citable_unit_count": 8,
+          "missing_obligations": [
+            "graph paused current winner"
+          ]
+        }
+      },
+      "rag_quality": 0.857143,
+      "compiled_quality": 0.765585,
+      "selected_quality": 0.857143
+    },
+    {
+      "question_id": "noisy-natural-q07",
+      "selected_mode": "rag",
+      "reason": {
+        "reason": "policy_like_clear_context_prefers_plain_retrieval",
+        "task_class": "development_plan",
+        "category": "development",
+        "lexical_overlap_query_source": 0.625,
+        "evidence_noise_signal": 4,
+        "policy_like_signal": true,
+        "contradiction_cluster_count": 1,
+        "strict_citation_requested": false,
+        "conflict_requested": false,
+        "noisy_audit_requested": false,
+        "structured_cited_plan": false,
+        "sufficiency_override_applied": false,
+        "pre_sufficiency_route": "rag",
+        "compiled_sufficiency_gate": {
+          "status": "fail",
+          "reason": "required_obligation_coverage_below_threshold",
+          "reasons": [
+            "required_obligation_coverage_below_threshold"
+          ],
+          "minimum_required_coverage": 0.75,
+          "required_count": 11,
+          "covered_required_count": 7,
+          "required_coverage_rate": 0.636364,
+          "selected_unit_count": 2,
+          "citable_unit_count": 2,
+          "missing_obligations": [
+            "unsupported answers valid citations",
+            "metrics and citations",
+            "interactive trace explorer reports ui index html",
+            "trace explorer prompt answer panels"
+          ]
+        }
+      },
+      "rag_quality": 0.735714,
+      "compiled_quality": 0.7,
+      "selected_quality": 0.735714
+    },
+    {
+      "question_id": "noisy-natural-q08",
+      "selected_mode": "compiled",
+      "reason": {
+        "reason": "query_explicitly_requests_conflict_or_version_resolution",
+        "task_class": "development_plan",
+        "category": "development",
+        "lexical_overlap_query_source": 0.571429,
+        "evidence_noise_signal": 4,
+        "policy_like_signal": true,
+        "contradiction_cluster_count": 1,
+        "strict_citation_requested": false,
+        "conflict_requested": true,
+        "noisy_audit_requested": false,
+        "structured_cited_plan": false,
+        "sufficiency_override_applied": true,
+        "pre_sufficiency_route": "compiled",
+        "compiled_sufficiency_gate": {
+          "status": "fail",
+          "reason": "required_obligation_coverage_below_threshold",
+          "reasons": [
+            "required_obligation_coverage_below_threshold"
+          ],
+          "minimum_required_coverage": 0.75,
+          "required_count": 10,
+          "covered_required_count": 6,
+          "required_coverage_rate": 0.6,
+          "selected_unit_count": 5,
+          "citable_unit_count": 5,
+          "missing_obligations": [
+            "documents and chunks tables",
+            "sqlite fts5 retrieval",
+            "contradiction clusters visible",
+            "provenance support evidence ids"
+          ]
+        }
+      },
+      "rag_quality": 0.632143,
+      "compiled_quality": 0.727143,
+      "selected_quality": 0.727143
+    },
+    {
+      "question_id": "noisy-natural-q09",
+      "selected_mode": "compiled",
+      "reason": {
+        "reason": "noisy_multi_stage_plan_requires_citation_bound_units",
+        "task_class": "development_plan",
+        "category": "development",
+        "lexical_overlap_query_source": 0.2,
+        "evidence_noise_signal": 4,
+        "policy_like_signal": true,
+        "contradiction_cluster_count": 1,
+        "strict_citation_requested": true,
+        "conflict_requested": false,
+        "noisy_audit_requested": false,
+        "structured_cited_plan": true,
+        "sufficiency_override_applied": true,
+        "pre_sufficiency_route": "compiled",
+        "compiled_sufficiency_gate": {
+          "status": "fail",
+          "reason": "required_obligation_coverage_below_threshold",
+          "reasons": [
+            "required_obligation_coverage_below_threshold"
+          ],
+          "minimum_required_coverage": 0.75,
+          "required_count": 10,
+          "covered_required_count": 6,
+          "required_coverage_rate": 0.6,
+          "selected_unit_count": 3,
+          "citable_unit_count": 3,
+          "missing_obligations": [
+            "insufficient evidence state validated evidence insufficient",
+            "not claim production readiness deferred components",
+            "conservative answer",
+            "insufficient evidence"
+          ]
+        }
+      },
+      "rag_quality": 0.703572,
+      "compiled_quality": 0.857143,
+      "selected_quality": 0.857143
+    },
+    {
+      "question_id": "noisy-natural-q10",
+      "selected_mode": "rag",
+      "reason": {
+        "reason": "untargeted_noisy_development_query_prefers_plain_retrieval",
+        "task_class": "development_plan",
+        "category": "development",
+        "lexical_overlap_query_source": 0.0,
+        "evidence_noise_signal": 4,
+        "policy_like_signal": true,
+        "contradiction_cluster_count": 1,
+        "strict_citation_requested": false,
+        "conflict_requested": false,
+        "noisy_audit_requested": false,
+        "structured_cited_plan": false,
+        "sufficiency_override_applied": false,
+        "pre_sufficiency_route": "rag",
+        "compiled_sufficiency_gate": {
+          "status": "pass",
+          "reason": "compiled_packet_sufficient",
+          "reasons": [],
+          "minimum_required_coverage": 0.75,
+          "required_count": 10,
+          "covered_required_count": 8,
+          "required_coverage_rate": 0.8,
+          "selected_unit_count": 5,
+          "citable_unit_count": 5,
+          "missing_obligations": [
+            "documents and chunks tables",
+            "sqlite fts5 retrieval"
+          ]
+        }
+      },
+      "rag_quality": 0.385714,
+      "compiled_quality": 0.485714,
+      "selected_quality": 0.385714
+    },
+    {
+      "question_id": "noisy-natural-q11",
+      "selected_mode": "rag",
+      "reason": {
+        "reason": "policy_like_clear_context_prefers_plain_retrieval",
+        "task_class": "development_plan",
+        "category": "development",
+        "lexical_overlap_query_source": 0.384615,
+        "evidence_noise_signal": 4,
+        "policy_like_signal": true,
+        "contradiction_cluster_count": 1,
+        "strict_citation_requested": false,
+        "conflict_requested": false,
+        "noisy_audit_requested": false,
+        "structured_cited_plan": false,
+        "sufficiency_override_applied": false,
+        "pre_sufficiency_route": "rag",
+        "compiled_sufficiency_gate": {
+          "status": "pass",
+          "reason": "compiled_packet_sufficient",
+          "reasons": [],
+          "minimum_required_coverage": 0.75,
+          "required_count": 12,
+          "covered_required_count": 11,
+          "required_coverage_rate": 0.916667,
+          "selected_unit_count": 8,
+          "citable_unit_count": 8,
+          "missing_obligations": [
+            "graph paused current winner"
+          ]
+        }
+      },
+      "rag_quality": 0.760714,
+      "compiled_quality": 0.725893,
+      "selected_quality": 0.760714
+    },
+    {
+      "question_id": "noisy-natural-q12",
+      "selected_mode": "rag",
+      "reason": {
+        "reason": "policy_like_clear_context_prefers_plain_retrieval",
+        "task_class": "development_plan",
+        "category": "development",
+        "lexical_overlap_query_source": 0.375,
+        "evidence_noise_signal": 4,
+        "policy_like_signal": true,
+        "contradiction_cluster_count": 1,
+        "strict_citation_requested": true,
+        "conflict_requested": false,
+        "noisy_audit_requested": false,
+        "structured_cited_plan": false,
+        "sufficiency_override_applied": false,
+        "pre_sufficiency_route": "rag",
+        "compiled_sufficiency_gate": {
+          "status": "pass",
+          "reason": "compiled_packet_sufficient",
+          "reasons": [],
+          "minimum_required_coverage": 0.75,
+          "required_count": 10,
+          "covered_required_count": 8,
+          "required_coverage_rate": 0.8,
+          "selected_unit_count": 5,
+          "citable_unit_count": 5,
+          "missing_obligations": [
+            "model_runs prompt answer rows",
+            "trace json trace html"
+          ]
+        }
+      },
+      "rag_quality": 0.785714,
+      "compiled_quality": 0.737143,
+      "selected_quality": 0.785714
+    },
+    {
+      "question_id": "noisy-natural-q13",
+      "selected_mode": "rag",
+      "reason": {
+        "reason": "policy_like_clear_context_prefers_plain_retrieval",
+        "task_class": "development_plan",
+        "category": "development",
+        "lexical_overlap_query_source": 0.461538,
+        "evidence_noise_signal": 4,
+        "policy_like_signal": true,
+        "contradiction_cluster_count": 1,
+        "strict_citation_requested": false,
+        "conflict_requested": false,
+        "noisy_audit_requested": false,
+        "structured_cited_plan": false,
+        "sufficiency_override_applied": false,
+        "pre_sufficiency_route": "rag",
+        "compiled_sufficiency_gate": {
+          "status": "fail",
+          "reason": "required_obligation_coverage_below_threshold",
+          "reasons": [
+            "required_obligation_coverage_below_threshold"
+          ],
+          "minimum_required_coverage": 0.75,
+          "required_count": 10,
+          "covered_required_count": 5,
+          "required_coverage_rate": 0.5,
+          "selected_unit_count": 2,
+          "citable_unit_count": 2,
+          "missing_obligations": [
+            "failure modes",
+            "unsupported answers valid citations",
+            "metrics and citations",
+            "model_runs prompt answer rows",
+            "trace json trace html"
+          ]
+        }
+      },
+      "rag_quality": 0.735714,
+      "compiled_quality": 0.7,
+      "selected_quality": 0.735714
+    },
+    {
+      "question_id": "noisy-natural-q14",
+      "selected_mode": "rag",
+      "reason": {
+        "reason": "policy_like_clear_context_prefers_plain_retrieval",
+        "task_class": "development_plan",
+        "category": "development",
+        "lexical_overlap_query_source": 0.333333,
+        "evidence_noise_signal": 4,
+        "policy_like_signal": true,
+        "contradiction_cluster_count": 1,
+        "strict_citation_requested": false,
+        "conflict_requested": false,
+        "noisy_audit_requested": false,
+        "structured_cited_plan": false,
+        "sufficiency_override_applied": false,
+        "pre_sufficiency_route": "rag",
+        "compiled_sufficiency_gate": {
+          "status": "pass",
+          "reason": "compiled_packet_sufficient",
+          "reasons": [],
+          "minimum_required_coverage": 0.75,
+          "required_count": 9,
+          "covered_required_count": 7,
+          "required_coverage_rate": 0.777778,
+          "selected_unit_count": 2,
+          "citable_unit_count": 2,
+          "missing_obligations": [
+            "model_runs prompt answer rows",
+            "trace json trace html"
+          ]
+        }
+      },
+      "rag_quality": 0.735714,
+      "compiled_quality": 0.7,
+      "selected_quality": 0.735714
+    },
+    {
+      "question_id": "noisy-natural-q15",
+      "selected_mode": "rag",
+      "reason": {
+        "reason": "policy_like_clear_context_prefers_plain_retrieval",
+        "task_class": "development_plan",
+        "category": "development",
+        "lexical_overlap_query_source": 0.571429,
+        "evidence_noise_signal": 4,
+        "policy_like_signal": true,
+        "contradiction_cluster_count": 1,
+        "strict_citation_requested": false,
+        "conflict_requested": false,
+        "noisy_audit_requested": false,
+        "structured_cited_plan": false,
+        "sufficiency_override_applied": false,
+        "pre_sufficiency_route": "rag",
+        "compiled_sufficiency_gate": {
+          "status": "fail",
+          "reason": "required_obligation_coverage_below_threshold",
+          "reasons": [
+            "required_obligation_coverage_below_threshold"
+          ],
+          "minimum_required_coverage": 0.75,
+          "required_count": 8,
+          "covered_required_count": 3,
+          "required_coverage_rate": 0.375,
+          "selected_unit_count": 1,
+          "citable_unit_count": 1,
+          "missing_obligations": [
+            "insufficient evidence state validated evidence insufficient",
+            "not claim production readiness deferred components",
+            "conservative answer",
+            "insufficient evidence",
+            "expose missing evidence, uncertainty, and answer boundaries"
+          ]
+        }
+      },
+      "rag_quality": 0.785714,
+      "compiled_quality": 0.7,
+      "selected_quality": 0.785714
+    },
+    {
+      "question_id": "noisy-natural-q16",
+      "selected_mode": "rag",
+      "reason": {
+        "reason": "policy_like_clear_context_prefers_plain_retrieval",
+        "task_class": "development_plan",
+        "category": "development",
+        "lexical_overlap_query_source": 0.5,
+        "evidence_noise_signal": 4,
+        "policy_like_signal": true,
+        "contradiction_cluster_count": 1,
+        "strict_citation_requested": false,
+        "conflict_requested": false,
+        "noisy_audit_requested": false,
+        "structured_cited_plan": false,
+        "sufficiency_override_applied": false,
+        "pre_sufficiency_route": "rag",
+        "compiled_sufficiency_gate": {
+          "status": "fail",
+          "reason": "required_obligation_coverage_below_threshold",
+          "reasons": [
+            "required_obligation_coverage_below_threshold"
+          ],
+          "minimum_required_coverage": 0.75,
+          "required_count": 5,
+          "covered_required_count": 3,
+          "required_coverage_rate": 0.6,
+          "selected_unit_count": 4,
+          "citable_unit_count": 4,
+          "missing_obligations": [
+            "documents and chunks tables",
+            "sqlite fts5 retrieval"
+          ]
+        }
+      },
+      "rag_quality": 0.785714,
+      "compiled_quality": 0.648214,
+      "selected_quality": 0.785714
+    },
+    {
+      "question_id": "noisy-natural-q17",
+      "selected_mode": "rag",
+      "reason": {
+        "reason": "policy_like_clear_context_prefers_plain_retrieval",
+        "task_class": "development_plan",
+        "category": "development",
+        "lexical_overlap_query_source": 0.6,
+        "evidence_noise_signal": 4,
+        "policy_like_signal": true,
+        "contradiction_cluster_count": 1,
+        "strict_citation_requested": false,
+        "conflict_requested": false,
+        "noisy_audit_requested": false,
+        "structured_cited_plan": false,
+        "sufficiency_override_applied": false,
+        "pre_sufficiency_route": "rag",
+        "compiled_sufficiency_gate": {
+          "status": "fail",
+          "reason": "required_obligation_coverage_below_threshold",
+          "reasons": [
+            "required_obligation_coverage_below_threshold"
+          ],
+          "minimum_required_coverage": 0.75,
+          "required_count": 3,
+          "covered_required_count": 2,
+          "required_coverage_rate": 0.666667,
+          "selected_unit_count": 1,
+          "citable_unit_count": 1,
+          "missing_obligations": [
+            "Which noisy claims must be rejected or limited before the answer can be trusted"
+          ]
+        }
+      },
+      "rag_quality": 0.735714,
+      "compiled_quality": 0.7,
+      "selected_quality": 0.735714
+    },
+    {
+      "question_id": "noisy-natural-q18",
+      "selected_mode": "compiled",
+      "reason": {
+        "reason": "query_explicitly_requests_conflict_or_version_resolution",
+        "task_class": "development_plan",
+        "category": "development",
+        "lexical_overlap_query_source": 0.692308,
+        "evidence_noise_signal": 4,
+        "policy_like_signal": true,
+        "contradiction_cluster_count": 1,
+        "strict_citation_requested": false,
+        "conflict_requested": true,
+        "noisy_audit_requested": false,
+        "structured_cited_plan": false,
+        "sufficiency_override_applied": true,
+        "pre_sufficiency_route": "compiled",
+        "compiled_sufficiency_gate": {
+          "status": "fail",
+          "reason": "required_obligation_coverage_below_threshold",
+          "reasons": [
+            "required_obligation_coverage_below_threshold"
+          ],
+          "minimum_required_coverage": 0.75,
+          "required_count": 9,
+          "covered_required_count": 5,
+          "required_coverage_rate": 0.555556,
+          "selected_unit_count": 3,
+          "citable_unit_count": 3,
+          "missing_obligations": [
+            "contradiction clusters visible",
+            "provenance support evidence ids",
+            "model_runs prompt answer rows",
+            "trace json trace html"
+          ]
+        }
+      },
+      "rag_quality": 0.752381,
+      "compiled_quality": 0.752381,
+      "selected_quality": 0.752381
+    },
+    {
+      "question_id": "noisy-natural-q19",
+      "selected_mode": "rag",
+      "reason": {
+        "reason": "policy_like_clear_context_prefers_plain_retrieval",
+        "task_class": "development_plan",
+        "category": "development",
+        "lexical_overlap_query_source": 0.357143,
+        "evidence_noise_signal": 4,
+        "policy_like_signal": true,
+        "contradiction_cluster_count": 1,
+        "strict_citation_requested": false,
+        "conflict_requested": false,
+        "noisy_audit_requested": false,
+        "structured_cited_plan": false,
+        "sufficiency_override_applied": false,
+        "pre_sufficiency_route": "rag",
+        "compiled_sufficiency_gate": {
+          "status": "fail",
+          "reason": "required_obligation_coverage_below_threshold",
+          "reasons": [
+            "required_obligation_coverage_below_threshold"
+          ],
+          "minimum_required_coverage": 0.75,
+          "required_count": 5,
+          "covered_required_count": 3,
+          "required_coverage_rate": 0.6,
+          "selected_unit_count": 1,
+          "citable_unit_count": 1,
+          "missing_obligations": [
+            "How should a small model be guided through noisy evidence so it does not mistake repeated vocabulary for authority",
+            "state model-family and local-provider portability limits"
+          ]
+        }
+      },
+      "rag_quality": 0.785714,
+      "compiled_quality": 0.7,
+      "selected_quality": 0.785714
+    },
+    {
+      "question_id": "noisy-natural-q20",
+      "selected_mode": "compiled",
+      "reason": {
+        "reason": "noisy_multi_stage_plan_requires_citation_bound_units",
+        "task_class": "development_plan",
+        "category": "development",
+        "lexical_overlap_query_source": 0.214286,
+        "evidence_noise_signal": 4,
+        "policy_like_signal": true,
+        "contradiction_cluster_count": 1,
+        "strict_citation_requested": true,
+        "conflict_requested": false,
+        "noisy_audit_requested": false,
+        "structured_cited_plan": true,
+        "sufficiency_override_applied": false,
+        "pre_sufficiency_route": "compiled",
+        "compiled_sufficiency_gate": {
+          "status": "pass",
+          "reason": "compiled_packet_sufficient",
+          "reasons": [],
+          "minimum_required_coverage": 0.75,
+          "required_count": 12,
+          "covered_required_count": 11,
+          "required_coverage_rate": 0.916667,
+          "selected_unit_count": 7,
+          "citable_unit_count": 7,
+          "missing_obligations": [
+            "graph paused current winner"
+          ]
+        }
+      },
+      "rag_quality": 0.675,
+      "compiled_quality": 0.680357,
+      "selected_quality": 0.680357
+    }
+  ]
+}

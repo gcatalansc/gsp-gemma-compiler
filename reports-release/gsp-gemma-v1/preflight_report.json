@@ -1,0 +1,46 @@
+{
+  "checked_count": 6,
+  "failed_count": 0,
+  "failures": [],
+  "gates": [
+    {
+      "gate_id": "RI-01",
+      "name": "anti_gold_leakage",
+      "status": "pass",
+      "traduccion": "bloqueo de fuga de datos esperados/gold"
+    },
+    {
+      "gate_id": "RI-02",
+      "name": "prompt_lineage_present",
+      "status": "pass",
+      "traduccion": "linaje de prompt presente"
+    },
+    {
+      "gate_id": "RI-03",
+      "name": "compiled_provenance_present",
+      "status": "pass",
+      "traduccion": "trazabilidad de origen presente en compiled"
+    },
+    {
+      "gate_id": "RI-04",
+      "name": "primary_answers_preserved",
+      "status": "pass",
+      "traduccion": "respuestas primarias preservadas"
+    },
+    {
+      "gate_id": "RI-05",
+      "name": "graph_router_reason_present",
+      "status": "pass",
+      "traduccion": "razon de enrutamiento de grafo presente"
+    },
+    {
+      "gate_id": "RI-06",
+      "name": "complexity_profile_present",
+      "status": "pass",
+      "traduccion": "perfil de complejidad presente"
+    }
+  ],
+  "generated_at": "2026-07-15T01:56:33Z",
+  "report_id": "preflight_report",
+  "status": "pass"
+}

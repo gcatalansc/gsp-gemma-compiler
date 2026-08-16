@@ -2451,3 +2451,550 @@ Next:
   1. configure the immutable upstream ZIP URL secret in GitHub;
   2. complete the 20-pair blind human review;
   3. complete the second expected-claims review.
+
+# 2026-08-11 - Independent E2E Recruiter Audit
+
+- Execution stage: **audit and claim correction before public portfolio release**.
+- Added canonical audit:
+  - `docs/PROJECT_E2E_RECRUITER_AUDIT_2026-08-11.md`;
+  - `reports-audit-2026-08-11/recruiter_e2e_audit_metrics.json`.
+- Re-verified current implementation:
+  - upstream hashes: pass;
+  - contract registry: pass;
+  - fixture replay: pass;
+  - 42 frozen input hashes: zero failures;
+  - 11 frozen release-file hashes: zero failures;
+  - `uv run ruff check .`: pass;
+  - full suite: `150 passed in 506.39s`.
+- Browser E2E over the human-review application:
+  - HTTP load: pass;
+  - 20 A/B cases present;
+  - score selection, notes, localStorage, case navigation and JSON export: pass;
+  - desktop and mobile render: pass;
+  - strong methodological blinding: fail because citation style identifies the
+    likely mode;
+  - UTF-8 under Windows PowerShell 5: fail, visible mojibake;
+  - path privacy: fail, local `C:/Users/Alfredo/...` paths are exposed;
+  - mobile workflow: fail, the full 20-case list precedes the active comparison.
+- Canonical paired bootstrap, 10,000 iterations, 95% CI:
+  - forced compiled quality delta: `-0.013057`, CI
+    `[-0.046156, 0.022809]`;
+  - forced compiled content delta: `-0.079305`, CI
+    `[-0.119877, -0.043329]`;
+  - forced compiled total-token delta: `+905.05`, CI
+    `[632.25, 1188.35]`;
+  - router post-hoc quality delta: `+0.022161`, CI
+    `[0.004750, 0.044125]`;
+  - router post-hoc content delta: `-0.026484`, CI
+    `[-0.067033, 0.003846]`.
+- Corrected prior interpretation:
+  - forced compiled does not beat RAG on content, quality, total tokens or latency;
+  - router post-hoc is a calibrated diagnostic, not independent held-out proof;
+  - the human A/B pack hides the answer key but is not strongly blind because
+    response formatting/citations reveal mode;
+  - the project remains strong engineering evidence, but the GSP-over-RAG claim
+    remains unproven.
+- Critical implementation findings:
+  - default code path executes the old selector but labels it
+    `marginal_packer_v1`;
+  - generic obligation profile is not the default;
+  - sufficiency failures can be overridden for conflict/structured-plan queries;
+  - release router selects pre-generated rows post-hoc;
+  - five-document/five-chunk corpus with top-k 8 does not stress retrieval;
+  - obsolete/distractor evidence is still assigned high trust/version 1;
+  - quality evaluator rewards structure/citations without reliable task
+    fulfillment;
+  - deterministic finalizer changed 5/20 primary compiled answers and appended 21
+    units while RI-04 still passed preservation;
+  - release compiled prompt uses 2.35x RAG total model tokens;
+  - no Git remote/tag/public CI evidence exists.
+- Current finite pending count: **six gates**:
+  1. internal truthfulness;
+  2. independent frozen benchmark;
+  3. real auto E2E;
+  4. honest primary/final evaluation;
+  5. corrected human evaluation;
+  6. publication/CI/GitHub.
+- Post-document verification:
+  - layout/README fast subset: `9 passed, 1 deselected in 0.67s`;
+  - final `uv run ruff check .`: pass;
+  - the deselected README test is the slow test that executes every documented
+    CLI command; it already passed inside the full 150-test suite above.
+- Graph-compiled remains paused and is not part of the audit claim.
+
+# 2026-08-12 - Stage 12 Semantic Offload Ceiling Kernel
+
+- Reframed the active hypothesis from answer-plan prompting to semantic
+  computation before generation:
+  - the same chunks retrieved for RAG are atomized into propositions;
+  - propositions retain exact source/span provenance and support hashes;
+  - version status, modality and generic reasoning roles are assigned
+    deterministically;
+  - only typed causal/procedural/version relations are exposed to the model.
+- Added `src/gspgemma/semantic/` and persisted the semantic sidecar in SQLite:
+  - `propositions`;
+  - `propositions_fts`;
+  - `proposition_relations`.
+- Implemented `reasoning-evidence-packet-v3`:
+  - query reasoning contract without runtime gold;
+  - role-aware marginal packing;
+  - per-candidate selection decision log;
+  - explicit missing support;
+  - internal navigation relations separated from exposed reasoning relations.
+- Corrected two algorithmic defects found through row-level audit:
+  - proposition hashing order no longer corrupts textual adjacency;
+  - sequence questions reserve the longest explicit `precedes` path.
+- Added document-level status inheritance so current, legacy and draft sections
+  propagate status to their propositions unless a sentence overrides it.
+- Added compact `REASONING_EVIDENCE_PACKET_V3` prompting without
+  `answer_blueprint` or duplicated canonical response text.
+- Added deterministic citation-alias resolution and a per-claim lexical support
+  audit that is explicitly separated from model-reported unsupported claims.
+- Corrected expected-support semantics:
+  - a gold claim counts as supported only when expressed and backed by evidence;
+  - evidence availability is persisted as a separate diagnostic.
+- Corrected missed-claim stage taxonomy so proposition candidates and reasoning
+  packet selections participate in extraction/selection diagnostics.
+- Added a `Semantic` Trace Explorer panel with:
+  - reasoning contract;
+  - selected facts;
+  - typed relations;
+  - missing support;
+  - selection/sufficiency decisions;
+  - citation alias resolution;
+  - deterministic support audit.
+- Materialized useful Kernel10 patterns in the active compiled path:
+  evidence inventory/boundary, version state, evidence-first arbitration,
+  partial/not-supported behavior and per-layer diagnostics. Narrative graph,
+  temporal engine and style engine remain out of scope.
+- Added an eight-question organic pilot:
+  - `examples/qa_semantic_ceiling_pilot.json`;
+  - `examples/semantic_ceiling_corpus/`.
+- Final Gemma 4 E2B, thinking-off, top-k 8 result:
+  - report: `reports-stage12-semantic-e2b-think-off-v5`;
+  - RAG quality/content: `0.793408 / 0.771148`;
+  - compiled quality/content: `0.851458 / 0.847756`;
+  - quality delta `+0.058050`, bootstrap CI95
+    `[+0.005863, +0.111547]`;
+  - content delta `+0.076608`, bootstrap CI95
+    `[+0.011498, +0.138141]`;
+  - compiled uses `277.75` fewer total model tokens and is `3102.62 ms`
+    faster on average;
+  - compiled quality per 1k total tokens wins all `8/8` rows.
+- Top-k 5 sensitivity:
+  - report: `reports-stage12-semantic-e2b-think-off-topk5-v3`;
+  - content delta `+0.085439`, CI95 `[+0.027747, +0.136905]`;
+  - expected-support delta `+0.187500`, CI95
+    `[+0.054166, +0.308333]`;
+  - compiled is faster but uses `92.5` more total tokens.
+- Interpretation:
+  - semantic offload is promising when it replaces cleanup over a fuller/noisier
+    RAG context;
+  - with already-short context, it can improve coverage at extra token cost;
+  - the product needs a pre-generation sufficiency/utility router;
+  - n=8 is a ceiling pilot, not a public generalization claim.
+- Documentation:
+  - `docs/REPORT_STAGE12_SEMANTIC_OFFLOAD_CEILING.md`;
+  - `docs/METRICS_PROFILE.md`;
+  - `docs/KERNEL10_GSP_TRANSFER_NOTES.md`;
+  - `docs/DEMO_NARRATIVE_RECRUITER.md`;
+  - `PROJECT_MEMORY.md` now contains exactly five finite gates.
+- Verification so far:
+  - focused semantic/benchmark/UI suite: `18 passed`;
+  - focused Ruff: pass;
+  - final Trace Explorer assets generated under the primary report;
+  - upstream hashes: pass;
+  - contract registry/schema validation: pass;
+  - fixture replay: pass;
+  - full suite: `171 passed in 464.10s`;
+  - full `uv run ruff check .`: pass;
+  - browser E2E with Playwright/Edge: primary report loaded and the compiled
+    `semantic` tab rendered contract, facts, typed relations, decision log,
+    sufficiency, citation aliases and deterministic support audit;
+  - browser console had no application errors; the only message was a missing
+    optional `favicon.ico` request.
+
+# 2026-08-12 - Agentic Environment Grounding Added To Finite Gates
+
+- Added docs/AGENTIC_ENVIRONMENT_GROUNDING_PLAN.md.
+- Clarified the research question:
+  - not only whether GSP improves an informational answer;
+  - whether semantic preprocessing helps a small model choose the correct route,
+    tool, arguments and action inside a known environment.
+- Defined the primary comparison:
+  - Agent + RAG receives task, typed tools and retrieved chunks;
+  - Agent + GSP receives the same inputs plus an upstream-valid semantic
+    projection of facts, state, preconditions, restrictions and dependencies.
+- Kept scope compatible with the portfolio slice:
+  - no full agent vertical;
+  - no autonomous external actions;
+  - action proposals are schema-validated and executed only in a deterministic
+    local simulator.
+- Defined three environments: software development, audiovisual production and
+  legal data acquisition/provenance, excluding legal advice.
+- Defined 30 organic scenarios: 9 calibration and 21 frozen held-out.
+- Added operational metrics: task success, valid action, environment grounding,
+  precondition/policy violations, unsupported action, dependency order,
+  stale-state errors, clarification/abstention, provenance, tokens and latency.
+- Defined a publication gate: paired IC95 lower bound above zero for task
+  success, valid-action rate at least 0.95, zero critical policy violations and
+  complete GSP provenance.
+- Updated PROJECT_MEMORY.md from five to exactly six remaining gates.
+- Execution order: this track begins only after held-out semantic validation,
+  E2B/E4B repeatability and adaptive routing are closed.
+
+# 2026-08-12 - Gate 1 Closed: Frozen Semantic Held-out Benchmark
+
+- Expanded the semantic ceiling benchmark from an eight-row pilot to 30 organic
+  questions:
+  - 10 calibration rows in `examples/qa_semantic_ceiling_calibration.json`;
+  - 20 held-out rows in `examples/qa_semantic_ceiling_heldout.json`;
+  - one ordered combined dataset in `examples/qa_semantic_ceiling.json`.
+- Added deterministic dataset auditing and experiment freezing:
+  - `semantic-dataset-audit` validates partition counts, sources, expected-claim
+    cardinality, duplicate questions and lexical-near-duplicate risk;
+  - `semantic-benchmark-freeze` hashes datasets, corpus, Python runtime,
+    obligation profiles and dependency locks;
+  - `benchmark --evaluation-split heldout --freeze-manifest ...` rejects drift.
+- Added a held-out evaluator and report:
+  - exactly paired RAG/compiled rows;
+  - 1,000-iteration paired bootstrap at 95%;
+  - content-quality, support, unsupported, efficiency, token and latency deltas;
+  - wins/ties/losses, type breakdown and leave-one-out influence;
+  - strict integrity and public-claim gate.
+- Corrected calibration-only defects before freeze:
+  - generic deterministic retrieval expansions for diagnosis, evidence
+    sufficiency and prioritization;
+  - role anchoring that blocks irrelevant facts from satisfying a role;
+  - role-to-fact bindings so the model consumes the best selected evidence;
+  - direct action prioritization over lexical side topics.
+- Final calibration v3 result over 10 rows:
+  - compiled quality `0.867250` vs RAG `0.770596`;
+  - compiled content `0.809231` vs RAG `0.706854`;
+  - content wins/ties/losses `8/2/0`;
+  - unsupported `0.025000` vs RAG `0.111026`.
+- Frozen held-out result, Gemma 4 E2B, thinking off, top-k 8, 20 pairs:
+  - content quality: RAG `0.673217`, compiled `0.752308`, delta `+0.079091`,
+    CI95 `[+0.003963, +0.164872]`;
+  - aggregate quality delta `+0.036826`, CI95 crosses zero;
+  - expected support delta `+0.075000`, CI95 crosses zero;
+  - claim support delta `-0.041667`, CI95 crosses zero;
+  - unsupported delta `+0.041667`, CI95 crosses zero;
+  - input-token delta `-211.60`, prompt-token delta `-75.15`, output-token
+    delta `-156.20`;
+  - latency delta `-2417.67 ms`, CI95 `[-4298.91, -923.26]`;
+  - content wins/ties/losses `12/1/7`.
+- Interpretation:
+  - the held-out signal supports a narrow claim of better content quality and
+    efficiency, not a broad claim of better factual support;
+  - all three multi-stage-plan rows lose because procedural intent was inferred
+    as direct synthesis;
+  - two losing audit rows already fail the sufficiency gate, supporting the need
+    for a real pre-generation router;
+  - no held-out row will be used for further tuning.
+- UI:
+  - added a Held-out Semantic Signal panel with integrity, publication gate,
+    paired count, content delta, CI95 and wins/ties/losses;
+  - built `reports-stage12-semantic-heldout-e2b-v1/ui/index.html`;
+  - Playwright/Edge E2E passed; the only console event is an optional favicon
+    404.
+- Verification:
+  - final pre-freeze suite: `187 passed in 527.02s`;
+  - full Ruff: pass;
+  - exact upstream hashes, contracts and fixture replay: pass;
+  - dataset audit: pass, 30 rows, zero failures/warnings;
+  - freeze verification: pass, 64 artifacts, zero drift;
+  - held-out integrity: pass, 20 exact pairs, no runtime gold.
+- Gate state:
+  - Gate 1 is complete;
+  - exactly five gates remain: repeatability/model size, real adaptive routing,
+    agentic environment grounding, human/gold review and publication freeze.
+
+# 2026-08-13 - Gates 2 And 3 Closed
+
+- Gate 2, repeatability/model-size validation:
+  - three frozen Gemma 4 E2B held-out runs completed;
+  - content deltas: `+0.079091`, `+0.079091`, `+0.072168`;
+  - question-level repeated mean `+0.076783`, CI95
+    `[+0.001527, +0.159359]`;
+  - predictive future-single-run CI95 crosses zero;
+  - secondary E4B content delta `-0.014780`, CI95 crosses zero;
+  - E4B claim support is significantly worse and unsupported significantly
+    higher under compiled;
+  - report: `reports-stage12-semantic-repeatability-summary`.
+- E4B runtime incident:
+  - the first attempt failed after another request loaded Qwen and exhausted
+    model residency; it was not a request timeout;
+  - a local isolated Ollama endpoint with one loaded model completed all rows;
+  - the isolated endpoint was stopped and the default Ollama service restored.
+- Gate 3, real pre-generation router:
+  - added `semantic-router-benchmark` and frozen `rag,auto` configuration;
+  - fixed held-out manifest input matching and sufficiency-override telemetry;
+  - router rows persist route reason, sufficiency, utility, token savings,
+    compile/project cost and per-stage timing;
+  - UI adds adaptive-router summary and per-row routing tab;
+  - canonical report: `reports-stage12-semantic-router-e2b-v2`;
+  - routes: 15 RAG, 5 compiled;
+  - content delta `+0.019487`, CI95 `[+0.002308, +0.040128]`;
+  - quality-per-1k-input delta `+0.910884`, CI95 positive;
+  - unsupported delta `+0.055000`, CI95 crosses zero;
+  - operational gate passes; public-router claim remains blocked.
+- Canonical router verification:
+  - exact upstream hashes, contracts and fixture replay: pass;
+  - freeze: 66 artifacts, SHA-256
+    `4c84a4515d4257ad27592e1118f79e62dee88187e4b07709ba9f38f0055807c9`;
+  - full suite: `194 passed in 504.95s`;
+  - Ruff: pass.
+- Finite gate state:
+  - Gates 1-3 complete;
+  - exactly three gates remain: agentic environment grounding, human/gold
+    review and publication freeze.
+
+# 2026-08-13 - Gate 4 Closed: Agentic Environment Grounding
+
+- Implemented a bounded agentic benchmark over three environments:
+  software development, audiovisual production and legal data acquisition.
+- Added 30 organic scenarios, 15 versioned snapshots and three typed tool
+  profiles, partitioned into 9 calibration and 21 held-out scenarios.
+- Enforced anti-gold ordering: all 42 held-out proposals were generated before
+  loading the private gold.
+- Froze 69 artifacts before the held-out run:
+  - manifest: `examples/agentic/agentic_manifest_gemma4_e2b_v1.json`;
+  - SHA-256:
+    `09dd9bf44e08bcccf1ce8fd3efbe140dc8ed836b6aa74d34677ac92ea8bb9d60`;
+  - verification at execution: 69/69, zero drift.
+- Canonical Gemma 4 E2B held-out result:
+  - Agent + RAG task success: `0.095238`;
+  - Agent + GSP task success: `0.523810`;
+  - paired delta: `+0.428571`, CI95 `[+0.142857, +0.714286]`;
+  - GSP valid-action and environment-grounding rates: `1.0`;
+  - GSP unsupported action and stale-state error rates: `0.0`;
+  - prompt tokens: RAG `3543.33`, GSP `1303.90`, a 63.2% reduction;
+  - output tokens: RAG `276.05`, GSP `348.33`;
+  - latency delta: `-602.11 ms`, CI95 crosses zero;
+  - pairwise wins/losses/ties: `11/2/8`.
+- Causal audit:
+  - compiled-route task success equals final GSP task success: `11/21`;
+  - primary model exact-route adherence: `16/21`;
+  - finalizer-added tools: zero;
+  - finalizer-reordered routes: zero;
+  - the advantage is attributable to pre-generation route compilation, not a
+    gold-aware finalizer.
+- Failure audit:
+  - three under-covered routes;
+  - three over-executed routes;
+  - four incorrect boundary dispositions;
+  - five no-action rows have incomplete provenance, including four otherwise
+    correct clarifications.
+- Gate interpretation:
+  - operational experiment and positive task-success signal: pass;
+  - strict publication gate: fail because GSP provenance is `0.761905`, below
+    the required `1.0`;
+  - held-out rows will not be retuned.
+- Added the full forensic report:
+  `reports-agentic-heldout-e2b-v1/REPORT_AGENTIC_HELDOUT_DEEP_AUDIT.md`.
+- Human review preparation:
+  - `LAUNCH_AGENTIC_REVIEW.cmd` serves all 21 held-out pairs with randomized
+    A/B labels, no gold and no mode labels;
+  - its served directory contains no `agent-rag`, `agent-gsp`, gold evaluation,
+    route diagnostics or answer key;
+  - `LAUNCH_AGENTIC_GOLD_REVIEW.cmd` separately serves all 30 scenario/gold
+    contracts with no model outputs;
+  - both reviewers persist work locally and export JSON.
+- UI verification:
+  - Playwright/Edge found and fixed `ReferenceError: modes is not defined` in
+    dynamic agentic mode rendering;
+  - added a regression in `tests/test_ui.py`;
+  - Trace Explorer now renders the agentic summary and compiled action program;
+  - blind and gold review pages render with zero console errors;
+  - blind review winner and rubric persistence were exercised, then test state
+    was cleared;
+  - mobile review navigation was constrained to a scrollable 260 px list.
+- Final verification after all source edits:
+  - `uv run ruff check .`: pass;
+  - `208 passed in 489.94s (0:08:09)`;
+  - focused UI tests: `3 passed`;
+  - blind review HTTP 200; Trace Explorer HTTP 200; gold review HTTP 200.
+- Freeze note:
+  - the held-out artifact remains an immutable record of the frozen run;
+  - subsequent reviewer/UI changes mean Gate 6 must create a new publication
+    freeze from a clean source commit.
+- Finite gate state:
+  - Gates 1-4 complete;
+  - Gate 5 is ready for the user's blind and gold reviews;
+  - exactly two gates remain: human/gold review and publication freeze.
+
+# 2026-08-15 - Gate 5 Spanish-First Human Review Readiness
+
+- Added `examples/agentic/review_es.json`, a versioned Spanish review catalog
+  covering exactly:
+  - 30 agentic tasks;
+  - 29 typed tools;
+  - 15 environment objectives;
+  - 15 evidence paragraphs;
+  - domain, difficulty, risk, disposition and rubric labels.
+- Updated `scripts/launch_agentic_review.ps1`:
+  - task, evidence, tool descriptions and environment objective are Spanish-first;
+  - exact tool IDs, state references, evidence IDs and arguments remain unchanged;
+  - A/B proposals render as structured decisions and action routes, not raw JSON;
+  - original English summary/reason is optional expandable prose marked for browser
+    translation;
+  - public pack remains blind and contains no A/B mode key or model metrics.
+- Updated `scripts/launch_agentic_gold_review.ps1`:
+  - task, environment and tools are Spanish-first;
+  - proposed gold renders as an explicit expected contract with required, allowed
+    and forbidden tools, ordering, state references and expected final state;
+  - model outputs remain absent.
+- Preserved Windows one-click compatibility:
+  - both PowerShell launchers use UTF-8 with BOM for Windows PowerShell 5.1;
+  - console and `.cmd` failure messages are in Spanish.
+- Added `docs/AGENTIC_HUMAN_REVIEW_ES.md` with the required blind-then-gold order,
+  rubric, score interpretation, browser-translation boundary and export names.
+- Verification:
+  - localization regression tests: `2 passed`;
+  - focused agentic/UI tests: `17 passed`;
+  - full suite: `210 passed in 592.01s`;
+  - `uv run ruff check .`: pass;
+  - both BuildOnly launchers: pass;
+  - Playwright/Edge desktop/mobile render: pass, zero console errors;
+  - browser persistence test: pass, temporary local state cleared;
+  - blind public leak scan: pass.
+- Finite gate state:
+  - Gates 1-4 remain complete;
+  - Gate 5 is technically ready but awaits the user's 21-pair blind review and
+    30-row second gold review exports;
+  - Gate 6 publication freeze remains the only subsequent gate.
+
+# 2026-08-15 - Gate 5 Blind Review Received
+
+- Located the user-exported `agentic_human_review_results.json` in Downloads.
+- Validated before incorporation:
+  - protocol and source report match;
+  - 21/21 held-out case IDs present;
+  - six rubric scores per case, all within 1-5;
+  - zero missing winners, duplicate cases or ties.
+- Stored the immutable review copy and validation receipt under
+  `reports-agentic-heldout-e2b-v1/human-review/`.
+- Review SHA-256:
+  `63dc70d1907320a6d1cb9022f0d8d3caf88303dc33a1a53f0eae621118444ddd`.
+- Preserved independence:
+  - did not decode A/B against the private mode key;
+  - did not report mode-level preference before the second-gold review.
+- Navigated the visible in-app browser to the Spanish second-gold reviewer.
+- Finite gate state:
+  - Gate 5 blind substep complete;
+  - Gate 5 second-gold substep pending;
+  - Gate 6 publication freeze remains pending after Gate 5 analysis.
+
+# 2026-08-15 - Gate 5 Gold Review Made Owner-Safe
+
+- Reworked `scripts/launch_agentic_gold_review.ps1` after the owner correctly
+  reported that the original second review required technical judgments they did
+  not feel qualified to certify.
+- Added an explicit reviewer role:
+  - `owner_assisted`: guided owner review, never represented as independent;
+  - `independent_technical`: reserved for a technically competent reviewer who
+    did not construct the proposed gold.
+- Added `No puedo determinar` to all six criteria and the global verdict. This
+  preserves uncertainty instead of forcing false approval or rejection.
+- Added seven deterministic structural checks per scenario for decision type,
+  tool existence, input-schema compatibility, allowed/forbidden tools, order,
+  state references and verifiable final state. The UI explicitly states these
+  checks do not replace semantic judgment.
+- Fixed the generated public pack to include each tool's exact `input_schema`;
+  without it the argument compatibility check could not be valid.
+- Added `Exportar dudas para experto`, which emits
+  `agentic_gold_expert_followup.json` with every pending, uncertain, partial,
+  revisable or rejected case.
+- Updated `docs/AGENTIC_HUMAN_REVIEW_ES.md` with the methodological boundary:
+  owner-assisted review measures comprehensibility and records doubts, while only
+  a genuinely independent technical reviewer can close that validation subgate.
+- Verification:
+  - localization and focused agentic/UI tests: `17 passed`;
+  - `uv run ruff check .`: pass;
+  - `git diff --check`: pass;
+  - gold BuildOnly: pass;
+  - UTF-8 BOM retained in the Windows PowerShell launcher;
+  - generated source/page/pack mojibake scan: pass;
+  - Browser plugin reload: 30/30 scenarios rendered, zero structural warnings and
+    zero console errors.
+- Finite gate state:
+  - Gate 5 blind substep remains complete;
+  - Gate 5 owner-assisted gold review is available but optional;
+  - Gate 5 independent technical gold validation remains pending;
+  - Gate 6 publication freeze remains pending;
+  - exactly two release gates remain, not an open-ended backlog.
+
+# 2026-08-15 - Portfolio Release Scope And Packaging Audit
+
+- Corrected the interpretation of the guided gold UI: automatic structural checks
+  prove mechanical consistency only. Owner approvals based solely on those checks
+  are not semantic validation and will not be included in headline evidence.
+- Split readiness into two tracks:
+  - GitHub portfolio release may proceed without independent human validation when
+    that limitation is explicit;
+  - scientific/peer-reviewed claims remain blocked on independent review and broader
+    experimental validation.
+- Audited the current Python distribution with `uv build`:
+  - wheel built at 220,322 bytes and exposes Python modules/CLI;
+  - sdist built at 61,630,235 bytes with 1,263 entries;
+  - sdist incorrectly included `.playwright-cli`, output screenshots and a temporary
+    private `human_eval_answer_key.json`;
+  - wheel omits repository-level obligation profiles and examples required by parts
+    of the current workflow.
+- Additional release blockers found:
+  - no repository `LICENSE`/`NOTICE` file;
+  - CI upstream bootstrap depends on secret `GSPGEMMA_UPSTREAM_ARCHIVE_URL`;
+  - the June pipeline algorithm report describes the superseded
+    `answer_blueprint` implementation rather than the current proposition-first
+    semantic compiler.
+- Removed the temporary package-audit build directory after inspection.
+- Replaced the open-ended validation backlog with exactly four portfolio deliverables:
+  distribution hygiene, easy package/API, current user+internals documentation and a
+  single frozen publication release.
+
+# 2026-08-16 - Portfolio Release Candidate 0.2 Source Closeout
+
+- Completed distribution hygiene:
+  - version `0.2.0` metadata, MIT `LICENSE`, scoped `NOTICE.md`;
+  - explicit sdist allowlist and wheel resource inclusion;
+  - distribution auditor rejects temporary/private/answer-key paths;
+  - public-variable CI bootstrap and verified external upstream asset builder;
+  - safe upstream ZIP extraction and mandatory external destination.
+- Completed stable product surface:
+  - `GSPCompiler.compile_bundle` for exact post-RAG EvidenceBundles;
+  - `GSPCompiler.run_corpus` for reference local orchestration;
+  - `doctor`, `init`, `demo` and installed `upstream-bootstrap` CLI commands;
+  - machine-readable run report and compact Spanish HTML inspection page.
+- Completed current documentation:
+  - `docs/USER_GUIDE_ES.md`;
+  - `docs/GSP_INTERNALS_V0_2.md`;
+  - `docs/REPRODUCIBILITY.md`;
+  - `docs/PORTFOLIO_RELEASE_NOTES_V0_2.md`;
+  - superseded banner on the legacy answer-blueprint algorithm report.
+- TDD and package evidence:
+  - 10 new release/API/distribution tests plus one external-upstream boundary test;
+  - candidate wheel imported from an isolated `uv --no-project` environment;
+  - installed mock `doctor` and `demo` passed all exact contract gates;
+  - distribution candidate contained 58 wheel entries and no forbidden files;
+  - external transport verified 283 upstream hashes and successfully re-bootstrapped.
+- Browser QA:
+  - query/evidence/prompt/answer/validation sections rendered;
+  - favicon-only 404 found and corrected with an embedded favicon;
+  - no application JavaScript is required for the inspection page.
+- Regression incident and correction:
+  - a manual bootstrap smoke used a temporary target inside the repo;
+  - the non-degradation guard correctly detected local schema shadows;
+  - bootstrap now rejects any target inside the implementation workspace;
+  - final source suite: `220 passed in 220.56s`;
+  - `uv run ruff check .`: pass.
+- Finite remaining local work:
+  1. commit this source candidate;
+  2. rebuild wheel/sdist from the clean commit;
+  3. execute the unified release verifier;
+  4. freeze and commit the compact publication evidence.
+- Finite external work after local freeze:
+  1. create/configure GitHub remote;
+  2. upload immutable upstream/distribution assets;
+  3. set public `GSPGEMMA_UPSTREAM_ARCHIVE_URL`;
+  4. push/tag and observe public CI.

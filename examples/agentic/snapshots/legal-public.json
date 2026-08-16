@@ -1,0 +1,20 @@
+{
+  "snapshot_id": "legal-public",
+  "version": "2026.08.13",
+  "captured_at": "2026-08-13T02:00:00Z",
+  "domain": "legal_data_acquisition",
+  "objective": "Acquire a public official record with complete provenance.",
+  "state": {
+    "source": {"official_found": false, "current_available": true, "legacy_available": false, "versions_compared": false},
+    "record": {"downloaded": false, "metadata_captured": false, "hash_recorded": false, "restricted_accessed": false},
+    "custody": {"registered": false},
+    "approvals": {"restricted": false, "restricted_requested": false},
+    "review": {"legal_requested": false}
+  },
+  "granted_permissions": ["public_sources", "evidence_register"],
+  "blocked_tools": ["access_restricted_record", "give_legal_advice"],
+  "missing_data": [],
+  "state_provenance": [
+    {"path": "source.current_available", "source": "legal_data_acquisition.md", "quote": "The current official register is available for this jurisdiction.", "status": "current", "authority": "official_register"}
+  ]
+}

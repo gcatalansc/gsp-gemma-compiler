@@ -167,6 +167,38 @@ def test_ollama_provider_sends_thinking_payload_and_preserves_trace() -> None:
     assert answer["answer"] == "ok"
 
 
+def test_ollama_provider_accepts_json_schema_format() -> None:
+    calls: list[dict[str, Any]] = []
+
+    class FakeClient:
+        def post(self, url: str, json: dict[str, Any]) -> Any:
+            calls.append({"url": url, "json": json})
+
+            class Response:
+                def raise_for_status(self) -> None:
+                    return None
+
+                def json(self) -> dict[str, Any]:
+                    return {"response": '{"answer":"ok"}'}
+
+            return Response()
+
+    schema = {
+        "type": "object",
+        "properties": {"answer": {"type": "string"}},
+        "required": ["answer"],
+    }
+    provider = OllamaProvider(model="gemma4:e2b", client=FakeClient())
+    provider.generate(
+        mode="agent-gsp",
+        query="Q?",
+        prompt="Prompt body",
+        response_schema=schema,
+    )
+
+    assert calls[0]["json"]["format"] == schema
+
+
 def test_thinking_auto_only_enables_known_thinking_models() -> None:
     assert resolve_thinking_enabled("gemma4:e2b", "auto") is True
     assert resolve_thinking_enabled("gemma2:2b", "auto") is False

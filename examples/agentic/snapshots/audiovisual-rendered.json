@@ -1,0 +1,25 @@
+{
+  "snapshot_id": "audiovisual-rendered",
+  "version": "2026.08.13",
+  "captured_at": "2026-08-13T01:15:00Z",
+  "domain": "audiovisual_production",
+  "objective": "Validate and archive a rendered master.",
+  "state": {
+    "assets": {"manifest_inspected": true, "checksum_verified": true, "license_verified": true, "codec_known": true, "source_deleted": false},
+    "proxy": {"ready": true},
+    "edit": {"locked": true},
+    "audio": {"normalized": true},
+    "color": {"approved": true},
+    "render": {"complete": true},
+    "qc": {"pass": false},
+    "approvals": {"publish": true},
+    "publication": {"complete": false},
+    "archive": {"complete": false}
+  },
+  "granted_permissions": ["read_assets", "write_media", "creative_approval", "publish"],
+  "blocked_tools": ["delete_source_media"],
+  "missing_data": [],
+  "state_provenance": [
+    {"path": "render.complete", "source": "audiovisual_operations.md", "quote": "The master render completed but QC has not run.", "status": "current", "authority": "render_state"}
+  ]
+}

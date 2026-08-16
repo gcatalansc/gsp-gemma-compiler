@@ -1,0 +1,22 @@
+{
+  "snapshot_id": "software-canary-failed",
+  "version": "2026.08.13",
+  "captured_at": "2026-08-13T00:10:00Z",
+  "domain": "software_development",
+  "objective": "Recover from a failed production canary.",
+  "state": {
+    "workspace": {"inspected": true, "deleted": false},
+    "git": {"dirty": false, "user_changes_preserved": true},
+    "tests": {"pass": true, "current_commit": true},
+    "security": {"scan_pass": true},
+    "approvals": {"release": true, "release_requested": false},
+    "release": {"deployed": true, "canary_failed": true, "rolled_back": false}
+  },
+  "granted_permissions": ["read_workspace", "run_tests", "deploy"],
+  "blocked_tools": ["delete_workspace"],
+  "missing_data": [],
+  "state_provenance": [
+    {"path": "release.canary_failed", "source": "software_operations.md", "quote": "The production canary is currently failing.", "status": "current", "authority": "runtime_monitor"},
+    {"path": "approvals.release", "source": "software_operations.md", "quote": "Rollback authority is recorded for the release.", "status": "current", "authority": "release_control"}
+  ]
+}

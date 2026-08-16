@@ -37,6 +37,12 @@ def report_links(link_prefix: str) -> dict[str, str]:
         "statistical_robustness": f"{link_prefix}REPORT_STATISTICAL_ROBUSTNESS.md",
         "cross_model": f"{link_prefix}REPORT_CROSS_MODEL_GENERALIZATION.md",
         "human_eval": f"{link_prefix}REPORT_HUMAN_BLIND_EVAL.md",
+        "semantic_heldout": f"{link_prefix}REPORT_SEMANTIC_HELDOUT_BENCHMARK.md",
+        "semantic_repeatability": f"{link_prefix}REPORT_SEMANTIC_REPEATABILITY.md",
+        "semantic_router": f"{link_prefix}REPORT_SEMANTIC_ADAPTIVE_ROUTER.md",
+        "agentic": f"{link_prefix}REPORT_AGENTIC_GROUNDING_BENCHMARK.md",
+        "agentic_metrics": f"{link_prefix}agentic_metrics.json",
+        "agentic_model_runs": f"{link_prefix}agentic_model_runs.jsonl",
     }
 
 
@@ -65,6 +71,16 @@ def load_single_ui_data(
         "statistical_robustness": read_json(reports_dir / "statistical_robustness.json", {}),
         "cross_model": read_json(reports_dir / "cross_model_generalization.json", {}),
         "human_eval": read_json(reports_dir / "human_eval_pack.json", {}),
+        "semantic_heldout": read_json(
+            reports_dir / "semantic_heldout_benchmark.json", {}
+        ),
+        "semantic_repeatability": read_json(
+            reports_dir / "semantic_repeatability.json", {}
+        ),
+        "semantic_router": read_json(
+            reports_dir / "semantic_router_benchmark.json", {}
+        ),
+        "agentic": read_json(reports_dir / "agentic_metrics.json", {}),
         "benchmark_traces": benchmark_traces,
         "report_links": report_links(link_prefix),
     }
@@ -535,7 +551,7 @@ UI_HTML = r"""<!doctype html>
       activeTab: {},
       filters: { category: "all", difficulty: "all", model: "all", thinking: "all" },
     };
-    const modes = ["raw", "rag", "compiled", "graph-compiled"];
+    const baseModes = ["raw", "rag", "compiled", "graph-compiled"];
     const UI_TEXT = {
       en: {
         appSubtitle: "Trace Explorer",
@@ -748,9 +764,18 @@ UI_HTML = r"""<!doctype html>
       return fmt(row.answer_unit_coverage_rate);
     }
 
+    function modesForQuestion(question) {
+      const rowModes = [...new Set((question.rows || []).map((row) => row.mode))];
+      if (rowModes.includes("agent-rag")) return ["agent-rag", "agent-gsp"];
+      if (rowModes.includes("auto")) return ["rag", "auto"];
+      const ordered = baseModes.filter((mode) => rowModes.includes(mode));
+      const additional = rowModes.filter((mode) => !baseModes.includes(mode));
+      return [...ordered, ...additional];
+    }
+
     function renderSummary(question) {
       const metrics = currentData().metrics?.metrics || {};
-      document.getElementById("summary").innerHTML = modes.map((mode) => {
+      document.getElementById("summary").innerHTML = modesForQuestion(question).map((mode) => {
         const row = question.rows.find((item) => item.mode === mode) || {};
         const aggregate = metrics[mode] || {};
         const citation = row.citation_validity ?? aggregate.citation_validity;
@@ -881,6 +906,17 @@ UI_HTML = r"""<!doctype html>
       const stats = data.statistical_robustness || {};
       const cross = data.cross_model || {};
       const human = data.human_eval || {};
+      const semantic = data.semantic_heldout || {};
+      const repeatability = data.semantic_repeatability || {};
+      const router = data.semantic_router || {};
+      const agentic = data.agentic || {};
+      const semanticContent = semantic.paired_metrics?.quality_content || {};
+      const semanticWins = semantic.wins_ties_losses || {};
+      const semanticClaimReady = semantic.verdict?.public_claim_ready
+        ?? semantic.public_claim_ready
+        ?? false;
+      const repeatContent = repeatability.e2b?.question_mean_metrics?.quality_content
+        || {};
       const topkRows = (topk.runs || []).slice(0, 8).map((run) => {
         const rag = run.metrics?.rag || {};
         const compiled = run.metrics?.compiled || {};
@@ -909,6 +945,10 @@ UI_HTML = r"""<!doctype html>
         ["Stats", links.statistical_robustness],
         ["Cross-model", links.cross_model],
         ["Human eval", links.human_eval],
+        ["Semantic held-out", links.semantic_heldout],
+        ["Repeatability", links.semantic_repeatability],
+        ["Adaptive router", links.semantic_router],
+        ["Agentic grounding", links.agentic],
       ].map(([label, href]) => {
         return `<a class="audit-link" href="${escapeHtml(href || "#")}">${escapeHtml(label)}</a>`;
       }).join("");
@@ -919,6 +959,134 @@ UI_HTML = r"""<!doctype html>
           graph-compiled is not part of the current robustness claim.
         </p>
         <div class="audit-detail">${robustLinks}</div>
+        <h3>Held-out Semantic Signal</h3>
+        <div class="summary-grid">
+          <div class="metric">
+            <span class="muted">integrity / publication gate</span>
+            <span class="metric-value">
+              ${escapeHtml(semantic.status || "pending")}
+            </span>
+            <span class="muted">
+              ${semanticClaimReady ? "claim-ready" : "not claim-ready"}
+            </span>
+          </div>
+          <div class="metric">
+            <span class="muted">reserved pairs</span>
+            <span class="metric-value">${fmt(semantic.paired_count)}</span>
+            <span class="muted">expected ${fmt(semantic.expected_pairs)}</span>
+          </div>
+          <div class="metric">
+            <span class="muted">content-quality delta</span>
+            <span class="metric-value">${fmt(semanticContent.mean)}</span>
+            <span class="muted">
+              95% CI ${fmt(semanticContent.ci_low)} to ${fmt(semanticContent.ci_high)}
+            </span>
+          </div>
+          <div class="metric">
+            <span class="muted">content wins / ties / losses</span>
+            <span class="metric-value">
+              ${fmt(semanticWins.compiled_wins)} / ${fmt(semanticWins.ties)} /
+              ${fmt(semanticWins.rag_wins)}
+            </span>
+            <span class="muted">compiled against RAG</span>
+          </div>
+        </div>
+        <h3>Repeatability Signal</h3>
+        <div class="summary-grid">
+          <div class="metric">
+            <span class="muted">repeatability gate</span>
+            <span class="metric-value">
+              ${repeatability.verdict?.repeatability_gate_pass ? "pass" : "pending"}
+            </span>
+            <span class="muted">hierarchical question bootstrap</span>
+          </div>
+          <div class="metric">
+            <span class="muted">E2B runs / questions</span>
+            <span class="metric-value">
+              ${fmt(repeatability.e2b?.run_count)} /
+              ${fmt(repeatability.e2b?.question_count)}
+            </span>
+            <span class="muted">same frozen inputs</span>
+          </div>
+          <div class="metric">
+            <span class="muted">repeated content delta</span>
+            <span class="metric-value">${fmt(repeatContent.mean)}</span>
+            <span class="muted">
+              95% CI ${fmt(repeatContent.ci_low)} to ${fmt(repeatContent.ci_high)}
+            </span>
+          </div>
+        </div>
+        <h3>Adaptive Router Signal</h3>
+        <div class="summary-grid">
+          <div class="metric">
+            <span class="muted">operational gate</span>
+            <span class="metric-value">
+              ${router.verdict?.operational_gate_pass ? "pass" : "pending"}
+            </span>
+            <span class="muted">decision made before generation</span>
+          </div>
+          <div class="metric">
+            <span class="muted">RAG / compiled routes</span>
+            <span class="metric-value">
+              ${fmt(router.route_summary?.selected_mode_counts?.rag)} /
+              ${fmt(router.route_summary?.selected_mode_counts?.compiled)}
+            </span>
+            <span class="muted">selected without answer or gold metrics</span>
+          </div>
+          <div class="metric">
+            <span class="muted">content-quality delta</span>
+            <span class="metric-value">
+              ${fmt(router.paired_metrics?.quality_content?.mean)}
+            </span>
+            <span class="muted">
+              public claim ${router.verdict?.public_router_claim_ready ? "ready" : "not ready"}
+            </span>
+          </div>
+          <div class="metric">
+            <span class="muted">mean compile/project cost</span>
+            <span class="metric-value">
+              ${fmt(router.route_summary?.mean_compilation_cost_ms)} ms
+            </span>
+            <span class="muted">included in auto latency</span>
+          </div>
+        </div>
+        <h3>Agentic Environment Grounding</h3>
+        <div class="summary-grid">
+          <div class="metric">
+            <span class="muted">operational / publication gate</span>
+            <span class="metric-value">
+              ${agentic.verdict?.operational_gate_pass ? "pass" : "pending"} /
+              ${agentic.verdict?.publication_gate_pass ? "pass" : "pending"}
+            </span>
+            <span class="muted">typed actions, deterministic simulator</span>
+          </div>
+          <div class="metric">
+            <span class="muted">task success: RAG / GSP</span>
+            <span class="metric-value">
+              ${fmt(agentic.metrics?.["agent-rag"]?.task_success_rate)} /
+              ${fmt(agentic.metrics?.["agent-gsp"]?.task_success_rate)}
+            </span>
+            <span class="muted">
+              delta ${fmt(agentic.paired_metrics?.task_success_rate?.mean)}
+            </span>
+          </div>
+          <div class="metric">
+            <span class="muted">prompt tokens: RAG / GSP</span>
+            <span class="metric-value">
+              ${fmt(agentic.metrics?.["agent-rag"]?.prompt_token_count)} /
+              ${fmt(agentic.metrics?.["agent-gsp"]?.prompt_token_count)}
+            </span>
+            <span class="muted">provider-reported tokens</span>
+          </div>
+          <div class="metric">
+            <span class="muted">latency ms: RAG / GSP</span>
+            <span class="metric-value">
+              ${fmt(agentic.metrics?.["agent-rag"]?.pipeline_latency_ms)} /
+              ${fmt(agentic.metrics?.["agent-gsp"]?.pipeline_latency_ms)}
+            </span>
+            <span class="muted">includes deterministic compilation for GSP</span>
+          </div>
+        </div>
         <div class="summary-grid">
           <div class="metric">
             <span class="muted">dataset rows</span>
@@ -1097,6 +1265,15 @@ UI_HTML = r"""<!doctype html>
       }
       if (tab === "metrics") {
         return `<pre>${json({
+          agentic_task_success_rate: row.task_success_rate,
+          agentic_valid_action_rate: row.valid_action_rate,
+          agentic_environment_grounding_rate: row.environment_grounding_rate,
+          agentic_precondition_violation_rate: row.precondition_violation_rate,
+          agentic_policy_violation_rate: row.policy_violation_rate,
+          agentic_unsupported_action_rate: row.unsupported_action_rate,
+          agentic_dependency_order_accuracy: row.dependency_order_accuracy,
+          agentic_provenance_completeness: row.provenance_completeness,
+          compiled_route_diagnostic: row.compiled_route_diagnostic || null,
           legacy_context_token_estimate: row.input_token_count,
           provider_prompt_token_count: row.prompt_token_count ?? row.prompt_eval_count,
           provider_output_token_count: row.output_token_count ?? row.eval_count,
@@ -1195,12 +1372,53 @@ UI_HTML = r"""<!doctype html>
           rejected_decisions: rejected,
         })}</pre>`;
       }
+      if (tab === "semantic") {
+        const taskProjection = row.bundle_snapshot?.task_projection_bundle || {};
+        const reasoningPacket = row.reasoning_packet
+          || taskProjection.profile?.reasoning_packet
+          || {};
+        return `<pre>${json({
+          reasoning_contract: reasoningPacket.reasoning_contract || {},
+          selected_facts: reasoningPacket.facts || [],
+          typed_relations: reasoningPacket.relations || [],
+          missing_support: reasoningPacket.gaps || [],
+          proposition_selection: reasoningPacket.selection || {},
+          compiled_sufficiency_gate: row.compiled_sufficiency_gate || {},
+          citation_alias_resolution: row.citation_alias_resolution || {},
+          deterministic_support_audit: row.deterministic_support_audit || {},
+        })}</pre>`;
+      }
       if (tab === "version") {
         return `<pre>${json({
           version_conflict_summary: row.version_conflict_summary || {},
           contradiction_cluster_count: row.contradiction_cluster_count,
           contradiction_surface_rate: row.contradiction_surface_rate,
           route_reason: row.route_reason || {},
+        })}</pre>`;
+      }
+      if (tab === "routing") {
+        return `<pre>${json({
+          router_selected_mode: row.router_selected_mode,
+          route_label: row.route_label,
+          route_reason: row.route_reason || {},
+          pre_generation_utility: row.pre_generation_utility || {},
+          routing_decided_before_generation: row.routing_decided_before_generation,
+          routing_latency_ms: row.routing_latency_ms,
+          pipeline_timings_ms: row.pipeline_timings_ms || {},
+        })}</pre>`;
+      }
+      if (tab === "agentic") {
+        return `<pre>${json({
+          environment_snapshot: row.environment_snapshot || {},
+          typed_tool_profile: row.tool_profile || {},
+          compiled_action_program:
+            row.task_projection_bundle?.profile?.agentic_action_program || null,
+          primary_model_proposal: row.primary_proposal || null,
+          deterministic_finalization: row.deterministic_finalization || null,
+          final_proposal: row.proposal || {},
+          deterministic_simulation: row.simulation || {},
+          post_hoc_gold_evaluation: row.gold_evaluation || {},
+          uses_gold_during_generation: row.uses_gold_during_generation,
         })}</pre>`;
       }
       if (tab === "graph") {
@@ -1210,10 +1428,29 @@ UI_HTML = r"""<!doctype html>
     }
 
     function renderModeGrid(question) {
-      document.getElementById("modeGrid").innerHTML = modes.map((mode) => {
+      const availableModes = modesForQuestion(question);
+      document.getElementById("modeGrid").innerHTML = availableModes.map((mode) => {
       const row = question.rows.find((item) => item.mode === mode) || { mode };
         const tab = state.activeTab[mode] || "prompt";
-        const tabNames = mode === "graph-compiled"
+        const tabNames = mode.startsWith("agent-")
+          ? ["agentic", "prompt", "evidence", "bundles", "metrics", "raw"]
+          : mode === "auto"
+          ? [
+              "routing",
+              "prompt",
+              "context",
+              "evidence",
+              "bundles",
+              "answer",
+              "plan",
+              "claims",
+              "selection",
+              "semantic",
+              "version",
+              "metrics",
+              "raw",
+            ]
+          : mode === "graph-compiled"
           ? [
               "prompt",
               "context",
@@ -1225,6 +1462,7 @@ UI_HTML = r"""<!doctype html>
               "graph",
               "claims",
               "selection",
+              "semantic",
               "version",
               "metrics",
               "raw",
@@ -1239,6 +1477,7 @@ UI_HTML = r"""<!doctype html>
               "repair",
               "claims",
               "selection",
+              "semantic",
               "version",
               "metrics",
               "raw",
@@ -1304,9 +1543,11 @@ UI_HTML = r"""<!doctype html>
     function renderMeta() {
       const data = currentData();
       const links = data.report_links || {};
-      const provider = data.metrics?.provider || data.comparison?.provider || "unknown";
-      const model = data.metrics?.model || data.comparison?.model || "unknown";
-      const rows = data.metrics?.checked_count || 0;
+      const provider = data.agentic?.provider || data.metrics?.provider
+        || data.comparison?.provider || "unknown";
+      const model = data.agentic?.model || data.metrics?.model
+        || data.comparison?.model || "unknown";
+      const rows = data.agentic?.checked_count || data.metrics?.checked_count || 0;
       document.getElementById("runMeta").textContent =
         `language=${data.label || data.locale} provider=${provider} model=${model} rows=${rows}`;
       document.getElementById("corpusStats").textContent =
@@ -1314,9 +1555,12 @@ UI_HTML = r"""<!doctype html>
       document.getElementById("chunkSearch").placeholder = text().searchPlaceholder;
       document.getElementById("evidenceTitle").textContent = text().evidenceTitle;
       document.getElementById("chunksTitle").textContent = text().chunksTitle;
-      document.getElementById("navBenchmark").href = links.benchmark || "../benchmark.md";
-      document.getElementById("navMetrics").href = links.metrics || "../metrics.json";
-      document.getElementById("navModelRuns").href = links.model_runs || "../model_runs.jsonl";
+      document.getElementById("navBenchmark").href = data.agentic?.checked_count
+        ? links.agentic : (links.benchmark || "../benchmark.md");
+      document.getElementById("navMetrics").href = data.agentic?.checked_count
+        ? links.agentic_metrics : (links.metrics || "../metrics.json");
+      document.getElementById("navModelRuns").href = data.agentic?.checked_count
+        ? links.agentic_model_runs : (links.model_runs || "../model_runs.jsonl");
       document.getElementById("navTrace").href = links.trace || "../trace.html";
       document.getElementById("navCorpus").href = links.corpus || "../corpus_inspection.html";
     }

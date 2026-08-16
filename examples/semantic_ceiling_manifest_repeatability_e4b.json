@@ -1,0 +1,417 @@
+{
+  "schema_version": "semantic_benchmark_freeze.v1",
+  "created_at": "2026-08-13T01:12:43.759604+00:00",
+  "status": "frozen",
+  "inputs": {
+    "dataset": "examples/qa_semantic_ceiling.json",
+    "calibration_dataset": "examples/qa_semantic_ceiling_calibration.json",
+    "heldout_dataset": "examples/qa_semantic_ceiling_heldout.json",
+    "corpus_dir": "examples/semantic_ceiling_corpus"
+  },
+  "artifact_count": 65,
+  "artifacts": [
+    {
+      "role": "combined_dataset",
+      "path": "examples/qa_semantic_ceiling.json",
+      "sha256": "da2e94f2a2b49093bc966e2dde0bc812fa6599fbb61ade2fcfe04d2e55296b25",
+      "bytes": 39910
+    },
+    {
+      "role": "calibration_dataset",
+      "path": "examples/qa_semantic_ceiling_calibration.json",
+      "sha256": "5cf49978c1ae50ff1b365c43598de91df865a6caf646739fc08193dd717edd8c",
+      "bytes": 8717
+    },
+    {
+      "role": "heldout_dataset",
+      "path": "examples/qa_semantic_ceiling_heldout.json",
+      "sha256": "da4e7dd6dc0c1268502408a9620b993123a7bc32a9e8a355442437328a1c0dbc",
+      "bytes": 19515
+    },
+    {
+      "role": "corpus",
+      "path": "examples/semantic_ceiling_corpus/01_current_release_policy.md",
+      "sha256": "62a1ba46297733061b6ee60dd18d52a2a1fa57cdca442e5a2f3d84888c145025",
+      "bytes": 814
+    },
+    {
+      "role": "corpus",
+      "path": "examples/semantic_ceiling_corpus/02_legacy_release_note.md",
+      "sha256": "424b51aadaf572b5ccf58066b88de599c4c431a60b4321f923ef9fc062a0a88c",
+      "bytes": 355
+    },
+    {
+      "role": "corpus",
+      "path": "examples/semantic_ceiling_corpus/03_migration_incident.md",
+      "sha256": "1cc6bb1118851bdbb1ce59c8e13594bd1171ad0bab5e676bca0c3d363d197dff",
+      "bytes": 736
+    },
+    {
+      "role": "corpus",
+      "path": "examples/semantic_ceiling_corpus/04_architecture_decision.md",
+      "sha256": "a5edb347c7a0b11b6756cb99080438bf9b62a61bb5588ee4c99da6fb1d5c318e",
+      "bytes": 701
+    },
+    {
+      "role": "corpus",
+      "path": "examples/semantic_ceiling_corpus/05_rollback_runbook.md",
+      "sha256": "0eb140004a73ff72d65d9bbb1d5782eea714c358a0a2b94f306d0d0b5793539a",
+      "bytes": 750
+    },
+    {
+      "role": "corpus",
+      "path": "examples/semantic_ceiling_corpus/06_audit_requirements.md",
+      "sha256": "9a144a6c16f2a0db739f47ffe0823af7ad74a08ce9a4b6b955ef6aa7af5f6f35",
+      "bytes": 684
+    },
+    {
+      "role": "corpus",
+      "path": "examples/semantic_ceiling_corpus/07_draft_weekend_exception.md",
+      "sha256": "b73e5199b6fe844662df0f5a54a7576876732f23fedc591417d0af049730e217",
+      "bytes": 311
+    },
+    {
+      "role": "corpus",
+      "path": "examples/semantic_ceiling_corpus/08_observability_distractor.md",
+      "sha256": "5d05fe99cc52f3359cafacef40a60196cd5c9d0672befb1aed346da86cf490da",
+      "bytes": 313
+    },
+    {
+      "role": "corpus",
+      "path": "examples/semantic_ceiling_corpus/09_service_ownership.md",
+      "sha256": "e88dc146ef945196536faf5b684aaddf364f50e74fdbcf167c53d4cad069e320",
+      "bytes": 844
+    },
+    {
+      "role": "corpus",
+      "path": "examples/semantic_ceiling_corpus/10_change_control_policy.md",
+      "sha256": "966e66b1e737f80f548ca4179d723995dfc3650941b827a6d9becf97de7b91eb",
+      "bytes": 832
+    },
+    {
+      "role": "corpus",
+      "path": "examples/semantic_ceiling_corpus/11_legacy_emergency_guidance.md",
+      "sha256": "d3ef9fefafe7a8e363d0ebf6f303893e4d8edfe12dca9574b465a8f8efdfdaae",
+      "bytes": 490
+    },
+    {
+      "role": "corpus",
+      "path": "examples/semantic_ceiling_corpus/12_security_exception_process.md",
+      "sha256": "e9b5e8ee8e67088250b7aa71f47a40613f473f4740b974804351f5fddfd4cdce",
+      "bytes": 717
+    },
+    {
+      "role": "corpus",
+      "path": "examples/semantic_ceiling_corpus/13_data_retention_policy.md",
+      "sha256": "f8c952756eae67607128cb4aa483d36e326ae5776c03da76271945204d6a86c8",
+      "bytes": 648
+    },
+    {
+      "role": "corpus",
+      "path": "examples/semantic_ceiling_corpus/14_backup_restore_evidence.md",
+      "sha256": "fa2251a714b4b3e2bfa6cca1e3654bb0f180e95e7fb192131046d1d8e34ed40b",
+      "bytes": 664
+    },
+    {
+      "role": "corpus",
+      "path": "examples/semantic_ceiling_corpus/15_release_dependency_map.md",
+      "sha256": "b002b0d2776af0646e5eb6d9523620db87bcdee7602796452c4e17c610eb0995",
+      "bytes": 667
+    },
+    {
+      "role": "corpus",
+      "path": "examples/semantic_ceiling_corpus/16_vendor_status.md",
+      "sha256": "1013973f5ca179332411cddbc630a93dd9f2d284a2f2874b63e4935b12b8ee67",
+      "bytes": 792
+    },
+    {
+      "role": "corpus",
+      "path": "examples/semantic_ceiling_corpus/17_postmortem_actions.md",
+      "sha256": "e4b200fbe1bd8a08b1f396e68857cc80ca87c11cdd2105ebe15c53be08d9b69a",
+      "bytes": 774
+    },
+    {
+      "role": "corpus",
+      "path": "examples/semantic_ceiling_corpus/18_test_environment_limits.md",
+      "sha256": "bc8d27e73049d316408a2240de5b43b342afada18662a81662c6764eee27a000",
+      "bytes": 744
+    },
+    {
+      "role": "corpus",
+      "path": "examples/semantic_ceiling_corpus/19_incident_communications.md",
+      "sha256": "fbe7cc5aada04d9c0dbe15cbca5055f67712c5f1bb683cc4a2e2c332c2c30746",
+      "bytes": 739
+    },
+    {
+      "role": "corpus",
+      "path": "examples/semantic_ceiling_corpus/20_api_deprecation_policy.md",
+      "sha256": "e22366b7869003c897e7f0077e7a6bcff6214f2468e3d951a619778fc8c80e0a",
+      "bytes": 743
+    },
+    {
+      "role": "corpus",
+      "path": "examples/semantic_ceiling_corpus/21_evidence_authority.md",
+      "sha256": "278c3ba35d1fc6850ea00af49cb17be701e9f586f0227fa0cdf7d77e532bfd41",
+      "bytes": 733
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/__init__.py",
+      "sha256": "f9b7b068e9dd7dec9199b5e4d4e2a88fde6b7cf85c3245c8fffbddae9efa84bd",
+      "bytes": 82
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/__main__.py",
+      "sha256": "5a389bce333cf15b6f74eeac6272fd562c3646cdbcd28c45596ecdf385a817e0",
+      "bytes": 67
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/cli.py",
+      "sha256": "73db5ab8d1466f7433ff5fa5ade6aa1659bf0bc6e61dabd403b1ffac31c5022e",
+      "bytes": 44042
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/compiled_query.py",
+      "sha256": "80e3b1b9c1af89832a26710b0ba195f225d721d297ce786baf9d2a87b186be2f",
+      "bytes": 18640
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/compiler/__init__.py",
+      "sha256": "e4d06ca1f585cf80d2cad596097a1f71241166499e32f1873e027124e615cfe0",
+      "bytes": 66
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/compiler/pipeline.py",
+      "sha256": "ce21789bd1b48d5b8407b6a32ba96f82e23254ff4c6ae9931e2f46af06806c70",
+      "bytes": 27939
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/contracts/__init__.py",
+      "sha256": "df9d9cdd18b220343127bcde13cb4208c5b9d9889b0ea6ff0454e64f6504d03c",
+      "bytes": 56
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/contracts/fixture_replay.py",
+      "sha256": "1cd079263a3d7fb6e57e95fa845b8ab9f80d5e24d3b714020474fbd3c9f7f053",
+      "bytes": 3381
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/contracts/guards.py",
+      "sha256": "0ed36ad3d0668ea66bb01057cd300f437c91f5181a3e74020147e7ac23ebdc2f",
+      "bytes": 2198
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/contracts/hashes.py",
+      "sha256": "f391b06361a72fa56ea5dd00223f575954d2e91c2a9a01264b56b4a58ae5350d",
+      "bytes": 2477
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/contracts/loader.py",
+      "sha256": "178a78df858bbee1b172f7adfaca55f30adbfafc3df6c74d2bd009ec8926ad83",
+      "bytes": 1663
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/contracts/validator.py",
+      "sha256": "8d03ee152f2f5506e455c9c9438cbdf43f893eca6bf3dbdb81583a126ce22860",
+      "bytes": 3787
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/evaluation/__init__.py",
+      "sha256": "d6fbb7366626b1bbfba337f3fa748bd68c0454aa7611008ad749b0c7ed624dd4",
+      "bytes": 50
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/evaluation/benchmark.py",
+      "sha256": "74bb5f080705c845fc3f95e1b7447716c248b135e1457d120e6d03d96bf32ca2",
+      "bytes": 232478
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/evaluation/robustness.py",
+      "sha256": "be60fbdcfe8fc99d23cd9d82e3d74be3a4d551f16915c654d77072ec1e70c58a",
+      "bytes": 117800
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/evaluation/semantic_dataset.py",
+      "sha256": "15670c9d4d166d72c9fa5d50d8674c2eb389952052e56e66e832eb449c64b772",
+      "bytes": 14680
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/evaluation/semantic_heldout.py",
+      "sha256": "95d28c8e0e1f9f44a07db17b1fbe641ccfa2e86a0209246bd5ce91eeec804746",
+      "bytes": 11492
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/evaluation/semantic_repeatability.py",
+      "sha256": "0eaed752e32879faca6c050f7446844bdb0fa1d3e620ff4f0b73a0fd6deb47aa",
+      "bytes": 12823
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/graph/__init__.py",
+      "sha256": "44d832c13b73362799f193b6ee7e615bfcfb5643dec0c2394b2e114fb24ffcc7",
+      "bytes": 66
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/graph/pipeline.py",
+      "sha256": "3561f5b49bb640aaa6a88adde3ed2ccf9530e407ffe5373a6c97d4edc6a8113d",
+      "bytes": 44357
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/ingest/__init__.py",
+      "sha256": "653ed00773558808c527e98ffc9b3385991b75888c7eeed7631248b1fb4f4e1b",
+      "bytes": 54
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/ingest/pipeline.py",
+      "sha256": "b9adc97c2c0af533471fee2dbdd7bd47a8fa7c2c9f303e258e81489ac5da129c",
+      "bytes": 5046
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/models/__init__.py",
+      "sha256": "fe0a1917d65a44ecf6853d1c4050c1a73f2a39976ec863a6fdef61f8888e1fde",
+      "bytes": 47
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/models/mock.py",
+      "sha256": "c52e6d6631d66a143183ee9f51dcd81844ec35301cfd1a0bc46f1245eda68f1b",
+      "bytes": 2907
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/models/ollama.py",
+      "sha256": "0006a104c455ce6add0bb4c543a9faf6e88cd76dbfa1643b2916a0e7a2eb5220",
+      "bytes": 7284
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/observability.py",
+      "sha256": "4540f7c99c9d53e9e19293c33d56f0b7a5df020b74398832290852cf6233b36e",
+      "bytes": 20800
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/paths.py",
+      "sha256": "a6f02a3c2a86b2a47c31408c2ddd8307835c9be1e24419519a1fb3b255347085",
+      "bytes": 2311
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/projection/__init__.py",
+      "sha256": "ff7dd8d5203b217aa80a8662b1ca53895640ad90391298a48580f6a5d712814c",
+      "bytes": 47
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/projection/obligations.py",
+      "sha256": "315a8524b1a8edcf15eb2c0157f16b17cea559304c0bf6df3bb7374fb2c7dfbe",
+      "bytes": 2615
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/projection/pipeline.py",
+      "sha256": "f0bef420fc5fe7d57fcaa81c2fd295f22eeb96836215c415fbccfe61e7b123fa",
+      "bytes": 140118
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/reports.py",
+      "sha256": "4b84cd6f53460be88a43da3becfc07d12519ede944cd0dac2358d9c67714d17c",
+      "bytes": 609
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/retrieval/__init__.py",
+      "sha256": "aac91514acf8144619c9f80d09e4c047fd008fea707488fe48444ca31ac35be4",
+      "bytes": 63
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/retrieval/pipeline.py",
+      "sha256": "ed3e29ffb5fb16e3b56802f7c74584979c59bad838f710fec1ada8530ce65f7d",
+      "bytes": 11961
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/retrieval/sqlite_store.py",
+      "sha256": "59a879a5281ac8200af05d35a35fb344104575ee5b6c6b4746babdba804719ee",
+      "bytes": 35659
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/semantic/__init__.py",
+      "sha256": "42048e66aaa3f681b909116c8613d61195b754a93ee5e7fc83d7c512a695fcc6",
+      "bytes": 70
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/semantic/pipeline.py",
+      "sha256": "4afc44911350b06698c4d3a59b56d457bcdf3ffa40a4415c5625a2280e29aa60",
+      "bytes": 23982
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/ui.py",
+      "sha256": "99142d04c248c21d64f75bdf4c29992b05f636dacddbd75091059bfd1b779409",
+      "bytes": 53102
+    },
+    {
+      "role": "runtime",
+      "path": "config/obligations/default.yaml",
+      "sha256": "debed2902d645e87acbd456948378c07457ec89d2a40770d0f7a3d1c3aa1e94f",
+      "bytes": 3262
+    },
+    {
+      "role": "runtime",
+      "path": "config/obligations/gsp.yaml",
+      "sha256": "865b782d8e99c11e5bdb7d0bfb000dc8bfa453e2b3268047bca012470ebb539d",
+      "bytes": 1958
+    },
+    {
+      "role": "runtime",
+      "path": "pyproject.toml",
+      "sha256": "42bb9198a0496b29ffe79332f3c30377e914c8cb9c15e9f5976e286d762d7db9",
+      "bytes": 726
+    },
+    {
+      "role": "runtime",
+      "path": "uv.lock",
+      "sha256": "ad4aa3b278113c65c393ec1d51361472b8813f2edf024ee56aaf9a189d5e73e2",
+      "bytes": 69822
+    }
+  ],
+  "benchmark_config": {
+    "provider": "ollama",
+    "model": "gemma4:e4b",
+    "think": "off",
+    "top_k": 8,
+    "modes": [
+      "rag",
+      "compiled"
+    ],
+    "compiled_prompt_style": "reasoning",
+    "evaluation_split": "heldout",
+    "protocol": "all_modes_primary_no_repair"
+  }
+}

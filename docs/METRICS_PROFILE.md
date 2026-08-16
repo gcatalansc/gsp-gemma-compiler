@@ -99,6 +99,18 @@ Deterministic proxy for unsupported answer surface.
 
 This is intentionally local and conservative. It is not an LLM judge.
 
+### deterministic_support_audit
+
+Row-level explanation of the lexical support calculation. It persists every
+answer claim, the deterministic supported/unsupported decision, the detected
+unsupported claim list, and the separate list reported by the model. These two
+lists must not be conflated: `unsupported_claims` is provider output, while
+`unsupported_claim_rate` is an evaluator diagnostic.
+
+This audit is not semantic entailment. Human-facing reports must preserve its
+limitation notice and use cited-text inspection or blind human review for claims
+that are valid paraphrases but fail lexical overlap.
+
 ### answer_relevance
 
 Lexical overlap between query tokens and answer tokens.
@@ -306,7 +318,17 @@ Fraction of dataset `expected_claims` that appear in the answer by deterministic
 
 ### expected_claim_support_rate
 
-Fraction of dataset `expected_claims` supported by the citations emitted by the model.
+Fraction of post-hoc dataset `expected_claims` that are both expressed in the
+answer and supported by the citations emitted by the model. It is an evaluator
+metric only and never enters retrieval, compilation, projection, prompts, or
+runtime routing.
+
+### expected_claim_evidence_availability_rate
+
+Fraction of post-hoc `expected_claims` available in the evidence cited by the
+answer, regardless of whether the answer actually expressed them. The gap
+between evidence availability and expected support distinguishes evidence that
+was present from evidence the model failed to use.
 
 ### extra_claim_rate
 
@@ -357,8 +379,9 @@ selected path card.
 
 ### quality_per_1k_input_tokens
 
-`quality_score` normalized by prompt size and scaled to 1,000 input tokens. This is the main
-efficiency-facing quality metric for small local models.
+Legacy projected-context efficiency metric. Release efficiency claims use
+`quality_per_1k_total_model_tokens`, because provider prompt and output tokens
+capture instructions, reasoning output, and serialization overhead.
 
 ### hard_question_retention
 
@@ -399,6 +422,14 @@ For multi-hop, contradiction, and version-conflict questions, compiled rows may 
 The v3 compiled prompt sends `ANSWER_PLAN`, `QUESTION_SLOTS`, `REQUIRED_UNITS`,
 `ANSWER_BLUEPRINT`, `CLAIM_CARDS`, `CITATION_BINDINGS`, and `FORBIDDEN_OUTPUTS` instead of a
 plain claim dump.
+
+Rows rendered with `compiled_prompt_style=reasoning` additionally persist a
+`reasoning_packet`: proposition facts constrained to the chunks already
+retrieved by RAG, generic reasoning roles and cardinalities, typed relations,
+missing-support gaps, a per-candidate selection log, and short citation aliases.
+Navigation-only relations can be used by the offline selector but are not
+presented to the model as reasoning edges. The packet is embedded into an exact
+upstream-valid `TaskProjectionBundle`; it is not a reduced public contract.
 
 Graph-compiled rows also include `graph_task_packet`: selected claim cards, path cards,
 conflict cards, mandatory citations, selected node/edge counts, and the explicit instruction

@@ -4,7 +4,12 @@ import os
 from pathlib import Path
 
 PACKAGE_ROOT = Path(__file__).resolve().parent
-PROJECT_ROOT = PACKAGE_ROOT.parents[1]
+SOURCE_PROJECT_ROOT = PACKAGE_ROOT.parents[1]
+PROJECT_ROOT = (
+    SOURCE_PROJECT_ROOT
+    if (SOURCE_PROJECT_ROOT / "pyproject.toml").is_file()
+    else Path.cwd().resolve()
+)
 UPSTREAM_ENV_VAR = "GSPGEMMA_UPSTREAM_ROOT"
 LEGACY_SPEC_ROOT = (
     PROJECT_ROOT.parent

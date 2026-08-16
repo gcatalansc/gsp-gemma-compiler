@@ -117,7 +117,7 @@ def test_task_projection_selects_claim_cards_by_query_coverage() -> None:
     )
 
     profile = projection["profile"]
-    assert profile["selection_strategy"] == "marginal_packer_v1"
+    assert profile["selection_strategy"] == "old_slot_selector_v3"
     assert profile["coverage_summary"]["covered_terms"]
     assert "database" in profile["coverage_summary"]["covered_terms"]
     assert "prompt" in profile["coverage_summary"]["covered_terms"]
@@ -145,7 +145,7 @@ def test_task_projection_exposes_stage12_selector_decision_log() -> None:
 
     profile = projection["profile"]
     log = profile["selection_decision_log"]
-    assert profile["selection_strategy"] == "marginal_packer_v1"
+    assert profile["selection_strategy"] == "old_slot_selector_v3"
     assert log["version"] == "selection-decision-log-v4"
     assert log["selection_steps"]
     assert any(item.get("event") == "candidate_selected" for item in log["selection_steps"])
@@ -179,6 +179,51 @@ def test_task_projection_can_use_old_selector_for_ablation() -> None:
     assert projection["profile"]["selection_strategy"] == "old_slot_selector_v3"
     assert projection["profile"]["answer_plan"]["selection_algorithm"] == "old_slot_selector_v3"
     assert_task_projection_valid(projection)
+
+
+def test_explicit_projection_executes_marginal_selector_without_env(monkeypatch) -> None:
+    monkeypatch.delenv("GSPGEMMA_OBLIGATION_PROFILE", raising=False)
+    projection = build_task_projection(
+        projection_compilation_bundle(
+            [
+                "The rollout plan deploys the service in three ordered stages.",
+                "The principal risk is a failed database migration with rollback required.",
+                "Acceptance requires integration tests and a verified rollback drill.",
+            ]
+        ),
+        query="Create a rollout plan, identify risks, and define acceptance checks.",
+        category="development",
+        selector_strategy="marginal_packer_v1",
+    )
+
+    profile = projection["profile"]
+    plan = profile["answer_plan"]
+    assert profile["requested_selector_strategy"] == "marginal_packer_v1"
+    assert profile["executed_selector_strategy"] == "marginal_packer_v1"
+    assert plan["selection_algorithm"] == "marginal_packer_v1"
+    assert plan["selection_runtime_events"]
+    assert all(
+        row["coverage_source"] in {
+            "marginal_packer_runtime",
+            "generic_obligation_runtime",
+        }
+        for row in plan["coverage_matrix"]
+    )
+    assert_task_projection_valid(projection)
+
+
+def test_development_projection_uses_explicit_generic_obligation_profile(monkeypatch) -> None:
+    monkeypatch.setenv("GSPGEMMA_OBLIGATION_PROFILE", "default")
+
+    slots = extract_question_slots(
+        "Compare two deployment options, state risks, and define acceptance checks.",
+        category="development",
+    )
+
+    obligation_keys = {str(slot.get("obligation_key")) for slot in slots}
+    assert {"deliverable", "decision_criteria", "risks", "verification"} <= obligation_keys
+    assert all(slot.get("inference_source") == "generic_obligation_profile" for slot in slots)
+    assert all("gsp" not in str(slot.get("label", "")).casefold() for slot in slots)
 
 
 def test_route_auto_prefers_rag_for_lookup_and_compiled_for_planning() -> None:
@@ -236,6 +281,49 @@ def test_route_auto_falls_back_to_rag_when_compiled_packet_is_insufficient() -> 
     assert route["selected_mode"] == "rag"
     assert route["route_reason"]["pre_sufficiency_route"] == "compiled"
     assert route["route_reason"]["compiled_sufficiency_gate"]["status"] == "fail"
+
+
+def test_route_auto_never_overrides_failed_sufficiency_for_conflicts() -> None:
+    projection_bundle = {
+        "profile": {
+            "answer_plan": {
+                "question_slots": [
+                    {"slot_id": f"slot-{index}", "label": f"requirement {index}", "required": True}
+                    for index in range(1, 5)
+                ],
+                "coverage_matrix": [
+                    {"slot_id": "slot-1", "label": "requirement 1", "status": "covered"},
+                    {"slot_id": "slot-2", "label": "requirement 2", "status": "covered"},
+                    {
+                        "slot_id": "slot-3",
+                        "label": "requirement 3",
+                        "status": "missing_evidence",
+                    },
+                    {
+                        "slot_id": "slot-4",
+                        "label": "requirement 4",
+                        "status": "missing_evidence",
+                    },
+                ],
+            },
+            "answer_units": [
+                {"unit_id": f"unit-{index}", "citation_ids": [f"evidence-{index}"]}
+                for index in range(1, 4)
+            ],
+        }
+    }
+
+    route = route_auto_decision(
+        query="Resolve the current versus legacy policy conflict with citations.",
+        category="version_conflict",
+        evidence_bundle={"evidence_items": [{"text": "Current and legacy policy conflict."}]},
+        projection_bundle=projection_bundle,
+    )
+
+    assert route["selected_mode"] == "rag"
+    assert route["route_reason"]["pre_sufficiency_route"] == "compiled"
+    assert route["route_reason"]["sufficiency_override_applied"] is True
+    assert route["route_reason"]["reason"] == "compiled_evidence_insufficient_fallback_to_rag"
 
 
 def test_route_auto_uses_policy_and_noise_readiness_signals() -> None:

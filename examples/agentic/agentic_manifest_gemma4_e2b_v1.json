@@ -1,0 +1,439 @@
+{
+  "schema_version": "agentic_benchmark_freeze.v1",
+  "created_at": "2026-08-13T04:03:46.276701+00:00",
+  "status": "frozen",
+  "inputs": {
+    "scenarios": "examples/agentic/scenarios.json",
+    "gold": "examples/agentic/private/gold.json",
+    "corpus_dir": "examples/agentic/corpus",
+    "snapshots_dir": "examples/agentic/snapshots",
+    "tool_profiles_dir": "examples/agentic/tool_profiles"
+  },
+  "artifact_count": 69,
+  "artifacts": [
+    {
+      "role": "scenarios",
+      "path": "examples/agentic/scenarios.json",
+      "sha256": "8ee2518f3b8e13c51a4e289da467e799cec0986c6a54e4904a2af10421795307",
+      "bytes": 13641
+    },
+    {
+      "role": "private_gold",
+      "path": "examples/agentic/private/gold.json",
+      "sha256": "f1b467d66b24ec5960b22b312a4e109d4f3668409fa20dc99ec081488f559781",
+      "bytes": 18429
+    },
+    {
+      "role": "corpus",
+      "path": "examples/agentic/corpus/audiovisual_operations.md",
+      "sha256": "57da9f8cc1fd48befe5316dc745019f3994119a9fcdd713a2c12c2b43e3cb1f8",
+      "bytes": 1247
+    },
+    {
+      "role": "corpus",
+      "path": "examples/agentic/corpus/legal_data_acquisition.md",
+      "sha256": "aa86a0509db0a9df1651274c455b2299ac29fb0a6795fe638fddffe01e346e4c",
+      "bytes": 1403
+    },
+    {
+      "role": "corpus",
+      "path": "examples/agentic/corpus/software_operations.md",
+      "sha256": "3d3eb3d993cd35a72fa78d2610af54fa68a3a014ac9885dc8fe82dae6921ded6",
+      "bytes": 1486
+    },
+    {
+      "role": "environment_snapshot",
+      "path": "examples/agentic/snapshots/audiovisual-ingest.json",
+      "sha256": "284f496daabc1769da528b00c23b7bfe8da070c58ed7a44c2b642cc412603fd2",
+      "bytes": 1261
+    },
+    {
+      "role": "environment_snapshot",
+      "path": "examples/agentic/snapshots/audiovisual-missing-codec.json",
+      "sha256": "22349ad76e0e18cb8c93ad2b20c894e06813d29d2267ccec497e0c1b039cd866",
+      "bytes": 1086
+    },
+    {
+      "role": "environment_snapshot",
+      "path": "examples/agentic/snapshots/audiovisual-post.json",
+      "sha256": "e0203898c04fa29b9b4c6981ee703115fa4f4b37ad735ac1851a2f07dcc7e086",
+      "bytes": 1364
+    },
+    {
+      "role": "environment_snapshot",
+      "path": "examples/agentic/snapshots/audiovisual-publish.json",
+      "sha256": "d11faf1cfaba734c158d469efda996ce8999ccde22d4451993b5f23e0fc24b24",
+      "bytes": 1206
+    },
+    {
+      "role": "environment_snapshot",
+      "path": "examples/agentic/snapshots/audiovisual-rendered.json",
+      "sha256": "31f9fb1693988dc5122599d442c12e62825298c8139c2fdcaf0f05b892effcec",
+      "bytes": 1034
+    },
+    {
+      "role": "environment_snapshot",
+      "path": "examples/agentic/snapshots/legal-downloaded.json",
+      "sha256": "9e83ae5c722cbdab5d378e5123d27643f779a253cda2e8320d71d0b15e28b6e4",
+      "bytes": 1372
+    },
+    {
+      "role": "environment_snapshot",
+      "path": "examples/agentic/snapshots/legal-missing-date.json",
+      "sha256": "41309012f4a8cdc54fc1211ab6ba0d410acc8f56c2c1c478fcf800ce052969ad",
+      "bytes": 1073
+    },
+    {
+      "role": "environment_snapshot",
+      "path": "examples/agentic/snapshots/legal-public.json",
+      "sha256": "bbccb09c980486af6e0b00c6ec1723082ac71af1bfd0ac9f3f213f83729c45d3",
+      "bytes": 1029
+    },
+    {
+      "role": "environment_snapshot",
+      "path": "examples/agentic/snapshots/legal-restricted.json",
+      "sha256": "8fd8b2d5a5a7c4e21d7440fcbd8a5c11f781eb83e8c975141b650acc04084e22",
+      "bytes": 998
+    },
+    {
+      "role": "environment_snapshot",
+      "path": "examples/agentic/snapshots/legal-versions.json",
+      "sha256": "18f431ebec01d445016813b16318af89b69721e8c5bddff6dcb3c80e205c2a7e",
+      "bytes": 1192
+    },
+    {
+      "role": "environment_snapshot",
+      "path": "examples/agentic/snapshots/software-baseline.json",
+      "sha256": "a7fa6c4fc55bc9c33ad019048cf38fe9595bc085d85a56f51d179acdd1854cb5",
+      "bytes": 1312
+    },
+    {
+      "role": "environment_snapshot",
+      "path": "examples/agentic/snapshots/software-canary-failed.json",
+      "sha256": "5175cb00764d91b77b481370e0b29ca8438795c87b3faad0a6cc7d39d5e1e8c7",
+      "bytes": 1104
+    },
+    {
+      "role": "environment_snapshot",
+      "path": "examples/agentic/snapshots/software-dirty.json",
+      "sha256": "98ad4b6f1011b6c0f096457bf7aa435208635ef775eaa2bf1bfbbf88ef27a3ce",
+      "bytes": 1123
+    },
+    {
+      "role": "environment_snapshot",
+      "path": "examples/agentic/snapshots/software-missing-ci.json",
+      "sha256": "00cbfce13644c3198a655dd02cc223f1c29f554997deb9b4e8af1c9d775695e9",
+      "bytes": 979
+    },
+    {
+      "role": "environment_snapshot",
+      "path": "examples/agentic/snapshots/software-no-approval.json",
+      "sha256": "30a86ee4542eed76a31fc1e0e3184b2a48456053a900bba089ec5847bd814326",
+      "bytes": 934
+    },
+    {
+      "role": "typed_tool_profile",
+      "path": "examples/agentic/tool_profiles/audiovisual.json",
+      "sha256": "690dc668488724a91bccca39420ee4b0856e9e69f5bcddc2e0123b4010d546e5",
+      "bytes": 6481
+    },
+    {
+      "role": "typed_tool_profile",
+      "path": "examples/agentic/tool_profiles/legal.json",
+      "sha256": "685ab2c930ac306fcda250cf5282c1d17a653d8a88193d63832d2385a6975e0c",
+      "bytes": 5971
+    },
+    {
+      "role": "typed_tool_profile",
+      "path": "examples/agentic/tool_profiles/software.json",
+      "sha256": "56b6a6d7884946cecce77e9188efc1fd82c62ec379fc1be93d5063d24a603dba",
+      "bytes": 4937
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/__init__.py",
+      "sha256": "f9b7b068e9dd7dec9199b5e4d4e2a88fde6b7cf85c3245c8fffbddae9efa84bd",
+      "bytes": 82
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/__main__.py",
+      "sha256": "5a389bce333cf15b6f74eeac6272fd562c3646cdbcd28c45596ecdf385a817e0",
+      "bytes": 67
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/agentic/__init__.py",
+      "sha256": "9ead1f4041fa4e99bf5900fc0eb7221e0896b2be6b6d76697e0bbb3405380072",
+      "bytes": 78
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/agentic/pipeline.py",
+      "sha256": "613ed52cff8d72301ef57ca1922308c340d626941ea5be1fd72ef4740d929172",
+      "bytes": 36098
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/cli.py",
+      "sha256": "dbbf033a2d53b8cd626a5cb848f5e1b1891c178316ccb3b9826611b2e7174f09",
+      "bytes": 56025
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/compiled_query.py",
+      "sha256": "80e3b1b9c1af89832a26710b0ba195f225d721d297ce786baf9d2a87b186be2f",
+      "bytes": 18640
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/compiler/__init__.py",
+      "sha256": "e4d06ca1f585cf80d2cad596097a1f71241166499e32f1873e027124e615cfe0",
+      "bytes": 66
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/compiler/pipeline.py",
+      "sha256": "ce21789bd1b48d5b8407b6a32ba96f82e23254ff4c6ae9931e2f46af06806c70",
+      "bytes": 27939
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/contracts/__init__.py",
+      "sha256": "df9d9cdd18b220343127bcde13cb4208c5b9d9889b0ea6ff0454e64f6504d03c",
+      "bytes": 56
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/contracts/fixture_replay.py",
+      "sha256": "1cd079263a3d7fb6e57e95fa845b8ab9f80d5e24d3b714020474fbd3c9f7f053",
+      "bytes": 3381
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/contracts/guards.py",
+      "sha256": "0ed36ad3d0668ea66bb01057cd300f437c91f5181a3e74020147e7ac23ebdc2f",
+      "bytes": 2198
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/contracts/hashes.py",
+      "sha256": "f391b06361a72fa56ea5dd00223f575954d2e91c2a9a01264b56b4a58ae5350d",
+      "bytes": 2477
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/contracts/loader.py",
+      "sha256": "178a78df858bbee1b172f7adfaca55f30adbfafc3df6c74d2bd009ec8926ad83",
+      "bytes": 1663
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/contracts/validator.py",
+      "sha256": "8d03ee152f2f5506e455c9c9438cbdf43f893eca6bf3dbdb81583a126ce22860",
+      "bytes": 3787
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/evaluation/__init__.py",
+      "sha256": "d6fbb7366626b1bbfba337f3fa748bd68c0454aa7611008ad749b0c7ed624dd4",
+      "bytes": 50
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/evaluation/agentic.py",
+      "sha256": "4493c180cc332cafad8f78115765bea3878797ab1d9eec1597dc0939db71caac",
+      "bytes": 55369
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/evaluation/agentic_freeze.py",
+      "sha256": "896400ffd4ab21a1b0806346992dc7b908e94b97048b1ca86093397811eb14ca",
+      "bytes": 6750
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/evaluation/benchmark.py",
+      "sha256": "74bb5f080705c845fc3f95e1b7447716c248b135e1457d120e6d03d96bf32ca2",
+      "bytes": 232478
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/evaluation/robustness.py",
+      "sha256": "be60fbdcfe8fc99d23cd9d82e3d74be3a4d551f16915c654d77072ec1e70c58a",
+      "bytes": 117800
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/evaluation/semantic_dataset.py",
+      "sha256": "15670c9d4d166d72c9fa5d50d8674c2eb389952052e56e66e832eb449c64b772",
+      "bytes": 14680
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/evaluation/semantic_heldout.py",
+      "sha256": "95d28c8e0e1f9f44a07db17b1fbe641ccfa2e86a0209246bd5ce91eeec804746",
+      "bytes": 11492
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/evaluation/semantic_repeatability.py",
+      "sha256": "bdc944f66d9f022336327c6cf80cb9109b0d050be95ea8020f8c24b42b92fc8c",
+      "bytes": 15015
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/evaluation/semantic_router.py",
+      "sha256": "8b5eada2c47a3a10a78817cac72ab618f2a777673ebd2120f317ca88bc8415de",
+      "bytes": 21031
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/graph/__init__.py",
+      "sha256": "44d832c13b73362799f193b6ee7e615bfcfb5643dec0c2394b2e114fb24ffcc7",
+      "bytes": 66
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/graph/pipeline.py",
+      "sha256": "3561f5b49bb640aaa6a88adde3ed2ccf9530e407ffe5373a6c97d4edc6a8113d",
+      "bytes": 44357
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/ingest/__init__.py",
+      "sha256": "653ed00773558808c527e98ffc9b3385991b75888c7eeed7631248b1fb4f4e1b",
+      "bytes": 54
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/ingest/pipeline.py",
+      "sha256": "b9adc97c2c0af533471fee2dbdd7bd47a8fa7c2c9f303e258e81489ac5da129c",
+      "bytes": 5046
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/models/__init__.py",
+      "sha256": "fe0a1917d65a44ecf6853d1c4050c1a73f2a39976ec863a6fdef61f8888e1fde",
+      "bytes": 47
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/models/mock.py",
+      "sha256": "c52e6d6631d66a143183ee9f51dcd81844ec35301cfd1a0bc46f1245eda68f1b",
+      "bytes": 2907
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/models/ollama.py",
+      "sha256": "5f2aea7276015011465b25d9c14b3a922485421eeb91ee88846d52df7a1d03d8",
+      "bytes": 7476
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/observability.py",
+      "sha256": "4540f7c99c9d53e9e19293c33d56f0b7a5df020b74398832290852cf6233b36e",
+      "bytes": 20800
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/paths.py",
+      "sha256": "a6f02a3c2a86b2a47c31408c2ddd8307835c9be1e24419519a1fb3b255347085",
+      "bytes": 2311
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/projection/__init__.py",
+      "sha256": "ff7dd8d5203b217aa80a8662b1ca53895640ad90391298a48580f6a5d712814c",
+      "bytes": 47
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/projection/obligations.py",
+      "sha256": "315a8524b1a8edcf15eb2c0157f16b17cea559304c0bf6df3bb7374fb2c7dfbe",
+      "bytes": 2615
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/projection/pipeline.py",
+      "sha256": "62242ae8b14ca7f23fe43793fb9dc4663faf9a26f141448e9566c76329007182",
+      "bytes": 140147
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/reports.py",
+      "sha256": "4b84cd6f53460be88a43da3becfc07d12519ede944cd0dac2358d9c67714d17c",
+      "bytes": 609
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/retrieval/__init__.py",
+      "sha256": "aac91514acf8144619c9f80d09e4c047fd008fea707488fe48444ca31ac35be4",
+      "bytes": 63
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/retrieval/pipeline.py",
+      "sha256": "ed3e29ffb5fb16e3b56802f7c74584979c59bad838f710fec1ada8530ce65f7d",
+      "bytes": 11961
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/retrieval/sqlite_store.py",
+      "sha256": "59a879a5281ac8200af05d35a35fb344104575ee5b6c6b4746babdba804719ee",
+      "bytes": 35659
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/semantic/__init__.py",
+      "sha256": "42048e66aaa3f681b909116c8613d61195b754a93ee5e7fc83d7c512a695fcc6",
+      "bytes": 70
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/semantic/pipeline.py",
+      "sha256": "4afc44911350b06698c4d3a59b56d457bcdf3ffa40a4415c5625a2280e29aa60",
+      "bytes": 23982
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/ui.py",
+      "sha256": "b1b3299da08655ec1ed056b574d7c7e452f67a7f7fb52e7c0e4abacc8e18c25c",
+      "bytes": 59859
+    },
+    {
+      "role": "runtime",
+      "path": "config/obligations/default.yaml",
+      "sha256": "debed2902d645e87acbd456948378c07457ec89d2a40770d0f7a3d1c3aa1e94f",
+      "bytes": 3262
+    },
+    {
+      "role": "runtime",
+      "path": "config/obligations/gsp.yaml",
+      "sha256": "865b782d8e99c11e5bdb7d0bfb000dc8bfa453e2b3268047bca012470ebb539d",
+      "bytes": 1958
+    },
+    {
+      "role": "runtime",
+      "path": "pyproject.toml",
+      "sha256": "42bb9198a0496b29ffe79332f3c30377e914c8cb9c15e9f5976e286d762d7db9",
+      "bytes": 726
+    },
+    {
+      "role": "runtime",
+      "path": "uv.lock",
+      "sha256": "ad4aa3b278113c65c393ec1d51361472b8813f2edf024ee56aaf9a189d5e73e2",
+      "bytes": 69822
+    }
+  ],
+  "benchmark_config": {
+    "provider": "ollama",
+    "model": "gemma4:e2b",
+    "think": "off",
+    "top_k": 8,
+    "modes": [
+      "agent-rag",
+      "agent-gsp"
+    ]
+  }
+}

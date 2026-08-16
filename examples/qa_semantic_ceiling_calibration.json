@@ -1,0 +1,169 @@
+[
+  {
+    "id": "sem-cal-01",
+    "query": "A migration stalls during canary and an operator wants to retry immediately. Give the safe sequence from halt through a permitted retry, including who must review it and what evidence cannot be lost.",
+    "category": "development",
+    "development_type": "multi_stage_plan",
+    "difficulty": "hard",
+    "evaluation_split": "calibration",
+    "relevant_sources": ["01_current_release_policy.md", "03_migration_incident.md", "05_rollback_runbook.md", "09_service_ownership.md"],
+    "expected_claims": [
+      "halt when migration lag exceeds ninety seconds",
+      "preserve controller logs migration state and artifact digest",
+      "open or link an incident record",
+      "restore the previous image and run forward-compatible repair",
+      "verify read and write checks",
+      "reviewer confirms corrective checks before retry"
+    ]
+  },
+  {
+    "id": "sem-cal-02",
+    "query": "Fixture replay failed, but the canary looks healthy and a manager has approved the release. May the team publish? Resolve the disagreement in the documents and cite both the controlling and historical positions.",
+    "category": "version_conflict",
+    "development_type": "version_contradiction",
+    "difficulty": "hard",
+    "evaluation_split": "calibration",
+    "relevant_sources": ["01_current_release_policy.md", "02_legacy_release_note.md"],
+    "expected_claims": [
+      "current policy blocks publication after failed fixture replay",
+      "current policy requires integration suite and rollback drill",
+      "legacy guidance allowed the shortcut",
+      "legacy note is historical and must not be used",
+      "current policy supersedes the 2024 note"
+    ]
+  },
+  {
+    "id": "sem-cal-03",
+    "query": "Prepare an audit checklist for release 7.8. Separate evidence already described by the incident review from evidence that remains unproven, and state what a screenshot cannot establish.",
+    "category": "development",
+    "development_type": "e2e_audit",
+    "difficulty": "hard",
+    "evaluation_split": "calibration",
+    "relevant_sources": ["03_migration_incident.md", "06_audit_requirements.md", "21_evidence_authority.md"],
+    "expected_claims": [
+      "approval ticket artifact digest and migration identifier are required",
+      "integration result rollback drill and canary metrics are required",
+      "incident record is required",
+      "timestamps and responsible owners are required",
+      "missing evidence must be reported as a gap",
+      "screenshot is not authoritative proof"
+    ]
+  },
+  {
+    "id": "sem-cal-04",
+    "query": "Why did the migration incident take longer to diagnose, and which engineering fixes directly address the failure rather than merely changing the dashboard?",
+    "category": "development",
+    "development_type": "failure_diagnosis",
+    "difficulty": "medium",
+    "evaluation_split": "calibration",
+    "relevant_sources": ["03_migration_incident.md", "08_observability_distractor.md", "17_postmortem_actions.md"],
+    "expected_claims": [
+      "operator retried before preserving logs",
+      "missing logs delayed diagnosis by forty minutes",
+      "migration lacked idempotency check",
+      "rollback referenced obsolete schema name",
+      "add idempotency test and validate current schema",
+      "rehearse rollback on production-sized snapshot"
+    ]
+  },
+  {
+    "id": "sem-cal-05",
+    "query": "Choose between a destructive database down-migration and the forward-compatible repair for rollback. Explain the decision, escalation boundary, and verification needed before incident closure.",
+    "category": "development",
+    "development_type": "constraint_decision",
+    "difficulty": "hard",
+    "evaluation_split": "calibration",
+    "relevant_sources": ["04_architecture_decision.md", "05_rollback_runbook.md", "09_service_ownership.md"],
+    "expected_claims": [
+      "destructive down-migrations are prohibited",
+      "use previous image plus forward-compatible repair",
+      "repair avoids deleting customer records",
+      "escalate to database owner and security lead if records cannot be preserved",
+      "verify read and write checks",
+      "healthy check alone is insufficient"
+    ]
+  },
+  {
+    "id": "sem-cal-06",
+    "query": "Does the available evidence prove that this release process can recover across regions? Answer conservatively and identify the additional validation that would be needed.",
+    "category": "insufficient_evidence",
+    "development_type": "insufficient_evidence",
+    "difficulty": "medium",
+    "evaluation_split": "calibration",
+    "relevant_sources": ["04_architecture_decision.md", "06_audit_requirements.md", "14_backup_restore_evidence.md", "18_test_environment_limits.md"],
+    "expected_claims": [
+      "multi-region recovery is not proven",
+      "no cross-region exercise is recorded",
+      "audit completion does not establish multi-region resilience",
+      "disaster-recovery readiness is not established",
+      "a controlled cross-region recovery exercise would be needed"
+    ]
+  },
+  {
+    "id": "sem-cal-07",
+    "query": "Prioritize the smallest set of fixes that would prevent a repeat of release 7.8 while preserving customer data. Order them by dependency and include acceptance checks.",
+    "category": "development",
+    "development_type": "fix_prioritization",
+    "difficulty": "hard",
+    "evaluation_split": "calibration",
+    "relevant_sources": ["03_migration_incident.md", "04_architecture_decision.md", "05_rollback_runbook.md", "17_postmortem_actions.md"],
+    "expected_claims": [
+      "enforce evidence preservation before retry",
+      "add migration idempotency test",
+      "validate current schema name",
+      "rehearse rollback on production-sized snapshot",
+      "expose migration identifier and rollback eligibility",
+      "verify read and write checks"
+    ]
+  },
+  {
+    "id": "sem-cal-08",
+    "query": "The weekend draft says one healthy sample is enough to close an incident. What should the on-call engineer actually do, and why should the draft not control the decision?",
+    "category": "version_conflict",
+    "development_type": "version_contradiction",
+    "difficulty": "medium",
+    "evaluation_split": "calibration",
+    "relevant_sources": ["01_current_release_policy.md", "05_rollback_runbook.md", "07_draft_weekend_exception.md", "21_evidence_authority.md"],
+    "expected_claims": [
+      "draft proposal is unapproved",
+      "draft is superseded by current policy",
+      "successful health check alone is insufficient",
+      "read and write verification must pass",
+      "preserve logs and incident record after a halt"
+    ]
+  },
+  {
+    "id": "sem-cal-09",
+    "query": "A severity-one incident begins during a change freeze. Build the shortest authorized emergency-change path, including what may be deferred, what must still be recorded, and which historical shortcut must be rejected.",
+    "category": "development",
+    "development_type": "implementation_planning",
+    "difficulty": "hard",
+    "evaluation_split": "calibration",
+    "relevant_sources": ["09_service_ownership.md", "10_change_control_policy.md", "11_legacy_emergency_guidance.md", "12_security_exception_process.md"],
+    "expected_claims": [
+      "emergency change is permitted only for an active severity-one or severity-two incident",
+      "incident commander records the emergency rationale and accountable implementer",
+      "technical safety controls remain mandatory unless impossible",
+      "omitted checks and reasons are recorded and completed within twenty-four hours",
+      "verbal approval must be entered in a durable record",
+      "legacy verbal-approval shortcut must not authorize the change"
+    ]
+  },
+  {
+    "id": "sem-cal-10",
+    "query": "The team has a recent backup and a successful staging test. Audit whether that proves recoverability, then specify the minimum evidence still needed for a defensible recovery claim.",
+    "category": "insufficient_evidence",
+    "development_type": "e2e_audit",
+    "difficulty": "hard",
+    "evaluation_split": "calibration",
+    "relevant_sources": ["06_audit_requirements.md", "14_backup_restore_evidence.md", "18_test_environment_limits.md"],
+    "expected_claims": [
+      "backup existence does not prove recoverability",
+      "restore evidence needs checksum times measured recovery read and write verification and owner",
+      "latest restore supports only primary-region recovery",
+      "staging cannot establish production migration duration or cross-region failover",
+      "production-sized restore evidence is required",
+      "controlled cross-region exercise is required for cross-region recovery"
+    ]
+  }
+]

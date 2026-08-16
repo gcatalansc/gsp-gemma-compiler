@@ -7,6 +7,7 @@ from typing import Any
 
 from gspgemma.paths import reports_root, resolve_project_path
 from gspgemma.reports import utc_now
+from gspgemma.semantic.pipeline import build_semantic_index
 
 SUPPORTED_EXTENSIONS = {".md", ".txt"}
 HEADING_RE = re.compile(r"^(#{1,6})\s+(.+?)\s*$")
@@ -141,12 +142,16 @@ def build_corpus_index(corpus_dir: Path | str) -> dict[str, Any]:
         )
         chunks.extend(doc_chunks)
 
+    semantic_index = build_semantic_index({"documents": documents, "chunks": chunks})
     return {
         "schema_version": "gspgemma.corpus-index.v1",
         "generated_at": utc_now(),
         "corpus_dir": root.resolve().as_uri() if root.exists() else str(root),
         "documents": documents,
         "chunks": chunks,
+        "semantic_index_version": semantic_index["version"],
+        "propositions": semantic_index["propositions"],
+        "proposition_relations": semantic_index["relations"],
     }
 
 

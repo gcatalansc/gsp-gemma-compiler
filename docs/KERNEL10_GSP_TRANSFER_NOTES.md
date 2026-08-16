@@ -147,3 +147,27 @@ Los proximos patrones de Kernel10 que si conviene portar son:
 5. politica `manual_over_auto` para futuros datasets revisados por humano.
 
 No conviene portar aun narrative graph, temporal engine ni style engine.
+
+## Transferencia Materializada En El Kernel Semantico
+
+La transferencia dejo de ser solo una lectura de referencia. La Etapa 12 ya
+incorpora estos patrones de Kernel10 en el carril `compiled`:
+
+- estados documentales `current`, `legacy`, `draft` y `deprecated`, heredados
+  por las proposiciones cuando el encabezado del documento fija su vigencia;
+- roles genericos `evidence`, `evidence_inventory`, `evidence_boundary`,
+  `cause`, `failure`, `corrective_action`, `verification`, `dependency` y
+  `decision_criterion`;
+- relaciones tipadas `causes`, `precedes`, `requires`, `supersedes`,
+  `contradicts` y `version_contrast` con procedencia textual;
+- separacion entre relaciones de navegacion offline y relaciones de razonamiento
+  expuestas al modelo;
+- contrato de suficiencia con soporte faltante explicito, en lugar de completar
+  una respuesta con inferencias no demostradas;
+- auditoria determinista por afirmacion y metricas separadas por retrieval,
+  extraccion, seleccion, proyeccion, generacion y evaluacion.
+
+No se transfirieron el grafo narrativo, el motor temporal completo ni el motor de
+estilo. La decision se basa en el resultado del piloto: una representacion
+proposicional acotada ya produjo una señal positiva; ampliar el dominio antes de
+validarla en held-out agregaria complejidad sin aislar causalidad.

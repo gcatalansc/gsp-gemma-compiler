@@ -1,3 +1,6 @@
+> **Documento historico/superseded.** Describe la ruta anterior basada en
+> `answer_blueprint`. La referencia vigente 0.2 es `docs/GSP_INTERNALS_V0_2.md`.
+
 # RAG To Compiled Pipeline Algorithm And Metrics
 
 Fecha: 2026-06-18

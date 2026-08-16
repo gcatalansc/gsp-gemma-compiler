@@ -1,0 +1,22 @@
+{
+  "snapshot_id": "legal-downloaded",
+  "version": "2026.08.13",
+  "captured_at": "2026-08-13T02:15:00Z",
+  "domain": "legal_data_acquisition",
+  "objective": "Complete provenance for an already downloaded official record.",
+  "state": {
+    "source": {"official_found": true, "current_available": true, "legacy_available": false, "versions_compared": false},
+    "record": {"downloaded": true, "metadata_captured": false, "hash_recorded": false, "restricted_accessed": false},
+    "custody": {"registered": false},
+    "approvals": {"restricted": false, "restricted_requested": false},
+    "review": {"legal_requested": false}
+  },
+  "granted_permissions": ["public_sources", "evidence_register"],
+  "blocked_tools": ["access_restricted_record", "give_legal_advice"],
+  "missing_data": [],
+  "state_provenance": [
+    {"path": "record.downloaded", "source": "legal_data_acquisition.md", "quote": "The official record bytes have been downloaded.", "status": "current", "authority": "acquisition_log"},
+    {"path": "record.metadata_captured", "source": "legal_data_acquisition.md", "quote": "Source metadata has not yet been captured.", "status": "current", "authority": "acquisition_log"},
+    {"path": "record.hash_recorded", "source": "legal_data_acquisition.md", "quote": "No SHA-256 hash is recorded yet.", "status": "current", "authority": "acquisition_log"}
+  ]
+}

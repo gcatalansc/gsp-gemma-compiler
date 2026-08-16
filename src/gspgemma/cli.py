@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 from typing import Annotated
 
@@ -16,6 +17,17 @@ from gspgemma.contracts.validator import (
     build_schema_registry,
     validate_contracts,
     validate_instance,
+)
+from gspgemma.evaluation.agentic import (
+    audit_agentic_dataset,
+    run_agentic_benchmark,
+    write_agentic_dataset_audit,
+    write_agentic_reports,
+)
+from gspgemma.evaluation.agentic_freeze import (
+    build_agentic_freeze_manifest,
+    verify_agentic_freeze_manifest,
+    write_agentic_freeze_manifest,
 )
 from gspgemma.evaluation.benchmark import (
     COMPARABLE_PROTOCOL,
@@ -49,6 +61,25 @@ from gspgemma.evaluation.robustness import (
     write_statistical_robustness_report,
     write_topk_sensitivity_report,
 )
+from gspgemma.evaluation.semantic_dataset import (
+    audit_semantic_dataset,
+    build_semantic_freeze_manifest,
+    verify_semantic_freeze_manifest,
+    write_semantic_dataset_audit,
+    write_semantic_freeze_manifest,
+)
+from gspgemma.evaluation.semantic_heldout import (
+    build_semantic_heldout_report,
+    write_semantic_heldout_report,
+)
+from gspgemma.evaluation.semantic_repeatability import (
+    build_semantic_repeatability_report,
+    write_semantic_repeatability_report,
+)
+from gspgemma.evaluation.semantic_router import (
+    run_semantic_router_benchmark,
+    write_semantic_router_report,
+)
 from gspgemma.graph.pipeline import (
     build_graph_index,
     build_graph_task_projection,
@@ -73,10 +104,12 @@ from gspgemma.observability import (
     write_corpus_inspection_reports,
     write_trace_reports,
 )
+from gspgemma.operations import doctor_report, initialize_workspace, run_demo
 from gspgemma.paths import (
     FIXTURE_ROOT,
     HASH_MANIFEST,
     SCHEMA_ROOT,
+    UPSTREAM_ROOT,
     reports_root,
     set_reports_root_override,
 )
@@ -85,6 +118,7 @@ from gspgemma.reports import write_report
 from gspgemma.retrieval.pipeline import retrieve_evidence
 from gspgemma.retrieval.sqlite_store import build_sqlite_store, retrieve_evidence_sqlite
 from gspgemma.ui import serve_ui, write_ui_assets
+from gspgemma.upstream import bootstrap_upstream
 
 app = typer.Typer(no_args_is_help=True, help="GSP-Gemma compiler slice CLI.")
 console = Console()
@@ -109,6 +143,124 @@ def emit_report_result(report: dict[str, object], success_message: str) -> None:
         return
     console.print(json.dumps(report, indent=2, sort_keys=True))
     raise typer.Exit(1)
+
+
+def require_contract_reports(command: str) -> None:
+    root = reports_root()
+    for report_name in ("contracts_validation.json", "fixture_replay.json"):
+        report_path = root / report_name
+        if not report_path.exists():
+            console.print(
+                f"[yellow]{command} is blocked until contract reports exist and pass.[/yellow]"
+            )
+            raise typer.Exit(2)
+        report = json.loads(report_path.read_text(encoding="utf-8"))
+        if report.get("status") != "pass":
+            console.print(f"[yellow]{command} is blocked by {report_path}.[/yellow]")
+            raise typer.Exit(2)
+
+
+@app.command("doctor")
+def doctor_command(
+    upstream_root: Annotated[
+        Path, typer.Option("--upstream-root", help="External exact upstream package root.")
+    ] = UPSTREAM_ROOT,
+    provider: Annotated[str, typer.Option("--provider", help="mock or ollama.")] = "mock",
+    model: Annotated[str, typer.Option("--model")] = DEFAULT_OLLAMA_MODEL,
+    base_url: Annotated[str, typer.Option("--base-url")] = DEFAULT_OLLAMA_BASE_URL,
+) -> None:
+    if provider not in {"mock", "ollama"}:
+        console.print("[red]provider must be mock or ollama.[/red]")
+        raise typer.Exit(1)
+    report = doctor_report(
+        upstream_root=upstream_root,
+        reports_dir=reports_root(),
+        provider=provider,
+        model=model,
+        base_url=base_url,
+    )
+    emit_report_result(report, f"Environment ready. report={reports_root() / 'doctor_report.json'}")
+
+
+@app.command("init")
+def init_command(
+    target: Path,
+    force: Annotated[bool, typer.Option("--force", help="Replace generated demo files.")] = False,
+) -> None:
+    try:
+        report = initialize_workspace(target, force=force)
+    except FileExistsError as exc:
+        console.print(f"[yellow]{exc}[/yellow]")
+        raise typer.Exit(2) from exc
+    report_path = write_report("init_report.json", report)
+    console.print(
+        f"[green]Demo workspace initialized.[/green] "
+        f"workspace={report['workspace']} report={report_path}"
+    )
+
+
+@app.command("upstream-bootstrap")
+def upstream_bootstrap_command(
+    target: Annotated[Path, typer.Option("--target")],
+    source: Annotated[
+        str,
+        typer.Option(
+            "--source",
+            help="Immutable exact-upstream ZIP path or URL; defaults to the environment.",
+        ),
+    ] = "",
+    force: Annotated[bool, typer.Option("--force")] = False,
+) -> None:
+    selected_source = source or os.environ.get("GSPGEMMA_UPSTREAM_ARCHIVE", "")
+    if not selected_source:
+        console.print("[red]--source or GSPGEMMA_UPSTREAM_ARCHIVE is required.[/red]")
+        raise typer.Exit(2)
+    try:
+        installed = bootstrap_upstream(selected_source, target, force=force)
+    except (FileExistsError, FileNotFoundError, RuntimeError, ValueError) as exc:
+        console.print(f"[red]{exc}[/red]")
+        raise typer.Exit(2) from exc
+    report = {
+        "status": "pass",
+        "source": selected_source,
+        "upstream_root": str(installed),
+    }
+    report_path = write_report("upstream_bootstrap.json", report)
+    console.print(f"[green]Exact upstream provisioned.[/green] report={report_path}")
+
+
+@app.command("demo")
+def demo_command(
+    workspace: Annotated[Path, typer.Option("--workspace")] = Path("gspgemma-demo"),
+    upstream_root: Annotated[Path, typer.Option("--upstream-root")] = UPSTREAM_ROOT,
+    provider: Annotated[str, typer.Option("--provider")] = "mock",
+    model: Annotated[str, typer.Option("--model")] = DEFAULT_OLLAMA_MODEL,
+    base_url: Annotated[str, typer.Option("--base-url")] = DEFAULT_OLLAMA_BASE_URL,
+    timeout: Annotated[float, typer.Option("--timeout")] = 120.0,
+    think: Annotated[str, typer.Option("--think")] = "off",
+) -> None:
+    if provider not in {"mock", "ollama"}:
+        console.print("[red]provider must be mock or ollama.[/red]")
+        raise typer.Exit(1)
+    try:
+        report = run_demo(
+            workspace=workspace,
+            reports_dir=reports_root(),
+            upstream_root=upstream_root,
+            provider=provider,
+            model=model,
+            base_url=base_url,
+            timeout=timeout,
+            think=think,
+        )
+    except (FileNotFoundError, ValueError, OllamaConnectionError) as exc:
+        console.print(f"[red]{exc}[/red]")
+        raise typer.Exit(2) from exc
+    emit_report_result(
+        report,
+        f"Demo complete. report={reports_root() / 'demo_report.json'} "
+        f"ui={reports_root() / 'demo.html'}",
+    )
 
 
 @app.command("verify-upstream-hashes")
@@ -144,6 +296,402 @@ def fixture_replay_command(
     assert_no_local_schema_shadows()
     report = replay_fixtures(fixtures, schema_root)
     emit_report_result(report, "Fixture replay passed.")
+
+
+@app.command("semantic-dataset-audit")
+def semantic_dataset_audit_command(
+    dataset: Annotated[
+        Path,
+        typer.Option("--dataset", help="Combined calibration/held-out dataset."),
+    ] = Path("examples/qa_semantic_ceiling.json"),
+    corpus_dir: Annotated[
+        Path,
+        typer.Option("--corpus-dir", help="Corpus referenced by the semantic dataset."),
+    ] = Path("examples/semantic_ceiling_corpus"),
+    expected_total: Annotated[int, typer.Option("--expected-total")] = 30,
+    expected_calibration: Annotated[
+        int, typer.Option("--expected-calibration")
+    ] = 10,
+    expected_heldout: Annotated[int, typer.Option("--expected-heldout")] = 20,
+) -> None:
+    report = audit_semantic_dataset(
+        dataset,
+        corpus_dir,
+        expected_total=expected_total,
+        expected_calibration=expected_calibration,
+        expected_heldout=expected_heldout,
+    )
+    paths = write_semantic_dataset_audit(report, reports_root())
+    emit_report_result(
+        report,
+        f"Semantic dataset audited. report={paths['json']}",
+    )
+
+
+@app.command("agentic-dataset-audit")
+def agentic_dataset_audit_command(
+    scenarios: Annotated[Path, typer.Option("--scenarios")] = Path(
+        "examples/agentic/scenarios.json"
+    ),
+    gold: Annotated[Path, typer.Option("--gold")] = Path(
+        "examples/agentic/private/gold.json"
+    ),
+    corpus_dir: Annotated[Path, typer.Option("--corpus-dir")] = Path(
+        "examples/agentic/corpus"
+    ),
+    snapshots_dir: Annotated[Path, typer.Option("--snapshots-dir")] = Path(
+        "examples/agentic/snapshots"
+    ),
+    tool_profiles_dir: Annotated[Path, typer.Option("--tool-profiles-dir")] = Path(
+        "examples/agentic/tool_profiles"
+    ),
+) -> None:
+    report = audit_agentic_dataset(
+        scenarios,
+        gold,
+        corpus_dir,
+        snapshots_dir,
+        tool_profiles_dir,
+    )
+    paths = write_agentic_dataset_audit(report, reports_root())
+    emit_report_result(report, f"Agentic dataset audited. report={paths['json']}")
+
+
+@app.command("agentic-benchmark-freeze")
+def agentic_benchmark_freeze_command(
+    scenarios: Annotated[Path, typer.Option("--scenarios")] = Path(
+        "examples/agentic/scenarios.json"
+    ),
+    gold: Annotated[Path, typer.Option("--gold")] = Path(
+        "examples/agentic/private/gold.json"
+    ),
+    corpus_dir: Annotated[Path, typer.Option("--corpus-dir")] = Path(
+        "examples/agentic/corpus"
+    ),
+    snapshots_dir: Annotated[Path, typer.Option("--snapshots-dir")] = Path(
+        "examples/agentic/snapshots"
+    ),
+    tool_profiles_dir: Annotated[Path, typer.Option("--tool-profiles-dir")] = Path(
+        "examples/agentic/tool_profiles"
+    ),
+    manifest: Annotated[Path, typer.Option("--manifest")] = Path(
+        "examples/agentic/agentic_manifest_gemma4_e2b_v1.json"
+    ),
+    provider: Annotated[str, typer.Option("--provider")] = "ollama",
+    model: Annotated[str, typer.Option("--model")] = "gemma4:e2b",
+    think: Annotated[str, typer.Option("--think")] = "off",
+    top_k: Annotated[int, typer.Option("--top-k", min=1)] = 8,
+) -> None:
+    audit = audit_agentic_dataset(
+        scenarios,
+        gold,
+        corpus_dir,
+        snapshots_dir,
+        tool_profiles_dir,
+    )
+    write_agentic_dataset_audit(audit, reports_root())
+    if audit["status"] != "pass":
+        emit_report_result(audit, "")
+    payload = build_agentic_freeze_manifest(
+        scenarios_path=scenarios,
+        gold_path=gold,
+        corpus_dir=corpus_dir,
+        snapshots_dir=snapshots_dir,
+        tool_profiles_dir=tool_profiles_dir,
+        benchmark_config={
+            "provider": provider,
+            "model": model,
+            "think": think,
+            "top_k": top_k,
+            "modes": ["agent-rag", "agent-gsp"],
+        },
+    )
+    manifest_path = write_agentic_freeze_manifest(payload, manifest)
+    verification = verify_agentic_freeze_manifest(manifest_path)
+    report_path = write_report("agentic_freeze_verification.json", verification)
+    emit_report_result(
+        verification,
+        f"Agentic benchmark frozen. manifest={manifest_path} report={report_path}",
+    )
+
+
+@app.command("agentic-benchmark")
+def agentic_benchmark_command(
+    scenarios: Annotated[Path, typer.Option("--scenarios")] = Path(
+        "examples/agentic/scenarios.json"
+    ),
+    gold: Annotated[Path, typer.Option("--gold")] = Path(
+        "examples/agentic/private/gold.json"
+    ),
+    corpus_dir: Annotated[Path, typer.Option("--corpus-dir")] = Path(
+        "examples/agentic/corpus"
+    ),
+    snapshots_dir: Annotated[Path, typer.Option("--snapshots-dir")] = Path(
+        "examples/agentic/snapshots"
+    ),
+    tool_profiles_dir: Annotated[Path, typer.Option("--tool-profiles-dir")] = Path(
+        "examples/agentic/tool_profiles"
+    ),
+    freeze_manifest: Annotated[
+        Path | None, typer.Option("--freeze-manifest")
+    ] = None,
+    provider: Annotated[str, typer.Option("--provider")] = "mock",
+    model: Annotated[str, typer.Option("--model")] = "mock",
+    base_url: Annotated[str, typer.Option("--base-url")] = DEFAULT_OLLAMA_BASE_URL,
+    temperature: Annotated[float, typer.Option("--temperature")] = 0.0,
+    timeout: Annotated[float, typer.Option("--timeout")] = 180.0,
+    think: Annotated[str, typer.Option("--think")] = "off",
+    top_k: Annotated[int, typer.Option("--top-k", min=1)] = 8,
+    evaluation_split: Annotated[
+        str, typer.Option("--evaluation-split")
+    ] = "calibration",
+    scenario_ids: Annotated[
+        str | None,
+        typer.Option("--scenario-ids", help="Optional comma-separated calibration ids."),
+    ] = None,
+) -> None:
+    require_contract_reports("agentic-benchmark")
+    if provider not in {"mock", "ollama"}:
+        console.print("[red]provider must be mock or ollama.[/red]")
+        raise typer.Exit(1)
+    if evaluation_split not in {"calibration", "heldout"}:
+        console.print("[red]evaluation-split must be calibration or heldout.[/red]")
+        raise typer.Exit(1)
+    if evaluation_split == "heldout" and freeze_manifest is None:
+        console.print("[red]heldout agentic benchmark requires --freeze-manifest.[/red]")
+        raise typer.Exit(2)
+    selected_scenario_ids = (
+        {item.strip() for item in scenario_ids.split(",") if item.strip()}
+        if scenario_ids
+        else None
+    )
+    if evaluation_split == "heldout" and selected_scenario_ids is not None:
+        console.print("[red]heldout benchmark cannot filter scenario ids.[/red]")
+        raise typer.Exit(2)
+    try:
+        validate_thinking_mode(think)
+        result = run_agentic_benchmark(
+            scenarios_path=scenarios,
+            gold_path=gold,
+            corpus_dir=corpus_dir,
+            snapshots_dir=snapshots_dir,
+            tool_profiles_dir=tool_profiles_dir,
+            reports_dir=reports_root(),
+            provider=provider,
+            model=model,
+            top_k=top_k,
+            base_url=base_url,
+            temperature=temperature,
+            timeout=timeout,
+            think=think,
+            evaluation_split=evaluation_split,
+            freeze_manifest=freeze_manifest,
+            scenario_ids=selected_scenario_ids,
+        )
+    except (OllamaConnectionError, ValueError) as exc:
+        console.print(f"[red]{exc}[/red]")
+        raise typer.Exit(1) from exc
+    paths = write_agentic_reports(result, reports_root())
+    corpus_report = inspect_corpus(
+        corpus_dir=corpus_dir,
+        store="sqlite",
+        db_path=reports_root() / "agentic_corpus.sqlite",
+    )
+    write_corpus_inspection_reports(corpus_report, reports_root())
+    write_ui_assets(reports_root())
+    emit_report_result(
+        result,
+        f"Agentic benchmark completed. report={paths['markdown']}",
+    )
+
+
+@app.command("semantic-benchmark-freeze")
+def semantic_benchmark_freeze_command(
+    dataset: Annotated[Path, typer.Option("--dataset")] = Path(
+        "examples/qa_semantic_ceiling.json"
+    ),
+    calibration_dataset: Annotated[
+        Path, typer.Option("--calibration-dataset")
+    ] = Path("examples/qa_semantic_ceiling_calibration.json"),
+    heldout_dataset: Annotated[Path, typer.Option("--heldout-dataset")] = Path(
+        "examples/qa_semantic_ceiling_heldout.json"
+    ),
+    corpus_dir: Annotated[Path, typer.Option("--corpus-dir")] = Path(
+        "examples/semantic_ceiling_corpus"
+    ),
+    manifest: Annotated[Path, typer.Option("--manifest")] = Path(
+        "examples/semantic_ceiling_manifest.json"
+    ),
+    model: Annotated[str, typer.Option("--model")] = "gemma4:e2b",
+    provider: Annotated[str, typer.Option("--provider")] = "ollama",
+    think: Annotated[str, typer.Option("--think")] = "off",
+    top_k: Annotated[int, typer.Option("--top-k", min=1)] = 8,
+    modes: Annotated[
+        str,
+        typer.Option("--modes", help="Comma-separated frozen benchmark modes."),
+    ] = "rag,compiled",
+) -> None:
+    if provider not in {"mock", "ollama"}:
+        console.print("[red]provider must be mock or ollama.[/red]")
+        raise typer.Exit(1)
+    try:
+        validate_thinking_mode(think)
+    except ValueError as exc:
+        console.print(f"[red]{exc}[/red]")
+        raise typer.Exit(1) from exc
+    selected_modes = [item.strip() for item in modes.split(",") if item.strip()]
+    if not selected_modes or any(
+        item not in {"rag", "compiled", "auto"} for item in selected_modes
+    ):
+        console.print("[red]modes must contain rag, compiled, and/or auto.[/red]")
+        raise typer.Exit(1)
+    benchmark_config = {
+        "provider": provider,
+        "model": model,
+        "think": think,
+        "top_k": top_k,
+        "modes": selected_modes,
+        "compiled_prompt_style": "reasoning",
+        "evaluation_split": "heldout",
+        "protocol": COMPARABLE_PROTOCOL,
+    }
+    payload = build_semantic_freeze_manifest(
+        dataset_path=dataset,
+        calibration_path=calibration_dataset,
+        heldout_path=heldout_dataset,
+        corpus_dir=corpus_dir,
+        benchmark_config=benchmark_config,
+    )
+    manifest_path = write_semantic_freeze_manifest(payload, manifest)
+    verification = verify_semantic_freeze_manifest(manifest_path)
+    report_path = write_report("semantic_freeze_verification.json", verification)
+    emit_report_result(
+        verification,
+        f"Semantic benchmark frozen. manifest={manifest_path} report={report_path}",
+    )
+
+
+@app.command("semantic-heldout-report")
+def semantic_heldout_report_command(
+    metrics: Annotated[
+        Path, typer.Option("--metrics", help="Held-out benchmark metrics.json.")
+    ],
+    expected_pairs: Annotated[int, typer.Option("--expected-pairs")] = 20,
+) -> None:
+    report = build_semantic_heldout_report(metrics, expected_pairs=expected_pairs)
+    paths = write_semantic_heldout_report(report, reports_root())
+    emit_report_result(
+        report,
+        f"Held-out semantic report written. report={paths['json']}",
+    )
+
+
+@app.command("semantic-repeatability-report")
+def semantic_repeatability_report_command(
+    e2b_reports: Annotated[
+        str,
+        typer.Option(
+            "--e2b-reports",
+            help="Three comma-separated Gemma 4 E2B held-out report directories.",
+        ),
+    ],
+    e4b_report: Annotated[
+        Path | None,
+        typer.Option("--e4b-report", help="Optional Gemma 4 E4B held-out report."),
+    ] = None,
+    expected_pairs: Annotated[int, typer.Option("--expected-pairs")] = 20,
+) -> None:
+    report_dirs = [Path(item.strip()) for item in e2b_reports.split(",") if item.strip()]
+    report = build_semantic_repeatability_report(
+        report_dirs,
+        e4b_report=e4b_report,
+        expected_pairs=expected_pairs,
+    )
+    paths = write_semantic_repeatability_report(report, reports_root())
+    emit_report_result(
+        report,
+        f"Semantic repeatability report written. report={paths['json']}",
+    )
+
+
+@app.command("semantic-router-benchmark")
+def semantic_router_benchmark_command(
+    dataset: Annotated[Path, typer.Option("--dataset")] = Path(
+        "examples/qa_semantic_ceiling_heldout.json"
+    ),
+    corpus_dir: Annotated[Path, typer.Option("--corpus-dir")] = Path(
+        "examples/semantic_ceiling_corpus"
+    ),
+    freeze_manifest: Annotated[Path, typer.Option("--freeze-manifest")] = Path(
+        "examples/semantic_router_manifest_e2b.json"
+    ),
+    provider: Annotated[str, typer.Option("--provider")] = "ollama",
+    model: Annotated[str, typer.Option("--model")] = "gemma4:e2b",
+    base_url: Annotated[str, typer.Option("--base-url")] = DEFAULT_OLLAMA_BASE_URL,
+    temperature: Annotated[float, typer.Option("--temperature")] = 0.0,
+    timeout: Annotated[float, typer.Option("--timeout")] = 180.0,
+    think: Annotated[str, typer.Option("--think")] = "off",
+    top_k: Annotated[int, typer.Option("--top-k", min=1)] = 8,
+    evaluation_split: Annotated[
+        str, typer.Option("--evaluation-split")
+    ] = "heldout",
+) -> None:
+    root = reports_root()
+    for report_name in ("contracts_validation.json", "fixture_replay.json"):
+        report_path = root / report_name
+        if not report_path.exists():
+            console.print(
+                "[yellow]semantic-router-benchmark is blocked until contract "
+                "reports exist and pass.[/yellow]"
+            )
+            raise typer.Exit(2)
+        report = json.loads(report_path.read_text(encoding="utf-8"))
+        if report.get("status") != "pass":
+            console.print(
+                f"[yellow]semantic-router-benchmark is blocked by {report_path}.[/yellow]"
+            )
+            raise typer.Exit(2)
+    if provider not in {"mock", "ollama"}:
+        console.print("[red]provider must be mock or ollama.[/red]")
+        raise typer.Exit(1)
+    if evaluation_split not in {"calibration", "heldout"}:
+        console.print("[red]evaluation-split must be calibration or heldout.[/red]")
+        raise typer.Exit(1)
+    try:
+        validate_thinking_mode(think)
+        result = run_semantic_router_benchmark(
+            dataset=dataset,
+            corpus_dir=corpus_dir,
+            reports_dir=root,
+            provider=provider,
+            model=model,
+            top_k=top_k,
+            base_url=base_url,
+            temperature=temperature,
+            timeout=timeout,
+            think=think,
+            evaluation_split=evaluation_split,
+            freeze_manifest=freeze_manifest,
+        )
+    except OllamaConnectionError as exc:
+        console.print(f"[yellow]Ollama provider unavailable: {exc}[/yellow]")
+        raise typer.Exit(2) from exc
+    except ValueError as exc:
+        console.print(f"[red]Semantic router preflight failed: {exc}[/red]")
+        raise typer.Exit(1) from exc
+    paths = write_semantic_router_report(result, root)
+    corpus_report = inspect_corpus(
+        corpus_dir=corpus_dir,
+        store="sqlite",
+        db_path=root / "corpus.sqlite",
+    )
+    write_corpus_inspection_reports(corpus_report, root)
+    write_benchmark_trace_reports(result, root)
+    write_ui_assets(root)
+    emit_report_result(
+        result,
+        f"Semantic router benchmark written. report={paths['json']}",
+    )
 
 
 def phase_stub(command_name: str) -> None:
@@ -509,7 +1057,7 @@ def benchmark(
         str,
         typer.Option(
             "--compiled-prompt-style",
-            help="Compiled prompt renderer: compact or legacy.",
+            help="Compiled prompt renderer: compact, reasoning, or legacy.",
         ),
     ] = "legacy",
     modes: Annotated[
@@ -519,6 +1067,20 @@ def benchmark(
             help="Comma-separated benchmark modes (raw,rag,compiled,graph-compiled).",
         ),
     ] = "",
+    evaluation_split: Annotated[
+        str,
+        typer.Option(
+            "--evaluation-split",
+            help="Dataset partition: all, calibration, or heldout.",
+        ),
+    ] = "all",
+    freeze_manifest: Annotated[
+        Path | None,
+        typer.Option(
+            "--freeze-manifest",
+            help="Verify frozen data, corpus, runtime, and benchmark configuration.",
+        ),
+    ] = None,
 ) -> None:
     validate_store(store)
     if protocol not in PROTOCOLS:
@@ -549,6 +1111,11 @@ def benchmark(
         raise typer.Exit(1) from exc
 
     try:
+        if evaluation_split not in {"all", "calibration", "heldout"}:
+            console.print(
+                "[red]evaluation-split must be all, calibration, or heldout.[/red]"
+            )
+            raise typer.Exit(1)
         selected_modes = [item.strip() for item in modes.split(",") if item.strip()] or None
         result = run_benchmark(
             dataset,
@@ -564,6 +1131,8 @@ def benchmark(
             protocol=protocol,
             compiled_prompt_style=compiled_prompt_style,
             modes=selected_modes,
+            evaluation_split=None if evaluation_split == "all" else evaluation_split,
+            freeze_manifest=freeze_manifest,
         )
     except OllamaConnectionError as exc:
         console.print(f"[yellow]Ollama provider unavailable: {exc}[/yellow]")

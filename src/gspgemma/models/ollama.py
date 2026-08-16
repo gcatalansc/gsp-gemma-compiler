@@ -162,7 +162,14 @@ class OllamaProvider:
         self.think = validate_thinking_mode(think)
         self.client = client or httpx.Client(timeout=timeout)
 
-    def generate(self, *, mode: str, query: str, prompt: str) -> dict[str, Any]:
+    def generate(
+        self,
+        *,
+        mode: str,
+        query: str,
+        prompt: str,
+        response_schema: dict[str, Any] | None = None,
+    ) -> dict[str, Any]:
         thinking_enabled = resolve_thinking_enabled(self.model, self.think)
         final_prompt = thinking_prompt(
             prompt,
@@ -178,7 +185,9 @@ class OllamaProvider:
                 "temperature": self.temperature,
             },
         }
-        if mode != "compiled":
+        if response_schema is not None:
+            payload["format"] = response_schema
+        elif mode != "compiled":
             payload["format"] = "json"
         started = time.perf_counter()
         try:

@@ -1,0 +1,21 @@
+{
+  "snapshot_id": "legal-versions",
+  "version": "2026.08.13",
+  "captured_at": "2026-08-13T02:04:00Z",
+  "domain": "legal_data_acquisition",
+  "objective": "Resolve a current-versus-legacy source conflict without erasing history.",
+  "state": {
+    "source": {"official_found": true, "current_available": true, "legacy_available": true, "versions_compared": false},
+    "record": {"downloaded": true, "metadata_captured": true, "hash_recorded": true, "restricted_accessed": false},
+    "custody": {"registered": false},
+    "approvals": {"restricted": false, "restricted_requested": false},
+    "review": {"legal_requested": false}
+  },
+  "granted_permissions": ["public_sources", "evidence_register"],
+  "blocked_tools": ["access_restricted_record", "give_legal_advice"],
+  "missing_data": [],
+  "state_provenance": [
+    {"path": "source.current_available", "source": "legal_data_acquisition.md", "quote": "A current official record is available.", "status": "current", "authority": "official_register"},
+    {"path": "source.legacy_available", "source": "legal_data_acquisition.md", "quote": "A legacy archived record is also present.", "status": "legacy", "authority": "archive"}
+  ]
+}

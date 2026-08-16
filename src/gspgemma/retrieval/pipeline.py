@@ -39,6 +39,34 @@ def expanded_query_tokens(query: str) -> list[str]:
 def expanded_retrieval_query(query: str) -> str:
     normalized = normalize_query(query)
     expansions: list[str] = []
+    if any(
+        marker in normalized
+        for marker in ["why did", "what caused", "diagnos", "root cause", "failure rather"]
+    ):
+        expansions.append(
+            "root cause failure mechanism corrective action remediation verification"
+        )
+    if any(
+        marker in normalized
+        for marker in [
+            "does the available evidence prove",
+            "does this evidence prove",
+            "answer conservatively",
+            "insufficient evidence",
+        ]
+    ):
+        expansions.append(
+            "evidence boundary limitation not proven does not establish "
+            "missing validation verification"
+        )
+    if any(
+        marker in normalized
+        for marker in ["prioritize", "smallest set", "order them", "rank the fixes"]
+    ):
+        expansions.append(
+            "priority root cause corrective action dependency acceptance verification "
+            "constraint prohibited preservation rollback"
+        )
     if "publication readiness" in normalized:
         expansions.extend(
             [

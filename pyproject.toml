@@ -1,9 +1,20 @@
 [project]
 name = "gsp-gemma-compiler"
-version = "0.1.0"
-description = "Contract-first GSP-Gemma compiler slice."
+version = "0.2.0"
+description = "Exact-contract semantic compiler layer for small local language models."
 readme = "README.md"
 requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE.md"]
+keywords = ["gemma", "rag", "semantic-compilation", "provenance", "local-llm"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
 dependencies = [
     "httpx>=0.27.0",
     "jsonschema>=4.23.0",
@@ -27,6 +38,46 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/gspgemma"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"config/obligations" = "gspgemma/resources/obligations"
+"examples/corpus" = "gspgemma/resources/demo/corpus"
+"examples/qa_gold.json" = "gspgemma/resources/demo/qa_gold.json"
+"upstream.lock.json" = "gspgemma/resources/upstream.lock.json"
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src/gspgemma",
+    "/config/obligations",
+    "/examples/corpus",
+    "/examples/qa_gold.json",
+    "/scripts/audit_distribution.py",
+    "/scripts/bootstrap_upstream.py",
+    "/scripts/build_upstream_release_asset.py",
+    "/scripts/freeze_portfolio_release.py",
+    "/scripts/verify_release.py",
+    "/docs/00_GSP_NON_DEGRADATION_CONTRACT.md",
+    "/docs/10_OPERATIONAL_PRECEDENCE.md",
+    "/docs/GSP_INTERNALS_V0_2.md",
+    "/docs/METRICS_PROFILE.md",
+    "/docs/PORTFOLIO_RELEASE_NOTES_V0_2.md",
+    "/docs/REPORT_STAGE12_SEMANTIC_OFFLOAD_CEILING.md",
+    "/docs/REPRODUCIBILITY.md",
+    "/docs/USER_GUIDE_ES.md",
+    "/README.md",
+    "/LICENSE",
+    "/NOTICE.md",
+    "/pyproject.toml",
+    "/upstream.lock.json",
+]
+exclude = [
+    "/.playwright-cli",
+    "/.pytest-tmp*",
+    "/output",
+    "/reports*",
+    "**/private/**",
+    "**/*answer_key*",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

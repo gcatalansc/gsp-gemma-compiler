@@ -13,6 +13,7 @@ from gspgemma.compiled_query import build_compiled_query_artifacts
 from gspgemma.compiler.pipeline import compile_evidence
 from gspgemma.contracts.loader import load_schema_catalog
 from gspgemma.contracts.validator import build_schema_registry, validate_instance
+from gspgemma.evaluation.semantic_dataset import verify_semantic_freeze_manifest
 from gspgemma.graph.pipeline import (
     build_graph_payload,
     build_graph_task_projection,
@@ -33,7 +34,11 @@ from gspgemma.paths import PROJECT_ROOT, reports_root, resolve_project_path
 from gspgemma.projection.pipeline import build_task_projection, compiled_sufficiency_gate
 from gspgemma.reports import utc_now, write_report
 from gspgemma.retrieval.pipeline import deterministic_uuid, retrieve_evidence
-from gspgemma.retrieval.sqlite_store import build_sqlite_store, retrieve_evidence_sqlite
+from gspgemma.retrieval.sqlite_store import (
+    build_sqlite_store,
+    retrieve_evidence_sqlite,
+    retrieve_reasoning_packet,
+)
 
 MODES = ["raw", "rag", "compiled", "graph-compiled"]
 COMPARABLE_PROTOCOL = "all_modes_primary_no_repair"
@@ -83,6 +88,7 @@ METRIC_FIELDS = [
     "model_repair_candidate_unit_coverage_rate",
     "expected_claim_coverage",
     "expected_claim_support_rate",
+    "expected_claim_evidence_availability_rate",
     "missed_expected_claim_count",
     "extra_claim_rate",
     "abstention_correctness",
@@ -99,7 +105,7 @@ METRIC_FIELDS = [
     "hard_question_retention",
     "contradiction_surface_rate",
 ]
-COMPILED_PROMPT_STYLES = {"compact", "legacy"}
+COMPILED_PROMPT_STYLES = {"compact", "legacy", "reasoning"}
 DIFFICULTY_SCORES = {"easy": 1.0, "medium": 2.0, "hard": 3.0}
 STOPWORDS = {
     "a",
@@ -140,12 +146,43 @@ def token_count(text: str) -> int:
     return max(1, len(text.split()))
 
 
-def load_dataset(dataset_path: Path | str) -> list[dict[str, Any]]:
+EVALUATION_SPLITS = {"calibration", "heldout"}
+
+
+def load_dataset(
+    dataset_path: Path | str,
+    *,
+    evaluation_split: str | None = None,
+) -> list[dict[str, Any]]:
     path = resolve_project_path(dataset_path)
     data = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(data, list):
         raise ValueError("Benchmark dataset must be a JSON list.")
-    return data
+    if evaluation_split is None:
+        return data
+    if evaluation_split not in EVALUATION_SPLITS:
+        raise ValueError(
+            "evaluation_split must be calibration or heldout when filtering a dataset."
+        )
+    invalid_rows = [
+        str(row.get("id", f"row-{index + 1}"))
+        for index, row in enumerate(data)
+        if not isinstance(row, dict)
+        or row.get("evaluation_split") not in EVALUATION_SPLITS
+    ]
+    if invalid_rows:
+        raise ValueError(
+            "Every row must declare a valid evaluation_split before filtering; "
+            f"invalid_rows={invalid_rows}."
+        )
+    selected = [
+        row for row in data if row.get("evaluation_split") == evaluation_split
+    ]
+    if not selected:
+        raise ValueError(
+            f"Dataset contains no rows for evaluation_split={evaluation_split}."
+        )
+    return selected
 
 
 def validate_intermediate_bundles(
@@ -379,8 +416,9 @@ def citation_support_texts(
     projection_bundle: dict[str, Any],
 ) -> list[str]:
     if mode in {"compiled", "graph-compiled"}:
-        cards = projection_bundle.get("profile", {}).get("claim_cards", [])
-        units = projection_bundle.get("profile", {}).get("answer_units", [])
+        profile = projection_bundle.get("profile", {})
+        cards = profile.get("claim_cards", [])
+        units = profile.get("answer_units", [])
         support_texts = []
         for card in cards:
             if card.get("evidence_id") in citations:
@@ -397,6 +435,20 @@ def citation_support_texts(
                         for key in ("canonical_answer", "claim_text", "quote")
                     )
                 )
+        for fact in profile.get("reasoning_packet", {}).get("facts", []):
+            if str(fact.get("evidence_id", "")) not in citations:
+                continue
+            support_texts.append(
+                " ".join(
+                    str(fact.get(key, ""))
+                    for key in (
+                        "text",
+                        "quote",
+                        "context_before",
+                        "context_after",
+                    )
+                )
+            )
         return support_texts
     evidence_by_id = {
         item["evidence_id"]: item["text"] for item in evidence_bundle.get("evidence_items", [])
@@ -709,6 +761,45 @@ def finalize_compiled_answer(
     return finalized
 
 
+def stage_compiled_final_candidate(
+    *,
+    answer: dict[str, Any],
+    projection_bundle: dict[str, Any],
+) -> dict[str, Any]:
+    """Generate a deterministic candidate while preserving the model-primary track."""
+    primary = sanitize_compiled_unit_markers(dict(answer))
+    candidate = finalize_compiled_answer(
+        answer=primary,
+        projection_bundle=projection_bundle,
+    )
+    primary_snapshot = {
+        "answer": primary.get("answer", ""),
+        "citations": list(primary.get("citations", [])),
+        "unsupported_claims": list(primary.get("unsupported_claims", [])),
+        "parse_status": primary.get("parse_status"),
+    }
+    candidate_snapshot = {
+        "answer": candidate.get("answer", ""),
+        "citations": list(candidate.get("citations", [])),
+        "unsupported_claims": list(candidate.get("unsupported_claims", [])),
+        "parse_status": candidate.get("parse_status"),
+    }
+    changed = candidate_snapshot != primary_snapshot
+    finalization = {
+        **candidate.get("compiled_finalization", default_compiled_finalization(primary)),
+        "applied_to_primary": False,
+        "candidate_generated": changed,
+        "candidate_answer": candidate_snapshot if changed else None,
+    }
+    return {
+        **primary,
+        "compiled_finalization": finalization,
+        "primary_answer_before_finalization": primary_snapshot,
+        "model_primary_answer": primary_snapshot,
+        "system_final_candidate": candidate_snapshot if changed else None,
+    }
+
+
 def is_abstention(answer_text: str) -> bool:
     normalized = answer_text.casefold()
     return any(
@@ -788,6 +879,57 @@ def unsupported_claim_rate(
         ),
         6,
     )
+
+
+def deterministic_support_audit(
+    *,
+    mode: str,
+    answer: dict[str, Any],
+    evidence_bundle: dict[str, Any],
+    projection_bundle: dict[str, Any],
+) -> dict[str, Any]:
+    """Expose the lexical support decisions behind the aggregate support metric."""
+    answer_text = str(answer.get("answer", ""))
+    claims = answer_claims(answer_text)
+    abstained = is_abstention(answer_text)
+    citations = [str(citation) for citation in answer.get("citations", [])]
+    supports = citation_support_texts(
+        mode=mode,
+        citations=citations,
+        evidence_bundle=evidence_bundle,
+        projection_bundle=projection_bundle,
+    )
+    decisions = [
+        {
+            "claim": claim,
+            "supported": abstained or claim_supported_by_text(claim, supports),
+        }
+        for claim in claims
+    ]
+    unsupported = [row["claim"] for row in decisions if not row["supported"]]
+    rate = unsupported_claim_rate(
+        mode=mode,
+        answer=answer,
+        evidence_bundle=evidence_bundle,
+        projection_bundle=projection_bundle,
+    )
+    return {
+        "method": "deterministic_lexical_support_v1",
+        "is_abstention": abstained,
+        "claim_count": len(claims),
+        "supported_count": len(decisions) - len(unsupported),
+        "unsupported_count": len(unsupported),
+        "unsupported_rate": rate,
+        "detected_unsupported_claims": unsupported,
+        "claim_decisions": decisions,
+        "model_reported_unsupported_claims": list(
+            answer.get("unsupported_claims", [])
+        ),
+        "limitation": (
+            "Lexical diagnostic; inspect the cited text or use blind human review "
+            "for semantic entailment."
+        ),
+    }
 
 
 def direct_answer_rate(answer_text: str) -> float:
@@ -925,10 +1067,40 @@ def expected_claim_support_rate(
         evidence_bundle=evidence_bundle,
         projection_bundle=projection_bundle,
     )
+    answer_text = str(answer.get("answer", ""))
     supported = sum(
-        1 for expected_claim in expected_claims if claim_supported_by_text(expected_claim, supports)
+        1
+        for expected_claim in expected_claims
+        if claim_covered_by_text(expected_claim, answer_text)
+        and claim_supported_by_text(expected_claim, supports)
     )
     return round(supported / len(expected_claims), 6)
+
+
+def expected_claim_evidence_availability_rate(
+    *,
+    mode: str,
+    answer: dict[str, Any],
+    expected_claims: list[str],
+    evidence_bundle: dict[str, Any],
+    projection_bundle: dict[str, Any],
+) -> float:
+    """Measure expected claims present in cited evidence, regardless of answer coverage."""
+    if not expected_claims:
+        return 0.0
+    citations = [str(citation) for citation in answer.get("citations", [])]
+    if not citations or citation_id_validity(answer, evidence_bundle) == 0.0:
+        return 0.0
+    supports = citation_support_texts(
+        mode=mode,
+        citations=citations,
+        evidence_bundle=evidence_bundle,
+        projection_bundle=projection_bundle,
+    )
+    available = sum(
+        1 for expected_claim in expected_claims if claim_supported_by_text(expected_claim, supports)
+    )
+    return round(available / len(expected_claims), 6)
 
 
 def claim_overlap_ratio(claim: str, text: str) -> float:
@@ -962,12 +1134,33 @@ def candidate_claim_texts(compiled: dict[str, Any] | None) -> list[str]:
 
 def projection_claim_texts(projection_bundle: dict[str, Any]) -> list[str]:
     texts = []
-    for card in projection_bundle.get("profile", {}).get("claim_cards", []):
+    profile = projection_bundle.get("profile", {})
+    for card in profile.get("claim_cards", []):
         texts.append(f"{card.get('claim_text', '')} {card.get('quote', '')}")
         secondary = card.get("secondary_quote") or {}
         if secondary:
             texts.append(str(secondary.get("quote", "")))
+    for fact in profile.get("reasoning_packet", {}).get("facts", []):
+        texts.append(
+            " ".join(
+                str(fact.get(key, ""))
+                for key in ("text", "quote", "context_before", "context_after")
+            )
+        )
     return [text for text in texts if text.strip()]
+
+
+def reasoning_candidate_texts(projection_bundle: dict[str, Any]) -> list[str]:
+    return [
+        str(row.get("candidate_text", ""))
+        for row in (
+            projection_bundle.get("profile", {})
+            .get("reasoning_packet", {})
+            .get("selection", {})
+            .get("decision_log", [])
+        )
+        if str(row.get("candidate_text", "")).strip()
+    ]
 
 
 def compact_words(value: str, *, limit: int) -> str:
@@ -1159,6 +1352,156 @@ def compact_compiled_prompt_context(projection_bundle: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+def reasoning_compiled_prompt_context(projection_bundle: dict[str, Any]) -> str:
+    """Render facts and relations without prewriting the model's answer."""
+    packet = projection_bundle.get("profile", {}).get("reasoning_packet", {})
+    contract = packet.get("reasoning_contract", {})
+    lines = ["REASONING_EVIDENCE_PACKET_V3"]
+    if contract:
+        lines.extend(
+            [
+                "TASK_INTENTS: " + ", ".join(contract.get("task_intents", [])),
+                "REQUIRED_EVIDENCE_ROLES: "
+                + ", ".join(
+                    str(item.get("role", ""))
+                    for item in contract.get("required_evidence_roles", [])
+                ),
+                "COVERED_ROLES: "
+                + ", ".join(contract.get("covered_required_roles", [])),
+                "RESPONSE_POLICY: " + str(contract.get("response_policy", "supported_synthesis")),
+            ]
+        )
+    lines.append("OBLIGATIONS:")
+    for item in packet.get("obligations", []):
+        lines.append(f"- {item.get('obligation_key')}: {item.get('label')}")
+    lines.append("ROLE_FACT_BINDINGS:")
+    for role, aliases in contract.get("role_fact_bindings", {}).items():
+        rendered_aliases = ", ".join(f"[{alias}]" for alias in aliases)
+        lines.append(f"- {role}: {rendered_aliases}")
+    lines.append("FACTS:")
+    facts_by_id = {
+        str(fact.get("fact_id", "")): fact for fact in packet.get("facts", [])
+    }
+    for index, fact in enumerate(packet.get("facts", []), start=1):
+        alias = str(fact.get("citation_alias") or f"E{index}")
+        lines.append(
+            f"- [{alias}] "
+            f"status={fact.get('status')} modality={fact.get('modality')} "
+            f"roles={','.join(fact.get('semantic_roles', []))} | "
+            f"{fact.get('text')}"
+        )
+    lines.append("RELATIONS:")
+    for relation in packet.get("relations", []):
+        source = facts_by_id.get(str(relation.get("source_fact_id", "")), {})
+        target = facts_by_id.get(str(relation.get("target_fact_id", "")), {})
+        lines.append(
+            "- "
+            f"[{source.get('citation_alias')}] --{relation.get('relation_type')}--> "
+            f"[{target.get('citation_alias')}]"
+        )
+    lines.append("MISSING_SUPPORT (not evidence; never cite this label):")
+    for gap in packet.get("gaps", []):
+        subject = gap.get("role") or gap.get("concept") or gap.get("obligation_key")
+        label = gap.get("label") or gap.get("gap_type") or "gap"
+        lines.append(f"- {subject}: {label} reason={gap.get('reason')}")
+    lines.extend(
+        [
+            "RULES:",
+            "- Synthesize the answer; do not copy an answer template.",
+            "- Use relations only when both endpoint facts support the inference.",
+            "- Cite only the short evidence aliases shown in FACTS, such as [E1].",
+            "- Write 3 to 6 concise, self-contained bullets with no title or preamble.",
+            "- Every bullet must contain at least one supporting evidence alias.",
+            "- Do not add uncited factual headings, conclusions, or nested bullets.",
+            "- State a gap instead of inventing a missing fact.",
+            "- Cover each required evidence role that is marked as covered.",
+            "- For each required role, use its bound facts before unbound facts with that role.",
+        ]
+    )
+    if contract.get("response_policy") == "bounded_abstention":
+        lines.append(
+            "- If essential query concepts are missing, say the conclusion is not proven; "
+            "request direct validation at the query's abstraction level without inventing details."
+        )
+    return "\n".join(lines)
+
+
+def resolve_reasoning_citation_aliases(
+    answer: dict[str, Any],
+    projection_bundle: dict[str, Any],
+) -> dict[str, Any]:
+    """Resolve short model-facing aliases to canonical evidence IDs without editing prose."""
+    facts = (
+        projection_bundle.get("profile", {})
+        .get("reasoning_packet", {})
+        .get("facts", [])
+    )
+    alias_map = {
+        str(fact.get("citation_alias") or f"E{index}").casefold(): str(
+            fact.get("evidence_id", "")
+        )
+        for index, fact in enumerate(facts, start=1)
+        if fact.get("evidence_id")
+    }
+    if not alias_map:
+        return answer
+    raw_answer = str(answer.get("answer", ""))
+    resolved_aliases: list[dict[str, str]] = []
+
+    def aliases_in_value(value: str) -> list[str]:
+        aliases = [part for part in re.split(r"[\s,;]+", value.strip()) if part]
+        if not aliases or any(alias.casefold() not in alias_map for alias in aliases):
+            return []
+        return aliases
+
+    def replace_alias(match: re.Match[str]) -> str:
+        aliases = aliases_in_value(match.group(1))
+        if not aliases:
+            return match.group(0)
+        rendered = []
+        for alias in aliases:
+            evidence_id = alias_map[alias.casefold()]
+            resolved_aliases.append({"alias": alias, "evidence_id": evidence_id})
+            rendered.append(f"[{evidence_id}]")
+        return " ".join(rendered)
+
+    resolved_answer = re.sub(r"\[([^\]]+)\]", replace_alias, raw_answer)
+    citations = []
+    for citation in answer.get("citations", []):
+        citation_text = str(citation)
+        citation_aliases = aliases_in_value(citation_text)
+        resolved_values = (
+            [alias_map[alias.casefold()] for alias in citation_aliases]
+            if citation_aliases
+            else [citation_text]
+        )
+        for resolved in resolved_values:
+            if resolved not in citations:
+                citations.append(resolved)
+    for item in resolved_aliases:
+        if item["evidence_id"] not in citations:
+            citations.append(item["evidence_id"])
+    result = dict(answer)
+    raw_content = " ".join(re.sub(r"\s*\[[^\]]+\]", "", raw_answer).split())
+    resolved_content = " ".join(
+        re.sub(r"\s*\[[^\]]+\]", "", resolved_answer).split()
+    )
+    result.update(
+        {
+            "answer": resolved_answer,
+            "citations": citations,
+            "raw_answer_before_citation_resolution": raw_answer,
+            "citation_alias_resolution": {
+                "strategy": "short_alias_to_canonical_evidence_id_v1",
+                "resolved": resolved_aliases,
+                "resolved_count": len(resolved_aliases),
+                "content_changed": raw_content != resolved_content,
+            },
+        }
+    )
+    return result
+
+
 def simplified_compiled_fallback_prompt(
     *,
     query: str,
@@ -1294,7 +1637,10 @@ def expected_claim_stage_details(
     retrieved_texts = [
         str(item.get("text", "")) for item in evidence_bundle.get("evidence_items", [])
     ]
-    extracted_texts = candidate_claim_texts(compiled)
+    extracted_texts = [
+        *candidate_claim_texts(compiled),
+        *reasoning_candidate_texts(projection_bundle),
+    ]
     selected_texts = projection_claim_texts(projection_bundle)
     answer_text = str(answer.get("answer", ""))
     citations = [str(citation) for citation in answer.get("citations", [])]
@@ -1619,17 +1965,25 @@ def build_prompt(
             "infer beyond this graph packet."
         )
     elif mode == "compiled":
-        context = (
-            compact_compiled_prompt_context(projection_bundle)
-            if compiled_prompt_style == "compact"
-            else compiled_prompt_context(projection_bundle)
-        )
-        instruction = (
-            "Use only COMPILED_PACKET_V1. Build the answer from UNITS in order. "
-            "Do not output JSON. Write concise text only. Every factual sentence must include "
-            "an inline evidence id like [evidence_id] from that unit. Do not omit supported "
-            "units and do not add unsupported facts."
-        )
+        if compiled_prompt_style == "reasoning":
+            context = reasoning_compiled_prompt_context(projection_bundle)
+            instruction = (
+                "Reason over the compact facts and explicit relations in "
+                "REASONING_EVIDENCE_PACKET_V3. Produce the requested high-level synthesis, "
+                "plan, or decision. Do not invent missing links."
+            )
+        else:
+            context = (
+                compact_compiled_prompt_context(projection_bundle)
+                if compiled_prompt_style == "compact"
+                else compiled_prompt_context(projection_bundle)
+            )
+            instruction = (
+                "Use only COMPILED_PACKET_V1. Build the answer from UNITS in order. "
+                "Do not output JSON. Write concise text only. Every factual sentence must include "
+                "an inline evidence id like [evidence_id] from that unit. Do not omit supported "
+                "units and do not add unsupported facts."
+            )
     elif mode == "rag":
         context = evidence_context(evidence_bundle, include_ids=True)
         instruction = "Use only cited evidence IDs from the retrieved context."
@@ -1637,7 +1991,14 @@ def build_prompt(
         context = evidence_context(evidence_bundle, include_ids=False)
         instruction = "Use the raw context. Do not invent citations."
 
-    if mode == "compiled":
+    if mode == "compiled" and compiled_prompt_style == "reasoning":
+        output_instruction = (
+            "Output format for reasoning compiled:\n"
+            "- Write a direct synthesis or ordered plan, not JSON.\n"
+            "- Cite exact evidence UUIDs inline in square brackets.\n"
+            "- Never cite fact aliases, proposition IDs, or relation IDs.\n"
+        )
+    elif mode == "compiled":
         output_instruction = (
             "Output format for compiled:\n"
             "- Use one bullet or sentence per required unit.\n"
@@ -1851,6 +2212,8 @@ def answer_with_provider(
             think=think,
         )
         answer = ollama_provider.generate(mode=mode, query=query, prompt=prompt)
+        if mode == "compiled" and compiled_prompt_style == "reasoning":
+            answer = resolve_reasoning_citation_aliases(answer, projection_bundle)
         primary_usage = {
             "prompt_tokens": int(answer.get("prompt_eval_count") or 0),
             "output_tokens": int(answer.get("eval_count") or 0),
@@ -1959,6 +2322,8 @@ def answer_with_provider(
                 "raw_provider_response": raw_provider_response,
             }
         )
+        if mode == "compiled" and compiled_prompt_style == "reasoning":
+            answer = resolve_reasoning_citation_aliases(answer, projection_bundle)
     answer["prompt"] = answer.get("prompt_sent_to_provider", prompt)
     if answer.get("prompt_eval_count") is None:
         answer["prompt_eval_count"] = token_count(str(answer["prompt"]))
@@ -2332,6 +2697,12 @@ def benchmark_row(
         evidence_bundle=evidence_bundle,
         projection_bundle=projection_bundle,
     )
+    support_audit = deterministic_support_audit(
+        mode=mode,
+        answer=answer,
+        evidence_bundle=evidence_bundle,
+        projection_bundle=projection_bundle,
+    )
     compression = round(raw_token_count / input_tokens, 6)
     valid_json = 1.0 if answer.get("parse_status") == "valid_json" else 0.0
     structured_validity = float(
@@ -2353,8 +2724,16 @@ def benchmark_row(
     category = str(question.get("category", "uncategorized"))
     difficulty = str(question.get("difficulty", "unspecified"))
     development_type = str(question.get("development_type", "not_applicable"))
+    evaluation_split = str(question.get("evaluation_split", "unspecified"))
     expected_coverage = expected_claim_coverage(answer_text, expected_claims)
     expected_support = expected_claim_support_rate(
+        mode=mode,
+        answer=answer,
+        expected_claims=expected_claims,
+        evidence_bundle=evidence_bundle,
+        projection_bundle=projection_bundle,
+    )
+    expected_evidence_availability = expected_claim_evidence_availability_rate(
         mode=mode,
         answer=answer,
         expected_claims=expected_claims,
@@ -2503,6 +2882,7 @@ def benchmark_row(
         "category": category,
         "development_type": development_type,
         "difficulty": difficulty,
+        "evaluation_split": evaluation_split,
         "mode": mode,
         "protocol": protocol,
         "uses_gold": uses_gold,
@@ -2523,6 +2903,7 @@ def benchmark_row(
         "citation_validity": id_validity,
         "claim_support_rate": support_rate,
         "unsupported_claim_rate": unsupported_rate,
+        "deterministic_support_audit": support_audit,
         "answer_relevance": lexical_relevance(question["query"], answer["answer"]),
         "context_compression_ratio": compression,
         "contradiction_cluster_count": contradiction_cluster_count,
@@ -2589,6 +2970,7 @@ def benchmark_row(
         "model_repair_candidate_unit_coverage_rate": 0.0,
         "expected_claim_coverage": expected_coverage,
         "expected_claim_support_rate": expected_support,
+        "expected_claim_evidence_availability_rate": expected_evidence_availability,
         "missed_expected_claim_count": float(len(missed_expected_claims)),
         "extra_claim_rate": extra_rate,
         "abstention_correctness": abstention_ok,
@@ -2611,6 +2993,10 @@ def benchmark_row(
         "hard_question_retention": 0.0,
         "contradiction_surface_rate": graph_conflict_surface,
         "answer": answer["answer"],
+        "raw_answer_before_citation_resolution": answer.get(
+            "raw_answer_before_citation_resolution"
+        ),
+        "citation_alias_resolution": answer.get("citation_alias_resolution", {}),
         "citations": answer.get("citations", []),
         "unsupported_claims": answer.get("unsupported_claims", []),
         "claim_cards": (
@@ -2621,6 +3007,11 @@ def benchmark_row(
         "graph_task_packet": (
             projection_bundle.get("profile", {}).get("graph_task_packet", {})
             if mode == "graph-compiled"
+            else {}
+        ),
+        "reasoning_packet": (
+            projection_bundle.get("profile", {}).get("reasoning_packet", {})
+            if mode == "compiled"
             else {}
         ),
         "coverage_summary": (
@@ -2692,6 +3083,8 @@ def benchmark_row(
         "raw_provider_response": answer.get("raw_provider_response"),
         "compiled_finalization": answer.get("compiled_finalization"),
         "primary_answer_before_finalization": answer.get("primary_answer_before_finalization"),
+        "model_primary_answer": answer.get("model_primary_answer"),
+        "system_final_candidate": answer.get("system_final_candidate"),
     }
 
 
@@ -2911,6 +3304,8 @@ def run_benchmark(
     protocol: str = COMPARABLE_PROTOCOL,
     modes: list[str] | None = None,
     compiled_prompt_style: str = "legacy",
+    evaluation_split: str | None = None,
+    freeze_manifest: Path | str | None = None,
 ) -> dict[str, Any]:
     if provider not in {"mock", "ollama"}:
         raise ValueError("provider must be mock or ollama.")
@@ -2924,12 +3319,52 @@ def run_benchmark(
     invalid_modes = [mode for mode in selected_modes if mode not in MODES]
     if invalid_modes:
         raise ValueError(f"modes must be selected from {MODES}; invalid={invalid_modes}.")
+    freeze_verification: dict[str, Any] | None = None
+    if freeze_manifest is not None:
+        freeze_verification = verify_semantic_freeze_manifest(freeze_manifest)
+        if freeze_verification["status"] != "pass":
+            raise ValueError(
+                "Frozen benchmark verification failed: "
+                f"{freeze_verification['failures']}"
+            )
+        expected_inputs = freeze_verification.get("inputs", {})
+        actual_inputs = {
+            "dataset": resolve_project_path(dataset_path).resolve(),
+            "corpus_dir": resolve_project_path(corpus_dir).resolve(),
+        }
+        mismatched_inputs = [
+            name
+            for name, actual in actual_inputs.items()
+            if expected_inputs.get(name)
+            and resolve_project_path(expected_inputs[name]).resolve() != actual
+        ]
+        actual_config = {
+            "provider": provider,
+            "model": model,
+            "think": think,
+            "top_k": top_k,
+            "modes": selected_modes,
+            "compiled_prompt_style": compiled_prompt_style,
+            "evaluation_split": evaluation_split or "all",
+            "protocol": protocol,
+        }
+        expected_config = freeze_verification.get("benchmark_config", {})
+        mismatched_config = [
+            name
+            for name, expected in expected_config.items()
+            if name in actual_config and actual_config[name] != expected
+        ]
+        if mismatched_inputs or mismatched_config:
+            raise ValueError(
+                "Frozen benchmark configuration mismatch: "
+                f"inputs={mismatched_inputs}, config={mismatched_config}."
+            )
     uses_gold = protocol_uses_gold(protocol)
 
-    dataset = load_dataset(dataset_path)
+    dataset = load_dataset(dataset_path, evaluation_split=evaluation_split)
     index = build_corpus_index(corpus_dir)
     sqlite_path = reports_root() / "corpus.sqlite"
-    if store == "sqlite":
+    if store == "sqlite" or compiled_prompt_style == "reasoning":
         build_sqlite_store(index, sqlite_path)
     graph_payload = build_graph_payload(index)
     write_graph_to_sqlite(graph_payload, sqlite_path)
@@ -2947,6 +3382,15 @@ def run_benchmark(
         compiled = compile_evidence(evidence_bundle)
         compilation_ms = round((time.perf_counter() - stage_started) * 1000, 3)
         stage_started = time.perf_counter()
+        reasoning_packet = (
+            retrieve_reasoning_packet(
+                query,
+                db_path=sqlite_path,
+                evidence_bundle=evidence_bundle,
+            )
+            if compiled_prompt_style == "reasoning"
+            else None
+        )
         projection_bundle = build_task_projection(
             compiled["compilation_bundle"],
             query=query,
@@ -2956,6 +3400,7 @@ def run_benchmark(
             ]
             if uses_gold
             else None,
+            reasoning_packet=reasoning_packet,
         )
         projection_ms = round((time.perf_counter() - stage_started) * 1000, 3)
         stage_started = time.perf_counter()
@@ -3004,13 +3449,20 @@ def run_benchmark(
             )
             finalization_started = time.perf_counter()
             if mode == "compiled" and not protocol_runs_model_repair(protocol):
-                answer = finalize_compiled_answer(
+                answer = stage_compiled_final_candidate(
                     answer=answer,
                     projection_bundle=projection_for_mode,
                 )
             else:
                 answer["compiled_finalization"] = default_compiled_finalization(answer)
                 answer["primary_answer_before_finalization"] = None
+                answer["model_primary_answer"] = {
+                    "answer": answer.get("answer", ""),
+                    "citations": list(answer.get("citations", [])),
+                    "unsupported_claims": list(answer.get("unsupported_claims", [])),
+                    "parse_status": answer.get("parse_status"),
+                }
+                answer["system_final_candidate"] = None
             finalization_ms = round(
                 (time.perf_counter() - finalization_started) * 1000,
                 3,
@@ -3094,6 +3546,9 @@ def run_benchmark(
         "think": think if provider == "ollama" else "off",
         "protocol": protocol,
         "compiled_prompt_style": compiled_prompt_style,
+        "evaluation_split": evaluation_split or "all",
+        "freeze_verification": freeze_verification,
+        "dataset_question_count": len(dataset),
         "uses_gold": uses_gold,
         "modes": selected_modes,
         "checked_count": len(rows),
@@ -3248,6 +3703,7 @@ def write_comparison_csv(result: dict[str, Any], root: Path | None = None) -> Pa
         "category",
         "development_type",
         "difficulty",
+        "evaluation_split",
         "mode",
         "route_label",
         "graph_route_recommended",
@@ -4838,6 +5294,7 @@ def write_model_runs_jsonl(result: dict[str, Any], root: Path | None = None) -> 
         "category",
         "development_type",
         "difficulty",
+        "evaluation_split",
         "mode",
         "provider",
         "model",
@@ -4970,6 +5427,7 @@ def formal_benchmark_row(row: dict[str, Any]) -> dict[str, Any]:
         "row_id": row["row_id"],
         "question_id": row["question_id"],
         "development_type": row.get("development_type", "not_applicable"),
+        "evaluation_split": row.get("evaluation_split", "unspecified"),
         "mode": row["mode"],
         "protocol": row["protocol"],
         "model_run_id": row["model_run_id"],
@@ -5087,6 +5545,25 @@ def write_preflight_report(result: dict[str, Any], root: Path | None = None) -> 
     target_root = root or reports_root()
     target_root.mkdir(parents=True, exist_ok=True)
     rows = result.get("rows", [])
+    def row_preserves_primary_answer(row: dict[str, Any]) -> bool:
+        finalization = row.get("compiled_finalization", {})
+        if finalization.get("applied_to_primary"):
+            return False
+        primary = row.get("primary_answer_before_finalization")
+        if isinstance(primary, dict):
+            if str(primary.get("answer", "")) != str(row.get("answer", "")):
+                return False
+            primary_citations = [str(item) for item in primary.get("citations", [])]
+            row_citations = [str(item) for item in row.get("citations", [])]
+            if primary_citations != row_citations:
+                return False
+        return bool(
+            row.get("post_answer_verification", {}).get(
+                "primary_answer_preserved",
+                True,
+            )
+        )
+
     gates = [
         {
             "gate_id": "RI-01",
@@ -5118,13 +5595,7 @@ def write_preflight_report(result: dict[str, Any], root: Path | None = None) -> 
             "name": "primary_answers_preserved",
             "traduccion": "respuestas primarias preservadas",
             "status": "pass"
-            if all(
-                row.get("post_answer_verification", {}).get(
-                    "primary_answer_preserved",
-                    True,
-                )
-                for row in rows
-            )
+            if all(row_preserves_primary_answer(row) for row in rows)
             else "fail",
         },
         {

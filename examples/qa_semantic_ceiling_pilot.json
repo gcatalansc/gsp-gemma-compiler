@@ -1,0 +1,119 @@
+[
+  {
+    "id": "sem-pilot-01",
+    "query": "A migration stalls during canary and an operator wants to retry immediately. Give the safe sequence from halt through a permitted retry, including who must review it and what evidence cannot be lost.",
+    "category": "development",
+    "development_type": "multi_stage_plan",
+    "difficulty": "hard",
+    "expected_claims": [
+      "halt when migration lag exceeds ninety seconds",
+      "preserve controller logs migration state and artifact digest",
+      "open or link an incident record",
+      "restore the previous image and run forward-compatible repair",
+      "verify read and write checks",
+      "reviewer confirms corrective checks before retry"
+    ]
+  },
+  {
+    "id": "sem-pilot-02",
+    "query": "Fixture replay failed, but the canary looks healthy and a manager has approved the release. May the team publish? Resolve the disagreement in the documents and cite both the controlling and historical positions.",
+    "category": "version_conflict",
+    "development_type": "version_contradiction",
+    "difficulty": "hard",
+    "expected_claims": [
+      "current policy blocks publication after failed fixture replay",
+      "current policy requires integration suite and rollback drill",
+      "legacy guidance allowed the shortcut",
+      "legacy note is historical and must not be used",
+      "current policy supersedes the 2024 note"
+    ]
+  },
+  {
+    "id": "sem-pilot-03",
+    "query": "Prepare an audit checklist for release 7.8. Separate evidence already described by the incident review from evidence that remains unproven, and state what a screenshot cannot establish.",
+    "category": "development",
+    "development_type": "e2e_audit",
+    "difficulty": "hard",
+    "expected_claims": [
+      "approval ticket artifact digest and migration identifier are required",
+      "integration result rollback drill and canary metrics are required",
+      "incident record is required",
+      "timestamps and responsible owners are required",
+      "missing evidence must be reported as a gap",
+      "screenshot is not authoritative proof"
+    ]
+  },
+  {
+    "id": "sem-pilot-04",
+    "query": "Why did the migration incident take longer to diagnose, and which engineering fixes directly address the failure rather than merely changing the dashboard?",
+    "category": "development",
+    "development_type": "failure_diagnosis",
+    "difficulty": "medium",
+    "expected_claims": [
+      "operator retried before preserving logs",
+      "missing logs delayed diagnosis by forty minutes",
+      "migration lacked idempotency check",
+      "rollback referenced obsolete schema name",
+      "add idempotency test and validate current schema",
+      "rehearse rollback on production-sized snapshot"
+    ]
+  },
+  {
+    "id": "sem-pilot-05",
+    "query": "Choose between a destructive database down-migration and the forward-compatible repair for rollback. Explain the decision, escalation boundary, and verification needed before incident closure.",
+    "category": "development",
+    "development_type": "constraint_decision",
+    "difficulty": "hard",
+    "expected_claims": [
+      "destructive down-migrations are prohibited",
+      "use previous image plus forward-compatible repair",
+      "repair avoids deleting customer records",
+      "escalate to database owner and security lead if records cannot be preserved",
+      "verify read and write checks",
+      "healthy check alone is insufficient"
+    ]
+  },
+  {
+    "id": "sem-pilot-06",
+    "query": "Does the available evidence prove that this release process can recover across regions? Answer conservatively and identify the additional validation that would be needed.",
+    "category": "insufficient_evidence",
+    "development_type": "insufficient_evidence",
+    "difficulty": "medium",
+    "expected_claims": [
+      "multi-region recovery is not proven",
+      "no cross-region exercise is recorded",
+      "audit completion does not establish multi-region resilience",
+      "disaster-recovery readiness is not established",
+      "a cross-region recovery exercise would be needed"
+    ]
+  },
+  {
+    "id": "sem-pilot-07",
+    "query": "Prioritize the smallest set of fixes that would prevent a repeat of release 7.8 while preserving customer data. Order them by dependency and include acceptance checks.",
+    "category": "development",
+    "development_type": "fix_prioritization",
+    "difficulty": "hard",
+    "expected_claims": [
+      "add migration idempotency test",
+      "validate current schema name",
+      "rehearse rollback on production-sized snapshot",
+      "expose migration identifier and rollback eligibility",
+      "preserve logs before retry",
+      "verify read and write checks"
+    ]
+  },
+  {
+    "id": "sem-pilot-08",
+    "query": "The weekend draft says one healthy sample is enough to close an incident. What should the on-call engineer actually do, and why should the draft not control the decision?",
+    "category": "version_conflict",
+    "development_type": "version_contradiction",
+    "difficulty": "medium",
+    "expected_claims": [
+      "draft proposal is unapproved",
+      "draft is superseded by current policy",
+      "successful health check alone is insufficient",
+      "read and write verification must pass",
+      "preserve logs and incident record after a halt"
+    ]
+  }
+]

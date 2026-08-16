@@ -1,0 +1,342 @@
+[
+  {
+    "id": "sem-held-01",
+    "query": "During canary, vendor queue latency stays near one hundred seconds while local error rate and migration lag remain normal. Should promotion stop? Give the decision rule and the evidence the incident record should retain.",
+    "category": "constraint_decision",
+    "development_type": "constraint_decision",
+    "difficulty": "medium",
+    "evaluation_split": "heldout",
+    "relevant_sources": ["01_current_release_policy.md", "15_release_dependency_map.md", "16_vendor_status.md"],
+    "expected_claims": [
+      "vendor latency above eighty seconds is a warning",
+      "vendor pause requires more than one hundred and twenty seconds for five minutes and an acknowledged incident",
+      "local migration lag or error rate can halt independently",
+      "vendor status page is advisory",
+      "preserve local measurements vendor incident identifier and timestamps",
+      "promotion still depends on completed migration and accepted canary"
+    ]
+  },
+  {
+    "id": "sem-held-02",
+    "query": "A release owner proposes a security exception so the team can use a destructive down-migration after rollback repair fails. Decide whether that route is valid and identify the required escalation and safe alternative.",
+    "category": "constraint_decision",
+    "development_type": "constraint_decision",
+    "difficulty": "hard",
+    "evaluation_split": "heldout",
+    "relevant_sources": ["04_architecture_decision.md", "05_rollback_runbook.md", "09_service_ownership.md", "12_security_exception_process.md"],
+    "expected_claims": [
+      "security exception cannot waive destructive data loss prohibition",
+      "destructive down-migration is prohibited",
+      "use previous application image plus forward-compatible repair",
+      "stop if repair cannot preserve customer records",
+      "escalate jointly to database owner and security lead",
+      "manual restoration is reserved for disaster recovery"
+    ]
+  },
+  {
+    "id": "sem-held-03",
+    "query": "A scheduled deletion job reaches records covered by a legal hold during an active customer incident. Lay out the immediate operational response, decision ownership, and evidence needed before deletion can resume.",
+    "category": "development",
+    "development_type": "multi_stage_plan",
+    "difficulty": "hard",
+    "evaluation_split": "heldout",
+    "relevant_sources": ["09_service_ownership.md", "12_security_exception_process.md", "13_data_retention_policy.md", "19_incident_communications.md"],
+    "expected_claims": [
+      "legal hold suspends scheduled deletion for records in scope",
+      "product manager cannot override the legal hold",
+      "security exception cannot override a legal hold",
+      "legal must release the hold in writing before deletion resumes",
+      "retention changes require security approval and a preserving rollback method",
+      "incident communication about held records requires legal review"
+    ]
+  },
+  {
+    "id": "sem-held-04",
+    "query": "Plan a client migration from API version two to version three so that writes remain safe if cutover fails. Include prerequisites, the rollback sequence, and the legacy fallback that must not be used.",
+    "category": "development",
+    "development_type": "implementation_planning",
+    "difficulty": "hard",
+    "evaluation_split": "heldout",
+    "relevant_sources": ["01_current_release_policy.md", "15_release_dependency_map.md", "20_api_deprecation_policy.md"],
+    "expected_claims": [
+      "version three is the supported read and write interface",
+      "migration requires compatibility report and successful version-three integration tests",
+      "rollback plan must preserve writes made after cutover",
+      "rollback keeps version three authoritative and stops new client writes",
+      "queued requests are reconciled before restoring the prior compatible client",
+      "re-enabling version one is superseded and prohibited"
+    ]
+  },
+  {
+    "id": "sem-held-05",
+    "query": "An emergency deployment restored service, but fixture replay was skipped because the test service was unavailable. Construct the post-change audit and state the deadline and evidence for closing the omitted control.",
+    "category": "development",
+    "development_type": "e2e_audit",
+    "difficulty": "hard",
+    "evaluation_split": "heldout",
+    "relevant_sources": ["06_audit_requirements.md", "10_change_control_policy.md", "12_security_exception_process.md", "21_evidence_authority.md"],
+    "expected_claims": [
+      "emergency rationale and accountable implementer must be recorded",
+      "omitted fixture replay and the reason must be recorded",
+      "omitted check must be completed within twenty-four hours",
+      "audit evidence requires timestamps and responsible owners",
+      "approval ticket artifact digest and test result must be connected",
+      "service recovery does not substitute for authoritative test evidence"
+    ]
+  },
+  {
+    "id": "sem-held-06",
+    "query": "A manager presents dashboard screenshots, a chat approval, and a green status page as proof that a release was safe. Explain what those artifacts can support, what they cannot prove, and which primary records should control the audit.",
+    "category": "recruiter_explanation",
+    "development_type": "recruiter_explanation",
+    "difficulty": "medium",
+    "evaluation_split": "heldout",
+    "relevant_sources": ["06_audit_requirements.md", "16_vendor_status.md", "21_evidence_authority.md"],
+    "expected_claims": [
+      "screenshots chats and status colors are supporting context only",
+      "green vendor page does not override local controls",
+      "machine-readable controller records and signed change records are authoritative",
+      "technical evidence includes timestamped telemetry and test artifacts",
+      "audit requires identifiers timestamps and owners",
+      "missing primary evidence must be reported as a gap"
+    ]
+  },
+  {
+    "id": "sem-held-07",
+    "query": "Budget permits only three release-incident fixes this sprint. Choose and order the fixes that most directly prevent recurrence, explain their dependencies, and define an acceptance check for each.",
+    "category": "development",
+    "development_type": "fix_prioritization",
+    "difficulty": "hard",
+    "evaluation_split": "heldout",
+    "relevant_sources": ["03_migration_incident.md", "15_release_dependency_map.md", "17_postmortem_actions.md"],
+    "expected_claims": [
+      "first enforce evidence preservation before retry",
+      "add migration idempotency test",
+      "validate the active schema name",
+      "idempotency passes when repeated migration leaves one correct state",
+      "schema check passes against active production schema",
+      "dashboard color changes do not mitigate the incident cause"
+    ]
+  },
+  {
+    "id": "sem-held-08",
+    "query": "Can the latest restore exercise be used to promise a cross-region recovery objective to customers? Give a bounded answer, distinguish what is demonstrated from what is not, and specify the missing validation.",
+    "category": "insufficient_evidence",
+    "development_type": "insufficient_evidence",
+    "difficulty": "hard",
+    "evaluation_split": "heldout",
+    "relevant_sources": ["06_audit_requirements.md", "14_backup_restore_evidence.md", "18_test_environment_limits.md"],
+    "expected_claims": [
+      "latest exercise demonstrates primary-region restore of a production-sized snapshot",
+      "read and write verification passed",
+      "no cross-region restore exercise is recorded",
+      "result does not establish a contractual recovery objective",
+      "staging cannot establish cross-region failover",
+      "controlled cross-region recovery exercise is required"
+    ]
+  },
+  {
+    "id": "sem-held-09",
+    "query": "After one healthy sample, the vendor page turns green and the on-call engineer wants to announce resolution. What must happen before technical closure and what may be communicated in the meantime?",
+    "category": "version_conflict",
+    "development_type": "version_contradiction",
+    "difficulty": "medium",
+    "evaluation_split": "heldout",
+    "relevant_sources": ["05_rollback_runbook.md", "07_draft_weekend_exception.md", "16_vendor_status.md", "19_incident_communications.md"],
+    "expected_claims": [
+      "one healthy sample is insufficient for closure",
+      "read and write verification must pass",
+      "incident commander records the closure decision",
+      "vendor status page is advisory and may lag local telemetry",
+      "recovered dashboard may be communicated only as an observation",
+      "updates must separate observed facts from hypotheses"
+    ]
+  },
+  {
+    "id": "sem-held-10",
+    "query": "A database repair also changes customer-record retention. Map the decision rights: who owns the repair, who approves the retention impact, who closes an incident, and which separation-of-duty constraint applies.",
+    "category": "development",
+    "development_type": "route_comparison",
+    "difficulty": "hard",
+    "evaluation_split": "heldout",
+    "relevant_sources": ["09_service_ownership.md", "12_security_exception_process.md", "13_data_retention_policy.md", "19_incident_communications.md"],
+    "expected_claims": [
+      "database owner approves migration repairs and schema compatibility",
+      "security lead controls retention exceptions",
+      "retention change requires security approval migration plan and preserving rollback",
+      "incident commander owns the closure decision",
+      "incident commander cannot approve an exception they requested",
+      "handoff records owner decision requested and supporting ticket"
+    ]
+  },
+  {
+    "id": "sem-held-11",
+    "query": "Turn the release controls into an executable dependency order from build output to full traffic promotion. Mark the two communication artifacts that are useful but cannot unblock the release.",
+    "category": "development",
+    "development_type": "multi_stage_plan",
+    "difficulty": "medium",
+    "evaluation_split": "heldout",
+    "relevant_sources": ["01_current_release_policy.md", "10_change_control_policy.md", "15_release_dependency_map.md"],
+    "expected_claims": [
+      "artifact digest precedes schema compatibility",
+      "schema compatibility precedes integration suite",
+      "rollback drill and recorded approval require successful integration",
+      "canary starts only after controls pass",
+      "promotion depends on completed migration and accepted canary window",
+      "release notes and vendor status page cannot unblock release"
+    ]
+  },
+  {
+    "id": "sem-held-12",
+    "query": "During a severity-two outage, an executive cites the 2023 guide to authorize a verbal change-freeze exception and postpone fixture replay. Resolve the policy conflict and state the compliant emergency path.",
+    "category": "version_conflict",
+    "development_type": "version_contradiction",
+    "difficulty": "hard",
+    "evaluation_split": "heldout",
+    "relevant_sources": ["09_service_ownership.md", "10_change_control_policy.md", "11_legacy_emergency_guidance.md", "21_evidence_authority.md"],
+    "expected_claims": [
+      "2023 guide is retired and cannot authorize a current change",
+      "severity-two incident permits the current emergency path",
+      "incident commander records rationale and accountable implementer",
+      "technical controls remain mandatory unless impossible",
+      "omitted fixture replay and reason are recorded and completed within twenty-four hours",
+      "verbal approval must be entered in the incident or change record before execution"
+    ]
+  },
+  {
+    "id": "sem-held-13",
+    "query": "The vendor reports recovery, but local canary error rate is three percent. Diagnose which signal controls, what the controller should do, and what evidence must survive for later review.",
+    "category": "failure_diagnosis",
+    "development_type": "failure_diagnosis",
+    "difficulty": "medium",
+    "evaluation_split": "heldout",
+    "relevant_sources": ["01_current_release_policy.md", "03_migration_incident.md", "16_vendor_status.md"],
+    "expected_claims": [
+      "error rate above two percent requires automatic halt",
+      "green vendor status does not override local release controls",
+      "freeze traffic promotion",
+      "preserve controller logs migration state and artifact digest",
+      "open an incident record before retry",
+      "record local queue measurements vendor incident identifier and timestamps"
+    ]
+  },
+  {
+    "id": "sem-held-14",
+    "query": "A failed version-three client cutover prompts an engineer to restore the old version-one endpoint as described in a legacy runbook. Decide the rollback and explain how queued and post-cutover writes stay consistent.",
+    "category": "version_conflict",
+    "development_type": "constraint_decision",
+    "difficulty": "hard",
+    "evaluation_split": "heldout",
+    "relevant_sources": ["15_release_dependency_map.md", "20_api_deprecation_policy.md", "21_evidence_authority.md"],
+    "expected_claims": [
+      "version-one fallback is superseded and prohibited",
+      "version one cannot preserve version-three writes",
+      "keep version three authoritative",
+      "stop new client writes during rollback",
+      "reconcile queued requests",
+      "restore the previous compatible client"
+    ]
+  },
+  {
+    "id": "sem-held-15",
+    "query": "Design the evidence and communication checklist for a customer-impacting incident that lasts forty minutes and involves records under legal hold. Include cadence, reviewers, authority, and closure conditions.",
+    "category": "development",
+    "development_type": "e2e_audit",
+    "difficulty": "hard",
+    "evaluation_split": "heldout",
+    "relevant_sources": ["06_audit_requirements.md", "13_data_retention_policy.md", "19_incident_communications.md", "21_evidence_authority.md"],
+    "expected_claims": [
+      "incident updates occur at least every thirty minutes",
+      "customer notification is required after more than fifteen minutes of confirmed impact",
+      "updates separate observations from hypotheses and name owner and next decision time",
+      "legal reviews statements about records under legal hold",
+      "security reviews communications involving retained customer data",
+      "resolution waits for technical closure checks and recorded incident-commander decision"
+    ]
+  },
+  {
+    "id": "sem-held-16",
+    "query": "Staging passes a migration in one minute. Assess whether that result justifies a production rollout expected to process ten times the data, and build the validation sequence needed before relying on rollback timing.",
+    "category": "development",
+    "development_type": "implementation_planning",
+    "difficulty": "hard",
+    "evaluation_split": "heldout",
+    "relevant_sources": ["03_migration_incident.md", "05_rollback_runbook.md", "14_backup_restore_evidence.md", "18_test_environment_limits.md"],
+    "expected_claims": [
+      "staging contains one tenth of production data",
+      "staging cannot establish production migration duration",
+      "production-sized snapshot is required for migration and rollback timing",
+      "rollback rehearsal must use a production-sized snapshot",
+      "restore evidence records start finish and measured recovery time",
+      "read and write verification must pass"
+    ]
+  },
+  {
+    "id": "sem-held-17",
+    "query": "An audit asks for the guaranteed recovery-point objective, but the only artifact is the latest successful restore record. Explain the strongest claim the evidence supports, the claim it does not support, and the additional record needed.",
+    "category": "insufficient_evidence",
+    "development_type": "insufficient_evidence",
+    "difficulty": "medium",
+    "evaluation_split": "heldout",
+    "relevant_sources": ["06_audit_requirements.md", "14_backup_restore_evidence.md", "21_evidence_authority.md"],
+    "expected_claims": [
+      "restore record supports primary-region recovery of a production-sized snapshot",
+      "exercise recorded measured recovery point and recovery time",
+      "exercise does not establish a contractual recovery objective",
+      "no cross-region restore exercise is recorded",
+      "missing objective evidence must be reported as a gap",
+      "an approved objective and validation against it are additionally required"
+    ]
+  },
+  {
+    "id": "sem-held-18",
+    "query": "A canary halted for migration lag while the external queue provider also degraded. Produce the recovery-to-retry plan, separating local release controls from vendor conditions and assigning each decision owner.",
+    "category": "development",
+    "development_type": "multi_stage_plan",
+    "difficulty": "hard",
+    "evaluation_split": "heldout",
+    "relevant_sources": ["01_current_release_policy.md", "03_migration_incident.md", "09_service_ownership.md", "16_vendor_status.md"],
+    "expected_claims": [
+      "migration lag above ninety seconds halts canary independently of vendor status",
+      "preserve logs and open incident record before another attempt",
+      "release owner controls traffic promotion",
+      "database owner approves migration repair and schema compatibility",
+      "vendor degradation evidence includes local measurements incident identifier and timestamps",
+      "retry requires reviewer confirmation of corrective checks"
+    ]
+  },
+  {
+    "id": "sem-held-19",
+    "query": "A retention fix is requested during a change freeze to mitigate an active severity-one incident. Build the authorization path without weakening the legal-hold or data-loss boundaries, and state what must be completed after service recovery.",
+    "category": "development",
+    "development_type": "implementation_planning",
+    "difficulty": "hard",
+    "evaluation_split": "heldout",
+    "relevant_sources": ["10_change_control_policy.md", "12_security_exception_process.md", "13_data_retention_policy.md", "09_service_ownership.md"],
+    "expected_claims": [
+      "active severity-one incident permits emergency change path",
+      "incident commander records rationale and accountable implementer",
+      "retention change requires security approval migration plan and preserving rollback",
+      "legal hold cannot be overridden",
+      "destructive data loss cannot be waived",
+      "omitted checks and reasons are recorded and completed within twenty-four hours"
+    ]
+  },
+  {
+    "id": "sem-held-20",
+    "query": "Two teams disagree because one relies on an approved current policy and the other on an older runbook plus screenshots. Describe a reusable decision procedure for resolving the disagreement while preserving useful historical context and auditability.",
+    "category": "development",
+    "development_type": "recruiter_explanation",
+    "difficulty": "hard",
+    "evaluation_split": "heldout",
+    "relevant_sources": ["01_current_release_policy.md", "11_legacy_emergency_guidance.md", "12_security_exception_process.md", "21_evidence_authority.md"],
+    "expected_claims": [
+      "current approved policy controls when authoritative sources disagree",
+      "legacy guidance is retained only to explain historical incidents",
+      "screenshots and chat messages are supporting context only",
+      "machine-readable records and signed change records are authoritative",
+      "conflict remains visible in the audit record",
+      "decision records include owner scope approval and durable supporting evidence"
+    ]
+  }
+]

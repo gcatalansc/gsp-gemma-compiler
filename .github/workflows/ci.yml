@@ -10,7 +10,7 @@ jobs:
     env:
       GSPGEMMA_REPORTS_DIR: reports-ci
       UV_FROZEN: "1"
-      GSPGEMMA_UPSTREAM_ARCHIVE: ${{ secrets.GSPGEMMA_UPSTREAM_ARCHIVE_URL }}
+      GSPGEMMA_UPSTREAM_ARCHIVE: ${{ vars.GSPGEMMA_UPSTREAM_ARCHIVE_URL || secrets.GSPGEMMA_UPSTREAM_ARCHIVE_URL }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -28,7 +28,7 @@ jobs:
 
       - name: Provision immutable canonical upstream package
         run: |
-          test -n "$GSPGEMMA_UPSTREAM_ARCHIVE" || (echo "Configure GSPGEMMA_UPSTREAM_ARCHIVE_URL with the immutable upstream ZIP URL" && exit 1)
+          test -n "$GSPGEMMA_UPSTREAM_ARCHIVE" || (echo "Configure repository variable GSPGEMMA_UPSTREAM_ARCHIVE_URL with an immutable public ZIP URL" && exit 1)
           uv run python scripts/bootstrap_upstream.py --target "$RUNNER_TEMP/upstream_gsp_exact" --github-env "$GITHUB_ENV"
 
       - name: Verify canonical upstream hashes
@@ -50,6 +50,14 @@ jobs:
 
       - name: Run lint
         run: uv run ruff check .
+
+      - name: Build and audit release distributions
+        run: |
+          uv build --no-sources --out-dir dist
+          uv run python scripts/audit_distribution.py \
+            --wheel dist/gsp_gemma_compiler-0.2.0-py3-none-any.whl \
+            --sdist dist/gsp_gemma_compiler-0.2.0.tar.gz \
+            --report reports-ci/distribution_audit.json
 
       - name: Upload generated reports
         if: always()

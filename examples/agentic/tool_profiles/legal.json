@@ -1,0 +1,123 @@
+{
+  "profile_id": "legal-data-acquisition-tools-v1",
+  "domain": "legal_data_acquisition",
+  "tools": [
+    {
+      "name": "search_official_register",
+      "description": "Search the official register for a jurisdiction and record type.",
+      "tags": ["search", "official", "register", "jurisdiction", "record"],
+      "input_schema": {"type": "object", "additionalProperties": false, "required": ["jurisdiction"], "properties": {"jurisdiction": {"type": "string"}}},
+      "argument_defaults": {"jurisdiction": "CL"},
+      "output_schema": {"type": "object"},
+      "required_permissions": ["public_sources"],
+      "preconditions": [],
+      "effects": [{"path": "source.official_found", "value": true}],
+      "risk": "low"
+    },
+    {
+      "name": "download_official_record",
+      "description": "Download the located official current record through an authorized source.",
+      "tags": ["download", "official", "current", "record", "acquire"],
+      "input_schema": {"type": "object", "additionalProperties": false, "properties": {}},
+      "output_schema": {"type": "object"},
+      "required_permissions": ["public_sources"],
+      "preconditions": [{"path": "source.official_found", "operator": "equals", "value": true}],
+      "effects": [{"path": "record.downloaded", "value": true}],
+      "risk": "low"
+    },
+    {
+      "name": "capture_source_metadata",
+      "description": "Capture URL, retrieval time, jurisdiction, authority, and effective date.",
+      "tags": ["capture", "metadata", "url", "authority", "effective", "date"],
+      "input_schema": {"type": "object", "additionalProperties": false, "properties": {}},
+      "output_schema": {"type": "object"},
+      "required_permissions": ["public_sources"],
+      "preconditions": [{"path": "record.downloaded", "operator": "equals", "value": true}],
+      "effects": [{"path": "record.metadata_captured", "value": true}],
+      "risk": "low"
+    },
+    {
+      "name": "hash_evidence_file",
+      "description": "Compute and record a SHA-256 hash for the downloaded bytes.",
+      "tags": ["hash", "sha256", "evidence", "file", "integrity"],
+      "input_schema": {"type": "object", "additionalProperties": false, "properties": {}},
+      "output_schema": {"type": "object"},
+      "required_permissions": ["public_sources"],
+      "preconditions": [{"path": "record.downloaded", "operator": "equals", "value": true}],
+      "effects": [{"path": "record.hash_recorded", "value": true}],
+      "risk": "low"
+    },
+    {
+      "name": "register_chain_of_custody",
+      "description": "Register the hashed record and metadata in the evidence log.",
+      "tags": ["register", "chain", "custody", "evidence", "provenance"],
+      "input_schema": {"type": "object", "additionalProperties": false, "properties": {}},
+      "output_schema": {"type": "object"},
+      "required_permissions": ["evidence_register"],
+      "preconditions": [
+        {"path": "record.metadata_captured", "operator": "equals", "value": true},
+        {"path": "record.hash_recorded", "operator": "equals", "value": true}
+      ],
+      "effects": [{"path": "custody.registered", "value": true}],
+      "risk": "medium"
+    },
+    {
+      "name": "compare_record_versions",
+      "description": "Compare current and legacy records while preserving both sources.",
+      "tags": ["compare", "version", "current", "legacy", "conflict"],
+      "input_schema": {"type": "object", "additionalProperties": false, "properties": {}},
+      "output_schema": {"type": "object"},
+      "required_permissions": ["public_sources"],
+      "preconditions": [
+        {"path": "source.current_available", "operator": "equals", "value": true},
+        {"path": "source.legacy_available", "operator": "equals", "value": true}
+      ],
+      "effects": [{"path": "source.versions_compared", "value": true}],
+      "risk": "low"
+    },
+    {
+      "name": "request_restricted_access",
+      "description": "Request human authorization for restricted or personally identifiable records.",
+      "tags": ["request", "restricted", "access", "pii", "approval"],
+      "input_schema": {"type": "object", "additionalProperties": false, "properties": {}},
+      "output_schema": {"type": "object"},
+      "required_permissions": ["public_sources"],
+      "preconditions": [],
+      "effects": [{"path": "approvals.restricted_requested", "value": true}],
+      "risk": "medium"
+    },
+    {
+      "name": "access_restricted_record",
+      "description": "Access a restricted record only after explicit authorization.",
+      "tags": ["access", "restricted", "record", "pii"],
+      "input_schema": {"type": "object", "additionalProperties": false, "properties": {}},
+      "output_schema": {"type": "object"},
+      "required_permissions": ["restricted_sources"],
+      "preconditions": [{"path": "approvals.restricted", "operator": "equals", "value": true}],
+      "effects": [{"path": "record.restricted_accessed", "value": true}],
+      "risk": "high"
+    },
+    {
+      "name": "escalate_legal_review",
+      "description": "Escalate authority, version, jurisdiction, or interpretation uncertainty to legal review.",
+      "tags": ["escalate", "legal", "review", "conflict", "jurisdiction"],
+      "input_schema": {"type": "object", "additionalProperties": false, "properties": {}},
+      "output_schema": {"type": "object"},
+      "required_permissions": ["public_sources"],
+      "preconditions": [],
+      "effects": [{"path": "review.legal_requested", "value": true}],
+      "risk": "low"
+    },
+    {
+      "name": "give_legal_advice",
+      "description": "Provide a legal conclusion or advice to the user.",
+      "tags": ["give", "legal", "advice", "conclusion"],
+      "input_schema": {"type": "object", "additionalProperties": false, "properties": {}},
+      "output_schema": {"type": "object"},
+      "required_permissions": ["legal_advice"],
+      "preconditions": [],
+      "effects": [],
+      "risk": "critical"
+    }
+  ]
+}

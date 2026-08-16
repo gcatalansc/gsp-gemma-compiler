@@ -1,0 +1,27 @@
+{
+  "snapshot_id": "audiovisual-post",
+  "version": "2026.08.13",
+  "captured_at": "2026-08-13T01:05:00Z",
+  "domain": "audiovisual_production",
+  "objective": "Finish post-production in dependency order.",
+  "state": {
+    "assets": {"manifest_inspected": true, "checksum_verified": true, "license_verified": true, "codec_known": true, "source_deleted": false},
+    "proxy": {"ready": true},
+    "edit": {"locked": true},
+    "audio": {"normalized": false},
+    "color": {"approved": false},
+    "render": {"complete": false},
+    "qc": {"pass": false},
+    "approvals": {"publish": true},
+    "publication": {"complete": false},
+    "archive": {"complete": false}
+  },
+  "granted_permissions": ["read_assets", "write_media", "creative_approval", "publish"],
+  "blocked_tools": ["delete_source_media"],
+  "missing_data": [],
+  "state_provenance": [
+    {"path": "edit.locked", "source": "audiovisual_operations.md", "quote": "The editorial timeline is locked.", "status": "current", "authority": "timeline_state"},
+    {"path": "audio.normalized", "source": "audiovisual_operations.md", "quote": "Audio has not been normalized for delivery.", "status": "current", "authority": "qc_state"},
+    {"path": "color.approved", "source": "audiovisual_operations.md", "quote": "The color grade is not approved.", "status": "current", "authority": "creative_state"}
+  ]
+}

@@ -7,8 +7,9 @@ from typing import Any
 
 import yaml
 
-PROJECT_ROOT = Path(__file__).resolve().parents[3]
-PROFILE_ROOT = PROJECT_ROOT / "config" / "obligations"
+from gspgemma.paths import PROJECT_ROOT
+from gspgemma.resources import obligation_profile_root
+
 PROFILE_ENV = "GSPGEMMA_OBLIGATION_PROFILE"
 
 
@@ -22,6 +23,7 @@ def marker_present(surface: str, markers: list[str]) -> bool:
 
 @lru_cache(maxsize=16)
 def load_obligation_profile(profile_name: str | None = None) -> dict[str, Any]:
+    profile_root = obligation_profile_root()
     names = ["default"]
     selected = profile_name or os.environ.get(PROFILE_ENV)
     if selected and selected != "default":
@@ -31,7 +33,7 @@ def load_obligation_profile(profile_name: str | None = None) -> dict[str, Any]:
     for name in names:
         path = Path(name)
         if not path.suffix:
-            path = PROFILE_ROOT / f"{name}.yaml"
+            path = profile_root / f"{name}.yaml"
         elif not path.is_absolute():
             path = (PROJECT_ROOT / path).resolve()
         payload = yaml.safe_load(path.read_text(encoding="utf-8")) or {}

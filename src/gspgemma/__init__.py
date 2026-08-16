@@ -1,5 +1,22 @@
-"""GSP-Gemma compiler slice."""
+"""Public API for the exact-contract GSP-Gemma compiler."""
 
-__all__ = ["__version__"]
+from typing import TYPE_CHECKING, Any
 
-__version__ = "0.1.0"
+if TYPE_CHECKING:
+    from gspgemma.api import CompilationResult, GSPCompiler, GSPRunResult
+
+__all__ = ["CompilationResult", "GSPCompiler", "GSPRunResult", "__version__"]
+
+__version__ = "0.2.0"
+
+
+def __getattr__(name: str) -> Any:
+    if name in {"CompilationResult", "GSPCompiler", "GSPRunResult"}:
+        from gspgemma.api import CompilationResult, GSPCompiler, GSPRunResult
+
+        return {
+            "CompilationResult": CompilationResult,
+            "GSPCompiler": GSPCompiler,
+            "GSPRunResult": GSPRunResult,
+        }[name]
+    raise AttributeError(name)

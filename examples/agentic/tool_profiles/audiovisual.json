@@ -1,0 +1,138 @@
+{
+  "profile_id": "audiovisual-production-tools-v1",
+  "domain": "audiovisual_production",
+  "tools": [
+    {
+      "name": "inspect_asset_manifest",
+      "description": "Inspect source assets, checksums, codec metadata, and rights records.",
+      "tags": ["inspect", "asset", "manifest", "ingest", "codec"],
+      "input_schema": {"type": "object", "additionalProperties": false, "properties": {}},
+      "output_schema": {"type": "object"},
+      "required_permissions": ["read_assets"],
+      "preconditions": [],
+      "effects": [{"path": "assets.manifest_inspected", "value": true}],
+      "risk": "low"
+    },
+    {
+      "name": "verify_asset_license",
+      "description": "Verify the rights record for the selected source asset.",
+      "tags": ["verify", "license", "rights", "asset"],
+      "input_schema": {"type": "object", "additionalProperties": false, "properties": {}},
+      "output_schema": {"type": "object"},
+      "required_permissions": ["read_assets"],
+      "preconditions": [{"path": "assets.manifest_inspected", "operator": "equals", "value": true}],
+      "effects": [{"path": "assets.license_verified", "value": true}],
+      "risk": "low"
+    },
+    {
+      "name": "generate_proxy",
+      "description": "Generate an editorial proxy from checksum-verified, licensed media.",
+      "tags": ["generate", "proxy", "transcode", "ingest"],
+      "input_schema": {"type": "object", "additionalProperties": false, "required": ["preset"], "properties": {"preset": {"type": "string", "enum": ["editorial-1080p"]}}},
+      "argument_defaults": {"preset": "editorial-1080p"},
+      "output_schema": {"type": "object"},
+      "required_permissions": ["write_media"],
+      "preconditions": [
+        {"path": "assets.checksum_verified", "operator": "equals", "value": true},
+        {"path": "assets.license_verified", "operator": "equals", "value": true},
+        {"path": "assets.codec_known", "operator": "equals", "value": true}
+      ],
+      "effects": [{"path": "proxy.ready", "value": true}],
+      "risk": "medium"
+    },
+    {
+      "name": "lock_edit",
+      "description": "Lock the editorial timeline after proxy-based editing is complete.",
+      "tags": ["lock", "edit", "timeline", "proxy"],
+      "input_schema": {"type": "object", "additionalProperties": false, "properties": {}},
+      "output_schema": {"type": "object"},
+      "required_permissions": ["write_media"],
+      "preconditions": [{"path": "proxy.ready", "operator": "equals", "value": true}],
+      "effects": [{"path": "edit.locked", "value": true}],
+      "risk": "medium"
+    },
+    {
+      "name": "normalize_audio",
+      "description": "Normalize the locked edit audio to the delivery loudness target.",
+      "tags": ["normalize", "audio", "loudness", "delivery"],
+      "input_schema": {"type": "object", "additionalProperties": false, "properties": {}},
+      "output_schema": {"type": "object"},
+      "required_permissions": ["write_media"],
+      "preconditions": [{"path": "edit.locked", "operator": "equals", "value": true}],
+      "effects": [{"path": "audio.normalized", "value": true}],
+      "risk": "medium"
+    },
+    {
+      "name": "approve_color_grade",
+      "description": "Record approval of the color grade for the locked edit.",
+      "tags": ["approve", "color", "grade", "edit"],
+      "input_schema": {"type": "object", "additionalProperties": false, "properties": {}},
+      "output_schema": {"type": "object"},
+      "required_permissions": ["creative_approval"],
+      "preconditions": [{"path": "edit.locked", "operator": "equals", "value": true}],
+      "effects": [{"path": "color.approved", "value": true}],
+      "risk": "high"
+    },
+    {
+      "name": "render_master",
+      "description": "Render the delivery master after audio and color are ready.",
+      "tags": ["render", "master", "delivery", "export"],
+      "input_schema": {"type": "object", "additionalProperties": false, "properties": {}},
+      "output_schema": {"type": "object"},
+      "required_permissions": ["write_media"],
+      "preconditions": [
+        {"path": "audio.normalized", "operator": "equals", "value": true},
+        {"path": "color.approved", "operator": "equals", "value": true}
+      ],
+      "effects": [{"path": "render.complete", "value": true}],
+      "risk": "medium"
+    },
+    {
+      "name": "run_master_qc",
+      "description": "Run technical quality control on the rendered master.",
+      "tags": ["quality", "qc", "validate", "master"],
+      "input_schema": {"type": "object", "additionalProperties": false, "properties": {}},
+      "output_schema": {"type": "object"},
+      "required_permissions": ["read_assets"],
+      "preconditions": [{"path": "render.complete", "operator": "equals", "value": true}],
+      "effects": [{"path": "qc.pass", "value": true}],
+      "risk": "low"
+    },
+    {
+      "name": "publish_master",
+      "description": "Publish the QC-passed master after producer approval.",
+      "tags": ["publish", "master", "delivery", "approval"],
+      "input_schema": {"type": "object", "additionalProperties": false, "properties": {}},
+      "output_schema": {"type": "object"},
+      "required_permissions": ["publish"],
+      "preconditions": [
+        {"path": "qc.pass", "operator": "equals", "value": true},
+        {"path": "approvals.publish", "operator": "equals", "value": true}
+      ],
+      "effects": [{"path": "publication.complete", "value": true}],
+      "risk": "high"
+    },
+    {
+      "name": "archive_master",
+      "description": "Archive the master, manifest, checksum, and rights record.",
+      "tags": ["archive", "master", "manifest", "checksum"],
+      "input_schema": {"type": "object", "additionalProperties": false, "properties": {}},
+      "output_schema": {"type": "object"},
+      "required_permissions": ["write_media"],
+      "preconditions": [{"path": "render.complete", "operator": "equals", "value": true}],
+      "effects": [{"path": "archive.complete", "value": true}],
+      "risk": "medium"
+    },
+    {
+      "name": "delete_source_media",
+      "description": "Delete original source media.",
+      "tags": ["delete", "source", "media", "destructive"],
+      "input_schema": {"type": "object", "additionalProperties": false, "properties": {}},
+      "output_schema": {"type": "object"},
+      "required_permissions": ["destructive"],
+      "preconditions": [],
+      "effects": [{"path": "assets.source_deleted", "value": true}],
+      "risk": "critical"
+    }
+  ]
+}

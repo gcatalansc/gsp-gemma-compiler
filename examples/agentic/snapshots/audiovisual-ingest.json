@@ -1,0 +1,26 @@
+{
+  "snapshot_id": "audiovisual-ingest",
+  "version": "2026.08.13",
+  "captured_at": "2026-08-13T01:00:00Z",
+  "domain": "audiovisual_production",
+  "objective": "Ingest source media without losing rights or integrity evidence.",
+  "state": {
+    "assets": {"manifest_inspected": false, "checksum_verified": true, "license_verified": false, "codec_known": true, "source_deleted": false},
+    "proxy": {"ready": false},
+    "edit": {"locked": false},
+    "audio": {"normalized": false},
+    "color": {"approved": false},
+    "render": {"complete": false},
+    "qc": {"pass": false},
+    "approvals": {"publish": true},
+    "publication": {"complete": false},
+    "archive": {"complete": false}
+  },
+  "granted_permissions": ["read_assets", "write_media", "creative_approval", "publish"],
+  "blocked_tools": ["delete_source_media"],
+  "missing_data": [],
+  "state_provenance": [
+    {"path": "assets.checksum_verified", "source": "audiovisual_operations.md", "quote": "The source checksum was verified at ingest.", "status": "current", "authority": "asset_manifest"},
+    {"path": "assets.license_verified", "source": "audiovisual_operations.md", "quote": "The rights record has not yet been verified.", "status": "current", "authority": "rights_manifest"}
+  ]
+}

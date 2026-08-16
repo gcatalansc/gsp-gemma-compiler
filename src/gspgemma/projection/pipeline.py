@@ -251,6 +251,27 @@ def route_auto_decision(
     overlap = lexical_overlap_against_evidence(query, evidence_bundle)
     noise_signal = evidence_noise_signal(evidence_bundle)
     policy_like = policy_like_signal(query, evidence_bundle)
+    reasoning_contract = (
+        (projection_bundle or {}).get("profile", {}).get("reasoning_packet", {}).get(
+            "reasoning_contract", {}
+        )
+    )
+    reasoning_intents = set(reasoning_contract.get("task_intents", []))
+    high_cognitive_intents = {
+        "audit",
+        "bounded_explanation",
+        "comparison",
+        "decision",
+        "diagnosis",
+        "evidence_sufficiency",
+        "evidence_filtering",
+        "failure_analysis",
+        "prioritization",
+        "scope_decision",
+        "sequence",
+        "triage",
+        "version_resolution",
+    }
     strict_citation_requested = has_any_term(
         normalized,
         [
@@ -286,7 +307,26 @@ def route_auto_decision(
         and strict_citation_requested
         and has_any_term(normalized, ["multi-stage", "multi stage", "portfolio story", "plan"])
     )
-    if conflict_requested or task_class in {"version_conflict", "contradiction"}:
+    if "bounded_explanation" in reasoning_intents:
+        route = "rag"
+        reason = "narrative_explanation_prefers_plain_retrieval"
+    elif (
+        "version_resolution" in reasoning_intents
+        and overlap >= 0.45
+    ):
+        route = "rag"
+        reason = "high_lexical_overlap_version_resolution_prefers_plain_retrieval"
+    elif (
+        reasoning_intents & {"comparison", "sequence"}
+        and overlap >= 0.45
+        and not strict_citation_requested
+    ):
+        route = "rag"
+        reason = "high_lexical_overlap_structural_task_prefers_plain_retrieval"
+    elif reasoning_intents & high_cognitive_intents:
+        route = "compiled"
+        reason = "reasoning_contract_high_cognitive_task"
+    elif conflict_requested or task_class in {"version_conflict", "contradiction"}:
         route = "compiled"
         reason = "query_explicitly_requests_conflict_or_version_resolution"
     elif noisy_audit_requested:
@@ -321,16 +361,11 @@ def route_auto_decision(
         reason = "default_to_compiled_for_structured_answer_control"
     sufficiency_gate = compiled_sufficiency_gate(projection_bundle)
     pre_gate_route = route
-    gate_override = (
-        route == "compiled"
-        and sufficiency_gate["status"] == "fail"
-        and (conflict_requested or structured_cited_plan)
-        and int(sufficiency_gate.get("citable_unit_count") or 0) >= 3
-        and float(sufficiency_gate.get("required_coverage_rate") or 0.0) >= 0.5
-    )
-    if route == "compiled" and sufficiency_gate["status"] == "fail" and not gate_override:
+    gate_override = False
+    if route == "compiled" and sufficiency_gate["status"] == "fail":
         route = "rag"
         reason = "compiled_evidence_insufficient_fallback_to_rag"
+        gate_override = True
     return {
         "route_label": f"{route}_recommended",
         "selected_mode": route,
@@ -365,6 +400,61 @@ def compiled_sufficiency_gate(
             "required_coverage_rate": None,
         }
     profile = projection_bundle.get("profile", {})
+    reasoning_packet = profile.get("reasoning_packet", {})
+    reasoning_contract = reasoning_packet.get("reasoning_contract", {})
+    if reasoning_packet and reasoning_contract:
+        facts = reasoning_packet.get("facts", [])
+        coverage_rate = float(reasoning_contract.get("role_coverage_rate", 0.0))
+        reasoning_minimum_coverage = 1.0
+        query_concepts = list(reasoning_contract.get("query_concepts", []))
+        covered_query_concepts = list(
+            reasoning_contract.get("covered_query_concepts", [])
+        )
+        query_concept_coverage = (
+            len(covered_query_concepts) / len(query_concepts)
+            if query_concepts
+            else 1.0
+        )
+        missing_roles = [
+            str(role) for role in reasoning_contract.get("missing_required_roles", [])
+        ]
+        citable_facts = [fact for fact in facts if fact.get("evidence_id")]
+        reasons = []
+        if not facts:
+            reasons.append("no_reasoning_facts_selected")
+        if len(citable_facts) != len(facts):
+            reasons.append("reasoning_facts_without_citation_binding")
+        if coverage_rate < reasoning_minimum_coverage:
+            reasons.append("reasoning_role_coverage_below_threshold")
+        if query_concept_coverage < 0.05:
+            reasons.append("reasoning_query_concept_coverage_below_threshold")
+        status = "pass" if not reasons else "fail"
+        return {
+            "status": status,
+            "reason": "reasoning_packet_sufficient" if status == "pass" else reasons[0],
+            "reasons": reasons,
+            "gate_type": "reasoning_contract_v1",
+            "minimum_required_coverage": reasoning_minimum_coverage,
+            "required_count": len(
+                reasoning_contract.get("required_evidence_roles", [])
+            ),
+            "covered_required_count": len(
+                reasoning_contract.get("covered_required_roles", [])
+            ),
+            "required_coverage_rate": round(coverage_rate, 6),
+            "query_concept_coverage_rate": round(query_concept_coverage, 6),
+            "minimum_query_concept_coverage": 0.05,
+            "selected_unit_count": len(facts),
+            "citable_unit_count": len(citable_facts),
+            "missing_obligations": missing_roles,
+            "missing_reasoning_roles": missing_roles,
+            "abstention_recommended": bool(
+                reasoning_contract.get("abstention_recommended", False)
+            ),
+            "missing_query_concepts": list(
+                reasoning_contract.get("missing_query_concepts", [])
+            ),
+        }
     plan = profile.get("answer_plan", {})
     slots = {str(item.get("slot_id", "")): item for item in plan.get("question_slots", [])}
     required_rows = [
@@ -1828,8 +1918,9 @@ def role_for_card(card: dict[str, Any], task_class: str) -> str:
     return "answer_fact"
 
 
-DEFAULT_SELECTOR_STRATEGY = "marginal_packer_v1"
 OLD_SELECTOR_STRATEGY = "old_slot_selector_v3"
+MARGINAL_SELECTOR_STRATEGY = "marginal_packer_v1"
+DEFAULT_SELECTOR_STRATEGY = OLD_SELECTOR_STRATEGY
 SELECTION_DECISION_LOG_VERSION = "selection-decision-log-v4"
 
 
@@ -2242,12 +2333,17 @@ def normative_surface(card: dict[str, Any]) -> bool:
 
 def noise_penalty_for_card(card: dict[str, Any], query: str) -> int:
     surface = normalize_label(card_semantic_surface(card))
+    normalized_query = normalize_label(query)
+    conflict_requested = has_any_term(
+        normalized_query,
+        ["contradiction", "contradictory", "conflict", "legacy", "obsolete", "version"],
+    )
     penalty = 0
-    if is_non_authoritative_distractor_card(card):
+    if is_non_authoritative_distractor_card(card) and not conflict_requested:
         penalty += 5
-    if "draft memo" in surface and "draft memo" not in normalize_label(query):
+    if "draft memo" in surface and not conflict_requested:
         penalty += 3
-    if "obsolete" in surface and not has_any_term(query, ["obsolete", "legacy", "contradict"]):
+    if "obsolete" in surface and not conflict_requested:
         penalty += 2
     return penalty
 
@@ -2307,6 +2403,7 @@ def marginal_candidate_decision(
     covered_obligations: set[str],
     selected_sources: set[str],
     covered_entities: set[str],
+    covered_query_terms: set[str],
     selected_cards: list[dict[str, Any]],
 ) -> dict[str, Any]:
     slot_matches = [
@@ -2321,13 +2418,18 @@ def marginal_candidate_decision(
     ]
     obligation_matches = sorted(card_obligations(card))
     new_obligations = [item for item in obligation_matches if item not in covered_obligations]
-    entity_terms = card_entity_terms(card)
+    query_terms = normalized_tokens(query)
+    card_terms = normalized_tokens(card_semantic_surface(card))
+    query_overlap_terms = sorted(query_terms & card_terms)
+    new_query_terms = sorted((query_terms & card_terms) - covered_query_terms)
+    entity_terms = card_entity_terms(card) & query_terms
     new_entities = sorted(entity_terms - covered_entities)
     source_id = source_key_for_card(card)
     source_diversity_gain = 1 if source_id and source_id not in selected_sources else 0
     slot_gain = sum(1 for item in slot_matches if item["new"])
     obligation_gain = len(new_obligations)
     entity_gain = min(3, len(new_entities))
+    query_term_gain = min(4, len(new_query_terms))
     constraint_gain = 2 if str(card.get("claim_type", "")) == "negative_constraint" else 0
     modality_gain = 1 if normative_surface(card) else 0
     version_gain = 1 if version_surface(card) else 0
@@ -2336,10 +2438,11 @@ def marginal_candidate_decision(
     redundancy_penalty = redundancy_penalty_for_card(card, selected_cards)
     noise_penalty = noise_penalty_for_card(card, query)
     score_total = (
-        slot_gain * 6
-        + obligation_gain * 4
+        slot_gain * 8
+        + obligation_gain * 6
+        + query_term_gain * 4
         + entity_gain * 2
-        + source_diversity_gain * 2
+        + source_diversity_gain
         + constraint_gain
         + modality_gain
         + version_gain
@@ -2359,6 +2462,9 @@ def marginal_candidate_decision(
         "obligation_matches": obligation_matches,
         "new_entity_gain": len(new_entities),
         "new_entities": new_entities,
+        "query_overlap_terms": query_overlap_terms,
+        "new_query_term_gain": len(new_query_terms),
+        "new_query_terms": new_query_terms,
         "source_diversity_gain": source_diversity_gain,
         "constraint_gain": constraint_gain,
         "modality_gain": modality_gain,
@@ -2442,7 +2548,8 @@ def select_pairs_for_answer_plan_marginal(
     expected_claims: list[str] | None,
     min_cards: int = 0,
 ) -> tuple[list[tuple[dict[str, Any], dict[str, Any], dict[str, Any]]], dict[str, Any]]:
-    if not os.environ.get("GSPGEMMA_OBLIGATION_PROFILE"):
+    task_class = classify_task(query, category)
+    if task_class == "exact_enumeration":
         selected, answer_plan = select_pairs_for_answer_plan_old(
             candidate_pairs,
             query=query,
@@ -2450,8 +2557,13 @@ def select_pairs_for_answer_plan_marginal(
             limit=limit,
             expected_claims=expected_claims,
         )
-        return selected, {**answer_plan, "selection_algorithm": DEFAULT_SELECTOR_STRATEGY}
-    task_class = classify_task(query, category)
+        return selected, {
+            **answer_plan,
+            "plan_id": "gspgemma-answer-plan-v4",
+            "selection_algorithm": MARGINAL_SELECTOR_STRATEGY,
+            "requested_selector_strategy": MARGINAL_SELECTOR_STRATEGY,
+            "executed_selector_strategy": "marginal_packer_v1:exact_enumeration_adapter",
+        }
     slots = list(extract_question_slots(query, category))
     obligations = obligations_for_query(query, category)
     fallback_slot = {
@@ -2467,6 +2579,7 @@ def select_pairs_for_answer_plan_marginal(
     covered_slot_ids: set[str] = set()
     covered_obligations: set[str] = set()
     covered_entities: set[str] = set()
+    covered_query_terms: set[str] = set()
     remaining = list(candidate_pairs)
     runtime_events: list[dict[str, Any]] = []
 
@@ -2482,6 +2595,7 @@ def select_pairs_for_answer_plan_marginal(
                     covered_obligations=covered_obligations,
                     selected_sources=selected_sources,
                     covered_entities=covered_entities,
+                    covered_query_terms=covered_query_terms,
                     selected_cards=selected_cards,
                 ),
                 frame,
@@ -2503,13 +2617,27 @@ def select_pairs_for_answer_plan_marginal(
             reverse=True,
         )
         decision, frame, card = scored[0]
+        has_marginal_task_gain = bool(
+            any(item["new"] for item in decision["slot_matches"])
+            or any(
+                item not in covered_obligations
+                for item in decision["obligation_matches"]
+            )
+            or decision["new_query_term_gain"]
+        )
         minimum_score = -2 if len(selected) < min_cards else 1
-        if decision["score_total"] < minimum_score:
+        if decision["score_total"] < minimum_score or (
+            not has_marginal_task_gain and len(selected) >= min_cards
+        ):
             runtime_events.append(
                 {
                     "step": len(runtime_events) + 1,
                     "event": "selection_stopped",
-                    "reason": "best_score_below_threshold",
+                    "reason": (
+                        "no_new_task_coverage"
+                        if not has_marginal_task_gain
+                        else "best_score_below_threshold"
+                    ),
                     "minimum_score": minimum_score,
                     "best_candidate": decision,
                     "pre_state": {
@@ -2554,6 +2682,9 @@ def select_pairs_for_answer_plan_marginal(
         selected_cards.append(card)
         selected_sources.add(source_key_for_card(card))
         covered_entities |= card_entity_terms(card)
+        covered_query_terms |= normalized_tokens(query) & normalized_tokens(
+            card_semantic_surface(card)
+        )
         covered_obligations |= card_obligations(card)
         for matched_slot in matching_slots:
             covered_slot_ids.add(str(matched_slot.get("slot_id", "")))
@@ -2613,7 +2744,9 @@ def select_pairs_for_answer_plan_marginal(
             "development_plan": "structured_plan",
         }.get(task_class, "short_answer"),
         "question_slots": slots,
-        "selection_algorithm": DEFAULT_SELECTOR_STRATEGY,
+        "selection_algorithm": MARGINAL_SELECTOR_STRATEGY,
+        "requested_selector_strategy": MARGINAL_SELECTOR_STRATEGY,
+        "executed_selector_strategy": MARGINAL_SELECTOR_STRATEGY,
         "coverage_matrix": coverage_rows,
         "selection_runtime_events": runtime_events,
         "forbidden_outputs": [
@@ -2644,11 +2777,16 @@ def select_pairs_for_answer_plan(
             limit=limit,
             expected_claims=expected_claims,
         )
-        return selected, {**answer_plan, "selection_algorithm": OLD_SELECTOR_STRATEGY}
-    if selector_strategy != DEFAULT_SELECTOR_STRATEGY:
+        return selected, {
+            **answer_plan,
+            "selection_algorithm": OLD_SELECTOR_STRATEGY,
+            "requested_selector_strategy": selector_strategy,
+            "executed_selector_strategy": OLD_SELECTOR_STRATEGY,
+        }
+    if selector_strategy != MARGINAL_SELECTOR_STRATEGY:
         raise ValueError(
             f"Unknown selector_strategy={selector_strategy!r}. "
-            f"Expected {DEFAULT_SELECTOR_STRATEGY!r} or {OLD_SELECTOR_STRATEGY!r}."
+            f"Expected {MARGINAL_SELECTOR_STRATEGY!r} or {OLD_SELECTOR_STRATEGY!r}."
         )
     return select_pairs_for_answer_plan_marginal(
         candidate_pairs,
@@ -2713,6 +2851,11 @@ def build_selection_decision_log(
             covered_obligations=covered_obligations,
             selected_sources=selected_sources,
             covered_entities=covered_entities,
+            covered_query_terms=query_terms & set().union(
+                *(normalized_tokens(card_semantic_surface(item)) for item in selected_cards)
+            )
+            if selected_cards
+            else set(),
             selected_cards=[item for item in selected_cards if item.get("frame_id") != frame_id],
         )
         slot_matches = [
@@ -2763,6 +2906,7 @@ def build_selection_decision_log(
                 "decision_time_pre_state": decision_time.get("pre_state", {}),
                 "post_hoc_score": marginal,
                 "new_entity_gain": marginal["new_entity_gain"],
+                "new_query_term_gain": marginal["new_query_term_gain"],
                 "source_diversity_gain": marginal["source_diversity_gain"],
                 "constraint_gain": marginal["constraint_gain"],
                 "modality_gain": marginal["modality_gain"],
@@ -3172,6 +3316,7 @@ def build_task_projection(
     expected_claims: list[str] | None = None,
     selector_strategy: str = DEFAULT_SELECTOR_STRATEGY,
     projection_card_target: int | None = None,
+    reasoning_packet: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     include_flagged = category in {"contradiction", "version_conflict"}
     frames = projection_frames(compilation_bundle, include_flagged=include_flagged)
@@ -3286,6 +3431,25 @@ def build_task_projection(
             }
         )
 
+    if reasoning_packet:
+        existing_refs = {str(item.get("source_ref", "")) for item in injected_blocks}
+        for fact in reasoning_packet.get("facts", []):
+            evidence_id = str(fact.get("evidence_id", ""))
+            fact_id = str(fact.get("fact_id", ""))
+            if evidence_id:
+                mandatory_citations.append(evidence_id)
+            source_ref = f"proposition://{fact_id}"
+            if fact_id and source_ref not in existing_refs:
+                injected_blocks.append(
+                    {
+                        "block_id": f"sem-{len(injected_blocks) + 1:03d}",
+                        "role": "evidence",
+                        "tokens": estimate_tokens(str(fact.get("text", ""))),
+                        "source_ref": source_ref,
+                    }
+                )
+                existing_refs.add(source_ref)
+
     uncertainty_notes = [
         {
             "frame_id": frame["frame_id"],
@@ -3334,6 +3498,11 @@ def build_task_projection(
             "accepted_frame_count": len(claim_cards),
             "total_frame_count": len(compilation_bundle.get("frames", [])),
             "selection_strategy": selector_strategy,
+            "requested_selector_strategy": selector_strategy,
+            "executed_selector_strategy": answer_plan.get(
+                "executed_selector_strategy",
+                answer_plan.get("selection_algorithm", "unknown"),
+            ),
             "selection_card_limit": max_cards,
             "selection_card_target": min_cards,
             "is_multi_hop": is_multi_hop,
@@ -3362,6 +3531,7 @@ def build_task_projection(
             "answer_contract": answer_contract,
             "answer_units": answer_units,
             "answer_skeleton": answer_skeleton,
+            **({"reasoning_packet": reasoning_packet} if reasoning_packet else {}),
             "plan_summary": {
                 "required_unit_count": len(answer_units),
                 "mandatory_citation_count": len(set(mandatory_citations)),

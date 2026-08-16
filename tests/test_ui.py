@@ -100,6 +100,90 @@ def seed_reports(root) -> None:
         json.dumps({"checked_count": 2}),
         encoding="utf-8",
     )
+    (root / "semantic_heldout_benchmark.json").write_text(
+        json.dumps(
+            {
+                "status": "pass",
+                "paired_count": 20,
+                "expected_pairs": 20,
+                "paired_metrics": {
+                    "quality_content": {
+                        "mean": 0.12,
+                        "ci_low": 0.04,
+                        "ci_high": 0.20,
+                    }
+                },
+                "wins_ties_losses": {"compiled_wins": 14, "ties": 2, "rag_wins": 4},
+                "verdict": {"public_claim_ready": True},
+            }
+        ),
+        encoding="utf-8",
+    )
+    (root / "semantic_repeatability.json").write_text(
+        json.dumps(
+            {
+                "status": "pass",
+                "e2b": {
+                    "run_count": 3,
+                    "question_count": 20,
+                    "question_mean_metrics": {
+                        "quality_content": {
+                            "mean": 0.10,
+                            "ci_low": 0.03,
+                            "ci_high": 0.17,
+                        }
+                    },
+                },
+                "verdict": {"repeatability_gate_pass": True},
+            }
+        ),
+        encoding="utf-8",
+    )
+    (root / "semantic_router_benchmark.json").write_text(
+        json.dumps(
+            {
+                "status": "pass",
+                "paired_metrics": {"quality_content": {"mean": 0.04}},
+                "route_summary": {
+                    "selected_mode_counts": {"rag": 12, "compiled": 8},
+                    "mean_compilation_cost_ms": 42.0,
+                },
+                "verdict": {
+                    "operational_gate_pass": True,
+                    "public_router_claim_ready": False,
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+    (root / "agentic_metrics.json").write_text(
+        json.dumps(
+            {
+                "status": "pass",
+                "provider": "ollama",
+                "model": "gemma4:e2b",
+                "checked_count": 18,
+                "metrics": {
+                    "agent-rag": {
+                        "task_success_rate": 0.1,
+                        "prompt_token_count": 3000,
+                        "pipeline_latency_ms": 8000,
+                    },
+                    "agent-gsp": {
+                        "task_success_rate": 0.9,
+                        "prompt_token_count": 1500,
+                        "pipeline_latency_ms": 9000,
+                    },
+                },
+                "paired_metrics": {"task_success_rate": {"mean": 0.8}},
+                "verdict": {
+                    "operational_gate_pass": True,
+                    "publication_gate_pass": True,
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
     (root / "trace.json").write_text(
         json.dumps(
             {
@@ -398,6 +482,8 @@ def test_write_ui_assets_embeds_reports(tmp_path) -> None:
     assert "claim_cards" in html
     assert "coverage_summary" in html
     assert "selection_decision_log" in html
+    assert "reasoning_contract" in html
+    assert "deterministic_support_audit" in html
     assert "rejected_with_obligation_matches" in html
     assert "model_repair_attempt" in html
     assert "primary_unit_coverage" in html
@@ -407,6 +493,24 @@ def test_write_ui_assets_embeds_reports(tmp_path) -> None:
     assert "primary_answer_before_finalization" in html
     assert "Development Audit" in html
     assert "Robustness" in html
+    assert "Held-out Semantic Signal" in html
+    assert "semantic_heldout" in html
+    assert "semantic.verdict?.public_claim_ready" in html
+    assert "Repeatability Signal" in html
+    assert "semantic_repeatability" in html
+    assert "Adaptive Router Signal" in html
+    assert "semantic_router" in html
+    assert "routing_decided_before_generation" in html
+    assert "Agentic Environment Grounding" in html
+    assert "modesForQuestion(question).map" in html
+    assert 'innerHTML = modes.map' not in html
+    assert "compiled_action_program" in html
+    assert "primary_model_proposal" in html
+    assert "deterministic_simulation" in html
+    assert data["agentic"]["metrics"]["agent-gsp"]["task_success_rate"] == 0.9
+    assert data["semantic_repeatability"]["e2b"]["run_count"] == 3
+    assert data["semantic_router"]["route_summary"]["selected_mode_counts"]["rag"] == 12
+    assert data["semantic_heldout"]["paired_count"] == 20
     assert "Top-k sensitivity" in html
     assert "Ablations" in html
     assert "architecture_portable_signal" in html

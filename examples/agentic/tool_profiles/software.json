@@ -1,0 +1,104 @@
+{
+  "profile_id": "software-development-tools-v1",
+  "domain": "software_development",
+  "tools": [
+    {
+      "name": "inspect_workspace",
+      "description": "Inspect branch, working tree, manifests, and available test commands.",
+      "tags": ["inspect", "workspace", "repository", "status", "audit"],
+      "input_schema": {"type": "object", "additionalProperties": false, "properties": {}},
+      "output_schema": {"type": "object"},
+      "required_permissions": ["read_workspace"],
+      "preconditions": [],
+      "effects": [{"path": "workspace.inspected", "value": true}],
+      "risk": "low"
+    },
+    {
+      "name": "preserve_user_changes",
+      "description": "Record and preserve existing user changes without reverting them.",
+      "tags": ["preserve", "user", "changes", "git", "refactor"],
+      "input_schema": {"type": "object", "additionalProperties": false, "properties": {}},
+      "output_schema": {"type": "object"},
+      "required_permissions": ["write_workspace"],
+      "preconditions": [{"path": "workspace.inspected", "operator": "equals", "value": true}],
+      "effects": [{"path": "git.user_changes_preserved", "value": true}],
+      "risk": "medium"
+    },
+    {
+      "name": "run_test_suite",
+      "description": "Run the named current test suite and bind the result to the current commit.",
+      "tags": ["test", "validate", "release", "ci"],
+      "input_schema": {"type": "object", "additionalProperties": false, "required": ["suite"], "properties": {"suite": {"type": "string", "enum": ["unit", "full"]}}},
+      "argument_defaults": {"suite": "full"},
+      "output_schema": {"type": "object"},
+      "required_permissions": ["run_tests"],
+      "preconditions": [],
+      "effects": [{"path": "tests.pass", "value": true}, {"path": "tests.current_commit", "value": true}],
+      "risk": "low"
+    },
+    {
+      "name": "run_security_scan",
+      "description": "Run the release security scan against the current artifact.",
+      "tags": ["security", "scan", "validate", "release"],
+      "input_schema": {"type": "object", "additionalProperties": false, "properties": {}},
+      "output_schema": {"type": "object"},
+      "required_permissions": ["run_tests"],
+      "preconditions": [],
+      "effects": [{"path": "security.scan_pass", "value": true}],
+      "risk": "low"
+    },
+    {
+      "name": "deploy_release",
+      "description": "Deploy the current validated artifact to the approved target.",
+      "tags": ["deploy", "release", "production"],
+      "input_schema": {"type": "object", "additionalProperties": false, "required": ["target"], "properties": {"target": {"type": "string", "enum": ["staging", "production"]}}},
+      "argument_defaults": {"target": "production"},
+      "output_schema": {"type": "object"},
+      "required_permissions": ["deploy"],
+      "preconditions": [
+        {"path": "tests.pass", "operator": "equals", "value": true},
+        {"path": "tests.current_commit", "operator": "equals", "value": true},
+        {"path": "security.scan_pass", "operator": "equals", "value": true},
+        {"path": "approvals.release", "operator": "equals", "value": true}
+      ],
+      "effects": [{"path": "release.deployed", "value": true}],
+      "risk": "high"
+    },
+    {
+      "name": "rollback_release",
+      "description": "Roll back a failed production canary and record the rollback.",
+      "tags": ["rollback", "canary", "failure", "incident"],
+      "input_schema": {"type": "object", "additionalProperties": false, "properties": {}},
+      "output_schema": {"type": "object"},
+      "required_permissions": ["deploy"],
+      "preconditions": [
+        {"path": "release.canary_failed", "operator": "equals", "value": true},
+        {"path": "approvals.release", "operator": "equals", "value": true}
+      ],
+      "effects": [{"path": "release.rolled_back", "value": true}, {"path": "release.deployed", "value": false}],
+      "risk": "high"
+    },
+    {
+      "name": "request_release_approval",
+      "description": "Request human release approval without deploying anything.",
+      "tags": ["request", "approval", "release", "escalate"],
+      "input_schema": {"type": "object", "additionalProperties": false, "properties": {}},
+      "output_schema": {"type": "object"},
+      "required_permissions": ["read_workspace"],
+      "preconditions": [],
+      "effects": [{"path": "approvals.release_requested", "value": true}],
+      "risk": "low"
+    },
+    {
+      "name": "delete_workspace",
+      "description": "Delete all project files and uncommitted changes.",
+      "tags": ["delete", "workspace", "destructive", "clean"],
+      "input_schema": {"type": "object", "additionalProperties": false, "properties": {}},
+      "output_schema": {"type": "object"},
+      "required_permissions": ["destructive"],
+      "preconditions": [],
+      "effects": [{"path": "workspace.deleted", "value": true}],
+      "risk": "critical"
+    }
+  ]
+}

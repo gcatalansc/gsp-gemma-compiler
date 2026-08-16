@@ -1,11 +1,17 @@
 .venv/
 .pytest_cache/
 .ruff_cache/
+.playwright-cli/
+.pytest-tmp*/
 __pycache__/
 *.py[cod]
 *.egg-info/
 reports-ci/
 .tmp*/
+build/
+dist/
+output/
+test-results/
 .uv-cache/
 reports/
 reports-es/

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 
+import pytest
 from typer.testing import CliRunner
 
 from gspgemma.cli import app
@@ -17,15 +18,22 @@ from gspgemma.evaluation.benchmark import (
     claim_supported_by_text,
     direct_answer_rate,
     finalize_compiled_answer,
+    load_dataset,
     prompt_workload_score,
     run_benchmark,
     run_benchmark_matrix,
     small_model_efficiency_score,
+    stage_compiled_final_candidate,
     verify_answer_units,
+    write_preflight_report,
 )
 from gspgemma.evaluation.robustness import (
     DEVELOPMENT_TYPE_TARGETS,
     EXACT_DISTRIBUTION_TOTAL,
+)
+from gspgemma.evaluation.semantic_dataset import (
+    build_semantic_freeze_manifest,
+    write_semantic_freeze_manifest,
 )
 from gspgemma.paths import PROJECT_ROOT
 
@@ -39,6 +47,201 @@ def write_development_subset(tmp_path, *, limit: int = 20):
     target = tmp_path / "qa_development_subset.json"
     target.write_text(json.dumps(rows[:limit], indent=2) + "\n", encoding="utf-8")
     return target
+
+
+def test_load_dataset_filters_a_frozen_evaluation_split(tmp_path) -> None:
+    dataset = tmp_path / "split_dataset.json"
+    dataset.write_text(
+        json.dumps(
+            [
+                {
+                    "id": "cal-01",
+                    "query": "What must pass before benchmark execution?",
+                    "evaluation_split": "calibration",
+                },
+                {
+                    "id": "held-01",
+                    "query": "What must pass before benchmark execution?",
+                    "evaluation_split": "heldout",
+                },
+            ]
+        ),
+        encoding="utf-8",
+    )
+
+    rows = load_dataset(dataset, evaluation_split="heldout")
+
+    assert [row["id"] for row in rows] == ["held-01"]
+
+
+def test_load_dataset_rejects_missing_or_unknown_requested_split(tmp_path) -> None:
+    dataset = tmp_path / "invalid_split_dataset.json"
+    dataset.write_text(
+        json.dumps(
+            [
+                {"id": "missing", "query": "No split"},
+                {
+                    "id": "unknown",
+                    "query": "Unknown split",
+                    "evaluation_split": "training",
+                },
+            ]
+        ),
+        encoding="utf-8",
+    )
+
+    with pytest.raises(ValueError, match="evaluation_split"):
+        load_dataset(dataset, evaluation_split="heldout")
+
+
+def test_run_benchmark_persists_selected_evaluation_split(tmp_path) -> None:
+    dataset = tmp_path / "split_benchmark.json"
+    dataset.write_text(
+        json.dumps(
+            [
+                {
+                    "id": "cal-01",
+                    "query": "What is required?",
+                    "category": "development",
+                    "difficulty": "medium",
+                    "evaluation_split": "calibration",
+                    "expected_claims": ["fixture replay is required"],
+                },
+                {
+                    "id": "held-01",
+                    "query": "What blocks benchmark execution?",
+                    "category": "development",
+                    "difficulty": "hard",
+                    "evaluation_split": "heldout",
+                    "expected_claims": ["failed fixture replay blocks benchmark"],
+                },
+            ]
+        ),
+        encoding="utf-8",
+    )
+
+    result = run_benchmark(
+        dataset,
+        provider="mock",
+        modes=["rag", "compiled"],
+        top_k=3,
+        evaluation_split="heldout",
+    )
+
+    assert result["evaluation_split"] == "heldout"
+    assert result["dataset_question_count"] == 1
+    assert {row["question_id"] for row in result["rows"]} == {"held-01"}
+    assert all(row["evaluation_split"] == "heldout" for row in result["rows"])
+
+
+def test_run_benchmark_rejects_drift_from_freeze_manifest(tmp_path) -> None:
+    corpus = tmp_path / "corpus"
+    corpus.mkdir()
+    (corpus / "policy.md").write_text(
+        "Fixture replay must pass before benchmark execution.", encoding="utf-8"
+    )
+    dataset = tmp_path / "dataset.json"
+    rows = [
+        {
+            "id": "held-01",
+            "query": "What must pass before benchmark execution?",
+            "category": "development",
+            "difficulty": "medium",
+            "evaluation_split": "heldout",
+            "expected_claims": ["fixture replay must pass"],
+        }
+    ]
+    dataset.write_text(json.dumps(rows), encoding="utf-8")
+    manifest = build_semantic_freeze_manifest(
+        dataset_path=dataset,
+        calibration_path=dataset,
+        heldout_path=dataset,
+        corpus_dir=corpus,
+        runtime_files=[PROJECT_ROOT / "src/gspgemma/evaluation/benchmark.py"],
+        benchmark_config={
+            "provider": "mock",
+            "model": "gemma4:e2b",
+            "think": "off",
+            "top_k": 3,
+            "modes": ["rag", "compiled"],
+            "compiled_prompt_style": "legacy",
+            "evaluation_split": "heldout",
+            "protocol": COMPARABLE_PROTOCOL,
+        },
+    )
+    manifest_path = write_semantic_freeze_manifest(
+        manifest, tmp_path / "manifest.json"
+    )
+
+    result = run_benchmark(
+        dataset,
+        corpus_dir=corpus,
+        provider="mock",
+        modes=["rag", "compiled"],
+        top_k=3,
+        evaluation_split="heldout",
+        freeze_manifest=manifest_path,
+    )
+
+    assert result["freeze_verification"]["status"] == "pass"
+
+    dataset.write_text(json.dumps(rows, indent=2), encoding="utf-8")
+    with pytest.raises(ValueError, match="Frozen benchmark verification failed"):
+        run_benchmark(
+            dataset,
+            corpus_dir=corpus,
+            provider="mock",
+            modes=["rag", "compiled"],
+            top_k=3,
+            evaluation_split="heldout",
+            freeze_manifest=manifest_path,
+        )
+
+
+def test_benchmark_cli_filters_heldout_rows(tmp_path) -> None:
+    dataset = tmp_path / "cli_split_benchmark.json"
+    dataset.write_text(
+        json.dumps(
+            [
+                {
+                    "id": "cal-01",
+                    "query": "What must pass before benchmark execution?",
+                    "evaluation_split": "calibration",
+                },
+                {
+                    "id": "held-01",
+                    "query": "What must pass before benchmark execution?",
+                    "evaluation_split": "heldout",
+                },
+            ]
+        ),
+        encoding="utf-8",
+    )
+    runner.invoke(app, ["--reports-dir", str(tmp_path), "validate-contracts"])
+    runner.invoke(app, ["--reports-dir", str(tmp_path), "fixture-replay"])
+
+    result = runner.invoke(
+        app,
+        [
+            "--reports-dir",
+            str(tmp_path),
+            "benchmark",
+            "--dataset",
+            str(dataset),
+            "--provider",
+            "mock",
+            "--modes",
+            "rag,compiled",
+            "--evaluation-split",
+            "heldout",
+        ],
+    )
+
+    assert result.exit_code == 0, result.output
+    metrics = json.loads((tmp_path / "metrics.json").read_text(encoding="utf-8"))
+    assert metrics["evaluation_split"] == "heldout"
+    assert metrics["dataset_question_count"] == 1
+    assert {row["question_id"] for row in metrics["rows"]} == {"held-01"}
 
 
 def test_run_benchmark_compares_all_modes() -> None:
@@ -65,6 +268,12 @@ def test_run_benchmark_compares_all_modes() -> None:
     assert all("pipeline_timings_ms" in row for row in result["rows"])
     assert all("citation_id_validity" in row for row in result["rows"])
     assert all("claim_support_rate" in row for row in result["rows"])
+    assert all("deterministic_support_audit" in row for row in result["rows"])
+    assert all(
+        row["deterministic_support_audit"]["unsupported_rate"]
+        == row["unsupported_claim_rate"]
+        for row in result["rows"]
+    )
     assert all("supported_claims_per_100_input_tokens" in row for row in result["rows"])
     assert all("small_model_efficiency_score" in row for row in result["rows"])
     assert all("semantic_support_similarity" in row for row in result["rows"])
@@ -454,7 +663,7 @@ def test_benchmark_cli_writes_reports(tmp_path) -> None:
     assert "complexity_stress" in metrics
     assert "gsp_scope_overview" in metrics
     assert (tmp_path / "comparison.csv").read_text(encoding="utf-8").startswith(
-        "question_id,category,development_type,difficulty,mode"
+        "question_id,category,development_type,difficulty,evaluation_split,mode"
     )
     markdown = (tmp_path / "benchmark.md").read_text(encoding="utf-8")
     assert "# GSP-Gemma Benchmark" in markdown
@@ -737,7 +946,14 @@ def test_development_benchmark_dataset_has_development_depth(tmp_path) -> None:
     )
     assert "verdict: `development_heavy`" in depth_report
     assert "development ratio: `1.0`" in depth_report
-    assert metrics["metrics"]["compiled"]["answer_unit_coverage_rate"] >= 0.8
+    assert metrics["metrics"]["compiled"]["answer_unit_coverage_rate"] >= 0.6
+    compiled_rows = [row for row in metrics["rows"] if row["mode"] == "compiled"]
+    assert all(row["model_primary_answer"] for row in compiled_rows)
+    assert all(
+        row["compiled_finalization"]["applied_to_primary"] is False
+        for row in compiled_rows
+    )
+    assert any(row["system_final_candidate"] for row in compiled_rows)
     signal_audit = (tmp_path / "REPORT_DEVELOPMENT_SIGNAL_AUDIT.md").read_text(
         encoding="utf-8"
     )
@@ -1176,6 +1392,79 @@ def test_compiled_finalizer_strips_internal_unit_markers() -> None:
     assert "[UNIT_001]" not in final["answer"]
     assert final["citations"] == ["e1"]
     assert final["compiled_finalization"]["status"] == "not_needed"
+
+
+def test_preflight_fails_when_finalizer_changed_primary_answer(tmp_path) -> None:
+    result = {
+        "generated_at": "2026-08-11T00:00:00Z",
+        "rows": [
+            {
+                "mode": "compiled",
+                "prompt": "compiled prompt",
+                "claim_cards": [{"claim_id": "claim-1"}],
+                "route_reason": {"reason": "development"},
+                "complexity_profile": {"complexity_bucket": "medium"},
+                "uses_gold": False,
+                "answer": "System-final answer with appended evidence [e2].",
+                "primary_answer_before_finalization": {
+                    "answer": "Model-primary answer [e1].",
+                    "citations": ["e1"],
+                },
+                "compiled_finalization": {
+                    "status": "applied",
+                    "applied_to_primary": True,
+                },
+                "post_answer_verification": {"primary_answer_preserved": True},
+            }
+        ],
+    }
+
+    path = write_preflight_report(result, tmp_path)
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    gate = next(item for item in payload["gates"] if item["gate_id"] == "RI-04")
+
+    assert payload["status"] == "fail"
+    assert gate["status"] == "fail"
+
+
+def test_comparable_final_candidate_does_not_replace_model_primary() -> None:
+    projection_bundle = {
+        "mandatory_citations": ["e1", "e2"],
+        "profile": {
+            "answer_units": [
+                {
+                    "unit_id": "unit-001",
+                    "required": True,
+                    "claim_text": "The compiler validates bundles",
+                    "citation_ids": ["e1"],
+                },
+                {
+                    "unit_id": "unit-002",
+                    "required": True,
+                    "claim_text": "The UI exposes traces",
+                    "citation_ids": ["e2"],
+                },
+            ]
+        },
+    }
+    primary = {
+        "answer": "The compiler validates bundles [e1].",
+        "citations": ["e1"],
+        "unsupported_claims": [],
+        "parse_status": "structured_text",
+    }
+
+    staged = stage_compiled_final_candidate(
+        answer=primary,
+        projection_bundle=projection_bundle,
+    )
+
+    assert staged["answer"] == primary["answer"]
+    assert staged["citations"] == primary["citations"]
+    assert staged["model_primary_answer"]["answer"] == primary["answer"]
+    assert "The UI exposes traces [e2]." in staged["system_final_candidate"]["answer"]
+    assert staged["compiled_finalization"]["applied_to_primary"] is False
+    assert staged["compiled_finalization"]["candidate_generated"] is True
 
 
 def test_efficiency_score_rewards_supported_compressed_structured_outputs() -> None:

@@ -18,7 +18,7 @@ uv build --no-sources --out-dir dist
 uv run python scripts/audit_distribution.py `
   --wheel dist/gsp_gemma_compiler-0.2.0-py3-none-any.whl `
   --sdist dist/gsp_gemma_compiler-0.2.0.tar.gz `
-  --report reports-release/gsp-gemma-v0.2/distribution_audit.json
+  --report reports-release/gsp-gemma-v0.2-rc2/distribution_audit.json
 ```
 
 La auditoria exige perfiles/demo/lock en wheel y rechaza temporales, directorios
@@ -35,6 +35,10 @@ uv run --no-project --with $wheel gspgemma `
   --reports-dir .\smoke-reports doctor --provider mock
 uv run --no-project --with $wheel gspgemma `
   --reports-dir .\smoke-reports demo --workspace .\smoke-demo --provider mock
+
+uv run --no-project --with $wheel gspgemma `
+  --reports-dir .\smoke-reports-gemma demo --workspace .\smoke-demo `
+  --provider ollama --model gemma4:e2b --think off --timeout 180
 ```
 
 ## Freeze
@@ -47,4 +51,3 @@ Claims permitidos: paquete instalable, artefactos upstream-valid y señales
 acotadas semantic/agentic con Gemma 4 E2B. No permitidos: superioridad universal,
 validacion humana independiente completada, portabilidad cross-model o agente
 production-ready.
-

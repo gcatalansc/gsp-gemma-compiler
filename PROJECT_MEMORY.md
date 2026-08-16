@@ -431,12 +431,13 @@ status.
 Independent technical gold validation remains **not performed**. This blocks a
 scientific claim, not the explicitly limited GitHub engineering portfolio release.
 
-## Local Portfolio Freeze Complete - 2026-08-16
+## Historical Local Portfolio Freeze RC1 - 2026-08-16
 
-All four portfolio deliverables are now complete locally.
+This freeze is preserved as RC1 history and is superseded by the RC2 demo-quality
+closeout below.
 
 - Frozen source commit: `07776dac66e069985cf30b747373c1d0b5cc29ca`.
-- Frozen evidence root: `reports-release/gsp-gemma-v0.2/`.
+- Frozen evidence root: `reports-release/gsp-gemma-v0.2-rc1/`.
 - Manifest: `gspgemma.portfolio-release.v2`, 299 tracked source files and eight
   compact release artifacts.
 - Wheel: 229,150 bytes, SHA256
@@ -460,3 +461,22 @@ changes.
 Scientific validation remains separately open. Owner-assisted review is
 supplemental, independent expected-claims review is `not_performed`, broad
 cross-model portability is unproven, and universal GSP-over-RAG is not claimed.
+
+## Current Portfolio Release RC2 Demo-Quality Closeout - 2026-08-16
+
+- The RC1 wheel passed exact and mock gates, but the first real installed-wheel
+  `gemma4:e2b` demo used a factual query that produced one correct answer unit plus
+  three lateral facts. It was technically valid but not an acceptable recruiter
+  demonstration of the selective semantic-compilation thesis.
+- The packaged corpus now contains `release_decision.md`. The demo query requires
+  current validation, explicit operator approval, rollback on a failed gate and
+  rejection of superseded legacy guidance.
+- A regression checks that all three critical surfaces, approval, rollback and
+  supersession, reach the actual model prompt.
+- Isolated pre-freeze RC2 wheel smoke with `gemma4:e2b` passed in 4,869.201 ms and
+  returned four distinct cited bullets covering all requested units.
+- Focused tests: 10 passed; full source regression: `220 passed in 208.29s`; Ruff:
+  pass; candidate distribution audit: pass with 59 wheel and 72 sdist entries.
+- RC1 remains tagged and immutable as history. RC2 still requires a clean source
+  commit, rebuild from that commit, unified release verification, frozen manifest,
+  evidence commit and local RC2 tag.

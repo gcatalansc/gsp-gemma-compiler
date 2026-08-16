@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 import pytest
+import yaml
 from typer.testing import CliRunner
 
 from gspgemma.cli import app
@@ -34,8 +35,12 @@ def test_init_creates_a_self_contained_demo_workspace(tmp_path: Path) -> None:
     assert result.exit_code == 0, result.stdout
     assert (target / "gspgemma.yaml").is_file()
     assert (target / "corpus" / "sample.md").is_file()
+    assert (target / "corpus" / "release_decision.md").is_file()
     assert (target / "qa_gold.json").is_file()
     assert (target / "README.md").is_file()
+    config = yaml.safe_load((target / "gspgemma.yaml").read_text(encoding="utf-8"))
+    assert "current policy" in config["demo_query"].casefold()
+    assert "rollback" in config["demo_query"].casefold()
 
     repeated = runner.invoke(app, ["init", str(target)])
     assert repeated.exit_code == 2
@@ -95,3 +100,7 @@ def test_demo_runs_contract_gates_and_compiled_mock_pipeline(tmp_path: Path) -> 
     assert report["gates"]["fixture_replay"]["status"] == "pass"
     assert report["run"]["artifacts"]["compilation_bundle"]["frames"]
     assert report["run"]["answer"]["answer"]
+    prompt = report["run"]["prompt"].casefold()
+    assert "explicit publication approval" in prompt
+    assert "last validated build must be restored" in prompt
+    assert "supersedes that legacy note" in prompt

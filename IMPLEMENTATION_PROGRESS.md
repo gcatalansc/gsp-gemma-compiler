@@ -3028,3 +3028,24 @@ Next:
 - Local deliverable count: 4/4 complete.
 - Remaining work is external publication only: GitHub remote, immutable asset
   upload, public upstream variable, push/tag and public CI observation.
+
+# 2026-08-16 - RC2 Installed Demo Quality Correction
+
+- Preserved the previous frozen set as `reports-release/gsp-gemma-v0.2-rc1/` and
+  retained tag `v0.2.0-rc1`.
+- Real installed-wheel RC1 smoke with `gemma4:e2b` passed technically but exposed
+  a poor portfolio example: the factual query encouraged lateral facts.
+- Added a bounded current-policy decision corpus and changed the packaged demo to
+  require validation, explicit approval, rollback and legacy-rule rejection.
+- Added a prompt-level regression so recovered evidence cannot be silently dropped
+  before the model call.
+- Isolated RC2 candidate results:
+  - distribution audit pass: 59 wheel entries, 72 sdist entries;
+  - `gemma4:e2b`, thinking off, 4,869.201 ms;
+  - four concise answer units, each with an exact evidence UUID;
+  - prompt includes approval, rollback and supersession;
+  - upstream validation status pass.
+- Source regression after the correction: `220 passed in 208.29s`; Ruff pass.
+- Remaining RC2 operations are finite: source commit, clean rebuild, unified 9-gate
+  verification, freeze manifest/evidence commit, local RC2 tag, then external
+  GitHub publication.

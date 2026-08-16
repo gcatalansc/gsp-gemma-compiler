@@ -45,7 +45,10 @@ uv run gspgemma --reports-dir .\demo-reports demo `
   --provider mock
 ```
 
-Open `demo-reports/demo.html`. This path needs no GPU, API key or Ollama.
+Open `demo-reports/demo.html`. This path needs no GPU, API key or Ollama. The
+packaged case asks for a release decision that must combine current validation,
+explicit approval, rollback and rejection of superseded guidance; the page makes
+the selected evidence and exact prompt inspectable.
 
 With Gemma 4 through Ollama:
 

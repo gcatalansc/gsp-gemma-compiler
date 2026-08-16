@@ -96,6 +96,12 @@ demo-reports/
 
 `demo.html` expone consulta, evidencia, prompt, respuesta y validacion exacta.
 
+El caso incluido no es una busqueda factual trivial. Obliga a combinar cuatro
+unidades soportadas: validacion contractual, aprobacion explicita del operador,
+rollback ante un gate fallido y rechazo de una regla legacy superseded. Compruebe
+en el HTML que las cuatro unidades aparecen en el prompt y que cada afirmacion de
+la respuesta cita un `evidence_id` recuperado.
+
 ## Prueba Con Ollama Y Gemma 4
 
 ```powershell
@@ -114,6 +120,8 @@ gspgemma --reports-dir .\demo-reports-ollama demo `
 
 `gemma4:e2b` es el modelo principal de la evidencia vigente. `gemma4:e4b` es una
 comparacion secundaria; no se debe generalizar el resultado a otras familias.
+El smoke de release debe ejecutarse desde el wheel, no desde `src/`, para detectar
+recursos ausentes o diferencias de instalacion.
 
 ## Corpus Propio Por CLI
 
@@ -230,4 +238,3 @@ Los perfiles orientan obligaciones. No crean hechos, gold ni canon libre.
 - No se completo validacion humana independiente del gold; no es publicacion
   cientifica.
 - `graph-compiled` es historico/experimental y no pertenece a la ruta 0.2.
-

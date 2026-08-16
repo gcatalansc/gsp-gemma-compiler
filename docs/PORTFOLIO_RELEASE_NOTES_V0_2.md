@@ -25,3 +25,11 @@ No se incluye `graph-compiled` como headline, matriz universal de modelos, pesos
 upstream canonico, agente autonomo, auth, conectores, memoria larga ni runtime
 distribuido.
 
+## RC2 - Correccion Del Demo Instalable
+
+RC1 demostro instalacion y contratos, pero su consulta factual permitia una
+respuesta correcta seguida de hechos laterales. RC2 sustituye solo ese recurso por
+una decision multi-evidencia coherente con el uso selectivo de GSP. Una regresion
+exige que aprobacion, rollback y supersesion lleguen al prompt del modelo. El smoke
+aislado con `gemma4:e2b` debe conservar las cuatro unidades y sus citas; esto es una
+prueba de integracion del producto, no una nueva afirmacion cientifica.

@@ -41,7 +41,11 @@ def initialize_workspace(target: Path | str, *, force: bool = False) -> dict[str
         "schema_version": "gspgemma.workspace.v1",
         "corpus_dir": "corpus",
         "dataset": "qa_gold.json",
-        "demo_query": "What must pass before benchmark execution?",
+        "demo_query": (
+            "Using the current policy, plan the release decision: state required "
+            "validation and approval, explain when rollback is required, and reject "
+            "the superseded legacy guidance."
+        ),
         "top_k": 5,
         "provider": "mock",
         "model": DEFAULT_OLLAMA_MODEL,

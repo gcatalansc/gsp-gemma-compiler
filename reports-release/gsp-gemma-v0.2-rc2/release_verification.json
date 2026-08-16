@@ -1,0 +1,77 @@
+{
+  "checked_count": 9,
+  "checks": [
+    {
+      "command": "uv run gspgemma verify-upstream-hashes",
+      "duration_seconds": 1.518,
+      "exit_code": 0,
+      "output_tail": "Upstream hashes verified.",
+      "status": "pass"
+    },
+    {
+      "command": "uv run gspgemma validate-contracts",
+      "duration_seconds": 3.325,
+      "exit_code": 0,
+      "output_tail": "Contracts validated.",
+      "status": "pass"
+    },
+    {
+      "command": "uv run gspgemma fixture-replay",
+      "duration_seconds": 2.892,
+      "exit_code": 0,
+      "output_tail": "Fixture replay passed.",
+      "status": "pass"
+    },
+    {
+      "command": "uv run pytest -q",
+      "duration_seconds": 209.196,
+      "exit_code": 0,
+      "output_tail": "........................................................................ [ 32%]\n........................................................................ [ 65%]\n........................................................................ [ 98%]\n....                                                                     [100%]\n220 passed in 208.00s (0:03:27)",
+      "status": "pass"
+    },
+    {
+      "command": "uv run ruff check .",
+      "duration_seconds": 1.817,
+      "exit_code": 0,
+      "output_tail": "All checks passed!",
+      "status": "pass"
+    },
+    {
+      "command": "uv run python scripts/audit_distribution.py --wheel C:\\Users\\Alfredo\\OneDrive\\Documentos\\Proyectos\\Trading-Inversi\u00f3n\\IA\\Proyectos\\G-GSP\\gsp-gemma-compiler\\dist\\v0.2.0-rc2-release-final\\gsp_gemma_compiler-0.2.0-py3-none-any.whl --sdist C:\\Users\\Alfredo\\OneDrive\\Documentos\\Proyectos\\Trading-Inversi\u00f3n\\IA\\Proyectos\\G-GSP\\gsp-gemma-compiler\\dist\\v0.2.0-rc2-release-final\\gsp_gemma_compiler-0.2.0.tar.gz",
+      "duration_seconds": 0.273,
+      "exit_code": 0,
+      "output_tail": "{\n  \"failed_count\": 0,\n  \"failures\": [],\n  \"generated_at\": \"2026-08-16T05:02:12Z\",\n  \"sdist\": \"C:\\\\Users\\\\Alfredo\\\\OneDrive\\\\Documentos\\\\Proyectos\\\\Trading-Inversi\\u00f3n\\\\IA\\\\Proyectos\\\\G-GSP\\\\gsp-gemma-compiler\\\\dist\\\\v0.2.0-rc2-release-final\\\\gsp_gemma_compiler-0.2.0.tar.gz\",\n  \"sdist_entry_count\": 73,\n  \"status\": \"pass\",\n  \"wheel\": \"C:\\\\Users\\\\Alfredo\\\\OneDrive\\\\Documentos\\\\Proyectos\\\\Trading-Inversi\\u00f3n\\\\IA\\\\Proyectos\\\\G-GSP\\\\gsp-gemma-compiler\\\\dist\\\\v0.2.0-rc2-release-final\\\\gsp_gemma_compiler-0.2.0-py3-none-any.whl\",\n  \"wheel_entry_count\": 58\n}",
+      "status": "pass"
+    },
+    {
+      "command": "uv run --no-project --with C:\\Users\\Alfredo\\OneDrive\\Documentos\\Proyectos\\Trading-Inversi\u00f3n\\IA\\Proyectos\\G-GSP\\gsp-gemma-compiler\\dist\\v0.2.0-rc2-release-final\\gsp_gemma_compiler-0.2.0-py3-none-any.whl gspgemma init C:\\Users\\Alfredo\\AppData\\Local\\Temp\\gspgemma-release-smoke-bwunyqcw\\demo",
+      "duration_seconds": 2.246,
+      "exit_code": 0,
+      "output_tail": "Demo workspace initialized. \nworkspace=C:\\Users\\Alfredo\\AppData\\Local\\Temp\\gspgemma-release-smoke-bwunyqcw\\d\nemo \nreport=C:\\Users\\Alfredo\\OneDrive\\Documentos\\Proyectos\\Trading-Inversi\ufffdn\\IA\\Proy\nectos\\G-GSP\\gsp-gemma-compiler\\dist\\v0.2.0-rc2-release-final\\verification-repor\nts\\init_report.json",
+      "status": "pass"
+    },
+    {
+      "command": "uv run --no-project --with C:\\Users\\Alfredo\\OneDrive\\Documentos\\Proyectos\\Trading-Inversi\u00f3n\\IA\\Proyectos\\G-GSP\\gsp-gemma-compiler\\dist\\v0.2.0-rc2-release-final\\gsp_gemma_compiler-0.2.0-py3-none-any.whl gspgemma --reports-dir C:\\Users\\Alfredo\\AppData\\Local\\Temp\\gspgemma-release-smoke-bwunyqcw\\reports doctor --provider mock",
+      "duration_seconds": 2.16,
+      "exit_code": 0,
+      "output_tail": "Environment ready. \nreport=C:\\Users\\Alfredo\\AppData\\Local\\Temp\\gspgemma-release-smoke-bwunyqcw\\repo\nrts\\doctor_report.json",
+      "status": "pass"
+    },
+    {
+      "command": "uv run --no-project --with C:\\Users\\Alfredo\\OneDrive\\Documentos\\Proyectos\\Trading-Inversi\u00f3n\\IA\\Proyectos\\G-GSP\\gsp-gemma-compiler\\dist\\v0.2.0-rc2-release-final\\gsp_gemma_compiler-0.2.0-py3-none-any.whl gspgemma --reports-dir C:\\Users\\Alfredo\\AppData\\Local\\Temp\\gspgemma-release-smoke-bwunyqcw\\reports demo --workspace C:\\Users\\Alfredo\\AppData\\Local\\Temp\\gspgemma-release-smoke-bwunyqcw\\demo --provider mock --upstream-root C:\\Users\\Alfredo\\OneDrive\\Documentos\\Proyectos\\Trading-Inversi\u00f3n\\IA\\Proyectos\\G-GSP\\gsp_gemma_portfolio_slice_fix_04\\gsp_gemma_portfolio_slice\\upstream_gsp_exact",
+      "duration_seconds": 3.722,
+      "exit_code": 0,
+      "output_tail": "Demo complete. \nreport=C:\\Users\\Alfredo\\AppData\\Local\\Temp\\gspgemma-release-smoke-bwunyqcw\\repo\nrts\\demo_report.json \nui=C:\\Users\\Alfredo\\AppData\\Local\\Temp\\gspgemma-release-smoke-bwunyqcw\\reports\\\ndemo.html",
+      "status": "pass"
+    }
+  ],
+  "failed_count": 0,
+  "generated_at": "2026-08-16T05:02:20Z",
+  "python_distribution": {
+    "sdist": "C:\\Users\\Alfredo\\OneDrive\\Documentos\\Proyectos\\Trading-Inversi\u00f3n\\IA\\Proyectos\\G-GSP\\gsp-gemma-compiler\\dist\\v0.2.0-rc2-release-final\\gsp_gemma_compiler-0.2.0.tar.gz",
+    "wheel": "C:\\Users\\Alfredo\\OneDrive\\Documentos\\Proyectos\\Trading-Inversi\u00f3n\\IA\\Proyectos\\G-GSP\\gsp-gemma-compiler\\dist\\v0.2.0-rc2-release-final\\gsp_gemma_compiler-0.2.0-py3-none-any.whl"
+  },
+  "schema_version": "gspgemma.release-verification.v1",
+  "status": "pass",
+  "upstream_root": "C:\\Users\\Alfredo\\OneDrive\\Documentos\\Proyectos\\Trading-Inversi\u00f3n\\IA\\Proyectos\\G-GSP\\gsp_gemma_portfolio_slice_fix_04\\gsp_gemma_portfolio_slice\\upstream_gsp_exact"
+}

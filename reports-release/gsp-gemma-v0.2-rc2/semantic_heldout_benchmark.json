@@ -1,0 +1,316 @@
+{
+  "status": "pass",
+  "generated_at": "2026-08-13T00:40:09Z",
+  "source_metrics": "C:\\Users\\Alfredo\\OneDrive\\Documentos\\Proyectos\\Trading-Inversión\\IA\\Proyectos\\G-GSP\\gsp-gemma-compiler\\reports-stage12-semantic-heldout-e2b-v1\\metrics.json",
+  "provider": "ollama",
+  "model": "gemma4:e2b",
+  "think": "off",
+  "compiled_prompt_style": "reasoning",
+  "evaluation_split": "heldout",
+  "expected_pairs": 20,
+  "paired_count": 20,
+  "checked_count": 40,
+  "failed_count": 0,
+  "failures": [],
+  "bootstrap": {
+    "iterations": 1000,
+    "confidence_level": 0.95,
+    "method": "paired_row_resampling",
+    "delta": "compiled_minus_rag"
+  },
+  "mode_metrics": {
+    "rag": {
+      "quality_score": 0.698924,
+      "quality_content": 0.673217,
+      "expected_claim_support_rate": 0.45,
+      "claim_support_rate": 0.746667,
+      "unsupported_claim_rate": 0.253333,
+      "quality_per_1k_input_tokens": 1.905284,
+      "input_token_count": 370.45,
+      "prompt_token_count": 828.25,
+      "output_token_count": 280.05,
+      "pipeline_latency_ms": 7919.65135
+    },
+    "compiled": {
+      "quality_score": 0.73575,
+      "quality_content": 0.752308,
+      "expected_claim_support_rate": 0.525,
+      "claim_support_rate": 0.705,
+      "unsupported_claim_rate": 0.295,
+      "quality_per_1k_input_tokens": 4.973382,
+      "input_token_count": 158.85,
+      "prompt_token_count": 753.1,
+      "output_token_count": 123.85,
+      "pipeline_latency_ms": 5501.9778
+    }
+  },
+  "paired_metrics": {
+    "quality_score": {
+      "mean": 0.036826,
+      "ci_low": -0.065349,
+      "ci_high": 0.146917,
+      "paired_count": 20,
+      "direction": "positive_is_better"
+    },
+    "quality_content": {
+      "mean": 0.079091,
+      "ci_low": 0.003963,
+      "ci_high": 0.164872,
+      "paired_count": 20,
+      "direction": "positive_is_better"
+    },
+    "expected_claim_support_rate": {
+      "mean": 0.075,
+      "ci_low": -0.1,
+      "ci_high": 0.241667,
+      "paired_count": 20,
+      "direction": "positive_is_better"
+    },
+    "claim_support_rate": {
+      "mean": -0.041667,
+      "ci_low": -0.218333,
+      "ci_high": 0.148333,
+      "paired_count": 20,
+      "direction": "positive_is_better"
+    },
+    "unsupported_claim_rate": {
+      "mean": 0.041667,
+      "ci_low": -0.148333,
+      "ci_high": 0.216667,
+      "paired_count": 20,
+      "direction": "negative_is_better"
+    },
+    "quality_per_1k_input_tokens": {
+      "mean": 3.068098,
+      "ci_low": 2.375674,
+      "ci_high": 3.869973,
+      "paired_count": 20,
+      "direction": "positive_is_better"
+    },
+    "input_token_count": {
+      "mean": -211.6,
+      "ci_low": -228.7,
+      "ci_high": -194.55,
+      "paired_count": 20,
+      "direction": "negative_is_better"
+    },
+    "prompt_token_count": {
+      "mean": -75.15,
+      "ci_low": -120.45,
+      "ci_high": -28.6,
+      "paired_count": 20,
+      "direction": "negative_is_better"
+    },
+    "output_token_count": {
+      "mean": -156.2,
+      "ci_low": -276.05,
+      "ci_high": -58.8,
+      "paired_count": 20,
+      "direction": "negative_is_better"
+    },
+    "pipeline_latency_ms": {
+      "mean": -2417.67355,
+      "ci_low": -4298.9078,
+      "ci_high": -923.25725,
+      "paired_count": 20,
+      "direction": "negative_is_better"
+    }
+  },
+  "wins_ties_losses": {
+    "compiled_wins": 12,
+    "ties": 1,
+    "rag_wins": 7
+  },
+  "wins_by_development_type": {
+    "constraint_decision": {
+      "compiled_wins": 2,
+      "ties": 0,
+      "rag_wins": 1
+    },
+    "e2e_audit": {
+      "compiled_wins": 0,
+      "ties": 0,
+      "rag_wins": 2
+    },
+    "failure_diagnosis": {
+      "compiled_wins": 1,
+      "ties": 0,
+      "rag_wins": 0
+    },
+    "fix_prioritization": {
+      "compiled_wins": 1,
+      "ties": 0,
+      "rag_wins": 0
+    },
+    "implementation_planning": {
+      "compiled_wins": 2,
+      "ties": 0,
+      "rag_wins": 1
+    },
+    "insufficient_evidence": {
+      "compiled_wins": 2,
+      "ties": 0,
+      "rag_wins": 0
+    },
+    "multi_stage_plan": {
+      "compiled_wins": 0,
+      "ties": 0,
+      "rag_wins": 3
+    },
+    "recruiter_explanation": {
+      "compiled_wins": 1,
+      "ties": 1,
+      "rag_wins": 0
+    },
+    "route_comparison": {
+      "compiled_wins": 1,
+      "ties": 0,
+      "rag_wins": 0
+    },
+    "version_contradiction": {
+      "compiled_wins": 2,
+      "ties": 0,
+      "rag_wins": 0
+    }
+  },
+  "quality_content_influence": [
+    {
+      "question_id": "sem-held-10",
+      "development_type": "route_comparison",
+      "metric": "quality_content",
+      "delta": 0.697435,
+      "rag_value": 0.192308,
+      "compiled_value": 0.889743,
+      "full_mean": 0.079091,
+      "leave_one_out_mean": 0.046546,
+      "influence": 0.032544,
+      "abs_influence": 0.032544,
+      "is_high_influence": false
+    },
+    {
+      "question_id": "sem-held-12",
+      "development_type": "version_contradiction",
+      "metric": "quality_content",
+      "delta": 0.361538,
+      "rag_value": 0.528205,
+      "compiled_value": 0.889743,
+      "full_mean": 0.079091,
+      "leave_one_out_mean": 0.064225,
+      "influence": 0.014866,
+      "abs_influence": 0.014866,
+      "is_high_influence": false
+    },
+    {
+      "question_id": "sem-held-11",
+      "development_type": "multi_stage_plan",
+      "metric": "quality_content",
+      "delta": -0.153846,
+      "rag_value": 0.858974,
+      "compiled_value": 0.705128,
+      "full_mean": 0.079091,
+      "leave_one_out_mean": 0.091351,
+      "influence": -0.01226,
+      "abs_influence": 0.01226,
+      "is_high_influence": false
+    },
+    {
+      "question_id": "sem-held-15",
+      "development_type": "e2e_audit",
+      "metric": "quality_content",
+      "delta": -0.113053,
+      "rag_value": 0.77972,
+      "compiled_value": 0.666667,
+      "full_mean": 0.079091,
+      "leave_one_out_mean": 0.089204,
+      "influence": -0.010113,
+      "abs_influence": 0.010113,
+      "is_high_influence": false
+    },
+    {
+      "question_id": "sem-held-01",
+      "development_type": "constraint_decision",
+      "metric": "quality_content",
+      "delta": 0.25641,
+      "rag_value": 0.602564,
+      "compiled_value": 0.858974,
+      "full_mean": 0.079091,
+      "leave_one_out_mean": 0.069758,
+      "influence": 0.009333,
+      "abs_influence": 0.009333,
+      "is_high_influence": false
+    },
+    {
+      "question_id": "sem-held-02",
+      "development_type": "constraint_decision",
+      "metric": "quality_content",
+      "delta": -0.076923,
+      "rag_value": 0.807692,
+      "compiled_value": 0.730769,
+      "full_mean": 0.079091,
+      "leave_one_out_mean": 0.087302,
+      "influence": -0.008211,
+      "abs_influence": 0.008211,
+      "is_high_influence": false
+    },
+    {
+      "question_id": "sem-held-03",
+      "development_type": "multi_stage_plan",
+      "metric": "quality_content",
+      "delta": -0.076923,
+      "rag_value": 0.74359,
+      "compiled_value": 0.666667,
+      "full_mean": 0.079091,
+      "leave_one_out_mean": 0.087302,
+      "influence": -0.008211,
+      "abs_influence": 0.008211,
+      "is_high_influence": false
+    },
+    {
+      "question_id": "sem-held-04",
+      "development_type": "implementation_planning",
+      "metric": "quality_content",
+      "delta": -0.064103,
+      "rag_value": 0.794872,
+      "compiled_value": 0.730769,
+      "full_mean": 0.079091,
+      "leave_one_out_mean": 0.086627,
+      "influence": -0.007537,
+      "abs_influence": 0.007537,
+      "is_high_influence": false
+    },
+    {
+      "question_id": "sem-held-05",
+      "development_type": "e2e_audit",
+      "metric": "quality_content",
+      "delta": -0.061539,
+      "rag_value": 0.74359,
+      "compiled_value": 0.682051,
+      "full_mean": 0.079091,
+      "leave_one_out_mean": 0.086492,
+      "influence": -0.007402,
+      "abs_influence": 0.007402,
+      "is_high_influence": false
+    },
+    {
+      "question_id": "sem-held-18",
+      "development_type": "multi_stage_plan",
+      "metric": "quality_content",
+      "delta": -0.012821,
+      "rag_value": 0.615385,
+      "compiled_value": 0.602564,
+      "full_mean": 0.079091,
+      "leave_one_out_mean": 0.083928,
+      "influence": -0.004837,
+      "abs_influence": 0.004837,
+      "is_high_influence": false
+    }
+  ],
+  "verdict": {
+    "integrity": "pass",
+    "overall_quality_signal": "inconclusive",
+    "content_quality_signal": "positive",
+    "unsupported_claim_signal": "inconclusive",
+    "token_efficiency_signal": "positive",
+    "public_claim_ready": true
+  }
+}

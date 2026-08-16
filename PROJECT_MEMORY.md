@@ -462,7 +462,7 @@ Scientific validation remains separately open. Owner-assisted review is
 supplemental, independent expected-claims review is `not_performed`, broad
 cross-model portability is unproven, and universal GSP-over-RAG is not claimed.
 
-## Current Portfolio Release RC2 Demo-Quality Closeout - 2026-08-16
+## RC2 Pre-Freeze Demo-Quality Closeout - 2026-08-16
 
 - The RC1 wheel passed exact and mock gates, but the first real installed-wheel
   `gemma4:e2b` demo used a factual query that produced one correct answer unit plus
@@ -488,3 +488,40 @@ cross-model portability is unproven, and universal GSP-over-RAG is not claimed.
   `feee8b64a5f3b10ac179bff5aedfaf11918e0573` is superseded by this resource-isolation
   closeout. RC2 still requires a clean source commit, rebuild from that commit,
   unified release verification, frozen manifest, evidence commit and local RC2 tag.
+
+## Current Portfolio Release RC2 Frozen - 2026-08-16
+
+This section supersedes all prior operational release-candidate sections.
+
+- Frozen source commit: `8053141fd5ccc40a65fb87e3c2d79968fcc93910`.
+- Frozen evidence root: `reports-release/gsp-gemma-v0.2-rc2/`.
+- Manifest: `gspgemma.portfolio-release.v2`, 310 tracked source files and eight
+  compact release artifacts.
+- Wheel: 229,473 bytes, SHA256
+  `dce2c774e023c508fb359a171f841c4d0a113d16d0da1ca428f61b6306ca33ad`.
+- Sdist: 231,061 bytes, SHA256
+  `7025abbb0544ff2fc4759f2f8a1f760bf7b4c56bd80c4da866e02c0f14755fe3`.
+- External exact-upstream ZIP: 338,670 bytes, SHA256
+  `eeb6ab97ed0f339697767f0ce7fd124d35279edaf98f7f2a1c7527cf9e2646e8`;
+  283 manifest entries verified. It remains outside Git history and is ready as a
+  GitHub Release asset.
+- Unified release verification: 9/9 pass, including exact upstream, schemas,
+  fixtures, `220 passed in 208.00s`, Ruff, distribution audit and isolated wheel
+  mock init/doctor/demo.
+- Release JSON/Markdown artifacts are canonical LF and wheel/sdist are explicitly
+  binary in `.gitattributes`. An index audit verifies that all 8 manifest artifacts
+  have identical staged/worktree bytes, so line-ending normalization cannot
+  invalidate release SHA256 values.
+- Final isolated-wheel Gemma smoke: `gemma4:e2b`, thinking off, 21,335.667 ms on
+  the final run; exactly three cited bullets, three evidence items, one curated
+  source, no adversarial fixture and exact validation pass. A warm candidate run
+  took 4,428.226 ms, so latency is reported as environment-sensitive.
+- Local implementation deliverables: 4/4 complete. Scientific validation remains
+  explicitly outside this engineering release.
+
+Exactly four external publication actions remain:
+
+1. create or configure the GitHub remote;
+2. upload wheel, sdist and immutable upstream ZIP as release assets;
+3. set public repository variable `GSPGEMMA_UPSTREAM_ARCHIVE_URL` to that ZIP;
+4. push branch/tags and observe GitHub Actions.

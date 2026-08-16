@@ -3056,3 +3056,32 @@ Next:
 - Remaining RC2 operations are finite: source commit, clean rebuild, unified
   9-gate verification, freeze manifest/evidence commit, local RC2 tag, then
   external GitHub publication.
+
+# 2026-08-16 - Portfolio Release 0.2 RC2 Frozen
+
+- Frozen source commit:
+  `8053141fd5ccc40a65fb87e3c2d79968fcc93910`.
+- Frozen root: `reports-release/gsp-gemma-v0.2-rc2/`.
+- Release manifest records 310 tracked source files and eight artifacts.
+- Final artifacts:
+  - wheel: 229,473 bytes,
+    `dce2c774e023c508fb359a171f841c4d0a113d16d0da1ca428f61b6306ca33ad`;
+  - sdist: 231,061 bytes,
+    `7025abbb0544ff2fc4759f2f8a1f760bf7b4c56bd80c4da866e02c0f14755fe3`;
+  - external upstream ZIP: 338,670 bytes,
+    `eeb6ab97ed0f339697767f0ce7fd124d35279edaf98f7f2a1c7527cf9e2646e8`.
+- Unified verification: 9/9 pass; embedded suite `220 passed in 208.00s`; Ruff,
+  distribution audit and isolated mock smoke pass.
+- Canonicalized release JSON/Markdown to LF and marked wheel/sdist binary in
+  `.gitattributes` after detecting that CRLF/LF normalization could invalidate
+  hashes. Reindex verification confirms 8/8 manifest artifacts are byte-identical
+  between worktree and Git index.
+- Final real installed-wheel smoke:
+  - `gemma4:e2b`, thinking off;
+  - 21,335.667 ms after environment/model reload;
+  - exactly three cited bullets covering all requested semantic units;
+  - three evidence items from only `release_decision.md`;
+  - exact upstream hashes/contracts/fixtures and emitted validation all pass.
+- RC1 remains immutable history. RC2 is the only current portfolio candidate.
+- Remaining work is exactly four external GitHub actions: configure remote, upload
+  assets, set the public upstream URL and push/tag while observing CI.

@@ -2998,3 +2998,33 @@ Next:
   2. upload immutable upstream/distribution assets;
   3. set public `GSPGEMMA_UPSTREAM_ARCHIVE_URL`;
   4. push/tag and observe public CI.
+
+# 2026-08-16 - Portfolio Release 0.2 Local Freeze Complete
+
+- Created clean source commit:
+  `07776dac66e069985cf30b747373c1d0b5cc29ca`.
+- Rebuilt from the clean commit:
+  - wheel: 229,150 bytes, 58 entries;
+  - sdist: 229,993 bytes, 71 entries;
+  - distribution audit: pass, zero forbidden artifacts.
+- Unified post-commit verification passed 9/9 checks:
+  - exact upstream hashes;
+  - contract registry;
+  - fixture replay;
+  - `220 passed in 193.51s`;
+  - Ruff;
+  - distribution audit;
+  - isolated wheel init;
+  - isolated mock doctor;
+  - isolated mock demo.
+- Froze `reports-release/gsp-gemma-v0.2/`:
+  - 299 tracked source-file hashes;
+  - eight compact release artifacts;
+  - semantic held-out report/summary;
+  - compact agentic metrics/deep audit;
+  - wheel, sdist, distribution audit and unified verification;
+  - explicit non-claims for universal superiority, cross-model portability and
+    scientific validation.
+- Local deliverable count: 4/4 complete.
+- Remaining work is external publication only: GitHub remote, immutable asset
+  upload, public upstream variable, push/tag and public CI observation.

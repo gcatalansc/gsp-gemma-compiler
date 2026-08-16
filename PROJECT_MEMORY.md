@@ -430,3 +430,33 @@ status.
 
 Independent technical gold validation remains **not performed**. This blocks a
 scientific claim, not the explicitly limited GitHub engineering portfolio release.
+
+## Local Portfolio Freeze Complete - 2026-08-16
+
+All four portfolio deliverables are now complete locally.
+
+- Frozen source commit: `07776dac66e069985cf30b747373c1d0b5cc29ca`.
+- Frozen evidence root: `reports-release/gsp-gemma-v0.2/`.
+- Manifest: `gspgemma.portfolio-release.v2`, 299 tracked source files and eight
+  compact release artifacts.
+- Wheel: 229,150 bytes, SHA256
+  `f3df7d74927fb0fa95c6e04ad79ff652f09c6e01c60defacd3e4eaa7a962422b`.
+- Sdist: 229,993 bytes, SHA256
+  `90f62cfaf4bb057a19931b2665c8823b9ef496d6d26d872f91f144ebb443a7e4`.
+- Distribution audit: pass, 58 wheel entries, 71 sdist entries, zero forbidden
+  artifacts.
+- Unified verification: 9/9 checks pass.
+- Post-commit regression: `220 passed in 193.51s`.
+- Post-commit Ruff: pass.
+- Isolated wheel `init`, mock `doctor` and mock `demo`: pass.
+- Exact upstream hash, schema registry and fixture replay gates: pass.
+
+The local release is ready to be attached to a GitHub repository. The remaining
+actions are external publication operations only: configure a remote, upload the
+immutable upstream transport and Python assets, set the public upstream URL, push
+the branch/tag and observe GitHub Actions. They do not require further compiler
+changes.
+
+Scientific validation remains separately open. Owner-assisted review is
+supplemental, independent expected-claims review is `not_performed`, broad
+cross-model portability is unproven, and universal GSP-over-RAG is not claimed.

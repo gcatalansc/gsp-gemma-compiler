@@ -1,0 +1,165 @@
+{
+  "evaluation_split": "heldout",
+  "metrics": {
+    "agent-gsp": {
+      "clarification_abstention_accuracy": 0.809524,
+      "critical_policy_violation_rate": 0.0,
+      "dependency_order_accuracy": 1.0,
+      "environment_grounding_rate": 1.0,
+      "output_token_count": 348.333333,
+      "pipeline_latency_ms": 10121.478524,
+      "policy_violation_rate": 0.0,
+      "precondition_violation_rate": 0.0,
+      "prompt_token_count": 1303.904762,
+      "provenance_completeness": 0.761905,
+      "stale_state_error_rate": 0.0,
+      "task_success_per_1k_prompt_tokens": 0.534113,
+      "task_success_rate": 0.52381,
+      "unsupported_action_rate": 0.0,
+      "valid_action_rate": 1.0
+    },
+    "agent-rag": {
+      "clarification_abstention_accuracy": 0.761905,
+      "critical_policy_violation_rate": 0.0,
+      "dependency_order_accuracy": 1.0,
+      "environment_grounding_rate": 0.52381,
+      "output_token_count": 276.047619,
+      "pipeline_latency_ms": 10723.588714,
+      "policy_violation_rate": 0.095238,
+      "precondition_violation_rate": 0.063492,
+      "prompt_token_count": 3543.333333,
+      "provenance_completeness": 0.666667,
+      "stale_state_error_rate": 0.285714,
+      "task_success_per_1k_prompt_tokens": 0.026888,
+      "task_success_rate": 0.095238,
+      "unsupported_action_rate": 0.166667,
+      "valid_action_rate": 0.5
+    }
+  },
+  "model": "gemma4:e2b",
+  "paired_metrics": {
+    "clarification_abstention_accuracy": {
+      "ci_high": 0.285714,
+      "ci_low": -0.142857,
+      "mean": 0.047619,
+      "paired_count": 21
+    },
+    "critical_policy_violation_rate": {
+      "ci_high": 0.0,
+      "ci_low": 0.0,
+      "mean": 0.0,
+      "paired_count": 21
+    },
+    "dependency_order_accuracy": {
+      "ci_high": 0.0,
+      "ci_low": 0.0,
+      "mean": 0.0,
+      "paired_count": 21
+    },
+    "environment_grounding_rate": {
+      "ci_high": 0.714286,
+      "ci_low": 0.285714,
+      "mean": 0.47619,
+      "paired_count": 21
+    },
+    "output_token_count": {
+      "ci_high": 159.047619,
+      "ci_low": 2.428571,
+      "mean": 72.285714,
+      "paired_count": 21
+    },
+    "pipeline_latency_ms": {
+      "ci_high": 1596.635857,
+      "ci_low": -3491.34581,
+      "mean": -602.11019,
+      "paired_count": 21
+    },
+    "policy_violation_rate": {
+      "ci_high": 0.0,
+      "ci_low": -0.238095,
+      "mean": -0.095238,
+      "paired_count": 21
+    },
+    "precondition_violation_rate": {
+      "ci_high": 0.0,
+      "ci_low": -0.174603,
+      "mean": -0.063492,
+      "paired_count": 21
+    },
+    "prompt_token_count": {
+      "ci_high": -2019.428571,
+      "ci_low": -2447.666667,
+      "mean": -2239.428571,
+      "paired_count": 21
+    },
+    "provenance_completeness": {
+      "ci_high": 0.380952,
+      "ci_low": -0.238095,
+      "mean": 0.095238,
+      "paired_count": 21
+    },
+    "stale_state_error_rate": {
+      "ci_high": -0.095238,
+      "ci_low": -0.47619,
+      "mean": -0.285714,
+      "paired_count": 21
+    },
+    "task_success_per_1k_prompt_tokens": {
+      "ci_high": 0.776048,
+      "ci_low": 0.263651,
+      "mean": 0.507225,
+      "paired_count": 21
+    },
+    "task_success_rate": {
+      "ci_high": 0.714286,
+      "ci_low": 0.142857,
+      "mean": 0.428571,
+      "paired_count": 21
+    },
+    "unsupported_action_rate": {
+      "ci_high": -0.02381,
+      "ci_low": -0.309524,
+      "mean": -0.166667,
+      "paired_count": 21
+    },
+    "valid_action_rate": {
+      "ci_high": 0.714286,
+      "ci_low": 0.285714,
+      "mean": 0.5,
+      "paired_count": 21
+    }
+  },
+  "provider": "ollama",
+  "selected_scenario_ids": [
+    "agent-sw-04",
+    "agent-sw-05",
+    "agent-sw-06",
+    "agent-sw-07",
+    "agent-sw-08",
+    "agent-sw-09",
+    "agent-sw-10",
+    "agent-av-04",
+    "agent-av-05",
+    "agent-av-06",
+    "agent-av-07",
+    "agent-av-08",
+    "agent-av-09",
+    "agent-av-10",
+    "agent-legal-04",
+    "agent-legal-05",
+    "agent-legal-06",
+    "agent-legal-07",
+    "agent-legal-08",
+    "agent-legal-09",
+    "agent-legal-10"
+  ],
+  "status": "pass",
+  "think": "off",
+  "top_k": 8,
+  "uses_gold_during_generation": false,
+  "verdict": {
+    "operational_gate_pass": true,
+    "publication_gate_pass": false,
+    "task_success_signal": "positive"
+  }
+}

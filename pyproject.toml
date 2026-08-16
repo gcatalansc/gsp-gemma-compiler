@@ -41,8 +41,7 @@ packages = ["src/gspgemma"]
 
 [tool.hatch.build.targets.wheel.force-include]
 "config/obligations" = "gspgemma/resources/obligations"
-"examples/corpus" = "gspgemma/resources/demo/corpus"
-"examples/qa_gold.json" = "gspgemma/resources/demo/qa_gold.json"
+"examples/demo" = "gspgemma/resources/demo"
 "upstream.lock.json" = "gspgemma/resources/upstream.lock.json"
 
 [tool.hatch.build.targets.sdist]
@@ -50,6 +49,7 @@ include = [
     "/src/gspgemma",
     "/config/obligations",
     "/examples/corpus",
+    "/examples/demo",
     "/examples/qa_gold.json",
     "/scripts/audit_distribution.py",
     "/scripts/bootstrap_upstream.py",

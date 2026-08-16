@@ -42,9 +42,9 @@ def initialize_workspace(target: Path | str, *, force: bool = False) -> dict[str
         "corpus_dir": "corpus",
         "dataset": "qa_gold.json",
         "demo_query": (
-            "Using the current policy, plan the release decision: state required "
-            "validation and approval, explain when rollback is required, and reject "
-            "the superseded legacy guidance."
+            "In exactly three bullets, using the current policy, plan the release "
+            "decision: state required validation and approval, explain when rollback "
+            "is required, and reject the superseded legacy guidance."
         ),
         "top_k": 5,
         "provider": "mock",

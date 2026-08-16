@@ -473,10 +473,18 @@ cross-model portability is unproven, and universal GSP-over-RAG is not claimed.
   rejection of superseded legacy guidance.
 - A regression checks that all three critical surfaces, approval, rollback and
   supersession, reach the actual model prompt.
-- Isolated pre-freeze RC2 wheel smoke with `gemma4:e2b` passed in 4,869.201 ms and
-  returned four distinct cited bullets covering all requested units.
-- Focused tests: 10 passed; full source regression: `220 passed in 208.29s`; Ruff:
-  pass; candidate distribution audit: pass with 59 wheel and 72 sdist entries.
-- RC1 remains tagged and immutable as history. RC2 still requires a clean source
-  commit, rebuild from that commit, unified release verification, frozen manifest,
-  evidence commit and local RC2 tag.
+- A second smoke exposed that `gspgemma init` still copied adversarial `sample.md`;
+  after an Ollama auto-update, Gemma repeated its intentionally invalid statement.
+  The product demo and adversarial benchmark resources are now separate under
+  `examples/demo/` and `examples/corpus/`.
+- Isolated pre-freeze RC2 wheel smoke with `gemma4:e2b` passed in 4,428.226 ms and
+  returned exactly three cited bullets covering validation plus approval, rollback
+  and superseded-guidance rejection, with three evidence items from one curated
+  source and no lateral claim.
+- Focused tests: 10 passed; final full source regression:
+  `220 passed in 214.65s`; Ruff and `git diff --check`: pass; final candidate
+  distribution audit: pass with 58 wheel and 73 sdist entries.
+- RC1 remains tagged and immutable as history. The first RC2 source commit
+  `feee8b64a5f3b10ac179bff5aedfaf11918e0573` is superseded by this resource-isolation
+  closeout. RC2 still requires a clean source commit, rebuild from that commit,
+  unified release verification, frozen manifest, evidence commit and local RC2 tag.

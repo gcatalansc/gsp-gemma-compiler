@@ -34,13 +34,16 @@ def test_init_creates_a_self_contained_demo_workspace(tmp_path: Path) -> None:
 
     assert result.exit_code == 0, result.stdout
     assert (target / "gspgemma.yaml").is_file()
-    assert (target / "corpus" / "sample.md").is_file()
     assert (target / "corpus" / "release_decision.md").is_file()
+    assert not (target / "corpus" / "sample.md").exists()
     assert (target / "qa_gold.json").is_file()
     assert (target / "README.md").is_file()
     config = yaml.safe_load((target / "gspgemma.yaml").read_text(encoding="utf-8"))
     assert "current policy" in config["demo_query"].casefold()
     assert "rollback" in config["demo_query"].casefold()
+    assert "exactly three bullets" in config["demo_query"].casefold()
+    dataset = json.loads((target / "qa_gold.json").read_text(encoding="utf-8"))
+    assert dataset[0]["relevant_sources"] == ["release_decision.md"]
 
     repeated = runner.invoke(app, ["init", str(target)])
     assert repeated.exit_code == 2

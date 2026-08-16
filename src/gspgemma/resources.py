@@ -30,7 +30,7 @@ def obligation_profile_root() -> Path:
 def demo_resource_root() -> Path:
     return resource_path(
         "demo",
-        source_fallback=PROJECT_ROOT / "examples",
+        source_fallback=PROJECT_ROOT / "examples" / "demo",
     )
 
 
@@ -43,4 +43,3 @@ def upstream_lock_payload() -> dict[str, Any]:
     if not isinstance(payload, dict):
         raise ValueError("upstream.lock.json must contain an object")
     return payload
-

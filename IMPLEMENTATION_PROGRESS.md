@@ -3039,13 +3039,20 @@ Next:
   require validation, explicit approval, rollback and legacy-rule rejection.
 - Added a prompt-level regression so recovered evidence cannot be silently dropped
   before the model call.
-- Isolated RC2 candidate results:
-  - distribution audit pass: 59 wheel entries, 72 sdist entries;
-  - `gemma4:e2b`, thinking off, 4,869.201 ms;
-  - four concise answer units, each with an exact evidence UUID;
+- A post-update repeat exposed an invalid lateral bullet originating from the
+  intentionally contradictory `examples/corpus/sample.md`. This was a product/demo
+  boundary error, not an Ollama timeout.
+- Separated installable demo resources into `examples/demo/`; `gspgemma init` now
+  excludes all adversarial benchmark fixtures.
+- Final isolated RC2 candidate results:
+  - distribution audit pass: 58 wheel entries, 73 sdist entries;
+  - `gemma4:e2b`, thinking off, 4,428.226 ms;
+  - exactly three concise cited bullets covering all four semantic units;
+  - three retrieved evidence items from only `release_decision.md`;
   - prompt includes approval, rollback and supersession;
   - upstream validation status pass.
-- Source regression after the correction: `220 passed in 208.29s`; Ruff pass.
-- Remaining RC2 operations are finite: source commit, clean rebuild, unified 9-gate
-  verification, freeze manifest/evidence commit, local RC2 tag, then external
-  GitHub publication.
+- Final source regression after the resource split: `220 passed in 214.65s`;
+  focused tests 10/10; Ruff and `git diff --check` pass.
+- Remaining RC2 operations are finite: source commit, clean rebuild, unified
+  9-gate verification, freeze manifest/evidence commit, local RC2 tag, then
+  external GitHub publication.

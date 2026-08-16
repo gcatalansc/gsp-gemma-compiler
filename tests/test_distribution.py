@@ -15,7 +15,7 @@ def test_distribution_audit_accepts_required_wheel_and_clean_sdist(tmp_path: Pat
         archive.writestr("gspgemma/__init__.py", "")
         archive.writestr("gspgemma/api.py", "")
         archive.writestr("gspgemma/resources/obligations/default.yaml", "version: 1")
-        archive.writestr("gspgemma/resources/demo/corpus/sample.md", "# Sample")
+        archive.writestr("gspgemma/resources/demo/corpus/release_decision.md", "# Release")
         archive.writestr("gspgemma/resources/demo/qa_gold.json", "[]")
         archive.writestr("gspgemma/resources/upstream.lock.json", "{}")
         archive.writestr("gsp_gemma_compiler-0.2.0.dist-info/METADATA", "License: MIT")

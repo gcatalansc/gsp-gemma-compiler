@@ -27,7 +27,7 @@ REQUIRED_WHEEL_SUFFIXES = {
     "gspgemma/__init__.py",
     "gspgemma/api.py",
     "gspgemma/resources/obligations/default.yaml",
-    "gspgemma/resources/demo/corpus/sample.md",
+    "gspgemma/resources/demo/corpus/release_decision.md",
     "gspgemma/resources/demo/qa_gold.json",
     "gspgemma/resources/upstream.lock.json",
 }
@@ -110,4 +110,3 @@ def audit_distribution(wheel: Path | str, sdist: Path | str) -> dict[str, Any]:
     if failures:
         raise DistributionAuditError(json.dumps(report, indent=2, sort_keys=True))
     return report
-

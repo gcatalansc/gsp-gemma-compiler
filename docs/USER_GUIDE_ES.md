@@ -100,7 +100,9 @@ El caso incluido no es una busqueda factual trivial. Obliga a combinar cuatro
 unidades soportadas: validacion contractual, aprobacion explicita del operador,
 rollback ante un gate fallido y rechazo de una regla legacy superseded. Compruebe
 en el HTML que las cuatro unidades aparecen en el prompt y que cada afirmacion de
-la respuesta cita un `evidence_id` recuperado.
+la respuesta cita un `evidence_id` recuperado. `gspgemma init` copia un corpus de
+demo aislado; las fixtures adversariales usadas por tests y benchmarks no entran en
+esa base SQLite.
 
 ## Prueba Con Ollama Y Gemma 4
 

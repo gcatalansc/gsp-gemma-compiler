@@ -1,0 +1,15 @@
+[
+  {
+    "id": "demo-release-decision",
+    "query": "In exactly three bullets, using the current policy, plan the release decision: state required validation and approval, explain when rollback is required, and reject the superseded legacy guidance.",
+    "expected_claims": [
+      "Contract validation and fixture replay must pass before publication.",
+      "The release operator must record explicit publication approval.",
+      "A failed validation gate requires publication to stop and the last validated build to be restored.",
+      "The current policy supersedes the legacy guidance, so the legacy guidance must not be used."
+    ],
+    "relevant_sources": [
+      "release_decision.md"
+    ]
+  }
+]

@@ -33,3 +33,7 @@ una decision multi-evidencia coherente con el uso selectivo de GSP. Una regresio
 exige que aprobacion, rollback y supersesion lleguen al prompt del modelo. El smoke
 aislado con `gemma4:e2b` debe conservar las cuatro unidades y sus citas; esto es una
 prueba de integracion del producto, no una nueva afirmacion cientifica.
+
+El workspace instalado usa `examples/demo/` como recurso propio. No copia
+`examples/corpus/sample.md`, porque esa fixture contiene una contradiccion
+intencional para probar validacion y no debe contaminar el recorrido de producto.

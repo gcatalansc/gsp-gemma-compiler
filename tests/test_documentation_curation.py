@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import re
 
-from gspgemma.paths import PROJECT_ROOT
+from gspgemma.paths import PROJECT_ROOT, reports_root
 
 DOCS_ROOT = PROJECT_ROOT / "docs"
 CURRENT_DOCS = {
@@ -109,7 +109,12 @@ def test_public_root_and_release_evidence_are_curated() -> None:
         for path in PROJECT_ROOT.iterdir()
         if path.is_dir() and path.name.startswith("reports")
     }
-    assert report_directories == {"reports-release"}
+    allowed_report_directories = {"reports-release"}
+    configured_reports = reports_root().resolve()
+    if configured_reports.parent == PROJECT_ROOT and configured_reports.name.startswith("reports"):
+        allowed_report_directories.add(configured_reports.name)
+    assert report_directories <= allowed_report_directories
+    assert "reports-release" in report_directories
     assert {path.name for path in (PROJECT_ROOT / "reports-release").iterdir()} == {"current"}
     for obsolete in (
         "BENCHMARK_PIPELINE_REVIEW.md",

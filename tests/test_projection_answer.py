@@ -8,7 +8,7 @@ from gspgemma.cli import app
 from gspgemma.contracts.loader import load_schema_catalog
 from gspgemma.contracts.validator import build_schema_registry, validate_instance
 from gspgemma.models.mock import answer_with_mock
-from gspgemma.paths import PROJECT_ROOT
+from gspgemma.paths import PROJECT_ROOT, reports_root
 from gspgemma.projection.pipeline import (
     build_task_projection,
     classify_task,
@@ -21,7 +21,7 @@ runner = CliRunner()
 
 
 def load_compilation() -> dict[str, object]:
-    if not (PROJECT_ROOT / "reports" / "compilation_bundle.json").exists():
+    if not (reports_root() / "compilation_bundle.json").exists():
         runner.invoke(app, ["ingest", str(PROJECT_ROOT / "examples" / "corpus")])
         runner.invoke(
             app, ["retrieve", "--query", "What must pass before benchmark execution?"]
@@ -29,7 +29,7 @@ def load_compilation() -> dict[str, object]:
         runner.invoke(
             app, ["compile", "--query", "What must pass before benchmark execution?"]
         )
-    return json.loads((PROJECT_ROOT / "reports" / "compilation_bundle.json").read_text())
+    return json.loads((reports_root() / "compilation_bundle.json").read_text())
 
 
 def assert_task_projection_valid(bundle: dict[str, object]) -> None:
@@ -1540,7 +1540,7 @@ def test_project_and_answer_cli_write_reports() -> None:
     )
     assert project_result.exit_code == 0
     projection = json.loads(
-        (PROJECT_ROOT / "reports" / "task_projection_bundle.json").read_text(encoding="utf-8")
+        (reports_root() / "task_projection_bundle.json").read_text(encoding="utf-8")
     )
     assert_task_projection_valid(projection)
 
@@ -1559,7 +1559,7 @@ def test_project_and_answer_cli_write_reports() -> None:
         )
         assert result.exit_code == 0
         report = json.loads(
-            (PROJECT_ROOT / "reports" / f"answers_{mode}.json").read_text(encoding="utf-8")
+            (reports_root() / f"answers_{mode}.json").read_text(encoding="utf-8")
         )
         assert report["mode"] == mode
         assert report["provider"] == "mock"

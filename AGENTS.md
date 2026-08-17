@@ -18,7 +18,10 @@ The canonical GSP contracts, schemas, fixtures, ontology, OpenAPI surfaces and m
 upstream_gsp_exact/core/gsp/
 ```
 
-By default this repo resolves that package at `../gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/upstream_gsp_exact`. Set `GSPGEMMA_UPSTREAM_ROOT` to point at another exact upstream package. Any generated GSP artifact must validate against the exact upstream schemas in that tree.
+By default this repo resolves the published exact package at `../gsp-spec`. Set
+`GSPGEMMA_UPSTREAM_ROOT` to point at another provisioned copy of the same locked
+snapshot. Any generated GSP artifact must validate against the exact upstream
+schemas in that tree.
 
 ### Operational authority for this slice
 

@@ -8,7 +8,7 @@ from gspgemma.cli import app
 from gspgemma.contracts.loader import load_schema_catalog
 from gspgemma.contracts.validator import build_schema_registry, validate_instance
 from gspgemma.ingest.pipeline import build_corpus_index
-from gspgemma.paths import PROJECT_ROOT
+from gspgemma.paths import PROJECT_ROOT, reports_root
 from gspgemma.retrieval.pipeline import retrieve_evidence
 
 runner = CliRunner()
@@ -69,14 +69,14 @@ def test_ingest_and_retrieve_cli_write_reports() -> None:
 
     ingest_result = runner.invoke(app, ["ingest", str(corpus)])
     assert ingest_result.exit_code == 0
-    corpus_report = PROJECT_ROOT / "reports" / "corpus_index.json"
+    corpus_report = reports_root() / "corpus_index.json"
     assert json.loads(corpus_report.read_text(encoding="utf-8"))["chunks"]
 
     retrieve_result = runner.invoke(
         app, ["retrieve", "--query", "What must pass before benchmark execution?"]
     )
     assert retrieve_result.exit_code == 0
-    evidence_report = PROJECT_ROOT / "reports" / "evidence_bundle.json"
+    evidence_report = reports_root() / "evidence_bundle.json"
     bundle = json.loads(evidence_report.read_text(encoding="utf-8"))
     assert bundle["evidence_items"]
 

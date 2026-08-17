@@ -16,8 +16,8 @@ def test_readme_demo_commands_match_current_cli() -> None:
     assert "answer --mode compiled --model gemma" not in readme
     required_commands = [
         "uv run python -m gspgemma verify-upstream-hashes",
-        "uv run python -m gspgemma validate-contracts --schema-root",
-        "uv run python -m gspgemma fixture-replay --fixtures",
+        "uv run python -m gspgemma validate-contracts",
+        "uv run python -m gspgemma fixture-replay",
         "uv run python -m gspgemma ingest examples/corpus",
         'uv run python -m gspgemma retrieve --query "What must pass before benchmark execution?"',
         'uv run python -m gspgemma compile --query "What must pass before benchmark execution?"',
@@ -38,7 +38,9 @@ def test_readme_preserves_scope_boundaries() -> None:
     assert "The slice does not copy or reduce public schemas." in readme
     assert "MCP server implementation" in readme
     assert "GSPGEMMA_REPORTS_DIR" in readme
-    assert "docs/METRICS_PROFILE.md" in readme
+    assert "docs/METRICS_REFERENCE.md" in readme
+    assert "docs/GSP_TECHNICAL_SPECIFICATION_V0_2.md" in readme
+    assert "https://github.com/gcatalansc/gsp-spec" in readme
 
 
 def test_readme_cli_commands_execute_with_temp_reports(tmp_path, monkeypatch) -> None:
@@ -73,7 +75,7 @@ def test_readme_cli_commands_execute_with_temp_reports(tmp_path, monkeypatch) ->
 
 
 def test_metrics_profile_documents_report_fields() -> None:
-    profile = (PROJECT_ROOT / "docs" / "METRICS_PROFILE.md").read_text(encoding="utf-8")
+    profile = (PROJECT_ROOT / "docs" / "METRICS_REFERENCE.md").read_text(encoding="utf-8")
 
     for field in [
         "input_token_count",
@@ -128,26 +130,28 @@ def test_metrics_profile_documents_report_fields() -> None:
 
 
 def test_local_demo_docs_reference_ollama_sqlite_and_portfolio_dataset() -> None:
-    setup = (PROJECT_ROOT / "docs" / "LOCAL_MODEL_SETUP.md").read_text(encoding="utf-8")
-    demo = (PROJECT_ROOT / "docs" / "DEMO_SCRIPT.md").read_text(encoding="utf-8")
+    guide = (PROJECT_ROOT / "docs" / "USER_GUIDE_ES.md").read_text(encoding="utf-8")
+    results = (PROJECT_ROOT / "docs" / "CURRENT_RESULTS.md").read_text(encoding="utf-8")
     readme = (PROJECT_ROOT / "README.md").read_text(encoding="utf-8")
 
-    for content in [setup, demo, readme]:
+    for content in [guide, readme]:
         assert "ollama" in content.lower()
         assert "gemma4:e2b" in content
         assert "gemma4:e4b" in content
-        assert "examples/qa_gold_v2.json" in content
-        assert "examples/eval_corpus_v2" in content
-    assert "--store sqlite" in demo
-    assert "model_runs.jsonl" in demo
+    assert "--store sqlite" in guide
+    assert "quality_content" in results
+    assert "examples/qa_gold_v2.json" in readme
+    assert "examples/eval_corpus_v2" in readme
 
 
 def test_readme_has_recruiter_inspection_path() -> None:
     readme = (PROJECT_ROOT / "README.md").read_text(encoding="utf-8")
 
-    assert "## What To Inspect" in readme
-    assert "reports/ui/index.html" in readme
-    assert "Trace Explorer" in readme
-    assert "The compiler stages do not use hidden LLM prompts." in readme
-    assert "18 documents" in readme
-    assert "24 categorized questions" in readme
+    assert "**Probar**" in readme
+    assert "**Integrar**" in readme
+    assert "**Entender**" in readme
+    assert "**Auditar**" in readme
+    assert "demo-reports/demo.html" in readme
+    assert "no utiliza prompts LLM ocultos" in readme
+    assert "18 documentos" in readme
+    assert "24 preguntas categorizadas" in readme

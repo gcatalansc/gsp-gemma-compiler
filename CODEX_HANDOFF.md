@@ -44,7 +44,9 @@ Those files are preserved to maintain byte-for-byte upstream equivalence, but th
 
 ## Canonical contract roots
 
-Use these roots from the external `upstream_gsp_exact` package for contract implementation. In this workspace the default package is `../gsp_gemma_portfolio_slice_fix_04/gsp_gemma_portfolio_slice/upstream_gsp_exact`; override with `GSPGEMMA_UPSTREAM_ROOT` if needed:
+Use these roots from the external exact package for contract implementation. In
+this workspace the default package is `../gsp-spec`; override with
+`GSPGEMMA_UPSTREAM_ROOT` only with another copy of the locked snapshot:
 
 ```text
 upstream_gsp_exact/core/gsp/schemas/

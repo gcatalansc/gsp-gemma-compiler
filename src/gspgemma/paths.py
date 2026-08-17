@@ -11,6 +11,7 @@ PROJECT_ROOT = (
     else Path.cwd().resolve()
 )
 UPSTREAM_ENV_VAR = "GSPGEMMA_UPSTREAM_ROOT"
+PUBLIC_SPEC_ROOT = PROJECT_ROOT.parent / "gsp-spec"
 LEGACY_SPEC_ROOT = (
     PROJECT_ROOT.parent
     / "gsp_gemma_portfolio_slice_fix_04"
@@ -25,6 +26,7 @@ def discover_upstream_root() -> Path:
         return Path(override).expanduser().resolve()
     candidates = [
         PROJECT_ROOT / "upstream_gsp_exact",
+        PUBLIC_SPEC_ROOT,
         LEGACY_SPEC_ROOT,
         PROJECT_ROOT.parent / "upstream_gsp_exact",
     ]

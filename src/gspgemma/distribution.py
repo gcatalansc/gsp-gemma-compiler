@@ -23,6 +23,11 @@ FORBIDDEN_FRAGMENTS = {
     "human_eval_answer_key",
     "human_review_results",
 }
+FORBIDDEN_PATH_FRAGMENTS = {
+    "/docs/archive/",
+    "/docs/internal/",
+    "/reports-release/",
+}
 REQUIRED_WHEEL_SUFFIXES = {
     "gspgemma/__init__.py",
     "gspgemma/api.py",
@@ -30,6 +35,20 @@ REQUIRED_WHEEL_SUFFIXES = {
     "gspgemma/resources/demo/corpus/release_decision.md",
     "gspgemma/resources/demo/qa_gold.json",
     "gspgemma/resources/upstream.lock.json",
+}
+REQUIRED_SDIST_PATHS = {
+    "README.md",
+    "STATUS.md",
+    "docs/00_GSP_NON_DEGRADATION_CONTRACT.md",
+    "docs/10_OPERATIONAL_PRECEDENCE.md",
+    "docs/CURRENT_RESULTS.md",
+    "docs/GOVERNANCE_AND_AUTHORITY.md",
+    "docs/GSP_TECHNICAL_SPECIFICATION_V0_2.md",
+    "docs/METRICS_REFERENCE.md",
+    "docs/README.md",
+    "docs/RELEASE_NOTES_V0_2.md",
+    "docs/REPRODUCIBILITY.md",
+    "docs/USER_GUIDE_ES.md",
 }
 
 
@@ -49,7 +68,20 @@ def forbidden_reason(name: str) -> str | None:
     for fragment in FORBIDDEN_FRAGMENTS:
         if fragment.casefold() in normalized:
             return f"forbidden path fragment: {fragment}"
+    framed = f"/{normalized}/"
+    for fragment in FORBIDDEN_PATH_FRAGMENTS:
+        if fragment.casefold() in framed:
+            return f"forbidden path fragment: {fragment.strip('/')}"
     return None
+
+
+def sdist_payload_names(entries: list[str]) -> set[str]:
+    payload: set[str] = set()
+    for entry in entries:
+        _, separator, relative = entry.partition("/")
+        if separator and relative:
+            payload.add(relative.rstrip("/"))
+    return payload
 
 
 def wheel_names(path: Path) -> list[str]:
@@ -86,6 +118,17 @@ def audit_distribution(wheel: Path | str, sdist: Path | str) -> dict[str, Any]:
         if not any(entry.endswith(required) for entry in wheel_entries):
             failures.append(
                 {"artifact": "wheel", "file": required, "error": "required resource missing"}
+            )
+
+    sdist_payload = sdist_payload_names(sdist_entries)
+    for required in sorted(REQUIRED_SDIST_PATHS):
+        if required not in sdist_payload:
+            failures.append(
+                {
+                    "artifact": "sdist",
+                    "file": required,
+                    "error": "required current documentation missing",
+                }
             )
 
     metadata_names = [name for name in wheel_entries if name.endswith(".dist-info/METADATA")]

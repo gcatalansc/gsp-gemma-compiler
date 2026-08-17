@@ -65,10 +65,21 @@ def bootstrap_upstream(source: str, target: Path | str, *, force: bool = False) 
     if destination.exists() and not force:
         raise FileExistsError(f"Target already exists: {destination}")
     lock = upstream_lock_payload()
+    if int(lock.get("lock_version", 0)) != 2:
+        raise ValueError("upstream.lock.json lock_version must be 2")
+    expected_archive = str(lock.get("archive_sha256", "")).casefold()
     expected_manifest = str(lock["hash_manifest_sha256"])
+    if len(expected_archive) != 64:
+        raise ValueError("upstream.lock.json archive_sha256 must be a SHA256 digest")
     with tempfile.TemporaryDirectory(prefix="gspgemma-upstream-") as temp:
         temporary_root = Path(temp)
         archive_path = obtain_archive(source, temporary_root)
+        actual_archive = sha256(archive_path)
+        if actual_archive != expected_archive:
+            raise RuntimeError(
+                "Canonical archive digest mismatch: "
+                f"expected={expected_archive} actual={actual_archive}"
+            )
         if not zipfile.is_zipfile(archive_path):
             raise RuntimeError("Canonical upstream transport must be a ZIP archive.")
         extracted = temporary_root / "extracted"

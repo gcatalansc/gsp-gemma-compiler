@@ -12,12 +12,13 @@ los contratos canonicos externos.
 
 - Python 3.12;
 - `uv` recomendado;
-- paquete canonico `upstream_gsp_exact` disponible localmente;
+- snapshot canonico `gsp-spec` disponible localmente;
 - Ollama solo para pruebas con un modelo real;
 - sin GPU, API keys ni Ollama para el recorrido mock.
 
 El upstream no se incluye en wheel/sdist. Se conserva externo para evitar copias
-reducidas o divergentes. El paquete exige exactamente:
+reducidas o divergentes. La release fija el tag `gsp-exact-2026.04.12` y exige
+exactamente:
 
 ```text
 upstream_gsp_exact/
@@ -53,7 +54,16 @@ Referencias: [uv packages](https://docs.astral.sh/uv/guides/package/) y
 
 ## Provision Del Upstream Exacto
 
-Si ya existe:
+Desde la release publica fijada:
+
+```powershell
+gspgemma --reports-dir .\bootstrap-reports upstream-bootstrap `
+  --source https://github.com/gcatalansc/gsp-spec/releases/download/gsp-exact-2026.04.12/gsp-exact-2026.04.12.zip `
+  --target C:\gsp\upstream_gsp_exact
+$env:GSPGEMMA_UPSTREAM_ROOT='C:\gsp\upstream_gsp_exact'
+```
+
+Si ya existe una copia verificada:
 
 ```powershell
 $env:GSPGEMMA_UPSTREAM_ROOT='C:\ruta\upstream_gsp_exact'
@@ -68,9 +78,9 @@ gspgemma upstream-bootstrap `
 $env:GSPGEMMA_UPSTREAM_ROOT='C:\gsp\upstream_gsp_exact'
 ```
 
-El bootstrap rechaza ZIP traversal, exige un unico paquete y compara SHA256 del
-`HASH_MANIFEST.csv` con `upstream.lock.json`. No valida ni relicencia los
-terminos juridicos del upstream.
+El bootstrap compara primero el SHA256 del ZIP con `upstream.lock.json`, rechaza
+ZIP traversal, exige un unico paquete y compara despues el SHA256 de
+`HASH_MANIFEST.csv`. No modifica ni relicencia el upstream.
 
 ## Recorrido De Cinco Minutos Sin Modelo
 

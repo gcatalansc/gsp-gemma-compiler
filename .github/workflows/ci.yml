@@ -10,7 +10,7 @@ jobs:
     env:
       GSPGEMMA_REPORTS_DIR: reports-ci
       UV_FROZEN: "1"
-      GSPGEMMA_UPSTREAM_ARCHIVE: ${{ vars.GSPGEMMA_UPSTREAM_ARCHIVE_URL || secrets.GSPGEMMA_UPSTREAM_ARCHIVE_URL }}
+      GSPGEMMA_UPSTREAM_ARCHIVE: https://github.com/gcatalansc/gsp-spec/releases/download/gsp-exact-2026.04.12/gsp-exact-2026.04.12.zip
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -28,7 +28,6 @@ jobs:
 
       - name: Provision immutable canonical upstream package
         run: |
-          test -n "$GSPGEMMA_UPSTREAM_ARCHIVE" || (echo "Configure repository variable GSPGEMMA_UPSTREAM_ARCHIVE_URL with an immutable public ZIP URL" && exit 1)
           uv run python scripts/bootstrap_upstream.py --target "$RUNNER_TEMP/upstream_gsp_exact" --github-env "$GITHUB_ENV"
 
       - name: Verify canonical upstream hashes

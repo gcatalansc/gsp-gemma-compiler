@@ -8,7 +8,7 @@ from gspgemma.cli import app
 from gspgemma.compiler.pipeline import compile_evidence
 from gspgemma.contracts.loader import load_schema_catalog
 from gspgemma.contracts.validator import build_schema_registry, validate_instance
-from gspgemma.paths import PROJECT_ROOT
+from gspgemma.paths import PROJECT_ROOT, reports_root
 from gspgemma.retrieval.pipeline import deterministic_uuid
 
 runner = CliRunner()
@@ -285,5 +285,5 @@ def test_compile_cli_writes_all_phase_3_reports() -> None:
         ("validation_report.json", "validation.report"),
         ("uncertainty_map.json", "uncertainty.map"),
     ]:
-        payload = json.loads((PROJECT_ROOT / "reports" / filename).read_text(encoding="utf-8"))
+        payload = json.loads((reports_root() / filename).read_text(encoding="utf-8"))
         assert_upstream_valid(schema_name, payload)

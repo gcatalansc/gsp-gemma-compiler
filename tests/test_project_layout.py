@@ -12,8 +12,8 @@ def test_implementation_repo_has_operational_copies_but_not_upstream_package() -
         "skills",
         "AGENTS.md",
         "CODEX_HANDOFF.md",
-        "FILELIST.txt",
-        "MANIFEST.md",
+        "README.md",
+        "STATUS.md",
     }
     present = {path.name for path in PROJECT_ROOT.iterdir()}
 
@@ -22,17 +22,19 @@ def test_implementation_repo_has_operational_copies_but_not_upstream_package() -
 
 
 def test_external_upstream_package_is_available() -> None:
-    assert UPSTREAM_ROOT.name == "upstream_gsp_exact"
     assert UPSTREAM_ROOT.parent != PROJECT_ROOT
     assert (UPSTREAM_ROOT / "HASH_MANIFEST.csv").exists()
     assert (UPSTREAM_ROOT / "core" / "gsp" / "schemas").exists()
+    public_spec = PROJECT_ROOT.parent / "gsp-spec"
+    if public_spec.exists():
+        assert UPSTREAM_ROOT == public_spec.resolve()
 
 
 def test_readme_documents_implementation_layout() -> None:
     readme = (PROJECT_ROOT / "README.md").read_text(encoding="utf-8")
 
-    assert "Executable implementation repo" in readme
-    assert "operational copies" in readme
+    assert "GSP-Gemma Compiler" in readme
+    assert "gsp-spec" in readme
     assert "GSPGEMMA_UPSTREAM_ROOT" in readme
     assert "upstream_gsp_exact/core/gsp/schemas" in readme
     assert "uv run pytest -q" in readme

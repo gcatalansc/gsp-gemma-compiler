@@ -116,7 +116,26 @@ def test_public_root_and_release_evidence_are_curated() -> None:
         allowed_report_directories.add(configured_reports.name)
     assert report_directories <= allowed_report_directories
     assert "reports-release" in report_directories
-    assert {path.name for path in (PROJECT_ROOT / "reports-release").iterdir()} == {"current"}
+    release_root = PROJECT_ROOT / "reports-release"
+    assert {path.name for path in release_root.iterdir()} == {"current", "v0.3.0"}
+    versioned_evidence = release_root / "v0.3.0"
+    assert {path.name for path in versioned_evidence.iterdir()} == {
+        "README.md",
+        "REPORT_AGENTIC_GROUNDING_BENCHMARK.md",
+        "SHA256SUMS.txt",
+        "agentic_manifest_gemma4_e2b_v2.json",
+        "agentic_metrics_compact.json",
+        "clean_clone_verification.json",
+        "distribution_audit.json",
+        "release_manifest.json",
+        "release_verification.json",
+    }
+    assert not any(
+        path.suffix in {".gz", ".jsonl", ".sqlite", ".whl"}
+        or "gold" in path.name.lower()
+        or "raw" in path.name.lower()
+        for path in versioned_evidence.iterdir()
+    )
     for obsolete in (
         "BENCHMARK_PIPELINE_REVIEW.md",
         "FILELIST.txt",

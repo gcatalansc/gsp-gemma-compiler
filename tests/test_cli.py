@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 
+from typer.main import get_command
 from typer.testing import CliRunner
 
 from gspgemma.cli import app
@@ -26,20 +27,31 @@ def test_agentic_cli_commands_are_registered() -> None:
 
 
 def test_agentic_freeze_cli_exposes_development_run_controls() -> None:
-    result = runner.invoke(app, ["agentic-benchmark-freeze", "--help"])
+    root = get_command(app)
+    freeze = root.commands["agentic-benchmark-freeze"]
+    freeze_options = {
+        option
+        for parameter in freeze.params
+        for option in getattr(parameter, "opts", ())
+    }
 
-    assert result.exit_code == 0, result.output
-    assert "--evaluation-split" in result.output
-    assert "--expected-development" in result.output
-    assert "--allow-overwrite" in result.output
-    assert "--model-digest" in result.output
-    assert "--base-url" in result.output
-    assert "--temperature" in result.output
-    assert "--timeout" in result.output
+    assert {
+        "--evaluation-split",
+        "--expected-development",
+        "--allow-overwrite",
+        "--model-digest",
+        "--base-url",
+        "--temperature",
+        "--timeout",
+    } <= freeze_options
 
-    benchmark = runner.invoke(app, ["agentic-benchmark", "--help"])
-    assert benchmark.exit_code == 0, benchmark.output
-    assert "--model-digest" in benchmark.output
+    benchmark = root.commands["agentic-benchmark"]
+    benchmark_options = {
+        option
+        for parameter in benchmark.params
+        for option in getattr(parameter, "opts", ())
+    }
+    assert "--model-digest" in benchmark_options
 
 
 def test_global_reports_dir_option_writes_reports_to_target(tmp_path, monkeypatch) -> None:

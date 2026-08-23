@@ -8,6 +8,11 @@ from typing import Annotated
 import typer
 from rich.console import Console
 
+from gspgemma.agentic.pipeline import (
+    ACTION_PROGRAM_VERSION,
+    ACTION_PROPOSAL_SCHEMA_VERSION,
+    ROUTE_VERSION,
+)
 from gspgemma.compiler.pipeline import compile_evidence
 from gspgemma.contracts.fixture_replay import replay_fixtures
 from gspgemma.contracts.guards import assert_no_local_schema_shadows
@@ -19,6 +24,7 @@ from gspgemma.contracts.validator import (
     validate_instance,
 )
 from gspgemma.evaluation.agentic import (
+    AGENTIC_SPLITS,
     audit_agentic_dataset,
     run_agentic_benchmark,
     write_agentic_dataset_audit,
@@ -345,6 +351,14 @@ def agentic_dataset_audit_command(
     tool_profiles_dir: Annotated[Path, typer.Option("--tool-profiles-dir")] = Path(
         "examples/agentic/tool_profiles"
     ),
+    expected_total: Annotated[int, typer.Option("--expected-total", min=0)] = 30,
+    expected_calibration: Annotated[
+        int, typer.Option("--expected-calibration", min=0)
+    ] = 9,
+    expected_heldout: Annotated[int, typer.Option("--expected-heldout", min=0)] = 21,
+    expected_development: Annotated[
+        int, typer.Option("--expected-development", min=0)
+    ] = 0,
 ) -> None:
     report = audit_agentic_dataset(
         scenarios,
@@ -352,6 +366,10 @@ def agentic_dataset_audit_command(
         corpus_dir,
         snapshots_dir,
         tool_profiles_dir,
+        expected_total=expected_total,
+        expected_calibration=expected_calibration,
+        expected_heldout=expected_heldout,
+        expected_development=expected_development,
     )
     paths = write_agentic_dataset_audit(report, reports_root())
     emit_report_result(report, f"Agentic dataset audited. report={paths['json']}")
@@ -381,13 +399,40 @@ def agentic_benchmark_freeze_command(
     model: Annotated[str, typer.Option("--model")] = "gemma4:e2b",
     think: Annotated[str, typer.Option("--think")] = "off",
     top_k: Annotated[int, typer.Option("--top-k", min=1)] = 8,
+    evaluation_split: Annotated[
+        str, typer.Option("--evaluation-split")
+    ] = "heldout",
+    expected_total: Annotated[int, typer.Option("--expected-total", min=0)] = 30,
+    expected_calibration: Annotated[
+        int, typer.Option("--expected-calibration", min=0)
+    ] = 9,
+    expected_heldout: Annotated[int, typer.Option("--expected-heldout", min=0)] = 21,
+    expected_development: Annotated[
+        int, typer.Option("--expected-development", min=0)
+    ] = 0,
+    allow_overwrite: Annotated[
+        bool,
+        typer.Option(
+            "--allow-overwrite",
+            help="Explicitly replace an existing freeze manifest.",
+        ),
+    ] = False,
 ) -> None:
+    if evaluation_split not in AGENTIC_SPLITS:
+        console.print(
+            "[red]evaluation-split must be calibration, heldout, or development.[/red]"
+        )
+        raise typer.Exit(1)
     audit = audit_agentic_dataset(
         scenarios,
         gold,
         corpus_dir,
         snapshots_dir,
         tool_profiles_dir,
+        expected_total=expected_total,
+        expected_calibration=expected_calibration,
+        expected_heldout=expected_heldout,
+        expected_development=expected_development,
     )
     write_agentic_dataset_audit(audit, reports_root())
     if audit["status"] != "pass":
@@ -404,9 +449,17 @@ def agentic_benchmark_freeze_command(
             "think": think,
             "top_k": top_k,
             "modes": ["agent-rag", "agent-gsp"],
+            "evaluation_split": evaluation_split,
+            "action_program_version": ACTION_PROGRAM_VERSION,
+            "route_version": ROUTE_VERSION,
+            "proposal_schema_version": ACTION_PROPOSAL_SCHEMA_VERSION,
         },
     )
-    manifest_path = write_agentic_freeze_manifest(payload, manifest)
+    manifest_path = write_agentic_freeze_manifest(
+        payload,
+        manifest,
+        allow_overwrite=allow_overwrite,
+    )
     verification = verify_agentic_freeze_manifest(manifest_path)
     report_path = write_report("agentic_freeze_verification.json", verification)
     emit_report_result(
@@ -447,15 +500,17 @@ def agentic_benchmark_command(
     ] = "calibration",
     scenario_ids: Annotated[
         str | None,
-        typer.Option("--scenario-ids", help="Optional comma-separated calibration ids."),
+        typer.Option("--scenario-ids", help="Optional comma-separated non-heldout ids."),
     ] = None,
 ) -> None:
     require_contract_reports("agentic-benchmark")
     if provider not in {"mock", "ollama"}:
         console.print("[red]provider must be mock or ollama.[/red]")
         raise typer.Exit(1)
-    if evaluation_split not in {"calibration", "heldout"}:
-        console.print("[red]evaluation-split must be calibration or heldout.[/red]")
+    if evaluation_split not in AGENTIC_SPLITS:
+        console.print(
+            "[red]evaluation-split must be calibration, heldout, or development.[/red]"
+        )
         raise typer.Exit(1)
     if evaluation_split == "heldout" and freeze_manifest is None:
         console.print("[red]heldout agentic benchmark requires --freeze-manifest.[/red]")

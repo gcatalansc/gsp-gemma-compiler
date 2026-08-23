@@ -25,6 +25,15 @@ def test_agentic_cli_commands_are_registered() -> None:
         assert result.exit_code == 0, result.output
 
 
+def test_agentic_freeze_cli_exposes_development_run_controls() -> None:
+    result = runner.invoke(app, ["agentic-benchmark-freeze", "--help"])
+
+    assert result.exit_code == 0, result.output
+    assert "--evaluation-split" in result.output
+    assert "--expected-development" in result.output
+    assert "--allow-overwrite" in result.output
+
+
 def test_global_reports_dir_option_writes_reports_to_target(tmp_path, monkeypatch) -> None:
     monkeypatch.setenv("GSPGEMMA_REPORTS_DIR", str(tmp_path / "env-reports"))
     reports_dir = tmp_path / "cli-reports"

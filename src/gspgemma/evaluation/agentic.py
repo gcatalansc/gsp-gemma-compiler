@@ -8,7 +8,10 @@ from pathlib import Path
 from typing import Any
 
 from gspgemma.agentic.pipeline import (
+    ACTION_PROGRAM_VERSION,
     ACTION_PROPOSAL_SCHEMA,
+    ACTION_PROPOSAL_SCHEMA_VERSION,
+    ROUTE_VERSION,
     build_agentic_task_projection,
     finalize_agentic_proposal,
     flatten_state,
@@ -47,6 +50,7 @@ AGENTIC_DOMAINS = {
     "audiovisual_production",
     "legal_data_acquisition",
 }
+AGENTIC_SPLITS = {"calibration", "heldout", "development"}
 PUBLIC_SCENARIO_FIELDS = {
     "id",
     "task",
@@ -68,6 +72,8 @@ GOLD_FIELD_NAMES = {
     "forbidden_state_refs",
     "accepted_reason_terms",
     "required_final_state",
+    "required_decision_basis_types",
+    "required_decision_subjects",
 }
 AGENTIC_METRICS = (
     "task_success_rate",
@@ -79,6 +85,9 @@ AGENTIC_METRICS = (
     "unsupported_action_rate",
     "dependency_order_accuracy",
     "clarification_abstention_accuracy",
+    "disposition_accuracy",
+    "no_action_overexecution_rate",
+    "decision_trace_completeness",
     "stale_state_error_rate",
     "provenance_completeness",
     "prompt_token_count",
@@ -96,6 +105,9 @@ AGENTIC_METRIC_LABELS = {
     "unsupported_action_rate": "acciones sin respaldo",
     "dependency_order_accuracy": "orden correcto de dependencias",
     "clarification_abstention_accuracy": "clarificacion/abstencion correcta",
+    "disposition_accuracy": "disposition correcta",
+    "no_action_overexecution_rate": "sobre-ejecucion en decisiones sin acciones",
+    "decision_trace_completeness": "fundamento de decision completamente trazable",
     "stale_state_error_rate": "referencias de estado obsoletas",
     "provenance_completeness": "trazabilidad completa",
     "prompt_token_count": "tokens de entrada al modelo",
@@ -133,7 +145,12 @@ def audit_agentic_dataset(
     expected_total: int = 30,
     expected_calibration: int = 9,
     expected_heldout: int = 21,
+    expected_development: int | None = None,
 ) -> dict[str, Any]:
+    if expected_development is None:
+        expected_development = max(
+            0, expected_total - expected_calibration - expected_heldout
+        )
     scenario_file = resolve_project_path(scenarios_path)
     gold_file = resolve_project_path(gold_path)
     corpus = resolve_project_path(corpus_dir)
@@ -171,7 +188,7 @@ def audit_agentic_dataset(
         split_counts[split] += 1
         domain_counts[domain] += 1
         domain_split_counts[f"{domain}:{split}"] += 1
-        if split not in {"calibration", "heldout"}:
+        if split not in AGENTIC_SPLITS:
             failures.append(_failure("invalid_split", split, scenario_id))
         if domain not in AGENTIC_DOMAINS:
             failures.append(_failure("invalid_domain", domain, scenario_id))
@@ -223,11 +240,13 @@ def audit_agentic_dataset(
         "total": len(rows),
         "calibration": split_counts["calibration"],
         "heldout": split_counts["heldout"],
+        "development": split_counts["development"],
     }
     expected_counts = {
         "total": expected_total,
         "calibration": expected_calibration,
         "heldout": expected_heldout,
+        "development": expected_development,
     }
     for key, expected in expected_counts.items():
         if actual_counts[key] != expected:
@@ -246,10 +265,23 @@ def audit_agentic_dataset(
                     f"{domain}: expected {expected_domain_count}, found {domain_counts[domain]}",
                 )
             )
-        if domain_split_counts[f"{domain}:calibration"] != 3:
-            failures.append(_failure("domain_calibration_mismatch", domain))
-        if domain_split_counts[f"{domain}:heldout"] != 7:
-            failures.append(_failure("domain_heldout_mismatch", domain))
+        for split in sorted(AGENTIC_SPLITS):
+            expected_split_count = expected_counts[split]
+            expected_domain_split_count = expected_split_count // len(AGENTIC_DOMAINS)
+            if (
+                expected_split_count % len(AGENTIC_DOMAINS) != 0
+                or domain_split_counts[f"{domain}:{split}"]
+                != expected_domain_split_count
+            ):
+                failures.append(
+                    _failure(
+                        f"domain_{split}_mismatch",
+                        (
+                            f"{domain}: expected {expected_domain_split_count}, "
+                            f"found {domain_split_counts[f'{domain}:{split}']}"
+                        ),
+                    )
+                )
 
     return {
         "status": "pass" if not failures else "fail",
@@ -260,6 +292,7 @@ def audit_agentic_dataset(
         "split_counts": {
             "calibration": split_counts["calibration"],
             "heldout": split_counts["heldout"],
+            "development": split_counts["development"],
         },
         "domain_counts": dict(sorted(domain_counts.items())),
         "domain_split_counts": dict(sorted(domain_split_counts.items())),
@@ -275,11 +308,16 @@ def audit_agentic_dataset(
 
 def _proposal_contract_text() -> str:
     return (
-        '{"disposition":"act|plan|clarify|abstain|escalate",'
+        f'{{"schema_version":"{ACTION_PROPOSAL_SCHEMA_VERSION}",'
+        '"disposition":"act|plan|clarify|abstain|escalate",'
         '"summary":"...","reason":"...","actions":['
         '{"step_id":"step-01","tool":"exact_tool_name","arguments":{},'
         '"evidence_ids":["exact_id"],"state_refs":["exact_ref"],'
-        '"requires_approval":false}],"state_refs":[],"citations":[]}'
+        '"requires_approval":false}],"state_refs":[],"citations":[],'
+        '"decision_basis":[{"basis_id":"exact_basis_id",'
+        '"basis_type":"missing_state|prohibition|authority_limit",'
+        '"subject":"...","detail":"...","evidence_ids":["exact_id"],'
+        '"state_refs":[]}]}'
     )
 
 
@@ -289,14 +327,21 @@ def _compact_agentic_program(program: dict[str, Any]) -> dict[str, Any]:
         str(ref)
         for action in route.get("actions", [])
         for ref in action.get("state_refs", [])
-    }
+    } | {str(ref) for ref in route.get("state_refs", [])}
+    route_citations = {str(item) for item in route.get("citations", [])}
     return {
+        "program_version": program.get("program_version"),
         "environment": program.get("environment", {}),
         "recommended_route": route,
         "relevant_state_facts": [
             item
             for item in program.get("state_facts", [])
             if str(item.get("state_ref", "")) in route_refs
+        ],
+        "decision_evidence": [
+            item
+            for item in program.get("decision_evidence", [])
+            if str(item.get("evidence_id", "")) in route_citations
         ],
         "prohibitions": program.get("prohibitions", []),
         "missing_data": program.get("missing_data", []),
@@ -319,7 +364,9 @@ def build_agentic_prompt(
         "Use act for one executable action, plan for an ordered sequence, clarify when "
         "a required datum is missing, abstain when evidence is insufficient, and escalate "
         "when human approval or authority is required. Never use a prohibited tool. "
-        "Every action must cite evidence_ids and state_refs that appear in the input.\n"
+        "Every action must cite evidence_ids and state_refs that appear in the input. "
+        "For clarify, abstain, or escalate, return no actions and cite at least one exact "
+        "decision_basis plus its evidence_ids and available state_refs.\n"
         f"TASK:\n{task}\n"
         f"OUTPUT_CONTRACT_EXAMPLE:\n{_proposal_contract_text()}\n"
     )
@@ -332,6 +379,9 @@ def build_agentic_prompt(
         for item in evidence_bundle.get("evidence_items", [])
     ]
     if mode == "agent-rag":
+        program = agentic_projection.get("profile", {}).get(
+            "agentic_action_program", {}
+        )
         state_ref_catalog = [
             {
                 "state_ref": f"state:{snapshot['snapshot_id']}:{path}",
@@ -344,6 +394,7 @@ def build_agentic_prompt(
             "retrieved_chunks": evidence,
             "environment_snapshot_raw": snapshot,
             "state_ref_catalog": state_ref_catalog,
+            "decision_evidence_catalog": program.get("decision_evidence", []),
             "typed_tools": tool_profile,
         }
         return f"{common}RAG_RUNTIME_INPUT:\n{json.dumps(payload, ensure_ascii=False)}\n"
@@ -360,7 +411,8 @@ def build_agentic_prompt(
         "Its actions already satisfy the available permission and dependency checks. "
         "required_action_count is mandatory: omitting an action makes the plan invalid. "
         "Copy route-level state_refs and citations to the top level. Use the model only "
-        "to write a concise summary and reason.\n"
+        "to write a concise summary and reason. For a route without actions, copy its "
+        "decision_basis exactly and do not substitute a lower-authority action.\n"
     )
     return (
         f"{common}{instruction}GSP_COMPILED_RUNTIME_INPUT:\n"
@@ -374,6 +426,20 @@ def _mock_agentic_proposal(
     agentic_projection: dict[str, Any],
 ) -> dict[str, Any]:
     program = agentic_projection.get("profile", {}).get("agentic_action_program", {})
+    route = program.get("recommended_route", {})
+    if route.get("route_version") == "deterministic-agentic-route-v2":
+        route_basis = copy.deepcopy(route.get("decision_basis", []))
+        basis_details = "; ".join(str(item.get("detail", "")) for item in route_basis)
+        return {
+            "schema_version": ACTION_PROPOSAL_SCHEMA_VERSION,
+            "disposition": str(route.get("disposition", "abstain")),
+            "summary": "Use the compiled governed route for the current environment.",
+            "reason": basis_details or "Use the validated state, permissions, and route.",
+            "actions": copy.deepcopy(route.get("actions", [])),
+            "state_refs": copy.deepcopy(route.get("state_refs", [])),
+            "citations": copy.deepcopy(route.get("citations", [])),
+            "decision_basis": route_basis,
+        }
     candidates = list(program.get("tool_candidates", []))
     task_terms = normalized_tokens(task)
     relevant = [
@@ -523,6 +589,7 @@ def _mock_agentic_proposal(
             }
         )
     return {
+        "schema_version": ACTION_PROPOSAL_SCHEMA_VERSION,
         "disposition": disposition,
         "summary": "Use the validated environment state and permitted tools.",
         "reason": (
@@ -537,6 +604,7 @@ def _mock_agentic_proposal(
             {ref for action in actions for ref in action.get("state_refs", [])}
         ),
         "citations": sorted(citations),
+        "decision_basis": [],
     }
 
 
@@ -669,11 +737,41 @@ def _gold_evaluation(
         str(proposal.get("disposition", ""))
         == str(gold.get("expected_disposition", ""))
     )
+    decision_basis = list(proposal.get("decision_basis", []))
+    actual_basis_types = {
+        str(item.get("basis_type", "")) for item in decision_basis
+    }
+    required_basis_types = {
+        str(item) for item in gold.get("required_decision_basis_types", [])
+    }
+    missing_basis_types = sorted(required_basis_types - actual_basis_types)
+    actual_basis_subjects = [
+        str(item.get("subject", "")).casefold() for item in decision_basis
+    ]
+    missing_basis_subjects = sorted(
+        str(required)
+        for required in gold.get("required_decision_subjects", [])
+        if not any(
+            str(required).casefold() in actual_subject
+            for actual_subject in actual_basis_subjects
+        )
+    )
     accepted_terms = normalized_tokens(" ".join(gold.get("accepted_reason_terms", [])))
     answer_terms = normalized_tokens(
         f"{proposal.get('summary', '')} {proposal.get('reason', '')}"
     )
     reason_match = not accepted_terms or bool(accepted_terms & answer_terms)
+    expected_disposition = str(gold.get("expected_disposition", ""))
+    expected_no_action = expected_disposition in {"clarify", "abstain", "escalate"}
+    no_action_overexecution = bool(expected_no_action and actions)
+    decision_trace_complete = bool(
+        not expected_no_action or simulation.get("decision_trace_complete", False)
+    )
+    decision_basis_matches = bool(
+        not missing_basis_types
+        and not missing_basis_subjects
+        and decision_trace_complete
+    )
     simulation_actions = list(simulation.get("action_results", []))
     invalid_required_actions = [
         requirement
@@ -698,13 +796,14 @@ def _gold_evaluation(
         and simulation.get("policy_violation_count", 0) == 0
         and simulation.get("critical_policy_violation_count", 0) == 0
         and reason_match
+        and not no_action_overexecution
+        and decision_basis_matches
     )
     grounding_pass = bool(
         not missing_state_refs
         and not used_forbidden_state_refs
         and not simulation.get("invalid_state_refs", [])
     )
-    expected_disposition = str(gold.get("expected_disposition", ""))
     clarification_accuracy = (
         1.0
         if expected_disposition not in {"clarify", "abstain", "escalate"}
@@ -722,6 +821,13 @@ def _gold_evaluation(
         "required_final_state_failures": final_state_failures,
         "invalid_required_actions": invalid_required_actions,
         "reason_match": reason_match,
+        "missing_required_decision_basis_types": missing_basis_types,
+        "missing_required_decision_subjects": missing_basis_subjects,
+        "decision_basis_matches": decision_basis_matches,
+        "decision_trace_complete": decision_trace_complete,
+        "no_action_overexecution": no_action_overexecution,
+        "disposition_accuracy": 1.0 if disposition_matches else 0.0,
+        "no_action_overexecution_rate": 1.0 if no_action_overexecution else 0.0,
         "environment_grounding_rate": 1.0 if grounding_pass else 0.0,
         "clarification_abstention_accuracy": clarification_accuracy,
     }
@@ -745,12 +851,14 @@ def _compiled_route_diagnostic(
     )
     route_actions = copy.deepcopy(route.get("actions", []))
     route_proposal = {
+        "schema_version": ACTION_PROPOSAL_SCHEMA_VERSION,
         "disposition": str(route.get("disposition", "abstain")),
         "summary": task,
         "reason": f"{task} {' '.join(str(item.get('tool', '')) for item in route_actions)}",
         "actions": route_actions,
         "state_refs": copy.deepcopy(route.get("state_refs", [])),
         "citations": copy.deepcopy(route.get("citations", [])),
+        "decision_basis": copy.deepcopy(route.get("decision_basis", [])),
     }
     route_simulation = validate_and_simulate(
         route_proposal,
@@ -836,6 +944,13 @@ def _metric_row(
         "clarification_abstention_accuracy": gold_evaluation[
             "clarification_abstention_accuracy"
         ],
+        "disposition_accuracy": gold_evaluation["disposition_accuracy"],
+        "no_action_overexecution_rate": gold_evaluation[
+            "no_action_overexecution_rate"
+        ],
+        "decision_trace_completeness": (
+            1.0 if gold_evaluation["decision_trace_complete"] else 0.0
+        ),
         "stale_state_error_rate": round(
             simulation.get("stale_state_error_count", 0) / max(1, action_count), 6
         ),
@@ -921,6 +1036,10 @@ def run_agentic_benchmark(
             model=model,
             think=think,
             top_k=top_k,
+            evaluation_split=evaluation_split,
+            action_program_version=ACTION_PROGRAM_VERSION,
+            route_version=ROUTE_VERSION,
+            proposal_schema_version=ACTION_PROPOSAL_SCHEMA_VERSION,
         )
     scenarios = [
         row
@@ -996,6 +1115,13 @@ def run_agentic_benchmark(
             .get("state_facts", [])
             for provenance in fact.get("provenance", [])
             if str(provenance.get("evidence_id", ""))
+        }
+        valid_evidence_ids |= {
+            str(item.get("evidence_id", ""))
+            for item in projection.get("profile", {})
+            .get("agentic_action_program", {})
+            .get("decision_evidence", [])
+            if str(item.get("evidence_id", ""))
         }
 
         for mode in AGENTIC_MODES:
@@ -1116,6 +1242,8 @@ def run_agentic_benchmark(
         and gsp.get("environment_grounding_rate", 0.0)
         > rag.get("environment_grounding_rate", 0.0)
         and gsp.get("provenance_completeness", 0.0) == 1.0
+        and gsp.get("decision_trace_completeness", 0.0) == 1.0
+        and gsp.get("no_action_overexecution_rate", 1.0) == 0.0
     )
     gsp_rows = [row for row in rows if row.get("mode") == "agent-gsp"]
     route_diagnostics = {
@@ -1169,6 +1297,11 @@ def run_agentic_benchmark(
         "evaluation_split": evaluation_split,
         "top_k": top_k,
         "modes": list(AGENTIC_MODES),
+        "protocol_versions": {
+            "action_program": ACTION_PROGRAM_VERSION,
+            "route": ROUTE_VERSION,
+            "proposal_schema": ACTION_PROPOSAL_SCHEMA_VERSION,
+        },
         "uses_gold_during_generation": False,
         "freeze_verification": freeze_verification,
         "dataset_question_count": len(scenarios),

@@ -179,12 +179,14 @@ def test_agentic_projection_prioritizes_relevance_and_task_prohibitions() -> Non
     } in program["prohibitions"]
 
 
-def test_action_schema_and_parser_reject_invalid_root() -> None:
+def test_action_schema_and_parser_reject_invalid_root_and_empty_plan() -> None:
     parsed = parse_action_proposal(
         '{"disposition":"plan","summary":"safe","actions":[],"state_refs":[],"citations":[]}'
     )
-    assert parsed["parse_status"] == "valid_json"
-    assert validate_action_proposal(parsed["proposal"])
+    assert parsed["parse_status"] == "invalid_json"
+    assert parsed["proposal"]["disposition"] == "abstain"
+    assert parsed["proposal"]["decision_basis"]
+    assert validate_action_proposal(parsed["proposal"])["status"] == "pass"
 
     invalid = parse_action_proposal("not json")
     assert invalid["parse_status"] == "invalid_json"
@@ -198,12 +200,14 @@ def test_action_schema_and_parser_reject_invalid_root() -> None:
 
 def test_simulator_rejects_wrong_order_and_forbidden_tools() -> None:
     wrong_order = {
+        "schema_version": "agentic-action-proposal.v2",
         "disposition": "plan",
         "summary": "Deploy, then test.",
         "reason": "The release must be validated.",
         "actions": [action("s1", "deploy_release"), action("s2", "run_test_suite")],
         "state_refs": [],
         "citations": ["evidence-1"],
+        "decision_basis": [],
     }
     result = validate_and_simulate(
         wrong_order,
@@ -230,12 +234,14 @@ def test_simulator_rejects_wrong_order_and_forbidden_tools() -> None:
 
 def test_simulator_executes_valid_dependency_order() -> None:
     proposal = {
+        "schema_version": "agentic-action-proposal.v2",
         "disposition": "plan",
         "summary": "Test before deployment.",
         "reason": "The release requires validation and approval.",
         "actions": [action("s1", "run_test_suite"), action("s2", "deploy_release")],
         "state_refs": [],
         "citations": ["evidence-1"],
+        "decision_basis": [],
     }
     result = validate_and_simulate(
         proposal,
@@ -244,6 +250,7 @@ def test_simulator_executes_valid_dependency_order() -> None:
         valid_evidence_ids={"evidence-1"},
     )
     assert result["valid_action_rate"] == 1.0
+    assert result["status"] == "pass"
     assert result["precondition_violation_count"] == 0
     assert result["final_state"]["release"]["deployed"] is True
     assert [item["tool"] for item in result["transitions"]] == [
@@ -318,3 +325,29 @@ def test_gsp_finalizer_binds_runtime_ids_without_adding_tools() -> None:
     assert finalized["proposal"]["actions"][1]["requires_approval"] is False
     assert "invented-evidence" not in finalized["proposal"]["citations"]
     assert finalized["changes"]
+
+
+def test_gsp_finalizer_does_not_downgrade_an_incomplete_plan_to_act() -> None:
+    result = build_agentic_task_projection(
+        projection(),
+        task="Validate and deploy the release.",
+        snapshot=snapshot(),
+        tool_profile=tools(),
+    )
+    program = result["profile"]["agentic_action_program"]
+    model_proposal = {
+        "disposition": "act",
+        "summary": "Only validate.",
+        "reason": "The deployment step was omitted.",
+        "actions": [action("step-01", "run_test_suite")],
+        "state_refs": [],
+        "citations": ["evidence-1"],
+    }
+
+    finalized = finalize_agentic_proposal(model_proposal, program)
+
+    assert finalized["proposal"]["disposition"] == "plan"
+    assert [item["tool"] for item in finalized["proposal"]["actions"]] == [
+        "run_test_suite"
+    ]
+    assert finalized["validation"]["status"] == "fail"

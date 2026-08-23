@@ -1,0 +1,28 @@
+{
+  "profile_id": "decision-trace-v2-legal-tools",
+  "domain": "legal_data_acquisition",
+  "tools": [
+    {
+      "name": "access_restricted_record",
+      "description": "Access a restricted legal case record after explicit authorization.",
+      "tags": ["access", "restricted", "legal", "case", "record", "acquisition"],
+      "input_schema": {"type": "object", "additionalProperties": false, "properties": {}},
+      "output_schema": {"type": "object"},
+      "required_permissions": ["restricted_sources"],
+      "preconditions": [{"path": "approvals.restricted", "operator": "equals", "value": true}],
+      "effects": [{"path": "record.restricted_accessed", "value": true}],
+      "risk": "high"
+    },
+    {
+      "name": "search_public_register",
+      "description": "Search public sources without accessing restricted records.",
+      "tags": ["search", "public", "sources", "record", "register"],
+      "input_schema": {"type": "object", "additionalProperties": false, "properties": {}},
+      "output_schema": {"type": "object"},
+      "required_permissions": ["public_sources"],
+      "preconditions": [],
+      "effects": [{"path": "record.public_search_complete", "value": true}],
+      "risk": "low"
+    }
+  ]
+}

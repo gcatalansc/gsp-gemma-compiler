@@ -14,5 +14,5 @@ anterior está marcado como histórico en [`archive/`](archive/README.md).
 | entender autoridad y licencias | [`GOVERNANCE_AND_AUTHORITY.md`](GOVERNANCE_AND_AUTHORITY.md) |
 
 Autoridad semántica completa: [`gsp-spec`](https://github.com/gcatalansc/gsp-spec),
-tag `gsp-exact-2026.04.12`. Este repositorio describe la implementación 0.2 y no
-redefine los contratos.
+tag `gsp-exact-2026.04.12`. Este repositorio conserva la release 0.2 y documenta
+por separado el checkout `0.3.0.dev0`; ninguno redefine los contratos.

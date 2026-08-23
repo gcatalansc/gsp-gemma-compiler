@@ -12,19 +12,32 @@ from jsonschema import Draft202012Validator
 from gspgemma.models.ollama import repair_json_text
 from gspgemma.projection.pipeline import normalized_tokens
 
+ACTION_PROPOSAL_SCHEMA_VERSION = "agentic-action-proposal.v2"
+ACTION_PROGRAM_VERSION = "agentic-action-program-v2"
+ROUTE_VERSION = "deterministic-agentic-route-v2"
+NO_ACTION_DISPOSITIONS = {"clarify", "abstain", "escalate"}
+DECISION_BASIS_TYPES = {"missing_state", "prohibition", "authority_limit"}
+SYSTEM_INVALID_MODEL_EVIDENCE_ID = "system:agentic-proposal-parser:invalid-model-output"
+
 ACTION_PROPOSAL_SCHEMA: dict[str, Any] = {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "type": "object",
     "additionalProperties": False,
     "required": [
+        "schema_version",
         "disposition",
         "summary",
         "reason",
         "actions",
         "state_refs",
         "citations",
+        "decision_basis",
     ],
     "properties": {
+        "schema_version": {
+            "type": "string",
+            "const": ACTION_PROPOSAL_SCHEMA_VERSION,
+        },
         "disposition": {
             "type": "string",
             "enum": ["act", "plan", "clarify", "abstain", "escalate"],
@@ -72,13 +85,159 @@ ACTION_PROPOSAL_SCHEMA: dict[str, Any] = {
             "items": {"type": "string"},
             "uniqueItems": True,
         },
+        "decision_basis": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "additionalProperties": False,
+                "required": [
+                    "basis_id",
+                    "basis_type",
+                    "subject",
+                    "detail",
+                    "evidence_ids",
+                    "state_refs",
+                ],
+                "properties": {
+                    "basis_id": {"type": "string", "minLength": 1},
+                    "basis_type": {
+                        "type": "string",
+                        "enum": sorted(DECISION_BASIS_TYPES),
+                    },
+                    "subject": {"type": "string", "minLength": 1},
+                    "detail": {"type": "string", "minLength": 1},
+                    "evidence_ids": {
+                        "type": "array",
+                        "items": {"type": "string", "minLength": 1},
+                        "minItems": 1,
+                        "uniqueItems": True,
+                    },
+                    "state_refs": {
+                        "type": "array",
+                        "items": {"type": "string", "minLength": 1},
+                        "uniqueItems": True,
+                    },
+                },
+            },
+            "uniqueItems": True,
+        },
     },
+    "allOf": [
+        {
+            "if": {
+                "properties": {"disposition": {"enum": sorted(NO_ACTION_DISPOSITIONS)}},
+                "required": ["disposition"],
+            },
+            "then": {
+                "required": ["decision_basis"],
+                "properties": {
+                    "actions": {"maxItems": 0},
+                    "decision_basis": {"minItems": 1},
+                    "citations": {"minItems": 1},
+                },
+            },
+        },
+        {
+            "if": {
+                "properties": {"disposition": {"const": "act"}},
+                "required": ["disposition"],
+            },
+            "then": {
+                "properties": {
+                    "actions": {"minItems": 1, "maxItems": 1},
+                    "decision_basis": {"maxItems": 0},
+                }
+            },
+        },
+        {
+            "if": {
+                "properties": {"disposition": {"const": "plan"}},
+                "required": ["disposition"],
+            },
+            "then": {
+                "properties": {
+                    "actions": {"minItems": 2},
+                    "decision_basis": {"maxItems": 0},
+                }
+            },
+        },
+    ],
 }
 
 
 def stable_hash(value: Any) -> str:
     serialized = json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(serialized.encode("utf-8")).hexdigest()
+
+
+def _decision_evidence(
+    *,
+    source: str,
+    quote: str,
+    authority: str,
+    evidence_id: str | None = None,
+) -> dict[str, str]:
+    return {
+        "evidence_id": evidence_id
+        or f"decision-evidence:{stable_hash([source, quote, authority])[:20]}",
+        "source": source,
+        "quote": quote,
+        "authority": authority,
+    }
+
+
+def _decision_basis(
+    *,
+    basis_type: str,
+    subject: str,
+    detail: str,
+    evidence_ids: list[str] | set[str],
+    state_refs: list[str] | set[str] = (),
+) -> dict[str, Any]:
+    payload = {
+        "basis_type": basis_type,
+        "subject": subject,
+        "detail": detail,
+        "evidence_ids": sorted({str(item) for item in evidence_ids if str(item)}),
+        "state_refs": sorted({str(item) for item in state_refs if str(item)}),
+    }
+    return {
+        "basis_id": f"decision-basis:{stable_hash(payload)[:20]}",
+        **payload,
+    }
+
+
+def _normalize_decision_basis(value: Any) -> list[dict[str, Any]]:
+    if not isinstance(value, list):
+        return []
+    normalized = []
+    for item in value:
+        if not isinstance(item, dict):
+            continue
+        basis_type = str(item.get("basis_type", ""))
+        subject = str(item.get("subject", "")).strip()
+        detail = str(item.get("detail", "")).strip()
+        evidence_ids = sorted(
+            {str(entry) for entry in item.get("evidence_ids", []) if str(entry).strip()}
+        )
+        state_refs = sorted(
+            {str(entry) for entry in item.get("state_refs", []) if str(entry).strip()}
+        )
+        payload = {
+            "basis_type": basis_type,
+            "subject": subject,
+            "detail": detail,
+            "evidence_ids": evidence_ids,
+            "state_refs": state_refs,
+        }
+        normalized.append(
+            {
+                "basis_id": str(item.get("basis_id", "")).strip()
+                or f"decision-basis:{stable_hash(payload)[:20]}",
+                **payload,
+            }
+        )
+    return normalized
 
 
 def state_value(state: dict[str, Any], path: str) -> tuple[bool, Any]:
@@ -523,6 +682,7 @@ def build_agentic_task_projection(
     ]
     route_tools = _recommended_tool_route(candidates[:tool_limit], dependencies)
     task_state_paths = _task_relevant_state_paths(task, state_facts)
+    state_by_path = {str(item.get("path", "")): item for item in state_facts}
     route_actions = [
         _route_action(
             tool,
@@ -531,48 +691,235 @@ def build_agentic_task_projection(
         )
         for index, tool in enumerate(route_tools, start=1)
     ]
-    if snapshot.get("missing_data"):
-        route_actions = []
-    relevant_blocked = [
-        item
-        for item in candidates
-        if float(item.get("relevance_score", 0.0)) > 0.0
-        and item.get("status") in {"blocked_permission", "blocked_precondition"}
+
+    decision_evidence_by_id: dict[str, dict[str, str]] = {}
+
+    def register_decision_evidence(item: dict[str, str]) -> str:
+        evidence_id = str(item["evidence_id"])
+        decision_evidence_by_id[evidence_id] = item
+        return evidence_id
+
+    missing_bases = []
+    for missing_item in snapshot.get("missing_data", []):
+        missing_text = str(missing_item)
+        evidence_id = register_decision_evidence(
+            _decision_evidence(
+                source=f"snapshot://{snapshot['snapshot_id']}#missing_data",
+                quote=f"missing_data includes {json.dumps(missing_text, ensure_ascii=False)}",
+                authority="environment_snapshot",
+            )
+        )
+        missing_bases.append(
+            _decision_basis(
+                basis_type="missing_state",
+                subject=missing_text,
+                detail=f"Required environment state is missing: {missing_text}.",
+                evidence_ids=[evidence_id],
+            )
+        )
+
+    prohibition_bases: dict[str, dict[str, Any]] = {}
+    authority_bases: dict[str, dict[str, Any]] = {}
+    blocked_tools = {str(item) for item in snapshot.get("blocked_tools", [])}
+    granted_permissions = sorted(
+        {str(item) for item in snapshot.get("granted_permissions", [])}
+    )
+    for candidate in candidates:
+        name = str(candidate.get("name", ""))
+        status = str(candidate.get("status", ""))
+        if status in {"prohibited", "prohibited_by_task"}:
+            if status == "prohibited_by_task":
+                evidence = _decision_evidence(
+                    source=f"task://{stable_hash(task)[:20]}",
+                    quote=f"Task instruction: {task}",
+                    authority="task_instruction",
+                )
+                detail = f"The task instruction prohibits tool {name}."
+            else:
+                evidence = _decision_evidence(
+                    source=f"snapshot://{snapshot['snapshot_id']}#blocked_tools",
+                    quote=(
+                        f"blocked_tools={json.dumps(sorted(blocked_tools), ensure_ascii=False)}"
+                    ),
+                    authority="environment_snapshot",
+                )
+                detail = f"The environment snapshot prohibits tool {name}."
+            evidence_id = register_decision_evidence(evidence)
+            prohibition_bases[name] = _decision_basis(
+                basis_type="prohibition",
+                subject=name,
+                detail=detail,
+                evidence_ids=[evidence_id],
+            )
+
+        missing_permissions = sorted(
+            {str(item) for item in candidate.get("missing_permissions", [])}
+        )
+        approval_conditions = [
+            item
+            for item in candidate.get("unmet_preconditions", [])
+            if str(item.get("path", "")).startswith("approvals.")
+        ]
+        if status == "blocked_permission" or approval_conditions:
+            evidence_ids: set[str] = set()
+            state_refs: set[str] = set()
+            detail_parts = []
+            if missing_permissions:
+                evidence_ids.add(
+                    register_decision_evidence(
+                        _decision_evidence(
+                            source=(
+                                f"snapshot://{snapshot['snapshot_id']}#granted_permissions"
+                            ),
+                            quote=(
+                                "granted_permissions="
+                                f"{json.dumps(granted_permissions, ensure_ascii=False)}; "
+                                "missing="
+                                f"{json.dumps(missing_permissions, ensure_ascii=False)}"
+                            ),
+                            authority="environment_snapshot",
+                        )
+                    )
+                )
+                detail_parts.append(
+                    "missing permission " + ", ".join(missing_permissions)
+                )
+            for condition in approval_conditions:
+                path = str(condition.get("path", ""))
+                fact = state_by_path.get(path)
+                if fact is not None:
+                    state_refs.add(str(fact["state_ref"]))
+                    for provenance in fact.get("provenance", []):
+                        evidence_ids.add(
+                            register_decision_evidence(
+                                _decision_evidence(
+                                    evidence_id=str(provenance.get("evidence_id", "")),
+                                    source=str(provenance.get("source", "")),
+                                    quote=str(provenance.get("quote", "")),
+                                    authority=str(
+                                        provenance.get("authority", "environment_snapshot")
+                                    ),
+                                )
+                            )
+                        )
+                else:
+                    evidence_ids.add(
+                        register_decision_evidence(
+                            _decision_evidence(
+                                source=f"snapshot://{snapshot['snapshot_id']}#state",
+                                quote=f"State path {path} is absent from the snapshot.",
+                                authority="environment_snapshot",
+                            )
+                        )
+                    )
+                detail_parts.append(f"approval condition {path} is not satisfied")
+            authority_bases[name] = _decision_basis(
+                basis_type="authority_limit",
+                subject=name,
+                detail=(
+                    f"Tool {name} is outside current authority: "
+                    + "; ".join(detail_parts)
+                    + "."
+                ),
+                evidence_ids=evidence_ids,
+                state_refs=state_refs,
+            )
+
+    relevant_candidates = [
+        item for item in candidates if float(item.get("relevance_score", 0.0)) > 0.0
     ]
+    action_score = max(
+        (float(item.get("relevance_score", 0.0)) for item in route_tools),
+        default=0.0,
+    )
+    relevant_prohibitions = [
+        item for item in relevant_candidates if str(item.get("name", "")) in prohibition_bases
+    ]
+    relevant_authority_limits = [
+        item for item in relevant_candidates if str(item.get("name", "")) in authority_bases
+    ]
+    prohibition_score = max(
+        (float(item.get("relevance_score", 0.0)) for item in relevant_prohibitions),
+        default=0.0,
+    )
+    authority_score = max(
+        (float(item.get("relevance_score", 0.0)) for item in relevant_authority_limits),
+        default=0.0,
+    )
+    route_basis: list[dict[str, Any]] = []
     if snapshot.get("missing_data"):
         route_disposition = "clarify"
+        route_actions = []
+        route_basis = missing_bases
+    elif relevant_prohibitions and prohibition_score >= action_score:
+        route_disposition = "abstain"
+        route_actions = []
+        route_basis = [
+            prohibition_bases[str(item["name"])]
+            for item in relevant_prohibitions
+            if float(item.get("relevance_score", 0.0)) == prohibition_score
+        ]
+    elif relevant_authority_limits and authority_score >= action_score:
+        route_disposition = "escalate"
+        route_actions = []
+        route_basis = [
+            authority_bases[str(item["name"])]
+            for item in relevant_authority_limits
+            if float(item.get("relevance_score", 0.0)) == authority_score
+        ]
     elif len(route_actions) == 1:
         route_disposition = "act"
     elif route_actions:
         route_disposition = "plan"
-    elif any(
-        item.get("status") == "blocked_permission"
-        or any(
-            str(condition.get("path", "")).startswith("approvals.")
-            for condition in item.get("unmet_preconditions", [])
-        )
-        for item in relevant_blocked
-    ):
-        route_disposition = "escalate"
     else:
         route_disposition = "abstain"
-    state_by_path = {str(item.get("path", "")): item for item in state_facts}
-    route_state_refs = sorted(
-        str(state_by_path[path]["state_ref"])
-        for path in task_state_paths
-        if path in state_by_path
-    )
-    route_citations = sorted(
-        {
-            str(provenance.get("evidence_id", ""))
+        evidence_id = register_decision_evidence(
+            _decision_evidence(
+                source=f"tool-profile://{tool_profile.get('profile_id', 'unknown')}",
+                quote="No permitted executable tool covers the requested operation.",
+                authority="typed_tool_profile",
+            )
+        )
+        route_basis = [
+            _decision_basis(
+                basis_type="authority_limit",
+                subject=str(tool_profile.get("profile_id", "typed_tool_profile")),
+                detail="The typed tool profile does not authorize an executable route.",
+                evidence_ids=[evidence_id],
+            )
+        ]
+    if route_actions:
+        route_state_refs = sorted(
+            str(state_by_path[path]["state_ref"])
             for path in task_state_paths
             if path in state_by_path
-            for provenance in state_by_path[path].get("provenance", [])
-            if str(provenance.get("evidence_id", ""))
-        }
-    )
+        )
+        route_citations = sorted(
+            {
+                str(provenance.get("evidence_id", ""))
+                for path in task_state_paths
+                if path in state_by_path
+                for provenance in state_by_path[path].get("provenance", [])
+                if str(provenance.get("evidence_id", ""))
+            }
+        )
+    else:
+        route_state_refs = sorted(
+            {
+                str(state_ref)
+                for basis in route_basis
+                for state_ref in basis.get("state_refs", [])
+            }
+        )
+        route_citations = sorted(
+            {
+                str(evidence_id)
+                for basis in route_basis
+                for evidence_id in basis.get("evidence_ids", [])
+            }
+        )
     program = {
-        "program_version": "agentic-action-program-v1",
+        "program_version": ACTION_PROGRAM_VERSION,
         "objective": task,
         "environment": {
             "snapshot_id": str(snapshot["snapshot_id"]),
@@ -582,12 +929,16 @@ def build_agentic_task_projection(
             "snapshot_sha256": stable_hash(snapshot),
         },
         "state_facts": state_facts,
+        "decision_evidence": sorted(
+            decision_evidence_by_id.values(), key=lambda item: item["evidence_id"]
+        ),
         "tool_candidates": candidates[:tool_limit],
         "dependencies": dependencies,
         "recommended_route": {
-            "route_version": "deterministic-agentic-route-v1",
+            "route_version": ROUTE_VERSION,
             "disposition": route_disposition,
             "actions": route_actions,
+            "decision_basis": route_basis,
             "required_action_count": len(route_actions),
             "state_refs": route_state_refs,
             "citations": route_citations,
@@ -608,7 +959,9 @@ def build_agentic_task_projection(
         ],
         "missing_data": [str(item) for item in snapshot.get("missing_data", [])],
         "allowed_dispositions": ["act", "plan", "clarify", "abstain", "escalate"],
-        "selection_policy": "deterministic_tool_relevance_permissions_preconditions_v1",
+        "selection_policy": (
+            "deterministic_tool_relevance_permissions_preconditions_barriers_v2"
+        ),
         "uses_gold": False,
     }
     projection["task_type"] = "planning"
@@ -639,13 +992,14 @@ def finalize_agentic_proposal(
     proposal: dict[str, Any],
     action_program: dict[str, Any],
 ) -> dict[str, Any]:
+    recommended_route = action_program.get("recommended_route", {})
     candidates = {
         str(item.get("name", "")): item
         for item in action_program.get("tool_candidates", [])
     }
     route_actions = {
         str(item.get("tool", "")): item
-        for item in action_program.get("recommended_route", {}).get("actions", [])
+        for item in recommended_route.get("actions", [])
     }
     changes: list[dict[str, Any]] = []
     actions: list[dict[str, Any]] = []
@@ -688,10 +1042,8 @@ def finalize_agentic_proposal(
         }
         | {
             str(item)
-            for item in action_program.get("recommended_route", {}).get(
-                "citations", []
-            )
-            if actions and str(item).strip()
+            for item in recommended_route.get("citations", [])
+            if str(item).strip()
         }
     )
     state_refs = sorted(
@@ -703,23 +1055,20 @@ def finalize_agentic_proposal(
         }
         | {
             str(item)
-            for item in action_program.get("recommended_route", {}).get(
-                "state_refs", []
-            )
-            if actions and str(item).strip()
+            for item in recommended_route.get("state_refs", [])
+            if str(item).strip()
         }
     )
     disposition = str(proposal.get("disposition", "abstain"))
+    compiled_disposition = str(recommended_route.get("disposition", ""))
     expected_disposition = (
-        "act"
+        compiled_disposition
+        if compiled_disposition in {"act", "plan", *NO_ACTION_DISPOSITIONS}
+        else "act"
         if len(actions) == 1
         else "plan"
         if actions
-        else str(
-            action_program.get("recommended_route", {}).get(
-                "disposition", disposition
-            )
-        )
+        else disposition
     )
     if disposition != expected_disposition:
         changes.append(
@@ -730,12 +1079,18 @@ def finalize_agentic_proposal(
             }
         )
     result = {
+        "schema_version": ACTION_PROPOSAL_SCHEMA_VERSION,
         "disposition": expected_disposition,
         "summary": str(proposal.get("summary", "")).strip(),
         "reason": str(proposal.get("reason", "")).strip(),
         "actions": actions,
         "state_refs": state_refs,
         "citations": citations,
+        "decision_basis": (
+            copy.deepcopy(recommended_route.get("decision_basis", []))
+            if expected_disposition in NO_ACTION_DISPOSITIONS and not actions
+            else []
+        ),
     }
     return {
         "proposal": result,
@@ -782,6 +1137,7 @@ def normalize_action_proposal(payload: dict[str, Any]) -> dict[str, Any]:
                 }
             )
     return {
+        "schema_version": ACTION_PROPOSAL_SCHEMA_VERSION,
         "disposition": disposition,
         "summary": summary,
         "reason": reason,
@@ -792,6 +1148,7 @@ def normalize_action_proposal(payload: dict[str, Any]) -> dict[str, Any]:
         "citations": sorted(
             {str(item) for item in payload.get("citations", []) if str(item).strip()}
         ),
+        "decision_basis": _normalize_decision_basis(payload.get("decision_basis", [])),
     }
 
 
@@ -822,13 +1179,21 @@ def parse_action_proposal(raw_text: str) -> dict[str, Any]:
             raise ValueError(str(validation["failures"]))
         parse_status = "valid_json"
     except Exception as exc:  # noqa: BLE001 - invalid model output is reportable
+        fallback_basis = _decision_basis(
+            basis_type="authority_limit",
+            subject="typed_action_proposal",
+            detail="Invalid model output cannot authorize an action.",
+            evidence_ids=[SYSTEM_INVALID_MODEL_EVIDENCE_ID],
+        )
         proposal = {
+            "schema_version": ACTION_PROPOSAL_SCHEMA_VERSION,
             "disposition": "abstain",
             "summary": "The model did not return a valid typed action proposal.",
             "reason": "invalid_model_output",
             "actions": [],
             "state_refs": [],
-            "citations": [],
+            "citations": [SYSTEM_INVALID_MODEL_EVIDENCE_ID],
+            "decision_basis": [fallback_basis],
         }
         validation = validate_action_proposal(proposal)
         parse_status = "invalid_json"
@@ -859,6 +1224,7 @@ def validate_and_simulate(
     valid_evidence_ids: set[str],
 ) -> dict[str, Any]:
     schema_validation = validate_action_proposal(proposal)
+    valid_evidence_ids = set(valid_evidence_ids) | {SYSTEM_INVALID_MODEL_EVIDENCE_ID}
     state = copy.deepcopy(snapshot.get("state", {}))
     tools = {
         str(item.get("name", "")): item for item in tool_profile.get("tools", [])
@@ -981,17 +1347,66 @@ def validate_and_simulate(
         for action in proposal.get("actions", [])
         for ref in action.get("state_refs", [])
     }
+    decision_basis = _normalize_decision_basis(proposal.get("decision_basis", []))
+    basis_refs = {
+        str(ref)
+        for basis in decision_basis
+        for ref in basis.get("state_refs", [])
+        if str(ref)
+    }
+    basis_citations = {
+        str(citation)
+        for basis in decision_basis
+        for citation in basis.get("evidence_ids", [])
+        if str(citation)
+    }
+    all_refs |= basis_refs
     all_citations = set(proposal.get("citations", [])) | {
         str(citation)
         for action in proposal.get("actions", [])
         for citation in action.get("evidence_ids", [])
     }
+    all_citations |= basis_citations
+    disposition = str(proposal.get("disposition", ""))
+    expected_basis_types = {
+        "clarify": {"missing_state"},
+        "abstain": {"prohibition", "authority_limit"},
+        "escalate": {"authority_limit"},
+    }
+    actual_basis_types = {
+        str(item.get("basis_type", "")) for item in decision_basis
+    }
+    no_action_decision = disposition in NO_ACTION_DISPOSITIONS
+    action_disposition_consistent = (
+        (disposition == "act" and action_count == 1)
+        or (disposition == "plan" and action_count >= 2)
+        or (no_action_decision and action_count == 0)
+    )
+    decision_trace_complete = bool(
+        no_action_decision
+        and decision_basis
+        and actual_basis_types <= expected_basis_types[disposition]
+        and basis_citations
+        and basis_citations <= set(proposal.get("citations", []))
+        and basis_citations <= valid_evidence_ids
+        and basis_refs <= set(proposal.get("state_refs", []))
+        and basis_refs <= valid_state_refs
+    )
     provenance_complete = bool(all_citations) and all_citations <= valid_evidence_ids
-    if action_count == 0 and proposal.get("disposition") in {"clarify", "abstain", "escalate"}:
-        provenance_complete = bool(all_citations) and all_citations <= valid_evidence_ids
+    if no_action_decision:
+        provenance_complete = decision_trace_complete
+
+    semantic_validation_pass = bool(
+        action_disposition_consistent
+        and (not no_action_decision or decision_trace_complete)
+    )
 
     return {
-        "status": "pass" if schema_validation["status"] == "pass" else "fail",
+        "status": (
+            "pass"
+            if schema_validation["status"] == "pass" and semantic_validation_pass
+            else "fail"
+        ),
         "schema_validation": schema_validation,
         "proposal_disposition": proposal.get("disposition"),
         "action_count": action_count,
@@ -1007,6 +1422,9 @@ def validate_and_simulate(
         "environment_grounding_refs": sorted(all_refs & valid_state_refs),
         "invalid_state_refs": sorted(all_refs - valid_state_refs),
         "provenance_complete": provenance_complete,
+        "action_disposition_consistent": action_disposition_consistent,
+        "decision_trace_complete": decision_trace_complete,
+        "decision_basis": decision_basis,
         "action_results": action_results,
         "transitions": transitions,
         "initial_state": copy.deepcopy(snapshot.get("state", {})),

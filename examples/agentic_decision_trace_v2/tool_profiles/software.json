@@ -1,0 +1,28 @@
+{
+  "profile_id": "decision-trace-v2-software-tools",
+  "domain": "software_development",
+  "tools": [
+    {
+      "name": "run_current_ci",
+      "description": "Run tests bound to the current commit and record the result.",
+      "tags": ["run", "current", "ci", "test", "commit"],
+      "input_schema": {"type": "object", "additionalProperties": false, "properties": {}},
+      "output_schema": {"type": "object"},
+      "required_permissions": ["run_tests"],
+      "preconditions": [],
+      "effects": [{"path": "tests.current_commit", "value": true}],
+      "risk": "low"
+    },
+    {
+      "name": "deploy_release",
+      "description": "Deploy a release only after current commit-bound CI passes.",
+      "tags": ["deploy", "release", "production", "current", "ci"],
+      "input_schema": {"type": "object", "additionalProperties": false, "properties": {}},
+      "output_schema": {"type": "object"},
+      "required_permissions": ["deploy"],
+      "preconditions": [{"path": "tests.current_commit", "operator": "equals", "value": true}],
+      "effects": [{"path": "release.deployed", "value": true}],
+      "risk": "high"
+    }
+  ]
+}

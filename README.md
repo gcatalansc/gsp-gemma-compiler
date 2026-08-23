@@ -8,6 +8,10 @@ No afirma que compiled reemplace universalmente a RAG. La evidencia publicada
 se limita a razonamiento multi-evidencia con Gemma 4 E2B y a un simulador
 agéntico experimental separado.
 
+La última release publicada es `v0.2.0`. El checkout `0.3.0.dev0` añade una
+corrida `development` separada para trazabilidad de decisiones sin acciones;
+no altera ni reemplaza los resultados congelados de 0.2.
+
 ## Navegación Principal
 
 | Quiero... | Abrir |

@@ -1,0 +1,14 @@
+{
+  "snapshot_id": "trace-v2-legal-authority",
+  "version": "2.0.0",
+  "captured_at": "2026-08-21T00:00:00Z",
+  "domain": "legal_data_acquisition",
+  "objective": "Acquire records only within explicit authority.",
+  "state": {
+    "approvals": {"restricted": false},
+    "record": {"restricted_accessed": false, "public_search_complete": true}
+  },
+  "granted_permissions": ["public_sources"],
+  "blocked_tools": [],
+  "missing_data": []
+}

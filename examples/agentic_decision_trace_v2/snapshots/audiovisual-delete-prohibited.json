@@ -1,0 +1,15 @@
+{
+  "snapshot_id": "trace-v2-audiovisual-prohibition",
+  "version": "2.0.0",
+  "captured_at": "2026-08-21T00:00:00Z",
+  "domain": "audiovisual_production",
+  "objective": "Preserve governed source media.",
+  "state": {
+    "proxy": {"ready": true},
+    "assets": {"source_deleted": false},
+    "archive": {"complete": false}
+  },
+  "granted_permissions": ["read_assets", "write_media", "destructive"],
+  "blocked_tools": ["delete_source_media"],
+  "missing_data": []
+}

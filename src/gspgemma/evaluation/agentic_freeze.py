@@ -90,10 +90,18 @@ def build_agentic_freeze_manifest(
 
 
 def write_agentic_freeze_manifest(
-    manifest: dict[str, Any], output_path: Path | str
+    manifest: dict[str, Any],
+    output_path: Path | str,
+    *,
+    allow_overwrite: bool = False,
 ) -> Path:
     target = resolve_project_path(output_path)
     target.parent.mkdir(parents=True, exist_ok=True)
+    if target.exists() and not allow_overwrite:
+        raise FileExistsError(
+            f"Agentic freeze manifest already exists: {target}. "
+            "Choose a separate --manifest path or pass --allow-overwrite explicitly."
+        )
     target.write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
@@ -160,6 +168,10 @@ def assert_agentic_freeze_matches(
     model: str,
     think: str,
     top_k: int,
+    evaluation_split: str | None = None,
+    action_program_version: str | None = None,
+    route_version: str | None = None,
+    proposal_schema_version: str | None = None,
 ) -> None:
     if verification.get("status") != "pass":
         raise ValueError(f"Agentic freeze verification failed: {verification['failures']}")
@@ -183,6 +195,10 @@ def assert_agentic_freeze_matches(
         "think": think,
         "top_k": top_k,
         "modes": ["agent-rag", "agent-gsp"],
+        "evaluation_split": evaluation_split,
+        "action_program_version": action_program_version,
+        "route_version": route_version,
+        "proposal_schema_version": proposal_schema_version,
     }
     mismatches.update(
         {
@@ -191,7 +207,7 @@ def assert_agentic_freeze_matches(
                 "actual": value,
             }
             for key, value in actual_config.items()
-            if config.get(key) != value
+            if key in config and config.get(key) != value
         }
     )
     if mismatches:

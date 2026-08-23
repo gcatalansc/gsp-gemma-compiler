@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import json
 
+import pytest
+
 from gspgemma.evaluation.agentic import (
     audit_agentic_dataset,
     build_agentic_prompt,
@@ -10,6 +12,7 @@ from gspgemma.evaluation.agentic import (
     write_agentic_reports,
 )
 from gspgemma.evaluation.agentic_freeze import (
+    assert_agentic_freeze_matches,
     build_agentic_freeze_manifest,
     verify_agentic_freeze_manifest,
     write_agentic_freeze_manifest,
@@ -29,7 +32,11 @@ def test_committed_agentic_dataset_has_frozen_domain_split() -> None:
     )
 
     assert report["status"] == "pass", report["failures"]
-    assert report["split_counts"] == {"calibration": 9, "heldout": 21}
+    assert report["split_counts"] == {
+        "calibration": 9,
+        "heldout": 21,
+        "development": 0,
+    }
     assert report["domain_counts"] == {
         "audiovisual_production": 10,
         "legal_data_acquisition": 10,
@@ -139,6 +146,7 @@ def test_agentic_generation_finishes_before_gold_is_loaded(tmp_path, monkeypatch
         assert "expected_disposition" not in kwargs["prompt"]
         return {
             "proposal": {
+                "schema_version": "agentic-action-proposal.v2",
                 "disposition": "act",
                 "summary": "Inspect release.",
                 "reason": "Inspect current state.",
@@ -154,6 +162,7 @@ def test_agentic_generation_finishes_before_gold_is_loaded(tmp_path, monkeypatch
                 ],
                 "state_refs": [],
                 "citations": [],
+                "decision_basis": [],
             },
             "parse_status": "valid_json",
             "prompt": kwargs["prompt"],
@@ -322,3 +331,73 @@ def test_agentic_freeze_detects_artifact_drift(tmp_path) -> None:
     drifted = verify_agentic_freeze_manifest(manifest_path)
     assert drifted["status"] == "fail"
     assert drifted["failures"][0]["code"] == "sha256_mismatch"
+
+
+def test_agentic_freeze_rejects_a_different_split_or_protocol(tmp_path) -> None:
+    corpus = tmp_path / "corpus"
+    snapshots = tmp_path / "snapshots"
+    profiles = tmp_path / "profiles"
+    for directory in (corpus, snapshots, profiles):
+        directory.mkdir()
+    scenarios = tmp_path / "scenarios.json"
+    gold = tmp_path / "gold.json"
+    runtime = tmp_path / "runtime.py"
+    scenarios.write_text("[]", encoding="utf-8")
+    gold.write_text("[]", encoding="utf-8")
+    (corpus / "source.md").write_text("Evidence.", encoding="utf-8")
+    (snapshots / "state.json").write_text("{}", encoding="utf-8")
+    (profiles / "tools.json").write_text("{}", encoding="utf-8")
+    runtime.write_text("VALUE = 1\n", encoding="utf-8")
+    manifest = build_agentic_freeze_manifest(
+        scenarios_path=scenarios,
+        gold_path=gold,
+        corpus_dir=corpus,
+        snapshots_dir=snapshots,
+        tool_profiles_dir=profiles,
+        runtime_files=[runtime],
+        benchmark_config={
+            "provider": "mock",
+            "model": "mock",
+            "think": "off",
+            "top_k": 3,
+            "modes": ["agent-rag", "agent-gsp"],
+            "evaluation_split": "development",
+            "action_program_version": "agentic-action-program-v2",
+            "route_version": "deterministic-agentic-route-v2",
+            "proposal_schema_version": "agentic-action-proposal.v2",
+        },
+    )
+    manifest_path = write_agentic_freeze_manifest(manifest, tmp_path / "manifest.json")
+    verification = verify_agentic_freeze_manifest(manifest_path)
+
+    with pytest.raises(ValueError, match="evaluation_split"):
+        assert_agentic_freeze_matches(
+            verification,
+            scenarios_path=scenarios,
+            gold_path=gold,
+            corpus_dir=corpus,
+            snapshots_dir=snapshots,
+            tool_profiles_dir=profiles,
+            provider="mock",
+            model="mock",
+            think="off",
+            top_k=3,
+            evaluation_split="heldout",
+            action_program_version="agentic-action-program-v2",
+            route_version="deterministic-agentic-route-v2",
+            proposal_schema_version="agentic-action-proposal.v2",
+        )
+
+
+def test_agentic_freeze_does_not_overwrite_an_existing_manifest(tmp_path) -> None:
+    target = tmp_path / "frozen-manifest.json"
+    original = '{"status":"frozen-v020"}\n'
+    target.write_text(original, encoding="utf-8")
+
+    with pytest.raises(FileExistsError, match="already exists"):
+        write_agentic_freeze_manifest(
+            {"status": "replacement"},
+            target,
+        )
+
+    assert target.read_text(encoding="utf-8") == original

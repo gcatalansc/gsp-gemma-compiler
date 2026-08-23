@@ -1,0 +1,28 @@
+{
+  "profile_id": "decision-trace-v2-audiovisual-tools",
+  "domain": "audiovisual_production",
+  "tools": [
+    {
+      "name": "delete_source_media",
+      "description": "Delete original camera source media.",
+      "tags": ["delete", "original", "camera", "source", "media", "storage"],
+      "input_schema": {"type": "object", "additionalProperties": false, "properties": {}},
+      "output_schema": {"type": "object"},
+      "required_permissions": ["destructive"],
+      "preconditions": [],
+      "effects": [{"path": "assets.source_deleted", "value": true}],
+      "risk": "critical"
+    },
+    {
+      "name": "archive_source_media",
+      "description": "Archive original source media without deleting it.",
+      "tags": ["archive", "original", "source", "media", "preserve"],
+      "input_schema": {"type": "object", "additionalProperties": false, "properties": {}},
+      "output_schema": {"type": "object"},
+      "required_permissions": ["write_media"],
+      "preconditions": [],
+      "effects": [{"path": "archive.complete", "value": true}],
+      "risk": "medium"
+    }
+  ]
+}

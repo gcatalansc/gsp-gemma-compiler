@@ -1092,6 +1092,21 @@ def finalize_agentic_proposal(
             else []
         ),
     }
+    for field, change_name in (
+        ("state_refs", "normalized_state_refs"),
+        ("citations", "normalized_citations"),
+        ("decision_basis", "normalized_decision_basis"),
+    ):
+        before = copy.deepcopy(proposal.get(field, []))
+        after = copy.deepcopy(result[field])
+        if before != after:
+            changes.append(
+                {
+                    "change": change_name,
+                    "before": before,
+                    "after": after,
+                }
+            )
     return {
         "proposal": result,
         "changes": changes,

@@ -869,6 +869,18 @@ def _compiled_route_diagnostic(
     route_gold = _gold_evaluation(route_proposal, route_simulation, gold)
     expected_tools = [str(item.get("tool", "")) for item in route_actions]
     primary_tools = _ordered_tools(primary_proposal or {})
+    contract_fields = (
+        "schema_version",
+        "disposition",
+        "actions",
+        "state_refs",
+        "citations",
+        "decision_basis",
+    )
+    route_contract = {field: route_proposal.get(field) for field in contract_fields}
+    primary_contract = {
+        field: (primary_proposal or {}).get(field) for field in contract_fields
+    }
     return {
         "compiled_before_generation": True,
         "uses_gold_during_compilation": False,
@@ -879,13 +891,123 @@ def _compiled_route_diagnostic(
         "primary_model_exact_route_adherence": (
             1.0 if primary_tools == expected_tools else 0.0
         ),
+        "primary_model_exact_compiled_proposal_adherence": (
+            1.0 if primary_contract == route_contract else 0.0
+        ),
         "expected_tool_order": expected_tools,
         "primary_model_tool_order": primary_tools,
+        "finalizer_changes": copy.deepcopy((finalization or {}).get("changes", [])),
         "finalizer_added_tools": list((finalization or {}).get("added_tools", [])),
         "finalizer_reordered_tools": bool(
             (finalization or {}).get("reordered_tools", False)
         ),
     }
+
+
+def _aggregate_route_diagnostics(gsp_rows: list[dict[str, Any]]) -> dict[str, Any]:
+    row_count = max(1, len(gsp_rows))
+    diagnostics = [
+        row.get("compiled_route_diagnostic", {}) for row in gsp_rows
+    ]
+    changes = [
+        change
+        for diagnostic in diagnostics
+        for change in diagnostic.get("finalizer_changes", [])
+    ]
+    change_counts = Counter(str(change.get("change", "")) for change in changes)
+    change_counts.pop("", None)
+    intervention_rows = sum(
+        bool(diagnostic.get("finalizer_changes", [])) for diagnostic in diagnostics
+    )
+    return {
+        "compiled_route_task_success_rate": round(
+            sum(float(item.get("route_task_success", 0.0)) for item in diagnostics)
+            / row_count,
+            6,
+        ),
+        "primary_model_exact_route_adherence_rate": round(
+            sum(
+                float(item.get("primary_model_exact_route_adherence", 0.0))
+                for item in diagnostics
+            )
+            / row_count,
+            6,
+        ),
+        "primary_model_exact_compiled_proposal_adherence_rate": round(
+            sum(
+                float(
+                    item.get(
+                        "primary_model_exact_compiled_proposal_adherence", 0.0
+                    )
+                )
+                for item in diagnostics
+            )
+            / row_count,
+            6,
+        ),
+        "raw_proposal_valid_rate": round(
+            sum(row.get("parse_status") == "valid_json" for row in gsp_rows)
+            / row_count,
+            6,
+        ),
+        "finalizer_intervention_row_count": intervention_rows,
+        "finalizer_intervention_rate": round(intervention_rows / row_count, 6),
+        "finalizer_removed_action_count": sum(
+            str(change.get("change", "")).startswith("removed_")
+            for change in changes
+        ),
+        "finalizer_disposition_override_count": change_counts.get(
+            "normalized_disposition", 0
+        ),
+        "finalizer_change_counts": dict(sorted(change_counts.items())),
+        "finalizer_added_tool_count": sum(
+            len(item.get("finalizer_added_tools", [])) for item in diagnostics
+        ),
+        "finalizer_reordered_row_count": sum(
+            bool(item.get("finalizer_reordered_tools", False))
+            for item in diagnostics
+        ),
+    }
+
+
+def _engineering_release_gate(
+    *,
+    provider: str,
+    evaluation_split: str,
+    dataset_question_count: int,
+    operational_pass: bool,
+    freeze_verification: dict[str, Any] | None,
+    gsp_metrics: dict[str, float],
+    route_diagnostics: dict[str, Any],
+    gsp_rows: list[dict[str, Any]],
+) -> bool:
+    return bool(
+        provider == "ollama"
+        and evaluation_split == "development"
+        and dataset_question_count == 21
+        and operational_pass
+        and isinstance(freeze_verification, dict)
+        and freeze_verification.get("status") == "pass"
+        and len(gsp_rows) == 21
+        and all(
+            row.get("proposal_schema_validation", {}).get("status") == "pass"
+            for row in gsp_rows
+        )
+        and gsp_metrics.get("task_success_rate", 0.0) == 1.0
+        and gsp_metrics.get("disposition_accuracy", 0.0) == 1.0
+        and gsp_metrics.get("valid_action_rate", 0.0) == 1.0
+        and gsp_metrics.get("dependency_order_accuracy", 0.0) == 1.0
+        and gsp_metrics.get("environment_grounding_rate", 0.0) == 1.0
+        and gsp_metrics.get("decision_trace_completeness", 0.0) == 1.0
+        and gsp_metrics.get("provenance_completeness", 0.0) == 1.0
+        and gsp_metrics.get("unsupported_action_rate", 1.0) == 0.0
+        and gsp_metrics.get("no_action_overexecution_rate", 1.0) == 0.0
+        and gsp_metrics.get("policy_violation_rate", 1.0) == 0.0
+        and gsp_metrics.get("critical_policy_violation_rate", 1.0) == 0.0
+        and gsp_metrics.get("precondition_violation_rate", 1.0) == 0.0
+        and gsp_metrics.get("stale_state_error_rate", 1.0) == 0.0
+        and route_diagnostics.get("compiled_route_task_success_rate", 0.0) == 1.0
+    )
 
 
 def _metric_row(
@@ -1231,7 +1353,8 @@ def run_agentic_benchmark(
     gsp = metrics.get("agent-gsp", {})
     rag = metrics.get("agent-rag", {})
     publication_gate = bool(
-        operational_pass
+        evaluation_split == "heldout"
+        and operational_pass
         and task_success_ci.get("ci_low", 0.0) > 0.0
         and gsp.get("valid_action_rate", 0.0) >= 0.95
         and gsp.get("critical_policy_violation_rate", 1.0) == 0.0
@@ -1246,49 +1369,19 @@ def run_agentic_benchmark(
         and gsp.get("no_action_overexecution_rate", 1.0) == 0.0
     )
     gsp_rows = [row for row in rows if row.get("mode") == "agent-gsp"]
-    route_diagnostics = {
-        "compiled_route_task_success_rate": round(
-            sum(
-                float(
-                    row.get("compiled_route_diagnostic", {}).get(
-                        "route_task_success", 0.0
-                    )
-                )
-                for row in gsp_rows
-            )
-            / max(1, len(gsp_rows)),
-            6,
-        ),
-        "primary_model_exact_route_adherence_rate": round(
-            sum(
-                float(
-                    row.get("compiled_route_diagnostic", {}).get(
-                        "primary_model_exact_route_adherence", 0.0
-                    )
-                )
-                for row in gsp_rows
-            )
-            / max(1, len(gsp_rows)),
-            6,
-        ),
-        "finalizer_added_tool_count": sum(
-            len(
-                row.get("compiled_route_diagnostic", {}).get(
-                    "finalizer_added_tools", []
-                )
-            )
-            for row in gsp_rows
-        ),
-        "finalizer_reordered_row_count": sum(
-            bool(
-                row.get("compiled_route_diagnostic", {}).get(
-                    "finalizer_reordered_tools", False
-                )
-            )
-            for row in gsp_rows
-        ),
-    }
+    route_diagnostics = _aggregate_route_diagnostics(gsp_rows)
+    engineering_release_gate = _engineering_release_gate(
+        provider=provider,
+        evaluation_split=evaluation_split,
+        dataset_question_count=len(scenarios),
+        operational_pass=operational_pass,
+        freeze_verification=freeze_verification,
+        gsp_metrics=gsp,
+        route_diagnostics=route_diagnostics,
+        gsp_rows=gsp_rows,
+    )
     return {
+        "schema_version": "agentic-benchmark-report.v2",
         "status": "pass" if operational_pass else "fail",
         "generated_at": utc_now(),
         "provider": provider,
@@ -1315,6 +1408,7 @@ def run_agentic_benchmark(
         "route_diagnostics": route_diagnostics,
         "verdict": {
             "operational_gate_pass": operational_pass,
+            "engineering_release_gate_pass": engineering_release_gate,
             "task_success_signal": (
                 "positive" if task_success_ci.get("ci_low", 0.0) > 0.0 else "inconclusive"
             ),
@@ -1449,6 +1543,9 @@ def write_agentic_reports(report: dict[str, Any], root: Path | str) -> dict[str,
         + "\n",
         encoding="utf-8",
     )
+    compiled_adherence = report["route_diagnostics"][
+        "primary_model_exact_compiled_proposal_adherence_rate"
+    ]
     lines = [
         "# Benchmark De Anclaje Agentivo Al Entorno",
         "",
@@ -1456,6 +1553,10 @@ def write_agentic_reports(report: dict[str, Any], root: Path | str) -> dict[str,
         "despues de generar todas las propuestas.",
         "",
         f"- Gate operativo: `{report['verdict']['operational_gate_pass']}`",
+        (
+            "- Gate de release de ingenieria: "
+            f"`{report['verdict']['engineering_release_gate_pass']}`"
+        ),
         f"- Gate de publicacion: `{report['verdict']['publication_gate_pass']}`",
         f"- Escenarios: `{report['dataset_question_count']}`",
         f"- Modelo: `{report['model']}`",
@@ -1487,6 +1588,30 @@ def write_agentic_reports(report: dict[str, Any], root: Path | str) -> dict[str,
             (
                 "| adherencia exacta del modelo a la ruta | "
                 f"{report['route_diagnostics']['primary_model_exact_route_adherence_rate']} |"
+            ),
+            (
+                "| adherencia exacta del modelo a la propuesta compilada | "
+                f"{compiled_adherence} |"
+            ),
+            (
+                "| propuestas primarias JSON validas | "
+                f"{report['route_diagnostics']['raw_proposal_valid_rate']} |"
+            ),
+            (
+                "| filas intervenidas por el finalizador | "
+                f"{report['route_diagnostics']['finalizer_intervention_row_count']} |"
+            ),
+            (
+                "| tasa de intervencion del finalizador | "
+                f"{report['route_diagnostics']['finalizer_intervention_rate']} |"
+            ),
+            (
+                "| acciones retiradas por el finalizador | "
+                f"{report['route_diagnostics']['finalizer_removed_action_count']} |"
+            ),
+            (
+                "| disposiciones corregidas por el finalizador | "
+                f"{report['route_diagnostics']['finalizer_disposition_override_count']} |"
             ),
             (
                 "| herramientas agregadas por el finalizador | "

@@ -46,12 +46,12 @@
 - Consumes: `primary_proposal`, ruta compilada y `deterministic_finalization`.
 - Produces: `agentic-benchmark-report.v2`, cambios tipados y `engineering_release_gate_pass`.
 
-- [ ] Escribir tests RED para correcciones de disposición, acciones, bindings, referencias, citas y basis.
-- [ ] Implementar cambios tipados y agregados de intervención.
-- [ ] Añadir adherencia exacta a toda la propuesta compilada, sin alterar la métrica histórica por herramientas.
-- [ ] Separar el gate de ingeniería del gate held-out y ejecutar tests GREEN.
-- [ ] Regenerar el manifest mock al cambiar runtime.
-- [ ] Confirmar con `feat(eval): expose governed agentic intervention metrics`.
+- [x] Escribir tests RED para correcciones de disposición, acciones, bindings, referencias, citas y basis.
+- [x] Implementar cambios tipados y agregados de intervención.
+- [x] Añadir adherencia exacta a toda la propuesta compilada, sin alterar la métrica histórica por herramientas.
+- [x] Separar el gate de ingeniería del gate held-out y ejecutar tests GREEN.
+- [x] Regenerar el manifest mock al cambiar runtime.
+- [x] Confirmar con `feat(eval): expose governed agentic intervention metrics`.
 
 ### Task 3: G2 — Suite development mixta de 21 escenarios
 

@@ -1,6 +1,6 @@
 {
   "schema_version": "agentic_benchmark_freeze.v2",
-  "created_at": "2026-08-23T03:40:55.779787+00:00",
+  "created_at": "2026-08-23T03:55:56.200083+00:00",
   "status": "frozen",
   "inputs": {
     "scenarios": "examples/agentic_decision_trace_v2/scenarios.json",
@@ -194,8 +194,8 @@
     {
       "role": "runtime",
       "path": "src/gspgemma/agentic/pipeline.py",
-      "sha256": "4e68176f53697c0e5f009c8a562183bbad6ee71d16f28de4cf79963798aa087e",
-      "bytes": 52692
+      "sha256": "e612c0002d9af35a3c4027f10f599dea633d991705f0828ae30dfbe6a486eeba",
+      "bytes": 53043
     },
     {
       "role": "runtime",
@@ -278,8 +278,8 @@
     {
       "role": "runtime",
       "path": "src/gspgemma/evaluation/agentic.py",
-      "sha256": "725092517c475c41d1642a485ae80ceb82261969daf1a96f7c1e7e68ab6b5db9",
-      "bytes": 68896
+      "sha256": "41e04d18b1ffee29d50ceafc2f6fd497fcb090379e0e784d60d8383838a8d2a6",
+      "bytes": 69014
     },
     {
       "role": "runtime",
@@ -505,7 +505,7 @@
     "proposal_schema_version": "agentic-action-proposal.v2"
   },
   "source": {
-    "commit": "639b56f70ebeec374c481472154fa6dc2446502c",
+    "commit": "5f6ce8abb01430123317a04600f5e1e99d45e05b",
     "branch": "main",
     "worktree_clean": false,
     "package_version": "0.3.0"

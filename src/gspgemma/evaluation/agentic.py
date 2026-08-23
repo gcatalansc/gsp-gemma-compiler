@@ -655,10 +655,16 @@ def generate_agentic_proposal(
     )
     raw_response = generated.get("raw_provider_response", {})
     raw_text = str(raw_response.get("response", ""))
-    parsed = parse_action_proposal(raw_text)
+    parsed = parse_action_proposal(
+        raw_text,
+        preserve_schema_invalid=(mode == "agent-gsp"),
+    )
     primary_proposal = copy.deepcopy(parsed["proposal"])
     finalization = None
-    if mode == "agent-gsp" and parsed["parse_status"] == "valid_json":
+    if mode == "agent-gsp" and parsed["parse_status"] in {
+        "valid_json",
+        "schema_invalid_json",
+    }:
         finalization = finalize_agentic_proposal(
             parsed["proposal"],
             agentic_projection.get("profile", {}).get(

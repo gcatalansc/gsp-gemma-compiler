@@ -1181,7 +1181,11 @@ def validate_action_proposal(proposal: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def parse_action_proposal(raw_text: str) -> dict[str, Any]:
+def parse_action_proposal(
+    raw_text: str,
+    *,
+    preserve_schema_invalid: bool = False,
+) -> dict[str, Any]:
     try:
         raw = json.loads(repair_json_text(raw_text))
         if not isinstance(raw, dict):
@@ -1191,6 +1195,13 @@ def parse_action_proposal(raw_text: str) -> dict[str, Any]:
         proposal = normalize_action_proposal(raw)
         validation = validate_action_proposal(proposal)
         if validation["status"] != "pass":
+            if preserve_schema_invalid:
+                return {
+                    "proposal": proposal,
+                    "parse_status": "schema_invalid_json",
+                    "validation": validation,
+                    "parse_error": str(validation["failures"]),
+                }
             raise ValueError(str(validation["failures"]))
         parse_status = "valid_json"
     except Exception as exc:  # noqa: BLE001 - invalid model output is reportable

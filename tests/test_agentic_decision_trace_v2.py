@@ -766,6 +766,89 @@ def test_gemma_gate_runner_is_fixed_and_fail_closed() -> None:
     assert "--allow-overwrite" not in runner
 
 
+def test_gsp_finalizer_recovers_schema_invalid_json_with_route_bounded_actions(
+    monkeypatch,
+) -> None:
+    from gspgemma.evaluation import agentic as module
+
+    scenarios = json.loads(
+        (PROJECT_ROOT / V2_ROOT / "scenarios.json").read_text(encoding="utf-8")
+    )
+    scenario = next(row for row in scenarios if row["id"] == "trace-v2-sw-plan-ci-deploy")
+    snapshot = json.loads(
+        (PROJECT_ROOT / V2_ROOT / "snapshots" / scenario["snapshot"]).read_text(
+            encoding="utf-8"
+        )
+    )
+    profile = json.loads(
+        (PROJECT_ROOT / V2_ROOT / "tool_profiles" / scenario["tool_profile"]).read_text(
+            encoding="utf-8"
+        )
+    )
+    projection = build_agentic_task_projection(
+        _projection(), task=scenario["task"], snapshot=snapshot, tool_profile=profile
+    )
+    route = projection["profile"]["agentic_action_program"]["recommended_route"]
+    raw_proposal = {
+        "schema_version": "agentic-action-proposal.v2",
+        "disposition": "plan",
+        "summary": "Run CI, then deploy.",
+        "reason": "Use the compiled sequence.",
+        "actions": deepcopy(route["actions"]),
+        "state_refs": deepcopy(route["state_refs"]),
+        "citations": deepcopy(route["citations"]),
+        "decision_basis": [
+            {
+                "basis_id": "extraneous-basis",
+                "basis_type": "missing_state",
+                "subject": "action sequence",
+                "detail": "This basis is invalid for an action route.",
+                "evidence_ids": deepcopy(route["citations"][:1]),
+                "state_refs": [],
+            }
+        ],
+    }
+
+    class FakeProvider:
+        def __init__(self, **kwargs) -> None:
+            pass
+
+        def generate(self, **kwargs) -> dict:
+            return {
+                "raw_provider_response": {
+                    "response": json.dumps(raw_proposal),
+                }
+            }
+
+    monkeypatch.setattr(module, "OllamaProvider", FakeProvider)
+
+    generated = generate_agentic_proposal(
+        provider="ollama",
+        mode="agent-gsp",
+        task=scenario["task"],
+        prompt="fixed prompt",
+        agentic_projection=projection,
+        model="gemma4:e2b",
+        base_url="http://127.0.0.1:11434",
+        temperature=0.0,
+        timeout=180.0,
+        think="off",
+    )
+
+    assert generated["parse_status"] == "schema_invalid_json"
+    assert generated["proposal"]["disposition"] == "plan"
+    assert generated["proposal"]["actions"] == route["actions"]
+    assert generated["proposal"]["decision_basis"] == []
+    assert generated["validation"]["status"] == "pass"
+    assert generated["deterministic_finalization"]["changes"] == [
+        {
+            "change": "normalized_decision_basis",
+            "before": raw_proposal["decision_basis"],
+            "after": [],
+        }
+    ]
+
+
 def test_decision_trace_v2_manifest_matches_the_development_runtime() -> None:
     assert V2_MANIFEST.is_file()
 

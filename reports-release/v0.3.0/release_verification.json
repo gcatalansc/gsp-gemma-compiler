@@ -1,0 +1,78 @@
+{
+  "schema_version": "gspgemma.release-verification.v1",
+  "status": "pass",
+  "generated_at": "2026-08-23T04:14:11Z",
+  "source_commit": "71c431044023d8caf5b70137ffb4b624579ec360",
+  "python_distribution": {
+    "wheel": "gsp_gemma_compiler-0.3.0-py3-none-any.whl",
+    "sdist": "gsp_gemma_compiler-0.3.0.tar.gz"
+  },
+  "upstream": "external canonical gsp-spec@gsp-exact-2026.04.12",
+  "checked_count": 9,
+  "failed_count": 0,
+  "checks": [
+    {
+      "command": "uv run gspgemma verify-upstream-hashes",
+      "status": "pass",
+      "exit_code": 0,
+      "duration_seconds": 6.436,
+      "result": "Upstream hashes verified."
+    },
+    {
+      "command": "uv run gspgemma validate-contracts",
+      "status": "pass",
+      "exit_code": 0,
+      "duration_seconds": 2.096,
+      "result": "Contracts validated."
+    },
+    {
+      "command": "uv run gspgemma fixture-replay",
+      "status": "pass",
+      "exit_code": 0,
+      "duration_seconds": 2.019,
+      "result": "Fixture replay passed."
+    },
+    {
+      "command": "uv run pytest -q",
+      "status": "pass",
+      "exit_code": 0,
+      "duration_seconds": 214.032,
+      "result": "258 passed in 212.35s"
+    },
+    {
+      "command": "uv run ruff check .",
+      "status": "pass",
+      "exit_code": 0,
+      "duration_seconds": 1.966,
+      "result": "All checks passed."
+    },
+    {
+      "command": "uv run python scripts/audit_distribution.py --wheel <wheel> --sdist <sdist>",
+      "status": "pass",
+      "exit_code": 0,
+      "duration_seconds": 0.302,
+      "result": "wheel entries=59; sdist entries=79; failures=0"
+    },
+    {
+      "command": "uv run --no-project --with <wheel> gspgemma init <temporary-workspace>",
+      "status": "pass",
+      "exit_code": 0,
+      "duration_seconds": 10.817,
+      "result": "Demo workspace initialized from installed wheel."
+    },
+    {
+      "command": "uv run --no-project --with <wheel> gspgemma doctor --provider mock",
+      "status": "pass",
+      "exit_code": 0,
+      "duration_seconds": 2.587,
+      "result": "Installed environment ready."
+    },
+    {
+      "command": "uv run --no-project --with <wheel> gspgemma demo --provider mock",
+      "status": "pass",
+      "exit_code": 0,
+      "duration_seconds": 3.958,
+      "result": "Installed demo completed."
+    }
+  ]
+}

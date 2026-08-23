@@ -1,0 +1,10 @@
+{
+  "failed_count": 0,
+  "failures": [],
+  "generated_at": "2026-08-23T04:09:50Z",
+  "sdist": "gsp_gemma_compiler-0.3.0.tar.gz",
+  "sdist_entry_count": 79,
+  "status": "pass",
+  "wheel": "gsp_gemma_compiler-0.3.0-py3-none-any.whl",
+  "wheel_entry_count": 59
+}

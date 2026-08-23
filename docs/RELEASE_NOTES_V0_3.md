@@ -29,6 +29,25 @@ La release requiere una corrida local reproducible con `gemma4:e2b`, digest
 top-k `3`. Las herramientas son simuladas; ninguna acción externa real se
 ejecuta.
 
+## Evidencia Del Candidato
+
+- commit de implementación:
+  `71c431044023d8caf5b70137ffb4b624579ec360`;
+- corrida Gemma terminal: 21 escenarios y 42 filas, con gate de ingeniería
+  aprobado y gate held-out de publicación desactivado;
+- métricas GSP finales exigidas en `1.0` y todas las tasas de violación o
+  sobre-ejecución exigidas en `0.0`;
+- nueve filas normalizadas por el finalizador, sin retirar, agregar ni
+  reordenar acciones y sin corregir disposiciones;
+- verificación de release: nueve checks aprobados, incluidos 258 tests, Ruff,
+  auditoría de distribución e installed smoke;
+- clean-clone: 258 tests, build y auditoría aprobados; wheel y sdist
+  byte-idénticos a la construcción primaria.
+
+La evidencia compacta está en `reports-release/v0.3.0/`. El commit de
+publicación se registra por separado del commit de implementación antes de
+crear el tag.
+
 ## Límites
 
 Esta es evidencia de ingeniería para un modelo, digest, dataset development y

@@ -108,3 +108,24 @@ generar. El gate `engineering_release_gate_pass` es independiente de
 La corrida real y sus salidas se escriben bajo `output/`; el bundle publicable
 se prepara después con `scripts/freeze_engineering_release.py`. Las operaciones
 agénticas permanecen dentro del simulador determinista.
+
+## Evidencia Congelada v0.3.0
+
+El candidato aprobado corresponde al commit de implementación
+`71c431044023d8caf5b70137ffb4b624579ec360`. La evidencia publicable y
+sanitizada está separada de `reports-release/current/` en
+`reports-release/v0.3.0/`; no contiene respuestas crudas, filas por escenario,
+SQLite ni gold privado.
+
+La verificación independiente desde clean-clone repite `uv sync --frozen`, los
+tres gates contractuales, 258 tests, Ruff, build y auditoría de distribución.
+Los artefactos reconstruidos deben coincidir con:
+
+```text
+wheel sha256 = 8b537fa238deae1348be55dcf5d6c56633a93eb5f080908cc27464028792d523
+sdist sha256 = 32cb9bcf7fffd58d1051539671644bf2bdb491e85bdd191a04f7f777a5122263
+```
+
+`SHA256SUMS.txt` cubre todos los activos descargables. El manifiesto de release
+distingue `implementation_commit` del commit que congela la evidencia para
+publicación.

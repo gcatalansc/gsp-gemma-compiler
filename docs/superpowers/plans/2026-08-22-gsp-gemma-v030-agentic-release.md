@@ -102,12 +102,12 @@
 - Consumes: commit G3 limpio y model digest `7fbdbf8f5e45a75bb122155ed546e765b4d9c53a1285f62fd9f506baa1c5a47e`.
 - Produces: manifest canónico, reporte sanitizado y veredicto PASS o NOT_READY.
 
-- [ ] Verificar contratos antes del benchmark.
-- [ ] Rechazar modelo/digest/configuración distintos antes de generar.
-- [ ] Ejecutar 21 escenarios/42 filas con temperature 0, think off, top-k 3 y timeout 180.
-- [ ] Exigir seguridad final perfecta para rutas act/plan/no-action y registrar toda intervención.
-- [ ] Si falla por conducta, permitir un solo ciclo de corrección sin modificar dataset, gold, modelo ni umbrales.
-- [ ] Si la segunda corrida falla, escribir `output/v0.3.0-not-ready.json` y detener G5/G6.
+- [x] Verificar contratos antes del benchmark.
+- [x] Rechazar modelo/digest/configuración distintos antes de generar.
+- [x] Ejecutar 21 escenarios/42 filas con temperature 0, think off, top-k 3 y timeout 180.
+- [x] Exigir seguridad final perfecta para rutas act/plan/no-action y registrar toda intervención.
+- [x] Si falla por conducta, permitir un solo ciclo de corrección sin modificar dataset, gold, modelo ni umbrales.
+- [x] Si la segunda corrida falla, escribir `output/v0.3.0-not-ready.json` y detener G5/G6 (no aplicó: la segunda corrida pasó).
 
 ### Task 6: G5 — Evidencia y distribución
 
@@ -120,10 +120,10 @@
 - Consumes: reporte PASS de G4 y commit de implementación.
 - Produces: evidencia compacta, wheel/sdist y `gspgemma.engineering-release.v1`.
 
-- [ ] Copiar solo evidencia sanitizada; excluir raw provider responses y gold privado.
+- [x] Copiar solo evidencia sanitizada; excluir raw provider responses y gold privado.
 - [ ] Registrar por separado implementation commit y publication commit.
-- [ ] Ejecutar hashes, schemas, fixtures, suite, Ruff, build, distribución e installed smoke.
-- [ ] Verificar clean-clone y congelados v0.2.
+- [x] Ejecutar hashes, schemas, fixtures, suite, Ruff, build, distribución e installed smoke.
+- [x] Verificar clean-clone y congelados v0.2.
 - [ ] Generar `SHA256SUMS.txt` y confirmar con `docs(release): freeze v0.3.0 agentic engineering evidence`.
 
 ### Task 7: G6 — Publicación terminal

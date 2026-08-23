@@ -1,0 +1,59 @@
+{
+  "schema_version": "gspgemma.engineering-release.v1",
+  "status": "frozen",
+  "generated_at": "2026-08-23T04:14:32Z",
+  "version": "0.3.0",
+  "implementation_commit": "71c431044023d8caf5b70137ffb4b624579ec360",
+  "publication_commit": null,
+  "source_branch": "main",
+  "source_worktree_clean": true,
+  "release_artifacts": [
+    {
+      "path": "REPORT_AGENTIC_GROUNDING_BENCHMARK.md",
+      "sha256": "cf150af6a40fcb2d38bf38ba42ab0083c63f9cdbd2e1ecad7d24f275f5fff6b2",
+      "bytes": 3752
+    },
+    {
+      "path": "agentic_manifest_gemma4_e2b_v2.json",
+      "sha256": "bfd7c90af26ec22d5d1e5e2ab8188c55b4caeb66e9892bda095a4f6487ab9ba0",
+      "bytes": 18350
+    },
+    {
+      "path": "gsp_gemma_compiler-0.3.0-py3-none-any.whl",
+      "sha256": "8b537fa238deae1348be55dcf5d6c56633a93eb5f080908cc27464028792d523",
+      "bytes": 239489
+    },
+    {
+      "path": "gsp_gemma_compiler-0.3.0.tar.gz",
+      "sha256": "32cb9bcf7fffd58d1051539671644bf2bdb491e85bdd191a04f7f777a5122263",
+      "bytes": 244590
+    },
+    {
+      "path": "distribution_audit.json",
+      "sha256": "41ed8de67000a3855d91c35e9c9b001d8a2081d9e95bb53d5c1e27988793e014",
+      "bytes": 268
+    },
+    {
+      "path": "release_verification.json",
+      "sha256": "5c5f2d1b8dc1f4b1b0d8adf96eacecad9e16df609a619b35a9a632a5ad3b9dff",
+      "bytes": 2304
+    },
+    {
+      "path": "agentic_metrics_compact.json",
+      "sha256": "55d7f9a301f56f1c27a8a8d379c26a3e9239449856132733e1aa128ce5a09a98",
+      "bytes": 10654
+    },
+    {
+      "path": "clean_clone_verification.json",
+      "sha256": "e96a083cb65a73aedf697142e377ac1392b2f17f62d714b99db2ef212be14474",
+      "bytes": 886
+    }
+  ],
+  "claim_scope": {
+    "development_simulator_only": true,
+    "scientific_validation": false,
+    "production_autonomy": false,
+    "universal_gsp_over_rag": false,
+    "cross_model_portability": false
+  }
+}

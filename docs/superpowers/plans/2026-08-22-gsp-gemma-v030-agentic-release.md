@@ -135,11 +135,16 @@
 - Consumes: bundle G5 verificado y worktree limpio.
 - Produces: release GitHub descargable y verificada.
 
-- [ ] Push de `main` y esperar CI verde del SHA.
-- [ ] Crear/subir tag anotado `v0.3.0` y esperar CI verde del tag.
-- [ ] Publicar wheel, sdist, manifests, reportes, auditoría y SHA256SUMS.
-- [ ] Descargar activos en un directorio temporal y verificar todos los hashes.
-- [ ] Declarar alcanzada `v0.3.0` solo después de verificar URL, tag, commit y activos.
+- [x] Push de `main` y esperar CI verde del SHA.
+- [x] Crear/subir tag anotado `v0.3.0` y esperar CI verde del tag.
+- [x] Publicar wheel, sdist, manifests, reportes, auditoría y SHA256SUMS.
+- [x] Descargar activos en un directorio temporal y verificar todos los hashes.
+- [x] Declarar alcanzada `v0.3.0` solo después de verificar URL, tag, commit y activos.
+
+Registro terminal: tag commit
+`f60f254214df4f4a197a006ccedd7e0dbc2c6934`; CI de rama
+`32618106268`; CI de tag `32618185115`; release
+<https://github.com/gcatalansc/gsp-gemma-compiler/releases/tag/v0.3.0>.
 
 ## Terminal Acceptance Matrix
 

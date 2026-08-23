@@ -45,8 +45,8 @@ ejecuta.
   byte-idénticos a la construcción primaria.
 
 La evidencia compacta está en `reports-release/v0.3.0/`. El commit de
-publicación se registra por separado del commit de implementación antes de
-crear el tag.
+publicación `084db623fafe85ad0fab8fe672180433db435430` se registra por
+separado del commit de implementación antes de crear el tag.
 
 ## Límites
 

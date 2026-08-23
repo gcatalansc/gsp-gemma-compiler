@@ -121,10 +121,10 @@
 - Produces: evidencia compacta, wheel/sdist y `gspgemma.engineering-release.v1`.
 
 - [x] Copiar solo evidencia sanitizada; excluir raw provider responses y gold privado.
-- [ ] Registrar por separado implementation commit y publication commit.
+- [x] Registrar por separado implementation commit y publication commit.
 - [x] Ejecutar hashes, schemas, fixtures, suite, Ruff, build, distribución e installed smoke.
 - [x] Verificar clean-clone y congelados v0.2.
-- [ ] Generar `SHA256SUMS.txt` y confirmar con `docs(release): freeze v0.3.0 agentic engineering evidence`.
+- [x] Generar `SHA256SUMS.txt` y confirmar con `docs(release): freeze v0.3.0 agentic engineering evidence`.
 
 ### Task 7: G6 — Publicación terminal
 

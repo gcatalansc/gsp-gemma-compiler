@@ -743,6 +743,29 @@ def test_real_benchmark_rejects_a_different_installed_model_digest(
         )
 
 
+def test_gemma_gate_runner_is_fixed_and_fail_closed() -> None:
+    runner = (
+        PROJECT_ROOT / "scripts" / "run_agentic_decision_trace_v2_gemma.ps1"
+    ).read_text(encoding="utf-8")
+
+    for required in (
+        "git status --porcelain",
+        "gemma4:e2b",
+        "7fbdbf8f5e45a75bb122155ed546e765b4d9c53a1285f62fd9f506baa1c5a47e",
+        "http://127.0.0.1:11434",
+        "--temperature 0",
+        "--timeout 180",
+        "--think off",
+        "--top-k 3",
+        "--evaluation-split development",
+        "--expected-total 21",
+        "engineering_release_gate_pass",
+        "publication_gate_pass",
+    ):
+        assert required in runner
+    assert "--allow-overwrite" not in runner
+
+
 def test_decision_trace_v2_manifest_matches_the_development_runtime() -> None:
     assert V2_MANIFEST.is_file()
 

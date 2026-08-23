@@ -31,6 +31,7 @@ from gspgemma.evaluation.agentic import (
     write_agentic_reports,
 )
 from gspgemma.evaluation.agentic_freeze import (
+    AGENTIC_FREEZE_V2,
     build_agentic_freeze_manifest,
     verify_agentic_freeze_manifest,
     write_agentic_freeze_manifest,
@@ -96,6 +97,7 @@ from gspgemma.graph.pipeline import (
 from gspgemma.ingest.pipeline import build_corpus_index
 from gspgemma.models.mock import answer_with_mock
 from gspgemma.models.ollama import (
+    DEFAULT_GEMMA4_E2B_DIGEST,
     DEFAULT_OLLAMA_BASE_URL,
     DEFAULT_OLLAMA_MATRIX_MODELS,
     DEFAULT_OLLAMA_MODEL,
@@ -397,6 +399,12 @@ def agentic_benchmark_freeze_command(
     ),
     provider: Annotated[str, typer.Option("--provider")] = "ollama",
     model: Annotated[str, typer.Option("--model")] = "gemma4:e2b",
+    model_digest: Annotated[str, typer.Option("--model-digest")] = (
+        DEFAULT_GEMMA4_E2B_DIGEST
+    ),
+    base_url: Annotated[str, typer.Option("--base-url")] = "http://127.0.0.1:11434",
+    temperature: Annotated[float, typer.Option("--temperature")] = 0.0,
+    timeout: Annotated[float, typer.Option("--timeout")] = 180.0,
     think: Annotated[str, typer.Option("--think")] = "off",
     top_k: Annotated[int, typer.Option("--top-k", min=1)] = 8,
     evaluation_split: Annotated[
@@ -443,9 +451,14 @@ def agentic_benchmark_freeze_command(
         corpus_dir=corpus_dir,
         snapshots_dir=snapshots_dir,
         tool_profiles_dir=tool_profiles_dir,
+        schema_version=AGENTIC_FREEZE_V2,
         benchmark_config={
             "provider": provider,
             "model": model,
+            "model_digest": model_digest,
+            "base_url": base_url,
+            "temperature": temperature,
+            "timeout": timeout,
             "think": think,
             "top_k": top_k,
             "modes": ["agent-rag", "agent-gsp"],
@@ -490,6 +503,7 @@ def agentic_benchmark_command(
     ] = None,
     provider: Annotated[str, typer.Option("--provider")] = "mock",
     model: Annotated[str, typer.Option("--model")] = "mock",
+    model_digest: Annotated[str | None, typer.Option("--model-digest")] = None,
     base_url: Annotated[str, typer.Option("--base-url")] = DEFAULT_OLLAMA_BASE_URL,
     temperature: Annotated[float, typer.Option("--temperature")] = 0.0,
     timeout: Annotated[float, typer.Option("--timeout")] = 180.0,
@@ -534,6 +548,7 @@ def agentic_benchmark_command(
             reports_dir=reports_root(),
             provider=provider,
             model=model,
+            model_digest=model_digest,
             top_k=top_k,
             base_url=base_url,
             temperature=temperature,

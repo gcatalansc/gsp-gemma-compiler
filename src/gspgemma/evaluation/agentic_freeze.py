@@ -2,11 +2,32 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
+import subprocess
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
 from gspgemma.paths import PROJECT_ROOT, resolve_project_path
+
+AGENTIC_FREEZE_V1 = "agentic_benchmark_freeze.v1"
+AGENTIC_FREEZE_V2 = "agentic_benchmark_freeze.v2"
+SUPPORTED_AGENTIC_FREEZE_VERSIONS = {AGENTIC_FREEZE_V1, AGENTIC_FREEZE_V2}
+V2_BENCHMARK_CONFIG_FIELDS = {
+    "provider",
+    "model",
+    "model_digest",
+    "base_url",
+    "temperature",
+    "timeout",
+    "think",
+    "top_k",
+    "modes",
+    "evaluation_split",
+    "action_program_version",
+    "route_version",
+    "proposal_schema_version",
+}
 
 
 def _sha256(path: Path) -> str:
@@ -33,6 +54,28 @@ def _artifact(path: Path, role: str) -> dict[str, Any]:
     }
 
 
+def _git_output(*args: str) -> str:
+    result = subprocess.run(
+        ["git", *args],
+        cwd=PROJECT_ROOT,
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    return result.stdout.strip()
+
+
+def _source_metadata() -> dict[str, Any]:
+    from gspgemma import __version__
+
+    return {
+        "commit": _git_output("rev-parse", "HEAD"),
+        "branch": _git_output("branch", "--show-current"),
+        "worktree_clean": not bool(_git_output("status", "--porcelain")),
+        "package_version": __version__,
+    }
+
+
 def build_agentic_freeze_manifest(
     *,
     scenarios_path: Path | str,
@@ -42,7 +85,11 @@ def build_agentic_freeze_manifest(
     tool_profiles_dir: Path | str,
     benchmark_config: dict[str, Any],
     runtime_files: list[Path | str] | tuple[Path | str, ...] | None = None,
+    schema_version: str = AGENTIC_FREEZE_V1,
+    source_metadata: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
+    if schema_version not in SUPPORTED_AGENTIC_FREEZE_VERSIONS:
+        raise ValueError(f"Unsupported agentic freeze schema: {schema_version}")
     scenarios = resolve_project_path(scenarios_path)
     gold = resolve_project_path(gold_path)
     corpus = resolve_project_path(corpus_dir)
@@ -72,8 +119,8 @@ def build_agentic_freeze_manifest(
             for path in sorted(item for item in root.rglob("*") if item.is_file())
         )
     artifacts.extend(_artifact(path, "runtime") for path in selected_runtime)
-    return {
-        "schema_version": "agentic_benchmark_freeze.v1",
+    manifest = {
+        "schema_version": schema_version,
         "created_at": datetime.now(UTC).isoformat(),
         "status": "frozen",
         "inputs": {
@@ -87,6 +134,9 @@ def build_agentic_freeze_manifest(
         "artifacts": artifacts,
         "benchmark_config": dict(benchmark_config),
     }
+    if schema_version == AGENTIC_FREEZE_V2:
+        manifest["source"] = dict(source_metadata or _source_metadata())
+    return manifest
 
 
 def write_agentic_freeze_manifest(
@@ -112,14 +162,46 @@ def verify_agentic_freeze_manifest(manifest_path: Path | str) -> dict[str, Any]:
     target = resolve_project_path(manifest_path)
     manifest = json.loads(target.read_text(encoding="utf-8"))
     failures: list[dict[str, str]] = []
-    if manifest.get("schema_version") != "agentic_benchmark_freeze.v1":
+    schema_version = str(manifest.get("schema_version", ""))
+    if schema_version not in SUPPORTED_AGENTIC_FREEZE_VERSIONS:
         failures.append(
             {
                 "code": "invalid_schema_version",
                 "path": str(target),
-                "error": "Manifest is not an agentic benchmark freeze.",
+                "error": "Manifest is not a supported agentic benchmark freeze.",
             }
         )
+    if schema_version == AGENTIC_FREEZE_V2:
+        source = manifest.get("source", {})
+        commit = str(source.get("commit", ""))
+        if not re.fullmatch(r"[0-9a-f]{40}", commit):
+            failures.append(
+                {
+                    "code": "invalid_source_commit",
+                    "path": str(target),
+                    "error": "V2 manifest source commit must be a full Git SHA.",
+                }
+            )
+        for field in ("branch", "worktree_clean", "package_version"):
+            if field not in source:
+                failures.append(
+                    {
+                        "code": "missing_source_metadata",
+                        "path": str(target),
+                        "error": f"V2 manifest source metadata is missing {field}.",
+                    }
+                )
+        missing_config = sorted(
+            V2_BENCHMARK_CONFIG_FIELDS - set(manifest.get("benchmark_config", {}))
+        )
+        if missing_config:
+            failures.append(
+                {
+                    "code": "incomplete_benchmark_config",
+                    "path": str(target),
+                    "error": f"V2 manifest config is missing: {missing_config}",
+                }
+            )
     for artifact in manifest.get("artifacts", []):
         path = resolve_project_path(str(artifact.get("path", "")))
         if not path.is_file():
@@ -150,6 +232,7 @@ def verify_agentic_freeze_manifest(manifest_path: Path | str) -> dict[str, Any]:
         "schema_version": manifest.get("schema_version"),
         "inputs": manifest.get("inputs", {}),
         "benchmark_config": manifest.get("benchmark_config", {}),
+        "source": manifest.get("source", {}),
         "checked_count": len(manifest.get("artifacts", [])),
         "failed_count": len(failures),
         "failures": failures,
@@ -172,6 +255,12 @@ def assert_agentic_freeze_matches(
     action_program_version: str | None = None,
     route_version: str | None = None,
     proposal_schema_version: str | None = None,
+    model_digest: str | None = None,
+    base_url: str | None = None,
+    temperature: float | None = None,
+    timeout: float | None = None,
+    require_clean_source: bool = False,
+    source_commit: str | None = None,
 ) -> None:
     if verification.get("status") != "pass":
         raise ValueError(f"Agentic freeze verification failed: {verification['failures']}")
@@ -192,6 +281,10 @@ def assert_agentic_freeze_matches(
     actual_config = {
         "provider": provider,
         "model": model,
+        "model_digest": model_digest,
+        "base_url": base_url,
+        "temperature": temperature,
+        "timeout": timeout,
         "think": think,
         "top_k": top_k,
         "modes": ["agent-rag", "agent-gsp"],
@@ -210,5 +303,16 @@ def assert_agentic_freeze_matches(
             if key in config and config.get(key) != value
         }
     )
+    source = verification.get("source", {})
+    if require_clean_source and source.get("worktree_clean") is not True:
+        mismatches["source.worktree_clean"] = {
+            "expected": True,
+            "actual": source.get("worktree_clean"),
+        }
+    if source_commit is not None and source.get("commit") != source_commit:
+        mismatches["source.commit"] = {
+            "expected": source.get("commit"),
+            "actual": source_commit,
+        }
     if mismatches:
         raise ValueError(f"Agentic benchmark does not match frozen inputs: {mismatches}")

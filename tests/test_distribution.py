@@ -19,6 +19,7 @@ CURRENT_SDIST_DOCUMENTS = {
     "docs/METRICS_REFERENCE.md",
     "docs/README.md",
     "docs/RELEASE_NOTES_V0_2.md",
+    "docs/RELEASE_NOTES_V0_3.md",
     "docs/REPRODUCIBILITY.md",
     "docs/USER_GUIDE_ES.md",
 }

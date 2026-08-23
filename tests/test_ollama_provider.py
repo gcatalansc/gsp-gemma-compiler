@@ -5,8 +5,10 @@ from typing import Any
 import pytest
 
 from gspgemma.models.ollama import (
+    DEFAULT_GEMMA4_E2B_DIGEST,
     OllamaConnectionError,
     OllamaProvider,
+    get_model_digest,
     parse_json_answer,
     resolve_thinking_enabled,
 )
@@ -202,6 +204,34 @@ def test_ollama_provider_accepts_json_schema_format() -> None:
 def test_thinking_auto_only_enables_known_thinking_models() -> None:
     assert resolve_thinking_enabled("gemma4:e2b", "auto") is True
     assert resolve_thinking_enabled("gemma2:2b", "auto") is False
+
+
+def test_get_model_digest_reads_exact_installed_ollama_identity() -> None:
+    class FakeClient:
+        def get(self, url: str) -> Any:
+            assert url == "http://127.0.0.1:11434/api/tags"
+
+            class Response:
+                def raise_for_status(self) -> None:
+                    return None
+
+                def json(self) -> dict[str, Any]:
+                    return {
+                        "models": [
+                            {
+                                "name": "gemma4:e2b",
+                                "digest": DEFAULT_GEMMA4_E2B_DIGEST,
+                            }
+                        ]
+                    }
+
+            return Response()
+
+    assert get_model_digest(
+        "gemma4:e2b",
+        base_url="http://127.0.0.1:11434",
+        client=FakeClient(),
+    ) == DEFAULT_GEMMA4_E2B_DIGEST
 
 
 def test_ollama_provider_raises_connection_error() -> None:

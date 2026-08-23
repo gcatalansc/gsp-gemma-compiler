@@ -1,6 +1,6 @@
 {
-  "schema_version": "agentic_benchmark_freeze.v1",
-  "created_at": "2026-08-23T03:24:12.031193+00:00",
+  "schema_version": "agentic_benchmark_freeze.v2",
+  "created_at": "2026-08-23T03:40:55.779787+00:00",
   "status": "frozen",
   "inputs": {
     "scenarios": "examples/agentic_decision_trace_v2/scenarios.json",
@@ -9,7 +9,7 @@
     "snapshots_dir": "examples/agentic_decision_trace_v2/snapshots",
     "tool_profiles_dir": "examples/agentic_decision_trace_v2/tool_profiles"
   },
-  "artifact_count": 78,
+  "artifact_count": 79,
   "artifacts": [
     {
       "role": "scenarios",
@@ -176,8 +176,8 @@
     {
       "role": "runtime",
       "path": "src/gspgemma/__init__.py",
-      "sha256": "02578fc59d3bf7c9a1dead8225a95e834af33a8c696e630b861aafe0dd8a6575",
-      "bytes": 682
+      "sha256": "dca6f24cb3eebe83b2c0ba136be9368768a86ca9561cdf1d022c51b57f21da67",
+      "bytes": 677
     },
     {
       "role": "runtime",
@@ -206,8 +206,8 @@
     {
       "role": "runtime",
       "path": "src/gspgemma/cli.py",
-      "sha256": "7c7f8837b8d188a4beb01236db39302ebc0da7f875deb3948261340eed1cd126",
-      "bytes": 62170
+      "sha256": "7f29c222ae3c1363a4a7301b91c66caf7de2f4f3d04252833787c9876c36b1da",
+      "bytes": 62866
     },
     {
       "role": "runtime",
@@ -266,8 +266,8 @@
     {
       "role": "runtime",
       "path": "src/gspgemma/distribution.py",
-      "sha256": "4ada9fdb3b7fb7759d83e7a8a65a02ec28ca46d69269518b858171c7f71c8ec5",
-      "bytes": 5171
+      "sha256": "fdd8c13c61d276a912ec0ea6f5fd26124444ef155df4ebc2fb9cc19db4931e0a",
+      "bytes": 5205
     },
     {
       "role": "runtime",
@@ -278,20 +278,26 @@
     {
       "role": "runtime",
       "path": "src/gspgemma/evaluation/agentic.py",
-      "sha256": "00b290fed2a7e49a39c8b5c2b0e4cc8ee4b7b07fb83f2e9d1cbda5738364416a",
-      "bytes": 67161
+      "sha256": "725092517c475c41d1642a485ae80ceb82261969daf1a96f7c1e7e68ab6b5db9",
+      "bytes": 68896
     },
     {
       "role": "runtime",
       "path": "src/gspgemma/evaluation/agentic_freeze.py",
-      "sha256": "f685770b8779d146e6162c562e77e34a022e57f197cd52c2a3f562cd940dbccc",
-      "bytes": 7434
+      "sha256": "b0e7037826af63ac812d09275bb6c81bd2ab5b14cb124959bf5027b07c0a7bb4",
+      "bytes": 11006
     },
     {
       "role": "runtime",
       "path": "src/gspgemma/evaluation/benchmark.py",
       "sha256": "74bb5f080705c845fc3f95e1b7447716c248b135e1457d120e6d03d96bf32ca2",
       "bytes": 232478
+    },
+    {
+      "role": "runtime",
+      "path": "src/gspgemma/evaluation/engineering_release.py",
+      "sha256": "9c536c71f1a5041dce4c5179a73b92ae16d1686728ba34d2616ac4b16067bbec",
+      "bytes": 7661
     },
     {
       "role": "runtime",
@@ -362,8 +368,8 @@
     {
       "role": "runtime",
       "path": "src/gspgemma/models/ollama.py",
-      "sha256": "5f2aea7276015011465b25d9c14b3a922485421eeb91ee88846d52df7a1d03d8",
-      "bytes": 7476
+      "sha256": "9bf222e70f336cef01a0313654275318892e2469bda6e00bc7d9484072ba38c8",
+      "bytes": 8595
     },
     {
       "role": "runtime",
@@ -470,19 +476,23 @@
     {
       "role": "runtime",
       "path": "pyproject.toml",
-      "sha256": "e4312472ca520c3069cd692b987098ded97073a82853cf97f7ee4c478b5536b1",
-      "bytes": 2430
+      "sha256": "f73f7bf3ed0a006148f2e729cd860596254766cb3d543da93c2ff42468fad7a0",
+      "bytes": 2506
     },
     {
       "role": "runtime",
       "path": "uv.lock",
-      "sha256": "87f360a4f0eae851cfeefebea0ba5bd12b00e45a1a2e71f6c5fd9cffd8c1bf52",
-      "bytes": 69827
+      "sha256": "0ee39441a35291c1afc0826c73cdfdaafd93a0e07c6a9b78c80b1eb58661b744",
+      "bytes": 69822
     }
   ],
   "benchmark_config": {
     "provider": "mock",
     "model": "mock",
+    "model_digest": "mock",
+    "base_url": "http://127.0.0.1:11434",
+    "temperature": 0.0,
+    "timeout": 180.0,
     "think": "off",
     "top_k": 3,
     "modes": [
@@ -493,5 +503,11 @@
     "action_program_version": "agentic-action-program-v2",
     "route_version": "deterministic-agentic-route-v2",
     "proposal_schema_version": "agentic-action-proposal.v2"
+  },
+  "source": {
+    "commit": "639b56f70ebeec374c481472154fa6dc2446502c",
+    "branch": "main",
+    "worktree_clean": false,
+    "package_version": "0.3.0"
   }
 }

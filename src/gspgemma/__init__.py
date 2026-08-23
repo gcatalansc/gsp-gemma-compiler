@@ -7,7 +7,7 @@ if TYPE_CHECKING:
 
 __all__ = ["CompilationResult", "GSPCompiler", "GSPRunResult", "__version__"]
 
-__version__ = "0.3.0.dev0"
+__version__ = "0.3.0"
 
 
 def __getattr__(name: str) -> Any:

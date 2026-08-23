@@ -8,9 +8,9 @@ No afirma que compiled reemplace universalmente a RAG. La evidencia publicada
 se limita a razonamiento multi-evidencia con Gemma 4 E2B y a un simulador
 agéntico experimental separado.
 
-La última release publicada es `v0.2.0`. El checkout `0.3.0.dev0` añade una
-corrida `development` separada para trazabilidad de decisiones sin acciones;
-no altera ni reemplaza los resultados congelados de 0.2.
+La última release publicada es `v0.2.0`; `0.3.0` es el candidato de ingeniería
+agéntica. Su corrida `development` separada cubre `act`, `plan`, `clarify`,
+`abstain` y `escalate` sin alterar los resultados congelados de 0.2.
 
 ## Navegación Principal
 
@@ -99,6 +99,12 @@ raw documents
 
 RAG y compiled reciben los mismos chunks. El compilador no utiliza prompts LLM ocultos
 para canonizar ni deja a un LLM libre decidir el canon.
+
+Para tareas agénticas, GSP no se limita a envolver RAG: compila evidencia,
+estado, permisos, prohibiciones, precondiciones y dependencias en una ruta
+determinista antes del modelo. El modelo redacta o propone dentro de esa ruta;
+el finalizador no puede ampliar su autoridad y los efectos se validan solo en
+el simulador.
 
 ## Evidencia Vigente
 

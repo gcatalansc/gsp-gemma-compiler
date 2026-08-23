@@ -13,6 +13,7 @@ CURRENT_DOCS = {
     "METRICS_REFERENCE.md",
     "REPRODUCIBILITY.md",
     "RELEASE_NOTES_V0_2.md",
+    "RELEASE_NOTES_V0_3.md",
     "GOVERNANCE_AND_AUTHORITY.md",
     "00_GSP_NON_DEGRADATION_CONTRACT.md",
     "10_OPERATIONAL_PRECEDENCE.md",
@@ -23,7 +24,7 @@ def test_docs_surface_contains_only_current_documents() -> None:
     direct_markdown = {path.name for path in DOCS_ROOT.glob("*.md")}
 
     assert direct_markdown == CURRENT_DOCS
-    assert len(direct_markdown) <= 10
+    assert len(direct_markdown) <= 11
 
 
 def test_technical_specification_covers_the_complete_implemented_pipeline() -> None:

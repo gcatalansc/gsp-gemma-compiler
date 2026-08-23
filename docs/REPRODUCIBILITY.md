@@ -72,7 +72,7 @@ El runner ejecuta, en orden:
 1. `uv sync --frozen`;
 2. hashes, schemas y fixture replay del upstream exacto;
 3. `tests/test_agentic_decision_trace_v2.py`;
-4. auditoría del dataset `development` 3/3;
+4. auditoría del dataset `development` 21/21;
 5. benchmark `mock` fijado por
    `examples/agentic_decision_trace_v2/agentic_manifest_mock_v2.json`.
 
@@ -82,3 +82,29 @@ El manifest fija inputs, runtime, configuración, split y versiones
 `output/agentic-decision-trace-v2/` y quedan fuera del sdist y de la evidencia
 congelada. El resultado solo verifica guards deterministas y reproducibilidad
 local con mock; no prueba comportamiento Ollama/Gemma ni validez científica.
+
+## Candidato De Ingeniería 0.3.0
+
+La identidad canónica para el gate agéntico es:
+
+```text
+provider=ollama
+model=gemma4:e2b
+model_digest=7fbdbf8f5e45a75bb122155ed546e765b4d9c53a1285f62fd9f506baa1c5a47e
+base_url=http://127.0.0.1:11434
+temperature=0
+timeout=180
+think=off
+top_k=3
+evaluation_split=development
+```
+
+`agentic_benchmark_freeze.v2` registra además commit, rama, limpieza del
+worktree, versión del paquete, protocolos y hashes de todos los inputs/runtime.
+El benchmark rechaza una configuración o digest instalado distintos antes de
+generar. El gate `engineering_release_gate_pass` es independiente de
+`publication_gate_pass`, que permanece reservado para resultados held-out.
+
+La corrida real y sus salidas se escriben bajo `output/`; el bundle publicable
+se prepara después con `scripts/freeze_engineering_release.py`. Las operaciones
+agénticas permanecen dentro del simulador determinista.

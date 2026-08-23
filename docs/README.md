@@ -1,6 +1,6 @@
 # Documentación Vigente
 
-Esta carpeta tiene diez documentos vigentes. Todo plan, auditoría o dossier
+Esta carpeta tiene once documentos vigentes. Todo plan, auditoría o dossier
 anterior está marcado como histórico en [`archive/`](archive/README.md).
 
 | Necesidad | Documento |
@@ -11,8 +11,9 @@ anterior está marcado como histórico en [`archive/`](archive/README.md).
 | consultar definición de métricas | [`METRICS_REFERENCE.md`](METRICS_REFERENCE.md) |
 | reproducir la release | [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) |
 | revisar cambios de versión | [`RELEASE_NOTES_V0_2.md`](RELEASE_NOTES_V0_2.md) |
+| revisar la release agéntica | [`RELEASE_NOTES_V0_3.md`](RELEASE_NOTES_V0_3.md) |
 | entender autoridad y licencias | [`GOVERNANCE_AND_AUTHORITY.md`](GOVERNANCE_AND_AUTHORITY.md) |
 
 Autoridad semántica completa: [`gsp-spec`](https://github.com/gcatalansc/gsp-spec),
-tag `gsp-exact-2026.04.12`. Este repositorio conserva la release 0.2 y documenta
-por separado el checkout `0.3.0.dev0`; ninguno redefine los contratos.
+tag `gsp-exact-2026.04.12`. La release 0.3.0 no redefine esos contratos y
+conserva intactos los artefactos congelados de 0.2.0.

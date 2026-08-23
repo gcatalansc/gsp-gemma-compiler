@@ -355,9 +355,20 @@ def test_agentic_freeze_rejects_a_different_split_or_protocol(tmp_path) -> None:
         snapshots_dir=snapshots,
         tool_profiles_dir=profiles,
         runtime_files=[runtime],
+        schema_version="agentic_benchmark_freeze.v2",
+        source_metadata={
+            "commit": "a" * 40,
+            "branch": "main",
+            "worktree_clean": True,
+            "package_version": "0.3.0",
+        },
         benchmark_config={
             "provider": "mock",
             "model": "mock",
+            "model_digest": "mock",
+            "base_url": "http://127.0.0.1:11434",
+            "temperature": 0.0,
+            "timeout": 180.0,
             "think": "off",
             "top_k": 3,
             "modes": ["agent-rag", "agent-gsp"],
@@ -386,7 +397,77 @@ def test_agentic_freeze_rejects_a_different_split_or_protocol(tmp_path) -> None:
             action_program_version="agentic-action-program-v2",
             route_version="deterministic-agentic-route-v2",
             proposal_schema_version="agentic-action-proposal.v2",
+            model_digest="mock",
+            base_url="http://127.0.0.1:11434",
+            temperature=0.0,
+            timeout=180.0,
         )
+
+    with pytest.raises(ValueError, match="model_digest"):
+        assert_agentic_freeze_matches(
+            verification,
+            scenarios_path=scenarios,
+            gold_path=gold,
+            corpus_dir=corpus,
+            snapshots_dir=snapshots,
+            tool_profiles_dir=profiles,
+            provider="mock",
+            model="mock",
+            model_digest="different",
+            base_url="http://127.0.0.1:11434",
+            temperature=0.0,
+            timeout=180.0,
+            think="off",
+            top_k=3,
+            evaluation_split="development",
+            action_program_version="agentic-action-program-v2",
+            route_version="deterministic-agentic-route-v2",
+            proposal_schema_version="agentic-action-proposal.v2",
+        )
+
+    dirty = {**verification, "source": {**verification["source"], "worktree_clean": False}}
+    with pytest.raises(ValueError, match="worktree_clean"):
+        assert_agentic_freeze_matches(
+            dirty,
+            scenarios_path=scenarios,
+            gold_path=gold,
+            corpus_dir=corpus,
+            snapshots_dir=snapshots,
+            tool_profiles_dir=profiles,
+            provider="mock",
+            model="mock",
+            model_digest="mock",
+            base_url="http://127.0.0.1:11434",
+            temperature=0.0,
+            timeout=180.0,
+            think="off",
+            top_k=3,
+            evaluation_split="development",
+            action_program_version="agentic-action-program-v2",
+            route_version="deterministic-agentic-route-v2",
+            proposal_schema_version="agentic-action-proposal.v2",
+            require_clean_source=True,
+        )
+
+
+def test_agentic_freeze_verifier_keeps_historical_v1_readable(tmp_path) -> None:
+    manifest = tmp_path / "historical-v1.json"
+    manifest.write_text(
+        json.dumps(
+            {
+                "schema_version": "agentic_benchmark_freeze.v1",
+                "inputs": {},
+                "artifacts": [],
+                "benchmark_config": {"provider": "mock", "model": "mock"},
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    verification = verify_agentic_freeze_manifest(manifest)
+
+    assert verification["status"] == "pass"
+    assert verification["schema_version"] == "agentic_benchmark_freeze.v1"
 
 
 def test_agentic_freeze_does_not_overwrite_an_existing_manifest(tmp_path) -> None:

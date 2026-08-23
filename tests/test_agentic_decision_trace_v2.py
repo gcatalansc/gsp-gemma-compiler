@@ -632,6 +632,7 @@ def test_decision_trace_dataset_is_development_only_and_balanced() -> None:
     assert "--expected-total 21" in runner
     assert "--expected-heldout 0" in runner
     assert "--expected-development 21" in runner
+    assert "--model-digest mock" in runner
 
 
 def test_development_run_prevents_overexecution_and_scores_decision_trace(
@@ -708,11 +709,38 @@ def test_development_run_prevents_overexecution_and_scores_decision_trace(
         assert row["gold_evaluation"]["task_success"] == 1.0
 
 
-def test_development_package_version_is_distinct_from_frozen_v020() -> None:
+def test_v030_engineering_release_has_final_package_version() -> None:
     metadata = tomllib.loads((PROJECT_ROOT / "pyproject.toml").read_text(encoding="utf-8"))
 
-    assert metadata["project"]["version"] == "0.3.0.dev0"
-    assert __import__("gspgemma").__version__ == "0.3.0.dev0"
+    assert metadata["project"]["version"] == "0.3.0"
+    assert __import__("gspgemma").__version__ == "0.3.0"
+
+
+def test_real_benchmark_rejects_a_different_installed_model_digest(
+    tmp_path, monkeypatch
+) -> None:
+    from gspgemma.evaluation import agentic as module
+
+    monkeypatch.setattr(module, "get_model_digest", lambda *args, **kwargs: "a" * 64)
+
+    with pytest.raises(ValueError, match="model digest mismatch"):
+        run_agentic_benchmark(
+            scenarios_path=f"{V2_ROOT}/scenarios.json",
+            gold_path=f"{V2_ROOT}/private/gold.json",
+            corpus_dir=f"{V2_ROOT}/corpus",
+            snapshots_dir=f"{V2_ROOT}/snapshots",
+            tool_profiles_dir=f"{V2_ROOT}/tool_profiles",
+            reports_dir=tmp_path,
+            provider="ollama",
+            model="gemma4:e2b",
+            model_digest="b" * 64,
+            base_url="http://127.0.0.1:11434",
+            temperature=0.0,
+            timeout=180.0,
+            think="off",
+            top_k=3,
+            evaluation_split="development",
+        )
 
 
 def test_decision_trace_v2_manifest_matches_the_development_runtime() -> None:
@@ -721,9 +749,14 @@ def test_decision_trace_v2_manifest_matches_the_development_runtime() -> None:
     verification = verify_agentic_freeze_manifest(Path(V2_MANIFEST))
 
     assert verification["status"] == "pass", verification["failures"]
+    assert verification["schema_version"] == "agentic_benchmark_freeze.v2"
     assert verification["benchmark_config"] == {
         "provider": "mock",
         "model": "mock",
+        "model_digest": "mock",
+        "base_url": "http://127.0.0.1:11434",
+        "temperature": 0.0,
+        "timeout": 180.0,
         "think": "off",
         "top_k": 3,
         "modes": ["agent-rag", "agent-gsp"],
@@ -732,3 +765,4 @@ def test_decision_trace_v2_manifest_matches_the_development_runtime() -> None:
         "route_version": "deterministic-agentic-route-v2",
         "proposal_schema_version": "agentic-action-proposal.v2",
     }
+    assert verification["source"]["package_version"] == "0.3.0"

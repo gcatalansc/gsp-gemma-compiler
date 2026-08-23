@@ -32,6 +32,14 @@ def test_agentic_freeze_cli_exposes_development_run_controls() -> None:
     assert "--evaluation-split" in result.output
     assert "--expected-development" in result.output
     assert "--allow-overwrite" in result.output
+    assert "--model-digest" in result.output
+    assert "--base-url" in result.output
+    assert "--temperature" in result.output
+    assert "--timeout" in result.output
+
+    benchmark = runner.invoke(app, ["agentic-benchmark", "--help"])
+    assert benchmark.exit_code == 0, benchmark.output
+    assert "--model-digest" in benchmark.output
 
 
 def test_global_reports_dir_option_writes_reports_to_target(tmp_path, monkeypatch) -> None:

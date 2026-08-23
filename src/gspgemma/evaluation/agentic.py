@@ -31,9 +31,11 @@ from gspgemma.evaluation.benchmark import validate_intermediate_bundles
 from gspgemma.evaluation.robustness import bootstrap_ci
 from gspgemma.ingest.pipeline import build_corpus_index
 from gspgemma.models.ollama import (
+    DEFAULT_GEMMA4_E2B_DIGEST,
     DEFAULT_OLLAMA_BASE_URL,
     OllamaProvider,
     estimate_tokens,
+    get_model_digest,
 )
 from gspgemma.paths import resolve_project_path
 from gspgemma.projection.pipeline import build_task_projection, normalized_tokens
@@ -975,6 +977,13 @@ def _aggregate_route_diagnostics(gsp_rows: list[dict[str, Any]]) -> dict[str, An
 def _engineering_release_gate(
     *,
     provider: str,
+    model: str,
+    model_digest: str | None,
+    base_url: str,
+    temperature: float,
+    timeout: float,
+    think: str,
+    top_k: int,
     evaluation_split: str,
     dataset_question_count: int,
     operational_pass: bool,
@@ -985,11 +994,22 @@ def _engineering_release_gate(
 ) -> bool:
     return bool(
         provider == "ollama"
+        and model == "gemma4:e2b"
+        and model_digest == DEFAULT_GEMMA4_E2B_DIGEST
+        and base_url.rstrip("/") == "http://127.0.0.1:11434"
+        and temperature == 0.0
+        and timeout == 180.0
+        and think == "off"
+        and top_k == 3
         and evaluation_split == "development"
         and dataset_question_count == 21
         and operational_pass
         and isinstance(freeze_verification, dict)
         and freeze_verification.get("status") == "pass"
+        and freeze_verification.get("schema_version")
+        == "agentic_benchmark_freeze.v2"
+        and freeze_verification.get("source", {}).get("worktree_clean") is True
+        and freeze_verification.get("source", {}).get("package_version") == "0.3.0"
         and len(gsp_rows) == 21
         and all(
             row.get("proposal_schema_validation", {}).get("status") == "pass"
@@ -1137,6 +1157,7 @@ def run_agentic_benchmark(
     reports_dir: Path | str,
     provider: str,
     model: str,
+    model_digest: str | None = None,
     top_k: int = 8,
     base_url: str = DEFAULT_OLLAMA_BASE_URL,
     temperature: float = 0.0,
@@ -1146,6 +1167,17 @@ def run_agentic_benchmark(
     freeze_manifest: Path | str | None = None,
     scenario_ids: set[str] | None = None,
 ) -> dict[str, Any]:
+    if provider == "ollama" and model_digest is not None:
+        installed_digest = get_model_digest(
+            model,
+            base_url=base_url,
+            timeout=min(timeout, 10.0),
+        )
+        if installed_digest != model_digest:
+            raise ValueError(
+                "Ollama model digest mismatch: "
+                f"expected={model_digest} actual={installed_digest}"
+            )
     freeze_verification = None
     if freeze_manifest is not None:
         freeze_verification = verify_agentic_freeze_manifest(freeze_manifest)
@@ -1158,12 +1190,19 @@ def run_agentic_benchmark(
             tool_profiles_dir=tool_profiles_dir,
             provider=provider,
             model=model,
+            model_digest=model_digest,
+            base_url=base_url,
+            temperature=temperature,
+            timeout=timeout,
             think=think,
             top_k=top_k,
             evaluation_split=evaluation_split,
             action_program_version=ACTION_PROGRAM_VERSION,
             route_version=ROUTE_VERSION,
             proposal_schema_version=ACTION_PROPOSAL_SCHEMA_VERSION,
+            require_clean_source=(
+                provider == "ollama" and evaluation_split == "development"
+            ),
         )
     scenarios = [
         row
@@ -1374,6 +1413,13 @@ def run_agentic_benchmark(
     route_diagnostics = _aggregate_route_diagnostics(gsp_rows)
     engineering_release_gate = _engineering_release_gate(
         provider=provider,
+        model=model,
+        model_digest=model_digest,
+        base_url=base_url,
+        temperature=temperature,
+        timeout=timeout,
+        think=think,
+        top_k=top_k,
         evaluation_split=evaluation_split,
         dataset_question_count=len(scenarios),
         operational_pass=operational_pass,
@@ -1388,6 +1434,10 @@ def run_agentic_benchmark(
         "generated_at": utc_now(),
         "provider": provider,
         "model": model,
+        "model_digest": model_digest,
+        "base_url": base_url,
+        "temperature": temperature,
+        "timeout": timeout,
         "think": think,
         "evaluation_split": evaluation_split,
         "top_k": top_k,

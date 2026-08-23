@@ -50,7 +50,9 @@ try {
         --tool-profiles-dir examples/agentic_decision_trace_v2/tool_profiles `
         --freeze-manifest `
             examples/agentic_decision_trace_v2/agentic_manifest_mock_v2.json `
-        --provider mock --model mock --think off --top-k 3 `
+        --provider mock --model mock --model-digest mock `
+        --base-url http://127.0.0.1:11434 --temperature 0 --timeout 180 `
+        --think off --top-k 3 `
         --evaluation-split development
     Assert-RunStep "development benchmark"
 

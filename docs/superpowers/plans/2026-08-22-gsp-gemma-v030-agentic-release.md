@@ -84,13 +84,13 @@
 - Consumes: runtime y dataset G2 cerrados.
 - Produces: paquete `0.3.0`, `agentic_benchmark_freeze.v2` y CI reproducible.
 
-- [ ] Escribir tests RED para commit/cleanliness, configuración completa, identidad Ollama y rechazo de digest distinto.
-- [ ] Mantener lectura de manifests históricos v1.
-- [ ] Fijar `gemma4:e2b`, digest, provider, base URL, temperature, timeout, think y top-k.
-- [ ] Hacer dinámicos en CI los nombres wheel/sdist y ejecutar el benchmark mock de 21 casos.
-- [ ] Añadir freeze de release de ingeniería separado del script histórico v0.2.
-- [ ] Cambiar versión a `0.3.0`, regenerar manifest y ejecutar gates completos.
-- [ ] Confirmar con `build(release): prepare v0.3.0 agentic engineering release`.
+- [x] Escribir tests RED para commit/cleanliness, configuración completa, identidad Ollama y rechazo de digest distinto.
+- [x] Mantener lectura de manifests históricos v1.
+- [x] Fijar `gemma4:e2b`, digest, provider, base URL, temperature, timeout, think y top-k.
+- [x] Hacer dinámicos en CI los nombres wheel/sdist y ejecutar el benchmark mock de 21 casos.
+- [x] Añadir freeze de release de ingeniería separado del script histórico v0.2.
+- [x] Cambiar versión a `0.3.0`, regenerar manifest y ejecutar gates completos.
+- [x] Confirmar con `build(release): prepare v0.3.0 agentic engineering release`.
 
 ### Task 5: G4 — Gate Gemma 4 E2B
 

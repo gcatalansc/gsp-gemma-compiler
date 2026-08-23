@@ -9,6 +9,9 @@ import httpx
 
 DEFAULT_OLLAMA_BASE_URL = "http://localhost:11434"
 DEFAULT_OLLAMA_MODEL = "gemma4:e2b"
+DEFAULT_GEMMA4_E2B_DIGEST = (
+    "7fbdbf8f5e45a75bb122155ed546e765b4d9c53a1285f62fd9f506baa1c5a47e"
+)
 DEFAULT_OLLAMA_MATRIX_MODELS = ["gemma4:e2b", "gemma4:e4b"]
 THINKING_MODES = {"off", "on", "auto"}
 
@@ -65,6 +68,32 @@ def list_available_models(
         for item in payload.get("models", [])
         if item.get("name") or item.get("model")
     }
+
+
+def get_model_digest(
+    model: str,
+    *,
+    base_url: str = DEFAULT_OLLAMA_BASE_URL,
+    timeout: float = 10.0,
+    client: Any | None = None,
+) -> str:
+    http_client = client or httpx.Client(timeout=timeout)
+    try:
+        response = http_client.get(f"{base_url.rstrip('/')}/api/tags")
+        response.raise_for_status()
+        payload = response.json()
+    except Exception as exc:  # noqa: BLE001 - uniform caller-facing provider error
+        raise OllamaConnectionError(str(exc)) from exc
+    for item in payload.get("models", []):
+        installed_name = str(item.get("name") or item.get("model") or "")
+        if installed_name == model:
+            digest = str(item.get("digest") or "")
+            if not re.fullmatch(r"[0-9a-f]{64}", digest):
+                raise OllamaConnectionError(
+                    f"Ollama model {model} does not expose a valid SHA256 digest."
+                )
+            return digest
+    raise OllamaConnectionError(f"Ollama model is not installed: {model}")
 
 
 def strip_json_fence(raw_text: str) -> str:

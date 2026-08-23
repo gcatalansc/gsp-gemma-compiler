@@ -1,6 +1,6 @@
 [project]
 name = "gsp-gemma-compiler"
-version = "0.3.0.dev0"
+version = "0.3.0"
 description = "Exact-contract semantic compiler layer for small local language models."
 readme = "README.md"
 requires-python = ">=3.12"
@@ -55,6 +55,7 @@ include = [
     "/scripts/bootstrap_upstream.py",
     "/scripts/build_upstream_release_asset.py",
     "/scripts/freeze_portfolio_release.py",
+    "/scripts/freeze_engineering_release.py",
     "/scripts/verify_release.py",
     "/docs/00_GSP_NON_DEGRADATION_CONTRACT.md",
     "/docs/10_OPERATIONAL_PRECEDENCE.md",
@@ -64,6 +65,7 @@ include = [
     "/docs/METRICS_REFERENCE.md",
     "/docs/README.md",
     "/docs/RELEASE_NOTES_V0_2.md",
+    "/docs/RELEASE_NOTES_V0_3.md",
     "/docs/REPRODUCIBILITY.md",
     "/docs/USER_GUIDE_ES.md",
     "/README.md",

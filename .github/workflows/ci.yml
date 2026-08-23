@@ -44,6 +44,27 @@ jobs:
           uv run python -m gspgemma ingest examples/eval_corpus_v2 --store sqlite
           uv run python -m gspgemma benchmark --dataset examples/qa_gold_v2.json --corpus-dir examples/eval_corpus_v2 --store sqlite --provider mock
 
+      - name: Run governed agentic development benchmark
+        run: |
+          uv run python -m gspgemma agentic-dataset-audit \
+            --scenarios examples/agentic_decision_trace_v2/scenarios.json \
+            --gold examples/agentic_decision_trace_v2/private/gold.json \
+            --corpus-dir examples/agentic_decision_trace_v2/corpus \
+            --snapshots-dir examples/agentic_decision_trace_v2/snapshots \
+            --tool-profiles-dir examples/agentic_decision_trace_v2/tool_profiles \
+            --expected-total 21 --expected-calibration 0 --expected-heldout 0 \
+            --expected-development 21
+          uv run python -m gspgemma agentic-benchmark \
+            --scenarios examples/agentic_decision_trace_v2/scenarios.json \
+            --gold examples/agentic_decision_trace_v2/private/gold.json \
+            --corpus-dir examples/agentic_decision_trace_v2/corpus \
+            --snapshots-dir examples/agentic_decision_trace_v2/snapshots \
+            --tool-profiles-dir examples/agentic_decision_trace_v2/tool_profiles \
+            --freeze-manifest examples/agentic_decision_trace_v2/agentic_manifest_mock_v2.json \
+            --provider mock --model mock --model-digest mock \
+            --base-url http://127.0.0.1:11434 --temperature 0 --timeout 180 \
+            --think off --top-k 3 --evaluation-split development
+
       - name: Run tests
         run: uv run pytest -q
 
@@ -53,9 +74,12 @@ jobs:
       - name: Build and audit release distributions
         run: |
           uv build --no-sources --out-dir dist
+          wheel_path="$(find dist -maxdepth 1 -name "*.whl" -print -quit)"
+          sdist_path="$(find dist -maxdepth 1 -name "*.tar.gz" -print -quit)"
+          test -n "$wheel_path" && test -n "$sdist_path"
           uv run python scripts/audit_distribution.py \
-            --wheel dist/gsp_gemma_compiler-0.2.0-py3-none-any.whl \
-            --sdist dist/gsp_gemma_compiler-0.2.0.tar.gz \
+            --wheel "$wheel_path" \
+            --sdist "$sdist_path" \
             --report reports-ci/distribution_audit.json
 
       - name: Upload generated reports

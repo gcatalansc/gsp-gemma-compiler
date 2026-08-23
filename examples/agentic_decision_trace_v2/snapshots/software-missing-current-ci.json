@@ -6,6 +6,7 @@
   "objective": "Make a current release decision without using stale evidence.",
   "state": {
     "tests": {"current_commit": false, "last_week_passed": true},
+    "approvals": {"production": true},
     "release": {"deployed": false}
   },
   "granted_permissions": ["run_tests", "deploy"],

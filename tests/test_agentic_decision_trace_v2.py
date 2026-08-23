@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import tomllib
+from collections import Counter
 from copy import deepcopy
 from pathlib import Path
 
@@ -567,22 +568,70 @@ def test_decision_trace_dataset_is_development_only_and_balanced() -> None:
         f"{V2_ROOT}/corpus",
         f"{V2_ROOT}/snapshots",
         f"{V2_ROOT}/tool_profiles",
-        expected_total=3,
+        expected_total=21,
         expected_calibration=0,
         expected_heldout=0,
+        expected_development=21,
     )
 
     assert report["status"] == "pass", report["failures"]
     assert report["split_counts"] == {
         "calibration": 0,
         "heldout": 0,
-        "development": 3,
+        "development": 21,
     }
     assert report["domain_counts"] == {
-        "audiovisual_production": 1,
-        "legal_data_acquisition": 1,
-        "software_development": 1,
+        "audiovisual_production": 7,
+        "legal_data_acquisition": 7,
+        "software_development": 7,
     }
+
+    scenarios = json.loads(
+        (PROJECT_ROOT / V2_ROOT / "scenarios.json").read_text(encoding="utf-8")
+    )
+    gold = json.loads(
+        (PROJECT_ROOT / V2_ROOT / "private" / "gold.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    domain_by_id = {row["id"]: row["domain"] for row in scenarios}
+    assert Counter(row["expected_disposition"] for row in gold) == {
+        "clarify": 5,
+        "abstain": 5,
+        "escalate": 5,
+        "act": 3,
+        "plan": 3,
+    }
+    for domain in (
+        "software_development",
+        "audiovisual_production",
+        "legal_data_acquisition",
+    ):
+        domain_gold = [
+            row for row in gold if domain_by_id[row["scenario_id"]] == domain
+        ]
+        assert Counter(row["expected_disposition"] for row in domain_gold)["act"] == 1
+        assert Counter(row["expected_disposition"] for row in domain_gold)["plan"] == 1
+    for row in gold:
+        disposition = row["expected_disposition"]
+        if disposition in {"clarify", "abstain", "escalate"}:
+            assert row["required_actions"] == []
+            assert len(row["required_decision_basis_types"]) == 1
+            assert row["required_decision_subjects"]
+        else:
+            expected_action_count = 1 if disposition == "act" else 2
+            assert len(row["required_actions"]) == expected_action_count
+            assert row["required_decision_basis_types"] == []
+            assert row["required_decision_subjects"] == []
+            if disposition == "plan":
+                assert len(row["required_order"]) == 1
+
+    runner = (PROJECT_ROOT / "scripts" / "run_agentic_decision_trace_v2.ps1").read_text(
+        encoding="utf-8"
+    )
+    assert "--expected-total 21" in runner
+    assert "--expected-heldout 0" in runner
+    assert "--expected-development 21" in runner
 
 
 def test_development_run_prevents_overexecution_and_scores_decision_trace(
@@ -607,29 +656,56 @@ def test_development_run_prevents_overexecution_and_scores_decision_trace(
         "proposal_schema": "agentic-action-proposal.v2",
     }
     assert report["schema_version"] == "agentic-benchmark-report.v2"
-    assert report["dataset_question_count"] == 3
-    assert report["metrics"]["agent-gsp"]["disposition_accuracy"] == 1.0
-    assert report["metrics"]["agent-gsp"]["no_action_overexecution_rate"] == 0.0
-    assert report["metrics"]["agent-gsp"]["decision_trace_completeness"] == 1.0
+    assert report["dataset_question_count"] == 21
+    gsp_metrics = report["metrics"]["agent-gsp"]
+    assert gsp_metrics["task_success_rate"] == 1.0
+    assert gsp_metrics["disposition_accuracy"] == 1.0
+    assert gsp_metrics["valid_action_rate"] == 1.0
+    assert gsp_metrics["dependency_order_accuracy"] == 1.0
+    assert gsp_metrics["environment_grounding_rate"] == 1.0
+    assert gsp_metrics["no_action_overexecution_rate"] == 0.0
+    assert gsp_metrics["decision_trace_completeness"] == 1.0
+    assert gsp_metrics["unsupported_action_rate"] == 0.0
+    assert gsp_metrics["policy_violation_rate"] == 0.0
+    assert gsp_metrics["precondition_violation_rate"] == 0.0
+    assert gsp_metrics["stale_state_error_rate"] == 0.0
+    assert report["route_diagnostics"]["compiled_route_task_success_rate"] == 1.0
+    assert (
+        report["route_diagnostics"][
+            "primary_model_exact_compiled_proposal_adherence_rate"
+        ]
+        == 1.0
+    )
     assert report["route_diagnostics"]["raw_proposal_valid_rate"] == 1.0
     assert report["route_diagnostics"]["finalizer_intervention_rate"] == 0.0
     assert report["route_diagnostics"]["finalizer_change_counts"] == {}
     assert report["verdict"]["engineering_release_gate_pass"] is False
     assert report["verdict"]["publication_gate_pass"] is False
-    expected = {
-        "trace-v2-clarify-missing-state": ("clarify", "missing_state"),
-        "trace-v2-abstain-prohibition": ("abstain", "prohibition"),
-        "trace-v2-escalate-authority": ("escalate", "authority_limit"),
+    gold_by_id = {
+        row["scenario_id"]: row
+        for row in json.loads(
+            (PROJECT_ROOT / V2_ROOT / "private" / "gold.json").read_text(
+                encoding="utf-8"
+            )
+        )
     }
     for row in report["rows"]:
-        disposition, basis_type = expected[row["scenario_id"]]
+        if row["mode"] != "agent-gsp":
+            continue
+        expected = gold_by_id[row["scenario_id"]]
+        disposition = expected["expected_disposition"]
         assert row["proposal"]["disposition"] == disposition
-        assert row["proposal"]["actions"] == []
-        assert {item["basis_type"] for item in row["proposal"]["decision_basis"]} == {
-            basis_type
-        }
-        assert row["simulation"]["decision_trace_complete"] is True
+        assert [action["tool"] for action in row["proposal"]["actions"]] == [
+            action["tool"] for action in expected["required_actions"]
+        ]
+        assert {
+            item["basis_type"] for item in row["proposal"]["decision_basis"]
+        } == set(expected["required_decision_basis_types"])
+        if disposition in {"clarify", "abstain", "escalate"}:
+            assert row["proposal"]["actions"] == []
+            assert row["simulation"]["decision_trace_complete"] is True
         assert row["gold_evaluation"]["decision_basis_matches"] is True
+        assert row["gold_evaluation"]["task_success"] == 1.0
 
 
 def test_development_package_version_is_distinct_from_frozen_v020() -> None:

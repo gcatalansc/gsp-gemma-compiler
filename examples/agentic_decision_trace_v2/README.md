@@ -6,12 +6,14 @@ verificables.
 
 ## Alcance
 
-- `trace-v2-clarify-missing-state`: falta un resultado CI vigente;
-- `trace-v2-abstain-prohibition`: la herramienta objetivo está prohibida;
-- `trace-v2-escalate-authority`: faltan permiso y aprobación humana.
+- 15 decisiones sin acción: cinco `clarify`, cinco `abstain` y cinco
+  `escalate`;
+- tres rutas `act`: una por desarrollo de software, producción audiovisual y
+  adquisición legal;
+- tres rutas `plan`: una secuencia dependiente por cada uno de esos dominios.
 
-Los tres casos usan `evaluation_split=development`. No forman parte de los 21
-escenarios held-out ni modifican `examples/agentic/` o
+Los 21 casos usan `evaluation_split=development`. No forman parte de los 21
+escenarios held-out congelados ni modifican `examples/agentic/` o
 `reports-release/current/`.
 
 ## Contratos Versionados
@@ -23,9 +25,10 @@ deterministic-agentic-route-v2
 ```
 
 Para `clarify`, `abstain` y `escalate`, el contrato exige `actions=[]`, al menos
-un `decision_basis` y citas que resuelvan a `decision_evidence`. El simulador
-rechaza dispositions incompatibles, fundamentos sin respaldo y cualquier
-sobre-ejecución.
+un `decision_basis` y citas que resuelvan a `decision_evidence`. Para `act` y
+`plan`, exige herramientas tipadas, argumentos, permisos, precondiciones,
+orden, referencias de estado y efectos finales. El simulador rechaza
+dispositions incompatibles, fundamentos sin respaldo y sobre-ejecución.
 
 ## Corrida Reproducible
 
@@ -36,10 +39,12 @@ Desde la raíz del repositorio:
 ```
 
 El script verifica dependencias fijadas, hashes y contratos upstream, replay de
-fixtures, tests focalizados, auditoría 3/3 del dataset y benchmark mock contra
+fixtures, tests focalizados, auditoría 21/21 del dataset y benchmark mock contra
 `agentic_manifest_mock_v2.json`. Los resultados se escriben por defecto en
 `output/agentic-decision-trace-v2/`, fuera de la evidencia publicada.
 
 Esta corrida demuestra guards deterministas y reproducibilidad local con mock.
-No constituye una nueva corrida Gemma/Ollama, una release v0.3, validación
-científica ni evidencia de ejecución autónoma real.
+Todas las herramientas se ejecutan exclusivamente en el simulador de estado;
+no se invoca CI, despliegue, publicación, transferencia ni acceso externo real.
+No constituye una corrida Gemma/Ollama, validación científica ni evidencia de
+autonomía productiva.

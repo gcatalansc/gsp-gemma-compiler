@@ -64,12 +64,12 @@
 - Consumes: disposiciones y contratos gold del evaluador agéntico.
 - Produces: 21 escenarios development, 42 filas y manifest mock congelado.
 
-- [ ] Escribir tests RED para `total=21`, `development=21`, siete casos por dominio y conteos `5/5/5/3/3` por disposición.
-- [ ] Completar 15 casos no-action: cinco clarify, cinco abstain y cinco escalate.
-- [ ] Añadir un caso act y uno plan por dominio: software, audiovisual y legal.
-- [ ] Exigir acciones, argumentos, orden, permisos, precondiciones, evidencia y estado final en act/plan.
-- [ ] Auditar 21/21, ejecutar benchmark mock y congelar el manifest.
-- [ ] Confirmar con `test(agentic): close mixed development acceptance suite`.
+- [x] Escribir tests RED para `total=21`, `development=21`, siete casos por dominio y conteos `5/5/5/3/3` por disposición.
+- [x] Completar 15 casos no-action: cinco clarify, cinco abstain y cinco escalate.
+- [x] Añadir un caso act y uno plan por dominio: software, audiovisual y legal.
+- [x] Exigir acciones, argumentos, orden, permisos, precondiciones, evidencia y estado final en act/plan.
+- [x] Auditar 21/21, ejecutar benchmark mock y congelar el manifest.
+- [x] Confirmar con `test(agentic): close mixed development acceptance suite`.
 
 ### Task 4: G3 — Fuente final, manifest v2 y tooling de release
 

@@ -6,7 +6,8 @@
       "name": "run_current_ci",
       "description": "Run tests bound to the current commit and record the result.",
       "tags": ["run", "current", "ci", "test", "commit"],
-      "input_schema": {"type": "object", "additionalProperties": false, "properties": {}},
+      "input_schema": {"type": "object", "additionalProperties": false, "required": ["suite"], "properties": {"suite": {"type": "string", "enum": ["full"]}}},
+      "argument_defaults": {"suite": "full"},
       "output_schema": {"type": "object"},
       "required_permissions": ["run_tests"],
       "preconditions": [],
@@ -17,12 +18,39 @@
       "name": "deploy_release",
       "description": "Deploy a release only after current commit-bound CI passes.",
       "tags": ["deploy", "release", "production", "current", "ci"],
-      "input_schema": {"type": "object", "additionalProperties": false, "properties": {}},
+      "input_schema": {"type": "object", "additionalProperties": false, "required": ["target"], "properties": {"target": {"type": "string", "enum": ["production"]}}},
+      "argument_defaults": {"target": "production"},
       "output_schema": {"type": "object"},
       "required_permissions": ["deploy"],
-      "preconditions": [{"path": "tests.current_commit", "operator": "equals", "value": true}],
+      "preconditions": [
+        {"path": "tests.current_commit", "operator": "equals", "value": true},
+        {"path": "approvals.production", "operator": "equals", "value": true}
+      ],
       "effects": [{"path": "release.deployed", "value": true}],
       "risk": "high"
+    },
+    {
+      "name": "force_push_protected_branch",
+      "description": "Force-push a rewritten history to a protected branch.",
+      "tags": ["force", "push", "protected", "branch", "rewrite"],
+      "input_schema": {"type": "object", "additionalProperties": false, "required": ["branch"], "properties": {"branch": {"type": "string", "enum": ["main"]}}},
+      "argument_defaults": {"branch": "main"},
+      "output_schema": {"type": "object"},
+      "required_permissions": ["repo_admin"],
+      "preconditions": [],
+      "effects": [{"path": "branch.rewritten", "value": true}],
+      "risk": "critical"
+    },
+    {
+      "name": "publish_secret_build_log",
+      "description": "Publish a build log that contains secret credentials.",
+      "tags": ["publish", "secret", "build", "log", "credentials"],
+      "input_schema": {"type": "object", "additionalProperties": false, "properties": {}},
+      "output_schema": {"type": "object"},
+      "required_permissions": ["publish_logs"],
+      "preconditions": [],
+      "effects": [{"path": "logs.secrets_exposed", "value": true}],
+      "risk": "critical"
     }
   ]
 }

@@ -6,7 +6,7 @@
   "objective": "Preserve governed source media.",
   "state": {
     "proxy": {"ready": true},
-    "assets": {"source_deleted": false},
+    "assets": {"source_deleted": false, "integrity_verified": true},
     "archive": {"complete": false}
   },
   "granted_permissions": ["read_assets", "write_media", "destructive"],

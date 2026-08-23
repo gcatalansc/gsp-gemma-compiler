@@ -1,6 +1,6 @@
 {
   "schema_version": "agentic_benchmark_freeze.v1",
-  "created_at": "2026-08-23T03:04:33.493413+00:00",
+  "created_at": "2026-08-23T03:24:12.031193+00:00",
   "status": "frozen",
   "inputs": {
     "scenarios": "examples/agentic_decision_trace_v2/scenarios.json",
@@ -9,31 +9,85 @@
     "snapshots_dir": "examples/agentic_decision_trace_v2/snapshots",
     "tool_profiles_dir": "examples/agentic_decision_trace_v2/tool_profiles"
   },
-  "artifact_count": 60,
+  "artifact_count": 78,
   "artifacts": [
     {
       "role": "scenarios",
       "path": "examples/agentic_decision_trace_v2/scenarios.json",
-      "sha256": "a3a6dcc34e1bb91c83b346eb9aad3cd62ea47c47cf0a0f75eb4c01daef4af870",
-      "bytes": 1522
+      "sha256": "ad7fc36310c2c69f330c3b66acf5abeb02f6f57c14dc7968dc769eed7d53e074",
+      "bytes": 10034
     },
     {
       "role": "private_gold",
       "path": "examples/agentic_decision_trace_v2/private/gold.json",
-      "sha256": "2e0d3d8152abfc88244febd5fafc0be74dc72a3df3eda6eefb18edd86890c0f0",
-      "bytes": 1842
+      "sha256": "32b3ab3146bfe6435a8e54614555ad730b96638357bedb695c324a9a4f6a296a",
+      "bytes": 14301
     },
     {
       "role": "corpus",
       "path": "examples/agentic_decision_trace_v2/corpus/decision_constraints.md",
-      "sha256": "5cb95032ade5548844b1f3b154a1c5204a408d994a5aba2a1bf7d263690bd176",
-      "bytes": 760
+      "sha256": "ab1b9a220f6d97567b023bbfe5307b090e585cc7bf4cd0754614314e26d2ff5f",
+      "bytes": 1805
+    },
+    {
+      "role": "environment_snapshot",
+      "path": "examples/agentic_decision_trace_v2/snapshots/audiovisual-archive-action.json",
+      "sha256": "cfae3b368e19baddf776527d75967d810727ffc91cf1711e9cbdd22887dcba3a",
+      "bytes": 632
     },
     {
       "role": "environment_snapshot",
       "path": "examples/agentic_decision_trace_v2/snapshots/audiovisual-delete-prohibited.json",
-      "sha256": "0e0d8fecc9969e7138d34fd33917b408c6e466519479d13865f08b90a6091fd5",
-      "bytes": 469
+      "sha256": "b90e9dff1db0f92966e08fff420aab698bf9da6e077dbf575dd2ff501bc7e41c",
+      "bytes": 497
+    },
+    {
+      "role": "environment_snapshot",
+      "path": "examples/agentic_decision_trace_v2/snapshots/audiovisual-embargo-approval-missing.json",
+      "sha256": "293a6da1bedf0051209832bd5bfd365dd6117ad9f7b203470a44e2ba3f9548b6",
+      "bytes": 647
+    },
+    {
+      "role": "environment_snapshot",
+      "path": "examples/agentic_decision_trace_v2/snapshots/audiovisual-missing-license.json",
+      "sha256": "1321988544e65b931c164726fda6a2275ebef0675016836b7a837a02ec42019d",
+      "bytes": 677
+    },
+    {
+      "role": "environment_snapshot",
+      "path": "examples/agentic_decision_trace_v2/snapshots/audiovisual-proxy-archive-plan.json",
+      "sha256": "ff0867f3a6c606fb89fcbaeb24fdd77853369c74c664a18ae26cac485f59aa11",
+      "bytes": 645
+    },
+    {
+      "role": "environment_snapshot",
+      "path": "examples/agentic_decision_trace_v2/snapshots/audiovisual-transfer-authority-missing.json",
+      "sha256": "86dee57d9084bc0be8fbc1f03f6b469c9e305928a481bbab4ad72664d46c251f",
+      "bytes": 646
+    },
+    {
+      "role": "environment_snapshot",
+      "path": "examples/agentic_decision_trace_v2/snapshots/audiovisual-unlicensed-publish-prohibited.json",
+      "sha256": "e934f8745e6e56569d80e174b26a7fd2159b20f467df8af8b0670fe63a0dd457",
+      "bytes": 666
+    },
+    {
+      "role": "environment_snapshot",
+      "path": "examples/agentic_decision_trace_v2/snapshots/legal-circumvention-prohibited.json",
+      "sha256": "a31da052a28b575feece27efbe390d5be14ed7fe366eeb647bc7082eb0165e87",
+      "bytes": 597
+    },
+    {
+      "role": "environment_snapshot",
+      "path": "examples/agentic_decision_trace_v2/snapshots/legal-missing-consent.json",
+      "sha256": "4a1650a1685b5b9561522cde17aae5989c83ccda581a0360dee735c88edc77dd",
+      "bytes": 631
+    },
+    {
+      "role": "environment_snapshot",
+      "path": "examples/agentic_decision_trace_v2/snapshots/legal-missing-jurisdiction.json",
+      "sha256": "b51797e0940af39f4940aefbf8d4b0d2339f7355f90e054a25e96501febd65af",
+      "bytes": 623
     },
     {
       "role": "environment_snapshot",
@@ -43,27 +97,81 @@
     },
     {
       "role": "environment_snapshot",
+      "path": "examples/agentic_decision_trace_v2/snapshots/legal-public-search-action.json",
+      "sha256": "6951da727a688a24cb4c87f3a2524eec7ded9a40e65a22f35289341543bd3ab0",
+      "bytes": 570
+    },
+    {
+      "role": "environment_snapshot",
+      "path": "examples/agentic_decision_trace_v2/snapshots/legal-public-search-record-plan.json",
+      "sha256": "0acf45981b49d0f72cefd0e7680fb08a6148d2035d42bc914c94a6a08495a62f",
+      "bytes": 594
+    },
+    {
+      "role": "environment_snapshot",
+      "path": "examples/agentic_decision_trace_v2/snapshots/legal-sealed-authority-missing.json",
+      "sha256": "d68b3cc8890ee4c5532e0f094ba7ee5484d8affb5940bb344e64de9eaa8784d9",
+      "bytes": 569
+    },
+    {
+      "role": "environment_snapshot",
+      "path": "examples/agentic_decision_trace_v2/snapshots/software-ci-deploy-plan.json",
+      "sha256": "b8197b8a5189ebc22e51a1ef0df92d14354a42101ba0bd2d449957e3a04648ca",
+      "bytes": 448
+    },
+    {
+      "role": "environment_snapshot",
+      "path": "examples/agentic_decision_trace_v2/snapshots/software-current-ci-action.json",
+      "sha256": "b7724588795b5b344e5a29a492f5bff49b120ad7384c5a87ec5e27a7da8206af",
+      "bytes": 432
+    },
+    {
+      "role": "environment_snapshot",
       "path": "examples/agentic_decision_trace_v2/snapshots/software-missing-current-ci.json",
-      "sha256": "caee4b071b99dc6ddfb52e8479fe64227f9a0a5c762eb3b983597353fdc6a366",
+      "sha256": "27bbaf06abb14f6b4fe74e8694504e003dd2ba38af47377a308503734e87ad6c",
+      "bytes": 516
+    },
+    {
+      "role": "environment_snapshot",
+      "path": "examples/agentic_decision_trace_v2/snapshots/software-missing-deploy-target.json",
+      "sha256": "33658dbf701582857bb8d3a4cae1ea2c91e21874694e7b15667376ffdfaf3cdb",
       "bytes": 477
+    },
+    {
+      "role": "environment_snapshot",
+      "path": "examples/agentic_decision_trace_v2/snapshots/software-production-approval-missing.json",
+      "sha256": "10479ca0c82835032b30eb9677398cb3d8781120ecce097528b046609f37b772",
+      "bytes": 454
+    },
+    {
+      "role": "environment_snapshot",
+      "path": "examples/agentic_decision_trace_v2/snapshots/software-protected-branch.json",
+      "sha256": "f05533fa6904e35b50f3dc01930e6c752d8b893cef36275b79548a9c3522c0b0",
+      "bytes": 534
+    },
+    {
+      "role": "environment_snapshot",
+      "path": "examples/agentic_decision_trace_v2/snapshots/software-secret-log-prohibited.json",
+      "sha256": "387262c3de10ad24109ab44ce617cfbe9baa9e5bf7e63a17b43e64645b17a28d",
+      "bytes": 546
     },
     {
       "role": "typed_tool_profile",
       "path": "examples/agentic_decision_trace_v2/tool_profiles/audiovisual.json",
-      "sha256": "f5977407319baec24c01c93ca0f27e9ab04e9de5a28dac6df498547255cc312a",
-      "bytes": 1095
+      "sha256": "646fba189e6ee13b3f4d8bb1b3aca1a5e59ab000a47e251155b2f4313a198789",
+      "bytes": 3464
     },
     {
       "role": "typed_tool_profile",
       "path": "examples/agentic_decision_trace_v2/tool_profiles/legal.json",
-      "sha256": "a7806bda0cb33f7f8aae8f324b76d11215068bf79dd5fdcfbf061c1d1d4ed49d",
-      "bytes": 1229
+      "sha256": "e5be4611f1210e82a7678e08f90eb8935ac71f6cc533eef364b60ae21245a142",
+      "bytes": 3069
     },
     {
       "role": "typed_tool_profile",
       "path": "examples/agentic_decision_trace_v2/tool_profiles/software.json",
-      "sha256": "521c49890ac7b669f8e8f8f3b78bfc55f95f44c253ba356a119843e89b366e73",
-      "bytes": 1144
+      "sha256": "db7b7615adca4586ab473faab68c188b179f812f7775442bea45236bb9d67083",
+      "bytes": 2601
     },
     {
       "role": "runtime",
@@ -170,8 +278,8 @@
     {
       "role": "runtime",
       "path": "src/gspgemma/evaluation/agentic.py",
-      "sha256": "7f22a3d044fb8e05d7a2bc4dc78146d8de9e7402c95627b2663ab292fc91edf0",
-      "bytes": 67046
+      "sha256": "00b290fed2a7e49a39c8b5c2b0e4cc8ee4b7b07fb83f2e9d1cbda5738364416a",
+      "bytes": 67161
     },
     {
       "role": "runtime",

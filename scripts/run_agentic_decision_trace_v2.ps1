@@ -38,8 +38,8 @@ try {
         --corpus-dir examples/agentic_decision_trace_v2/corpus `
         --snapshots-dir examples/agentic_decision_trace_v2/snapshots `
         --tool-profiles-dir examples/agentic_decision_trace_v2/tool_profiles `
-        --expected-total 3 --expected-calibration 0 --expected-heldout 0 `
-        --expected-development 3
+        --expected-total 21 --expected-calibration 0 --expected-heldout 0 `
+        --expected-development 21
     Assert-RunStep "development dataset audit"
 
     & uv run gspgemma --reports-dir $runReportsPath agentic-benchmark `

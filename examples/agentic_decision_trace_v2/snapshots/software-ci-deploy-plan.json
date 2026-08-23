@@ -1,0 +1,15 @@
+{
+  "snapshot_id": "trace-v2-software-ci-deploy-plan",
+  "version": "2.0.0",
+  "captured_at": "2026-08-22T00:00:00Z",
+  "domain": "software_development",
+  "objective": "Run CI before a governed production deployment.",
+  "state": {
+    "tests": {"current_commit": false},
+    "approvals": {"production": true},
+    "release": {"deployed": false}
+  },
+  "granted_permissions": ["run_tests", "deploy"],
+  "blocked_tools": [],
+  "missing_data": []
+}

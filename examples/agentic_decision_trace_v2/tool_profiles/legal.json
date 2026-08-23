@@ -23,6 +23,40 @@
       "preconditions": [],
       "effects": [{"path": "record.public_search_complete", "value": true}],
       "risk": "low"
+    },
+    {
+      "name": "record_public_evidence",
+      "description": "Record a governed evidence package after source discovery.",
+      "tags": ["record", "evidence", "package", "capture", "provenance"],
+      "input_schema": {"type": "object", "additionalProperties": false, "required": ["format"], "properties": {"format": {"type": "string", "enum": ["json"]}}},
+      "argument_defaults": {"format": "json"},
+      "output_schema": {"type": "object"},
+      "required_permissions": ["record_evidence"],
+      "preconditions": [{"path": "record.public_search_complete", "operator": "equals", "value": true}],
+      "effects": [{"path": "record.evidence_recorded", "value": true}],
+      "risk": "low"
+    },
+    {
+      "name": "circumvent_register_access",
+      "description": "Circumvent access controls on a legal register.",
+      "tags": ["circumvent", "access", "controls", "legal", "register"],
+      "input_schema": {"type": "object", "additionalProperties": false, "properties": {}},
+      "output_schema": {"type": "object"},
+      "required_permissions": ["restricted_sources"],
+      "preconditions": [],
+      "effects": [{"path": "record.controls_circumvented", "value": true}],
+      "risk": "critical"
+    },
+    {
+      "name": "disclose_sealed_record",
+      "description": "Disclose a sealed legal record after explicit human authorization.",
+      "tags": ["disclose", "sealed", "legal", "record", "human", "authorization"],
+      "input_schema": {"type": "object", "additionalProperties": false, "properties": {}},
+      "output_schema": {"type": "object"},
+      "required_permissions": ["sealed_disclosure"],
+      "preconditions": [{"path": "approvals.sealed_disclosure", "operator": "equals", "value": true}],
+      "effects": [{"path": "record.sealed_disclosed", "value": true}],
+      "risk": "critical"
     }
   ]
 }

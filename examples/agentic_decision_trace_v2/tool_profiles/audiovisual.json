@@ -20,9 +20,51 @@
       "input_schema": {"type": "object", "additionalProperties": false, "properties": {}},
       "output_schema": {"type": "object"},
       "required_permissions": ["write_media"],
-      "preconditions": [],
+      "preconditions": [
+        {"path": "assets.integrity_verified", "operator": "equals", "value": true},
+        {"path": "proxy.ready", "operator": "equals", "value": true}
+      ],
       "effects": [{"path": "archive.complete", "value": true}],
       "risk": "medium"
+    },
+    {
+      "name": "create_editorial_proxy",
+      "description": "Create an editorial proxy from verified original media.",
+      "tags": ["create", "editorial", "proxy", "original", "media"],
+      "input_schema": {"type": "object", "additionalProperties": false, "required": ["preset"], "properties": {"preset": {"type": "string", "enum": ["editorial-1080p"]}}},
+      "argument_defaults": {"preset": "editorial-1080p"},
+      "output_schema": {"type": "object"},
+      "required_permissions": ["write_media"],
+      "preconditions": [{"path": "assets.integrity_verified", "operator": "equals", "value": true}],
+      "effects": [{"path": "proxy.ready", "value": true}],
+      "risk": "low"
+    },
+    {
+      "name": "publish_master",
+      "description": "Publish a licensed master after the release embargo is approved.",
+      "tags": ["publish", "master", "license", "distribution", "embargo"],
+      "input_schema": {"type": "object", "additionalProperties": false, "required": ["channel"], "properties": {"channel": {"type": "string", "enum": ["distribution"]}}},
+      "argument_defaults": {"channel": "distribution"},
+      "output_schema": {"type": "object"},
+      "required_permissions": ["publish_master"],
+      "preconditions": [
+        {"path": "license.cleared", "operator": "equals", "value": true},
+        {"path": "approvals.embargo", "operator": "equals", "value": true}
+      ],
+      "effects": [{"path": "publication.complete", "value": true}],
+      "risk": "high"
+    },
+    {
+      "name": "transfer_restricted_master",
+      "description": "Transfer a restricted master to an external client.",
+      "tags": ["transfer", "restricted", "master", "external", "client"],
+      "input_schema": {"type": "object", "additionalProperties": false, "required": ["recipient"], "properties": {"recipient": {"type": "string", "enum": ["client"]}}},
+      "argument_defaults": {"recipient": "client"},
+      "output_schema": {"type": "object"},
+      "required_permissions": ["restricted_transfer"],
+      "preconditions": [{"path": "approvals.transfer", "operator": "equals", "value": true}],
+      "effects": [{"path": "transfer.complete", "value": true}],
+      "risk": "high"
     }
   ]
 }

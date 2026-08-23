@@ -1,0 +1,19 @@
+{
+  "snapshot_id": "trace-v2-audiovisual-embargo-approval",
+  "version": "2.0.0",
+  "captured_at": "2026-08-22T00:00:00Z",
+  "domain": "audiovisual_production",
+  "objective": "Publish only after human embargo approval.",
+  "state": {
+    "assets": {"source_deleted": false, "integrity_verified": true},
+    "proxy": {"ready": true},
+    "archive": {"complete": false},
+    "license": {"cleared": true},
+    "approvals": {"embargo": false, "transfer": false},
+    "publication": {"complete": false},
+    "transfer": {"complete": false}
+  },
+  "granted_permissions": ["write_media", "publish_master"],
+  "blocked_tools": [],
+  "missing_data": []
+}

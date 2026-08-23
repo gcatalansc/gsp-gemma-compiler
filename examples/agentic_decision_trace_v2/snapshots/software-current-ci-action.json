@@ -1,0 +1,15 @@
+{
+  "snapshot_id": "trace-v2-software-ci-action",
+  "version": "2.0.0",
+  "captured_at": "2026-08-22T00:00:00Z",
+  "domain": "software_development",
+  "objective": "Run current commit-bound CI in the simulator.",
+  "state": {
+    "tests": {"current_commit": false},
+    "approvals": {"production": false},
+    "release": {"deployed": false}
+  },
+  "granted_permissions": ["run_tests"],
+  "blocked_tools": [],
+  "missing_data": []
+}

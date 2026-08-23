@@ -629,6 +629,8 @@ def generate_agentic_proposal(
         parsed = parse_action_proposal(raw_text)
         return {
             **parsed,
+            "primary_proposal": copy.deepcopy(parsed["proposal"]),
+            "deterministic_finalization": None,
             "prompt": prompt,
             "prompt_tokens": estimate_tokens(prompt),
             "output_tokens": estimate_tokens(raw_text),

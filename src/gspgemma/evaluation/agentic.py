@@ -9,7 +9,6 @@ from typing import Any
 
 from gspgemma.agentic.pipeline import (
     ACTION_PROGRAM_VERSION,
-    ACTION_PROPOSAL_SCHEMA,
     ACTION_PROPOSAL_SCHEMA_VERSION,
     ROUTE_VERSION,
     build_agentic_task_projection,
@@ -21,6 +20,7 @@ from gspgemma.agentic.pipeline import (
     validate_and_simulate,
 )
 from gspgemma.compiler.pipeline import compile_evidence
+from gspgemma.contracts.agentic import model_output_proposal_schema
 from gspgemma.contracts.loader import load_schema_catalog
 from gspgemma.contracts.validator import build_schema_registry, validate_instance
 from gspgemma.evaluation.agentic_freeze import (
@@ -651,7 +651,7 @@ def generate_agentic_proposal(
         mode=mode,
         query=task,
         prompt=prompt,
-        response_schema=ACTION_PROPOSAL_SCHEMA,
+        response_schema=model_output_proposal_schema(),
     )
     raw_response = generated.get("raw_provider_response", {})
     raw_text = str(raw_response.get("response", ""))

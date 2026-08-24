@@ -1,6 +1,9 @@
 from __future__ import annotations
 
-from gspgemma.paths import PROJECT_ROOT, UPSTREAM_ROOT
+import os
+from pathlib import Path
+
+from gspgemma.paths import PROJECT_ROOT, UPSTREAM_ENV_VAR, UPSTREAM_ROOT
 
 
 def test_implementation_repo_has_operational_copies_but_not_upstream_package() -> None:
@@ -26,7 +29,10 @@ def test_external_upstream_package_is_available() -> None:
     assert (UPSTREAM_ROOT / "HASH_MANIFEST.csv").exists()
     assert (UPSTREAM_ROOT / "core" / "gsp" / "schemas").exists()
     public_spec = PROJECT_ROOT.parent / "gsp-spec"
-    if public_spec.exists():
+    override = os.environ.get(UPSTREAM_ENV_VAR)
+    if override:
+        assert UPSTREAM_ROOT == Path(override).expanduser().resolve()
+    elif public_spec.exists():
         assert UPSTREAM_ROOT == public_spec.resolve()
 
 

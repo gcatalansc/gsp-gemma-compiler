@@ -10,7 +10,14 @@ def test_ci_bootstrap_lock_matches_canonical_manifest() -> None:
     lock = json.loads((PROJECT_ROOT / "upstream.lock.json").read_text(encoding="utf-8"))
     assert lock["lock_version"] == 2
     assert lock["repository_url"] == "https://github.com/gcatalansc/gsp-spec"
-    assert lock["tag"] == "gsp-exact-2026.04.12"
+    assert lock["tag"] == "gsp-exact-2026.08.23"
+    assert lock["commit_sha"] == "3578fe7217e9670e7e6f6bd4d992e2b0450bdab5"
+    assert lock["archive_sha256"] == (
+        "4ecb3f38863aa7652a185c54320b0d36593b5341d0f2e24744d7d4f2e995f448"
+    )
+    assert lock["hash_manifest_sha256"] == (
+        "10827ff0004bca4a0fa0fcab09a8d83df0538069662d697b932df1a0dc347bff"
+    )
     assert len(lock["commit_sha"]) == 40
     assert len(lock["archive_sha256"]) == 64
     assert lock["archive_url"].startswith(

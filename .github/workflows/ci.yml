@@ -10,7 +10,7 @@ jobs:
     env:
       GSPGEMMA_REPORTS_DIR: reports-ci
       UV_FROZEN: "1"
-      GSPGEMMA_UPSTREAM_ARCHIVE: https://github.com/gcatalansc/gsp-spec/releases/download/gsp-exact-2026.04.12/gsp-exact-2026.04.12.zip
+      GSPGEMMA_UPSTREAM_ARCHIVE: https://github.com/gcatalansc/gsp-spec/releases/download/gsp-exact-2026.08.23/gsp-exact-2026.08.23.zip
     steps:
       - name: Check out repository
         uses: actions/checkout@v4

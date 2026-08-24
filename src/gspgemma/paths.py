@@ -12,28 +12,13 @@ PROJECT_ROOT = (
 )
 UPSTREAM_ENV_VAR = "GSPGEMMA_UPSTREAM_ROOT"
 PUBLIC_SPEC_ROOT = PROJECT_ROOT.parent / "gsp-spec"
-LEGACY_SPEC_ROOT = (
-    PROJECT_ROOT.parent
-    / "gsp_gemma_portfolio_slice_fix_04"
-    / "gsp_gemma_portfolio_slice"
-    / "upstream_gsp_exact"
-)
 
 
 def discover_upstream_root() -> Path:
     override = os.environ.get(UPSTREAM_ENV_VAR)
     if override:
         return Path(override).expanduser().resolve()
-    candidates = [
-        PROJECT_ROOT / "upstream_gsp_exact",
-        PUBLIC_SPEC_ROOT,
-        LEGACY_SPEC_ROOT,
-        PROJECT_ROOT.parent / "upstream_gsp_exact",
-    ]
-    for candidate in candidates:
-        if (candidate / "HASH_MANIFEST.csv").exists():
-            return candidate.resolve()
-    return candidates[0]
+    return PUBLIC_SPEC_ROOT.resolve()
 
 
 UPSTREAM_ROOT = discover_upstream_root()

@@ -1,10 +1,10 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import tomllib
 from collections import Counter
 from copy import deepcopy
-from pathlib import Path
 
 import pytest
 
@@ -22,7 +22,6 @@ from gspgemma.evaluation.agentic import (
     generate_agentic_proposal,
     run_agentic_benchmark,
 )
-from gspgemma.evaluation.agentic_freeze import verify_agentic_freeze_manifest
 from gspgemma.paths import PROJECT_ROOT
 
 V2_ROOT = "examples/agentic_decision_trace_v2"
@@ -709,11 +708,11 @@ def test_development_run_prevents_overexecution_and_scores_decision_trace(
         assert row["gold_evaluation"]["task_success"] == 1.0
 
 
-def test_v030_engineering_release_has_final_package_version() -> None:
+def test_v031_alignment_release_has_patch_package_version() -> None:
     metadata = tomllib.loads((PROJECT_ROOT / "pyproject.toml").read_text(encoding="utf-8"))
 
-    assert metadata["project"]["version"] == "0.3.0"
-    assert __import__("gspgemma").__version__ == "0.3.0"
+    assert metadata["project"]["version"] == "0.3.1"
+    assert __import__("gspgemma").__version__ == "0.3.1"
 
 
 def test_real_benchmark_rejects_a_different_installed_model_digest(
@@ -849,14 +848,18 @@ def test_gsp_finalizer_recovers_schema_invalid_json_with_route_bounded_actions(
     ]
 
 
-def test_decision_trace_v2_manifest_matches_the_development_runtime() -> None:
+def test_v030_decision_trace_manifest_and_inputs_remain_frozen() -> None:
     assert V2_MANIFEST.is_file()
 
-    verification = verify_agentic_freeze_manifest(Path(V2_MANIFEST))
+    manifest_bytes = V2_MANIFEST.read_bytes()
+    assert hashlib.sha256(manifest_bytes).hexdigest() == (
+        "e938a7d8a19eb3cf2d56c59a75fa632dd09df25ffb4e1ba8bf53271dbc781894"
+    )
+    manifest = json.loads(manifest_bytes)
 
-    assert verification["status"] == "pass", verification["failures"]
-    assert verification["schema_version"] == "agentic_benchmark_freeze.v2"
-    assert verification["benchmark_config"] == {
+    assert manifest["status"] == "frozen"
+    assert manifest["schema_version"] == "agentic_benchmark_freeze.v2"
+    assert manifest["benchmark_config"] == {
         "provider": "mock",
         "model": "mock",
         "model_digest": "mock",
@@ -871,4 +874,14 @@ def test_decision_trace_v2_manifest_matches_the_development_runtime() -> None:
         "route_version": "deterministic-agentic-route-v2",
         "proposal_schema_version": "agentic-action-proposal.v2",
     }
-    assert verification["source"]["package_version"] == "0.3.0"
+    assert manifest["source"]["package_version"] == "0.3.0"
+
+    for artifact in manifest["artifacts"]:
+        if artifact["role"] == "runtime":
+            continue
+        artifact_path = PROJECT_ROOT / artifact["path"]
+        artifact_bytes = artifact_path.read_bytes()
+        assert len(artifact_bytes) == artifact["bytes"], artifact["path"]
+        assert hashlib.sha256(artifact_bytes).hexdigest() == artifact["sha256"], artifact[
+            "path"
+        ]

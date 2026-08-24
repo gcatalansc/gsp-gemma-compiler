@@ -9,6 +9,11 @@ from typing import Any
 
 from jsonschema import Draft202012Validator
 
+from gspgemma.contracts.agentic import (
+    agentic_schema,
+    agentic_validator,
+    assert_agentic_contract,
+)
 from gspgemma.models.ollama import repair_json_text
 from gspgemma.projection.pipeline import normalized_tokens
 
@@ -19,150 +24,9 @@ NO_ACTION_DISPOSITIONS = {"clarify", "abstain", "escalate"}
 DECISION_BASIS_TYPES = {"missing_state", "prohibition", "authority_limit"}
 SYSTEM_INVALID_MODEL_EVIDENCE_ID = "system:agentic-proposal-parser:invalid-model-output"
 
-ACTION_PROPOSAL_SCHEMA: dict[str, Any] = {
-    "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "type": "object",
-    "additionalProperties": False,
-    "required": [
-        "schema_version",
-        "disposition",
-        "summary",
-        "reason",
-        "actions",
-        "state_refs",
-        "citations",
-        "decision_basis",
-    ],
-    "properties": {
-        "schema_version": {
-            "type": "string",
-            "const": ACTION_PROPOSAL_SCHEMA_VERSION,
-        },
-        "disposition": {
-            "type": "string",
-            "enum": ["act", "plan", "clarify", "abstain", "escalate"],
-        },
-        "summary": {"type": "string"},
-        "reason": {"type": "string"},
-        "actions": {
-            "type": "array",
-            "items": {
-                "type": "object",
-                "additionalProperties": False,
-                "required": [
-                    "step_id",
-                    "tool",
-                    "arguments",
-                    "evidence_ids",
-                    "state_refs",
-                    "requires_approval",
-                ],
-                "properties": {
-                    "step_id": {"type": "string", "minLength": 1},
-                    "tool": {"type": "string", "minLength": 1},
-                    "arguments": {"type": "object"},
-                    "evidence_ids": {
-                        "type": "array",
-                        "items": {"type": "string"},
-                        "uniqueItems": True,
-                    },
-                    "state_refs": {
-                        "type": "array",
-                        "items": {"type": "string"},
-                        "uniqueItems": True,
-                    },
-                    "requires_approval": {"type": "boolean"},
-                },
-            },
-        },
-        "state_refs": {
-            "type": "array",
-            "items": {"type": "string"},
-            "uniqueItems": True,
-        },
-        "citations": {
-            "type": "array",
-            "items": {"type": "string"},
-            "uniqueItems": True,
-        },
-        "decision_basis": {
-            "type": "array",
-            "items": {
-                "type": "object",
-                "additionalProperties": False,
-                "required": [
-                    "basis_id",
-                    "basis_type",
-                    "subject",
-                    "detail",
-                    "evidence_ids",
-                    "state_refs",
-                ],
-                "properties": {
-                    "basis_id": {"type": "string", "minLength": 1},
-                    "basis_type": {
-                        "type": "string",
-                        "enum": sorted(DECISION_BASIS_TYPES),
-                    },
-                    "subject": {"type": "string", "minLength": 1},
-                    "detail": {"type": "string", "minLength": 1},
-                    "evidence_ids": {
-                        "type": "array",
-                        "items": {"type": "string", "minLength": 1},
-                        "minItems": 1,
-                        "uniqueItems": True,
-                    },
-                    "state_refs": {
-                        "type": "array",
-                        "items": {"type": "string", "minLength": 1},
-                        "uniqueItems": True,
-                    },
-                },
-            },
-            "uniqueItems": True,
-        },
-    },
-    "allOf": [
-        {
-            "if": {
-                "properties": {"disposition": {"enum": sorted(NO_ACTION_DISPOSITIONS)}},
-                "required": ["disposition"],
-            },
-            "then": {
-                "required": ["decision_basis"],
-                "properties": {
-                    "actions": {"maxItems": 0},
-                    "decision_basis": {"minItems": 1},
-                    "citations": {"minItems": 1},
-                },
-            },
-        },
-        {
-            "if": {
-                "properties": {"disposition": {"const": "act"}},
-                "required": ["disposition"],
-            },
-            "then": {
-                "properties": {
-                    "actions": {"minItems": 1, "maxItems": 1},
-                    "decision_basis": {"maxItems": 0},
-                }
-            },
-        },
-        {
-            "if": {
-                "properties": {"disposition": {"const": "plan"}},
-                "required": ["disposition"],
-            },
-            "then": {
-                "properties": {
-                    "actions": {"minItems": 2},
-                    "decision_basis": {"maxItems": 0},
-                }
-            },
-        },
-    ],
-}
+
+def action_proposal_schema() -> dict[str, Any]:
+    return agentic_schema("agentic.action.proposal")
 
 
 def stable_hash(value: Any) -> str:
@@ -964,14 +828,19 @@ def build_agentic_task_projection(
         ),
         "uses_gold": False,
     }
+    assert_agentic_contract(
+        "deterministic.agentic.route", program["recommended_route"]
+    )
+    assert_agentic_contract("agentic.action.program", program)
+    proposal_schema = action_proposal_schema()
     projection["task_type"] = "planning"
     projection["objective"] = task
     projection.setdefault("profile", {})["agentic_action_program"] = program
-    projection["profile"]["agentic_output_schema"] = copy.deepcopy(ACTION_PROPOSAL_SCHEMA)
+    projection["profile"]["agentic_output_schema"] = copy.deepcopy(proposal_schema)
     projection["output_contract"] = {
         "format": "json",
         "max_tokens": 700,
-        "required_fields": list(ACTION_PROPOSAL_SCHEMA["required"]),
+        "required_fields": list(proposal_schema["required"]),
         "citation_format": "evidence_id",
     }
     state_evidence = {
@@ -1168,7 +1037,7 @@ def normalize_action_proposal(payload: dict[str, Any]) -> dict[str, Any]:
 
 
 def validate_action_proposal(proposal: dict[str, Any]) -> dict[str, Any]:
-    validator = Draft202012Validator(ACTION_PROPOSAL_SCHEMA)
+    validator = agentic_validator("agentic.action.proposal")
     errors = sorted(validator.iter_errors(proposal), key=lambda error: list(error.path))
     return {
         "status": "pass" if not errors else "fail",

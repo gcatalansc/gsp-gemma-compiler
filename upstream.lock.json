@@ -2,11 +2,11 @@
   "contract_package": "upstream_gsp_exact",
   "lock_version": 2,
   "repository_url": "https://github.com/gcatalansc/gsp-spec",
-  "tag": "gsp-exact-2026.04.12",
-  "commit_sha": "004b14d7b64837025671970eac2469f092c49475",
-  "archive_url": "https://github.com/gcatalansc/gsp-spec/releases/download/gsp-exact-2026.04.12/gsp-exact-2026.04.12.zip",
-  "archive_sha256": "59395d1ecd0c573451f2fcdaa6cf04ce70fb1f4fe129ba1a3d2ec2b754ab074b",
-  "hash_manifest_sha256": "c6ca0f6df33bda69e7e73eb201058884a3111bce506c9328aca5c421836e2e8c",
+  "tag": "gsp-exact-2026.08.23",
+  "commit_sha": "3578fe7217e9670e7e6f6bd4d992e2b0450bdab5",
+  "archive_url": "https://github.com/gcatalansc/gsp-spec/releases/download/gsp-exact-2026.08.23/gsp-exact-2026.08.23.zip",
+  "archive_sha256": "4ecb3f38863aa7652a185c54320b0d36593b5341d0f2e24744d7d4f2e995f448",
+  "hash_manifest_sha256": "10827ff0004bca4a0fa0fcab09a8d83df0538069662d697b932df1a0dc347bff",
   "source_env": "GSPGEMMA_UPSTREAM_ARCHIVE",
   "notes": "The canonical package remains external. Bootstrap verifies the immutable release ZIP digest before extraction and the exact manifest digest after extraction."
 }

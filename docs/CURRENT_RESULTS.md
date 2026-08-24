@@ -1,7 +1,8 @@
 # Resultados Vigentes Y Alcance De La Evidencia
 
 Este es el único resumen público vigente. Los experimentos anteriores están en
-`docs/archive/`; los artefactos congelados están en `reports-release/current/`.
+`docs/archive/`; los artefactos congelados de v0.2.0 están preservados fuera
+del repositorio en `G-GSP-Archive/releases/gsp-gemma-compiler/v0.2.0/`.
 
 ## Benchmark Semántico Reservado
 

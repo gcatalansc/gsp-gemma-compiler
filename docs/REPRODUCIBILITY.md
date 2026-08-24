@@ -18,7 +18,7 @@ uv build --no-sources --out-dir dist
 uv run python scripts/audit_distribution.py `
   --wheel dist/gsp_gemma_compiler-0.2.0-py3-none-any.whl `
   --sdist dist/gsp_gemma_compiler-0.2.0.tar.gz `
-  --report reports-release/current/distribution_audit.json
+  --report output/v0.2.0-rebuild/distribution_audit.json
 ```
 
 La auditoria exige perfiles/demo/lock en wheel y rechaza temporales, directorios
@@ -48,8 +48,9 @@ datasets/corpus, comandos, filas, wheel/sdist y gates. Un reporte historico no
 se mezcla con codigo nuevo sin declarar su procedencia.
 
 Los binarios finales se adjuntan a GitHub Release; no se versionan dentro del
-repositorio. `reports-release/current/` conserva solamente evidencia compacta y
-auditable. La especificacion exacta se provisiona desde el tag fijado en
+repositorio. La evidencia compacta publicada de v0.2.0 se preserva en el
+archivo hermano `G-GSP-Archive/releases/gsp-gemma-compiler/v0.2.0/`. La
+especificacion exacta se provisiona desde el tag fijado en
 `upstream.lock.json`, cuyo SHA256 de archivo y manifiesto deben coincidir.
 
 Claims permitidos: paquete instalable, artefactos upstream-valid y señales
@@ -60,8 +61,8 @@ production-ready.
 ## Corrida Development De Decision Trace V2
 
 Esta corrida es posterior y separada de la release 0.2. No escribe en
-`reports-release/current/`, no reutiliza los escenarios held-out y no reemplaza
-la evidencia publicada.
+el archivo de v0.2.0, no reutiliza los escenarios held-out y no reemplaza la
+evidencia publicada.
 
 ```powershell
 .\scripts\run_agentic_decision_trace_v2.ps1
@@ -113,7 +114,7 @@ agénticas permanecen dentro del simulador determinista.
 
 El candidato aprobado corresponde al commit de implementación
 `71c431044023d8caf5b70137ffb4b624579ec360`. La evidencia publicable y
-sanitizada está separada de `reports-release/current/` en
+sanitizada está separada del archivo de v0.2.0 en
 `reports-release/v0.3.0/`; no contiene respuestas crudas, filas por escenario,
 SQLite ni gold privado.
 

@@ -117,7 +117,7 @@ def test_public_root_and_release_evidence_are_curated() -> None:
     assert report_directories <= allowed_report_directories
     assert "reports-release" in report_directories
     release_root = PROJECT_ROOT / "reports-release"
-    assert {path.name for path in release_root.iterdir()} == {"current", "v0.3.0"}
+    assert {path.name for path in release_root.iterdir()} == {"v0.3.0"}
     versioned_evidence = release_root / "v0.3.0"
     assert {path.name for path in versioned_evidence.iterdir()} == {
         "README.md",
@@ -136,6 +136,8 @@ def test_public_root_and_release_evidence_are_curated() -> None:
         or "raw" in path.name.lower()
         for path in versioned_evidence.iterdir()
     )
+    readme = (PROJECT_ROOT / "README.md").read_text(encoding="utf-8")
+    assert "G-GSP-Archive/releases/gsp-gemma-compiler/v0.2.0" in readme
     for obsolete in (
         "BENCHMARK_PIPELINE_REVIEW.md",
         "FILELIST.txt",

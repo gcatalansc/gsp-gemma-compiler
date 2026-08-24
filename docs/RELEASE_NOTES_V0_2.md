@@ -47,5 +47,6 @@ La release finaliza navegacion, autoridad, lock v2, distribucion y
 reproducibilidad sobre RC2. No cambia retrieval, extraccion, selector,
 proyeccion, prompt, modelo ni evaluador; por ello conserva los benchmarks
 congelados y no los presenta como una corrida nueva. Los artefactos binarios se
-publican en GitHub Release, mientras `reports-release/current/` mantiene la
-evidencia compacta de la corrida congelada.
+publican en GitHub Release, mientras
+`G-GSP-Archive/releases/gsp-gemma-compiler/v0.2.0/` preserva la evidencia
+compacta de la corrida congelada fuera del repositorio activo.

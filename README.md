@@ -157,6 +157,11 @@ Use `GSPGEMMA_REPORTS_DIR` o `--reports-dir` para aislar resultados.
 
 ## Alcance Y Límites
 
+La evidencia compacta activa vive en `reports-release/v0.3.0/`. La evidencia
+congelada de v0.2.0 fue preservada fuera del repositorio en
+`G-GSP-Archive/releases/gsp-gemma-compiler/v0.2.0`; no es una dependencia del
+runtime ni se modifica desde este repositorio.
+
 Incluye ingesta local, FTS5, bundles exactos, compilación determinista,
 provenance, contradicciones básicas, proyección, router, mock/Ollama, trazas,
 benchmarks y distribución Python.

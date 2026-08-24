@@ -43,7 +43,7 @@ Benchmark semántico reservado: 20 preguntas, Gemma 4 E2B, thinking off.
 
 La calidad agregada, soporte esperado, claim support y unsupported fueron
 inconclusos. La evidencia completa está en `docs/CURRENT_RESULTS.md` y
-`reports-release/current/`.
+`G-GSP-Archive/releases/gsp-gemma-compiler/v0.2.0/`.
 
 Simulador agéntico reservado: GSP mejoró task success, acciones válidas y
 grounding, pero falló el gate estricto de provenance completo (0.761905 < 1.0).
@@ -55,12 +55,13 @@ No es un agente de producción.
 - Historia: `docs/archive/`, marcada explícitamente como no vigente.
 - Memoria operativa: este archivo, fuera de la navegación pública principal.
 - 256 directorios experimentales, 7.449 archivos y 8.235.785.503 bytes se
-  preservaron en `_research_archive/gsp-gemma-compiler/2026-08-16/`.
+  preservaron en
+  `G-GSP-Archive/research/_research_archive/gsp-gemma-compiler/2026-08-16/`.
 - La verificación posterior del archivo fue `pass`, con 0 hashes divergentes.
 - Otros 22.737 archivos auxiliares y 30.141.014.176 bytes se preservaron por
   ruta/tamaño mediante movimiento en el mismo volumen; un nodo con ACL
   restringida se conservó por movimiento atómico del padre.
-- En Git solo permanece `reports-release/current/`; wheel/sdist son activos de
+- La evidencia v0.2.0 permanece en el archivo hermano; wheel/sdist son activos de
   GitHub Release, no archivos versionados.
 
 ## Reglas De Cambio

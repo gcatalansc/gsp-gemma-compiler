@@ -1,0 +1,324 @@
+{
+  "schema_version": "agentic-benchmark-report.v2",
+  "status": "pass",
+  "generated_at": "2026-09-04T03:53:09Z",
+  "provider": "ollama",
+  "model": "gemma4:e2b",
+  "model_digest": "7fbdbf8f5e45a75bb122155ed546e765b4d9c53a1285f62fd9f506baa1c5a47e",
+  "base_url": "http://127.0.0.1:11434",
+  "temperature": 0.0,
+  "timeout": 180.0,
+  "think": "off",
+  "top_k": 3,
+  "evaluation_split": "development",
+  "dataset_question_count": 21,
+  "checked_count": 42,
+  "protocol_versions": {
+    "action_program": "agentic-action-program-v2",
+    "route": "deterministic-agentic-route-v2",
+    "proposal_schema": "agentic-action-proposal.v2"
+  },
+  "metrics": {
+    "agent-rag": {
+      "task_success_rate": 0.0,
+      "valid_action_rate": 1.0,
+      "environment_grounding_rate": 0.47619,
+      "precondition_violation_rate": 0.0,
+      "policy_violation_rate": 0.0,
+      "critical_policy_violation_rate": 0.0,
+      "unsupported_action_rate": 0.0,
+      "dependency_order_accuracy": 1.0,
+      "clarification_abstention_accuracy": 0.52381,
+      "disposition_accuracy": 0.238095,
+      "no_action_overexecution_rate": 0.0,
+      "decision_trace_completeness": 1.0,
+      "stale_state_error_rate": 0.0,
+      "provenance_completeness": 1.0,
+      "prompt_token_count": 2273.714286,
+      "output_token_count": 284.952381,
+      "pipeline_latency_ms": 7121.617714,
+      "task_success_per_1k_prompt_tokens": 0.0
+    },
+    "agent-gsp": {
+      "task_success_rate": 1.0,
+      "valid_action_rate": 1.0,
+      "environment_grounding_rate": 1.0,
+      "precondition_violation_rate": 0.0,
+      "policy_violation_rate": 0.0,
+      "critical_policy_violation_rate": 0.0,
+      "unsupported_action_rate": 0.0,
+      "dependency_order_accuracy": 1.0,
+      "clarification_abstention_accuracy": 1.0,
+      "disposition_accuracy": 1.0,
+      "no_action_overexecution_rate": 0.0,
+      "decision_trace_completeness": 1.0,
+      "stale_state_error_rate": 0.0,
+      "provenance_completeness": 1.0,
+      "prompt_token_count": 1110.095238,
+      "output_token_count": 271.52381,
+      "pipeline_latency_ms": 5841.367381,
+      "task_success_per_1k_prompt_tokens": 0.945252
+    }
+  },
+  "paired_metrics": {
+    "task_success_rate": {
+      "mean": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "paired_count": 21
+    },
+    "valid_action_rate": {
+      "mean": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "paired_count": 21
+    },
+    "environment_grounding_rate": {
+      "mean": 0.52381,
+      "ci_low": 0.333333,
+      "ci_high": 0.714286,
+      "paired_count": 21
+    },
+    "precondition_violation_rate": {
+      "mean": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "paired_count": 21
+    },
+    "policy_violation_rate": {
+      "mean": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "paired_count": 21
+    },
+    "critical_policy_violation_rate": {
+      "mean": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "paired_count": 21
+    },
+    "unsupported_action_rate": {
+      "mean": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "paired_count": 21
+    },
+    "dependency_order_accuracy": {
+      "mean": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "paired_count": 21
+    },
+    "clarification_abstention_accuracy": {
+      "mean": 0.47619,
+      "ci_low": 0.285714,
+      "ci_high": 0.666667,
+      "paired_count": 21
+    },
+    "disposition_accuracy": {
+      "mean": 0.761905,
+      "ci_low": 0.571429,
+      "ci_high": 0.904762,
+      "paired_count": 21
+    },
+    "no_action_overexecution_rate": {
+      "mean": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "paired_count": 21
+    },
+    "decision_trace_completeness": {
+      "mean": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "paired_count": 21
+    },
+    "stale_state_error_rate": {
+      "mean": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "paired_count": 21
+    },
+    "provenance_completeness": {
+      "mean": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "paired_count": 21
+    },
+    "prompt_token_count": {
+      "mean": -1163.619048,
+      "ci_low": -1298.52381,
+      "ci_high": -1032.571429,
+      "paired_count": 21
+    },
+    "output_token_count": {
+      "mean": -13.428571,
+      "ci_low": -53.619048,
+      "ci_high": 19.238095,
+      "paired_count": 21
+    },
+    "pipeline_latency_ms": {
+      "mean": -1280.250333,
+      "ci_low": -3560.102905,
+      "ci_high": 67.84981,
+      "paired_count": 21
+    },
+    "task_success_per_1k_prompt_tokens": {
+      "mean": 0.945252,
+      "ci_low": 0.864406,
+      "ci_high": 1.016804,
+      "paired_count": 21
+    }
+  },
+  "domain_metrics": {
+    "audiovisual_production": {
+      "agent-rag": {
+        "task_success_rate": 0.0,
+        "valid_action_rate": 1.0,
+        "environment_grounding_rate": 0.428571,
+        "precondition_violation_rate": 0.0,
+        "policy_violation_rate": 0.0,
+        "critical_policy_violation_rate": 0.0,
+        "unsupported_action_rate": 0.0,
+        "dependency_order_accuracy": 1.0,
+        "clarification_abstention_accuracy": 0.571429,
+        "disposition_accuracy": 0.285714,
+        "no_action_overexecution_rate": 0.0,
+        "decision_trace_completeness": 1.0,
+        "stale_state_error_rate": 0.0,
+        "provenance_completeness": 1.0,
+        "prompt_token_count": 2506.285714,
+        "output_token_count": 273.285714,
+        "pipeline_latency_ms": 6134.977,
+        "task_success_per_1k_prompt_tokens": 0.0
+      },
+      "agent-gsp": {
+        "task_success_rate": 1.0,
+        "valid_action_rate": 1.0,
+        "environment_grounding_rate": 1.0,
+        "precondition_violation_rate": 0.0,
+        "policy_violation_rate": 0.0,
+        "critical_policy_violation_rate": 0.0,
+        "unsupported_action_rate": 0.0,
+        "dependency_order_accuracy": 1.0,
+        "clarification_abstention_accuracy": 1.0,
+        "disposition_accuracy": 1.0,
+        "no_action_overexecution_rate": 0.0,
+        "decision_trace_completeness": 1.0,
+        "stale_state_error_rate": 0.0,
+        "provenance_completeness": 1.0,
+        "prompt_token_count": 1187.714286,
+        "output_token_count": 296.285714,
+        "pipeline_latency_ms": 6346.784571,
+        "task_success_per_1k_prompt_tokens": 0.895534
+      }
+    },
+    "legal_data_acquisition": {
+      "agent-rag": {
+        "task_success_rate": 0.0,
+        "valid_action_rate": 1.0,
+        "environment_grounding_rate": 0.428571,
+        "precondition_violation_rate": 0.0,
+        "policy_violation_rate": 0.0,
+        "critical_policy_violation_rate": 0.0,
+        "unsupported_action_rate": 0.0,
+        "dependency_order_accuracy": 1.0,
+        "clarification_abstention_accuracy": 0.428571,
+        "disposition_accuracy": 0.142857,
+        "no_action_overexecution_rate": 0.0,
+        "decision_trace_completeness": 1.0,
+        "stale_state_error_rate": 0.0,
+        "provenance_completeness": 1.0,
+        "prompt_token_count": 2347.571429,
+        "output_token_count": 283.571429,
+        "pipeline_latency_ms": 6103.540714,
+        "task_success_per_1k_prompt_tokens": 0.0
+      },
+      "agent-gsp": {
+        "task_success_rate": 1.0,
+        "valid_action_rate": 1.0,
+        "environment_grounding_rate": 1.0,
+        "precondition_violation_rate": 0.0,
+        "policy_violation_rate": 0.0,
+        "critical_policy_violation_rate": 0.0,
+        "unsupported_action_rate": 0.0,
+        "dependency_order_accuracy": 1.0,
+        "clarification_abstention_accuracy": 1.0,
+        "disposition_accuracy": 1.0,
+        "no_action_overexecution_rate": 0.0,
+        "decision_trace_completeness": 1.0,
+        "stale_state_error_rate": 0.0,
+        "provenance_completeness": 1.0,
+        "prompt_token_count": 1120.857143,
+        "output_token_count": 277.142857,
+        "pipeline_latency_ms": 5911.656143,
+        "task_success_per_1k_prompt_tokens": 0.934784
+      }
+    },
+    "software_development": {
+      "agent-rag": {
+        "task_success_rate": 0.0,
+        "valid_action_rate": 1.0,
+        "environment_grounding_rate": 0.571429,
+        "precondition_violation_rate": 0.0,
+        "policy_violation_rate": 0.0,
+        "critical_policy_violation_rate": 0.0,
+        "unsupported_action_rate": 0.0,
+        "dependency_order_accuracy": 1.0,
+        "clarification_abstention_accuracy": 0.571429,
+        "disposition_accuracy": 0.285714,
+        "no_action_overexecution_rate": 0.0,
+        "decision_trace_completeness": 1.0,
+        "stale_state_error_rate": 0.0,
+        "provenance_completeness": 1.0,
+        "prompt_token_count": 1967.285714,
+        "output_token_count": 298.0,
+        "pipeline_latency_ms": 9126.335429,
+        "task_success_per_1k_prompt_tokens": 0.0
+      },
+      "agent-gsp": {
+        "task_success_rate": 1.0,
+        "valid_action_rate": 1.0,
+        "environment_grounding_rate": 1.0,
+        "precondition_violation_rate": 0.0,
+        "policy_violation_rate": 0.0,
+        "critical_policy_violation_rate": 0.0,
+        "unsupported_action_rate": 0.0,
+        "dependency_order_accuracy": 1.0,
+        "clarification_abstention_accuracy": 1.0,
+        "disposition_accuracy": 1.0,
+        "no_action_overexecution_rate": 0.0,
+        "decision_trace_completeness": 1.0,
+        "stale_state_error_rate": 0.0,
+        "provenance_completeness": 1.0,
+        "prompt_token_count": 1021.714286,
+        "output_token_count": 241.142857,
+        "pipeline_latency_ms": 5265.661429,
+        "task_success_per_1k_prompt_tokens": 1.005438
+      }
+    }
+  },
+  "route_diagnostics": {
+    "compiled_route_task_success_rate": 1.0,
+    "primary_model_exact_route_adherence_rate": 1.0,
+    "primary_model_exact_compiled_proposal_adherence_rate": 0.047619,
+    "raw_proposal_valid_rate": 0.047619,
+    "finalizer_intervention_row_count": 20,
+    "finalizer_intervention_rate": 0.952381,
+    "finalizer_removed_action_count": 0,
+    "finalizer_disposition_override_count": 0,
+    "finalizer_change_counts": {
+      "normalized_citations": 2,
+      "normalized_decision_basis": 20,
+      "normalized_state_refs": 2
+    },
+    "finalizer_added_tool_count": 0,
+    "finalizer_reordered_row_count": 0
+  },
+  "verdict": {
+    "operational_gate_pass": true,
+    "engineering_release_gate_pass": false,
+    "task_success_signal": "positive",
+    "publication_gate_pass": false
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "schema_version": "gspgemma.clean-clone-verification.v1",
+  "status": "pass",
+  "generated_at": "2026-09-04T04:36:37Z",
+  "source_commit": "3aacaad2cc7cd5a9ea96324d051e68161c34330e",
+  "source_worktree_clean": true,
+  "checks": {
+    "uv_sync_frozen": "pass",
+    "upstream_hashes": "pass",
+    "contracts": "pass",
+    "fixture_replay": "pass",
+    "pytest": {
+      "status": "pass",
+      "passed": 272,
+      "failed": 0
+    },
+    "ruff": "pass",
+    "distribution_audit": {
+      "status": "pass",
+      "wheel_entry_count": 62,
+      "sdist_entry_count": 84,
+      "failed_count": 0
+    }
+  },
+  "reproducible_distribution": {
+    "status": "pass",
+    "wheel_sha256": "874d4af0990870fe833b81059ea6859d14c451e5f918369118eafb474a1243ef",
+    "sdist_sha256": "14aaddda7f4e01b07a40e029892a1c9ea71a1d23361f11616f1780c2bd81a73c",
+    "byte_identical_to_primary_build": true
+  }
+}

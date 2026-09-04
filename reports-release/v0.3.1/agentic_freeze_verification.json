@@ -1,0 +1,40 @@
+{
+  "status": "pass",
+  "generated_at": "2026-09-04T03:48:10.997833+00:00",
+  "manifest_sha256": "d0c9695891f94c88ed753571edad131291c70c65ecff7545263fc0b7690b9f9d",
+  "schema_version": "agentic_benchmark_freeze.v2",
+  "inputs": {
+    "corpus_dir": "examples/agentic_decision_trace_v2/corpus",
+    "gold": "examples/agentic_decision_trace_v2/private/gold.json",
+    "scenarios": "examples/agentic_decision_trace_v2/scenarios.json",
+    "snapshots_dir": "examples/agentic_decision_trace_v2/snapshots",
+    "tool_profiles_dir": "examples/agentic_decision_trace_v2/tool_profiles"
+  },
+  "benchmark_config": {
+    "action_program_version": "agentic-action-program-v2",
+    "base_url": "http://127.0.0.1:11434",
+    "evaluation_split": "development",
+    "model": "gemma4:e2b",
+    "model_digest": "7fbdbf8f5e45a75bb122155ed546e765b4d9c53a1285f62fd9f506baa1c5a47e",
+    "modes": [
+      "agent-rag",
+      "agent-gsp"
+    ],
+    "proposal_schema_version": "agentic-action-proposal.v2",
+    "provider": "ollama",
+    "route_version": "deterministic-agentic-route-v2",
+    "temperature": 0.0,
+    "think": "off",
+    "timeout": 180.0,
+    "top_k": 3
+  },
+  "source": {
+    "branch": "main",
+    "commit": "03566c75f5c57a6a2d5b3dfb5421e080d7b6e6ae",
+    "package_version": "0.3.1",
+    "worktree_clean": true
+  },
+  "checked_count": 81,
+  "failed_count": 0,
+  "failures": []
+}

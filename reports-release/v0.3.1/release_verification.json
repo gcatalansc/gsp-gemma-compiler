@@ -1,0 +1,67 @@
+{
+  "schema_version": "gspgemma.release-verification.v1",
+  "status": "pass",
+  "generated_at": "2026-09-04T04:36:35Z",
+  "python_distribution": {
+    "wheel": "gsp_gemma_compiler-0.3.1-py3-none-any.whl",
+    "sdist": "gsp_gemma_compiler-0.3.1.tar.gz"
+  },
+  "checked_count": 9,
+  "failed_count": 0,
+  "checks": [
+    {
+      "name": "upstream_hashes",
+      "status": "pass",
+      "exit_code": 0,
+      "duration_seconds": 1.545
+    },
+    {
+      "name": "contracts",
+      "status": "pass",
+      "exit_code": 0,
+      "duration_seconds": 2.165
+    },
+    {
+      "name": "fixture_replay",
+      "status": "pass",
+      "exit_code": 0,
+      "duration_seconds": 2.396
+    },
+    {
+      "name": "pytest",
+      "status": "pass",
+      "exit_code": 0,
+      "duration_seconds": 276.971
+    },
+    {
+      "name": "ruff",
+      "status": "pass",
+      "exit_code": 0,
+      "duration_seconds": 0.168
+    },
+    {
+      "name": "distribution_audit",
+      "status": "pass",
+      "exit_code": 0,
+      "duration_seconds": 0.432
+    },
+    {
+      "name": "installed_init",
+      "status": "pass",
+      "exit_code": 0,
+      "duration_seconds": 7.261
+    },
+    {
+      "name": "installed_doctor",
+      "status": "pass",
+      "exit_code": 0,
+      "duration_seconds": 3.088
+    },
+    {
+      "name": "installed_demo",
+      "status": "pass",
+      "exit_code": 0,
+      "duration_seconds": 4.506
+    }
+  ]
+}

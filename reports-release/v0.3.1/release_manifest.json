@@ -1,0 +1,102 @@
+{
+  "schema_version": "gspgemma.spec-alignment-release.v1",
+  "status": "frozen",
+  "generated_at": "2026-09-04T04:37:00Z",
+  "version": "0.3.1",
+  "implementation_commit": "03566c75f5c57a6a2d5b3dfb5421e080d7b6e6ae",
+  "release_candidate_commit": "3aacaad2cc7cd5a9ea96324d051e68161c34330e",
+  "publication_commit": null,
+  "source_branch": "main",
+  "source_worktree_clean": true,
+  "upstream_lock": {
+    "contract_package": "upstream_gsp_exact",
+    "lock_version": 2,
+    "repository_url": "https://github.com/gcatalansc/gsp-spec",
+    "tag": "gsp-exact-2026.08.23",
+    "commit_sha": "3578fe7217e9670e7e6f6bd4d992e2b0450bdab5",
+    "archive_url": "https://github.com/gcatalansc/gsp-spec/releases/download/gsp-exact-2026.08.23/gsp-exact-2026.08.23.zip",
+    "archive_sha256": "4ecb3f38863aa7652a185c54320b0d36593b5341d0f2e24744d7d4f2e995f448",
+    "hash_manifest_sha256": "10827ff0004bca4a0fa0fcab09a8d83df0538069662d697b932df1a0dc347bff",
+    "source_env": "GSPGEMMA_UPSTREAM_ARCHIVE",
+    "notes": "The canonical package remains external. Bootstrap verifies the immutable release ZIP digest before extraction and the exact manifest digest after extraction."
+  },
+  "alignment": {
+    "status": "pass",
+    "behaviorally_equivalent": true,
+    "heldout_row_count": 0,
+    "baseline_behavior_sha256": "0faca2f94b85c9e99a0f76e9df4903ac7c95f73b8bda0cc0ee5b1155aed4a8c4",
+    "current_behavior_sha256": "0faca2f94b85c9e99a0f76e9df4903ac7c95f73b8bda0cc0ee5b1155aed4a8c4",
+    "diagnostic_divergence_count": 20
+  },
+  "release_artifacts": [
+    {
+      "path": "REPORT_AGENTIC_GROUNDING_BENCHMARK.md",
+      "sha256": "dd112c4bbbab9c9e4f24cd4c524381bda1bc49e39ca3dadaf5c5267f44ea3e34",
+      "bytes": 3749,
+      "storage": "release-bundle"
+    },
+    {
+      "path": "agentic_manifest_gemma4_e2b_v2.json",
+      "sha256": "d0c9695891f94c88ed753571edad131291c70c65ecff7545263fc0b7690b9f9d",
+      "bytes": 18757,
+      "storage": "release-bundle"
+    },
+    {
+      "path": "clean_clone_verification.json",
+      "sha256": "e5169b5a476a61cb9abddf592e8c1c73e518a626b8ef7d3b4d9e47a2e6d49cb7",
+      "bytes": 916,
+      "storage": "release-bundle"
+    },
+    {
+      "path": "agentic_freeze_verification.json",
+      "sha256": "be6e0277c55ceaf27991c1ea1b8035b63ee08d4708deb25cbf106fbe82c2e0ab",
+      "bytes": 1408,
+      "storage": "release-bundle"
+    },
+    {
+      "path": "distribution_audit.json",
+      "sha256": "8a1819d7a78f4e54689a1940deb6ecbe4e9ffae28ce1c2bbe4fd675a9c5a77e6",
+      "bytes": 166,
+      "storage": "release-bundle"
+    },
+    {
+      "path": "release_verification.json",
+      "sha256": "7c6eb79e8549fa20a956134b528d1bd5e7c03c6b50c4cbcbf84bf8a1260f4d47",
+      "bytes": 1479,
+      "storage": "release-bundle"
+    },
+    {
+      "path": "agentic_metrics_compact.json",
+      "sha256": "46454fb47381b8fdcbb16011e710dfbdaf3034588fcd4bf970b474a2dd75b9ee",
+      "bytes": 10649,
+      "storage": "release-bundle"
+    },
+    {
+      "path": "spec_alignment_compact.json",
+      "sha256": "d2ae48e34fbdb28d578f38d217abdb4333b1586d1498db03945e020e24f6f314",
+      "bytes": 7101,
+      "storage": "release-bundle"
+    },
+    {
+      "path": "gsp_gemma_compiler-0.3.1-py3-none-any.whl",
+      "sha256": "874d4af0990870fe833b81059ea6859d14c451e5f918369118eafb474a1243ef",
+      "bytes": 248199,
+      "storage": "github-release-only"
+    },
+    {
+      "path": "gsp_gemma_compiler-0.3.1.tar.gz",
+      "sha256": "14aaddda7f4e01b07a40e029892a1c9ea71a1d23361f11616f1780c2bd81a73c",
+      "bytes": 253574,
+      "storage": "github-release-only"
+    }
+  ],
+  "claim_scope": {
+    "development_simulator_only": true,
+    "heldout_opened": false,
+    "external_tools_executed": false,
+    "scientific_validation": false,
+    "production_autonomy": false,
+    "universal_gsp_over_rag": false,
+    "cross_model_portability": false
+  }
+}

@@ -5,7 +5,7 @@
   "version": "0.3.1",
   "implementation_commit": "03566c75f5c57a6a2d5b3dfb5421e080d7b6e6ae",
   "release_candidate_commit": "3aacaad2cc7cd5a9ea96324d051e68161c34330e",
-  "publication_commit": null,
+  "publication_commit": "38521626d2e4b3f7288f8e16dadbcbf8fc154981",
   "source_branch": "main",
   "source_worktree_clean": true,
   "upstream_lock": {

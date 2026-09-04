@@ -40,7 +40,9 @@ Desde la raíz del repositorio:
 
 El script verifica dependencias fijadas, hashes y contratos upstream, replay de
 fixtures, tests focalizados, auditoría 21/21 del dataset y benchmark mock contra
-`agentic_manifest_mock_v2.json`. Los resultados se escriben por defecto en
+`agentic_manifest_mock_v031.json`. El manifest histórico
+`agentic_manifest_mock_v2.json` permanece congelado para v0.3.0. Los
+resultados se escriben por defecto en
 `output/agentic-decision-trace-v2/`, fuera de la evidencia publicada.
 
 Esta corrida demuestra guards deterministas y reproducibilidad local con mock.

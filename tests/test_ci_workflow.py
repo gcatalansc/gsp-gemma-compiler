@@ -34,6 +34,8 @@ def test_github_actions_ci_runs_contracts_mock_benchmark_and_quality_gates() -> 
         assert command in workflow_text
 
     assert "agentic_decision_trace_v2/scenarios.json" in workflow_text
+    assert "agentic_manifest_mock_v031.json" in workflow_text
+    assert "--freeze-manifest examples/agentic_decision_trace_v2/agentic_manifest_mock_v2.json" not in workflow_text
     assert "--expected-total 21" in workflow_text
     assert "--evaluation-split development" in workflow_text
     assert "dist/gsp_gemma_compiler-0.2.0" not in workflow_text

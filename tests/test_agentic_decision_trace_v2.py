@@ -26,6 +26,7 @@ from gspgemma.paths import PROJECT_ROOT
 
 V2_ROOT = "examples/agentic_decision_trace_v2"
 V2_MANIFEST = PROJECT_ROOT / V2_ROOT / "agentic_manifest_mock_v2.json"
+V031_MOCK_MANIFEST = PROJECT_ROOT / V2_ROOT / "agentic_manifest_mock_v031.json"
 
 
 def _projection() -> dict:
@@ -886,3 +887,16 @@ def test_v030_decision_trace_manifest_and_inputs_remain_frozen() -> None:
         assert hashlib.sha256(artifact_bytes).hexdigest() == artifact["sha256"], artifact[
             "path"
         ]
+
+
+def test_v031_mock_manifest_is_separate_from_the_frozen_v030_manifest() -> None:
+    assert V031_MOCK_MANIFEST.is_file()
+
+    manifest = json.loads(V031_MOCK_MANIFEST.read_bytes())
+
+    assert manifest["status"] == "frozen"
+    assert manifest["schema_version"] == "agentic_benchmark_freeze.v2"
+    assert manifest["source"]["package_version"] == "0.3.1"
+    assert manifest["source"]["worktree_clean"] is True
+    assert manifest["benchmark_config"]["provider"] == "mock"
+    assert manifest["benchmark_config"]["evaluation_split"] == "development"

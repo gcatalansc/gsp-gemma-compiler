@@ -100,7 +100,9 @@ El runner ejecuta, en orden:
 3. `tests/test_agentic_decision_trace_v2.py`;
 4. auditoría del dataset `development` 21/21;
 5. benchmark `mock` fijado por
-   `examples/agentic_decision_trace_v2/agentic_manifest_mock_v2.json`.
+   `examples/agentic_decision_trace_v2/agentic_manifest_mock_v031.json`.
+   El manifest `agentic_manifest_mock_v2.json` permanece congelado para
+   reproducir v0.3.0.
 
 El manifest fija inputs, runtime, configuración, split y versiones
 `agentic-action-proposal.v2`, `agentic-action-program-v2` y

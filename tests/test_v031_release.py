@@ -5,6 +5,9 @@ from copy import deepcopy
 import pytest
 
 from gspgemma.evaluation.v031_release import (
+    compact_distribution_audit,
+    compact_freeze_verification,
+    compact_release_verification,
     compact_spec_alignment,
     validate_v031_release_inputs,
 )
@@ -170,3 +173,62 @@ def test_compact_spec_alignment_removes_local_paths_but_keeps_diagnostics() -> N
     assert compact["diagnostic_divergences"][0]["changed_fields"] == [
         "finalizer_changes"
     ]
+
+
+def test_compact_release_reports_remove_machine_local_paths_and_output() -> None:
+    distribution = compact_distribution_audit(
+        {
+            "status": "pass",
+            "generated_at": "2026-09-04T00:00:00Z",
+            "wheel": "C:/Users/private/dist/package.whl",
+            "sdist": "C:/Users/private/dist/package.tar.gz",
+            "wheel_entry_count": 62,
+            "sdist_entry_count": 84,
+            "failed_count": 0,
+            "failures": [],
+        }
+    )
+    verification = compact_release_verification(
+        {
+            "schema_version": "gspgemma.release-verification.v1",
+            "status": "pass",
+            "generated_at": "2026-09-04T00:00:00Z",
+            "checked_count": 9,
+            "failed_count": 0,
+            "python_distribution": {
+                "wheel": "C:/Users/private/dist/package.whl",
+                "sdist": "C:/Users/private/dist/package.tar.gz",
+            },
+            "upstream_root": "C:/Users/private/upstream",
+            "checks": [
+                {
+                    "command": "uv run pytest C:/Users/private/repo",
+                    "status": "pass",
+                    "exit_code": 0,
+                    "duration_seconds": 1.0,
+                    "output_tail": "C:/Users/private/output",
+                }
+            ],
+        }
+    )
+    freeze = compact_freeze_verification(
+        {
+            "status": "pass",
+            "schema_version": "agentic_benchmark_freeze.v2",
+            "manifest": "C:/Users/private/manifest.json",
+            "manifest_sha256": "e" * 64,
+            "source": _freeze()["source"],
+            "inputs": {"scenarios": "examples/scenarios.json"},
+            "benchmark_config": {"provider": "ollama"},
+            "checked_count": 81,
+            "failed_count": 0,
+            "failures": [],
+        }
+    )
+
+    rendered = str({"distribution": distribution, "verification": verification, "freeze": freeze})
+    assert "C:/Users" not in rendered
+    assert "output_tail" not in rendered
+    assert "command" not in rendered
+    assert verification["checks"][0]["name"] == "upstream_hashes"
+    assert freeze["manifest_sha256"] == "e" * 64

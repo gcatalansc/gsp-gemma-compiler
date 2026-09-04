@@ -197,6 +197,77 @@ def compact_spec_alignment(alignment: dict[str, Any]) -> dict[str, Any]:
     return result
 
 
+def compact_distribution_audit(report: dict[str, Any]) -> dict[str, Any]:
+    return {
+        key: report.get(key)
+        for key in (
+            "status",
+            "generated_at",
+            "wheel_entry_count",
+            "sdist_entry_count",
+            "failed_count",
+            "failures",
+        )
+    }
+
+
+def compact_freeze_verification(report: dict[str, Any]) -> dict[str, Any]:
+    return {
+        key: report.get(key)
+        for key in (
+            "status",
+            "generated_at",
+            "manifest_sha256",
+            "schema_version",
+            "inputs",
+            "benchmark_config",
+            "source",
+            "checked_count",
+            "failed_count",
+            "failures",
+        )
+    }
+
+
+def compact_release_verification(report: dict[str, Any]) -> dict[str, Any]:
+    check_names = (
+        "upstream_hashes",
+        "contracts",
+        "fixture_replay",
+        "pytest",
+        "ruff",
+        "distribution_audit",
+        "installed_init",
+        "installed_doctor",
+        "installed_demo",
+    )
+    checks = []
+    for index, check in enumerate(report.get("checks", [])):
+        checks.append(
+            {
+                "name": (
+                    check_names[index] if index < len(check_names) else f"check_{index + 1}"
+                ),
+                "status": check.get("status"),
+                "exit_code": check.get("exit_code"),
+                "duration_seconds": check.get("duration_seconds"),
+            }
+        )
+    distribution = report.get("python_distribution", {})
+    return {
+        "schema_version": report.get("schema_version"),
+        "status": report.get("status"),
+        "generated_at": report.get("generated_at"),
+        "python_distribution": {
+            "wheel": Path(str(distribution.get("wheel", ""))).name,
+            "sdist": Path(str(distribution.get("sdist", ""))).name,
+        },
+        "checked_count": report.get("checked_count"),
+        "failed_count": report.get("failed_count"),
+        "checks": checks,
+    }
+
+
 def _artifact(path: Path, *, storage: str = "release-bundle") -> dict[str, Any]:
     return {
         "path": path.name,
@@ -246,19 +317,36 @@ def freeze_v031_release(
     target.mkdir(parents=True)
 
     release_artifacts: list[dict[str, Any]] = []
-    for source_path in (
-        agentic_markdown,
-        benchmark_manifest,
-        freeze_verification_report,
-        distribution_audit,
-        verification_report,
-        clean_clone_verification,
-    ):
+    for source_path in (agentic_markdown, benchmark_manifest, clean_clone_verification):
         resolved = source_path.resolve()
         if not resolved.is_file():
             raise FileNotFoundError(resolved)
         destination = target / resolved.name
         shutil.copy2(resolved, destination)
+        release_artifacts.append(_artifact(destination))
+
+    compact_sources = (
+        (
+            freeze_verification_report,
+            target / "agentic_freeze_verification.json",
+            compact_freeze_verification,
+        ),
+        (distribution_audit, target / "distribution_audit.json", compact_distribution_audit),
+        (
+            verification_report,
+            target / "release_verification.json",
+            compact_release_verification,
+        ),
+    )
+    for source_path, destination, compact in compact_sources:
+        resolved = source_path.resolve()
+        if not resolved.is_file():
+            raise FileNotFoundError(resolved)
+        payload = json.loads(resolved.read_text(encoding="utf-8-sig"))
+        destination.write_text(
+            json.dumps(compact(payload), ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
         release_artifacts.append(_artifact(destination))
 
     compact_metrics_path = target / "agentic_metrics_compact.json"

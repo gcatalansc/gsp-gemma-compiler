@@ -852,8 +852,9 @@ def test_v030_decision_trace_manifest_and_inputs_remain_frozen() -> None:
     assert V2_MANIFEST.is_file()
 
     manifest_bytes = V2_MANIFEST.read_bytes()
-    assert hashlib.sha256(manifest_bytes).hexdigest() == (
-        "e938a7d8a19eb3cf2d56c59a75fa632dd09df25ffb4e1ba8bf53271dbc781894"
+    canonical_manifest_bytes = manifest_bytes.replace(b"\r\n", b"\n")
+    assert hashlib.sha256(canonical_manifest_bytes).hexdigest() == (
+        "ac39b7a8517082761ae8bcf9de4b13aa20fb17bb4f77a6ff351d237b579382fd"
     )
     manifest = json.loads(manifest_bytes)
 

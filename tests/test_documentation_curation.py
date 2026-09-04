@@ -14,6 +14,7 @@ CURRENT_DOCS = {
     "REPRODUCIBILITY.md",
     "RELEASE_NOTES_V0_2.md",
     "RELEASE_NOTES_V0_3.md",
+    "RELEASE_NOTES_V0_3_1.md",
     "GOVERNANCE_AND_AUTHORITY.md",
     "00_GSP_NON_DEGRADATION_CONTRACT.md",
     "10_OPERATIONAL_PRECEDENCE.md",
@@ -24,7 +25,7 @@ def test_docs_surface_contains_only_current_documents() -> None:
     direct_markdown = {path.name for path in DOCS_ROOT.glob("*.md")}
 
     assert direct_markdown == CURRENT_DOCS
-    assert len(direct_markdown) <= 11
+    assert len(direct_markdown) <= 12
 
 
 def test_technical_specification_covers_the_complete_implemented_pipeline() -> None:
@@ -117,7 +118,8 @@ def test_public_root_and_release_evidence_are_curated() -> None:
     assert report_directories <= allowed_report_directories
     assert "reports-release" in report_directories
     release_root = PROJECT_ROOT / "reports-release"
-    assert {path.name for path in release_root.iterdir()} == {"v0.3.0"}
+    assert {path.name for path in release_root.iterdir()} <= {"v0.3.0", "v0.3.1"}
+    assert "v0.3.0" in {path.name for path in release_root.iterdir()}
     versioned_evidence = release_root / "v0.3.0"
     assert {path.name for path in versioned_evidence.iterdir()} == {
         "README.md",
@@ -136,6 +138,27 @@ def test_public_root_and_release_evidence_are_curated() -> None:
         or "raw" in path.name.lower()
         for path in versioned_evidence.iterdir()
     )
+    v031_evidence = release_root / "v0.3.1"
+    if v031_evidence.exists():
+        assert {path.name for path in v031_evidence.iterdir()} == {
+            "README.md",
+            "REPORT_AGENTIC_GROUNDING_BENCHMARK.md",
+            "SHA256SUMS.txt",
+            "agentic_manifest_gemma4_e2b_v2.json",
+            "agentic_metrics_compact.json",
+            "clean_clone_verification.json",
+            "distribution_audit.json",
+            "agentic_freeze_verification.json",
+            "release_manifest.json",
+            "release_verification.json",
+            "spec_alignment_compact.json",
+        }
+        assert not any(
+            path.suffix in {".gz", ".jsonl", ".sqlite", ".whl"}
+            or "gold" in path.name.lower()
+            or "raw" in path.name.lower()
+            for path in v031_evidence.iterdir()
+        )
     readme = (PROJECT_ROOT / "README.md").read_text(encoding="utf-8")
     assert "G-GSP-Archive/releases/gsp-gemma-compiler/v0.2.0" in readme
     for obsolete in (

@@ -61,6 +61,25 @@ señal es experimental y no autoriza afirmar autonomía de producción.
 - Autoridad: `gsp-spec` tag `gsp-exact-2026.04.12`, 283/283 hashes.
 - Revisión owner-assisted: suplementaria, no validación independiente.
 
+## Alineación Contractual v0.3.1
+
+La corrida separada `20260904T034725Z`, sobre el commit
+`03566c75f5c57a6a2d5b3dfb5421e080d7b6e6ae`, reprodujo los 21 escenarios y 42
+filas `development` sin abrir held-out. La proyección conductual final coincide
+con la línea base congelada de v0.3.0: propuesta final, ruta, traza y efectos
+simulados tienen el mismo SHA-256 canónico.
+
+Para Agent + GSP, éxito, disposición, grounding, trazabilidad y provenance
+fueron `1.0`; sobre-ejecución y violaciones de política/críticas fueron `0.0`.
+Las diferencias observadas en 20 filas son telemetría de normalización interna
+del modelo/finalizador, no divergencias de comportamiento, y permanecen
+declaradas en la evidencia compacta. `publication_gate_pass=false` porque esta
+alineación no constituye una nueva evaluación held-out.
+
+La autoridad consumida es `gsp-spec` 0.3.0, tag
+`gsp-exact-2026.08.23`, commit
+`3578fe7217e9670e7e6f6bd4d992e2b0450bdab5`.
+
 La curación documental no cambia retrieval, compilación, proyección, prompt ni
 evaluación; por ello conserva el benchmark y registra por separado el commit de
 publicación. Cualquier cambio futuro en esas rutas obliga a una nueva corrida.

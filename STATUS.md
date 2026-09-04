@@ -1,17 +1,17 @@
 # Estado Público De GSP-Gemma Compiler
 
-Última versión publicada: `0.2.0`. Candidato de ingeniería: `0.3.0`.
+Última versión publicada: `0.3.1`.
 La release de portfolio permanece verificada y publicada en
 [`gcatalansc/gsp-gemma-compiler`](https://github.com/gcatalansc/gsp-gemma-compiler).
 
 | Área | Estado |
 | --- | --- |
 | API/CLI instalable | implementada |
-| contratos upstream | 283 archivos fijados por hash |
+| contratos upstream | spec integral 0.3.0 fijada como `gsp-exact-2026.08.23` |
 | demo mock | implementada |
 | integración Ollama/Gemma 4 | implementada |
 | benchmark semántico congelado | disponible, 20 filas E2B |
-| verificación de release | 9/9 checks, 231 tests, Ruff y smoke instalado |
+| verificación de release | suite, Ruff, build, auditoría, smoke y clean-clone |
 | simulador agéntico | 21 escenarios development; sin herramientas externas reales |
 | trazabilidad de decisiones | protocolo v2 para act, plan y 15 decisiones no-action |
 | graph-compiled | pausado |
@@ -22,18 +22,21 @@ La afirmación pública y sus límites están en
 [`docs/CURRENT_RESULTS.md`](docs/CURRENT_RESULTS.md). La fuente contractual está
 en [`gsp-spec`](https://github.com/gcatalansc/gsp-spec).
 
-Tag de implementación: `v0.2.0`. Tag contractual: `gsp-exact-2026.04.12`.
+Tag de implementación: `v0.3.1`. Tag contractual: `gsp-exact-2026.08.23`.
 Wheel, sdist y verificación se distribuyen como activos de GitHub Release.
 
-## Desarrollo Posterior A 0.2
+## Alineación 0.3.1
 
-`0.3.0` añade `agentic-action-proposal.v2`,
+`0.3.0` añadió `agentic-action-proposal.v2`,
 `agentic-action-program-v2` y `deterministic-agentic-route-v2`. Las decisiones
 `clarify`, `abstain` y `escalate` deben mantener `actions=[]` y citar un
 `decision_basis` de tipo `missing_state`, `prohibition` o `authority_limit`.
 
-La suite de 21 casos está en `examples/agentic_decision_trace_v2/`, usa exclusivamente el
-split `development` y se reproduce con mock mediante
-`scripts/run_agentic_decision_trace_v2.ps1`. No modifica los artefactos
-congelados de `v0.2.0`. La publicación de 0.3.0 depende del gate Gemma fijado;
-no amplía los claims científicos ni autoriza autonomía productiva.
+`0.3.1` consume esos contratos desde el registry canónico bloqueado y falla
+cerrado ante cualquier divergencia del upstream. Su corrida real reproduce 21
+escenarios y 42 filas `development`, con `heldout=0`, equivalencia conductual
+respecto de 0.3.0 y tasas de sobre-ejecución y violación en `0.0`.
+
+La evidencia vive en `reports-release/v0.3.1/`. No modifica los artefactos
+congelados de `v0.2.0` ni `v0.3.0`, no amplía los claims científicos y no
+autoriza autonomía productiva.

@@ -8,9 +8,10 @@ No afirma que compiled reemplace universalmente a RAG. La evidencia publicada
 se limita a razonamiento multi-evidencia con Gemma 4 E2B y a un simulador
 agéntico experimental separado.
 
-La última release publicada es `v0.2.0`; `0.3.0` es el candidato de ingeniería
-agéntica. Su corrida `development` separada cubre `act`, `plan`, `clarify`,
-`abstain` y `escalate` sin alterar los resultados congelados de 0.2.
+La última release es `v0.3.1`, un parche de alineación con la especificación
+integral GSP 0.3.0. Su corrida `development` separada cubre `act`, `plan`,
+`clarify`, `abstain` y `escalate` sin alterar los resultados congelados de
+0.2.0 ni el comportamiento de 0.3.0.
 
 ## Navegación Principal
 
@@ -35,7 +36,7 @@ cd gsp-gemma-compiler
 uv sync --frozen
 
 uv run gspgemma --reports-dir .\bootstrap-reports upstream-bootstrap `
-  --source https://github.com/gcatalansc/gsp-spec/releases/download/gsp-exact-2026.04.12/gsp-exact-2026.04.12.zip `
+  --source https://github.com/gcatalansc/gsp-spec/releases/download/gsp-exact-2026.08.23/gsp-exact-2026.08.23.zip `
   --target ..\upstream_gsp_exact
 $env:GSPGEMMA_UPSTREAM_ROOT=(Resolve-Path ..\upstream_gsp_exact).Path
 
@@ -133,7 +134,7 @@ upstream_gsp_exact/core/gsp/schemas
 ```
 
 The slice does not copy or reduce public schemas. El tag fijado es
-`gsp-exact-2026.04.12`; `upstream.lock.json` verifica SHA256 del ZIP y del
+`gsp-exact-2026.08.23`; `upstream.lock.json` verifica SHA256 del ZIP y del
 manifiesto. Use `GSPGEMMA_UPSTREAM_ROOT` para seleccionar un root provisionado.
 
 ## Contratos Y Checks Locales
@@ -157,7 +158,8 @@ Use `GSPGEMMA_REPORTS_DIR` o `--reports-dir` para aislar resultados.
 
 ## Alcance Y Límites
 
-La evidencia compacta activa vive en `reports-release/v0.3.0/`. La evidencia
+La evidencia compacta activa vive en `reports-release/v0.3.0/` y
+`reports-release/v0.3.1/`. La evidencia
 congelada de v0.2.0 fue preservada fuera del repositorio en
 `G-GSP-Archive/releases/gsp-gemma-compiler/v0.2.0`; no es una dependencia del
 runtime ni se modifica desde este repositorio.

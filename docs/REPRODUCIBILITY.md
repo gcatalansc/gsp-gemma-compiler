@@ -1,4 +1,4 @@
-# Reproducibilidad De La Release 0.2
+# Reproducibilidad De Releases
 
 ## Gates
 
@@ -57,6 +57,31 @@ Claims permitidos: paquete instalable, artefactos upstream-valid y señales
 acotadas semantic/agentic con Gemma 4 E2B. No permitidos: superioridad universal,
 validacion humana independiente completada, portabilidad cross-model o agente
 production-ready.
+
+## Alineación Reproducible v0.3.1
+
+Provisionar primero la publicación contractual exacta fuera del repositorio:
+
+```powershell
+uv run python scripts/bootstrap_upstream.py `
+  --source https://github.com/gcatalansc/gsp-spec/releases/download/gsp-exact-2026.08.23/gsp-exact-2026.08.23.zip `
+  --target "$env:TEMP\upstream_gsp_exact"
+$env:GSPGEMMA_UPSTREAM_ROOT=(Resolve-Path "$env:TEMP\upstream_gsp_exact").Path
+```
+
+La corrida de alineación exige el baseline v0.3.0 preservado, un worktree
+limpio y el digest exacto de `gemma4:e2b`:
+
+```powershell
+.\scripts\run_v031_spec_alignment.ps1 `
+  -BaselineRows ..\..\G-GSP-Archive\runs\gsp-gemma-compiler\pre-reorg-2026-08-23\agentic-decision-trace-v2-gemma-run2\agentic_rows.jsonl
+```
+
+El runner valida hashes upstream, contratos, fixtures, 21 escenarios y 42
+filas `development`, `heldout=0`, sobre-ejecución/violaciones en `0.0` y
+equivalencia conductual con v0.3.0. Las salidas permanecen aisladas bajo
+`output/v0.3.1-spec-alignment/<run-id>/`; solo el resumen sanitizado pasa a
+`reports-release/v0.3.1/` mediante `scripts/freeze_v031_release.py`.
 
 ## Corrida Development De Decision Trace V2
 

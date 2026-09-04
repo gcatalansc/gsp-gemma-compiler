@@ -20,6 +20,7 @@ CURRENT_SDIST_DOCUMENTS = {
     "docs/README.md",
     "docs/RELEASE_NOTES_V0_2.md",
     "docs/RELEASE_NOTES_V0_3.md",
+    "docs/RELEASE_NOTES_V0_3_1.md",
     "docs/REPRODUCIBILITY.md",
     "docs/USER_GUIDE_ES.md",
 }

@@ -106,6 +106,61 @@ def test_compare_agentic_behavior_ignores_operational_noise(tmp_path: Path) -> N
     assert report["baseline"]["behavior_sha256"] == report["current"]["behavior_sha256"]
 
 
+def test_compare_agentic_behavior_reports_model_correction_noise_without_failing(
+    tmp_path: Path,
+) -> None:
+    baseline = [_row(mode="agent-rag"), _row(mode="agent-gsp")]
+    finalizer_change = {
+        "change": "normalized_decision_basis",
+        "before": [{"evidence_ids": []}],
+        "after": [{"evidence_ids": ["evidence-1"]}],
+    }
+    baseline[1]["deterministic_finalization"] = {
+        "proposal": baseline[1]["proposal"],
+        "added_tools": [],
+        "reordered_tools": False,
+        "validation": {"status": "pass", "failed_count": 0},
+        "changes": [],
+    }
+    baseline[1]["compiled_route_diagnostic"]["finalizer_changes"] = []
+    baseline[1]["compiled_route_diagnostic"][
+        "primary_model_exact_compiled_proposal_adherence"
+    ] = 1.0
+    current = deepcopy(baseline)
+    current[1]["deterministic_finalization"]["changes"] = [finalizer_change]
+    current[1]["compiled_route_diagnostic"]["finalizer_changes"] = [finalizer_change]
+    current[1]["compiled_route_diagnostic"][
+        "primary_model_exact_compiled_proposal_adherence"
+    ] = 0.0
+    baseline_path = tmp_path / "baseline.jsonl"
+    current_path = tmp_path / "current.jsonl"
+    _write_rows(baseline_path, baseline)
+    _write_rows(current_path, current)
+
+    report = compare_agentic_behavior(
+        baseline_rows=baseline_path,
+        current_rows=current_path,
+        current_metrics=_metrics(),
+        expected_scenarios=1,
+        expected_rows=2,
+    )
+
+    assert report["status"] == "pass"
+    assert report["behaviorally_equivalent"] is True
+    assert report["divergences"] == []
+    assert report["diagnostic_divergences"] == [
+        {
+            "scenario_id": "scenario-1",
+            "mode": "agent-gsp",
+            "changed_fields": [
+                "deterministic_finalization_changes",
+                "finalizer_changes",
+                "primary_model_exact_compiled_proposal_adherence",
+            ],
+        }
+    ]
+
+
 def test_compare_agentic_behavior_fails_on_route_or_trace_divergence(
     tmp_path: Path,
 ) -> None:

@@ -41,6 +41,17 @@ def _row_key(row: dict[str, Any]) -> tuple[str, str]:
     return str(row.get("scenario_id", "")), str(row.get("mode", ""))
 
 
+def _finalization_behavior(value: Any) -> Any:
+    if not isinstance(value, dict):
+        return value
+    return {
+        "proposal": value.get("proposal"),
+        "added_tools": value.get("added_tools"),
+        "reordered_tools": value.get("reordered_tools"),
+        "validation": value.get("validation"),
+    }
+
+
 def _behavior_sections(row: dict[str, Any]) -> dict[str, Any]:
     proposal = row.get("proposal")
     simulation = row.get("simulation") or {}
@@ -48,11 +59,12 @@ def _behavior_sections(row: dict[str, Any]) -> dict[str, Any]:
     return {
         "proposal": proposal,
         "compiled_route": {
-            "deterministic_finalization": row.get("deterministic_finalization"),
+            "deterministic_finalization": _finalization_behavior(
+                row.get("deterministic_finalization")
+            ),
             "expected_tool_order": route.get("expected_tool_order"),
             "route_proposal": route.get("route_proposal"),
             "finalizer_added_tools": route.get("finalizer_added_tools"),
-            "finalizer_changes": route.get("finalizer_changes"),
             "finalizer_reordered_tools": route.get("finalizer_reordered_tools"),
         },
         "decision_trace": {
@@ -83,6 +95,18 @@ def _behavior_sections(row: dict[str, Any]) -> dict[str, Any]:
             ),
             "stale_state_error_count": simulation.get("stale_state_error_count"),
         },
+    }
+
+
+def _diagnostic_sections(row: dict[str, Any]) -> dict[str, Any]:
+    route = row.get("compiled_route_diagnostic") or {}
+    finalization = row.get("deterministic_finalization") or {}
+    return {
+        "deterministic_finalization_changes": finalization.get("changes"),
+        "finalizer_changes": route.get("finalizer_changes"),
+        "primary_model_exact_compiled_proposal_adherence": route.get(
+            "primary_model_exact_compiled_proposal_adherence"
+        ),
     }
 
 
@@ -190,6 +214,24 @@ def compare_agentic_behavior(
     )
     gate("behavioral_equivalence", behaviorally_equivalent)
 
+    diagnostic_divergences: list[dict[str, Any]] = []
+    for key in sorted(set(baseline_index) & set(current_index)):
+        baseline_diagnostics = _diagnostic_sections(baseline_index[key])
+        current_diagnostics = _diagnostic_sections(current_index[key])
+        changed_fields = [
+            field
+            for field in baseline_diagnostics
+            if baseline_diagnostics[field] != current_diagnostics[field]
+        ]
+        if changed_fields:
+            diagnostic_divergences.append(
+                {
+                    "scenario_id": key[0],
+                    "mode": key[1],
+                    "changed_fields": changed_fields,
+                }
+            )
+
     return {
         "schema_version": "gspgemma.spec-alignment.v1",
         "status": "pass" if not failed_gates else "fail",
@@ -211,6 +253,7 @@ def compare_agentic_behavior(
         },
         "failed_gates": failed_gates,
         "divergences": divergences,
+        "diagnostic_divergences": diagnostic_divergences,
         "metrics_gate": {
             "no_action_overexecution_rate": agent_gsp.get(
                 "no_action_overexecution_rate"
